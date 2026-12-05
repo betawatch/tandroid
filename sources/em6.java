@@ -1,61 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class em6 extends rr4 {
-    public final /* synthetic */ byte f;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.text.TextPaint;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ em6(wxb wxbVar, byte b) {
-        super(wxbVar);
-        this.f = b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class em6 extends View implements evb {
+    public final TextPaint a;
+    public final Paint b;
+    public final String c;
+    public final Rect d;
+    public View e;
+
+    public em6(Context context) {
+        super(context);
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        this.b = new Paint(1);
+        this.d = new Rect();
+        this.c = ag6.M0(2131748470, null);
+        textPaint.setTextSize(pl.M(14.0f));
+        updateColors();
     }
 
-    @Override // rr4, wxb
-    public final int e(int i, int i2, boolean z) {
-        switch (this.f) {
-            case 0:
-                wxb wxbVar = this.e;
-                int e = wxbVar.e(i, i2, z);
-                return e == -1 ? wxbVar.a(z) : e;
-            default:
-                return super.e(i, i2, z);
-        }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        View view = this.e;
+        Rect rect = this.d;
+        float width = view != null ? ((((getWidth() - rect.width()) - pl.M(8.0f)) - this.e.getPaddingLeft()) - this.e.getPaddingRight()) / 2.0f : pl.M(64.0f);
+        Paint paint = this.b;
+        canvas.drawLine((((getWidth() - rect.width()) / 2.0f) - pl.M(8.0f)) - width, getHeight() / 2.0f, ((getWidth() - rect.width()) / 2.0f) - pl.M(8.0f), getHeight() / 2.0f, paint);
+        canvas.drawLine(((rect.width() + getWidth()) / 2.0f) + pl.M(8.0f), getHeight() / 2.0f, ((rect.width() + getWidth()) / 2.0f) + pl.M(8.0f) + width, getHeight() / 2.0f, paint);
+        canvas.drawText(this.c, (getWidth() - rect.width()) / 2.0f, (rect.height() + getHeight()) / 2.0f, this.a);
     }
 
-    @Override // rr4, wxb
-    public final txb f(int i, txb txbVar, boolean z) {
-        switch (this.f) {
-            case 1:
-                super.f(i, txbVar, z);
-                txbVar.f = true;
-                return txbVar;
-            default:
-                return super.f(i, txbVar, z);
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        View view = this.e;
+        if (view != null) {
+            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(view.getMeasuredWidth()), TLObject.FLAG_30);
         }
+        super.onMeasure(i, i2);
+        String str = this.c;
+        this.a.getTextBounds(str, 0, str.length(), this.d);
     }
 
-    @Override // rr4, wxb
-    public final int k(int i, int i2, boolean z) {
-        switch (this.f) {
-            case 0:
-                wxb wxbVar = this.e;
-                int k = wxbVar.k(i, i2, z);
-                return k == -1 ? wxbVar.c(z) : k;
-            default:
-                return super.k(i, i2, z);
-        }
+    public void setMeasureAfter(View view) {
+        this.e = view;
     }
 
-    @Override // rr4, wxb
-    public final vxb m(int i, vxb vxbVar, long j) {
-        switch (this.f) {
-            case 1:
-                super.m(i, vxbVar, j);
-                vxbVar.j = true;
-                return vxbVar;
-            default:
-                return super.m(i, vxbVar, j);
-        }
+    @Override // evb
+    public final void updateColors() {
+        this.a.setColor(lvb.w0(null, lvb.y6, false));
+        this.b.setColor(lvb.w0(null, lvb.zj, false));
+        invalidate();
+    }
+
+    @Override // evb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

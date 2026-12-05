@@ -2,39 +2,39 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class zs2 implements vda {
-    public final vda a;
-    public final ks5 b;
+public final class zs2 implements cfa {
+    public final cfa a;
+    public final rs5 b;
 
-    public zs2(vda vdaVar, List list) {
-        this.a = vdaVar;
-        this.b = ks5.q(list);
+    public zs2(cfa cfaVar, List list) {
+        this.a = cfaVar;
+        this.b = rs5.q(list);
     }
 
-    @Override // vda
+    @Override // cfa
     public final long e() {
         return this.a.e();
     }
 
-    @Override // vda
+    @Override // cfa
     public final boolean f() {
         return this.a.f();
     }
 
-    @Override // vda
-    public final boolean r(ye6 ye6Var) {
-        return this.a.r(ye6Var);
+    @Override // cfa
+    public final boolean r(if6 if6Var) {
+        return this.a.r(if6Var);
     }
 
-    @Override // vda
+    @Override // cfa
     public final long s() {
         return this.a.s();
     }
 
-    @Override // vda
-    public final void u(long j) {
-        this.a.u(j);
+    @Override // cfa
+    public final void t(long j) {
+        this.a.t(j);
     }
 }

@@ -9,7 +9,7 @@ import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class h0 extends FrameLayout {
     public final ImageView a;
@@ -21,14 +21,14 @@ public final class h0 extends FrameLayout {
         super(context);
         this.c = editorAlert;
         View view = new View(context);
-        view.setBackgroundDrawable(wtb.b0(pl.M(18.0f), -854795));
-        addView(view, sye.d(-1, 36.0f, 51, 14.0f, 11.0f, 14.0f, 0.0f));
+        view.setBackgroundDrawable(lvb.b0(pl.M(18.0f), -854795));
+        addView(view, j0f.d(-1, 36.0f, 51, 14.0f, 11.0f, 14.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
         imageView.setImageResource(R.drawable.smiles_inputsearch);
         imageView.setColorFilter(new PorterDuffColorFilter(-6182737, PorterDuff.Mode.MULTIPLY));
-        addView(imageView, sye.d(36, 36.0f, 51, 16.0f, 11.0f, 0.0f, 0.0f));
+        addView(imageView, j0f.d(36, 36.0f, 51, 16.0f, 11.0f, 0.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.a = imageView2;
         imageView2.setScaleType(scaleType);
@@ -38,8 +38,8 @@ public final class h0 extends FrameLayout {
         imageView2.setScaleX(0.1f);
         imageView2.setScaleY(0.1f);
         imageView2.setAlpha(0.0f);
-        addView(imageView2, sye.d(36, 36.0f, 53, 14.0f, 11.0f, 14.0f, 0.0f));
-        imageView2.setOnClickListener(new gya(this, (byte) 17));
+        addView(imageView2, j0f.d(36, 36.0f, 53, 14.0f, 11.0f, 14.0f, 0.0f));
+        imageView2.setOnClickListener(new dya(this, (byte) 18));
         f0 f0Var = new f0(this, context);
         this.b = f0Var;
         f0Var.setTextSize(1, 16.0f);
@@ -51,12 +51,12 @@ public final class h0 extends FrameLayout {
         f0Var.setLines(1);
         f0Var.setSingleLine(true);
         f0Var.setImeOptions(268435459);
-        f0Var.setHint(qf6.M0(2131745548, null));
+        f0Var.setHint(ag6.M0(2131745508, null));
         f0Var.setCursorColor(-11491093);
         f0Var.setCursorSize(pl.M(20.0f));
         f0Var.setCursorWidth(1.5f);
-        addView(f0Var, sye.d(-1, 40.0f, 51, 54.0f, 9.0f, 46.0f, 0.0f));
+        addView(f0Var, j0f.d(-1, 40.0f, 51, 54.0f, 9.0f, 46.0f, 0.0f));
         f0Var.addTextChangedListener(new g0(this));
-        f0Var.setOnEditorActionListener(new j(this, (byte) 26));
+        f0Var.setOnEditorActionListener(new s6(this, (byte) 25));
     }
 }

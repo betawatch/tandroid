@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    android:versionCode="74079"
-    android:versionName="13.4.4"
+    android:versionCode="74159"
+    android:versionName="13.4.5"
     android:installLocation="auto"
     android:compileSdkVersion="36"
     android:compileSdkVersionCodename="16"

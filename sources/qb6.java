@@ -1,29 +1,16 @@
 // default package
 
-import android.widget.AbsListView;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class qb6 implements AbsListView.OnScrollListener {
-    public final /* synthetic */ rb6 a;
-
-    public qb6(rb6 rb6Var) {
-        this.a = rb6Var;
-    }
-
-    @Override // android.widget.AbsListView.OnScrollListener
-    public final void onScrollStateChanged(AbsListView absListView, int i) {
-        rb6 rb6Var = this.a;
-        pb6 pb6Var = rb6Var.H;
-        aq aqVar = rb6Var.P;
-        if (i != 1 || aqVar.getInputMethodMode() == 2 || aqVar.getContentView() == null) {
-            return;
+public final class qb6 {
+    public static sv5 a(long j, Object obj) {
+        sv5 sv5Var = (sv5) shc.h(j, obj);
+        if (((t3) sv5Var).a) {
+            return sv5Var;
         }
-        rb6Var.L.removeCallbacks(pb6Var);
-        pb6Var.run();
-    }
-
-    @Override // android.widget.AbsListView.OnScrollListener
-    public final void onScroll(AbsListView absListView, int i, int i2, int i3) {
+        int size = sv5Var.size();
+        g39 j2 = ((g39) sv5Var).j(size == 0 ? 10 : size << 1);
+        shc.o(j, obj, j2);
+        return j2;
     }
 }

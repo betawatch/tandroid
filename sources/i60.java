@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class i60 implements xv7 {
+public final class i60 implements gx7 {
     public static final i60 a = new i60();
-    public static final ld4 b = ld4.c("clearBlob");
-    public static final ld4 c = ld4.c("encryptedBlob");
+    public static final ud4 b = ud4.c("clearBlob");
+    public static final ud4 c = ud4.c("encryptedBlob");
 
     @Override // p54
     public final void a(Object obj, Object obj2) {
-        h94 h94Var = (h94) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, ((ra0) h94Var).a);
-        yv7Var.a(c, ((ra0) h94Var).b);
+        g94 g94Var = (g94) obj;
+        hx7 hx7Var = (hx7) obj2;
+        hx7Var.a(b, ((ra0) g94Var).a);
+        hx7Var.a(c, ((ra0) g94Var).b);
     }
 }

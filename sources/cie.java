@@ -1,33 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class cie extends tie {
-    public final char[] e;
+public final class cie implements gx7 {
+    public static final cie a = new cie();
 
-    public cie(whe wheVar) {
-        super(wheVar, (Character) null);
-        this.e = new char[512];
-        if (wheVar.b.length != 16) {
-            zf8.d();
-            throw null;
-        }
-        for (int i = 0; i < 256; i++) {
-            char[] cArr = this.e;
-            char[] cArr2 = wheVar.b;
-            cArr[i] = cArr2[i >>> 4];
-            cArr[i | 256] = cArr2[i & 15];
-        }
+    static {
+        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    @Override // tie
-    public final void a(StringBuilder sb, byte[] bArr, int i) {
-        xbf.b(0, i, bArr.length);
-        for (int i2 = 0; i2 < i; i2++) {
-            int i3 = bArr[i2] & 255;
-            char[] cArr = this.e;
-            sb.append(cArr[i3]);
-            sb.append(cArr[i3 | 256]);
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

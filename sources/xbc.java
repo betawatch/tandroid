@@ -1,26 +1,27 @@
 // default package
 
-import android.animation.ValueAnimator;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class xbc implements l36, k36 {
+    public final /* synthetic */ ncc a;
+    public final /* synthetic */ e97 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class xbc implements ValueAnimator.AnimatorUpdateListener {
-    public int a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ bcc c;
-
-    public xbc(bcc bccVar, int i) {
-        this.c = bccVar;
-        this.b = i;
+    public /* synthetic */ xbc(ncc nccVar, e97 e97Var, long j, int i) {
+        this.a = nccVar;
+        this.b = e97Var;
+        this.c = j;
+        this.d = i;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int floatValue = (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * this.b);
-        bcc bccVar = this.c;
-        bccVar.O = true;
-        bccVar.n.scrollBy(0, floatValue - this.a);
-        bccVar.O = false;
-        this.a = floatValue;
+    @Override // l36
+    public final void a(String str) {
+        pl.e3(new tbc(this.a, str, this.b, this.c, this.d, (byte) 1));
+    }
+
+    @Override // k36
+    public final void l(Exception exc) {
+        pl.e3(new fc7((Object) this.a, (Object) this.b, this.c, this.d, (byte) 20));
     }
 }

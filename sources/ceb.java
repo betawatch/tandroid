@@ -1,46 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class ceb extends FrameLayout {
-    private final Path a;
-    public final RectF b;
-    public final /* synthetic */ feb c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class ceb {
+    public int a;
+    public View b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ceb(feb febVar, Context context) {
-        super(context);
-        this.c = febVar;
-        this.a = new Path();
-        this.b = new RectF();
+    public ceb() {
+        ConnectionsManager.generateClassGuid();
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.a);
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.rewind();
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        this.a.addRoundRect(rectF, pl.M(10.0f), pl.M(10.0f), Path.Direction.CW);
-        deb debVar = this.c.f;
-        if (debVar != null) {
-            debVar.setMaxWidth(getMeasuredWidth() - pl.M(32.0f));
-        }
+    public final void a(long j, View view, aeb aebVar) {
+        int i = nic.t0;
+        this.a = i;
+        this.b = view;
+        kh7 s1 = kh7.s1(i);
+        s1.O1().g0(j, true);
+        view.invalidate();
+        TL_stories.TL_stories_getPeerStories tL_stories_getPeerStories = new TL_stories.TL_stories_getPeerStories();
+        tL_stories_getPeerStories.peer = kh7.s1(this.a).j1(j);
+        ConnectionsManager.getInstance(this.a).sendRequest(tL_stories_getPeerStories, new nt2(this, j, view, aebVar, s1, (byte) 3));
     }
 }

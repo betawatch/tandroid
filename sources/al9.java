@@ -1,52 +1,50 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class al9 {
+    public static final al9 a;
+    public static final al9 b;
+    public static final al9 c;
+    public static final al9 d;
+    public static final al9 e;
+    public static final al9 f;
+    public static final /* synthetic */ al9[] h;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class al9 extends bec {
-    public static final /* synthetic */ int b = 0;
+    /* JADX INFO: Fake field, exist only in values array */
+    al9 EF0;
 
     static {
-        bec.h(new al9());
+        al9 al9Var = new al9("OTHER", 0);
+        al9 al9Var2 = new al9("ORIENTATION", 1);
+        al9 al9Var3 = new al9("BYTE_SEGMENTS", 2);
+        a = al9Var3;
+        al9 al9Var4 = new al9("ERROR_CORRECTION_LEVEL", 3);
+        b = al9Var4;
+        al9 al9Var5 = new al9("ERRORS_CORRECTED", 4);
+        c = al9Var5;
+        al9 al9Var6 = new al9("ERASURES_CORRECTED", 5);
+        al9 al9Var7 = new al9("ISSUE_NUMBER", 6);
+        al9 al9Var8 = new al9("SUGGESTED_PRICE", 7);
+        al9 al9Var9 = new al9("POSSIBLE_COUNTRY", 8);
+        al9 al9Var10 = new al9("UPC_EAN_EXTENSION", 9);
+        al9 al9Var11 = new al9("PDF417_EXTRA_METADATA", 10);
+        al9 al9Var12 = new al9("STRUCTURED_APPEND_SEQUENCE", 11);
+        d = al9Var12;
+        al9 al9Var13 = new al9("STRUCTURED_APPEND_PARITY", 12);
+        e = al9Var13;
+        al9 al9Var14 = new al9("SYMBOLOGY_IDENTIFIER", 13);
+        f = al9Var14;
+        h = new al9[]{al9Var, al9Var2, al9Var3, al9Var4, al9Var5, al9Var6, al9Var7, al9Var8, al9Var9, al9Var10, al9Var11, al9Var12, al9Var13, al9Var14};
     }
 
-    @Override // bec
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        bl9 bl9Var = (bl9) view;
-        kl0 kl0Var = (kl0) cecVar.H;
-        gn9 gn9Var = (gn9) cecVar.I;
-        nl9 nl9Var = bl9Var.d;
-        boolean z2 = bl9Var.f != kl0Var;
-        bl9Var.f = kl0Var;
-        bl9Var.h = gn9Var;
-        TL_iv.PageBlock pageBlock = kl0Var.b;
-        if (pageBlock instanceof TL_iv.pageBlockDetails) {
-            TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) pageBlock;
-            bl9Var.c.a(pageblockdetails.open ? 0.0f : 1.0f);
-            SpannableStringBuilder r = wr9.r(pageblockdetails.title, null, true);
-            if (!kl0Var.s) {
-                kl0Var.s = true;
-                kl0Var.r = r.length() == 0 || (wr9.q(0, r.length(), r) & 1) != 0;
-            }
-            nl9Var.setAutoBold(kl0Var.r);
-            if (z2 || !String.valueOf(nl9Var.getText()).equals(wr9.l(pageblockdetails.title))) {
-                nl9Var.setTextSilently(r);
-                nl9Var.f();
-            }
-        }
+    public static al9 valueOf(String str) {
+        return (al9) Enum.valueOf(al9.class, str);
     }
 
-    @Override // bec
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new bl9(context, stbVar);
-    }
-
-    @Override // bec
-    public final boolean f() {
-        return false;
+    public static al9[] values() {
+        return (al9[]) h.clone();
     }
 }

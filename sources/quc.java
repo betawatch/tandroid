@@ -1,39 +1,25 @@
 // default package
 
-import android.util.Base64;
-import java.util.ArrayList;
-import java.util.List;
+import android.graphics.Canvas;
+import android.view.View;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public abstract class quc {
-    public static final gs5 a = new gs5(new int[]{0, 2, 1}, 3);
-    public static final gs5 b = new gs5(new int[]{0, 2, 1, 3, 4}, 5);
-    public static final gs5 c = new gs5(new int[]{0, 2, 1, 5, 3, 4}, 6);
-    public static final gs5 d = gs5.c(2, 1, 6, 5, 3, 4);
-    public static final gs5 e = gs5.c(2, 1, 7, 5, 6, 3, 4);
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class quc extends View {
+    public cva a;
+    public boolean b;
 
-    public static ak7 a(List list) {
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < list.size(); i++) {
-            String str = (String) list.get(i);
-            String str2 = hic.a;
-            String[] split = str.split("=", 2);
-            if (split.length != 2) {
-                amd.f("VorbisUtil", "Failed to parse Vorbis comment: ".concat(str));
-            } else if (split[0].equals("METADATA_BLOCK_PICTURE")) {
-                try {
-                    arrayList.add(ui8.d(new d38(Base64.decode(split[1], 0))));
-                } catch (RuntimeException e2) {
-                    amd.g("VorbisUtil", "Failed to parse vorbis picture", e2);
-                }
-            } else {
-                arrayList.add(new nuc(split[0], split[1]));
-            }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        cva cvaVar;
+        if (this.b || (cvaVar = this.a) == null) {
+            return;
         }
-        if (arrayList.isEmpty()) {
-            return null;
-        }
-        return new ak7(arrayList);
+        cvaVar.b(canvas, this);
+    }
+
+    public void setState(boolean z) {
+        this.b = z;
+        invalidate();
     }
 }

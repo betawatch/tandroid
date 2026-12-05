@@ -1,18 +1,23 @@
 // default package
 
-import java.util.Calendar;
-import java.util.Locale;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public abstract class qoe {
-    public static int a(int i) {
-        if (i >= 100 || i < 0) {
-            return i;
-        }
-        if (qaf.G == null) {
-            qaf.G = new qaf((byte) 15);
-        }
-        return Integer.parseInt(String.format(Locale.US, "%s%02d", zt2.m(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class qoe extends c4 {
+    public static final Parcelable.Creator<qoe> CREATOR = new obe((byte) 18);
+    public final int a;
+
+    public qoe(int i) {
+        this.a = i;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        q6f.s(parcel, r);
     }
 }

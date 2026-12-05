@@ -10,7 +10,7 @@ import android.view.View;
 import java.util.ArrayList;
 import javax.microedition.khronos.egl.EGLContext;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class rm0 {
     public boolean a;
@@ -22,7 +22,7 @@ public final class rm0 {
     public EGLContext g;
     public final Object h;
     public int i;
-    public bhb j;
+    public oib j;
     public Object k;
     public Object l;
     public wm0 m;
@@ -110,8 +110,8 @@ public final class rm0 {
         this.o = this.n.c(bitmap, String.valueOf(i), 0, 0, z);
     }
 
-    public final void g(bhb bhbVar, Object obj) {
-        this.j = bhbVar;
+    public final void g(oib oibVar, Object obj) {
+        this.j = oibVar;
         this.k = obj;
         this.i = -14737633;
         if (obj == null || Build.VERSION.SDK_INT < 31) {

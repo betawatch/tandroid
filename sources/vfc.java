@@ -1,41 +1,53 @@
 // default package
 
-import java.util.Iterator;
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public abstract class vfc implements Iterator {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public class vfc extends URLSpan {
+    public final boolean a;
+    public final cub b;
+    public TLObject c;
+    public String d;
 
-    @Override // java.util.Iterator
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            case 5:
-                throw new UnsupportedOperationException();
-            case 6:
-                throw new UnsupportedOperationException();
-            case 7:
-                throw new UnsupportedOperationException();
-            case 8:
-                throw new UnsupportedOperationException();
-            case 9:
-                throw new UnsupportedOperationException();
-            case 10:
-                throw new UnsupportedOperationException();
-            case 11:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+    public vfc(String str, cub cubVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = false;
+        this.b = cubVar;
+    }
+
+    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
+    public void onClick(View view) {
+        String url = getURL();
+        if (!url.startsWith("@")) {
+            l11.u(view.getContext(), url);
+        } else {
+            l11.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
         }
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public void updateDrawState(TextPaint textPaint) {
+        int i = textPaint.linkColor;
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        cub cubVar = this.b;
+        if (cubVar != null) {
+            cubVar.a(textPaint);
+        }
+        textPaint.setUnderlineText(i == color && !this.a);
+    }
+
+    public vfc(String str, int i) {
+        this(str, (cub) null);
+        this.a = true;
+    }
+
+    public vfc(String str) {
+        this(str, (cub) null);
     }
 }

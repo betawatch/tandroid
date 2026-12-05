@@ -1,47 +1,42 @@
 // default package
 
-/* JADX WARN: Enum visitor error
-jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r4v1 u64, still in use, count: 1, list:
-  (r4v1 u64) from 0x0033: FILLED_NEW_ARRAY (r1v1 u64), (r0v0 u64), (r5v1 u64), (r4v1 u64) A[WRAPPED] (LINE:52) elemType: u64
-	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
-	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
-	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:99)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:98)
-	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:252)
-	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:180)
-	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
- */
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.app.DialogFragment;
+import android.content.DialogInterface;
+import android.os.Bundle;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class u64 {
-    b(1),
-    c(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(3),
-    d(2);
+public class u64 extends DialogFragment {
+    public AlertDialog a;
+    public DialogInterface.OnCancelListener b;
+    public AlertDialog c;
 
-    public static final u64[] e;
-    public final byte a;
-
-    static {
-        u64 u64Var = b;
-        u64 u64Var2 = c;
-        u64 u64Var3 = d;
-        e = new u64[]{u64Var2, u64Var, u64Var3, r4};
+    @Override // android.app.DialogFragment, android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        DialogInterface.OnCancelListener onCancelListener = this.b;
+        if (onCancelListener != null) {
+            onCancelListener.onCancel(dialogInterface);
+        }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public u64(int i) {
-        this.a = i;
-    }
-
-    public static u64 valueOf(String str) {
-        return (u64) Enum.valueOf(u64.class, str);
-    }
-
-    public static u64[] values() {
-        return (u64[]) f.clone();
+    @Override // android.app.DialogFragment
+    public final Dialog onCreateDialog(Bundle bundle) {
+        AlertDialog alertDialog = this.a;
+        if (alertDialog != null) {
+            return alertDialog;
+        }
+        setShowsDialog(false);
+        AlertDialog alertDialog2 = this.c;
+        if (alertDialog2 != null) {
+            return alertDialog2;
+        }
+        Activity activity = getActivity();
+        n4f.h(activity);
+        AlertDialog create = new AlertDialog.Builder(activity).create();
+        this.c = create;
+        return create;
     }
 }

@@ -1,152 +1,73 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class q66 extends Drawable {
-    public static final Paint k = new Paint();
-    public static TextPaint l;
-    public static TextPaint m;
-    public static TextPaint n;
-    public StaticLayout b;
-    public float c;
-    public float d;
-    public float e;
-    public final boolean g;
-    public final TextPaint h;
-    public final stb j;
-    public final RectF a = new RectF();
-    public final StringBuilder f = new StringBuilder(5);
-    public float i = 1.0f;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class q66 {
+    public final Object a;
+    public final Object b;
+    public volatile Object c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public q66(int i, stb stbVar) {
-        this.g = i;
-        this.j = stbVar;
-        if (i == 0) {
-            TextPaint textPaint = l;
-            if (textPaint == null) {
-                textPaint = new TextPaint(1);
-                l = textPaint;
+    public q66(Class cls, byte b) {
+        switch (b) {
+            case 3:
+                this.b = new sa1();
+                this.a = cls.getName();
+                break;
+            default:
+                this.b = new Object();
+                this.a = cls.getName();
+                break;
+        }
+    }
+
+    public final Logger a() {
+        Logger logger = (Logger) this.c;
+        if (logger != null) {
+            return logger;
+        }
+        synchronized (this.b) {
+            Logger logger2 = (Logger) this.c;
+            if (logger2 != null) {
+                return logger2;
             }
-            textPaint.setTextSize(pl.M(28.0f));
-            k.setColor(wtb.v0(wtb.Ai, stbVar));
-            l.setColor(wtb.v0(wtb.Bi, stbVar));
-            this.h = l;
-            return;
+            Logger logger3 = Logger.getLogger((String) this.a);
+            this.c = logger3;
+            return logger3;
         }
-        if (i == 1) {
-            TextPaint textPaint2 = m;
-            if (textPaint2 == null) {
-                textPaint2 = new TextPaint(1);
-                m = textPaint2;
+    }
+
+    public final synchronized int[] b() {
+        if (((int[]) this.c) == null) {
+            this.c = ((ot8) this.a).b(this);
+        }
+        return (int[]) this.c;
+    }
+
+    public final Logger c() {
+        Logger logger = (Logger) this.c;
+        if (logger != null) {
+            return logger;
+        }
+        synchronized (((sa1) this.b)) {
+            Logger logger2 = (Logger) this.c;
+            if (logger2 != null) {
+                return logger2;
             }
-            textPaint2.setColor(-1);
-            m.setTextSize(pl.M(13.0f));
-            m.setTypeface(Typeface.create(Typeface.DEFAULT, 1));
-            this.h = m;
-            return;
-        }
-        TextPaint textPaint3 = n;
-        if (textPaint3 == null) {
-            textPaint3 = new TextPaint(1);
-            n = textPaint3;
-        }
-        textPaint3.setColor(-1);
-        n.setTextSize(wtb.d3.getTextSize() * 0.75f);
-        n.setTypeface(Typeface.create(Typeface.DEFAULT, 1));
-        this.h = n;
-    }
-
-    public final void a(String str) {
-        StringBuilder sb = this.f;
-        sb.setLength(0);
-        if (str != null && str.length() > 0) {
-            sb.append(str.substring(0, 1));
-        }
-        if (sb.length() <= 0) {
-            this.b = null;
-            return;
-        }
-        try {
-            StaticLayout staticLayout = new StaticLayout(sb.toString().toUpperCase(), this.h, pl.M(100.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.b = staticLayout;
-            if (staticLayout.getLineCount() > 0) {
-                this.e = this.b.getLineLeft(0);
-                this.c = this.b.getLineWidth(0);
-                this.d = this.b.getLineBottom(0);
-            }
-        } catch (Exception e) {
-            ve4.g(e, true);
+            Logger logger3 = Logger.getLogger((String) this.a);
+            this.c = logger3;
+            return logger3;
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        if (bounds == null) {
-            return;
-        }
-        if (!this.g) {
-            int i = wtb.Ai;
-            stb stbVar = this.j;
-            int v0 = wtb.v0(i, stbVar);
-            Paint paint = k;
-            paint.setColor(v0);
-            this.h.setColor(wtb.v0(wtb.Bi, stbVar));
-            float f = bounds.left;
-            float f2 = bounds.top;
-            float f3 = bounds.right;
-            float f4 = bounds.bottom;
-            RectF rectF = this.a;
-            rectF.set(f, f2, f3, f4);
-            canvas.drawRoundRect(rectF, pl.M(8.0f), pl.M(8.0f), paint);
-        }
-        canvas.save();
-        float f5 = this.i;
-        if (f5 != 1.0f) {
-            canvas.scale(f5, f5, bounds.centerX(), bounds.centerY());
-        }
-        if (this.b != null) {
-            float width = bounds.width();
-            canvas.translate(dq1.z(width, this.c, 2.0f, bounds.left) - this.e, dq1.z(width, this.d, 2.0f, bounds.top));
-            this.b.draw(canvas);
-        }
-        canvas.restore();
+    public q66(String str, e59 e59Var, vu4 vu4Var, rz2 rz2Var) {
+        this.a = str;
+        this.b = new Object();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.h.setAlpha(i);
-        k.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public q66(int[] iArr, ot8 ot8Var) {
+        this.b = iArr;
+        this.a = ot8Var;
     }
 }

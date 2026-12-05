@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class i6e implements xv7 {
-    public static final i6e a = new i6e();
+import android.content.Context;
 
-    static {
-        zzb.y(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, new lid(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class i6e extends b43 {
+    public final al7 b;
+
+    public i6e(al7 al7Var) {
+        super((byte) 4);
+        this.b = al7Var;
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // b43
+    public final Object a(Object obj) {
+        nq5 nq5Var = (nq5) obj;
+        Context b = this.b.b();
+        c45.b.getClass();
+        return new gpe(nq5Var, v45.a(b) >= 204700000 ? new jwc(b, nq5Var) : new p41(b, nq5Var), iif.c());
     }
 }

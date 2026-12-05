@@ -1,66 +1,186 @@
 // default package
 
-import org.telegram.messenger.a;
+import j$.util.DesugarCollections;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vd4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ae4 b;
-    public final /* synthetic */ boolean c;
+public final class vd4 {
+    public static final /* synthetic */ int c = 0;
+    public final tua a = tua.g();
+    public boolean b;
 
-    public /* synthetic */ vd4(ae4 ae4Var, boolean z, byte b) {
-        this.a = b;
-        this.b = ae4Var;
-        this.c = z;
+    static {
+        new vd4(0);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        ae4 ae4Var = this.b;
-        switch (b) {
+    public vd4(int i) {
+        a();
+        a();
+    }
+
+    public static void b(om2 om2Var, hbd hbdVar, int i, Object obj) {
+        if (hbdVar == hbd.d) {
+            om2Var.A(i, 3);
+            ((p3) obj).b(om2Var);
+            om2Var.A(i, 4);
+        }
+        om2Var.A(i, hbdVar.b);
+        switch (hbdVar.ordinal()) {
             case 0:
-                try {
-                    ae4Var.i(0, z, false);
-                    break;
-                } catch (Exception unused) {
-                    ae4Var.h(0, false);
-                    return;
-                }
-            case 1:
-                String str = ae4Var.P0;
-                if (e21.a) {
-                    ve4.b("finished downloading file to " + ae4Var.L0 + " time = " + (System.currentTimeMillis() - ae4Var.d1) + " dc = " + ae4Var.T + " size = " + pl.j0(ae4Var.b0, false, false));
-                }
-                if (z) {
-                    int i = ae4Var.b1;
-                    if (i == 50331648) {
-                        t7b.c(ae4Var.R).g(a.f(), 3, 1);
-                    } else if (i == 33554432) {
-                        t7b.c(ae4Var.R).g(a.f(), 2, 1);
-                    } else if (i == 16777216) {
-                        t7b.c(ae4Var.R).g(a.f(), 4, 1);
-                    } else if (i == 67108864) {
-                        if (str == null || !(str.toLowerCase().endsWith("mp3") || str.toLowerCase().endsWith("m4a"))) {
-                            t7b.c(ae4Var.R).g(a.f(), 5, 1);
-                        } else {
-                            t7b.c(ae4Var.R).g(a.f(), 7, 1);
-                        }
-                    }
-                }
-                ae4Var.g0.c(ae4Var, ae4Var.L0);
+                om2Var.t(Double.doubleToRawLongBits(((Double) obj).doubleValue()));
                 break;
-            default:
-                ae4Var.Q = 0L;
-                ae4Var.c(null, true, true);
-                ae4Var.y = z;
-                if (ae4Var.j0 != 0 && !ae4Var.e && !ae4Var.j && !ae4Var.r0) {
-                    ae4Var.r();
+            case 1:
+                om2Var.r(Float.floatToRawIntBits(((Float) obj).floatValue()));
+                break;
+            case 2:
+                om2Var.E(((Long) obj).longValue());
+                break;
+            case 3:
+                om2Var.E(((Long) obj).longValue());
+                break;
+            case 4:
+                om2Var.v(((Integer) obj).intValue());
+                break;
+            case 5:
+                om2Var.t(((Long) obj).longValue());
+                break;
+            case 6:
+                om2Var.r(((Integer) obj).intValue());
+                break;
+            case 7:
+                om2Var.l(((Boolean) obj).booleanValue() ? (byte) 1 : (byte) 0);
+                break;
+            case 8:
+                if (!(obj instanceof m61)) {
+                    om2Var.z((String) obj);
+                    break;
+                } else {
+                    om2Var.p((m61) obj);
+                    break;
                 }
-                ae4Var.q(-1);
+            case 9:
+                ((p3) obj).b(om2Var);
+                break;
+            case 10:
+                p3 p3Var = (p3) obj;
+                om2Var.C(((by4) p3Var).a(null));
+                p3Var.b(om2Var);
+                break;
+            case 11:
+                if (!(obj instanceof m61)) {
+                    byte[] bArr = (byte[]) obj;
+                    int length = bArr.length;
+                    om2Var.C(length);
+                    om2Var.m(bArr, 0, length);
+                    break;
+                } else {
+                    om2Var.p((m61) obj);
+                    break;
+                }
+            case 12:
+                om2Var.C(((Integer) obj).intValue());
+                break;
+            case 13:
+                om2Var.v(((Integer) obj).intValue());
+                break;
+            case 14:
+                om2Var.r(((Integer) obj).intValue());
+                break;
+            case 15:
+                om2Var.t(((Long) obj).longValue());
+                break;
+            case 16:
+                int intValue = ((Integer) obj).intValue();
+                om2Var.C((intValue << 1) ^ (intValue >> 31));
+                break;
+            case 17:
+                long longValue = ((Long) obj).longValue();
+                om2Var.E((longValue << 1) ^ (longValue >> 63));
                 break;
         }
+    }
+
+    public final void a() {
+        if (this.b) {
+            return;
+        }
+        tua tuaVar = this.a;
+        int size = tuaVar.a.size();
+        for (int i = 0; i < size; i++) {
+            Map.Entry d = tuaVar.d(i);
+            if (d.getValue() instanceof by4) {
+                by4 by4Var = (by4) d.getValue();
+                by4Var.getClass();
+                f39 f39Var = f39.c;
+                f39Var.getClass();
+                f39Var.a(by4Var.getClass()).c(by4Var);
+                by4Var.h();
+            }
+        }
+        if (!tuaVar.c) {
+            if (tuaVar.a.size() > 0) {
+                tuaVar.d(0).getKey().getClass();
+                ucc.d();
+                return;
+            } else {
+                Iterator it = tuaVar.e().iterator();
+                if (it.hasNext()) {
+                    ((Map.Entry) it.next()).getKey().getClass();
+                    ucc.d();
+                    return;
+                }
+            }
+        }
+        if (!tuaVar.c) {
+            tuaVar.b = tuaVar.b.isEmpty() ? Collections.EMPTY_MAP : DesugarCollections.unmodifiableMap(tuaVar.b);
+            tuaVar.e = tuaVar.e.isEmpty() ? Collections.EMPTY_MAP : DesugarCollections.unmodifiableMap(tuaVar.e);
+            tuaVar.c = true;
+        }
+        this.b = true;
+    }
+
+    public final Object clone() {
+        vd4 vd4Var = new vd4();
+        tua tuaVar = this.a;
+        if (tuaVar.a.size() > 0) {
+            Map.Entry d = tuaVar.d(0);
+            if (d.getKey() != null) {
+                ucc.d();
+                return null;
+            }
+            d.getValue();
+            throw null;
+        }
+        Iterator it = tuaVar.e().iterator();
+        if (!it.hasNext()) {
+            return vd4Var;
+        }
+        Map.Entry entry = (Map.Entry) it.next();
+        if (entry.getKey() != null) {
+            ucc.d();
+            return null;
+        }
+        entry.getValue();
+        throw null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof vd4) {
+            return this.a.equals(((vd4) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public vd4() {
     }
 }

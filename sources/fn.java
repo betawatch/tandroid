@@ -3,17 +3,17 @@
 import android.graphics.Paint;
 import android.view.View;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class fn extends Paint {
-    public final stb a;
+    public final hvb a;
     public final tl b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fn(View view, stb stbVar) {
+    public fn(View view, hvb hvbVar) {
         super(3);
-        k63 k63Var = k63.h;
-        this.a = stbVar;
-        this.b = new tl(view, 320L, k63Var);
+        j63 j63Var = j63.h;
+        this.a = hvbVar;
+        this.b = new tl(view, 320L, j63Var);
     }
 }

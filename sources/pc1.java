@@ -12,7 +12,7 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class pc1 extends Drawable {
     public final Paint a;
@@ -50,8 +50,8 @@ public final class pc1 extends Drawable {
         this.d = oc1Var2;
         this.e = false;
         ts0 ts0Var = new ts0(this, (byte) 21);
-        k63 k63Var = k63.h;
-        this.f = new um(ts0Var, 350L, k63Var, 0);
+        j63 j63Var = j63.h;
+        this.f = new um(ts0Var, 350L, j63Var, 0);
         this.g = new Path();
         this.i = 21.0f;
         this.s = new float[12];
@@ -63,11 +63,11 @@ public final class pc1 extends Drawable {
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(pl.O(1.66f));
         paint.setStrokeCap(Paint.Cap.ROUND);
-        oc1Var.n(0.3f, 250L, k63Var);
+        oc1Var.n(0.3f, 250L, j63Var);
         oc1Var.x(pl.p1("fonts/num.otf"));
         oc1Var.w(pl.O(12.0f));
         oc1Var.b = 17;
-        oc1Var2.n(0.3f, 250L, k63Var);
+        oc1Var2.n(0.3f, 250L, j63Var);
         oc1Var2.x(pl.p1("fonts/num.otf"));
         oc1Var2.w(pl.O(12.0f));
         oc1Var2.b = 17;
@@ -169,7 +169,7 @@ public final class pc1 extends Drawable {
                 float O3 = pl.O(11.33f);
                 float f19 = uptimeMillis;
                 float a3 = a(f19 / 320.0f);
-                float interpolation = k63.h.getInterpolation(a3);
+                float interpolation = j63.h.getInterpolation(a3);
                 if (this.r) {
                     float f20 = a3 - 1.0f;
                     f8 = (((1.9f * f20 * f20) + (2.9f * f20 * f20 * f20) + 1.0f) * 0.45f) + 0.55f;

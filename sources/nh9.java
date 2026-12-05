@@ -1,105 +1,200 @@
 // default package
 
+import android.animation.Animator;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 import android.view.View;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nh9 implements qic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yi9 b;
+public final class nh9 extends Drawable implements Animator.AnimatorListener {
+    public final Context a;
+    public ColorFilter b;
+    public Drawable d;
+    public Drawable e;
+    public ValueAnimator f;
+    public boolean r;
+    public int c = 0;
+    public float h = 1.0f;
+    public final ArrayList n = new ArrayList();
 
-    public /* synthetic */ nh9(yi9 yi9Var, byte b) {
-        this.a = b;
-        this.b = yi9Var;
+    public nh9(Context context) {
+        this.a = context;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x0067, code lost:
-    
-        if (r14.a0().size() <= 1) goto L27;
-     */
-    @Override // qic
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Object obj) {
-        lfc lfcVar;
-        byte b = this.a;
-        yi9 yi9Var = this.b;
-        switch (b) {
-            case 0:
-                yi9Var.i0((Integer) obj);
-                break;
-            case 1:
-                boolean booleanValue = ((Boolean) obj).booleanValue();
-                pi9 pi9Var = yi9Var.e;
-                int i = pi9Var.f;
-                ArrayList arrayList = pi9Var.b;
-                HashSet hashSet = pi9Var.m;
-                ArrayList arrayList2 = pi9Var.i;
-                HashSet hashSet2 = pi9Var.l;
-                ArrayList arrayList3 = pi9Var.h;
-                HashSet hashSet3 = pi9Var.k;
-                ArrayList arrayList4 = pi9Var.g;
-                boolean z = false;
-                if (i <= 12 && !pi9Var.f()) {
-                    boolean z2 = pi9Var.s;
-                    boolean z3 = pi9Var.t;
-                    boolean z4 = pi9Var.u;
-                    pi9Var.j();
-                    boolean z5 = (pi9Var.g() && !pi9Var.s) || (pi9Var.h() && !pi9Var.t);
-                    pi9Var.s = z2;
-                    pi9Var.t = z3;
-                    pi9Var.u = z4;
-                    if (!z5) {
-                        if (arrayList.size() <= 1) {
-                            break;
-                        }
-                    }
-                }
-                yi9Var.n0(true, true);
-                h54 h54Var = yi9Var.h;
-                if (h54Var != null && (lfcVar = h54Var.g3) != null) {
-                    lfcVar.O(true);
-                    if (booleanValue) {
-                        yi9Var.h.z0(0);
-                    }
-                }
-                yi9Var.v0();
-                hi9 hi9Var = yi9Var.H;
-                if (hi9Var != null) {
-                    hi9Var.setSorting(pi9Var.q);
-                }
-                yi9Var.s0();
-                hi9 hi9Var2 = yi9Var.I;
-                if (hi9Var2 != null && (hi9Var2.getParent() instanceof View)) {
-                    ((View) yi9Var.I.getParent()).setVisibility(arrayList.size() > 1 ? 8 : 0);
-                }
-                if (yi9Var.I != null) {
-                    int size = arrayList4.size() - hashSet3.size();
-                    yi9Var.I.setValue((size <= 0 || size == arrayList4.size()) ? qf6.M0(2131749963, null) : qf6.H(',', "Gift2ResaleFilterModels", size));
-                }
-                if (yi9Var.M != null) {
-                    int size2 = arrayList3.size() - hashSet2.size();
-                    yi9Var.M.setValue((size2 <= 0 || size2 == arrayList3.size()) ? qf6.M0(2131749971, null) : qf6.H(',', "Gift2ResaleFilterBackdrops", size2));
-                }
-                if (yi9Var.N != null) {
-                    int size3 = arrayList2.size() - hashSet.size();
-                    yi9Var.N.setValue((size3 <= 0 || size3 == arrayList2.size()) ? qf6.M0(2131749959, null) : qf6.H(',', "Gift2ResaleFilterSymbols", size3));
-                }
-                if (yi9Var.h != null && yi9Var.b0()) {
-                    pi9Var.o(false);
-                }
-                if ((pi9Var.z || pi9Var.f > 0) && (!hashSet3.isEmpty() || !hashSet2.isEmpty() || !hashSet.isEmpty())) {
-                    z = true;
-                }
-                yi9Var.a.a(z, true);
-                break;
-            default:
-                yi9Var.presentFragment((e) obj);
-                break;
+    public final void a(int i, boolean z) {
+        if (this.c == i) {
+            return;
         }
+        b(this.a.getDrawable(i).mutate(), z);
+        this.c = i;
+    }
+
+    public final void b(Drawable drawable, boolean z) {
+        if (drawable == null) {
+            this.d = null;
+            this.e = null;
+            invalidateSelf();
+            return;
+        }
+        if (getBounds() == null || getBounds().isEmpty()) {
+            z = false;
+        }
+        Drawable drawable2 = this.d;
+        if (drawable == drawable2) {
+            drawable2.setColorFilter(this.b);
+            return;
+        }
+        this.c = 0;
+        this.e = drawable2;
+        this.d = drawable;
+        drawable.setColorFilter(this.b);
+        c(this.d, getBounds());
+        c(this.e, getBounds());
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.f.cancel();
+        }
+        if (!z) {
+            this.h = 1.0f;
+            this.e = null;
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.f = ofFloat;
+        ofFloat.addUpdateListener(new e49(this, (byte) 9));
+        this.f.addListener(this);
+        this.f.setDuration(150L);
+        this.f.start();
+    }
+
+    public final void c(Drawable drawable, Rect rect) {
+        int height;
+        int intrinsicHeight;
+        int width;
+        int intrinsicWidth;
+        if (drawable == null) {
+            return;
+        }
+        if (this.r) {
+            drawable.setBounds(rect);
+            return;
+        }
+        if (drawable.getIntrinsicHeight() < 0) {
+            height = rect.top;
+            intrinsicHeight = rect.bottom;
+        } else {
+            height = ((rect.height() - drawable.getIntrinsicHeight()) / 2) + rect.top;
+            intrinsicHeight = drawable.getIntrinsicHeight() + height;
+        }
+        if (drawable.getIntrinsicWidth() < 0) {
+            width = rect.left;
+            intrinsicWidth = rect.right;
+        } else {
+            width = ((rect.width() - drawable.getIntrinsicWidth()) / 2) + rect.left;
+            intrinsicWidth = drawable.getIntrinsicWidth() + width;
+        }
+        drawable.setBounds(width, height, intrinsicWidth, intrinsicHeight);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int centerX = getBounds().centerX();
+        int centerY = getBounds().centerY();
+        if (this.h == 1.0f || this.d == null) {
+            Drawable drawable = this.d;
+            if (drawable != null) {
+                drawable.setAlpha(rt7.d4);
+                this.d.draw(canvas);
+            }
+        } else {
+            canvas.save();
+            float f = this.h;
+            canvas.scale(f, f, centerX, centerY);
+            this.d.setAlpha((int) (this.h * 255.0f));
+            this.d.draw(canvas);
+            canvas.restore();
+        }
+        float f2 = this.h;
+        if (f2 == 1.0f || this.e == null) {
+            Drawable drawable2 = this.e;
+            if (drawable2 != null) {
+                drawable2.setAlpha(rt7.d4);
+                this.e.draw(canvas);
+                return;
+            }
+            return;
+        }
+        float f3 = 1.0f - f2;
+        canvas.save();
+        canvas.scale(f3, f3, centerX, centerY);
+        this.e.setAlpha((int) (f3 * 255.0f));
+        this.e.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        ArrayList arrayList = this.n;
+        if (arrayList != null) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                ((View) arrayList.get(i)).invalidate();
+            }
+        }
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        this.e = null;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        c(this.d, rect);
+        c(this.e, rect);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b = colorFilter;
+        Drawable drawable = this.d;
+        if (drawable != null) {
+            drawable.setColorFilter(colorFilter);
+        }
+        Drawable drawable2 = this.e;
+        if (drawable2 != null) {
+            drawable2.setColorFilter(colorFilter);
+        }
+        invalidateSelf();
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationRepeat(Animator animator) {
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 }

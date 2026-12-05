@@ -1,27 +1,25 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.NinePatchDrawable;
-import java.util.Arrays;
+import android.graphics.drawable.Drawable;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class g15 {
-    public NinePatchDrawable b;
-    public NinePatchDrawable d;
-    public NinePatchDrawable f;
-    public final float[] g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public final Bitmap[] a = new Bitmap[1];
-    public final Bitmap[] c = new Bitmap[1];
-    public final Bitmap[] e = new Bitmap[1];
+public final class g15 extends cm {
+    public final /* synthetic */ h15 N;
 
-    public g15() {
-        float[] fArr = new float[8];
-        this.g = fArr;
-        Arrays.fill(fArr, pl.M(11.0f));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g15(h15 h15Var, ViewGroup viewGroup, int i) {
+        super(i, viewGroup);
+        this.N = h15Var;
+    }
+
+    @Override // cm, mm
+    public final void invalidate() {
+        super.invalidate();
+        Drawable drawable = this.N;
+        if (drawable.getCallback() != null) {
+            drawable.getCallback().invalidateDrawable(drawable);
+        }
     }
 }

@@ -1,121 +1,94 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.MenuItem;
-import android.view.SubMenu;
+import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class wjb extends e67 implements SubMenu {
-    public final i67 A;
-    public final e67 z;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class wjb extends vjb {
+    public final ihb a;
+    public final TL_stories.TL_mediaAreaSuggestedReaction b;
+    public final ha9 c;
+    public final /* synthetic */ zjb d;
 
-    public wjb(Context context, e67 e67Var, i67 i67Var) {
-        super(context);
-        this.z = e67Var;
-        this.A = i67Var;
-    }
-
-    @Override // e67
-    public final boolean d(i67 i67Var) {
-        return this.z.d(i67Var);
-    }
-
-    @Override // e67
-    public final boolean e(e67 e67Var, MenuItem menuItem) {
-        return super.e(e67Var, menuItem) || this.z.e(e67Var, menuItem);
-    }
-
-    @Override // e67
-    public final boolean f(i67 i67Var) {
-        return this.z.f(i67Var);
-    }
-
-    @Override // android.view.SubMenu
-    public final MenuItem getItem() {
-        return this.A;
-    }
-
-    @Override // e67
-    public final String j() {
-        int i = this.A.a;
-        if (i == 0) {
-            return null;
+    public wjb(zjb zjbVar, TL_stories.TL_mediaAreaSuggestedReaction tL_mediaAreaSuggestedReaction) {
+        this.d = zjbVar;
+        ihb ihbVar = new ihb(null);
+        this.a = ihbVar;
+        ha9 ha9Var = new ha9(null);
+        this.c = ha9Var;
+        this.b = tL_mediaAreaSuggestedReaction;
+        if (tL_mediaAreaSuggestedReaction.flipped) {
+            ihbVar.b(true, false);
         }
-        return ep9.j(i, "android:menu:actionviewstates:");
+        if (tL_mediaAreaSuggestedReaction.dark) {
+            ihbVar.a();
+        }
+        ha9Var.i = true;
+        ha9Var.e(nb9.d(tL_mediaAreaSuggestedReaction.reaction));
     }
 
-    @Override // e67
-    public final e67 k() {
-        return this.z.k();
+    @Override // vjb
+    public final void a(Canvas canvas, float f) {
+        ha9 ha9Var = this.c;
+        em emVar = ha9Var.b;
+        ImageReceiver imageReceiver = emVar != null ? emVar.k : ha9Var.a;
+        if (imageReceiver != null && imageReceiver.D() && imageReceiver.C()) {
+            u89 y = imageReceiver.y();
+            if (y == null || !y.u()) {
+                zjb zjbVar = this.d;
+                double d = zjbVar.b;
+                double d2 = zjbVar.d;
+                TL_stories.TL_mediaAreaSuggestedReaction tL_mediaAreaSuggestedReaction = this.b;
+                TL_stories.MediaAreaCoordinates mediaAreaCoordinates = tL_mediaAreaSuggestedReaction.coordinates;
+                float f2 = (float) (((mediaAreaCoordinates.x * d2) / 100.0d) + d);
+                double d3 = zjbVar.c;
+                double d4 = zjbVar.e;
+                float f3 = (float) (((mediaAreaCoordinates.y * d4) / 100.0d) + d3);
+                float f4 = ((float) ((d2 * mediaAreaCoordinates.w) / 100.0d)) / 2.0f;
+                float f5 = ((float) ((d4 * mediaAreaCoordinates.h) / 100.0d)) / 2.0f;
+                ihb ihbVar = this.a;
+                ihbVar.setBounds((int) (f2 - f4), (int) (f3 - f5), (int) (f4 + f2), (int) (f5 + f3));
+                ihbVar.e = (int) (255.0f * f);
+                canvas.save();
+                double d5 = tL_mediaAreaSuggestedReaction.coordinates.rotation;
+                if (d5 != 0.0d) {
+                    canvas.rotate((float) d5, f2, f3);
+                }
+                Rect rect = pl.Q;
+                float height = (ihbVar.getBounds().height() * 0.61f) / 2.0f;
+                rect.set((int) (ihbVar.getBounds().centerX() - height), (int) (ihbVar.getBounds().centerY() - height), (int) (ihbVar.getBounds().centerX() + height), (int) (ihbVar.getBounds().centerY() + height));
+                ihbVar.c(1.0f);
+                ihbVar.draw(canvas);
+                ha9Var.c(rect);
+                ha9Var.h = f;
+                ha9Var.d(ihbVar.a == 1 ? -1 : -16777216);
+                ha9Var.a(canvas);
+                canvas.restore();
+            }
+        }
     }
 
-    @Override // e67
-    public final boolean m() {
-        return this.z.m();
+    @Override // vjb
+    public final void b(boolean z) {
+        this.c.b(z);
     }
 
-    @Override // e67
-    public final boolean n() {
-        return this.z.n();
-    }
-
-    @Override // e67
-    public final boolean o() {
-        return this.z.o();
-    }
-
-    @Override // e67, android.view.Menu
-    public final void setGroupDividerEnabled(boolean z) {
-        this.z.setGroupDividerEnabled(z);
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setHeaderIcon(Drawable drawable) {
-        u(0, null, 0, drawable, null);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setHeaderTitle(CharSequence charSequence) {
-        u(0, charSequence, 0, null, null);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setHeaderView(View view) {
-        u(0, null, 0, null, view);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setIcon(Drawable drawable) {
-        this.A.setIcon(drawable);
-        return this;
-    }
-
-    @Override // e67, android.view.Menu
-    public final void setQwertyMode(boolean z) {
-        this.z.setQwertyMode(z);
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setIcon(int i) {
-        this.A.setIcon(i);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setHeaderIcon(int i) {
-        u(0, null, i, null, null);
-        return this;
-    }
-
-    @Override // android.view.SubMenu
-    public final SubMenu setHeaderTitle(int i) {
-        u(i, null, 0, null, null);
-        return this;
+    @Override // vjb
+    public final void c(View view) {
+        ha9 ha9Var = this.c;
+        if (ha9Var.f == view) {
+            return;
+        }
+        if (!ha9Var.g) {
+            ha9Var.f = view;
+            return;
+        }
+        ha9Var.b(false);
+        ha9Var.f = view;
+        ha9Var.b(true);
     }
 }

@@ -1,13 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class icc {
-    public final String a;
-    public final byte[] b;
-
-    public icc(String str, byte[] bArr) {
-        this.a = str;
-        this.b = bArr;
-    }
+    public tcb a;
+    public String d;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public int e = 80;
+    public int f = -1;
 }

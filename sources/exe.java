@@ -1,37 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class exe extends kde {
-    private static final exe zzb;
-    private int zzd;
-    private boolean zze;
-    private boolean zzf;
-
-    static {
-        exe exeVar = new exe();
-        zzb = exeVar;
-        kde.k(exe.class, exeVar);
-    }
-
-    @Override // kde
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class exe {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
         }
-        if (i2 == 2) {
-            return new cme(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001", new Object[]{"zzd", "zze", "zzf"});
-        }
-        if (i2 == 3) {
-            return new exe();
-        }
-        if (i2 == 4) {
-            return new m0e(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+        return null;
     }
 }

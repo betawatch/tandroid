@@ -1,77 +1,58 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-import java.util.ArrayList;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.text.style.ImageSpan;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class k82 extends fn8 {
-    public final /* synthetic */ int G;
-    public final /* synthetic */ q30 H;
+public final class k82 implements TextWatcher {
+    public final /* synthetic */ j82 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ q30 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k82(q30 q30Var, Context context, int i, stb stbVar, int i2) {
-        super(context, i, null, stbVar);
-        this.H = q30Var;
-        this.G = i2;
+    public k82(q30 q30Var, j82 j82Var, int i) {
+        this.c = q30Var;
+        this.a = j82Var;
+        this.b = i;
     }
 
-    @Override // fn8
-    public final void h(pz pzVar, ActionMode actionMode) {
-        p82 p82Var = (p82) this.H.e;
-        if (!p82Var.J && this.G == 11 && pzVar.isFocused() && pzVar.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(R.id.copy) != null) {
-                cw1.E6(menu, ((cw1) p82Var.d.k1).h, false, true, true, true);
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        o82 o82Var = (o82) this.c.e;
+        j82 j82Var = this.a;
+        if (j82Var.getTag() != null) {
+            return;
+        }
+        int i = this.b;
+        int i2 = i == 11 ? o82Var.z0 : o82Var.y0;
+        ue9 L = o82Var.L.L(i2);
+        if (L != null && o82Var.O != null) {
+            for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
+                editable.removeSpan(imageSpan);
             }
+            ux3.l(editable, j82Var.getEditField().getPaint().getFontMetricsInt(), false);
+            o82Var.O.setDirection(1);
+            o82Var.O.setDelegate(j82Var);
+            o82Var.O.setTranslationY(L.a.getY());
+            o82Var.O.e();
         }
-    }
-
-    @Override // fn8
-    public final void j(boolean z) {
-        p82 p82Var = (p82) this.H.e;
-        k63 k63Var = p82.E1;
-        p82Var.p0(this, z);
-    }
-
-    @Override // fn8
-    public final void k(fn8 fn8Var) {
-        p82 p82Var = (p82) this.H.e;
-        k63 k63Var = p82.E1;
-        p82Var.q0(fn8Var);
-    }
-
-    @Override // fn8
-    public final void l(pz pzVar) {
-        ((p82) this.H.e).d.A0(pzVar, true);
-    }
-
-    @Override // fn8
-    public final boolean m(ArrayList arrayList) {
-        p82 p82Var = (p82) this.H.e;
-        if (arrayList.isEmpty()) {
-            return false;
+        if (i == 11) {
+            o82Var.d0 = editable;
+        } else {
+            o82Var.c0 = editable;
         }
-        pz pzVar = this.d;
-        pzVar.getText().replace(pzVar.getSelectionStart(), pzVar.getSelectionEnd(), (CharSequence) arrayList.remove(0));
-        int i = 0;
-        while (!arrayList.isEmpty() && i < p82Var.V) {
-            for (int length = p82Var.W.length - 1; length > i; length--) {
-                CharSequence[] charSequenceArr = p82Var.W;
-                charSequenceArr[length] = charSequenceArr[length - 1];
-            }
-            p82Var.W[i] = (CharSequence) arrayList.remove(0);
-            p82Var.b0++;
-            i++;
+        if (L != null) {
+            o82Var.w0(i2, L.a);
         }
-        k63 k63Var = p82.E1;
-        p82Var.B0();
-        p82Var.w0 = (p82Var.F0 + i) - 1;
-        p82Var.L.setItemAnimator(p82Var.M);
-        p82Var.K.f();
-        return true;
+        o82Var.h0();
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

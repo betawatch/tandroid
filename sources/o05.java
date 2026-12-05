@@ -1,42 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class o05 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i15 b;
-    public final /* synthetic */ qic c;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ o05(i15 i15Var, qic qicVar, byte b) {
-        this.a = b;
-        this.b = i15Var;
-        this.c = qicVar;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class o05 extends qfc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        qfc.h(new o05());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qic qicVar = this.c;
-        i15 i15Var = this.b;
-        switch (b) {
-            case 0:
-                if (qicVar != null) {
-                    qicVar.a(Boolean.FALSE);
-                }
-                i15Var.dismiss();
-                break;
-            case 1:
-                if (qicVar != null) {
-                    qicVar.a(Boolean.FALSE);
-                }
-                i15Var.dismiss();
-                break;
-            default:
-                if (qicVar != null) {
-                    qicVar.a(Boolean.FALSE);
-                }
-                i15Var.dismiss();
-                break;
-        }
+    @Override // qfc
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+        w9a w9aVar = (w9a) view;
+        w9aVar.setUser((TLRPC.User) rfcVar.H);
+        w9aVar.c(rfcVar.e, false);
+        w9aVar.setDivider(z);
+    }
+
+    @Override // qfc
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
+        w9a w9aVar = new w9a(context, false, true, hvbVar, false);
+        w9aVar.setCellBackgroundVisible(false);
+        return w9aVar;
     }
 }

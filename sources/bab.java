@@ -1,36 +1,147 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.animation.AccelerateInterpolator;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class bab extends zja {
-    public final /* synthetic */ nab Q2;
+public final class bab extends FrameLayout {
+    public bf0 a;
+    public TLRPC.Document b;
+    public Object c;
+    public long d;
+    public boolean e;
+    public float f;
+    public boolean h;
+    public rr8 n;
+    public boolean r;
+    public boolean s;
+    public hvb w;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bab(nab nabVar, Context context, String str, String str2, stb stbVar) {
-        super(context, null, str, false, str2, false, stbVar);
-        this.Q2 = nabVar;
+    static {
+        new AccelerateInterpolator(0.5f);
     }
 
-    @Override // zja, ly0
-    public final void E() {
-        super.E();
-        e eVar = this.Q2.B1;
-        if (eVar instanceof cw1) {
-            pl.X2(eVar.getParentActivity(), eVar.getClassGuid());
-            if (((cw1) eVar).a0.getVisibility() == 0) {
-                eVar.getFragmentView().requestLayout();
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        boolean drawChild = super.drawChild(canvas, view, j);
+        bf0 bf0Var = this.a;
+        if (view == bf0Var) {
+            boolean z = this.e;
+            float f = 1.0f;
+            float f2 = 0.8f;
+            if ((z && this.f != 0.8f) || (!z && this.f != 1.0f)) {
+                long currentTimeMillis = System.currentTimeMillis();
+                long j2 = currentTimeMillis - this.d;
+                this.d = currentTimeMillis;
+                if (this.e) {
+                    float f3 = this.f;
+                    if (f3 != 0.8f) {
+                        f = f3 - (j2 / 400.0f);
+                        this.f = f;
+                        if (f < 0.8f) {
+                            this.f = 0.8f;
+                            f = f2;
+                        }
+                        bf0Var.setScaleX(f);
+                        bf0Var.setScaleY(this.f);
+                        bf0Var.invalidate();
+                        invalidate();
+                    }
+                }
+                f2 = (j2 / 400.0f) + this.f;
+                this.f = f2;
+                if (f2 > 1.0f) {
+                    this.f = 1.0f;
+                    bf0Var.setScaleX(f);
+                    bf0Var.setScaleY(this.f);
+                    bf0Var.invalidate();
+                    invalidate();
+                }
+                f = f2;
+                bf0Var.setScaleX(f);
+                bf0Var.setScaleY(this.f);
+                bf0Var.invalidate();
+                invalidate();
             }
         }
+        return drawChild;
     }
 
-    @Override // zja
-    public final void G0(bm6 bm6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            pl.f3(new q49(this, bm6Var, i, (byte) 19), 100L);
+    public Object getParentObject() {
+        return this.c;
+    }
+
+    public a97 getSendAnimationData() {
+        bf0 bf0Var = this.a;
+        ImageReceiver imageReceiver = bf0Var.getImageReceiver();
+        if (!imageReceiver.E()) {
+            return null;
         }
+        a97 a97Var = new a97();
+        bf0Var.getLocationInWindow(new int[2]);
+        a97Var.a = imageReceiver.r() + r2[0];
+        a97Var.b = imageReceiver.s() + r2[1];
+        a97Var.c = imageReceiver.N0;
+        return a97Var;
+    }
+
+    public TLRPC.Document getSticker() {
+        return this.b;
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (this.b == null) {
+            return;
+        }
+        String str = null;
+        for (int i = 0; i < this.b.attributes.size(); i++) {
+            TLRPC.DocumentAttribute documentAttribute = this.b.attributes.get(i);
+            if (documentAttribute instanceof TLRPC.TL_documentAttributeSticker) {
+                String str2 = documentAttribute.alt;
+                str = (str2 == null || str2.length() <= 0) ? null : documentAttribute.alt;
+            }
+        }
+        if (str != null) {
+            StringBuilder l = a10.l(str, " ");
+            l.append(ag6.M0(2131753921, null));
+            accessibilityNodeInfo.setText(l.toString());
+        } else {
+            accessibilityNodeInfo.setText(ag6.M0(2131753921, null));
+        }
+        accessibilityNodeInfo.setEnabled(true);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + pl.M(76.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(78.0f), TLObject.FLAG_30));
+    }
+
+    public void setClearsInputField(boolean z) {
+        this.h = z;
+    }
+
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        bf0 bf0Var = this.a;
+        if ((bf0Var.getImageReceiver().f1 != 0) != z) {
+            bf0Var.getImageReceiver().f1 = z ? 1 : 0;
+            bf0Var.invalidate();
+        }
+        super.setPressed(z);
+    }
+
+    public void setScaled(boolean z) {
+        this.e = z;
+        this.d = System.currentTimeMillis();
+        invalidate();
     }
 }

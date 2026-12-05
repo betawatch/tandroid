@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class o1f implements xv7 {
-    public static final o1f a = new o1f();
-
-    static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)), 3)), 4)), 5)));
+public abstract class o1f {
+    public static float a(float f, float f2, float f3, float f4) {
+        double d = f - f3;
+        double d2 = f2 - f4;
+        return (float) Math.sqrt((d2 * d2) + (d * d));
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static float b(int i, int i2, int i3, int i4) {
+        double d = i - i3;
+        double d2 = i2 - i4;
+        return (float) Math.sqrt((d2 * d2) + (d * d));
     }
 }

@@ -1,102 +1,90 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import java.io.File;
+import java.io.IOException;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class c29 implements ajc {
-    public final /* synthetic */ byte a;
-    public boolean b = false;
-    public boolean c = false;
-    public ld4 d;
-    public final yv7 e;
+public abstract class c29 {
+    public static final jk9 a = new jk9();
+    public static final Object b = new Object();
+    public static il7 c = null;
 
-    public /* synthetic */ c29(yv7 yv7Var, byte b) {
-        this.a = b;
-        this.e = yv7Var;
+    public static long a(Context context) {
+        PackageManager packageManager = context.getApplicationContext().getPackageManager();
+        return Build.VERSION.SDK_INT >= 33 ? a29.a(packageManager, context).lastUpdateTime : packageManager.getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
     }
 
-    @Override // ajc
-    public final ajc b(String str) {
-        byte b = this.a;
-        yv7 yv7Var = this.e;
-        switch (b) {
-            case 0:
-                if (this.b) {
-                    throw new s54("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((a29) yv7Var).i(this.d, str, this.c);
-                return this;
-            case 1:
-                if (this.b) {
-                    throw new s54("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((ijd) yv7Var).c(this.d, str, this.c);
-                return this;
-            case 2:
-                if (this.b) {
-                    throw new s54("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((yjd) yv7Var).c(this.d, str, this.c);
-                return this;
-            case 3:
-                if (this.b) {
-                    throw new s54("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((ytd) yv7Var).c(this.d, str, this.c);
-                return this;
-            default:
-                if (this.b) {
-                    throw new s54("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((cwd) yv7Var).c(this.d, str, this.c);
-                return this;
-        }
+    public static il7 b() {
+        il7 il7Var = new il7((byte) 24);
+        c = il7Var;
+        a.k(il7Var);
+        return c;
     }
 
-    @Override // ajc
-    public final ajc c(boolean z) {
-        byte b = this.a;
-        yv7 yv7Var = this.e;
-        switch (b) {
-            case 0:
-                if (this.b) {
-                    throw new s54("Cannot encode a second value in the ValueEncoderContext");
+    public static void c(Context context, boolean z) {
+        b29 a2;
+        int i;
+        if (z || c == null) {
+            synchronized (b) {
+                if (!z) {
+                    if (c != null) {
+                        return;
+                    }
                 }
-                this.b = true;
-                ((a29) yv7Var).c(this.d, z ? 1 : 0, this.c);
-                return this;
-            case 1:
-                if (this.b) {
-                    throw new s54("Cannot encode a second value in the ValueEncoderContext");
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 < 28 || i2 == 30) {
+                    b();
+                    return;
                 }
-                this.b = true;
-                ((ijd) yv7Var).h(this.d, z ? 1 : 0, this.c);
-                return this;
-            case 2:
-                if (this.b) {
-                    throw new s54("Cannot encode a second value in the ValueEncoderContext");
+                File file = new File(new File("/data/misc/profiles/ref/", context.getPackageName()), "primary.prof");
+                long length = file.length();
+                int i3 = 0;
+                boolean z2 = file.exists() && length > 0;
+                File file2 = new File(new File("/data/misc/profiles/cur/0/", context.getPackageName()), "primary.prof");
+                long length2 = file2.length();
+                boolean z3 = file2.exists() && length2 > 0;
+                try {
+                    long a3 = a(context);
+                    File file3 = new File(context.getFilesDir(), "profileInstalled");
+                    if (file3.exists()) {
+                        try {
+                            a2 = b29.a(file3);
+                        } catch (IOException unused) {
+                            b();
+                            return;
+                        }
+                    } else {
+                        a2 = null;
+                    }
+                    if (a2 != null && a2.c == a3 && (i = a2.b) != 2) {
+                        i3 = i;
+                    } else if (z2) {
+                        i3 = 1;
+                    } else if (z3) {
+                        i3 = 2;
+                    }
+                    if (z && z3 && i3 != 1) {
+                        i3 = 2;
+                    }
+                    if (a2 != null && a2.b == 2 && i3 == 1 && length < a2.d) {
+                        i3 = 3;
+                    }
+                    b29 b29Var = new b29(1, i3, a3, length2);
+                    if (a2 == null || !a2.equals(b29Var)) {
+                        try {
+                            b29Var.b(file3);
+                        } catch (IOException unused2) {
+                        }
+                    }
+                    b();
+                } catch (PackageManager.NameNotFoundException unused3) {
+                    b();
                 }
-                this.b = true;
-                ((yjd) yv7Var).h(this.d, z ? 1 : 0, this.c);
-                return this;
-            case 3:
-                if (this.b) {
-                    throw new s54("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((ytd) yv7Var).h(this.d, z ? 1 : 0, this.c);
-                return this;
-            default:
-                if (this.b) {
-                    throw new s54("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((cwd) yv7Var).h(this.d, z ? 1 : 0, this.c);
-                return this;
+            }
         }
     }
 }

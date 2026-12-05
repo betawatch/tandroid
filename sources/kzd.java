@@ -1,21 +1,19 @@
 // default package
 
-import android.util.Base64;
+import android.view.View;
+import android.view.ViewParent;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class kzd {
-    public static byte[] a(String str) {
-        if (str == null) {
-            return null;
+    public static void a(EditorInfo editorInfo, InputConnection inputConnection, TextView textView) {
+        if (inputConnection == null || editorInfo.hintText != null) {
+            return;
         }
-        return Base64.decode(str, 11);
-    }
-
-    public static String b(byte[] bArr) {
-        if (bArr == null) {
-            return null;
+        for (ViewParent parent = textView.getParent(); parent instanceof View; parent = parent.getParent()) {
         }
-        return Base64.encodeToString(bArr, 11);
     }
 }

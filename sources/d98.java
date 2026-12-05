@@ -1,317 +1,168 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class d98 extends View implements ptb {
-    public final stb a;
-    public final Paint b;
-    public final byte c;
-    public final int d;
-    public boolean e;
-    public c98[] f;
-    public final int[] h;
-    public final Paint n;
-    public boolean r;
-    public int s;
-    public qic w;
-    public c98 x;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class d98 implements TextWatcher {
+    public final String[] a = {"34", "37"};
+    public final String[] b = {"300", "301", "302", "303", "304", "305", "309", "36", "38", "39"};
+    public final String[] c = {"2221", "2222", "2223", "2224", "2225", "2226", "2227", "2228", "2229", "2200", "2201", "2202", "2203", "2204", "8600", "9860", "223", "224", "225", "226", "227", "228", "229", "23", "24", "25", "26", "270", "271", "2720", "50", "51", "52", "53", "54", "55", "4", "60", "62", "64", "65", "35"};
+    public int d = -1;
+    public int e;
+    public final /* synthetic */ p f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public d98(int i, int i2, stb stbVar, Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        this.h = new int[]{5, 3, 1, 0, 2, 4, 6, -1};
-        this.n = new Paint(1);
-        this.r = true;
-        this.s = 0;
-        this.c = i;
-        this.d = i2;
-        this.a = stbVar;
+    public d98(p pVar) {
+        this.f = pVar;
     }
 
-    public final void a(int i, boolean z) {
-        this.s = i;
-        if (this.f == null) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        int i;
+        boolean z;
+        int i2;
+        int i3;
+        String[] strArr;
+        int i4;
+        String str;
+        p pVar = this.f;
+        if (pVar.p0) {
             return;
         }
-        int i2 = 0;
-        while (true) {
-            c98[] c98VarArr = this.f;
-            if (i2 >= c98VarArr.length) {
-                return;
-            }
-            c98 c98Var = c98VarArr[i2];
-            boolean z2 = c98Var.o == i;
-            c98Var.m = z2;
-            if (!z) {
-                c98Var.n.f(z2, true);
-            }
-            c98Var.r.invalidate();
-            i2++;
+        int i5 = 0;
+        EditTextBoldCursor editTextBoldCursor = pVar.f[0];
+        int selectionStart = editTextBoldCursor.getSelectionStart();
+        String obj = editTextBoldCursor.getText().toString();
+        int i6 = 3;
+        int i7 = 1;
+        if (this.d == 3) {
+            obj = obj.substring(0, this.e).concat(obj.substring(this.e + 1));
+            selectionStart--;
         }
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.f != null) {
-            int i = 0;
+        StringBuilder sb = new StringBuilder(obj.length());
+        int i8 = 0;
+        while (i8 < obj.length()) {
+            int i9 = i8 + 1;
+            String substring = obj.substring(i8, i9);
+            if ("0123456789".contains(substring)) {
+                sb.append(substring);
+            }
+            i8 = i9;
+        }
+        pVar.p0 = true;
+        String str2 = null;
+        int i10 = 100;
+        if (sb.length() > 0) {
+            String sb2 = sb.toString();
+            int i11 = 0;
             while (true) {
-                c98[] c98VarArr = this.f;
-                if (i >= c98VarArr.length) {
+                if (i11 >= i6) {
+                    i = i7;
                     break;
                 }
-                c98VarArr[i].a(canvas);
-                i++;
-            }
-        }
-        if (this.r) {
-            int v0 = wtb.v0(wtb.d7, this.a);
-            Paint paint = this.n;
-            paint.setColor(v0);
-            canvas.drawRect(pl.M(21.0f), getMeasuredHeight() - 1, getMeasuredWidth() - pl.M(21.0f), getMeasuredHeight(), paint);
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:13:0x002e  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0045  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        c98 c98Var;
-        c98 c98Var2;
-        qic qicVar;
-        qic qicVar2;
-        if (this.f != null) {
-            int i = 0;
-            while (true) {
-                c98[] c98VarArr = this.f;
-                if (i >= c98VarArr.length) {
-                    break;
+                if (i11 == 0) {
+                    strArr = this.c;
+                    i4 = 16;
+                    str = "xxxx xxxx xxxx xxxx";
+                } else if (i11 != i7) {
+                    strArr = this.b;
+                    i4 = 14;
+                    str = "xxxx xxxx xxxx xx";
+                } else {
+                    strArr = this.a;
+                    i4 = 15;
+                    str = "xxxx xxxx xxxx xxx";
                 }
-                if (c98VarArr[i].q.contains(motionEvent.getX(), motionEvent.getY())) {
-                    c98Var = this.f[i];
-                    break;
-                }
-                i++;
-            }
-            if (motionEvent.getAction() != 0) {
-                this.x = c98Var;
-                if (c98Var != null) {
-                    c98Var.l.c(true);
-                }
-                if (getParent() != null) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                    return true;
-                }
-            } else if (motionEvent.getAction() == 2) {
-                c98 c98Var3 = this.x;
-                if (c98Var3 != c98Var) {
-                    if (c98Var3 != null) {
-                        c98Var3.l.c(false);
-                    }
-                    if (c98Var != null) {
-                        c98Var.l.c(true);
-                    }
-                    if (this.x != null && c98Var != null && (qicVar2 = this.w) != null) {
-                        qicVar2.a(Integer.valueOf(c98Var.o));
-                    }
-                    this.x = c98Var;
-                    return true;
-                }
-            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                if (motionEvent.getAction() == 1 && (c98Var2 = this.x) != null && (qicVar = this.w) != null) {
-                    qicVar.a(Integer.valueOf(c98Var2.o));
-                }
-                if (this.f != null) {
-                    int i2 = 0;
-                    while (true) {
-                        c98[] c98VarArr2 = this.f;
-                        if (i2 >= c98VarArr2.length) {
+                i = i7;
+                for (int i12 = i5; i12 < strArr.length; i12++) {
+                    String str3 = strArr[i12];
+                    if (sb2.length() <= str3.length()) {
+                        if (str3.startsWith(sb2)) {
+                            i10 = i4;
+                            str2 = str;
                             break;
                         }
-                        c98VarArr2[i2].l.c(false);
-                        i2++;
-                    }
-                }
-                this.x = null;
-                return true;
-            }
-            return true;
-        }
-        c98Var = null;
-        if (motionEvent.getAction() != 0) {
-        }
-        return true;
-    }
-
-    public int getColorId() {
-        return this.s;
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int size = View.MeasureSpec.getSize(i);
-        ah7 s1 = ah7.s1(this.d);
-        byte b = this.c;
-        rg7 rg7Var = b == 1 ? s1.H3 : s1.I3;
-        int size2 = rg7Var == null ? 0 : rg7Var.c.size();
-        int i4 = 8;
-        byte b2 = 2;
-        if (b == 2) {
-            size2 = 8;
-        }
-        if (b != 2 && b == 1) {
-            i4 = 7;
-        }
-        float f = size;
-        float f2 = i4;
-        float f3 = i4 + 1;
-        float min = Math.min(pl.M(54.0f), f / ((f3 * 0.28947f) + f2));
-        float min2 = Math.min(0.28947f * min, pl.M(8.0f));
-        float min3 = Math.min(0.31578946f * min, pl.M(11.33f));
-        boolean z = true;
-        setMeasuredDimension(size, (int) (((r15 + 1) * min3) + ((size2 / i4) * min)));
-        c98[] c98VarArr = this.f;
-        if (c98VarArr == null || c98VarArr.length != size2) {
-            this.f = new c98[size2];
-            int i5 = 0;
-            while (i5 < size2) {
-                this.f[i5] = new c98(this);
-                if (b == b2) {
-                    c98 c98Var = this.f[i5];
-                    int i6 = this.h[i5];
-                    c98Var.o = i6;
-                    c98Var.h = i6 < 0;
-                    if (i6 < 0) {
-                        i3 = wtb.c8;
                     } else {
-                        int[] iArr = wtb.r8;
-                        i3 = iArr[i6 % iArr.length];
-                    }
-                    int v0 = wtb.v0(i3, this.a);
-                    c98Var.g = false;
-                    c98Var.f = false;
-                    c98Var.a.setColor(v0);
-                } else if (rg7Var != null) {
-                    ArrayList arrayList = rg7Var.c;
-                    if (i5 >= 0 && i5 < arrayList.size()) {
-                        this.f[i5].o = ((qg7) arrayList.get(i5)).c;
-                        this.f[i5].b((qg7) arrayList.get(i5));
+                        if (sb2.startsWith(str3)) {
+                            i10 = i4;
+                            str2 = str;
+                            break;
+                        }
                     }
                 }
-                i5++;
-                b2 = 2;
+                if (str2 != null) {
+                    break;
+                }
+                i11++;
+                i7 = i;
+                i5 = 0;
+                i6 = 3;
             }
+            if (sb.length() > i10) {
+                sb.setLength(i10);
+            }
+        } else {
+            i = 1;
         }
-        float f4 = ((f - ((f3 * min2) + (f2 * min))) / 2.0f) + min2;
-        if (this.f != null) {
-            int i7 = 0;
-            float f5 = f4;
-            float f6 = min3;
-            while (i7 < this.f.length) {
-                RectF rectF = pl.P;
-                rectF.set(f5, f6, f5 + min, f6 + min);
-                this.f[i7].p.set(rectF);
-                rectF.inset((-min2) / 2.0f, (-min3) / 2.0f);
-                this.f[i7].q.set(rectF);
-                c98 c98Var2 = this.f[i7];
-                boolean z2 = c98Var2.o == this.s ? z : false;
-                c98Var2.m = z2;
-                boolean z3 = z;
-                c98Var2.n.f(z2, z3);
-                c98Var2.r.invalidate();
-                if (i7 % i4 == i4 - 1) {
-                    f6 += min + min3;
-                    f5 = f4;
+        if (str2 != null) {
+            if (sb.length() == i10) {
+                pVar.f[i].requestFocus();
+            }
+            jwb.X(editTextBoldCursor, lvb.G6, pVar.Z0);
+            int i13 = 0;
+            while (true) {
+                if (i13 >= sb.length()) {
+                    break;
+                }
+                if (i13 < str2.length()) {
+                    if (str2.charAt(i13) == ' ') {
+                        sb.insert(i13, ' ');
+                        i13++;
+                        if (selectionStart == i13 && (i3 = this.d) != 2 && i3 != 3) {
+                            selectionStart++;
+                        }
+                    }
+                    i13++;
                 } else {
-                    f5 = min + min2 + f5;
+                    sb.insert(i13, ' ');
+                    if (selectionStart == i13 + 1 && (i2 = this.d) != 2 && i2 != 3) {
+                        selectionStart++;
+                    }
                 }
-                i7++;
-                z = z3;
             }
         }
+        if (sb.toString().equals(editable.toString())) {
+            z = false;
+        } else {
+            z = false;
+            editable.replace(0, editable.length(), sb);
+        }
+        if (selectionStart >= 0) {
+            editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
+        }
+        pVar.p0 = z;
     }
 
-    public void setCloseAsLock(boolean z) {
-        this.e = z;
-    }
-
-    public void setDivider(boolean z) {
-        this.r = z;
-        invalidate();
-    }
-
-    public void setOnColorClick(qic qicVar) {
-        this.w = qicVar;
-    }
-
-    @Override // ptb
-    public final void updateColors() {
-        int i;
-        if (this.f == null) {
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        if (i2 == 0 && i3 == 1) {
+            this.d = 1;
             return;
         }
-        ah7 s1 = ah7.s1(this.d);
-        byte b = this.c;
-        rg7 rg7Var = b == 1 ? s1.H3 : s1.I3;
-        int i2 = 0;
-        while (true) {
-            c98[] c98VarArr = this.f;
-            if (i2 >= c98VarArr.length) {
-                invalidate();
-                return;
-            }
-            stb stbVar = this.a;
-            int[] iArr = this.h;
-            if (b == 2) {
-                c98 c98Var = c98VarArr[i2];
-                int i3 = iArr[i2];
-                c98Var.o = i3;
-                c98Var.h = i3 < 0;
-                if (i3 < 0) {
-                    i = wtb.c8;
-                } else {
-                    int[] iArr2 = wtb.r8;
-                    i = iArr2[i3 % iArr2.length];
-                }
-                int v0 = wtb.v0(i, stbVar);
-                c98Var.g = false;
-                c98Var.f = false;
-                c98Var.a.setColor(v0);
-            } else if (i2 < 7 && b == 1) {
-                c98 c98Var2 = c98VarArr[i2];
-                int i4 = iArr[i2];
-                c98Var2.o = i4;
-                int v02 = wtb.v0(wtb.r8[i4], stbVar);
-                c98Var2.g = false;
-                c98Var2.f = false;
-                c98Var2.a.setColor(v02);
-            } else if (rg7Var != null) {
-                ArrayList arrayList = rg7Var.c;
-                if (i2 >= 0 && i2 < arrayList.size()) {
-                    this.f[i2].o = ((qg7) arrayList.get(i2)).c;
-                    this.f[i2].b((qg7) arrayList.get(i2));
-                }
-            }
-            i2++;
+        if (i2 != 1 || i3 != 0) {
+            this.d = -1;
+        } else if (charSequence.charAt(i) != ' ' || i <= 0) {
+            this.d = 2;
+        } else {
+            this.d = 3;
+            this.e = i - 1;
         }
     }
 
-    @Override // ptb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

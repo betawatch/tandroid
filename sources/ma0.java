@@ -2,34 +2,34 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ma0 extends y33 {
+public final class ma0 extends x33 {
     public final Context a;
-    public final fl2 b;
-    public final fl2 c;
+    public final el2 b;
+    public final el2 c;
     public final String d;
 
-    public ma0(Context context, fl2 fl2Var, fl2 fl2Var2, String str) {
+    public ma0(Context context, el2 el2Var, el2 el2Var2, String str) {
         if (context == null) {
-            h7d.j("Null applicationContext");
+            b8d.i("Null applicationContext");
             throw null;
         }
         this.a = context;
-        if (fl2Var == null) {
-            h7d.j("Null wallClock");
+        if (el2Var == null) {
+            b8d.i("Null wallClock");
             throw null;
         }
-        this.b = fl2Var;
-        if (fl2Var2 == null) {
-            h7d.j("Null monotonicClock");
+        this.b = el2Var;
+        if (el2Var2 == null) {
+            b8d.i("Null monotonicClock");
             throw null;
         }
-        this.c = fl2Var2;
+        this.c = el2Var2;
         if (str != null) {
             this.d = str;
         } else {
-            h7d.j("Null backendName");
+            b8d.i("Null backendName");
             throw null;
         }
     }
@@ -38,8 +38,8 @@ public final class ma0 extends y33 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof y33) {
-            ma0 ma0Var = (ma0) ((y33) obj);
+        if (obj instanceof x33) {
+            ma0 ma0Var = (ma0) ((x33) obj);
             if (this.a.equals(ma0Var.a) && this.b.equals(ma0Var.b) && this.c.equals(ma0Var.c) && this.d.equals(ma0Var.d)) {
                 return true;
             }

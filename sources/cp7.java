@@ -1,241 +1,384 @@
 // default package
 
-import android.util.Log;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
+import android.content.Context;
+import android.os.Build;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipFile;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class cp7 {
-    public ViewParent a;
-    public ViewParent b;
-    public final ViewGroup c;
-    public boolean d;
-    public int[] e;
+public abstract class cp7 {
+    public static volatile boolean a = false;
+    public static final StringBuilder b = new StringBuilder();
+    public static final int[] c = {2002, 2000, 1920, 1601, 1600, 1001, 1000, 960, 800, 800, 480, 400, 400, 2048};
 
-    public cp7(ViewGroup viewGroup) {
-        this.c = viewGroup;
+    public static String a() {
+        String str = "mips";
+        String str2 = "armeabi";
+        try {
+            String str3 = Build.CPU_ABI;
+            if (str3.equalsIgnoreCase("x86_64")) {
+                str = "x86_64";
+            } else if (str3.equalsIgnoreCase("arm64-v8a")) {
+                str = "arm64-v8a";
+            } else if (str3.equalsIgnoreCase("armeabi-v7a")) {
+                str = "armeabi-v7a";
+            } else {
+                if (!str3.equalsIgnoreCase("armeabi")) {
+                    if (str3.equalsIgnoreCase("x86")) {
+                        str = "x86";
+                    } else if (!str3.equalsIgnoreCase("mips")) {
+                        if (e21.a) {
+                            ef4.d("Unsupported arch: ".concat(str3));
+                        }
+                    }
+                }
+                str = "armeabi";
+            }
+            str2 = str;
+        } catch (Exception e) {
+            ef4.g(e, true);
+        }
+        String property = System.getProperty("os.arch");
+        return (property == null || !property.contains("686")) ? str2 : "x86";
     }
 
-    public final boolean a(float f, float f2, boolean z) {
-        ViewParent e;
-        if (this.d && (e = e(0)) != null) {
+    public static void b(int i, l48 l48Var) {
+        l48Var.K(7);
+        byte[] bArr = l48Var.a;
+        bArr[0] = -84;
+        bArr[1] = 64;
+        bArr[2] = -1;
+        bArr[3] = -1;
+        bArr[4] = (byte) ((i >> 16) & rt7.d4);
+        bArr[5] = (byte) ((i >> 8) & rt7.d4);
+        bArr[6] = (byte) (i & rt7.d4);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:31:0x007d A[Catch: all -> 0x0098, TryCatch #1 {all -> 0x0098, blocks: (B:11:0x0010, B:13:0x001b, B:27:0x0023, B:36:0x0054, B:38:0x0058, B:39:0x005d, B:29:0x0079, B:31:0x007d, B:32:0x0090, B:43:0x0069), top: B:10:0x0010, outer: #2, inners: #0, #3 }] */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x0097 A[RETURN] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static synchronized void c(Context context) {
+        StringBuilder sb = b;
+        synchronized (cp7.class) {
+            if (a) {
+                return;
+            }
             try {
-                return e.onNestedFling(this.c, f, f2, z);
-            } catch (AbstractMethodError e2) {
-                Log.e("ViewParentCompat", "ViewParent " + e + " does not implement interface method onNestedFling", e2);
-            }
-        }
-        return false;
-    }
-
-    public final boolean b(float f, float f2) {
-        ViewParent e;
-        if (this.d && (e = e(0)) != null) {
-            try {
-                return e.onNestedPreFling(this.c, f, f2);
-            } catch (AbstractMethodError e2) {
-                Log.e("ViewParentCompat", "ViewParent " + e + " does not implement interface method onNestedPreFling", e2);
-            }
-        }
-        return false;
-    }
-
-    public final boolean c(int i, int i2, int i3, int[] iArr, int[] iArr2) {
-        ViewParent e;
-        int i4;
-        int i5;
-        int[] iArr3;
-        if (!this.d || (e = e(i3)) == null) {
-            return false;
-        }
-        if (i == 0 && i2 == 0) {
-            if (iArr2 == null) {
-                return false;
-            }
-            iArr2[0] = 0;
-            iArr2[1] = 0;
-            return false;
-        }
-        ViewGroup viewGroup = this.c;
-        if (iArr2 != null) {
-            viewGroup.getLocationInWindow(iArr2);
-            i4 = iArr2[0];
-            i5 = iArr2[1];
-        } else {
-            i4 = 0;
-            i5 = 0;
-        }
-        if (iArr == null) {
-            int[] iArr4 = this.e;
-            if (iArr4 == null) {
-                iArr4 = new int[2];
-                this.e = iArr4;
-            }
-            iArr3 = iArr4;
-        } else {
-            iArr3 = iArr;
-        }
-        iArr3[0] = 0;
-        iArr3[1] = 0;
-        if (e instanceof dp7) {
-            ((dp7) e).r(viewGroup, i, i2, iArr3, i3);
-            viewGroup = viewGroup;
-        } else if (i3 == 0) {
-            try {
-                e.onNestedPreScroll(viewGroup, i, i2, iArr3);
-            } catch (AbstractMethodError e2) {
-                Log.e("ViewParentCompat", "ViewParent " + e + " does not implement interface method onNestedPreScroll", e2);
-            }
-        }
-        if (iArr2 != null) {
-            viewGroup.getLocationInWindow(iArr2);
-            iArr2[0] = iArr2[0] - i4;
-            iArr2[1] = iArr2[1] - i5;
-        }
-        return (iArr3[0] == 0 && iArr3[1] == 0) ? false : true;
-    }
-
-    public final boolean d(int i, int i2, int i3, int i4, int[] iArr, int i5, int[] iArr2) {
-        ViewParent e;
-        int i6;
-        int i7;
-        int[] iArr3;
-        if (this.d && (e = e(i5)) != null) {
-            if (i != 0 || i2 != 0 || i3 != 0 || i4 != 0) {
-                ViewGroup viewGroup = this.c;
-                if (iArr != null) {
-                    viewGroup.getLocationInWindow(iArr);
-                    i6 = iArr[0];
-                    i7 = iArr[1];
-                } else {
-                    i6 = 0;
-                    i7 = 0;
-                }
-                if (iArr2 == null) {
-                    int[] iArr4 = this.e;
-                    if (iArr4 == null) {
-                        iArr4 = new int[2];
-                        this.e = iArr4;
-                    }
-                    iArr4[0] = 0;
-                    iArr4[1] = 0;
-                    iArr3 = iArr4;
-                } else {
-                    iArr3 = iArr2;
-                }
-                if (e instanceof ep7) {
-                    ((ep7) e).l(viewGroup, i, i2, i3, i4, i5, iArr3);
-                } else {
-                    iArr3[0] = iArr3[0] + i3;
-                    iArr3[1] = iArr3[1] + i4;
-                    if (e instanceof dp7) {
-                        ((dp7) e).m(viewGroup, i, i2, i3, i4, i5);
-                    } else if (i5 == 0) {
-                        try {
-                            e.onNestedScroll(viewGroup, i, i2, i3, i4);
-                        } catch (AbstractMethodError e2) {
-                            Log.e("ViewParentCompat", "ViewParent " + e + " does not implement interface method onNestedScroll", e2);
-                        }
-                    }
-                }
-                if (iArr != null) {
-                    viewGroup.getLocationInWindow(iArr);
-                    iArr[0] = iArr[0] - i6;
-                    iArr[1] = iArr[1] - i7;
-                }
-                return true;
-            }
-            if (iArr != null) {
-                iArr[0] = 0;
-                iArr[1] = 0;
-                return false;
-            }
-        }
-        return false;
-    }
-
-    public final ViewParent e(int i) {
-        if (i == 0) {
-            return this.a;
-        }
-        if (i != 1) {
-            return null;
-        }
-        return this.b;
-    }
-
-    public final boolean f(int i) {
-        return e(i) != null;
-    }
-
-    public final boolean g(int i, int i2) {
-        boolean onStartNestedScroll;
-        if (!f(i2)) {
-            if (this.d) {
-                View view = this.c;
-                View view2 = view;
-                for (ViewParent parent = view.getParent(); parent != null; parent = parent.getParent()) {
-                    boolean z = parent instanceof dp7;
-                    if (z) {
-                        onStartNestedScroll = ((dp7) parent).n(view2, view, i, i2);
-                    } else {
-                        if (i2 == 0) {
-                            try {
-                                onStartNestedScroll = parent.onStartNestedScroll(view2, view, i);
-                            } catch (AbstractMethodError e) {
-                                Log.e("ViewParentCompat", "ViewParent " + parent + " does not implement interface method onStartNestedScroll", e);
-                            }
-                        }
-                        onStartNestedScroll = false;
-                    }
-                    if (onStartNestedScroll) {
-                        if (i2 == 0) {
-                            this.a = parent;
-                        } else if (i2 == 1) {
-                            this.b = parent;
-                        }
-                        if (z) {
-                            ((dp7) parent).q(view2, view, i, i2);
-                        } else if (i2 == 0) {
-                            try {
-                                parent.onNestedScrollAccepted(view2, view, i);
-                            } catch (AbstractMethodError e2) {
-                                Log.e("ViewParentCompat", "ViewParent " + parent + " does not implement interface method onNestedScrollAccepted", e2);
-                            }
-                        }
-                    } else {
-                        if (parent instanceof View) {
-                            view2 = parent;
-                        }
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final void h(int i) {
-        ViewParent e = e(i);
-        if (e != null) {
-            boolean z = e instanceof dp7;
-            ViewGroup viewGroup = this.c;
-            if (z) {
-                ((dp7) e).k(i, viewGroup);
-            } else if (i == 0) {
                 try {
-                    e.onStopNestedScroll(viewGroup);
-                } catch (AbstractMethodError e2) {
-                    Log.e("ViewParentCompat", "ViewParent " + e + " does not implement interface method onStopNestedScroll", e2);
+                    System.loadLibrary("tmessages.49");
+                    a = true;
+                    if (e21.a) {
+                        ef4.b("loaded normal lib");
+                    }
+                } catch (Error e) {
+                    ef4.g(e, true);
+                    StringBuilder sb2 = b;
+                    sb2.append("128: ");
+                    sb2.append(e);
+                    sb2.append("\n");
+                    String a2 = a();
+                    File file = new File(context.getFilesDir(), "lib");
+                    file.mkdirs();
+                    File file2 = new File(file, "libtmessages.49loc.so");
+                    if (file2.exists()) {
+                        try {
+                            if (e21.a) {
+                                ef4.b("Load local lib");
+                            }
+                            System.load(file2.getAbsolutePath());
+                            a = true;
+                            return;
+                        } catch (Error e2) {
+                            StringBuilder sb3 = b;
+                            sb3.append(e2);
+                            sb3.append("\n");
+                            ef4.g(e2, true);
+                            file2.delete();
+                            if (e21.a) {
+                                ef4.d("Library not found, arch = ".concat(a2));
+                                sb.append("Library not found, arch = ".concat(a2));
+                                sb.append("\n");
+                            }
+                            if (d(context, file, file2, a2)) {
+                                return;
+                            }
+                            System.loadLibrary("tmessages.49");
+                            a = true;
+                        }
+                    }
+                    if (e21.a) {
+                    }
+                    if (d(context, file, file2, a2)) {
+                    }
+                    try {
+                        System.loadLibrary("tmessages.49");
+                        a = true;
+                    } catch (Error e3) {
+                        ef4.g(e3, true);
+                        StringBuilder sb4 = b;
+                        sb4.append("184: ");
+                        sb4.append(e3);
+                        sb4.append("\n");
+                    }
                 }
-            }
-            if (i == 0) {
-                this.a = null;
-            } else if (i == 1) {
-                this.b = null;
+            } catch (Throwable th) {
+                th.printStackTrace();
+                StringBuilder sb5 = b;
+                sb5.append("176: ");
+                sb5.append(th);
+                sb5.append("\n");
+                System.loadLibrary("tmessages.49");
+                a = true;
             }
         }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x00d3 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:66:? A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:67:0x00c9 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Type inference failed for: r3v2 */
+    /* JADX WARN: Type inference failed for: r3v4, types: [java.util.zip.ZipFile] */
+    /* JADX WARN: Type inference failed for: r3v7, types: [int] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static boolean d(Context context, File file, File file2, String str) {
+        ?? r3;
+        ZipFile zipFile;
+        try {
+            for (File file3 : file.listFiles()) {
+                file3.delete();
+            }
+        } catch (Exception e) {
+            ef4.g(e, true);
+        }
+        InputStream inputStream = null;
+        try {
+            try {
+                zipFile = new ZipFile(context.getApplicationInfo().sourceDir);
+                try {
+                    ZipEntry entry = zipFile.getEntry("lib/" + str + "/libtmessages.49.so");
+                    if (entry == null) {
+                        throw new Exception("Unable to find file in apk:lib/" + str + "/tmessages.49");
+                    }
+                    InputStream inputStream2 = zipFile.getInputStream(entry);
+                    FileOutputStream fileOutputStream = new FileOutputStream(file2);
+                    byte[] bArr = new byte[TLObject.FLAG_12];
+                    while (true) {
+                        int read = inputStream2.read(bArr);
+                        if (read <= 0) {
+                            break;
+                        }
+                        Thread.yield();
+                        fileOutputStream.write(bArr, 0, read);
+                    }
+                    fileOutputStream.close();
+                    file2.setReadable(true, false);
+                    file2.setExecutable(true, false);
+                    file2.setWritable(true);
+                    try {
+                        System.load(file2.getAbsolutePath());
+                        a = true;
+                    } catch (Error e2) {
+                        ef4.g(e2, true);
+                    }
+                    try {
+                        inputStream2.close();
+                    } catch (Exception e3) {
+                        ef4.g(e3, true);
+                    }
+                    try {
+                        zipFile.close();
+                    } catch (Exception e4) {
+                        ef4.g(e4, true);
+                    }
+                    return true;
+                } catch (Exception e5) {
+                    e = e5;
+                    ef4.g(e, true);
+                    if (0 != 0) {
+                        try {
+                            inputStream.close();
+                        } catch (Exception e6) {
+                            ef4.g(e6, true);
+                        }
+                    }
+                    if (zipFile != null) {
+                        try {
+                            zipFile.close();
+                        } catch (Exception e7) {
+                            ef4.g(e7, true);
+                        }
+                    }
+                    return false;
+                }
+            } catch (Throwable th) {
+                th = th;
+                if (0 != 0) {
+                    try {
+                        inputStream.close();
+                    } catch (Exception e8) {
+                        ef4.g(e8, true);
+                    }
+                }
+                if (r3 != 0) {
+                    throw th;
+                }
+                try {
+                    r3.close();
+                    throw th;
+                } catch (Exception e9) {
+                    ef4.g(e9, true);
+                    throw th;
+                }
+            }
+        } catch (Exception e10) {
+            e = e10;
+            zipFile = null;
+        } catch (Throwable th2) {
+            th = th2;
+            r3 = 0;
+            if (0 != 0) {
+            }
+            if (r3 != 0) {
+            }
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:40:0x0080, code lost:
+    
+        if (r9 == 11) goto L46;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:44:0x0085, code lost:
+    
+        if (r9 != 11) goto L45;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:46:0x008a, code lost:
+    
+        if (r9 != 8) goto L45;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static j4 e(af1 af1Var) {
+        int i;
+        int i2;
+        int f = af1Var.f(16);
+        int f2 = af1Var.f(16);
+        if (f2 == 65535) {
+            f2 = af1Var.f(24);
+            i = 7;
+        } else {
+            i = 4;
+        }
+        int i3 = f2 + i;
+        if (f == 44097) {
+            i3 += 2;
+        }
+        if (af1Var.f(2) == 3) {
+            do {
+                af1Var.f(2);
+            } while (af1Var.e());
+        }
+        int f3 = af1Var.f(10);
+        if (af1Var.e() && af1Var.f(3) > 0) {
+            af1Var.n(2);
+        }
+        int i4 = af1Var.e() ? 48000 : 44100;
+        int f4 = af1Var.f(4);
+        int[] iArr = c;
+        if (i4 == 44100 && f4 == 13) {
+            i2 = iArr[f4];
+        } else if (i4 != 48000 || f4 >= 14) {
+            i2 = 0;
+        } else {
+            int i5 = iArr[f4];
+            int i6 = f3 % 5;
+            if (i6 != 1) {
+                if (i6 == 2) {
+                    if (f4 != 8) {
+                    }
+                    i2 = i5 + 1;
+                } else if (i6 != 3) {
+                    if (i6 == 4) {
+                        if (f4 != 3) {
+                            if (f4 != 8) {
+                            }
+                        }
+                        i2 = i5 + 1;
+                    }
+                    i2 = i5;
+                }
+            }
+            if (f4 != 3) {
+            }
+            i2 = i5 + 1;
+        }
+        return new j4(i4, i3, i2);
+    }
+
+    public static void f(af1 af1Var, i4 i4Var) {
+        int f = af1Var.f(5);
+        af1Var.n(2);
+        if (af1Var.e()) {
+            af1Var.n(5);
+        }
+        if (f >= 7 && f <= 10) {
+            af1Var.m();
+        }
+        if (af1Var.e()) {
+            int f2 = af1Var.f(3);
+            if (i4Var.b == -1 && f >= 0 && f <= 15 && (f2 == 0 || f2 == 1)) {
+                i4Var.b = f;
+            }
+            if (af1Var.e()) {
+                h(af1Var);
+            }
+        }
+    }
+
+    public static void g(af1 af1Var, i4 i4Var) {
+        af1Var.n(2);
+        boolean e = af1Var.e();
+        int f = af1Var.f(8);
+        for (int i = 0; i < f; i++) {
+            af1Var.n(2);
+            if (af1Var.e()) {
+                af1Var.n(5);
+            }
+            if (e) {
+                af1Var.n(24);
+            } else {
+                if (af1Var.e()) {
+                    if (!af1Var.e()) {
+                        af1Var.n(4);
+                    }
+                    i4Var.c = af1Var.f(6) + 1;
+                }
+                af1Var.n(4);
+            }
+        }
+        if (af1Var.e()) {
+            af1Var.n(3);
+            if (af1Var.e()) {
+                h(af1Var);
+            }
+        }
+    }
+
+    public static void h(af1 af1Var) {
+        int f = af1Var.f(6);
+        if (f < 2 || f > 42) {
+            throw o48.d(String.format("Invalid language tag bytes number: %d. Must be between 2 and 42.", Integer.valueOf(f)));
+        }
+        af1Var.n(f << 3);
     }
 }

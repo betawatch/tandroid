@@ -10,7 +10,7 @@ import android.os.SystemClock;
 import android.view.WindowManager;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class hr2 implements SensorEventListener {
     public float E;
@@ -18,7 +18,7 @@ public final class hr2 implements SensorEventListener {
     public float G;
     public boolean H;
     public long I;
-    public final eg6 a;
+    public final og6 a;
     public SensorManager b;
     public Sensor c;
     public Sensor d;
@@ -32,8 +32,8 @@ public final class hr2 implements SensorEventListener {
     public boolean x;
     public float y;
 
-    public hr2(eg6 eg6Var) {
-        this.a = eg6Var;
+    public hr2(og6 og6Var) {
+        this.a = og6Var;
     }
 
     public final void a(Location location) {
@@ -43,7 +43,7 @@ public final class hr2 implements SensorEventListener {
         try {
             this.y = new GeomagneticField((float) location.getLatitude(), (float) location.getLongitude(), (float) location.getAltitude(), System.currentTimeMillis()).getDeclination();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
         }
     }
 
@@ -91,13 +91,13 @@ public final class hr2 implements SensorEventListener {
         try {
             windowManager = (WindowManager) a.b.getSystemService("window");
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
         }
         if (windowManager != null && windowManager.getDefaultDisplay() != null) {
             i = windowManager.getDefaultDisplay().getRotation();
-            i2 = es7.M1;
+            i2 = rt7.M1;
             if (i == 1) {
-                i3 = es7.N1;
+                i3 = rt7.N1;
                 if (i != 2) {
                     if (i != 3) {
                         i3 = 2;
@@ -161,7 +161,7 @@ public final class hr2 implements SensorEventListener {
             return;
         }
         i = 0;
-        i2 = es7.M1;
+        i2 = rt7.M1;
         if (i == 1) {
         }
         if (SensorManager.remapCoordinateSystem(this.h, i2, i3, this.n)) {

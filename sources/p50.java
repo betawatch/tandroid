@@ -9,7 +9,7 @@ import java.security.Signature;
 import javax.crypto.Cipher;
 import javax.crypto.Mac;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class p50 extends BiometricPrompt$AuthenticationCallback {
     public final /* synthetic */ s50 a;
@@ -28,12 +28,12 @@ public final class p50 extends BiometricPrompt$AuthenticationCallback {
             return;
         }
         lk0 lk0Var = (lk0) weakReference.get();
-        sn7 sn7Var = lk0Var.s;
-        if (sn7Var == null) {
-            sn7Var = new sn7();
-            lk0Var.s = sn7Var;
+        do7 do7Var = lk0Var.s;
+        if (do7Var == null) {
+            do7Var = new do7();
+            lk0Var.s = do7Var;
         }
-        lk0.f(sn7Var, Boolean.TRUE);
+        lk0.f(do7Var, Boolean.TRUE);
     }
 
     public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult authenticationResult) {
@@ -41,18 +41,18 @@ public final class p50 extends BiometricPrompt$AuthenticationCallback {
         IdentityCredential b;
         gk0 gk0Var = null;
         if (authenticationResult != null && (cryptoObject = authenticationResult.getCryptoObject()) != null) {
-            Cipher d = i63.d(cryptoObject);
+            Cipher d = h63.d(cryptoObject);
             if (d != null) {
                 gk0Var = new gk0(d);
             } else {
-                Signature f = i63.f(cryptoObject);
+                Signature f = h63.f(cryptoObject);
                 if (f != null) {
                     gk0Var = new gk0(f);
                 } else {
-                    Mac e = i63.e(cryptoObject);
+                    Mac e = h63.e(cryptoObject);
                     if (e != null) {
                         gk0Var = new gk0(e);
-                    } else if (Build.VERSION.SDK_INT >= 30 && (b = j63.b(cryptoObject)) != null) {
+                    } else if (Build.VERSION.SDK_INT >= 30 && (b = i63.b(cryptoObject)) != null) {
                         gk0Var = new gk0(b);
                     }
                 }

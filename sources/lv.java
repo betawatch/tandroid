@@ -19,10 +19,10 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class lv extends FrameLayout implements yrb {
-    public final tm5 a;
+public final class lv extends FrameLayout implements ltb {
+    public final an5 a;
     public final qx b;
     public Drawable c;
     public ow d;
@@ -36,15 +36,15 @@ public final class lv extends FrameLayout implements yrb {
     public int x;
     public TL_iv.pageBlockMap y;
 
-    public lv(Activity activity, tm5 tm5Var, qx qxVar) {
+    public lv(Activity activity, an5 an5Var, qx qxVar) {
         super(activity);
-        this.a = tm5Var;
+        this.a = an5Var;
         this.b = qxVar;
         setWillNotDraw(false);
         this.f = new ImageReceiver(this);
     }
 
-    @Override // yrb
+    @Override // ltb
     public final void k(ArrayList arrayList) {
         ow owVar = this.d;
         if (owVar != null) {
@@ -87,15 +87,15 @@ public final class lv extends FrameLayout implements yrb {
         if (this.y == null) {
             return;
         }
-        Paint paint = wtb.S1;
-        int i = wtb.gf;
-        tm5 tm5Var = this.a;
-        ((o) tm5Var).getClass();
-        paint.setColor(wtb.u0(i));
+        Paint paint = lvb.S1;
+        int i = lvb.gf;
+        an5 an5Var = this.a;
+        ((o) an5Var).getClass();
+        paint.setColor(lvb.u0(i));
         ImageReceiver imageReceiver = this.f;
-        canvas.drawRect(imageReceiver.L0, imageReceiver.M0, imageReceiver.w(), imageReceiver.x(), wtb.S1);
+        canvas.drawRect(imageReceiver.L0, imageReceiver.M0, imageReceiver.w(), imageReceiver.x(), lvb.S1);
         float r = imageReceiver.r();
-        Drawable[] drawableArr = wtb.S4;
+        Drawable[] drawableArr = lvb.S4;
         int i2 = 0;
         int intrinsicWidth = (int) (r - (drawableArr[0].getIntrinsicWidth() / 2));
         int s = (int) (imageReceiver.s() - (drawableArr[0].getIntrinsicHeight() / 2));
@@ -111,16 +111,16 @@ public final class lv extends FrameLayout implements yrb {
             }
             int intrinsicWidth2 = (int) (drawable2.getIntrinsicWidth() * 0.8f);
             int intrinsicHeight = (int) (this.c.getIntrinsicHeight() * 0.8f);
-            int z = (int) dq1.z(imageReceiver.N0, intrinsicWidth2, 2.0f, imageReceiver.L0);
+            int y = (int) cq1.y(imageReceiver.N0, intrinsicWidth2, 2.0f, imageReceiver.L0);
             int i3 = (int) (((imageReceiver.O0 / 2.0f) - intrinsicHeight) + imageReceiver.M0);
             this.c.setAlpha((int) (imageReceiver.i1 * 255.0f));
-            this.c.setBounds(z, i3, intrinsicWidth2 + z, intrinsicHeight + i3);
+            this.c.setBounds(y, i3, intrinsicWidth2 + y, intrinsicHeight + i3);
             this.c.draw(canvas);
         }
         if (this.d != null) {
             canvas.save();
             canvas.translate(this.n, this.r);
-            o.s(tm5Var, canvas, this, 0);
+            o.s(an5Var, canvas, this, 0);
             this.d.d(canvas, this);
             canvas.restore();
             i2 = 1;
@@ -128,18 +128,18 @@ public final class lv extends FrameLayout implements yrb {
         if (this.e != null) {
             canvas.save();
             canvas.translate(this.n, this.r + this.s);
-            o.s(tm5Var, canvas, this, i2);
+            o.s(an5Var, canvas, this, i2);
             this.e.d(canvas, this);
             canvas.restore();
         }
-        o.r(canvas, tm5Var, this.y, getMeasuredHeight());
+        o.r(canvas, an5Var, this.y, getMeasuredHeight());
     }
 
     @Override // android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(qf6.M0(2131748433, null));
+        StringBuilder sb = new StringBuilder(ag6.M0(2131748433, null));
         if (this.d != null) {
             sb.append(", ");
             sb.append(this.d.d.getText());
@@ -160,7 +160,7 @@ public final class lv extends FrameLayout implements yrb {
             if (pageblockmap.level > 0) {
                 i4 = pl.M(18.0f) + pl.M(r0 * 14);
                 this.n = i4;
-                i5 = op8.B(18.0f, i4, size);
+                i5 = xq8.B(18.0f, i4, size);
                 M = i5;
             } else {
                 this.n = pl.M(18.0f);
@@ -194,12 +194,12 @@ public final class lv extends FrameLayout implements yrb {
             String f0 = pl.f0(i8, d, d2, (int) (f2 / f4), (int) (f3 / f4), true, 15, -1);
             TLRPC.GeoPoint geoPoint2 = this.y.geo;
             float f5 = pl.p;
-            b4d b = b4d.b(geoPoint2, (int) (f2 / f5), (int) (f3 / f5), 15, Math.min(2, (int) Math.ceil(f5)));
-            int i9 = ah7.s1(i8).h3;
+            q5d b = q5d.b(geoPoint2, (int) (f2 / f5), (int) (f3 / f5), 15, Math.min(2, (int) Math.ceil(f5)));
+            int i9 = kh7.s1(i8).h3;
             this.x = i9;
             qx qxVar = this.b;
             if (i9 == 2) {
-                imageReceiver.d0(er5.p(b), null, null, null, qxVar != null ? qxVar.F : null, 0);
+                imageReceiver.d0(lr5.p(b), null, null, null, qxVar != null ? qxVar.F : null, 0);
             } else {
                 imageReceiver.e0(f0, null, null, null, 0L);
             }
@@ -211,14 +211,14 @@ public final class lv extends FrameLayout implements yrb {
             if (m != null) {
                 int height = this.d.d.getHeight() + pl.M(4.0f);
                 this.s = height;
-                i6 = ep9.v(4.0f, height, i6);
+                i6 = io9.v(4.0f, height, i6);
                 ow owVar = this.d;
                 owVar.s = this.n;
                 owVar.w = this.r;
             }
             int i10 = i6;
             TL_iv.pageBlockMap pageblockmap5 = this.y;
-            ow n = o.n(this.a, this, null, pageblockmap5.caption.credit, M, 0, pageblockmap5, (qxVar == null || !qxVar.H) ? Layout.Alignment.ALIGN_NORMAL : g6b.a(), 0, this.b);
+            ow n = o.n(this.a, this, null, pageblockmap5.caption.credit, M, 0, pageblockmap5, (qxVar == null || !qxVar.H) ? Layout.Alignment.ALIGN_NORMAL : u7b.a(), 0, this.b);
             this.e = n;
             if (n != null) {
                 i10 += this.e.d.getHeight() + pl.M(4.0f);
@@ -250,7 +250,7 @@ public final class lv extends FrameLayout implements yrb {
                 double d2 = geoPoint._long;
                 getContext().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
             } catch (Exception e) {
-                ve4.g(e, true);
+                ef4.g(e, true);
             }
         } else if (motionEvent.getAction() == 3) {
             this.w = false;

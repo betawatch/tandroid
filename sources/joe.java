@@ -1,18 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class joe implements xv7 {
+public final class joe implements gx7 {
     public static final joe a = new joe();
-    public static final ld4 b = new ld4("maxLabels", a10.n(zzb.q(tvd.class, new lud(1))));
-    public static final ld4 c = new ld4("confidenceThreshold", a10.n(zzb.q(tvd.class, new lud(2))));
-    public static final ld4 d = new ld4("customLocalModelOptions", a10.n(zzb.q(tvd.class, new lud(3))));
+
+    static {
+        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
 
     @Override // p54
-    public final void a(Object obj, Object obj2) {
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, null);
-        yv7Var.a(c, ((s8f) obj).a);
-        yv7Var.a(d, null);
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

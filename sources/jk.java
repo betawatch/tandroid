@@ -8,20 +8,20 @@ import android.os.Build;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class jk {
     public static final Uri g = Uri.parse("content://androidx.car.app.connection");
     public final Context a;
-    public final x17 b;
+    public final h27 b;
     public final Executor c;
     public final ik d;
     public final AtomicBoolean e;
     public final AtomicBoolean f;
 
-    public jk(Context context, x17 x17Var) {
+    public jk(Context context, h27 h27Var) {
         this.a = context.getApplicationContext();
-        this.b = x17Var;
+        this.b = h27Var;
         Executor a = pe0.a();
         this.c = a;
         this.d = new ik(this, (byte) 0);
@@ -38,7 +38,7 @@ public final class jk {
         if (i >= 33) {
             context.registerReceiver(ikVar, intentFilter, 2);
         } else {
-            es.n(context, ikVar, intentFilter);
+            es.n(context, ikVar, intentFilter, 2);
         }
         b();
     }

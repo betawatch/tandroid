@@ -1,19 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class qmf {
-    public final iff a;
-    public final yef b;
-    public final vnf c;
-    public final epd d;
-    public final epd e;
+public final class qmf extends rrf {
+    private static final qmf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
 
-    public /* synthetic */ qmf(sn2 sn2Var) {
-        this.a = (iff) sn2Var.b;
-        this.b = (yef) sn2Var.c;
-        this.c = (vnf) sn2Var.d;
-        this.d = (epd) sn2Var.e;
-        this.e = (epd) sn2Var.f;
+    static {
+        qmf qmfVar = new qmf();
+        zzb = qmfVar;
+        rrf.e(qmf.class, qmfVar);
+    }
+
+    @Override // rrf
+    public final Object h(int i, rrf rrfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            tj5 tj5Var = tj5.w;
+            return new otf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", tj5Var, "zzf", tj5Var});
+        }
+        if (i2 == 3) {
+            return new qmf();
+        }
+        if (i2 == 4) {
+            return new slf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

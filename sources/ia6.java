@@ -1,36 +1,27 @@
 // default package
 
-import java.util.ArrayList;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ia6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ na6 b;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class ia6 {
-    public StringBuilder d;
-    public String e;
-    public String f;
-    public char g;
-    public StringBuilder h;
-    public int a = 1;
-    public final StringBuilder b = new StringBuilder();
-    public final ArrayList c = new ArrayList();
-    public boolean i = false;
+    public /* synthetic */ ia6(na6 na6Var, byte b) {
+        this.a = b;
+        this.b = na6Var;
+    }
 
-    public final void a() {
-        if (this.i) {
-            String a = x64.a(this.f);
-            StringBuilder sb = this.h;
-            String a2 = sb != null ? x64.a(sb.toString()) : null;
-            String str = this.e;
-            ha6 ha6Var = new ha6();
-            ha6Var.g = str;
-            ha6Var.h = a;
-            ha6Var.i = a2;
-            this.c.add(ha6Var);
-            this.d = null;
-            this.i = false;
-            this.e = null;
-            this.f = null;
-            this.h = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        na6 na6Var = this.b;
+        switch (b) {
+            case 0:
+                na6Var.b();
+                break;
+            default:
+                na6Var.c();
+                break;
         }
     }
 }

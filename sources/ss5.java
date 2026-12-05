@@ -1,54 +1,76 @@
 // default package
 
-import j$.util.Objects;
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ss5 extends ds5 {
-    public uv7 a;
-    public boolean b;
+public class ss5 extends hh0 implements Serializable {
+    public final transient dg9 e;
+    public final transient int f;
 
-    @Override // ds5
-    public final ds5 a(Object obj) {
-        c(1, obj);
-        return this;
+    public ss5(dg9 dg9Var, int i) {
+        this.e = dg9Var;
+        this.f = i;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x001f, code lost:
-    
-        r3 = -1;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(int i, Object obj) {
-        int i2;
-        Objects.requireNonNull(this.a);
-        if (i == 0) {
-            return;
+    @Override // r3
+    public final boolean c(Object obj) {
+        return obj != null && super.c(obj);
+    }
+
+    @Override // r3
+    public final Collection e() {
+        return new xs5(this);
+    }
+
+    @Override // r3
+    public final Collection g() {
+        return (ls5) super.g();
+    }
+
+    @Override // r3
+    public final Iterator h() {
+        return new ws5(this);
+    }
+
+    @Override // r3
+    public final Collection i(Object obj) {
+        rs5 rs5Var = (rs5) this.e.get(obj);
+        if (rs5Var != null) {
+            return rs5Var;
         }
-        if (this.b) {
-            uv7 uv7Var = this.a;
-            uv7 uv7Var2 = new uv7();
-            uv7Var2.d(uv7Var.c);
-            if (uv7Var.c != 0) {
-                i2 = 0;
-                while (i2 != -1) {
-                    v2f.j(i2, uv7Var.c);
-                    Object obj2 = uv7Var.a[i2];
-                    v2f.j(i2, uv7Var.c);
-                    uv7Var2.e(uv7Var.b[i2], obj2);
-                    i2++;
-                    if (i2 >= uv7Var.c) {
-                    }
-                }
-                this.a = uv7Var2;
-            }
-            i2 = -1;
+        ps5 ps5Var = rs5.b;
+        return yf9.e;
+    }
+
+    @Override // r3
+    public final Set j() {
+        dg9 dg9Var = this.e;
+        dt5 dt5Var = dg9Var.b;
+        if (dt5Var != null) {
+            return dt5Var;
         }
-        this.b = false;
-        obj.getClass();
-        uv7 uv7Var3 = this.a;
-        uv7Var3.e(uv7Var3.b(obj) + i, obj);
+        bg9 d = dg9Var.d();
+        dg9Var.b = d;
+        return d;
+    }
+
+    @Override // r3
+    public final boolean k(Object obj, Object obj2) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // r3
+    public final int l() {
+        return this.f;
+    }
+
+    @Override // r3
+    /* renamed from: m, reason: merged with bridge method [inline-methods] */
+    public vs5 a() {
+        return this.e;
     }
 }

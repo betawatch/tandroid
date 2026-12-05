@@ -1,37 +1,42 @@
 // default package
 
-import android.content.DialogInterface;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ExternalActionActivity;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ba4 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int[] c;
+public final class ba4 extends bua {
+    public final /* synthetic */ byte q0;
 
-    public /* synthetic */ ba4(byte b, int i, int[] iArr) {
-        this.a = b;
-        this.b = i;
-        this.c = iArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ba4(Context context, zo5 zo5Var, byte b) {
+        super(context, zo5Var);
+        this.q0 = b;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int[] iArr = this.c;
-        int i = this.b;
-        switch (b) {
+    @Override // bua
+    public final boolean P() {
+        switch (this.q0) {
             case 0:
-                ArrayList arrayList = ExternalActionActivity.y;
-                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
+            case 1:
+                return false;
+            default:
+                return super.P();
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.q0) {
+            case 2:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+                break;
+            case 3:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
                 break;
             default:
-                String str = LaunchActivity.C1;
-                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
+                super.onMeasure(i, i2);
                 break;
         }
     }

@@ -1,150 +1,143 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
+import android.content.SharedPreferences;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class sja extends lc9 {
-    public final Context c;
-    public final ArrayList d = new ArrayList();
-    public final bm6 e = new bm6();
-    public final /* synthetic */ zja f;
+public final class sja {
+    public static final wq3 m = new wq3("ShapeDetector", true);
+    public static final double n = 176.7766952966369d;
+    public int a;
+    public ArrayList b;
+    public ArrayList c;
+    public boolean d;
+    public wl3 e;
+    public Context f;
+    public SharedPreferences g;
+    public boolean h;
+    public ArrayList i;
+    public AtomicBoolean j;
+    public AtomicBoolean k;
+    public pja l;
 
-    public sja(zja zjaVar, Context context) {
-        this.f = zjaVar;
-        this.c = context;
-        E();
+    public static w36 a(ArrayList arrayList) {
+        if (arrayList.size() <= 0) {
+            return null;
+        }
+        double d = ((qja) arrayList.get(0)).a;
+        double d2 = ((qja) arrayList.get(0)).b;
+        w36 w36Var = new w36((byte) 1);
+        w36Var.b = d;
+        w36Var.c = d2;
+        w36Var.d = d;
+        w36Var.e = d2;
+        for (int i = 1; i < arrayList.size(); i++) {
+            qja qjaVar = (qja) arrayList.get(i);
+            double d3 = qjaVar.a;
+            double d4 = qjaVar.b;
+            if (w36Var.b >= d3) {
+                w36Var.b = d3;
+            }
+            if (w36Var.c >= d4) {
+                w36Var.c = d4;
+            }
+            if (w36Var.d <= d3) {
+                w36Var.d = d3;
+            }
+            if (w36Var.e <= d4) {
+                w36Var.e = d4;
+            }
+        }
+        return w36Var;
     }
 
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
-        return pd9Var.f != 1;
+    public static qja b(ArrayList arrayList) {
+        qja qjaVar = new qja(0.0d, 0.0d);
+        for (int i = 0; i < arrayList.size(); i++) {
+            qja qjaVar2 = (qja) arrayList.get(i);
+            qjaVar.a += qjaVar2.a;
+            qjaVar.b += qjaVar2.b;
+        }
+        qjaVar.a /= arrayList.size();
+        qjaVar.b /= arrayList.size();
+        return qjaVar;
     }
 
-    public final void E() {
-        TLRPC.TL_chatAdminRights tL_chatAdminRights;
-        ArrayList arrayList = this.d;
-        arrayList.clear();
-        bm6 bm6Var = this.e;
-        bm6Var.b();
-        zja zjaVar = this.f;
-        long j = ygc.h(zjaVar.a).n;
-        if (zjaVar.Q1) {
-            rja rjaVar = new rja();
-            rjaVar.id = Long.MAX_VALUE;
-            arrayList.add(rjaVar);
-            bm6Var.k(rjaVar.id, rjaVar);
+    public static double d(ArrayList arrayList, qja qjaVar, ArrayList arrayList2, double d) {
+        qja qjaVar2 = qjaVar;
+        double cos = Math.cos(d);
+        double sin = Math.sin(d);
+        int min = Math.min(arrayList.size(), arrayList2.size());
+        double d2 = 0.0d;
+        int i = 0;
+        while (i < min) {
+            qja qjaVar3 = (qja) arrayList.get(i);
+            qja qjaVar4 = (qja) arrayList2.get(i);
+            double d3 = qjaVar3.a;
+            double d4 = cos;
+            double d5 = qjaVar2.a;
+            double d6 = d3 - d5;
+            double d7 = qjaVar3.b;
+            double d8 = qjaVar2.b;
+            double d9 = d7 - d8;
+            d2 += qjaVar4.a(((d6 * d4) - (d9 * sin)) + d5, (d9 * d4) + (d6 * sin) + d8);
+            i++;
+            qjaVar2 = qjaVar;
+            cos = d4;
         }
-        if (!ah7.s1(zjaVar.a).E.isEmpty()) {
-            TLRPC.Dialog dialog = (TLRPC.Dialog) ah7.s1(zjaVar.a).E.get(0);
-            arrayList.add(dialog);
-            bm6Var.k(dialog.id, dialog);
+        return d2 / arrayList.size();
+    }
+
+    public static int e(int i, ArrayList arrayList) {
+        int max = Math.max(1, arrayList.size() / 4);
+        while (max < arrayList.size() - 1) {
+            qja qjaVar = (qja) arrayList.get(max - 1);
+            qja qjaVar2 = (qja) arrayList.get(max);
+            int i2 = max + 1;
+            qja qjaVar3 = (qja) arrayList.get(i2);
+            qjaVar.getClass();
+            double a = qjaVar.a(qjaVar2.a, qjaVar2.b);
+            double a2 = qjaVar.a(qjaVar3.a, qjaVar3.b);
+            double a3 = qjaVar2.a(qjaVar3.a, qjaVar3.b);
+            if ((Math.acos((((a2 * a2) + (a * a)) - (a3 * a3)) / ((a * 2.0d) * a2)) / 3.141592653589793d) * 180.0d > 18.0d) {
+                if (i <= 0) {
+                    return max;
+                }
+                i--;
+            }
+            max = i2;
         }
+        return -1;
+    }
+
+    public static ArrayList f(ArrayList arrayList) {
         ArrayList arrayList2 = new ArrayList();
-        ArrayList arrayList3 = ah7.s1(zjaVar.a).y;
-        for (int i = 0; i < arrayList3.size(); i++) {
-            TLRPC.Dialog dialog2 = (TLRPC.Dialog) arrayList3.get(i);
-            if (dialog2 instanceof TLRPC.TL_dialog) {
-                long j2 = dialog2.id;
-                if (j2 != j && !vh3.B(j2)) {
-                    if (vh3.D(dialog2.id)) {
-                        if (dialog2.folder_id == 1) {
-                            arrayList2.add(dialog2);
-                        } else {
-                            arrayList.add(dialog2);
-                        }
-                        bm6Var.k(dialog2.id, dialog2);
-                    } else {
-                        TLRPC.Chat M0 = ah7.s1(zjaVar.a).M0(Long.valueOf(-dialog2.id));
-                        if (M0 != null && !oe2.r0(M0) && ((!M0.gigagroup || oe2.N(M0)) && (!oe2.T(M0) || M0.creator || (((tL_chatAdminRights = M0.admin_rights) != null && tL_chatAdminRights.post_messages) || M0.megagroup)))) {
-                            if (dialog2.folder_id == 1) {
-                                arrayList2.add(dialog2);
-                            } else {
-                                arrayList.add(dialog2);
-                            }
-                            bm6Var.k(dialog2.id, dialog2);
-                        }
-                    }
-                }
-            }
+        for (int i = 0; i < arrayList.size(); i++) {
+            qja qjaVar = (qja) arrayList.get(i);
+            arrayList2.add(new qja(qjaVar.a, qjaVar.b));
         }
-        arrayList.addAll(arrayList2);
-        cw1 cw1Var = zjaVar.W1;
-        if (cw1Var != null) {
-            int i2 = cw1Var.a;
-            if (i2 == 1) {
-                ArrayList arrayList4 = new ArrayList(arrayList.subList(0, Math.min(4, arrayList.size())));
-                arrayList.clear();
-                arrayList.addAll(arrayList4);
-            } else if (i2 == 2) {
-                while (!arrayList.isEmpty() && arrayList.size() < 80) {
-                    arrayList.add((TLRPC.Dialog) a10.g(1, arrayList));
-                }
-            }
+        return arrayList2;
+    }
+
+    public final void c() {
+        ArrayList arrayList;
+        synchronized (this) {
+            this.b.clear();
         }
-        f();
-    }
-
-    @Override // sc9
-    public final int b() {
-        int size = this.d.size();
-        return size != 0 ? size + 1 : size;
-    }
-
-    @Override // sc9
-    public final int d(int i) {
-        return i == 0 ? 1 : 0;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:15:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x001f  */
-    @Override // sc9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void t(pd9 pd9Var, int i) {
-        TLRPC.Dialog dialog;
-        if (pd9Var.f != 0) {
+        m.cancelRunnable(this.l);
+        this.k.set(false);
+        this.d = false;
+        if (!this.h || (arrayList = this.i) == null) {
             return;
         }
-        cka ckaVar = (cka) pd9Var.a;
-        int i2 = i - 1;
-        if (i2 >= 0) {
-            ArrayList arrayList = this.d;
-            if (i2 < arrayList.size()) {
-                dialog = (TLRPC.Dialog) arrayList.get(i2);
-                if (dialog == null) {
-                    zja zjaVar = this.f;
-                    ckaVar.d((TLRPC.TL_forumTopic) zjaVar.M1.get(dialog), ah7.s1(zjaVar.a).B2(dialog.id), false);
-                    long j = dialog.id;
-                    ckaVar.c(j, zjaVar.L1.h(j) >= 0, null);
-                    return;
-                }
-                return;
-            }
-        }
-        dialog = null;
-        if (dialog == null) {
-        }
-    }
-
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        View view;
-        zja zjaVar = this.f;
-        Context context = this.c;
-        if (i != 0) {
-            view = new View(context);
-            view.setLayoutParams(new bd9(-1, pl.M((!zjaVar.Y1 || zjaVar.f2[1] == null) ? 56.0f : 109.0f)));
-        } else {
-            qja qjaVar = new qja(this, context, zjaVar.H0);
-            qjaVar.setLayoutParams(new bd9(-1, pl.M(100.0f)));
-            view = qjaVar;
-        }
-        return new wb9(view);
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.f);
+        alertDialog$Builder.a.S = "Shape?";
+        alertDialog$Builder.e(new String[]{"Log all", "Circle", "Rectangle", "Star", "Bubble", "Arrow", "None"}, new wh((Object) this, arrayList, (byte) 12));
+        alertDialog$Builder.o();
+        this.i = null;
     }
 }

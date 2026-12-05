@@ -2,33 +2,33 @@
 
 import android.os.SystemClock;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class sz0 implements jw7 {
+public final class sz0 implements sx7 {
     public long a;
     public long b;
     public Object c;
     public Object d;
 
     public sz0(long j, int i) {
-        v2f.p(((vj) this.c) == null);
+        q4f.p(((vj) this.c) == null);
         this.a = j;
         this.b = j + i;
     }
 
-    @Override // jw7
-    public final k4a D() {
-        v2f.p(this.a != -1);
-        return new od0((zm4) this.c, this.a, (byte) 1);
+    @Override // sx7
+    public final s5a D() {
+        q4f.p(this.a != -1);
+        return new od0((in4) this.c, this.a, (byte) 1);
     }
 
-    public final xc4 a(int i, long j) {
+    public final hd4 a(int i, long j) {
         boolean z = j != 0 && j == this.a;
         for (int i2 : (int[]) this.d) {
             z |= i2 == i;
         }
-        xc4 xc4Var = (xc4) this.c;
-        return new xc4(xc4Var.a, xc4Var.b, z ? "opened" : "neighbour");
+        hd4 hd4Var = (hd4) this.c;
+        return new hd4(hd4Var.a, hd4Var.b, z ? "opened" : "neighbour");
     }
 
     public final void b(Exception exc) {
@@ -38,7 +38,7 @@ public final class sz0 implements jw7 {
             this.c = exc;
         }
         if (this.a == -9223372036854775807L) {
-            ((k50) ((jc3) this.d).r).getClass();
+            ((k50) ((ic3) this.d).r).getClass();
             synchronized (i50.s) {
                 z = i50.u > 0;
             }
@@ -62,8 +62,8 @@ public final class sz0 implements jw7 {
         throw exc3;
     }
 
-    @Override // jw7
-    public final long o(cd3 cd3Var) {
+    @Override // sx7
+    public final long o(bd3 bd3Var) {
         long j = this.b;
         if (j < 0) {
             return -1L;
@@ -73,10 +73,10 @@ public final class sz0 implements jw7 {
         return j2;
     }
 
-    @Override // jw7
+    @Override // sx7
     public final void p0(long j) {
-        long[] jArr = (long[]) ((o17) this.d).b;
-        this.b = jArr[hic.f(jArr, j, true)];
+        long[] jArr = (long[]) ((y17) this.d).b;
+        this.b = jArr[wjc.f(jArr, j, true)];
     }
 
     public /* synthetic */ sz0(Object obj, Object obj2, long j, long j2) {
@@ -86,8 +86,8 @@ public final class sz0 implements jw7 {
         this.b = j2;
     }
 
-    public sz0(jc3 jc3Var) {
-        this.d = jc3Var;
+    public sz0(ic3 ic3Var) {
+        this.d = ic3Var;
         this.a = -9223372036854775807L;
         this.b = -9223372036854775807L;
     }

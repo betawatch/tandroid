@@ -6,7 +6,7 @@ import java.io.File;
 import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class q81 extends i81 {
     public os2 n;
@@ -32,44 +32,44 @@ public final class q81 extends i81 {
             if (i >= arrayList2.size()) {
                 return;
             }
-            arrayList.add(new ms6(0, ((o81) arrayList2.get(i)).d.a.getPath(), 0, ((o81) arrayList2.get(i)).d.d == 1, 0, 0));
+            arrayList.add(new ws6(0, ((o81) arrayList2.get(i)).d.a.getPath(), 0, ((o81) arrayList2.get(i)).d.d == 1, 0, 0));
             i++;
         }
     }
 
-    @Override // sc9
-    public final void t(pd9 pd9Var, int i) {
+    @Override // yd9
+    public final void t(ue9 ue9Var, int i) {
         if (this.s == null) {
-            qo2 qo2Var = new qo2(new ColorDrawable(wtb.w0(null, wtb.X9, false)), wtb.R4);
+            qo2 qo2Var = new qo2(new ColorDrawable(lvb.w0(null, lvb.X9, false)), lvb.R4);
             this.s = qo2Var;
             qo2Var.x = true;
         }
-        yoa yoaVar = (yoa) pd9Var.a;
+        fqa fqaVar = (fqa) ue9Var.a;
         b81 b81Var = ((o81) this.e.get(i)).d;
-        Object tag = yoaVar.getTag();
-        ImageReceiver imageReceiver = yoaVar.c;
+        Object tag = fqaVar.getTag();
+        ImageReceiver imageReceiver = fqaVar.c;
         boolean z = b81Var == tag;
-        yoaVar.setTag(b81Var);
+        fqaVar.setTag(b81Var);
         int max = (int) Math.max(100.0f, pl.d1().x / pl.p);
         byte b = b81Var.d;
         File file = b81Var.a;
         if (b == 1) {
-            imageReceiver.d0(er5.g("vthumb://0:" + file.getAbsolutePath()), en4.m(max, max, "_"), this.s, null, null, 0);
-            yoaVar.m(pl.j0(b81Var.c, false, false), true);
+            imageReceiver.d0(lr5.g("vthumb://0:" + file.getAbsolutePath()), tg4.n(max, max, "_"), this.s, null, null, 0);
+            fqaVar.m(pl.j0(b81Var.c, false, false), true);
         } else {
-            imageReceiver.d0(er5.g("thumb://0:" + file.getAbsolutePath()), en4.m(max, max, "_"), this.s, null, null, 0);
-            yoaVar.m(pl.j0(b81Var.c, false, false), false);
+            imageReceiver.d0(lr5.g("thumb://0:" + file.getAbsolutePath()), tg4.n(max, max, "_"), this.s, null, null, 0);
+            fqaVar.m(pl.j0(b81Var.c, false, false), false);
         }
-        yoaVar.i(this.w.h.j.contains(b81Var), z);
+        fqaVar.i(this.w.h.j.contains(b81Var), z);
     }
 
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    @Override // yd9
+    public final ue9 x(ViewGroup viewGroup, int i) {
         if (this.n == null) {
             this.n = new os2(viewGroup.getContext(), null);
         }
         p81 p81Var = new p81(this, viewGroup.getContext(), this.n, this.w.e.getCurrentAccount());
         p81Var.setStyle(1);
-        return new wb9(p81Var);
+        return new dd9(p81Var);
     }
 }

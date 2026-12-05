@@ -1,25 +1,65 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_iv;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class tr9 {
-    public final TL_iv.PageBlock a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final boolean e;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class tr9 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ ur9 b;
+    public final /* synthetic */ vr9 c;
+    public final /* synthetic */ View d;
 
-    public tr9(TL_iv.PageBlock pageBlock, int i, int i2, boolean z, boolean z2) {
-        this.a = pageBlock;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
-        this.e = z2;
+    public /* synthetic */ tr9(ur9 ur9Var, vr9 vr9Var, View view) {
+        this.b = ur9Var;
+        this.c = vr9Var;
+        this.d = view;
     }
 
-    public tr9(TL_iv.PageBlock pageBlock, int i, int i2) {
-        this(pageBlock, i, i2, false, false);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        View view = this.d;
+        vr9 vr9Var = this.c;
+        ur9 ur9Var = this.b;
+        switch (b) {
+            case 0:
+                ur9Var.getClass();
+                if (view != null) {
+                    view.post(new tr9(ur9Var, vr9Var, view));
+                    break;
+                }
+                break;
+            default:
+                if (vr9Var != null) {
+                    ur9Var.getClass();
+                    e97 e97Var = vr9Var.b;
+                    if (e97Var != null) {
+                        e97Var.N0 = true;
+                    }
+                    ArrayList arrayList = vr9Var.n;
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        wtb wtbVar = (wtb) obj;
+                        if (wtbVar instanceof ur9) {
+                            ((ur9) wtbVar).x.clear();
+                        }
+                    }
+                } else {
+                    ur9Var.x.clear();
+                }
+                view.invalidate();
+                break;
+        }
+    }
+
+    public /* synthetic */ tr9(ur9 ur9Var, View view, vr9 vr9Var) {
+        this.b = ur9Var;
+        this.d = view;
+        this.c = vr9Var;
     }
 }

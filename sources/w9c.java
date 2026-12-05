@@ -1,16 +1,53 @@
 // default package
 
-import android.graphics.Canvas;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class w9c extends lva {
-    @Override // lva, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(getPaddingLeft(), getPaddingTop());
-        pva.a(canvas, getLayout());
-        canvas.restore();
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class w9c {
+    public final HashSet a = new HashSet();
+    public final HashMap b = new HashMap();
+
+    public static String c(int i, String str) {
+        if (str.length() <= (i << 1) + 1) {
+            return str;
+        }
+        return str.substring(0, i) + "…" + str.substring(str.length() - i);
+    }
+
+    public final String a(String str) {
+        if (str == null) {
+            return null;
+        }
+        String str2 = (String) this.b.get(str);
+        return str2 == null ? str : str2;
+    }
+
+    public final void b(int i, ArrayList arrayList) {
+        HashMap hashMap = new HashMap();
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            String str = (String) obj;
+            String c = c(i, str);
+            ArrayList arrayList2 = (ArrayList) hashMap.get(c);
+            if (arrayList2 == null) {
+                arrayList2 = new ArrayList();
+                hashMap.put(c, arrayList2);
+            }
+            arrayList2.add(str);
+        }
+        for (ArrayList arrayList3 : hashMap.values()) {
+            if (arrayList3.size() == 1) {
+                String str2 = (String) arrayList3.get(0);
+                this.b.put(str2, c(i, str2));
+            } else {
+                b(i + 1, arrayList3);
+            }
+        }
     }
 }

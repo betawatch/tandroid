@@ -1,38 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class emf extends cqf {
-    private static final emf zzb;
-    private int zzd;
-    private int zze;
-    private long zzf;
-    private long zzg;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-    static {
-        emf emfVar = new emf();
-        zzb = emfVar;
-        cqf.e(emf.class, emfVar);
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class emf extends hrb implements jh0 {
+    public TaskCompletionSource d;
+    public final /* synthetic */ eud[] e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public emf(eud[] eudVarArr) {
+        super(null, false, 9004);
+        this.e = eudVarArr;
     }
 
-    @Override // cqf
-    public final Object h(int i, cqf cqfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    @Override // jh0
+    public final void a(zk9 zk9Var) {
+        Exception nl4Var;
+        Status status = (Status) zk9Var;
+        boolean b = status.b();
+        TaskCompletionSource taskCompletionSource = this.d;
+        if (b) {
+            taskCompletionSource.setResult(null);
+            return;
         }
-        if (i2 == 2) {
-            return new zrf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဂ\u0001\u0003ဂ\u0002", new Object[]{"zzd", "zze", khe.x, "zzf", "zzg"});
+        String str = status.b;
+        if (str == null || str.isEmpty()) {
+            str = "User Action indexing error, please try again.";
         }
-        if (i2 == 3) {
-            return new emf();
+        switch (status.a) {
+            case 17510:
+                nl4Var = new nl4(str);
+                break;
+            case 17511:
+                nl4Var = new nl4(str);
+                break;
+            case 17512:
+            default:
+                nl4Var = new il4(str);
+                break;
+            case 17513:
+                nl4Var = new nl4(str);
+                break;
+            case 17514:
+                nl4Var = new xhd(str);
+                break;
         }
-        if (i2 == 4) {
-            return new dkf(zzb);
+        taskCompletionSource.setException(nl4Var);
+    }
+
+    @Override // hrb
+    public final void c(w35 w35Var, TaskCompletionSource taskCompletionSource) {
+        this.d = taskCompletionSource;
+        gid gidVar = (gid) ((hjd) w35Var).k();
+        o73 o73Var = new o73(this);
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        int i = otd.a;
+        obtain.writeStrongBinder(o73Var);
+        obtain.writeTypedArray(this.e, 0);
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            gidVar.a.transact(7, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain.recycle();
+            obtain2.recycle();
         }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
     }
 }

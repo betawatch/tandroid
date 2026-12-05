@@ -1,32 +1,40 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class x09 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c19 b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class x09 {
+    public final long a;
+    public final TLRPC.Document b;
+    public final long c;
+    public final int d;
+    public final String e;
+    public e7b f;
+    public RadialGradient h;
+    public Paint i;
+    public em j;
+    public um k;
+    public final u51 m;
+    public int g = -1;
+    public final RectF l = new RectF();
 
-    public /* synthetic */ x09(c19 c19Var, byte b) {
-        this.a = b;
-        this.b = c19Var;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        c19 c19Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                c19Var.R = floatValue;
-                c19Var.r.setUseGyroscope(floatValue);
-                break;
-            default:
-                c19Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                c19Var.e();
-                break;
-        }
+    public x09(y09 y09Var, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        this.m = new u51(y09Var);
+        this.a = tL_starGiftUnique.id;
+        TLRPC.Document document = tL_starGiftUnique.getDocument();
+        this.b = document;
+        this.c = document == null ? 0L : document.id;
+        this.d = ((TL_stars.starGiftAttributeBackdrop) o4b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class)).center_color | (-16777216);
+        this.e = tL_starGiftUnique.slug;
+        this.f = new e7b(1, 6);
+        float M = pl.M(36.0f);
+        float f = (-M) / 2.0f;
+        float f2 = M / 2.0f;
+        this.f.c.set(f, f, f2, f2);
     }
 }

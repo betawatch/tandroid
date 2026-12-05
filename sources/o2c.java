@@ -1,34 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public enum o2c extends q2c {
+public enum o2c extends f4c {
     public o2c() {
-        super("TagOpen", 7);
+        super("ScriptDataDoubleEscapedLessthanSign", 31);
     }
 
-    @Override // q2c
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        char i = kl1Var.i();
-        if (i == '!') {
-            a0cVar.a(q2c.h0);
+    @Override // f4c
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        if (!jl1Var.m('/')) {
+            p1cVar.c = f4c.S;
             return;
         }
-        if (i == '/') {
-            a0cVar.a(q2c.n);
-            return;
-        }
-        if (i == '?') {
-            a0cVar.a(q2c.g0);
-            return;
-        }
-        if (kl1Var.o()) {
-            a0cVar.d(true);
-            a0cVar.c = q2c.r;
-        } else {
-            a0cVar.m(this);
-            a0cVar.f('<');
-            a0cVar.c = q2c.a;
-        }
+        p1cVar.f('/');
+        p1cVar.e();
+        p1cVar.a(f4c.W);
     }
 }

@@ -1,21 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class b80 implements xv7 {
+public final class b80 implements gx7 {
     public static final b80 a = new b80();
-    public static final ld4 b = new ld4("window", a10.n(a10.m(x19.class, new jy(1))));
-    public static final ld4 c = new ld4("logSourceMetrics", a10.n(a10.m(x19.class, new jy(2))));
-    public static final ld4 d = new ld4("globalMetrics", a10.n(a10.m(x19.class, new jy(3))));
-    public static final ld4 e = new ld4("appNamespace", a10.n(a10.m(x19.class, new jy(4))));
+    public static final ud4 b = new ud4("window", a10.n(a10.m(e39.class, new jy(1))));
+    public static final ud4 c = new ud4("logSourceMetrics", a10.n(a10.m(e39.class, new jy(2))));
+    public static final ud4 d = new ud4("globalMetrics", a10.n(a10.m(e39.class, new jy(3))));
+    public static final ud4 e = new ud4("appNamespace", a10.n(a10.m(e39.class, new jy(4))));
 
     @Override // p54
     public final void a(Object obj, Object obj2) {
-        yk2 yk2Var = (yk2) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, yk2Var.a);
-        yv7Var.a(c, yk2Var.b);
-        yv7Var.a(d, yk2Var.c);
-        yv7Var.a(e, yk2Var.d);
+        xk2 xk2Var = (xk2) obj;
+        hx7 hx7Var = (hx7) obj2;
+        hx7Var.a(b, xk2Var.a);
+        hx7Var.a(c, xk2Var.b);
+        hx7Var.a(d, xk2Var.c);
+        hx7Var.a(e, xk2Var.d);
     }
 }

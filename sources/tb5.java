@@ -1,46 +1,39 @@
 // default package
 
-import android.widget.LinearLayout;
-import org.telegram.ui.LaunchActivity;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class tb5 extends LinearLayout {
-    public boolean a;
-    public final /* synthetic */ fv7 b;
-    public final /* synthetic */ pb5 c;
-    public final /* synthetic */ qb5 d;
+public final class tb5 implements TextWatcher {
+    public final /* synthetic */ nd5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tb5(LaunchActivity launchActivity, fv7 fv7Var, pb5 pb5Var, qb5 qb5Var) {
-        super(launchActivity);
-        this.b = fv7Var;
-        this.c = pb5Var;
-        this.d = qb5Var;
-        this.a = false;
+    public tb5(nd5 nd5Var) {
+        this.a = nd5Var;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        this.a = true;
-        fv7 fv7Var = this.b;
-        fv7Var.setItemCount(5);
-        pb5 pb5Var = this.c;
-        pb5Var.setItemCount(5);
-        qb5 qb5Var = this.d;
-        qb5Var.setItemCount(5);
-        fv7Var.getLayoutParams().height = pl.M(54.0f) * 5;
-        pb5Var.getLayoutParams().height = pl.M(54.0f) * 5;
-        qb5Var.getLayoutParams().height = pl.M(54.0f) * 5;
-        this.a = false;
-        super.onMeasure(i, i2);
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.a) {
-            return;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        nd5 nd5Var = this.a;
+        vn vnVar = nd5Var.B1;
+        nd5Var.l5.a(TextUtils.isEmpty(editable), true);
+        int codePointCount = Character.codePointCount(editable, 0, editable.length());
+        int i = nd5Var.S1;
+        String valueOf = codePointCount + 25 > i ? String.valueOf(i - codePointCount) : null;
+        vnVar.a();
+        vnVar.setText(valueOf);
+        vnVar.setTextColor(codePointCount >= i ? -1280137 : -1);
+        if (codePointCount > i) {
+            wx0.E.a();
         }
-        super.requestLayout();
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,54 +1,30 @@
 // default package
 
-import java.lang.reflect.InvocationTargetException;
+import android.text.TextUtils;
+import org.telegram.messenger.voip.GroupCallMessage;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class xs4 {
-    public static final lra b = new lra(0);
-    public final /* synthetic */ dt4 a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class xs4 implements ug3 {
+    public final b6 a;
+    public final zd5 b;
 
-    public xs4(dt4 dt4Var) {
-        this.a = dt4Var;
+    public xs4(b6 b6Var, GroupCallMessage groupCallMessage) {
+        zd5 zd5Var = new zd5(b6Var.getContext());
+        this.b = zd5Var;
+        zd5Var.setBackgroundColor(mo2.o(-16777216, 34));
+        ywa ywaVar = zd5Var.w;
+        ywaVar.setMaxLines(1);
+        ywaVar.setSingleLine(true);
+        ywaVar.setEllipsize(TextUtils.TruncateAt.END);
+        zd5Var.set(groupCallMessage);
+        zd5Var.setAlpha(0.0f);
+        this.a = b6Var;
+        b6Var.addView(zd5Var);
     }
 
-    public static Class b(ClassLoader classLoader, String str) {
-        lra lraVar = b;
-        lra lraVar2 = (lra) lraVar.get(classLoader);
-        if (lraVar2 == null) {
-            lraVar2 = new lra(0);
-            lraVar.put(classLoader, lraVar2);
-        }
-        Class cls = (Class) lraVar2.get(str);
-        if (cls != null) {
-            return cls;
-        }
-        Class<?> cls2 = Class.forName(str, false, classLoader);
-        lraVar2.put(str, cls2);
-        return cls2;
-    }
-
-    public static Class c(ClassLoader classLoader, String str) {
-        try {
-            return b(classLoader, str);
-        } catch (ClassCastException e) {
-            throw new qr2(en4.x("Unable to instantiate fragment ", str, ": make sure class is a valid subclass of Fragment"), e);
-        } catch (ClassNotFoundException e2) {
-            throw new qr2(en4.x("Unable to instantiate fragment ", str, ": make sure class name exists"), e2);
-        }
-    }
-
-    public final as4 a(String str) {
-        try {
-            return (as4) c(this.a.w.b.getClassLoader(), str).getConstructor(null).newInstance(null);
-        } catch (IllegalAccessException e) {
-            throw new qr2(en4.x("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e);
-        } catch (InstantiationException e2) {
-            throw new qr2(en4.x("Unable to instantiate fragment ", str, ": make sure class name exists, is public, and has an empty constructor that is public"), e2);
-        } catch (NoSuchMethodException e3) {
-            throw new qr2(en4.x("Unable to instantiate fragment ", str, ": could not find Fragment constructor"), e3);
-        } catch (InvocationTargetException e4) {
-            throw new qr2(en4.x("Unable to instantiate fragment ", str, ": calling Fragment constructor caused an exception"), e4);
-        }
+    @Override // ug3
+    public final void a() {
+        this.a.removeView(this.b);
     }
 }

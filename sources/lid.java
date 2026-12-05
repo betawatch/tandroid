@@ -1,49 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import java.util.Locale;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class lid implements sjd {
-    public final byte a;
+public final class lid extends c4 {
+    public static final Parcelable.Creator<lid> CREATOR = new shd(10);
+    public double a;
+    public boolean b;
+    public int c;
+    public js d;
+    public int e;
+    public cnd f;
+    public double h;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public lid(int i) {
-        this.a = i;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return sjd.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
     public final boolean equals(Object obj) {
-        if (this == obj) {
+        if (obj == this) {
             return true;
         }
-        if (!(obj instanceof sjd)) {
+        if (!(obj instanceof lid)) {
             return false;
         }
-        sjd sjdVar = (sjd) obj;
-        return this.a == sjdVar.zza() && mjd.a.equals(sjdVar.zzb());
+        lid lidVar = (lid) obj;
+        if (this.a == lidVar.a && this.b == lidVar.b && this.c == lidVar.c && re1.d(this.d, lidVar.d) && this.e == lidVar.e) {
+            cnd cndVar = this.f;
+            if (re1.d(cndVar, cndVar) && this.h == lidVar.h) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // java.lang.annotation.Annotation
     public final int hashCode() {
-        return (this.a ^ 14552422) + (mjd.a.hashCode() ^ 2041407134);
+        return Arrays.hashCode(new Object[]{Double.valueOf(this.a), Boolean.valueOf(this.b), Integer.valueOf(this.c), this.d, Integer.valueOf(this.e), this.f, Double.valueOf(this.h)});
     }
 
-    @Override // java.lang.annotation.Annotation
     public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + mjd.a + ')';
+        return String.format(Locale.ROOT, "volume=%f", Double.valueOf(this.a));
     }
 
-    @Override // sjd
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // sjd
-    public final mjd zzb() {
-        return mjd.a;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        double d = this.a;
+        q6f.q(parcel, 2, 8);
+        parcel.writeDouble(d);
+        boolean z = this.b;
+        q6f.q(parcel, 3, 4);
+        parcel.writeInt(z ? 1 : 0);
+        int i2 = this.c;
+        q6f.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        q6f.k(parcel, 5, this.d, i);
+        int i3 = this.e;
+        q6f.q(parcel, 6, 4);
+        parcel.writeInt(i3);
+        q6f.k(parcel, 7, this.f, i);
+        double d2 = this.h;
+        q6f.q(parcel, 8, 8);
+        parcel.writeDouble(d2);
+        q6f.s(parcel, r);
     }
 }

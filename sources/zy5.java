@@ -1,30 +1,29 @@
 // default package
 
-import java.nio.ByteBuffer;
-import org.webrtc.JniCommon;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public abstract class zy5 {
+    public static final Integer a;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class zy5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ByteBuffer b;
-
-    public /* synthetic */ zy5(ByteBuffer byteBuffer, byte b) {
-        this.a = b;
-        this.b = byteBuffer;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ByteBuffer byteBuffer = this.b;
-        switch (b) {
-            case 0:
-                JniCommon.nativeFreeByteBuffer(byteBuffer);
-                break;
-            default:
-                JniCommon.nativeFreeByteBuffer(byteBuffer);
-                break;
+    static {
+        Integer num;
+        Object obj;
+        Integer num2 = null;
+        try {
+            obj = Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
+        } catch (Throwable unused) {
         }
+        if (obj instanceof Integer) {
+            num = (Integer) obj;
+            if (num != null && num.intValue() > 0) {
+                num2 = num;
+            }
+            a = num2;
+        }
+        num = null;
+        if (num != null) {
+            num2 = num;
+        }
+        a = num2;
     }
 }

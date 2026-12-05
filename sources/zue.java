@@ -1,64 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class zue {
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0068, code lost:
-    
-        return true;
-     */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x002e  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x001f  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static boolean a(cd3 cd3Var, boolean z) {
+    public static final Object a(vyb vybVar, w93 w93Var, Throwable th, wy2 wy2Var) {
+        rp4 rp4Var;
         int i;
-        d38 d38Var = new d38(16);
-        boolean z2 = true;
-        while (true) {
-            d38Var.K(8);
-            if (!cd3Var.d(d38Var.a, 0, 8, true)) {
-                break;
-            }
-            long C = d38Var.C();
-            int m = d38Var.m();
-            if (C != 1) {
-                i = 8;
-            } else {
-                if (!cd3Var.d(d38Var.a, 8, 8, true)) {
-                    break;
-                }
-                d38Var.M(16);
-                C = d38Var.G();
-                i = 16;
-            }
-            long j = i;
-            if (C < j) {
-                break;
-            }
-            int i2 = (int) (C - j);
-            if (z2) {
-                if (m != 1718909296 || i2 < 8) {
-                    break;
-                }
-                d38Var.K(4);
-                cd3Var.d(d38Var.a, 0, 4, false);
-                if (d38Var.m() != 1751476579) {
-                    break;
-                }
-                if (!z) {
-                    break;
-                }
-                cd3Var.a(i2 - 4, false);
-                z2 = false;
-            } else {
-                if (m == 1836086884) {
-                    break;
-                }
-                if (i2 != 0) {
-                    cd3Var.a(i2, false);
+        try {
+            if (wy2Var instanceof rp4) {
+                rp4Var = (rp4) wy2Var;
+                int i2 = rp4Var.c;
+                if ((i2 & TLObject.FLAG_31) != 0) {
+                    rp4Var.c = i2 - TLObject.FLAG_31;
+                    Object obj = rp4Var.b;
+                    i = rp4Var.c;
+                    if (i != 0) {
+                        e6f.b(obj);
+                        rp4Var.a = th;
+                        rp4Var.c = 1;
+                        Object a = w93Var.a(vybVar, th, rp4Var);
+                        Object obj2 = sz2.a;
+                        if (a == obj2) {
+                            return obj2;
+                        }
+                    } else {
+                        if (i != 1) {
+                            xob.c("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        th = rp4Var.a;
+                        e6f.b(obj);
+                    }
+                    return vgc.a;
                 }
             }
+            if (i != 0) {
+            }
+            return vgc.a;
+        } catch (Throwable th2) {
+            if (th != null && th != th2) {
+                wse.a(th2, th);
+            }
+            throw th2;
         }
-        return false;
+        rp4Var = new rp4(wy2Var);
+        Object obj3 = rp4Var.b;
+        i = rp4Var.c;
     }
 }

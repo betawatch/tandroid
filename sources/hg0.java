@@ -5,9 +5,9 @@ import android.graphics.drawable.Drawable;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public abstract class hg0 extends ViewGroup implements msa {
+public abstract class hg0 extends ViewGroup implements yta {
     public boolean a;
     public eg0 b;
     public int c;
@@ -43,7 +43,7 @@ public abstract class hg0 extends ViewGroup implements msa {
         drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);
     }
 
-    @Override // msa
+    @Override // yta
     public final void d(Runnable runnable) {
         this.e = runnable;
     }

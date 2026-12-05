@@ -1,64 +1,18 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class qed extends o35 {
-    public final hqb F;
+public final class qed implements ne0 {
+    public final /* synthetic */ g45 a;
 
-    public qed(Context context, Looper looper, ag4 ag4Var, hqb hqbVar, v35 v35Var, w35 w35Var) {
-        super(es7.s4, ag4Var, v35Var, w35Var, context, looper);
-        this.F = hqbVar;
+    public qed(g45 g45Var) {
+        this.a = g45Var;
     }
 
-    @Override // gh0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
-        return queryLocalInterface instanceof ied ? (ied) queryLocalInterface : new ied(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
-    }
-
-    @Override // gh0
-    public final bb4[] f() {
-        return kpd.c;
-    }
-
-    @Override // gh0
-    public final Bundle h() {
-        hqb hqbVar = this.F;
-        hqbVar.getClass();
-        Bundle bundle = new Bundle();
-        String str = hqbVar.a;
-        if (str != null) {
-            bundle.putString("api", str);
-        }
-        return bundle;
-    }
-
-    @Override // gh0
-    public final int i() {
-        return 203400000;
-    }
-
-    @Override // gh0
-    public final String l() {
-        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
-    }
-
-    @Override // gh0
-    public final String n() {
-        return "com.google.android.gms.common.telemetry.service.START";
-    }
-
-    @Override // gh0
-    public final boolean p() {
-        return true;
+    @Override // ne0
+    public final void a(boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        qf9 qf9Var = this.a.y;
+        qf9Var.sendMessage(qf9Var.obtainMessage(1, valueOf));
     }
 }

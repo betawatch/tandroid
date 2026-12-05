@@ -1,43 +1,42 @@
 // default package
 
-import java.util.concurrent.Future;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class due {
-    public static Object a(Future future) {
-        Object obj;
-        boolean z = false;
-        if (!future.isDone()) {
-            knb.g(a6f.a("Future was expected to be done: %s", future));
+    public static lk7 a(bd3 bd3Var, boolean z, boolean z2) {
+        lk7 S = new ap3((byte) 12).S(bd3Var, !z ? yp5.b : z2 ? yp5.c : null, 0);
+        if (S == null || S.a.length == 0) {
             return null;
         }
+        return S;
+    }
+
+    public static y17 b(l48 l48Var) {
+        l48Var.O(1);
+        int D = l48Var.D();
+        long j = l48Var.b + D;
+        int i = D / 18;
+        long[] jArr = new long[i];
+        long[] jArr2 = new long[i];
+        int i2 = 0;
         while (true) {
-            try {
-                obj = future.get();
+            if (i2 >= i) {
                 break;
-            } catch (InterruptedException unused) {
-                z = true;
-            } catch (Throwable th) {
-                if (z) {
-                    Thread.currentThread().interrupt();
-                }
-                throw th;
             }
+            long u = l48Var.u();
+            if (u == -1) {
+                jArr = Arrays.copyOf(jArr, i2);
+                jArr2 = Arrays.copyOf(jArr2, i2);
+                break;
+            }
+            jArr[i2] = u;
+            jArr2[i2] = l48Var.u();
+            l48Var.O(2);
+            i2++;
         }
-        if (z) {
-            Thread.currentThread().interrupt();
-        }
-        return obj;
-    }
-
-    public static xr5 b(RuntimeException runtimeException) {
-        xr5 xr5Var = new xr5();
-        xr5Var.m(runtimeException);
-        return xr5Var;
-    }
-
-    public static yr5 c(Object obj) {
-        return obj == null ? yr5.b : new yr5(obj);
+        l48Var.O((int) (j - l48Var.b));
+        return new y17(jArr, jArr2, false, (byte) 28);
     }
 }

@@ -1,6 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.app.Application;
+import java.lang.reflect.InvocationTargetException;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public interface gpc {
+public final class gpc extends tj5 {
+    public static gpc H;
+    public static final gl2 I = new gl2(29);
+    public final Application G;
+
+    public gpc(Application application) {
+        super((byte) 29);
+        this.G = application;
+    }
+
+    @Override // tj5, hpc
+    public final epc c(Class cls, b43 b43Var) {
+        b43Var.getClass();
+        if (this.G != null) {
+            return j(cls);
+        }
+        Application application = (Application) b43Var.b(I);
+        if (application != null) {
+            return k(cls, application);
+        }
+        if (!ql.class.isAssignableFrom(cls)) {
+            return eze.a(cls);
+        }
+        zf6.i("CreationExtras must have an application by `APPLICATION_KEY`");
+        return null;
+    }
+
+    @Override // tj5
+    public final epc j(Class cls) {
+        Application application = this.G;
+        if (application != null) {
+            return k(cls, application);
+        }
+        ucc.f("AndroidViewModelFactory constructed with empty constructor works only with create(modelClass: Class<T>, extras: CreationExtras).");
+        return null;
+    }
+
+    public final epc k(Class cls, Application application) {
+        if (!ql.class.isAssignableFrom(cls)) {
+            return eze.a(cls);
+        }
+        try {
+            epc epcVar = (epc) cls.getConstructor(Application.class).newInstance(application);
+            epcVar.getClass();
+            return epcVar;
+        } catch (IllegalAccessException e) {
+            zv9.c("Cannot create an instance of ", cls, e);
+            return null;
+        } catch (InstantiationException e2) {
+            zv9.c("Cannot create an instance of ", cls, e2);
+            return null;
+        } catch (NoSuchMethodException e3) {
+            zv9.c("Cannot create an instance of ", cls, e3);
+            return null;
+        } catch (InvocationTargetException e4) {
+            zv9.c("Cannot create an instance of ", cls, e4);
+            return null;
+        }
+    }
 }

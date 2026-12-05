@@ -2,9 +2,9 @@
 
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class x11 implements ruc {
+public final class x11 implements gwc {
     public Object a = a21.p;
     public wb1 b;
     public final /* synthetic */ y11 c;
@@ -13,29 +13,29 @@ public final class x11 implements ruc {
         this.c = y11Var;
     }
 
-    @Override // ruc
-    public final void a(s4a s4aVar, int i) {
+    @Override // gwc
+    public final void a(a6a a6aVar, int i) {
         wb1 wb1Var = this.b;
         if (wb1Var != null) {
-            wb1Var.a(s4aVar, i);
+            wb1Var.a(a6aVar, i);
         }
     }
 
-    public final Object b(ip4 ip4Var) {
-        sk1 sk1Var;
-        sk1 sk1Var2;
+    public final Object b(qp4 qp4Var) {
+        rk1 rk1Var;
+        rk1 rk1Var2;
         Object obj = this.a;
         boolean z = true;
         if (obj == a21.p || obj == a21.l) {
             AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = y11.f;
             y11 y11Var = this.c;
-            sk1 sk1Var3 = (sk1) atomicReferenceFieldUpdater.get(y11Var);
+            rk1 rk1Var3 = (rk1) atomicReferenceFieldUpdater.get(y11Var);
             while (true) {
                 if (y11Var.s()) {
                     this.a = a21.l;
                     Throwable k = y11Var.k();
                     if (k != null) {
-                        int i = dwa.a;
+                        int i = qxa.a;
                         throw k;
                     }
                     z = false;
@@ -44,42 +44,42 @@ public final class x11 implements ruc {
                     long j = a21.b;
                     long j2 = andIncrement / j;
                     int i2 = (int) (andIncrement % j);
-                    if (sk1Var3.d != j2) {
-                        sk1 h = y11Var.h(j2, sk1Var3);
+                    if (rk1Var3.d != j2) {
+                        rk1 h = y11Var.h(j2, rk1Var3);
                         if (h != null) {
-                            sk1Var = h;
+                            rk1Var = h;
                         } else {
                             continue;
                         }
                     } else {
-                        sk1Var = sk1Var3;
+                        rk1Var = rk1Var3;
                     }
-                    Object C = y11Var.C(sk1Var, i2, andIncrement, null);
-                    ju5 ju5Var = a21.m;
-                    if (C == ju5Var) {
-                        knb.g("unreachable");
+                    Object C = y11Var.C(rk1Var, i2, andIncrement, null);
+                    ct8 ct8Var = a21.m;
+                    if (C == ct8Var) {
+                        xob.c("unreachable");
                         return null;
                     }
-                    ju5 ju5Var2 = a21.o;
-                    if (C == ju5Var2) {
+                    ct8 ct8Var2 = a21.o;
+                    if (C == ct8Var2) {
                         if (andIncrement < y11Var.o()) {
-                            sk1Var.b();
+                            rk1Var.b();
                         }
-                        sk1Var3 = sk1Var;
+                        rk1Var3 = rk1Var;
                     } else {
                         if (C == a21.n) {
-                            wb1 a = a2e.a(qwe.a(ip4Var));
+                            wb1 a = q3e.a(hye.a(qp4Var));
                             try {
                                 this.b = a;
-                                Object C2 = y11Var.C(sk1Var, i2, andIncrement, this);
-                                if (C2 == ju5Var) {
-                                    a(sk1Var, i2);
+                                Object C2 = y11Var.C(rk1Var, i2, andIncrement, this);
+                                if (C2 == ct8Var) {
+                                    a(rk1Var, i2);
                                 } else {
-                                    if (C2 == ju5Var2) {
+                                    if (C2 == ct8Var2) {
                                         if (andIncrement < y11Var.o()) {
-                                            sk1Var.b();
+                                            rk1Var.b();
                                         }
-                                        sk1 sk1Var4 = (sk1) y11.f.get(y11Var);
+                                        rk1 rk1Var4 = (rk1) y11.f.get(y11Var);
                                         while (true) {
                                             if (y11Var.s()) {
                                                 wb1 wb1Var = this.b;
@@ -90,44 +90,44 @@ public final class x11 implements ruc {
                                                 if (k2 == null) {
                                                     wb1Var.resumeWith(Boolean.FALSE);
                                                 } else {
-                                                    wb1Var.resumeWith(new rj9(k2));
+                                                    wb1Var.resumeWith(new xk9(k2));
                                                 }
                                             } else {
                                                 long andIncrement2 = y11.c.getAndIncrement(y11Var);
                                                 long j3 = a21.b;
                                                 long j4 = andIncrement2 / j3;
                                                 int i3 = (int) (andIncrement2 % j3);
-                                                if (sk1Var4.d != j4) {
-                                                    sk1 h2 = y11Var.h(j4, sk1Var4);
+                                                if (rk1Var4.d != j4) {
+                                                    rk1 h2 = y11Var.h(j4, rk1Var4);
                                                     if (h2 != null) {
-                                                        sk1Var2 = h2;
+                                                        rk1Var2 = h2;
                                                     } else {
                                                         continue;
                                                     }
                                                 } else {
-                                                    sk1Var2 = sk1Var4;
+                                                    rk1Var2 = rk1Var4;
                                                 }
-                                                C2 = y11Var.C(sk1Var2, i3, andIncrement2, this);
-                                                sk1 sk1Var5 = sk1Var2;
+                                                C2 = y11Var.C(rk1Var2, i3, andIncrement2, this);
+                                                rk1 rk1Var5 = rk1Var2;
                                                 if (C2 == a21.m) {
-                                                    a(sk1Var5, i3);
+                                                    a(rk1Var5, i3);
                                                     break;
                                                 }
                                                 if (C2 == a21.o) {
                                                     if (andIncrement2 < y11Var.o()) {
-                                                        sk1Var5.b();
+                                                        rk1Var5.b();
                                                     }
-                                                    sk1Var4 = sk1Var5;
+                                                    rk1Var4 = rk1Var5;
                                                 } else {
                                                     if (C2 == a21.n) {
                                                         throw new IllegalStateException("unexpected");
                                                     }
-                                                    sk1Var5.b();
+                                                    rk1Var5.b();
                                                 }
                                             }
                                         }
                                     } else {
-                                        sk1Var.b();
+                                        rk1Var.b();
                                     }
                                     this.a = C2;
                                     this.b = null;
@@ -139,7 +139,7 @@ public final class x11 implements ruc {
                                 throw th;
                             }
                         }
-                        sk1Var.b();
+                        rk1Var.b();
                         this.a = C;
                     }
                 }

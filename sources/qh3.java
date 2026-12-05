@@ -1,41 +1,45 @@
 // default package
 
 import android.app.Dialog;
-import android.content.DialogInterface;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
+import android.view.View;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class qh3 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class qh3 extends qve {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ is4 b;
 
-    public /* synthetic */ qh3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public qh3(rh3 rh3Var, qh3 qh3Var) {
+        this.b = rh3Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // qve
+    public final View b(int i) {
         byte b = this.a;
-        Object obj = this.b;
+        is4 is4Var = this.b;
         switch (b) {
             case 0:
-                sh3 sh3Var = (sh3) obj;
-                Dialog dialog = sh3Var.w0;
+                Dialog dialog = ((rh3) is4Var).w0;
                 if (dialog != null) {
-                    sh3Var.onDismiss(dialog);
-                    break;
+                    return dialog.findViewById(i);
                 }
-                break;
+                return null;
             default:
-                ImageView imageView = ((PhotoViewer) obj).E3;
-                if (imageView != null) {
-                    imageView.animate().alpha(0.0f).withEndAction(new v58(this, (byte) 16)).setDuration(150L).start();
-                    break;
-                }
-                break;
+                throw new IllegalStateException("Fragment " + is4Var + " does not have a view");
         }
+    }
+
+    @Override // qve
+    public final boolean c() {
+        switch (this.a) {
+            case 0:
+                return ((rh3) this.b).A0;
+            default:
+                return false;
+        }
+    }
+
+    public qh3(is4 is4Var) {
+        this.b = is4Var;
     }
 }

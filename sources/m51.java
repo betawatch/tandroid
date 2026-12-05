@@ -17,9 +17,9 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class m51 extends nfc implements as7 {
+public final class m51 extends chc implements nt7 {
     public static qd e;
 
     public static int d0(ArrayList arrayList) {
@@ -48,46 +48,46 @@ public final class m51 extends nfc implements as7 {
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r11v0, types: [org.telegram.ui.ActionBar.AlertDialog$Builder] */
-    public static void g0(Activity activity, int i, TL_account.TL_businessChatLink tL_businessChatLink, stb stbVar) {
+    public static void g0(Activity activity, int i, TL_account.TL_businessChatLink tL_businessChatLink, hvb hvbVar) {
         e Q = LaunchActivity.Q();
         Activity X = pl.X(activity);
         View currentFocus = X != null ? X.getCurrentFocus() : null;
         byte b = 1;
         byte b2 = 0;
-        boolean z = Q != null && (Q.getFragmentView() instanceof psa) && ((psa) Q.getFragmentView()).R() > pl.M(20.0f);
+        boolean z = Q != null && (Q.getFragmentView() instanceof bua) && ((bua) Q.getFragmentView()).R() > pl.M(20.0f);
         qd[] qdVarArr = new qd[1];
-        ?? vdVar = z ? new vd(0, stbVar, activity) : new AlertDialog$Builder(0, stbVar, activity);
-        String M0 = qf6.M0(2131752672, null);
+        ?? vdVar = z ? new vd(0, hvbVar, activity) : new AlertDialog$Builder(0, hvbVar, activity);
+        String M0 = ag6.M0(2131752672, null);
         qd qdVar = vdVar.a;
         qdVar.S = M0;
-        j51 j51Var = new j51(activity, stbVar);
-        iw6.d0(i).O(pl.G0(), true);
+        j51 j51Var = new j51(activity, hvbVar);
+        sw6.d0(i).O(pl.G0(), true);
         j51Var.setInputType(49153);
         j51Var.setTextSize(1, 18.0f);
         j51Var.setText(tL_businessChatLink.title);
-        int i2 = wtb.j5;
-        uub.X(j51Var, i2, stbVar);
-        uub.l(j51Var, 34, wtb.Oi, stbVar);
-        uub.l(j51Var, 30, wtb.Ne, null);
-        j51Var.setHintText(qf6.M0(2131752674, null));
+        int i2 = lvb.j5;
+        jwb.X(j51Var, i2, hvbVar);
+        jwb.l(j51Var, 34, lvb.Oi, hvbVar);
+        jwb.l(j51Var, 30, lvb.Ne, null);
+        j51Var.setHintText(ag6.M0(2131752674, null));
         j51Var.setSingleLine(true);
         j51Var.setFocusable(true);
-        uub.F(j51Var, wtb.k6, wtb.l6, wtb.p7, stbVar);
+        jwb.F(j51Var, lvb.k6, lvb.l6, lvb.p7, hvbVar);
         j51Var.setImeOptions(6);
         j51Var.setBackgroundDrawable(null);
         j51Var.setPadding(0, 0, pl.M(42.0f), 0);
-        LinearLayout l = zt2.l(activity, 1);
+        LinearLayout l = tg4.l(activity, 1);
         TextView textView = new TextView(activity);
-        uub.X(textView, i2, stbVar);
+        jwb.X(textView, i2, hvbVar);
         textView.setTextSize(1, 16.0f);
-        textView.setText(qf6.M0(2131752673, null));
-        l.addView(textView, sye.k(24.0f, 5.0f, 24.0f, 12.0f, -1, -2));
-        l.addView(j51Var, sye.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
+        textView.setText(ag6.M0(2131752673, null));
+        l.addView(textView, j0f.k(24.0f, 5.0f, 24.0f, 12.0f, -1, -2));
+        l.addView(j51Var, j0f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
         vdVar.n(l);
         qdVar.a = pl.M(292.0f);
         j51Var.setOnEditorActionListener(new jf(j51Var, i, tL_businessChatLink, qdVarArr, currentFocus, (byte) 1));
-        vdVar.j(qf6.M0(2131751311, null), new kf(j51Var, i, tL_businessChatLink, b));
-        vdVar.g(qf6.M0(2131752562, null), new pn0((byte) 14));
+        vdVar.j(ag6.M0(2131751311, null), new kf(j51Var, i, tL_businessChatLink, b));
+        vdVar.g(ag6.M0(2131752562, null), new pn0((byte) 14));
         if (z) {
             e = qdVar;
             qdVarArr[0] = qdVar;
@@ -105,20 +105,20 @@ public final class m51 extends nfc implements as7 {
         j51Var.setSelection(j51Var.getText().length());
     }
 
-    @Override // nfc
-    public final void Z(ArrayList arrayList, lfc lfcVar) {
-        psb psbVar = null;
-        String M0 = qf6.M0(2131752683, null);
-        String M02 = qf6.M0(2131752676, null);
-        cec cecVar = new cec(2);
-        cecVar.m = M0;
-        cecVar.p = M02;
-        cecVar.k = R.raw.biz_links;
-        arrayList.add(cecVar);
-        lfcVar.V();
+    @Override // chc
+    public final void Z(ArrayList arrayList, ahc ahcVar) {
+        cub cubVar = null;
+        String M0 = ag6.M0(2131752683, null);
+        String M02 = ag6.M0(2131752676, null);
+        rfc rfcVar = new rfc(2);
+        rfcVar.m = M0;
+        rfcVar.p = M02;
+        rfcVar.k = R.raw.biz_links;
+        arrayList.add(rfcVar);
+        ahcVar.V();
         q51 d = q51.d(this.currentAccount);
-        if (d.b.size() < ah7.s1(d.a).n4.w2.f()) {
-            cec c = cec.c(1, R.drawable.menu_link_create, qf6.M0(2131752682, null));
+        if (d.b.size() < kh7.s1(d.a).n4.x2.f()) {
+            rfc c = rfc.c(1, R.drawable.menu_link_create, ag6.M0(2131752682, null));
             c.r = true;
             arrayList.add(c);
         }
@@ -131,20 +131,20 @@ public final class m51 extends nfc implements as7 {
             i2++;
             l51 l51Var = new l51();
             l51Var.a = (TL_account.TL_businessChatLink) obj;
-            cec cecVar2 = new cec(29);
-            cecVar2.H = l51Var;
-            arrayList.add(cecVar2);
+            rfc rfcVar2 = new rfc(29);
+            rfcVar2.H = l51Var;
+            arrayList.add(rfcVar2);
         }
-        lfcVar.U();
-        TLRPC.User f = ygc.h(this.currentAccount).f();
-        String k = a10.k(new StringBuilder(), ah7.s1(this.currentAccount).P2, "/");
+        ahcVar.U();
+        TLRPC.User f = nic.h(this.currentAccount).f();
+        String k = a10.k(new StringBuilder(), kh7.s1(this.currentAccount).P2, "/");
         ArrayList arrayList3 = new ArrayList(2);
-        String p = mhc.p(f);
+        String p = bjc.p(f);
         if (p != null) {
             arrayList3.add(k.concat(p));
         }
-        ArrayList v = jx2.r(this.currentAccount).v(6);
-        ArrayList v2 = jx2.r(this.currentAccount).v(7);
+        ArrayList v = ix2.r(this.currentAccount).v(6);
+        ArrayList v2 = ix2.r(this.currentAccount).v(7);
         if (!TextUtils.isEmpty(f.phone) && v != null && v2 != null && (d0(v) != 1 || d0(v2) != 2)) {
             StringBuilder l = a10.l(k, "+");
             l.append(f.phone);
@@ -153,7 +153,7 @@ public final class m51 extends nfc implements as7 {
         if (arrayList3.isEmpty()) {
             return;
         }
-        String a0 = arrayList3.size() == 2 ? qf6.a0(null, null, 2131752677, arrayList3.get(0), arrayList3.get(1)) : qf6.a0(null, null, 2131752678, arrayList3.get(0));
+        String a0 = arrayList3.size() == 2 ? ag6.a0(null, null, 2131752677, arrayList3.get(0), arrayList3.get(1)) : ag6.a0(null, null, 2131752678, arrayList3.get(0));
         SpannableString spannableString = new SpannableString(a0);
         int size2 = arrayList3.size();
         while (i < size2) {
@@ -162,30 +162,30 @@ public final class m51 extends nfc implements as7 {
             String str = (String) obj2;
             int indexOf = a0.indexOf(str);
             if (indexOf > -1) {
-                dj djVar = new dj(a10.i("https://", str), psbVar);
+                dj djVar = new dj(a10.i("https://", str), cubVar);
                 djVar.f = this;
                 spannableString.setSpan(djVar, indexOf, str.length() + indexOf, 33);
             }
         }
-        arrayList.add(cec.D(spannableString));
+        arrayList.add(rfc.D(spannableString));
     }
 
-    @Override // nfc
+    @Override // chc
     public final CharSequence a0() {
-        return qf6.M0(2131752683, null);
+        return ag6.M0(2131752683, null);
     }
 
-    @Override // nfc
-    public final boolean c0(cec cecVar, View view) {
+    @Override // chc
+    public final boolean c0(rfc rfcVar, View view) {
         final byte b = 0;
-        if (cecVar.a == 29) {
-            Object obj = cecVar.H;
+        if (rfcVar.a == 29) {
+            Object obj = rfcVar.H;
             if (obj instanceof l51) {
                 final TL_account.TL_businessChatLink tL_businessChatLink = ((l51) obj).a;
-                dy5 K = dy5.K(this, view);
-                K.b(R.drawable.msg_copy, qf6.M0(2131751724, null), new ts0(tL_businessChatLink, (byte) 12), false);
+                ny5 K = ny5.K(this, view);
+                K.b(R.drawable.msg_copy, ag6.M0(2131751724, null), new ts0(tL_businessChatLink, (byte) 12), false);
                 final byte b2 = 2;
-                K.b(R.drawable.msg_share, qf6.M0(2131748668, null), new Runnable(this) { // from class: g51
+                K.b(R.drawable.msg_share, ag6.M0(2131748668, null), new Runnable(this) { // from class: g51
                     public final /* synthetic */ m51 b;
 
                     {
@@ -203,16 +203,16 @@ public final class m51 extends nfc implements as7 {
                                 break;
                             case 1:
                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, m51Var.getResourceProvider(), m51Var.getParentActivity());
-                                String M0 = qf6.M0(2131752680, null);
+                                String M0 = ag6.M0(2131752680, null);
                                 qd qdVar = alertDialog$Builder.a;
                                 qdVar.S = M0;
-                                qdVar.U = qf6.M0(2131752681, null);
-                                alertDialog$Builder.j(qf6.M0(2131746035, null), new g11(m51Var, tL_businessChatLink2, (byte) 2));
-                                alertDialog$Builder.g(qf6.M0(2131752562, null), null);
+                                qdVar.U = ag6.M0(2131752681, null);
+                                alertDialog$Builder.j(ag6.M0(2131745995, null), new g11(m51Var, tL_businessChatLink2, (byte) 2));
+                                alertDialog$Builder.g(ag6.M0(2131752562, null), null);
                                 m51Var.showDialog(qdVar);
                                 TextView textView = (TextView) qdVar.c(-1);
                                 if (textView != null) {
-                                    uub.X(textView, wtb.q7, m51Var.getResourceProvider());
+                                    jwb.X(textView, lvb.q7, m51Var.getResourceProvider());
                                     break;
                                 }
                                 break;
@@ -226,7 +226,7 @@ public final class m51 extends nfc implements as7 {
                         }
                     }
                 }, false);
-                K.b(R.drawable.msg_edit, qf6.M0(2131745992, null), new Runnable(this) { // from class: g51
+                K.b(R.drawable.msg_edit, ag6.M0(2131745952, null), new Runnable(this) { // from class: g51
                     public final /* synthetic */ m51 b;
 
                     {
@@ -244,16 +244,16 @@ public final class m51 extends nfc implements as7 {
                                 break;
                             case 1:
                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, m51Var.getResourceProvider(), m51Var.getParentActivity());
-                                String M0 = qf6.M0(2131752680, null);
+                                String M0 = ag6.M0(2131752680, null);
                                 qd qdVar = alertDialog$Builder.a;
                                 qdVar.S = M0;
-                                qdVar.U = qf6.M0(2131752681, null);
-                                alertDialog$Builder.j(qf6.M0(2131746035, null), new g11(m51Var, tL_businessChatLink2, (byte) 2));
-                                alertDialog$Builder.g(qf6.M0(2131752562, null), null);
+                                qdVar.U = ag6.M0(2131752681, null);
+                                alertDialog$Builder.j(ag6.M0(2131745995, null), new g11(m51Var, tL_businessChatLink2, (byte) 2));
+                                alertDialog$Builder.g(ag6.M0(2131752562, null), null);
                                 m51Var.showDialog(qdVar);
                                 TextView textView = (TextView) qdVar.c(-1);
                                 if (textView != null) {
-                                    uub.X(textView, wtb.q7, m51Var.getResourceProvider());
+                                    jwb.X(textView, lvb.q7, m51Var.getResourceProvider());
                                     break;
                                 }
                                 break;
@@ -268,7 +268,7 @@ public final class m51 extends nfc implements as7 {
                     }
                 }, false);
                 final byte b3 = 1;
-                K.b(R.drawable.msg_delete, qf6.M0(2131751555, null), new Runnable(this) { // from class: g51
+                K.b(R.drawable.msg_delete, ag6.M0(2131751555, null), new Runnable(this) { // from class: g51
                     public final /* synthetic */ m51 b;
 
                     {
@@ -286,16 +286,16 @@ public final class m51 extends nfc implements as7 {
                                 break;
                             case 1:
                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, m51Var.getResourceProvider(), m51Var.getParentActivity());
-                                String M0 = qf6.M0(2131752680, null);
+                                String M0 = ag6.M0(2131752680, null);
                                 qd qdVar = alertDialog$Builder.a;
                                 qdVar.S = M0;
-                                qdVar.U = qf6.M0(2131752681, null);
-                                alertDialog$Builder.j(qf6.M0(2131746035, null), new g11(m51Var, tL_businessChatLink2, (byte) 2));
-                                alertDialog$Builder.g(qf6.M0(2131752562, null), null);
+                                qdVar.U = ag6.M0(2131752681, null);
+                                alertDialog$Builder.j(ag6.M0(2131745995, null), new g11(m51Var, tL_businessChatLink2, (byte) 2));
+                                alertDialog$Builder.g(ag6.M0(2131752562, null), null);
                                 m51Var.showDialog(qdVar);
                                 TextView textView = (TextView) qdVar.c(-1);
                                 if (textView != null) {
-                                    uub.X(textView, wtb.q7, m51Var.getResourceProvider());
+                                    jwb.X(textView, lvb.q7, m51Var.getResourceProvider());
                                     break;
                                 }
                                 break;
@@ -317,38 +317,38 @@ public final class m51 extends nfc implements as7 {
         return false;
     }
 
-    @Override // nfc, org.telegram.ui.ActionBar.e
+    @Override // chc, org.telegram.ui.ActionBar.e
     public final View createView(Context context) {
         setHasOwnBackground(true);
         super.createView(context);
-        this.simpleActionBar.setTitle(qf6.M0(2131752683, null));
+        this.simpleActionBar.setTitle(ag6.M0(2131752683, null));
         this.b.setBackground(null);
-        this.a.y1();
+        this.a.x1();
         this.a.setSectionsDrawBackground(true);
         this.a.g3.r = false;
         return this.fragmentView;
     }
 
-    @Override // as7
+    @Override // nt7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        lfc lfcVar;
-        if (i == es7.J1 || i == es7.k0) {
+        ahc ahcVar;
+        if (i == rt7.L1 || i == rt7.m0) {
             wa waVar = this.a;
-            if (waVar == null || (lfcVar = waVar.g3) == null) {
+            if (waVar == null || (ahcVar = waVar.g3) == null) {
                 return;
             }
-            lfcVar.O(true);
+            ahcVar.O(true);
             return;
         }
-        if (i != es7.K1) {
-            if (i == es7.L1) {
+        if (i != rt7.M1) {
+            if (i == rt7.N1) {
                 q51.d(this.currentAccount).a(this, ((TL_account.TL_businessChatLink) objArr[0]).link);
             }
         } else {
             TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) objArr[0];
-            Bundle j = x07.j(6, "chatMode");
+            Bundle j = wx6.j(6, "chatMode");
             j.putString("business_link", tL_businessChatLink.link);
-            presentFragment(new cw1(j));
+            presentFragment(new bw1(j));
         }
     }
 
@@ -361,7 +361,7 @@ public final class m51 extends nfc implements as7 {
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final mc9 getListViewForSimpleGlass() {
+    public final td9 getListViewForSimpleGlass() {
         return this.a;
     }
 
@@ -385,26 +385,26 @@ public final class m51 extends nfc implements as7 {
 
     @Override // org.telegram.ui.ActionBar.e
     public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, es7.J1);
-        getNotificationCenter().b(this, es7.K1);
-        getNotificationCenter().b(this, es7.L1);
-        getNotificationCenter().b(this, es7.k0);
+        getNotificationCenter().b(this, rt7.L1);
+        getNotificationCenter().b(this, rt7.M1);
+        getNotificationCenter().b(this, rt7.N1);
+        getNotificationCenter().b(this, rt7.m0);
         q51 d = q51.d(this.currentAccount);
         if (d.d) {
             d.e(false, true);
         } else {
             d.e(true, true);
         }
-        jx2.r(this.currentAccount).D(false);
+        ix2.r(this.currentAccount).D(false);
         return super.onFragmentCreate();
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, es7.J1);
-        getNotificationCenter().n(this, es7.K1);
-        getNotificationCenter().n(this, es7.L1);
-        getNotificationCenter().n(this, es7.k0);
+        getNotificationCenter().n(this, rt7.L1);
+        getNotificationCenter().n(this, rt7.M1);
+        getNotificationCenter().n(this, rt7.N1);
+        getNotificationCenter().n(this, rt7.m0);
         u31.e();
         super.onFragmentDestroy();
     }

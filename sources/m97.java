@@ -1,60 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.content.Context;
+import android.view.View;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class m97 extends qc2 {
-    public int W;
-    public Runnable X;
-    public final /* synthetic */ q97 Y;
+public final class m97 extends dqc {
+    public final /* synthetic */ Context a;
+    public final /* synthetic */ ga7 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m97(q97 q97Var, su suVar, stb stbVar) {
-        super(null, suVar, stbVar);
-        this.Y = q97Var;
-        this.W = -1;
+    public m97(ga7 ga7Var, Context context) {
+        this.b = ga7Var;
+        this.a = context;
     }
 
-    @Override // qc2, zd3
-    public final void N() {
-        super.N();
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            pl.r(runnable);
-        }
-        l97 l97Var = new l97(this, (byte) 0);
-        this.X = l97Var;
-        pl.e3(l97Var);
-        q97 q97Var = this.Y;
-        if (q97Var.W) {
-            q97Var.W = false;
-            pl.e3(new l97(this, (byte) 1));
-        }
+    @Override // dqc
+    public final View d(int i) {
+        return new aa7(this.b, this.a, i);
     }
 
-    @Override // qc2
-    public final void V() {
-        w97 w97Var = this.Y.d0;
-        pl.r(w97Var.E);
-        w97Var.E.run();
-        if (this.W == -1) {
-            this.W = es7.f(w97Var.x).p(null, this.W, false);
-        }
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            pl.r(runnable);
-            this.X = null;
-        }
+    @Override // dqc
+    public final int e() {
+        return this.b.e.a.size();
     }
 
-    @Override // qc2, zd3, xc9
-    public final void g() {
-        super.g();
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            pl.r(runnable);
-        }
-        l97 l97Var = new l97(this, (byte) 2);
-        this.X = l97Var;
-        pl.e3(l97Var);
+    @Override // dqc
+    public final int h(int i) {
+        return ((da7) this.b.e.a.get(i)).a;
     }
 }

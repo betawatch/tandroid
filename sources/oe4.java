@@ -1,136 +1,77 @@
 // default package
 
-import android.os.SystemClock;
-import j$.util.concurrent.ConcurrentHashMap;
 import java.io.File;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class oe4 {
-    public final /* synthetic */ Object a;
-    public final /* synthetic */ TLRPC.Document b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ qe4 e;
+public final /* synthetic */ class oe4 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ ArrayList c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public oe4(qe4 qe4Var, Object obj, TLRPC.Document document, String str, int i) {
-        this.e = qe4Var;
-        this.a = obj;
-        this.b = document;
-        this.c = str;
-        this.d = i;
+    public /* synthetic */ oe4(int i, ArrayList arrayList) {
+        this.b = i;
+        this.c = arrayList;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x004b, code lost:
-    
-        if (r6 > r8) goto L22;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(ae4 ae4Var, long j, long j2) {
-        int i;
-        nq5 nq5Var = this.e.F;
-        if (nq5Var != null) {
-            dr5 dr5Var = nq5Var.b;
-            String str = this.c;
-            dr5Var.u.put(str, new long[]{j, j2});
-            if (!dr5Var.h.isEmpty() && (i = ae4Var.J) > 0) {
-                long j3 = i;
-                if (ae4Var.a0 > j3) {
-                    ArrayList arrayList = ae4Var.M;
-                    if (arrayList != null) {
-                        long j4 = Long.MAX_VALUE;
-                        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                            try {
-                                j4 = Math.min(j4, ((yd4) arrayList.get(i2)).a);
-                            } catch (Throwable th) {
-                                ve4.g(th, true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ArrayList arrayList = this.c;
+                int i = this.b;
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    File file = (File) arrayList.get(i2);
+                    File file2 = new File(file.getAbsolutePath() + ".enc");
+                    if (file2.exists()) {
+                        try {
+                            if (!file2.delete()) {
+                                file2.deleteOnExit();
                             }
+                        } catch (Exception e) {
+                            ef4.g(e, true);
+                        }
+                        try {
+                            File file3 = new File(a.b.getCacheDir(), file.getName() + ".enc.key");
+                            if (!file3.delete()) {
+                                file3.deleteOnExit();
+                            }
+                        } catch (Exception e2) {
+                            ef4.g(e2, true);
+                        }
+                    } else if (file.exists()) {
+                        try {
+                            if (!file.delete()) {
+                                file.deleteOnExit();
+                            }
+                        } catch (Exception e3) {
+                            ef4.g(e3, true);
                         }
                     }
-                    dr5Var.s.b(new ph4((Object) nq5Var, (Object) str, (Object) ae4Var, (byte) 25));
+                    try {
+                        File file4 = new File(file.getParentFile(), "q_" + file.getName());
+                        if (file4.exists() && !file4.delete()) {
+                            file4.deleteOnExit();
+                        }
+                    } catch (Exception e4) {
+                        ef4.g(e4, true);
+                    }
                 }
-            }
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j5 = ae4Var.L;
-            if (j5 == 0 || j5 < elapsedRealtime - 500 || j == 0) {
-                ae4Var.L = elapsedRealtime;
-                pl.e3(new j40(nq5Var.a, j, j2, str));
-            }
+                if (i == 2) {
+                    kr5.z().f();
+                    break;
+                }
+                break;
+            default:
+                kh7.s1(this.b).k4(this.c, true);
+                break;
         }
     }
 
-    public final void b(ae4 ae4Var, int i) {
-        int i2;
-        Object obj = this.a;
-        qe4 qe4Var = this.e;
-        ConcurrentHashMap concurrentHashMap = qe4Var.x;
-        String str = this.c;
-        concurrentHashMap.remove(str);
-        qe4.K.c(new ex2(qe4Var, ae4Var.e1, ae4Var, (byte) 27), 0L);
-        nq5 nq5Var = qe4Var.F;
-        if (nq5Var != null) {
-            nq5Var.b.u.remove(str);
-            i2 = i;
-            pl.e3(new cr1((Object) nq5Var, (Object) str, i2, nq5Var.a, (byte) 6));
-        } else {
-            i2 = i;
-        }
-        if (this.b == null || !(obj instanceof u87) || i2 != 0) {
-            if (i2 == -1) {
-                LaunchActivity.E(2);
-            }
-        } else {
-            ns3 downloadController = qe4Var.getDownloadController();
-            u87 u87Var = (u87) obj;
-            downloadController.getClass();
-            pl.e3(new fj7((Object) downloadController, (Object) u87Var, i2, (byte) 22));
-            downloadController.getMessagesStorage().a.b(new is3(downloadController, u87Var, (byte) 0));
-        }
-    }
-
-    public final void c(ae4 ae4Var, File file) {
-        Object obj = this.a;
-        qe4 qe4Var = this.e;
-        byte b = 27;
-        if (!ae4Var.y && ae4Var.z) {
-            qe4.K.c(new ex2(qe4Var, ae4Var.e1, ae4Var, b), 0L);
-            return;
-        }
-        bf4 F = qe4.F(obj);
-        if (F != null) {
-            cf4 cf4Var = qe4Var.getFileLoader().d;
-            cf4Var.getClass();
-            if (file != null) {
-                cf4Var.i(new ex2(cf4Var, file, F, (byte) 28));
-            }
-        }
-        if (obj instanceof u87) {
-            u87 u87Var = (u87) obj;
-            if (this.b != null && u87Var.P) {
-                ns3 downloadController = qe4Var.getDownloadController();
-                downloadController.getClass();
-                if (u87Var.F0() != null) {
-                    pl.e3(new ks3(downloadController, u87Var.F0(), u87Var, (byte) 1));
-                }
-            }
-        }
-        if (!ae4Var.y) {
-            qe4Var.x.remove(this.c);
-            nq5 nq5Var = qe4Var.F;
-            if (nq5Var != null) {
-                String str = this.c;
-                Object obj2 = this.a;
-                byte b2 = this.d;
-                nq5Var.b.u.remove(str);
-                pl.e3(new m62(nq5Var, file, str, nq5Var.a, obj2, b2));
-            }
-        }
-        qe4.K.c(new ex2(qe4Var, ae4Var.e1, ae4Var, b), 0L);
+    public /* synthetic */ oe4(ArrayList arrayList, int i) {
+        this.c = arrayList;
+        this.b = i;
     }
 }

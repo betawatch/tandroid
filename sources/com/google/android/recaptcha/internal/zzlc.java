@@ -4,11 +4,11 @@ import android.content.Context;
 import java.util.Map;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class zzlc implements zzlb {
     private final Context zza;
-    private final Map zzb = vo6.c(new q28(2, "activity"), new q28(3, "phone"), new q28(4, "input_method"), new q28(5, MediaStreamTrack.AUDIO_TRACK_KIND));
+    private final Map zzb = fp6.c(new y38(2, "activity"), new y38(3, "phone"), new y38(4, "input_method"), new y38(5, MediaStreamTrack.AUDIO_TRACK_KIND));
 
     public zzlc(Context context) {
         this.zza = context;
@@ -27,7 +27,7 @@ public final class zzlc implements zzlb {
         }
         Integer num = (Integer) obj;
         if (num == null) {
-            h7d.e(4, 5, null);
+            b8d.e(4, 5, null);
             return null;
         }
         Object obj2 = this.zzb.get(Integer.valueOf(num.intValue()));

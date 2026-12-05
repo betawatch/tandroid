@@ -1,43 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class ze9 extends us5 {
-    public static final ze9 n;
-    public final transient uv7 e;
-    public final transient int f;
-    public transient ts5 h;
+import android.view.View;
+import android.view.ViewParent;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLObject;
 
-    static {
-        uv7 uv7Var = new uv7();
-        uv7Var.d(3);
-        n = new ze9(uv7Var);
-    }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class ze9 extends FrameLayout {
+    public View a;
 
-    public ze9(uv7 uv7Var) {
-        this.e = uv7Var;
-        long j = 0;
-        int i = 0;
-        while (true) {
-            int i2 = uv7Var.c;
-            if (i >= i2) {
-                this.f = twe.d(j);
-                return;
-            } else {
-                v2f.j(i, i2);
-                j += uv7Var.b[i];
-                i++;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        View view = this.a;
+        if (view == null) {
+            ViewParent parent = getParent();
+            while (true) {
+                if (!(parent instanceof View)) {
+                    view = null;
+                    break;
+                } else {
+                    if (parent instanceof RecyclerView) {
+                        view = (RecyclerView) parent;
+                        break;
+                    }
+                    parent = parent.getParent();
+                }
             }
         }
+        int max = view != null ? Math.max(0, (view.getMeasuredHeight() - view.getPaddingTop()) - view.getPaddingBottom()) : 0;
+        if (max > 0) {
+            i2 = View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_30);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 
-    @Override // es5
-    public final boolean m() {
-        throw null;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final int size() {
-        return this.f;
+    public void setViewportView(View view) {
+        if (this.a == view) {
+            return;
+        }
+        this.a = view;
+        requestLayout();
     }
 }

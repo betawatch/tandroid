@@ -1,48 +1,35 @@
 // default package
 
-import android.text.TextUtils;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class sl5 {
-    public final int a;
-    public final int b;
+    public final mr4 a;
+    public final String b;
     public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
 
-    public sl5(int i, String str, int i2, String str2, String str3, String str4) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = str2;
-        this.e = str3;
-        this.f = str4;
+    public sl5(mr4 mr4Var, String str, String str2) {
+        lr4 a = mr4Var.a();
+        a.a = null;
+        a.l = null;
+        this.a = new mr4(a);
+        this.b = str;
+        this.c = str2;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj != null && sl5.class == obj.getClass()) {
-            sl5 sl5Var = (sl5) obj;
-            if (this.a == sl5Var.a && this.b == sl5Var.b && TextUtils.equals(this.c, sl5Var.c) && TextUtils.equals(this.d, sl5Var.d) && TextUtils.equals(this.e, sl5Var.e) && TextUtils.equals(this.f, sl5Var.f)) {
-                return true;
-            }
+        if (!(obj instanceof sl5)) {
+            return false;
         }
-        return false;
+        sl5 sl5Var = (sl5) obj;
+        return this.a.equals(sl5Var.a) && Objects.equals(this.b, sl5Var.b) && Objects.equals(this.c, sl5Var.c);
     }
 
     public final int hashCode() {
-        int i = ((this.a * 31) + this.b) * 31;
-        String str = this.c;
-        int hashCode = (i + (str != null ? str.hashCode() : 0)) * 31;
-        String str2 = this.d;
-        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
-        String str3 = this.e;
-        int hashCode3 = (hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31;
-        String str4 = this.f;
-        return hashCode3 + (str4 != null ? str4.hashCode() : 0);
+        return Objects.hash(this.a, this.b, this.c);
     }
 }

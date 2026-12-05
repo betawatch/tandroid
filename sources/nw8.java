@@ -1,42 +1,39 @@
 // default package
 
+import android.graphics.RectF;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nw8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ow8 b;
+    public final /* synthetic */ TLRPC.User b;
 
-    public /* synthetic */ nw8(ow8 ow8Var, byte b) {
+    public /* synthetic */ nw8(TLRPC.User user, byte b) {
         this.a = b;
-        this.b = ow8Var;
+        this.b = user;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ow8 ow8Var = this.b;
+        TLRPC.User user = this.b;
         switch (b) {
             case 0:
-                ProfileActivity profileActivity = ow8Var.x0;
-                aw8 aw8Var = profileActivity.T5;
-                if (aw8Var != null) {
-                    aw8Var.dismiss();
-                    profileActivity.T5 = null;
-                    break;
-                }
+                RectF rectF = ProfileActivity.a7;
+                pl.g("@" + bjc.p(user));
+                break;
+            case 1:
+                ps8.b1(new ArrayList(Arrays.asList(user)));
+                break;
+            case 2:
+                ps8.b1(new ArrayList(Arrays.asList(user)));
                 break;
             default:
-                try {
-                    mc9 currentListView = ow8Var.r0.O.getCurrentListView();
-                    if (currentListView != null && currentListView.getAdapter() != null) {
-                        currentListView.getAdapter().f();
-                        break;
-                    }
-                } catch (Throwable unused) {
-                    return;
-                }
+                ps8.b1(new ArrayList(Arrays.asList(user)));
                 break;
         }
     }

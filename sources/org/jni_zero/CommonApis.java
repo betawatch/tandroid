@@ -3,12 +3,12 @@ package org.jni_zero;
 import java.util.HashMap;
 import java.util.Map;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 @JNINamespace("jni_zero")
 /* loaded from: classes.dex */
 public class CommonApis {
 
-    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+    /* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
     interface Natives {
         void deleteDeleterBasePtr(long j, long j2);
 

@@ -1,59 +1,47 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class s6a extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ r6a b;
-    public final /* synthetic */ boolean[] c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ r6a e;
-    public final /* synthetic */ u6a f;
+public final class s6a extends lp {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ g8a d;
 
-    public s6a(u6a u6aVar, boolean z, r6a r6aVar, boolean[] zArr, boolean z2, r6a r6aVar2) {
-        this.f = u6aVar;
-        this.a = z;
-        this.b = r6aVar;
-        this.c = zArr;
-        this.d = z2;
-        this.e = r6aVar2;
+    public /* synthetic */ s6a(g8a g8aVar, byte b) {
+        this.c = b;
+        this.d = g8aVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        r6a r6aVar;
-        u6a u6aVar = this.f;
-        b66 b66Var = u6aVar.s;
-        boolean z = this.a;
-        float f = z ? 1.0f : 0.0f;
-        u6aVar.J = f;
-        pl.Y1(u6aVar.c, u6aVar.d, f, u6aVar.e);
-        b66Var.invalidate();
-        if (!z) {
-            u6aVar.w.setAlpha(u6aVar.J);
-        }
-        if (u6aVar.J < 0.5f && !z && (r6aVar = this.b) != null) {
-            boolean[] zArr = this.c;
-            if (!zArr[0]) {
-                zArr[0] = true;
-                r6aVar.run();
-            }
-        }
-        if (!z) {
-            if (this.d) {
-                u6aVar.a.b = false;
-                u6aVar.Q.i0.invalidate();
-            }
-            es7.e().k(es7.k1, 4);
-        }
-        u6aVar.L = null;
-        b66Var.invalidate();
-        r6a r6aVar2 = this.e;
-        if (r6aVar2 != null) {
-            r6aVar2.run();
+    @Override // lp
+    public final int i(int i) {
+        int i2;
+        byte b = this.c;
+        g8a g8aVar = this.d;
+        switch (b) {
+            case 0:
+                return (g8aVar.x0.indexOfKey(i) >= 0 || g8aVar.A0.indexOfKey(i) >= 0 || i == g8aVar.f || i == g8aVar.E || i == g8aVar.n || i == g8aVar.h || i == g8aVar.w || i == g8aVar.a || i == g8aVar.y) ? g8aVar.s0.J : ((i < g8aVar.F || i >= g8aVar.G) && !g8aVar.R) ? 5 : 8;
+            default:
+                q7a q7aVar = g8aVar.r0;
+                int d = q7aVar.d(i);
+                if (d == 6) {
+                    return g8aVar.s0.J;
+                }
+                if (d == 5) {
+                    return 8;
+                }
+                g8a g8aVar2 = q7aVar.s;
+                if (g8aVar2.a0 == 14) {
+                    ArrayList arrayList = g8aVar2.D1;
+                    if (arrayList != null && i >= (i2 = q7aVar.c) && i - i2 < arrayList.size()) {
+                        return 8;
+                    }
+                } else {
+                    if (i > q7aVar.c && (i - r0) - 1 < g8aVar2.E1.size()) {
+                        return 8;
+                    }
+                }
+                return 5;
         }
     }
 }

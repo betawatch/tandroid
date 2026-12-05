@@ -1,46 +1,34 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class gh3 extends AnimatorListenerAdapter {
+public final class gh3 implements Interpolator {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nh3 b;
 
-    public /* synthetic */ gh3(nh3 nh3Var, byte b) {
+    public /* synthetic */ gh3(byte b) {
         this.a = b;
-        this.b = nh3Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        nh3 nh3Var = this.b;
-        switch (b) {
+    @Override // android.animation.TimeInterpolator
+    public final float getInterpolation(float f) {
+        switch (this.a) {
             case 0:
-                nh3Var.W3 = 1.0f;
-                nh3Var.Z3 = null;
-                nh3Var.a4 = null;
-                nh3Var.b4 = null;
-                nh3Var.invalidate();
-                break;
-            case 1:
-                nh3Var.X3 = 1.0f;
-                nh3Var.invalidate();
-                break;
-            default:
-                int i = (nh3Var.T2 ? 1 : 0) + (nh3Var.R2 ? 2 : 0) + (nh3Var.S2 ? 4 : 0);
-                int i2 = nh3Var.w4;
-                if (i2 != i) {
-                    nh3Var.J(i2, i);
-                } else {
-                    nh3Var.A4 = false;
-                    nh3Var.y4 = i2;
+                if (f < 0.33f) {
+                    return (f / 0.33f) * 0.1f;
                 }
-                nh3Var.invalidate();
-                break;
+                float f2 = f - 0.33f;
+                return f2 < 0.33f ? io9.x(f2, 0.34f, 0.15f, 0.1f) : (((f2 - 0.34f) / 0.33f) * 0.05f) - 0.05f;
+            case 1:
+                return f * f * f * f * f;
+            case 2:
+            case 3:
+            default:
+                float f3 = f - 1.0f;
+                return (f3 * f3 * f3 * f3 * f3) + 1.0f;
+            case 4:
+                return (float) Math.pow(f, 2.0d);
         }
     }
 }

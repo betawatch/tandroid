@@ -1,26 +1,22 @@
 // default package
 
-import java.util.HashSet;
+import android.net.Uri;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class ex6 {
-    public static final HashSet a = new HashSet();
-    public static String b = "media3.common";
+public final class ex6 {
+    public UUID a;
+    public Uri b;
+    public boolean d;
+    public boolean f;
+    public rs5 g;
+    public byte[] h;
+    public vs5 c = dg9.h;
+    public boolean e = true;
 
-    public static synchronized void a(String str) {
-        synchronized (ex6.class) {
-            if (a.add(str)) {
-                b += ", " + str;
-            }
-        }
-    }
-
-    public static synchronized String b() {
-        String str;
-        synchronized (ex6.class) {
-            str = b;
-        }
-        return str;
+    public ex6() {
+        ps5 ps5Var = rs5.b;
+        this.g = yf9.e;
     }
 }

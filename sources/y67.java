@@ -1,23 +1,82 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Rect;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.FrameLayout;
+import android.widget.HeaderViewListAdapter;
+import android.widget.ListAdapter;
+import android.widget.PopupWindow;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public interface y67 {
-    boolean b(wjb wjbVar);
+public abstract class y67 implements lra, i77, AdapterView.OnItemClickListener {
+    public Rect a;
 
-    boolean c();
+    public static int m(ListAdapter listAdapter, Context context, int i) {
+        int count = listAdapter.getCount();
+        FrameLayout frameLayout = null;
+        View view = null;
+        int i2 = 0;
+        int i3 = 0;
+        for (int i4 = 0; i4 < count; i4++) {
+            int itemViewType = listAdapter.getItemViewType(i4);
+            if (itemViewType != i3) {
+                view = null;
+                i3 = itemViewType;
+            }
+            if (frameLayout == null) {
+                frameLayout = new FrameLayout(context);
+            }
+            view = listAdapter.getView(i4, view, frameLayout);
+            view.measure(0, 0);
+            int measuredWidth = view.getMeasuredWidth();
+            if (measuredWidth >= i) {
+                return i;
+            }
+            if (measuredWidth > i2) {
+                i2 = measuredWidth;
+            }
+        }
+        return i2;
+    }
 
-    boolean d(i67 i67Var);
+    @Override // i77
+    public final boolean d(s67 s67Var) {
+        return false;
+    }
 
-    void f(e67 e67Var, boolean z);
+    @Override // i77
+    public final boolean i(s67 s67Var) {
+        return false;
+    }
 
-    void g(x67 x67Var);
+    public abstract void n(View view);
 
-    boolean i(i67 i67Var);
+    public abstract void o(boolean z);
 
-    void j();
+    @Override // android.widget.AdapterView.OnItemClickListener
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        ListAdapter listAdapter = (ListAdapter) adapterView.getAdapter();
+        (listAdapter instanceof HeaderViewListAdapter ? (l67) ((HeaderViewListAdapter) listAdapter).getWrappedAdapter() : (l67) listAdapter).a.q((MenuItem) listAdapter.getItem(i), this, !(this instanceof ge1) ? 0 : 4);
+    }
 
-    void k(Context context, e67 e67Var);
+    public abstract void p(int i);
+
+    public abstract void q(int i);
+
+    public abstract void r(PopupWindow.OnDismissListener onDismissListener);
+
+    public abstract void s(boolean z);
+
+    public abstract void t(int i);
+
+    public void l(o67 o67Var) {
+    }
+
+    @Override // i77
+    public final void k(Context context, o67 o67Var) {
+    }
 }

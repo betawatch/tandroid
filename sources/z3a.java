@@ -1,24 +1,35 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class z3a extends TLObject {
-    public final a4a a;
-    public final TLRPC.TL_secureFile b;
-    public final String c;
-    public TLRPC.TL_inputFile d;
-    public final byte[] e;
-    public final byte[] f;
-    public byte i;
+public final class z3a extends qn3 {
+    public final /* synthetic */ rl3 J0;
+    public final /* synthetic */ Activity K0;
+    public final /* synthetic */ yk3 L0;
 
-    public z3a(a4a a4aVar, TLRPC.TL_secureFile tL_secureFile, String str, byte[] bArr, byte[] bArr2) {
-        this.a = a4aVar;
-        this.b = tL_secureFile;
-        this.c = str;
-        this.f = bArr;
-        this.e = bArr2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z3a(yk3 yk3Var, Activity activity, rl3 rl3Var, int i, int i2, yd3 yd3Var, boolean z, rl3 rl3Var2, Activity activity2) {
+        super(activity, rl3Var, i, i2, yd3Var, z);
+        this.L0 = yk3Var;
+        this.J0 = rl3Var2;
+        this.K0 = activity2;
+    }
+
+    @Override // yd9
+    public final void f() {
+        y2a y2aVar;
+        int i = this.C0;
+        super.f();
+        yk3 yk3Var = this.L0;
+        if (!yk3Var.L0 && (y2aVar = yk3Var.b0) != null) {
+            y2aVar.z0(0);
+            yk3Var.L0 = true;
+        }
+        if (b() != 0 || i == 0 || this.E0 > 0) {
+            return;
+        }
+        yk3Var.c0.e(false, false);
     }
 }

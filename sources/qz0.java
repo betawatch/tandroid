@@ -5,7 +5,7 @@ import java.io.RandomAccessFile;
 import java.nio.ByteBuffer;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class qz0 {
     public long a;
@@ -45,10 +45,10 @@ public final class qz0 {
         long j4;
         long j5;
         String str;
-        pi2 pi2Var;
+        oi2 oi2Var;
         long j6;
         RandomAccessFile randomAccessFile;
-        te9 te9Var;
+        yf9 yf9Var;
         int i;
         int i2;
         long length = file.length();
@@ -116,21 +116,21 @@ public final class qz0 {
                 try {
                     str = d(randomAccessFile2, byteBuffer, length);
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ef4.g(e, true);
                 }
                 randomAccessFile2.close();
                 if (str != 0) {
                     try {
-                        pi2Var = fpd.a(str);
-                    } catch (g38 | NumberFormatException | XmlPullParserException unused) {
-                        amd.f("MotionPhotoXmpParser", "Ignoring unexpected XMP metadata");
+                        oi2Var = vqd.a(str);
+                    } catch (NumberFormatException | o48 | XmlPullParserException unused) {
+                        qnd.f("MotionPhotoXmpParser", "Ignoring unexpected XMP metadata");
                     }
-                    if (j5 <= j4 && pi2Var != 0) {
-                        te9Var = (te9) pi2Var.c;
-                        for (i = 0; i < te9Var.d; i++) {
-                            ol7 ol7Var = (ol7) te9Var.get(i);
-                            if ("MotionPhoto".equalsIgnoreCase(ol7Var.b)) {
-                                long j10 = ol7Var.c;
+                    if (j5 <= j4 && oi2Var != 0) {
+                        yf9Var = (yf9) oi2Var.c;
+                        for (i = 0; i < yf9Var.d; i++) {
+                            zl7 zl7Var = (zl7) yf9Var.get(i);
+                            if ("MotionPhoto".equalsIgnoreCase(zl7Var.b)) {
+                                long j10 = zl7Var.c;
                                 if (j10 > j4 && j10 < length) {
                                     j5 = length - j10;
                                 }
@@ -147,8 +147,8 @@ public final class qz0 {
                         }
                     }
                     long j11 = j;
-                    if (pi2Var != 0) {
-                        long j12 = pi2Var.b;
+                    if (oi2Var != 0) {
+                        long j12 = oi2Var.b;
                         if (j12 >= j4) {
                             j6 = j12;
                             return new qz0(j11, j6);
@@ -157,10 +157,10 @@ public final class qz0 {
                     j6 = j4;
                     return new qz0(j11, j6);
                 }
-                pi2Var = qz0Var;
+                oi2Var = qz0Var;
                 if (j5 <= j4) {
-                    te9Var = (te9) pi2Var.c;
-                    while (i < te9Var.d) {
+                    yf9Var = (yf9) oi2Var.c;
+                    while (i < yf9Var.d) {
                     }
                 }
                 if (j5 > j4) {
@@ -171,7 +171,7 @@ public final class qz0 {
                     randomAccessFile.close();
                 }
                 long j112 = j;
-                if (pi2Var != 0) {
+                if (oi2Var != 0) {
                 }
                 j6 = j4;
                 return new qz0(j112, j6);
@@ -180,13 +180,13 @@ public final class qz0 {
             randomAccessFile2.close();
             if (str != 0) {
             }
-            pi2Var = qz0Var;
+            oi2Var = qz0Var;
             if (j5 <= j4) {
             }
             if (j5 > j4) {
             }
             long j1122 = j;
-            if (pi2Var != 0) {
+            if (oi2Var != 0) {
             }
             j6 = j4;
             return new qz0(j1122, j6);

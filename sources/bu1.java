@@ -1,18 +1,13 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class bu1 extends bi8 {
-    public final /* synthetic */ cw1 a;
-
-    public bu1(cw1 cw1Var) {
-        this.a = cw1Var;
-    }
-
-    @Override // bi8, hi8
-    public final ii8 M(u87 u87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return this.a.c7(u87Var, fileLocation, i, z, false);
+public final class bu1 extends em1 {
+    @Override // em1, android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setVisibleToUser(true);
     }
 }

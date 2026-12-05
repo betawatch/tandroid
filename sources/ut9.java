@@ -1,243 +1,116 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class ut9 implements oj8 {
-    public final sj8 a = fe3.b().h(this);
-    public tj8 b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ut9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fu9 b;
 
-    @Override // oj8
-    public final boolean B() {
-        return false;
+    public /* synthetic */ ut9(fu9 fu9Var, byte b) {
+        this.a = b;
+        this.b = fu9Var;
     }
 
-    @Override // oj8
-    public final boolean B0() {
-        return false;
-    }
-
-    @Override // oj8
-    public final boolean C(boolean z, float f, n4a n4aVar) {
-        return false;
-    }
-
-    @Override // oj8
-    public final boolean D() {
-        return false;
-    }
-
-    @Override // oj8
-    public final void F(Rect rect) {
-        rect.setEmpty();
-    }
-
-    @Override // oj8
-    public final View G(LaunchActivity launchActivity) {
-        return null;
-    }
-
-    @Override // oj8
-    public final View M() {
-        return null;
-    }
-
-    @Override // oj8
-    public final boolean N() {
-        return false;
-    }
-
-    @Override // oj8
-    public final int P() {
-        return 1;
-    }
-
-    @Override // oj8
-    public final int S() {
-        return 1;
-    }
-
-    @Override // oj8
-    public final boolean W() {
-        return false;
-    }
-
-    @Override // oj8
-    public final boolean X() {
-        return false;
-    }
-
-    public final void a() {
-        this.a.b();
-    }
-
-    @Override // oj8
-    public final jl8 a0() {
-        return null;
-    }
-
-    @Override // oj8
-    public final void b() {
-        u87 u87Var = MediaController.z().v0;
-        if (u87Var != null) {
-            MediaController.z().U(u87Var, true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        ou9 ou9Var;
+        byte b = this.a;
+        fu9 fu9Var = this.b;
+        switch (b) {
+            case 0:
+                fu9Var.U = false;
+                fu9Var.f();
+                iu9 iu9Var = fu9Var.w;
+                if (iu9Var != null) {
+                    long p = iu9Var.p();
+                    ou9 ou9Var2 = fu9Var.v;
+                    if (ou9Var2 != null && p != Long.MAX_VALUE) {
+                        ou9Var2.q = Math.max(0L, p) * 1000;
+                        Handler handler = ou9Var2.u;
+                        if (handler != null) {
+                            handler.removeCallbacks(ou9Var2.y0);
+                        }
+                    }
+                }
+                fu9Var.k();
+                iu9 iu9Var2 = fu9Var.w;
+                if (iu9Var2 != null) {
+                    iu9Var2.u();
+                    fu9Var.w = null;
+                }
+                fu9Var.Y = false;
+                yv9 yv9Var = (yv9) fu9Var.k.b;
+                yv9Var.i.post(new jv9(yv9Var, (byte) 3));
+                break;
+            case 1:
+                fu9Var.H();
+                break;
+            case 2:
+                fu9Var.r();
+                break;
+            case 3:
+                int x = fu9Var.x();
+                if (x != fu9Var.D0 && (ou9Var = fu9Var.v) != null) {
+                    fu9Var.D0 = x;
+                    ou9Var.s0 = x;
+                    Handler handler2 = ou9Var.u;
+                    if (ou9Var.r0 && handler2 != null) {
+                        handler2.post(new yi7((Object) ou9Var, x, (byte) 18));
+                    }
+                    fu9Var.j.b("display rotation applied: degrees=" + x);
+                    break;
+                }
+                break;
+            case 4:
+                fu9Var.c0();
+                break;
+            case 5:
+                fu9Var.d0 = true;
+                Handler handler3 = fu9Var.n;
+                if (handler3 != null) {
+                    handler3.post(new ut9(fu9Var, (byte) 6));
+                    break;
+                }
+                break;
+            case 6:
+                fu9Var.W();
+                break;
+            case 7:
+                iu9 iu9Var3 = fu9Var.x;
+                if (fu9Var.U && !fu9Var.Y && iu9Var3 != null && fu9Var.w == iu9Var3) {
+                    fu9Var.x = null;
+                    fu9Var.N(new IllegalStateException("Timed out waiting for synchronized audio and video start"));
+                    break;
+                }
+                break;
+            case 8:
+                if (fu9Var.U && !fu9Var.Y && !fu9Var.d0 && fu9Var.z != null) {
+                    fu9Var.j.b("active camera first frame timeout: dualActive=" + fu9Var.m0 + ", captureFrames=" + fu9Var.Z0 + ", retried=" + fu9Var.e0 + ", segmentElapsedMs=" + fu9.y(fu9Var.E0));
+                    if (!fu9Var.e0) {
+                        fu9Var.e0 = true;
+                        if (!fu9Var.m0) {
+                            fu9Var.j("active camera delivered no frames", null);
+                            break;
+                        } else {
+                            fu9Var.z("active camera delivered no frames", null, false);
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                if (fu9Var.m0 && fu9Var.M > 0.0f) {
+                    if (fu9Var.U && !fu9Var.V && fu9Var.z != null && fu9Var.n0) {
+                        fu9Var.w("zoom requested", null, 5);
+                        break;
+                    }
+                } else {
+                    fu9Var.a();
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // oj8
-    public final boolean c0() {
-        return false;
-    }
-
-    @Override // oj8
-    public final void d(long j) {
-        u87 u87Var = MediaController.z().v0;
-        long duration = getDuration();
-        if (u87Var == null || duration <= 0) {
-            return;
-        }
-        MediaController.z().k0(u87Var, j / duration);
-    }
-
-    @Override // oj8
-    public final void e0() {
-        this.b = null;
-        MediaController z = MediaController.z();
-        boolean z2 = this.a.f;
-        if (z.I0 == this) {
-            z.I0 = null;
-            mlc mlcVar = z.F0;
-            if (mlcVar != null) {
-                mlcVar.z0(null);
-            }
-            if (z2) {
-                z.m(true, true, false, false);
-            }
-        }
-    }
-
-    @Override // oj8
-    public final boolean g() {
-        return (MediaController.z().v0 == null || MediaController.z().G()) ? false : true;
-    }
-
-    @Override // oj8
-    public final long getDuration() {
-        u87 u87Var = MediaController.z().v0;
-        if (u87Var != null) {
-            return (long) (u87Var.M0() * 1000.0d);
-        }
-        return 0L;
-    }
-
-    @Override // oj8
-    public final void j() {
-        u87 u87Var = MediaController.z().v0;
-        if (u87Var != null) {
-            MediaController.z().V(u87Var);
-        }
-    }
-
-    @Override // oj8
-    public final long k() {
-        u87 u87Var = MediaController.z().v0;
-        if (u87Var == null) {
-            return 0L;
-        }
-        return (long) (u87Var.M0() * u87Var.b0 * 1000.0d);
-    }
-
-    @Override // oj8
-    public final int o0() {
-        return 1;
-    }
-
-    @Override // oj8
-    public final int p() {
-        return 0;
-    }
-
-    @Override // oj8
-    public final float q0() {
-        return 0.0f;
-    }
-
-    @Override // oj8
-    public final void r(SurfaceTexture surfaceTexture, Bitmap bitmap) {
-        surfaceTexture.release();
-    }
-
-    @Override // oj8
-    public final boolean u() {
-        TLRPC.Message message;
-        u87 u87Var = MediaController.z().v0;
-        if (u87Var == null) {
-            return false;
-        }
-        if (!u87Var.g4() && ((message = u87Var.k) == null || !message.noforwards)) {
-            long B0 = u87.B0(message);
-            if (!vh3.B(B0) && !ah7.s1(u87Var.K1).E2(B0)) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // oj8
-    public final boolean x0() {
-        return false;
-    }
-
-    @Override // oj8
-    public final void C0(int i) {
-    }
-
-    @Override // oj8
-    public final void H(View view) {
-    }
-
-    @Override // oj8
-    public final void L(View view) {
-    }
-
-    @Override // oj8
-    public final void O(tj8 tj8Var) {
-    }
-
-    @Override // oj8
-    public final void R() {
-    }
-
-    @Override // oj8
-    public final void T(float f) {
-    }
-
-    @Override // oj8
-    public final void l(View view) {
-    }
-
-    @Override // oj8
-    public final void l0(View view) {
-    }
-
-    @Override // oj8
-    public final void n0() {
-    }
-
-    @Override // oj8
-    public final void t0(int i, ArrayList arrayList) {
-    }
-
-    @Override // oj8
-    public final void w0(Canvas canvas, int i, int i2) {
     }
 }

@@ -6,7 +6,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.a;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class lt implements Runnable {
     public final /* synthetic */ byte a;
@@ -27,8 +27,8 @@ public final /* synthetic */ class lt implements Runnable {
                 float currentProgress = 0.7f - oVar.i0.e0.getCurrentProgress();
                 if (currentProgress > 0.0f) {
                     float f = currentProgress < 0.25f ? 0.01f : 0.02f;
-                    m86 m86Var = oVar.i0.e0;
-                    m86Var.a(true, m86Var.getCurrentProgress() + f);
+                    w86 w86Var = oVar.i0.e0;
+                    w86Var.a(true, w86Var.getCurrentProgress() + f);
                     pl.f3(oVar.k0, 100L);
                     break;
                 }
@@ -65,7 +65,7 @@ public final /* synthetic */ class lt implements Runnable {
                 if (S != null) {
                     zg0 zg0Var = new zg0();
                     zg0Var.a = true;
-                    S.showAsSheet(new a4d(new ht(oVar, (byte) 3)), zg0Var);
+                    S.showAsSheet(new p5d(new ht(oVar, (byte) 3)), zg0Var);
                     break;
                 }
                 break;
@@ -88,7 +88,7 @@ public final /* synthetic */ class lt implements Runnable {
                         break;
                     }
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ef4.g(e, true);
                     return;
                 }
                 break;

@@ -1,21 +1,80 @@
 // default package
 
-import android.os.SystemClock;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class lmd {
-    public static final xld a;
+public final class lmd extends khc implements ListIterator {
+    public final int b;
+    public int c;
+    public final bnd d;
 
-    static {
-        xld xldVar;
-        try {
-            SystemClock.elapsedRealtimeNanos();
-            xldVar = new xld((byte) 0);
-        } catch (Throwable unused) {
-            SystemClock.elapsedRealtime();
-            xldVar = new xld((byte) 1);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lmd(bnd bndVar, int i) {
+        super((byte) 7);
+        int size = bndVar.size();
+        if (i < 0 || i > size) {
+            zt3.g(xff.c(i, size, "index"));
+            throw null;
         }
-        a = xldVar;
+        this.b = size;
+        this.c = i;
+        this.d = bndVar;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            ea5.o();
+            return null;
+        }
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            ea5.o();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

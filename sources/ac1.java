@@ -13,11 +13,11 @@ import android.view.View;
 import android.view.ViewConfiguration;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class ac1 {
     public static final int[] p = {R.attr.state_enabled, R.attr.state_pressed};
-    public hz2 a;
+    public gz2 a;
     public final ArrayList b = new ArrayList();
     public int c;
     public boolean d;
@@ -50,7 +50,7 @@ public final class ac1 {
         Paint paint3 = new Paint(1);
         paint3.setFilterBitmap(true);
         paint3.setColor(-1);
-        fg0 fg0Var = new fg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{wtb.w0(null, wtb.i6, false) & 436207615}), null, new zb1(this, paint3));
+        fg0 fg0Var = new fg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{lvb.w0(null, lvb.i6, false) & 436207615}), null, new zb1(this, paint3));
         this.e = fg0Var;
         fg0Var.setCallback(view);
     }
@@ -135,11 +135,11 @@ public final class ac1 {
             return;
         }
         if (!this.i) {
-            hz2 hz2Var = this.a;
-            if (hz2Var == null) {
-                this.a = new hz2(2);
+            gz2 gz2Var = this.a;
+            if (gz2Var == null) {
+                this.a = new gz2(2);
             } else {
-                hz2Var.rewind();
+                gz2Var.rewind();
             }
             int i3 = 0;
             int i4 = 0;
@@ -184,9 +184,9 @@ public final class ac1 {
             this.i = true;
         }
         paint.setPathEffect(cornerPathEffect);
-        hz2 hz2Var2 = this.a;
-        if (hz2Var2 != null) {
-            canvas.drawPath(hz2Var2, paint);
+        gz2 gz2Var2 = this.a;
+        if (gz2Var2 != null) {
+            canvas.drawPath(gz2Var2, paint);
         }
     }
 }

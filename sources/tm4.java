@@ -1,40 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class tm4 extends View {
-    public final /* synthetic */ byte a;
-    public final byte b;
+public final class tm4 {
+    public long a;
+    public Object b;
+    public Serializable c;
+    public Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public tm4(Context context, int i, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = i;
-                super(context);
-                break;
-            default:
-                this.b = i;
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(this.b), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(this.b), TLObject.FLAG_30));
-                break;
+    public final void a(y16 y16Var, boolean z) {
+        xc5 xc5Var = (xc5) this.d;
+        if (((y16) this.c) != y16Var) {
+            pl.r(xc5Var);
+            this.c = y16Var;
+            if (z) {
+                ((pw9) this.b).a(y16Var);
+            }
+            if (y16Var == y16.b || y16Var == y16.c) {
+                pl.f3(xc5Var, this.a);
+            }
         }
     }
 }

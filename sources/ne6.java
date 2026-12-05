@@ -1,19 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class ne6 {
-    public final byte a;
-    public final long b;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ne6(int i, long j) {
-        this.a = i;
-        this.b = j;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ne6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Surface b;
+    public final /* synthetic */ SurfaceTexture c;
+
+    public /* synthetic */ ne6(Surface surface, SurfaceTexture surfaceTexture, byte b) {
+        this.a = b;
+        this.b = surface;
+        this.c = surfaceTexture;
     }
 
-    public final boolean a() {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        return b == 0 || b == 1;
+        SurfaceTexture surfaceTexture = this.c;
+        Surface surface = this.b;
+        switch (b) {
+            case 0:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                break;
+            case 1:
+                if (surface != null) {
+                    surface.release();
+                }
+                if (surfaceTexture != null) {
+                    surfaceTexture.release();
+                    break;
+                }
+                break;
+            case 2:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                break;
+            case 3:
+                pl.e3(new ne6(surface, surfaceTexture, (byte) 4));
+                break;
+            default:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                break;
+        }
     }
 }

@@ -1,20 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public abstract class d1d {
-    public static wq3 a;
-    public static final int[] b = new int[es7.M1];
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        int i = 0;
-        while (true) {
-            int[] iArr = b;
-            if (i >= 129) {
-                return;
-            }
-            iArr[i] = (int) (Math.max(0.0d, Math.min(1.0d, 7.5d - Math.sqrt(i))) * 255.0d);
-            i++;
-        }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class d1d extends c4 {
+    public static final Parcelable.Creator<d1d> CREATOR = new zcf((byte) 9);
+    public String a;
+    public String b;
+    public czb c;
+    public gic d;
+    public gic e;
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.l(parcel, 2, this.a);
+        q6f.l(parcel, 3, this.b);
+        q6f.k(parcel, 4, this.c, i);
+        q6f.k(parcel, 5, this.d, i);
+        q6f.k(parcel, 6, this.e, i);
+        q6f.s(parcel, r);
     }
 }

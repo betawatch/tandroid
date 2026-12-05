@@ -1,43 +1,24 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dta implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TLRPC.Document b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ u87 d;
-    public final /* synthetic */ md2 e;
-    public final /* synthetic */ TLRPC.TL_messages_stickerSet f;
+public final class dta extends xn4 {
+    public final bta a;
+    public final cta b;
+    public float c = 1.0f;
 
-    public /* synthetic */ dta(TLRPC.Document document, int i, u87 u87Var, md2 md2Var, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, byte b) {
-        this.a = b;
-        this.b = document;
-        this.c = i;
-        this.d = u87Var;
-        this.e = md2Var;
-        this.f = tL_messages_stickerSet;
+    public dta(bta btaVar, cta ctaVar) {
+        this.a = btaVar;
+        this.b = ctaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.f;
-        md2 md2Var = this.e;
-        u87 u87Var = this.d;
-        int i = this.c;
-        TLRPC.Document document = this.b;
-        switch (b) {
-            case 0:
-                ns3.q(i).a(qe4.s(null, document), u87Var, md2Var);
-                qe4.H(i).Z(document, tL_messages_stickerSet, 1, 1);
-                break;
-            default:
-                ns3.q(i).a(qe4.s(null, document), u87Var, md2Var);
-                qe4.H(i).Z(document, tL_messages_stickerSet, 1, 1);
-                break;
-        }
+    @Override // xn4
+    public final float a(Object obj) {
+        return this.a.get(obj) * this.c;
+    }
+
+    @Override // xn4
+    public final void b(Object obj, float f) {
+        this.b.d(obj, f / this.c);
     }
 }

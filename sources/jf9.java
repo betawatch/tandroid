@@ -1,25 +1,22 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.io.Serializable;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class jf9 extends yy2 {
-    public zn7 a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ kf9 c;
-    public int d;
+public final class jf9 implements Serializable {
+    public final Pattern a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jf9(kf9 kf9Var, yy2 yy2Var) {
-        super(yy2Var);
-        this.c = kf9Var;
+    public jf9(String str) {
+        Pattern compile = Pattern.compile(str);
+        compile.getClass();
+        this.a = compile;
     }
 
-    @Override // og0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= TLObject.FLAG_31;
-        return this.c.a(this);
+    public final String toString() {
+        String pattern = this.a.toString();
+        pattern.getClass();
+        return pattern;
     }
 }

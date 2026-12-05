@@ -1,21 +1,88 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public interface ap9 {
-    void a();
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class ap9 {
+    public final kl0 a;
+    public final int b;
+    public final /* synthetic */ dp9 c;
 
-    void b(int i, int i2);
+    public ap9(dp9 dp9Var, kl0 kl0Var, int i) {
+        this.c = dp9Var;
+        this.a = kl0Var;
+        this.b = i;
+    }
 
-    void c(TLRPC.Photo photo);
+    public final void a(String str, TL_keyboard.InlineButtonType inlineButtonType) {
+        TL_iv.pageBlockButtonRow d;
+        if (TextUtils.isEmpty(str) || !rp9.c(inlineButtonType) || (d = d()) == null) {
+            return;
+        }
+        int i = this.b;
+        boolean z = i >= 0 && i < d.buttons.size();
+        if (z || d.buttons.size() < 8) {
+            dp9 dp9Var = this.c;
+            rn9 rn9Var = dp9Var.R3;
+            if (rn9Var != null) {
+                rn9Var.d();
+            }
+            TL_keyboard.PageButton pageButton = z ? d.buttons.get(i) : new TL_keyboard.PageButton();
+            pageButton.text = bt9.f(str);
+            pageButton.type = inlineButtonType;
+            if (pageButton.style == null) {
+                pageButton.style = new TL_keyboard.RichButtonStyle();
+            }
+            if (!z) {
+                d.buttons.add(pageButton);
+            }
+            dp9Var.g3.O(false);
+            rn9 rn9Var2 = dp9Var.R3;
+            if (rn9Var2 != null) {
+                rn9Var2.h();
+            }
+            dp9Var.p3.onContentChanged();
+        }
+    }
 
-    void d(TLRPC.Document document);
+    public final void b() {
+        int i;
+        TL_iv.pageBlockButtonRow d = d();
+        if (d == null || (i = this.b) < 0 || i >= d.buttons.size()) {
+            return;
+        }
+        dp9 dp9Var = this.c;
+        rn9 rn9Var = dp9Var.R3;
+        if (rn9Var != null) {
+            rn9Var.d();
+        }
+        d.buttons.remove(i);
+        dp9Var.g3.O(false);
+        rn9 rn9Var2 = dp9Var.R3;
+        if (rn9Var2 != null) {
+            rn9Var2.h();
+        }
+        dp9Var.p3.onContentChanged();
+    }
 
-    void e(TLRPC.Document document);
+    public final boolean c() {
+        int i;
+        TL_iv.pageBlockButtonRow d = d();
+        return d != null && (i = this.b) >= 0 && i < d.buttons.size();
+    }
 
-    void f(TLRPC.Document document);
-
-    void g(float f);
+    public final TL_iv.pageBlockButtonRow d() {
+        kl0 kl0Var = this.a;
+        if (kl0Var == null) {
+            return null;
+        }
+        TL_iv.PageBlock pageBlock = kl0Var.b;
+        if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
+            return (TL_iv.pageBlockButtonRow) pageBlock;
+        }
+        return null;
+    }
 }

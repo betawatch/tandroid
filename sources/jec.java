@@ -1,37 +1,45 @@
 // default package
 
-import android.text.TextPaint;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class jec extends gec {
-    public final int e;
-    public final psb f;
+public final /* synthetic */ class jec implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TwoStepVerificationActivity b;
 
-    public jec(String str, int i, psb psbVar) {
-        super(str, (psb) null);
-        this.e = i;
-        this.f = psbVar;
+    public /* synthetic */ jec(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = twoStepVerificationActivity;
     }
 
-    @Override // gec, android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        int i = this.e;
-        if (i == 3) {
-            textPaint.setColor(wtb.w0(null, wtb.J6, false));
-        } else if (i == 2) {
-            textPaint.setColor(-1);
-        } else if (i == 1) {
-            textPaint.setColor(wtb.w0(null, wtb.Yc, false));
-        } else {
-            textPaint.setColor(wtb.w0(null, wtb.Xc, false));
-        }
-        psb psbVar = this.f;
-        if (psbVar != null) {
-            psbVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
+    @Override // java.lang.Runnable
+    public final void run() {
+        EditTextBoldCursor editTextBoldCursor;
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
+        switch (b) {
+            case 0:
+                if (!twoStepVerificationActivity.isFinishing() && !twoStepVerificationActivity.I && (editTextBoldCursor = twoStepVerificationActivity.s) != null) {
+                    editTextBoldCursor.requestFocus();
+                    pl.G3(twoStepVerificationActivity.s);
+                    break;
+                }
+                break;
+            case 1:
+                jec jecVar = twoStepVerificationActivity.W;
+                pl.r(jecVar);
+                pl.f3(jecVar, 1500L);
+                twoStepVerificationActivity.V = true;
+                break;
+            case 2:
+                twoStepVerificationActivity.V = false;
+                twoStepVerificationActivity.w.a(0.0f);
+                break;
+            default:
+                twoStepVerificationActivity.D0();
+                break;
         }
     }
 }

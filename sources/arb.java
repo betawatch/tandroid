@@ -1,401 +1,443 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.text.style.ClickableSpan;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
+import android.graphics.RectF;
+import android.text.style.CharacterStyle;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public class arb extends FrameLayout implements ptb {
-    public final lva a;
-    public final zqb b;
-    public final zqb c;
-    public final ImageView d;
-    public boolean e;
-    public boolean f;
-    public final boolean h;
-    public final stb n;
+public final class arb implements fd2 {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
 
-    public arb(int i, stb stbVar, Context context, boolean z, boolean z2) {
-        super(context);
-        this.n = stbVar;
-        final byte b = 0;
-        final byte b2 = 1;
-        boolean z3 = z || z2;
-        this.h = z3;
-        lva lvaVar = new lva(stbVar, context, true);
-        this.a = lvaVar;
-        lvaVar.setOnLinkLongPressListener(new na6(this) { // from class: yqb
-            public final /* synthetic */ arb b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // na6
-            public final void a(ClickableSpan clickableSpan) {
-                byte b3 = b;
-                arb arbVar = this.b;
-                switch (b3) {
-                    case 0:
-                        if (clickableSpan != null) {
-                            try {
-                                arbVar.performHapticFeedback(0, 1);
-                            } catch (Exception unused) {
-                            }
-                            clickableSpan.onClick(arbVar.a);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        if (clickableSpan != null) {
-                            try {
-                                arbVar.performHapticFeedback(0, 1);
-                            } catch (Exception unused2) {
-                            }
-                            clickableSpan.onClick(arbVar.b);
-                            break;
-                        }
-                        break;
-                    default:
-                        if (clickableSpan != null) {
-                            try {
-                                arbVar.performHapticFeedback(0, 1);
-                            } catch (Exception unused3) {
-                            }
-                            clickableSpan.onClick(arbVar.b);
-                            break;
-                        }
-                        break;
-                }
-            }
-        });
-        lvaVar.setTextSize(1, 16.0f);
-        lvaVar.setGravity(qf6.a0 ? 5 : 3);
-        if (z) {
-            setMinimumHeight(pl.M(60.0f));
-        } else {
-            lvaVar.setLines(1);
-            lvaVar.setMaxLines(1);
-            lvaVar.setSingleLine(true);
-        }
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        lvaVar.setEllipsize(truncateAt);
-        final byte b3 = 2;
-        lvaVar.setImportantForAccessibility(2);
-        lvaVar.setPadding(pl.M(6.0f), pl.M(2.0f), pl.M(6.0f), pl.M(5.0f));
-        float f = i - 6;
-        addView(lvaVar, sye.d(-2, -2.0f, qf6.a0 ? 5 : 3, f, 6.0f, f, z ? 27.0f : 0.0f));
-        zqb zqbVar = new zqb(this, context, stbVar, (byte) 0);
-        this.b = zqbVar;
-        zqbVar.setOnLinkLongPressListener(new na6(this) { // from class: yqb
-            public final /* synthetic */ arb b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // na6
-            public final void a(ClickableSpan clickableSpan) {
-                byte b32 = b2;
-                arb arbVar = this.b;
-                switch (b32) {
-                    case 0:
-                        if (clickableSpan != null) {
-                            try {
-                                arbVar.performHapticFeedback(0, 1);
-                            } catch (Exception unused) {
-                            }
-                            clickableSpan.onClick(arbVar.a);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        if (clickableSpan != null) {
-                            try {
-                                arbVar.performHapticFeedback(0, 1);
-                            } catch (Exception unused2) {
-                            }
-                            clickableSpan.onClick(arbVar.b);
-                            break;
-                        }
-                        break;
-                    default:
-                        if (clickableSpan != null) {
-                            try {
-                                arbVar.performHapticFeedback(0, 1);
-                            } catch (Exception unused3) {
-                            }
-                            clickableSpan.onClick(arbVar.b);
-                            break;
-                        }
-                        break;
-                }
-            }
-        });
-        if (z2) {
-            setMinimumHeight(pl.M(60.0f));
-        } else {
-            zqbVar.setLines(1);
-            zqbVar.setSingleLine(true);
-        }
-        zqbVar.setTextSize(1, 13.0f);
-        zqbVar.setGravity(qf6.a0 ? 5 : 3);
-        zqbVar.setImportantForAccessibility(2);
-        zqbVar.setEllipsize(truncateAt);
-        zqbVar.setPadding(0, pl.M(1.0f), 0, pl.M(6.0f));
-        boolean z4 = qf6.a0;
-        if (z) {
-            int i2 = (z4 ? 5 : 3) | 80;
-            float f2 = i;
-            addView(zqbVar, sye.d(-1, -2.0f, i2, f2, 32.0f, f2, 4.0f));
-        } else {
-            int i3 = z4 ? 5 : 3;
-            float f3 = i;
-            addView(zqbVar, sye.d(-1, -2.0f, i3, f3, 32.0f, f3, 4.0f));
-        }
-        zqb zqbVar2 = new zqb(this, context, stbVar, (byte) 1);
-        this.c = zqbVar2;
-        zqbVar2.setOnLinkLongPressListener(new na6(this) { // from class: yqb
-            public final /* synthetic */ arb b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // na6
-            public final void a(ClickableSpan clickableSpan) {
-                byte b32 = b3;
-                arb arbVar = this.b;
-                switch (b32) {
-                    case 0:
-                        if (clickableSpan != null) {
-                            try {
-                                arbVar.performHapticFeedback(0, 1);
-                            } catch (Exception unused) {
-                            }
-                            clickableSpan.onClick(arbVar.a);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        if (clickableSpan != null) {
-                            try {
-                                arbVar.performHapticFeedback(0, 1);
-                            } catch (Exception unused2) {
-                            }
-                            clickableSpan.onClick(arbVar.b);
-                            break;
-                        }
-                        break;
-                    default:
-                        if (clickableSpan != null) {
-                            try {
-                                arbVar.performHapticFeedback(0, 1);
-                            } catch (Exception unused3) {
-                            }
-                            clickableSpan.onClick(arbVar.b);
-                            break;
-                        }
-                        break;
-                }
-            }
-        });
-        this.h = z3;
-        if (z3) {
-            setMinimumHeight(pl.M(60.0f));
-        } else {
-            zqbVar2.setLines(1);
-            zqbVar2.setSingleLine(true);
-        }
-        zqbVar2.setTextSize(1, 13.0f);
-        zqbVar2.setGravity(qf6.a0 ? 3 : 5);
-        zqbVar2.setImportantForAccessibility(2);
-        zqbVar2.setEllipsize(truncateAt);
-        zqbVar2.setPadding(0, pl.M(1.0f), 0, pl.M(6.0f));
-        boolean z5 = qf6.a0;
-        if (z) {
-            float f4 = i;
-            addView(zqbVar2, sye.d(-1, -2.0f, (z5 ? 5 : 3) | 80, f4, 32.0f, f4, 4.0f));
-        } else {
-            float f5 = i;
-            addView(zqbVar2, sye.d(-1, -2.0f, z5 ? 5 : 3, f5, 32.0f, f5, 4.0f));
-        }
-        updateColors();
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setImportantForAccessibility(2);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, sye.i(48.0f, 48.0f, 8388629, 0.0f, 0.0f, 12.0f, 0.0f));
+    public arb(boolean z, boolean z2) {
+        this.a = z;
+        this.b = z2;
     }
 
-    public final void b(Drawable drawable, String str) {
-        ((ViewGroup.MarginLayoutParams) this.b.getLayoutParams()).rightMargin = (qf6.a0 || drawable == null) ? pl.M(23.0f) : pl.M(58.0f);
-        ImageView imageView = this.d;
-        imageView.setImageDrawable(drawable);
-        imageView.setFocusable(drawable != null);
-        imageView.setContentDescription(str);
-        if (drawable == null) {
-            imageView.setBackground(null);
-            imageView.setImportantForAccessibility(2);
-        } else {
-            int M = pl.M(48.0f);
-            int i = wtb.i6;
-            stb stbVar = this.n;
-            fg0 h0 = wtb.h0(M, 0, wtb.v0(i, stbVar));
-            qub M2 = uub.M(i);
-            imageView.setBackground(h0);
-            uub.j(imageView, h0, null, M2, stbVar);
-            imageView.setImportantForAccessibility(1);
-        }
-        int M3 = pl.M(23.0f) + (drawable != null ? pl.M(48.0f) : 0);
-        boolean z = qf6.a0;
-        lva lvaVar = this.a;
-        if (z) {
-            ((ViewGroup.MarginLayoutParams) lvaVar.getLayoutParams()).leftMargin = M3;
-        } else {
-            ((ViewGroup.MarginLayoutParams) lvaVar.getLayoutParams()).rightMargin = M3;
-        }
-        lvaVar.requestLayout();
+    @Override // fd2
+    public final boolean B1(pm pmVar) {
+        return false;
     }
 
-    public final void c(CharSequence charSequence, CharSequence charSequence2, boolean z) {
-        this.a.setText(charSequence);
-        this.b.setText(charSequence2);
-        this.c.setVisibility(8);
-        this.e = z;
-        setWillNotDraw(!z);
+    @Override // fd2
+    public final boolean E(ld2 ld2Var, TLRPC.TodoItem todoItem) {
+        return false;
     }
 
-    public final void d(CharSequence charSequence, String str, String str2) {
-        this.a.setText(charSequence);
-        this.b.setText(str);
-        zqb zqbVar = this.c;
-        zqbVar.setVisibility(0);
-        zqbVar.setText(str2);
-        this.e = false;
-        setWillNotDraw(true);
+    @Override // fd2
+    public final boolean H0(ld2 ld2Var, TLRPC.TodoItem todoItem, boolean z) {
+        return false;
     }
 
-    public ImageView getImageView() {
-        return this.d;
+    @Override // fd2
+    public final boolean K() {
+        return false;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
+    @Override // fd2
+    public final qk8 K1() {
+        return null;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.e) {
-            stb stbVar = this.n;
-            Paint e = stbVar != null ? stbVar.e("paintDivider") : wtb.j0;
-            if (e == null) {
-                e = wtb.j0;
-            }
-            canvas.drawLine(qf6.a0 ? 0.0f : pl.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qf6.a0 ? pl.M(20.0f) : 0), getMeasuredHeight() - 1, e);
-        }
+    @Override // fd2
+    public final boolean M1(long j) {
+        return this.a;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        CharSequence text = this.a.getText();
-        CharSequence text2 = this.b.getText();
-        if (TextUtils.isEmpty(text) || TextUtils.isEmpty(text2)) {
-            return;
-        }
-        StringBuilder sb = new StringBuilder();
-        sb.append((Object) (this.f ? text2 : text));
-        sb.append(": ");
-        if (!this.f) {
-            text = text2;
-        }
-        sb.append((Object) text);
-        accessibilityNodeInfo.setText(sb.toString());
+    @Override // fd2
+    public final boolean N() {
+        return false;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
-        if (!this.h) {
-            i2 = View.MeasureSpec.makeMeasureSpec(pl.M(60.0f) + (this.e ? 1 : 0), TLObject.FLAG_30);
-        }
-        super.onMeasure(makeMeasureSpec, i2);
+    @Override // fd2
+    public final String N0(ld2 ld2Var) {
+        return null;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int x = (int) motionEvent.getX();
-        zqb zqbVar = this.b;
-        boolean z = zqbVar.b(x - zqbVar.getLeft(), ((int) motionEvent.getY()) - zqbVar.getTop()) != null;
-        if (!z) {
-            int x2 = (int) motionEvent.getX();
-            lva lvaVar = this.a;
-            z = lvaVar.a(x2 - lvaVar.getLeft(), ((int) motionEvent.getY()) - lvaVar.getTop()) != null;
-        }
-        if (z) {
-            return true;
-        }
-        return super.onTouchEvent(motionEvent);
+    @Override // fd2
+    public final int O() {
+        return 0;
     }
 
-    public void setContentDescriptionValueFirst(boolean z) {
-        this.f = z;
+    @Override // fd2
+    public final int Q(ld2 ld2Var) {
+        return 0;
     }
 
-    public void setImage(Drawable drawable) {
-        b(drawable, null);
+    @Override // fd2
+    public final boolean Q0(ld2 ld2Var, TL_iv.PageBlock pageBlock) {
+        return false;
     }
 
-    public void setImageClickListener(View.OnClickListener onClickListener) {
-        ImageView imageView = this.d;
-        imageView.setOnClickListener(onClickListener);
-        if (onClickListener == null) {
-            imageView.setClickable(false);
-        }
+    @Override // fd2
+    public final kw1 S() {
+        return null;
     }
 
-    @Override // ptb
-    public final void updateColors() {
-        int i = wtb.Xc;
-        stb stbVar = this.n;
-        int a = a(wtb.v0(i, stbVar));
-        lva lvaVar = this.a;
-        lvaVar.setLinkTextColor(a);
-        lvaVar.setTextColor(wtb.v0(wtb.G6, stbVar));
-        lvaVar.invalidate();
-        int a2 = a(wtb.v0(i, stbVar));
-        zqb zqbVar = this.b;
-        zqbVar.setLinkTextColor(a2);
-        int i2 = wtb.z6;
-        zqbVar.setTextColor(wtb.v0(i2, stbVar));
-        this.c.setTextColor(wtb.v0(i2, stbVar));
-        zqbVar.invalidate();
+    @Override // fd2
+    public final boolean S1(e97 e97Var) {
+        return true;
     }
 
-    public int a(int i) {
-        return i;
+    @Override // fd2
+    public final boolean W1(ld2 ld2Var, TLRPC.User user) {
+        return false;
     }
 
-    @Override // ptb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // fd2
+    public final boolean X1(ld2 ld2Var) {
+        return false;
     }
 
-    public arb(stb stbVar, Context context, boolean z) {
-        this(23, stbVar, context, z, false);
+    @Override // fd2
+    public final boolean Z() {
+        return false;
+    }
+
+    @Override // fd2
+    public final CharacterStyle a0(ld2 ld2Var) {
+        return null;
+    }
+
+    @Override // fd2
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean c0() {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean g() {
+        return true;
+    }
+
+    @Override // fd2
+    public final boolean j1() {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean k0(ld2 ld2Var, boolean z) {
+        return false;
+    }
+
+    @Override // fd2
+    public final /* synthetic */ boolean k1(e97 e97Var) {
+        return cq1.a(e97Var);
+    }
+
+    @Override // fd2
+    public final boolean k2(int i) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean l1(ld2 ld2Var, int i) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean l2(ld2 ld2Var, e97 e97Var) {
+        return false;
+    }
+
+    @Override // fd2
+    public final ntb n2() {
+        return null;
+    }
+
+    @Override // fd2
+    public final boolean o0(ld2 ld2Var, TLRPC.Chat chat) {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean s0(ld2 ld2Var, TLRPC.PollAnswer pollAnswer) {
+        return false;
+    }
+
+    @Override // fd2
+    public final String t(long j) {
+        return ag6.M0(this.a ? this.b ? 2131743871 : 2131743879 : 2131743873, null);
+    }
+
+    @Override // fd2
+    public final boolean v0(ld2 ld2Var) {
+        return false;
+    }
+
+    @Override // fd2
+    public final void v1(ld2 ld2Var, TLRPC.WebPage webPage, String str, boolean z) {
+        l11.u(ld2Var.getContext(), str);
+    }
+
+    @Override // fd2
+    public final boolean x1() {
+        return false;
+    }
+
+    @Override // fd2
+    public final boolean y0(long j) {
+        return this.a && this.b;
+    }
+
+    @Override // fd2
+    public final void A(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void A1() {
+    }
+
+    @Override // fd2
+    public final void D0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void G(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void H1(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void J1(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void K0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void O0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void O1(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void P(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void R(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void R0() {
+    }
+
+    @Override // fd2
+    public final void T(e97 e97Var) {
+    }
+
+    @Override // fd2
+    public final void T0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void X0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void Y(int i) {
+    }
+
+    @Override // fd2
+    public final void Z0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void d() {
+    }
+
+    @Override // fd2
+    public final void d0(e97 e97Var) {
+    }
+
+    @Override // fd2
+    public final void e2() {
+    }
+
+    @Override // fd2
+    public final void g0(String str) {
+    }
+
+    @Override // fd2
+    public final void g2(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void h() {
+    }
+
+    @Override // fd2
+    public final void i1(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void j0(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void l(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void m2() {
+    }
+
+    @Override // fd2
+    public final void o1(b97 b97Var) {
+    }
+
+    @Override // fd2
+    public final void o2(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void r() {
+    }
+
+    @Override // fd2
+    public final void r0() {
+    }
+
+    @Override // fd2
+    public final void w1(ld2 ld2Var) {
+    }
+
+    @Override // fd2
+    public final void B0(ld2 ld2Var, boolean z) {
+    }
+
+    @Override // fd2
+    public final void J0(ld2 ld2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // fd2
+    public final void L1(String str, String str2) {
+    }
+
+    @Override // fd2
+    public final void N1(ld2 ld2Var, z98 z98Var) {
+    }
+
+    @Override // fd2
+    public final void U(ld2 ld2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
+    }
+
+    @Override // fd2
+    public final void V1(ld2 ld2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+    }
+
+    @Override // fd2
+    public final void h0(ld2 ld2Var, int i) {
+    }
+
+    @Override // fd2
+    public final void l0(ld2 ld2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+    }
+
+    @Override // fd2
+    public final void m1(ld2 ld2Var, boolean z) {
+    }
+
+    @Override // fd2
+    public final void r1(ld2 ld2Var, int i) {
+    }
+
+    @Override // fd2
+    public final void t0(ld2 ld2Var, long j) {
+    }
+
+    @Override // fd2
+    public final void z1(ld2 ld2Var, gr0 gr0Var) {
+    }
+
+    @Override // fd2
+    public final void F(ld2 ld2Var, TLRPC.Document document, RectF rectF) {
+    }
+
+    @Override // fd2
+    public final void G1(ld2 ld2Var, TLObject tLObject, boolean z) {
+    }
+
+    @Override // fd2
+    public final void L0(ld2 ld2Var, float f, float f2) {
+    }
+
+    @Override // fd2
+    public final void M(ld2 ld2Var, CharacterStyle characterStyle, boolean z) {
+    }
+
+    @Override // fd2
+    public final void b2(ld2 ld2Var, float f, float f2) {
+    }
+
+    @Override // fd2
+    public final void g1(ld2 ld2Var, float f, float f2) {
+    }
+
+    @Override // fd2
+    public final void j2(ld2 ld2Var, boolean z, boolean z2) {
+    }
+
+    @Override // fd2
+    public final void n0(ld2 ld2Var, int i, int i2) {
+    }
+
+    @Override // fd2
+    public final void s1(ld2 ld2Var, boolean z, boolean z2) {
+    }
+
+    @Override // fd2
+    public final void u(ld2 ld2Var, float f, float f2) {
+    }
+
+    @Override // fd2
+    public final void W(ld2 ld2Var, TLRPC.User user, float f, float f2) {
+    }
+
+    @Override // fd2
+    public final void p(ld2 ld2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
+    }
+
+    @Override // fd2
+    public final void q0(ld2 ld2Var, float f, float f2, boolean z) {
+    }
+
+    @Override // fd2
+    public final void z(ld2 ld2Var, TLRPC.User user, TLRPC.Document document, String str) {
+    }
+
+    @Override // fd2
+    public final void H(ld2 ld2Var, int i, float f, float f2, boolean z) {
+    }
+
+    @Override // fd2
+    public final void U0(ld2 ld2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    }
+
+    @Override // fd2
+    public final void b1(ld2 ld2Var, ArrayList arrayList, int i, int i2, int i3) {
+    }
+
+    @Override // fd2
+    public final void U1(ld2 ld2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
+    }
+
+    @Override // fd2
+    public final void u1(e97 e97Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

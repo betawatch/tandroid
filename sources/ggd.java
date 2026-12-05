@@ -1,107 +1,64 @@
 // default package
 
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
 import android.os.IInterface;
-import android.os.Parcel;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class ggd extends lad implements IInterface {
-    public ggd() {
-        super("com.google.android.gms.wearable.internal.IWearableCallbacks", (byte) 12);
+public final class ggd extends w35 {
+    public final urb F;
+
+    public ggd(Context context, Looper looper, jg4 jg4Var, urb urbVar, d45 d45Var, e45 e45Var) {
+        super(rt7.s4, jg4Var, d45Var, e45Var, context, looper);
+        this.F = urbVar;
     }
 
-    public void T(loe loeVar) {
-        throw new UnsupportedOperationException();
-    }
-
-    public void U() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // lad
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        switch (i) {
-            case 2:
-                throw zzb.m(parcel);
-            case 3:
-                throw zzb.m(parcel);
-            case 4:
-                throw zzb.m(parcel);
-            case 5:
-                throw zzb.m(parcel);
-            case 6:
-                throw zzb.m(parcel);
-            case 7:
-                loe loeVar = (loe) ksd.a(parcel, loe.CREATOR);
-                ksd.b(parcel);
-                T(loeVar);
-                break;
-            case 8:
-                throw zzb.m(parcel);
-            case 9:
-                throw zzb.m(parcel);
-            case 10:
-                throw zzb.m(parcel);
-            case 11:
-                ksd.b(parcel);
-                U();
-                break;
-            case 12:
-                throw zzb.m(parcel);
-            case 13:
-                throw zzb.m(parcel);
-            case 14:
-                throw zzb.m(parcel);
-            case 15:
-                throw zzb.m(parcel);
-            case 16:
-                throw zzb.m(parcel);
-            case 17:
-                throw zzb.m(parcel);
-            case 18:
-                throw zzb.m(parcel);
-            case 19:
-                throw zzb.m(parcel);
-            case 20:
-                throw zzb.m(parcel);
-            case 21:
-            case 24:
-            case 25:
-            case 31:
-            case 32:
-            case 33:
-            default:
-                return false;
-            case 22:
-                throw zzb.m(parcel);
-            case 23:
-                throw zzb.m(parcel);
-            case 26:
-                throw zzb.m(parcel);
-            case 27:
-                throw zzb.m(parcel);
-            case 28:
-                throw zzb.m(parcel);
-            case 29:
-                throw zzb.m(parcel);
-            case es7.S /* 30 */:
-                throw zzb.m(parcel);
-            case 34:
-                throw zzb.m(parcel);
-            case 35:
-                throw zzb.m(parcel);
-            case 36:
-                throw zzb.m(parcel);
-            case 37:
-                throw zzb.m(parcel);
-            case 38:
-                throw zzb.m(parcel);
-            case 39:
-                throw zzb.m(parcel);
-            case 40:
-                throw zzb.m(parcel);
+    @Override // gh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        parcel2.writeNoException();
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
+        return queryLocalInterface instanceof xfd ? (xfd) queryLocalInterface : new xfd(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
+    }
+
+    @Override // gh0
+    public final ab4[] f() {
+        return ard.c;
+    }
+
+    @Override // gh0
+    public final Bundle h() {
+        urb urbVar = this.F;
+        urbVar.getClass();
+        Bundle bundle = new Bundle();
+        String str = urbVar.a;
+        if (str != null) {
+            bundle.putString("api", str);
+        }
+        return bundle;
+    }
+
+    @Override // gh0
+    public final int i() {
+        return 203400000;
+    }
+
+    @Override // gh0
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
+    }
+
+    @Override // gh0
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.service.START";
+    }
+
+    @Override // gh0
+    public final boolean p() {
         return true;
     }
 }

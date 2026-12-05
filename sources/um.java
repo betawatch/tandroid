@@ -4,7 +4,7 @@ import android.os.SystemClock;
 import android.view.View;
 import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class um {
     public View a;
@@ -23,7 +23,7 @@ public final class um {
     public um(float f, View view, long j, long j2, Interpolator interpolator) {
         this.f = (short) 0;
         this.g = 200L;
-        k63 k63Var = k63.f;
+        j63 j63Var = j63.f;
         this.a = view;
         this.d = f;
         this.c = f;
@@ -39,7 +39,7 @@ public final class um {
 
     public final float b() {
         if (this.i) {
-            return yze.a(((SystemClock.elapsedRealtime() - this.j) - this.f) / this.g, 0.0f, 1.0f);
+            return p1f.a(((SystemClock.elapsedRealtime() - this.j) - this.f) / this.g, 0.0f, 1.0f);
         }
         return 0.0f;
     }
@@ -47,7 +47,7 @@ public final class um {
     public final float c() {
         if (this.i) {
             long elapsedRealtime = SystemClock.elapsedRealtime();
-            float a = yze.a(((elapsedRealtime - this.j) - this.f) / this.g, 0.0f, 1.0f);
+            float a = p1f.a(((elapsedRealtime - this.j) - this.f) / this.g, 0.0f, 1.0f);
             if (elapsedRealtime - this.j >= this.f) {
                 Interpolator interpolator = this.h;
                 float f = this.k;
@@ -98,21 +98,21 @@ public final class um {
     }
 
     /* JADX WARN: Type inference failed for: r3v1, types: [int, short] */
-    public um(long j, long j2, k63 k63Var) {
+    public um(long j, long j2, j63 j63Var) {
         this.f = (short) 0;
         this.g = 200L;
-        k63 k63Var2 = k63.f;
+        j63 j63Var2 = j63.f;
         this.a = null;
         this.f = (int) j;
         this.g = j2;
-        this.h = k63Var;
+        this.h = j63Var;
         this.e = true;
     }
 
     public um(View view) {
         this.f = (short) 0;
         this.g = 200L;
-        this.h = k63.f;
+        this.h = j63.f;
         this.a = view;
         this.e = true;
     }
@@ -120,7 +120,7 @@ public final class um {
     public um(long j, View view, Interpolator interpolator) {
         this.f = (short) 0;
         this.g = 200L;
-        k63 k63Var = k63.f;
+        j63 j63Var = j63.f;
         this.a = view;
         this.g = j;
         this.h = interpolator;
@@ -131,7 +131,7 @@ public final class um {
     public um(View view, long j, long j2, Interpolator interpolator) {
         this.f = (short) 0;
         this.g = 200L;
-        k63 k63Var = k63.f;
+        j63 j63Var = j63.f;
         this.a = view;
         this.f = (int) j;
         this.g = j2;
@@ -142,36 +142,36 @@ public final class um {
     public um(Runnable runnable) {
         this.f = (short) 0;
         this.g = 200L;
-        this.h = k63.f;
+        this.h = j63.f;
         this.b = runnable;
         this.e = true;
     }
 
-    public um(Runnable runnable, long j, k63 k63Var) {
+    public um(Runnable runnable, long j, j63 j63Var) {
         this.f = (short) 0;
         this.g = 200L;
-        k63 k63Var2 = k63.f;
+        j63 j63Var2 = j63.f;
         this.b = runnable;
         this.g = j;
-        this.h = k63Var;
+        this.h = j63Var;
         this.e = true;
     }
 
-    public um(Runnable runnable, long j, k63 k63Var, int i) {
+    public um(Runnable runnable, long j, j63 j63Var, int i) {
         this.f = (short) 0;
         this.g = 200L;
-        k63 k63Var2 = k63.f;
+        j63 j63Var2 = j63.f;
         this.b = runnable;
         this.f = (short) 0;
         this.g = j;
-        this.h = k63Var;
+        this.h = j63Var;
         this.e = true;
     }
 
     public um(long j, Interpolator interpolator) {
         this.f = (short) 0;
         this.g = 200L;
-        k63 k63Var = k63.f;
+        j63 j63Var = j63.f;
         this.a = null;
         this.g = j;
         this.h = interpolator;
@@ -179,16 +179,16 @@ public final class um {
     }
 
     /* JADX WARN: Type inference failed for: r4v1, types: [int, short] */
-    public um(float f, Runnable runnable, long j, long j2, k63 k63Var) {
+    public um(float f, Runnable runnable, long j, long j2, j63 j63Var) {
         this.f = (short) 0;
         this.g = 200L;
-        k63 k63Var2 = k63.f;
+        j63 j63Var2 = j63.f;
         this.b = runnable;
         this.d = f;
         this.c = f;
         this.f = (int) j;
         this.g = j2;
-        this.h = k63Var;
+        this.h = j63Var;
         this.e = false;
     }
 }

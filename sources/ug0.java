@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class ug0 extends vg0 {
     /* JADX WARN: Illegal instructions before constructor call */
@@ -10,13 +10,13 @@ public final class ug0 extends vg0 {
     public ug0(String str, String str2) {
         super(new sg0(str, r3), (Character) '=');
         char[] charArray = str2.toCharArray();
-        v2f.f(charArray.length == 64);
+        q4f.f(charArray.length == 64);
     }
 
     @Override // vg0
     public final void b(StringBuilder sb, byte[] bArr, int i) {
         int i2 = 0;
-        v2f.n(0, i, bArr.length);
+        q4f.n(0, i, bArr.length);
         for (int i3 = i; i3 >= 3; i3 -= 3) {
             int i4 = i2 + 2;
             int i5 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8);

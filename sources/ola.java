@@ -1,72 +1,73 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ola implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qd[] b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
+public final class ola extends FrameLayout {
+    public final bf0 a;
+    public final gla b;
+    public final TextView c;
+    public long d;
+    public long e;
+    public final int f;
+    public final hvb h;
 
-    public /* synthetic */ ola(qd[] qdVarArr, int i, int i2, byte b) {
-        this.a = b;
-        this.b = qdVarArr;
-        this.c = i;
-        this.d = i2;
+    public ola(Context context, hvb hvbVar) {
+        super(context);
+        this.f = nic.t0;
+        this.h = hvbVar;
+        setWillNotDraw(false);
+        bf0 bf0Var = new bf0(context);
+        this.a = bf0Var;
+        bf0Var.setRoundRadius(pl.M(28.0f));
+        addView(bf0Var, j0f.d(56, 56.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        jwb.X(textView, lvb.j5, hvbVar);
+        textView.setTextSize(1, 12.0f);
+        textView.setMaxLines(2);
+        textView.setGravity(49);
+        textView.setLines(2);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, j0f.d(-1, -2.0f, 51, 6.0f, 66.0f, 6.0f, 0.0f));
+        this.b = new gla(this, hvbVar, (byte) 1);
+        int i = lvb.i6;
+        Drawable Y = lvb.Y(lvb.w0(null, i, false), pl.M(2.0f), pl.M(2.0f));
+        fwb M = jwb.M(i);
+        setBackground(Y);
+        jwb.j(this, Y, null, M, null);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        final int i = this.d;
-        final int i2 = this.c;
-        qd[] qdVarArr = this.b;
-        final byte b2 = 0;
-        switch (b) {
-            case 0:
-                qd qdVar = qdVarArr[0];
-                if (qdVar != null) {
-                    qdVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: pla
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (b2) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                            }
-                        }
-                    });
-                    qdVarArr[0].show();
-                    break;
-                }
-                break;
-            default:
-                qd qdVar2 = qdVarArr[0];
-                if (qdVar2 != null) {
-                    final byte b3 = 1;
-                    qdVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: pla
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (b3) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                            }
-                        }
-                    });
-                    qdVarArr[0].show();
-                    break;
-                }
-                break;
-        }
+    public long getCurrentDialog() {
+        return this.d;
+    }
+
+    public long getCurrentTopic() {
+        return this.e;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(103.0f), TLObject.FLAG_30));
+    }
+
+    public void setAsNewBotForumTopic(boolean z) {
+        this.c.setText(ag6.M0(z ? 2131745107 : 2131745106, null));
+        bf0 bf0Var = this.a;
+        bf0Var.setAnimatedEmojiDrawable(null);
+        qr4 qr4Var = new qr4(qr4.k[0]);
+        z66 z66Var = new z66(1, null);
+        z66Var.a("");
+        z66Var.i = 1.8f;
+        qo2 qo2Var = new qo2(qr4Var, z66Var, 0, 0);
+        qo2Var.x = true;
+        bf0Var.setImageDrawable(qo2Var);
     }
 }

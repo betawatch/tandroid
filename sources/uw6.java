@@ -1,22 +1,16 @@
 // default package
 
+import android.media.MediaDescription;
 import android.net.Uri;
-import java.util.UUID;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class uw6 {
-    public UUID a;
-    public Uri b;
-    public boolean d;
-    public boolean f;
-    public ks5 g;
-    public byte[] h;
-    public os5 c = ye9.h;
-    public boolean e = true;
+public abstract class uw6 {
+    public static Uri a(MediaDescription mediaDescription) {
+        return mediaDescription.getMediaUri();
+    }
 
-    public uw6() {
-        is5 is5Var = ks5.b;
-        this.g = te9.e;
+    public static void b(MediaDescription.Builder builder, Uri uri) {
+        builder.setMediaUri(uri);
     }
 }

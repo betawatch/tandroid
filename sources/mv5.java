@@ -1,36 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class mv5 extends sp5 {
-    public final String b;
-    public final String c;
-    public final String d;
+import java.util.Iterator;
 
-    public mv5(String str, String str2, String str3) {
-        super("----");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class mv5 implements Iterable {
+    public static final mv5 d = new mv5(1, 0, 1);
+    public final int a;
+    public final int b;
+    public final int c;
+
+    public mv5(int i, int i2, int i3) {
+        if (i3 == 0) {
+            zf6.i("Step must be non-zero.");
+            throw null;
+        }
+        if (i3 == Integer.MIN_VALUE) {
+            zf6.i("Step must be greater than Int.MIN_VALUE to avoid overflow on negation.");
+            throw null;
+        }
+        this.a = i;
+        this.b = f5f.a(i, i2, i3);
+        this.c = i3;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || mv5.class != obj.getClass()) {
+        if (!(obj instanceof mv5)) {
             return false;
         }
+        if (isEmpty() && ((mv5) obj).isEmpty()) {
+            return true;
+        }
         mv5 mv5Var = (mv5) obj;
-        return this.c.equals(mv5Var.c) && this.b.equals(mv5Var.b) && this.d.equals(mv5Var.d);
+        return this.a == mv5Var.a && this.b == mv5Var.b;
     }
 
     public final int hashCode() {
-        return this.d.hashCode() + zt2.i(zt2.i(527, 31, this.b), 31, this.c);
+        if (isEmpty()) {
+            return -1;
+        }
+        return (this.a * 31) + this.b;
     }
 
-    @Override // sp5
+    public final boolean isEmpty() {
+        return this.a > this.b;
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return new lv5(this.a, this.b, this.c);
+    }
+
     public final String toString() {
-        return this.a + ": domain=" + this.b + ", description=" + this.c;
+        return this.a + ".." + this.b;
     }
 }

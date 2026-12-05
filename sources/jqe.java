@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.KeyEvent;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class jqe implements xv7 {
-    public static final jqe a = new jqe();
-
-    static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)), 3)));
-    }
-
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class jqe {
+    public static KeyEvent a(Intent intent) {
+        Bundle extras = intent.getExtras();
+        if (extras != null) {
+            try {
+                if (extras.containsKey("android.intent.extra.KEY_EVENT")) {
+                    return (KeyEvent) extras.getParcelable("android.intent.extra.KEY_EVENT");
+                }
+            } catch (RuntimeException e) {
+                qnd.g("DefaultActionFactory", "Failed to get parcelable key event", e);
+            }
         }
-        throw null;
+        return null;
     }
 }

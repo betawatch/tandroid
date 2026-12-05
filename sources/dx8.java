@@ -1,56 +1,72 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class dx8 extends View {
-    public int a;
-    public int b;
-    public final /* synthetic */ gx8 c;
+public final class dx8 extends qk8 {
+    public final /* synthetic */ ProfileActivity T;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dx8(gx8 gx8Var, Context context) {
-        super(context);
-        this.c = gx8Var;
-        this.a = 0;
-        this.b = 0;
+    public dx8(ProfileActivity profileActivity, ViewGroup viewGroup, ViewGroup viewGroup2) {
+        super(viewGroup, viewGroup2);
+        this.T = profileActivity;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = this.b;
-        ProfileActivity profileActivity = this.c.e;
-        if (i3 != profileActivity.a.getMeasuredHeight()) {
-            this.a = 0;
-        }
-        this.b = profileActivity.a.getMeasuredHeight();
-        int childCount = profileActivity.a.getChildCount();
-        if (childCount != profileActivity.d.e.O2) {
-            setMeasuredDimension(profileActivity.a.getMeasuredWidth(), this.a);
-            return;
-        }
-        int i4 = 0;
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = profileActivity.a.getChildAt(i5);
-            profileActivity.a.getClass();
-            int S = RecyclerView.S(childAt);
-            if (S >= 0 && S != profileActivity.D3) {
-                i4 += profileActivity.a.getChildAt(i5).getMeasuredHeight();
+    @Override // qk8
+    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        if (f > 0.0f) {
+            RectF rectF = pl.P;
+            ProfileActivity profileActivity = this.T;
+            rectF.set(0.0f, 0.0f, profileActivity.o0.getMeasuredWidth(), pl.M(30.0f) + profileActivity.o0.getMeasuredHeight());
+            canvas.saveLayerAlpha(rectF, (int) (255.0f * f), 31);
+            profileActivity.Z.draw(canvas);
+            canvas.save();
+            aVar = ((e) profileActivity).actionBar;
+            float x = aVar.getX();
+            aVar2 = ((e) profileActivity).actionBar;
+            canvas.translate(x, aVar2.getY());
+            aVar3 = ((e) profileActivity).actionBar;
+            aVar3.draw(canvas);
+            canvas.restore();
+            x89 x89Var = profileActivity.s;
+            if (x89Var != null && x89Var.getVisibility() == 0 && profileActivity.s.getAlpha() > 0.0f) {
+                canvas.save();
+                float f6 = (f * 0.5f) + 0.5f;
+                canvas.scale(f6, f6, (profileActivity.s.getMeasuredWidth() / 2.0f) + profileActivity.s.getX(), (profileActivity.s.getMeasuredHeight() / 2.0f) + profileActivity.s.getY());
+                canvas.translate(profileActivity.s.getX(), profileActivity.s.getY());
+                profileActivity.s.draw(canvas);
+                canvas.restore();
             }
+            canvas.restore();
         }
-        View view = profileActivity.fragmentView;
-        int measuredHeight = (((view == null ? 0 : view.getMeasuredHeight()) - a.getCurrentActionBarHeight()) - pl.m) - i4;
-        if (measuredHeight > profileActivity.d2()) {
-            measuredHeight = 0;
+    }
+
+    @Override // qk8
+    public final void f() {
+        super.f();
+        ProfileActivity profileActivity = this.T;
+        profileActivity.fragmentView.invalidate();
+        for (int i = 0; i < profileActivity.o0.getChildCount(); i++) {
+            profileActivity.o0.getChildAt(i).invalidate();
         }
-        int i6 = measuredHeight > 0 ? measuredHeight : 0;
-        int measuredWidth = profileActivity.a.getMeasuredWidth();
-        this.a = i6;
-        setMeasuredDimension(measuredWidth, i6);
+        x89 x89Var = profileActivity.s;
+        if (x89Var != null) {
+            x89Var.invalidate();
+        }
+    }
+
+    @Override // qk8
+    public final boolean j(ViewGroup viewGroup, ImageReceiver imageReceiver) {
+        return super.j(viewGroup, imageReceiver) && this.T.a.getScrollState() != 1;
     }
 }

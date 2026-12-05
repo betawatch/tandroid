@@ -1,46 +1,13 @@
 // default package
 
-import android.view.View;
-import android.widget.AdapterView;
-import androidx.appcompat.widget.SearchView;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class mb6 implements AdapterView.OnItemSelectedListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class mb6 {
+    public final lb6 a;
+    public final int b;
 
-    public /* synthetic */ mb6(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // android.widget.AdapterView.OnItemSelectedListener
-    public final void onItemSelected(AdapterView adapterView, View view, int i, long j) {
-        xt3 xt3Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                if (i != -1 && (xt3Var = ((rb6) obj).c) != null) {
-                    xt3Var.setListSelectionHidden(false);
-                    break;
-                }
-                break;
-            default:
-                ((SearchView) obj).n(i);
-                break;
-        }
-    }
-
-    @Override // android.widget.AdapterView.OnItemSelectedListener
-    public final void onNothingSelected(AdapterView adapterView) {
-        byte b = this.a;
-    }
-
-    private final void a(AdapterView adapterView) {
-    }
-
-    private final void b(AdapterView adapterView) {
+    public /* synthetic */ mb6(lb6 lb6Var, int i) {
+        this.a = lb6Var;
+        this.b = i;
     }
 }

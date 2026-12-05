@@ -1,60 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class tsd extends gtd {
-    public final transient gtd r;
+public final class tsd implements gx7 {
+    public static final tsd a = new tsd();
 
-    public tsd(gtd gtdVar) {
-        super((byte) 4);
-        this.r = gtdVar;
+    static {
+        wub.z(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, new akd(1)), 2)), 3)), 4)), 5)));
     }
 
-    @Override // gtd, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return this.r.contains(obj);
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        gtd gtdVar = this.r;
-        xbf.a(i, gtdVar.size());
-        return gtdVar.get((gtdVar.size() - 1) - i);
-    }
-
-    @Override // gtd, java.util.List
-    public final int indexOf(Object obj) {
-        int lastIndexOf = this.r.lastIndexOf(obj);
-        if (lastIndexOf >= 0) {
-            return (r1.size() - 1) - lastIndexOf;
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return -1;
-    }
-
-    @Override // gtd, java.util.List
-    public final int lastIndexOf(Object obj) {
-        int indexOf = this.r.indexOf(obj);
-        if (indexOf >= 0) {
-            return (r1.size() - 1) - indexOf;
-        }
-        return -1;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r.size();
-    }
-
-    @Override // gtd
-    public final gtd y() {
-        return this.r;
-    }
-
-    @Override // gtd, java.util.List
-    /* renamed from: z */
-    public final gtd subList(int i, int i2) {
-        gtd gtdVar = this.r;
-        xbf.b(i, i2, gtdVar.size());
-        return gtdVar.subList(gtdVar.size() - i2, gtdVar.size() - i).y();
+        throw null;
     }
 }

@@ -19,7 +19,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.UserInfoActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class lo0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -81,14 +81,14 @@ public final /* synthetic */ class lo0 implements Runnable {
                 TLRPC.TL_inputStorePaymentPremiumGiveaway tL_inputStorePaymentPremiumGiveaway = (TLRPC.TL_inputStorePaymentPremiumGiveaway) obj;
                 if (tL_error == null) {
                     if (tLObject != null) {
-                        bj0.h().c(((gu8) list.get(0)).c, new ad0(fj0Var, ro0Var2, b3));
+                        bj0.h().c(((nv8) list.get(0)).c, new ad0(fj0Var, ro0Var2, b3));
                         bj0.h().h = new co0(ro0Var, c == true ? 1 : 0);
                         bj0 h = bj0.h();
                         Activity parentActivity = eVar.getParentActivity();
-                        k5 a = k5.a(ygc.t0);
-                        o17 o17Var = new o17(b4, (boolean) (objArr == true ? 1 : 0));
-                        o17Var.V((gu8) list.get(0));
-                        h.k(parentActivity, a, tL_inputStorePaymentPremiumGiveaway, Collections.singletonList(o17Var.t()));
+                        k5 a = k5.a(nic.t0);
+                        y17 y17Var = new y17(b4, (boolean) (objArr == true ? 1 : 0));
+                        y17Var.V((nv8) list.get(0));
+                        h.k(parentActivity, a, tL_inputStorePaymentPremiumGiveaway, Collections.singletonList(y17Var.v()));
                         break;
                     }
                 } else {
@@ -98,27 +98,27 @@ public final /* synthetic */ class lo0 implements Runnable {
                 break;
             case 1:
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj7;
-                qic qicVar = (qic) obj8;
+                fkc fkcVar = (fkc) obj8;
                 TLObject tLObject2 = (TLObject) obj6;
                 List list2 = (List) obj5;
                 fj0 fj0Var2 = (fj0) obj4;
-                qic qicVar2 = (qic) obj3;
+                fkc fkcVar2 = (fkc) obj3;
                 e eVar2 = (e) obj2;
                 TLRPC.TL_inputStorePaymentPremiumGiftCode tL_inputStorePaymentPremiumGiftCode = (TLRPC.TL_inputStorePaymentPremiumGiftCode) obj;
                 if (tL_error2 == null) {
                     if (tLObject2 != null) {
-                        bj0.h().c(((gu8) list2.get(0)).c, new ad0(fj0Var2, qicVar2, c2 == true ? 1 : 0));
-                        bj0.h().h = new ho0(qicVar, b3);
+                        bj0.h().c(((nv8) list2.get(0)).c, new ad0(fj0Var2, fkcVar2, c2 == true ? 1 : 0));
+                        bj0.h().h = new ho0(fkcVar, b3);
                         bj0 h2 = bj0.h();
                         Activity parentActivity2 = eVar2.getParentActivity();
-                        k5 a2 = k5.a(ygc.t0);
-                        o17 o17Var2 = new o17(b4, (boolean) (objArr2 == true ? 1 : 0));
-                        o17Var2.V((gu8) list2.get(0));
-                        h2.k(parentActivity2, a2, tL_inputStorePaymentPremiumGiftCode, Collections.singletonList(o17Var2.t()));
+                        k5 a2 = k5.a(nic.t0);
+                        y17 y17Var2 = new y17(b4, (boolean) (objArr2 == true ? 1 : 0));
+                        y17Var2.V((nv8) list2.get(0));
+                        h2.k(parentActivity2, a2, tL_inputStorePaymentPremiumGiftCode, Collections.singletonList(y17Var2.v()));
                         break;
                     }
                 } else {
-                    qicVar.a(tL_error2);
+                    fkcVar.a(tL_error2);
                     break;
                 }
                 break;
@@ -129,12 +129,12 @@ public final /* synthetic */ class lo0 implements Runnable {
                 boolean[] zArr = (boolean[]) obj5;
                 c cVar = (c) obj4;
                 ImageView imageView = (ImageView) obj3;
-                stb stbVar = (stb) obj2;
+                hvb hvbVar = (hvb) obj2;
                 int[] iArr = (int[]) obj;
                 if (!TextUtils.isEmpty(strArr[0].trim())) {
                     boolean z2 = zArr[0];
                     String str2 = strArr[0];
-                    cVar.a(str2, new z82(str2, strArr, imageView, stbVar, z2, iArr, b61Var, horizontalScrollView, zArr));
+                    cVar.a(str2, new y82(str2, strArr, imageView, hvbVar, z2, iArr, b61Var, horizontalScrollView, zArr));
                     break;
                 } else {
                     horizontalScrollView.setVisibility(8);
@@ -142,103 +142,103 @@ public final /* synthetic */ class lo0 implements Runnable {
                     break;
                 }
             case 3:
-                t85 t85Var = (t85) obj7;
-                o85 o85Var = (o85) obj8;
+                b95 b95Var = (b95) obj7;
+                w85 w85Var = (w85) obj8;
                 TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) obj6;
                 String str3 = (String) obj5;
                 byte[] bArr = (byte[]) obj4;
-                String str4 = ((q85) obj3).a;
-                v65 v65Var = (v65) obj2;
-                n65 n65Var = (n65) obj;
-                if (!t85Var.c(o85Var, tonconnectsession, str3, bArr) || ((str = o85Var.e.client_id) != null && !str4.equalsIgnoreCase(str))) {
-                    v65Var.a("Wallet or TON Connect session changed. Open the request again.");
+                String str4 = ((y85) obj3).a;
+                d75 d75Var = (d75) obj2;
+                v65 v65Var = (v65) obj;
+                if (!b95Var.c(w85Var, tonconnectsession, str3, bArr) || ((str = w85Var.e.client_id) != null && !str4.equalsIgnoreCase(str))) {
+                    d75Var.a("Wallet or TON Connect session changed. Open the request again.");
                     break;
                 } else {
                     TL_wallet.tonConnectRegisterKey tonconnectregisterkey = new TL_wallet.tonConnectRegisterKey();
                     tonconnectregisterkey.session_id = tonconnectsession.id;
                     tonconnectregisterkey.client_id = str4;
-                    t85Var.f.sendRequestTyped(tonconnectregisterkey, new qc(objArr3 == true ? 1 : 0), new s75(t85Var, v65Var, n65Var, tonconnectsession, str3, bArr, o85Var));
+                    b95Var.f.sendRequestTyped(tonconnectregisterkey, new qc(objArr3 == true ? 1 : 0), new a85(b95Var, d75Var, v65Var, tonconnectsession, str3, bArr, w85Var));
                     break;
                 }
                 break;
             case 4:
-                t85 t85Var2 = (t85) obj7;
-                n65 n65Var2 = (n65) obj8;
+                b95 b95Var2 = (b95) obj7;
+                v65 v65Var2 = (v65) obj8;
                 TL_wallet.tonConnectSession tonconnectsession2 = (TL_wallet.tonConnectSession) obj6;
                 String str5 = (String) obj5;
                 byte[] bArr2 = (byte[]) obj4;
-                o85 o85Var2 = (o85) obj3;
+                w85 w85Var2 = (w85) obj3;
                 TL_wallet.tonConnectChallenge tonconnectchallenge = (TL_wallet.tonConnectChallenge) obj2;
-                v65 v65Var2 = (v65) obj;
-                t85Var2.getClass();
+                d75 d75Var2 = (d75) obj;
+                b95Var2.getClass();
                 try {
-                    pl.e3(new we7((Object) t85Var2, (Object) o85Var2, (Object) tonconnectsession2, (Object) str5, (Object) bArr2, (Object) t85.r(n65Var2, tonconnectsession2, str5, bArr2, o85Var2.a, o85Var2.b, o85Var2.d, tonconnectchallenge, t85Var2.f.getCurrentTime()), (Object) v65Var2, (byte) 9));
+                    pl.e3(new gf7((Object) b95Var2, (Object) w85Var2, (Object) tonconnectsession2, (Object) str5, (Object) bArr2, (Object) b95.r(v65Var2, tonconnectsession2, str5, bArr2, w85Var2.a, w85Var2.b, w85Var2.d, tonconnectchallenge, b95Var2.f.getCurrentTime()), (Object) d75Var2, (byte) 9));
                     break;
                 } catch (Exception e) {
-                    pl.e3(new r75(v65Var2, t85.h("prepare connect challenge", e), (byte) 1));
+                    pl.e3(new z75(d75Var2, b95.h("prepare connect challenge", e), (byte) 1));
                     return;
                 }
             case 5:
-                t85 t85Var3 = (t85) obj7;
-                n65 n65Var3 = (n65) obj8;
+                b95 b95Var3 = (b95) obj7;
+                v65 v65Var3 = (v65) obj8;
                 TL_wallet.tonConnectSession tonconnectsession3 = (TL_wallet.tonConnectSession) obj6;
                 String str6 = (String) obj5;
                 byte[] bArr3 = (byte[]) obj4;
                 JSONArray jSONArray = (JSONArray) obj3;
                 TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest = (TLRPC.TL_urlAuthResultRequest) obj2;
-                hg2 hg2Var = (hg2) obj;
-                t85Var3.getClass();
+                gg2 gg2Var = (gg2) obj;
+                b95Var3.getClass();
                 try {
-                    pl.e3(new q75(t85Var3, str6, bArr3, tonconnectsession3, t85.s(n65Var3, tonconnectsession3, str6, bArr3, jSONArray, tL_urlAuthResultRequest.domain, null, null, t85Var3.f.getCurrentTime()), hg2Var, n65Var3, jSONArray, tL_urlAuthResultRequest));
+                    pl.e3(new y75(b95Var3, str6, bArr3, tonconnectsession3, b95.s(v65Var3, tonconnectsession3, str6, bArr3, jSONArray, tL_urlAuthResultRequest.domain, null, null, b95Var3.f.getCurrentTime()), gg2Var, v65Var3, jSONArray, tL_urlAuthResultRequest));
                     break;
                 } catch (Exception e2) {
-                    hg2Var.a(null, t85.h("prepare OAuth identity", e2));
+                    gg2Var.a(null, b95.h("prepare OAuth identity", e2));
                     return;
                 }
             case 6:
                 String str7 = (String) obj5;
-                t85 t85Var4 = ((c) obj8).g;
-                w96 w96Var = new w96((da6) obj7, (String) obj, c3 == true ? 1 : 0);
-                t85Var4.getClass();
+                b95 b95Var4 = ((c) obj8).g;
+                ga6 ga6Var = new ga6((na6) obj7, (String) obj, c3 == true ? 1 : 0);
+                b95Var4.getClass();
                 TL_wallet.tonConnectCreateSession tonconnectcreatesession = new TL_wallet.tonConnectCreateSession();
                 tonconnectcreatesession.dapp_client_id = (String) obj6;
                 tonconnectcreatesession.manifest_url = str7;
-                t85Var4.f.sendRequestTyped(tonconnectcreatesession, new qc(objArr4 == true ? 1 : 0), new t75((Object) t85Var4, (Object) w96Var, obj4, (Object) str7, obj3, obj2, (byte) 0));
+                b95Var4.f.sendRequestTyped(tonconnectcreatesession, new qc(objArr4 == true ? 1 : 0), new b85((Object) b95Var4, (Object) ga6Var, obj4, (Object) str7, obj3, obj2, (byte) 0));
                 break;
             case 7:
-                fu7 notificationsController = ((pj7) obj7).getNotificationsController();
+                qv7 notificationsController = ((ak7) obj7).getNotificationsController();
                 Collection values = ((HashMap) obj).values();
                 notificationsController.getMessagesController().k4((ArrayList) obj4, true);
                 notificationsController.getMessagesController().d4((ArrayList) obj3, true);
                 notificationsController.getMessagesController().h4((ArrayList) obj2);
-                fu7.l0.b(new zt7(notificationsController, (ArrayList) obj6, (bm6) obj8, (ArrayList) obj5, values));
+                qv7.l0.b(new kv7(notificationsController, (ArrayList) obj6, (lm6) obj8, (ArrayList) obj5, values));
                 break;
             case 8:
-                gr7 gr7Var = (gr7) obj8;
+                bs7 bs7Var = (bs7) obj8;
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj7;
                 TLObject tLObject3 = (TLObject) obj6;
                 TLObject tLObject4 = (TLObject) obj5;
-                rn1 rn1Var = (rn1) obj4;
+                qn1 qn1Var = (qn1) obj4;
                 String str8 = (String) obj3;
                 ConnectionsManager connectionsManager = (ConnectionsManager) obj2;
-                du1 du1Var = (du1) obj;
-                gr7Var.getClass();
+                cu1 cu1Var = (cu1) obj;
+                bs7Var.getClass();
                 boolean z3 = tL_error3 != null && "USERNAME_PURCHASE_AVAILABLE".equals(tL_error3.text);
                 if (tLObject3 == null && (tL_error3 != null || !(tLObject4 instanceof TLRPC.TL_boolTrue))) {
                     TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
                     tL_contacts_resolveUsername.username = str8;
-                    du1Var.b = new xu2(connectionsManager, connectionsManager.sendRequest(tL_contacts_resolveUsername, new xj1((Object) gr7Var, (Object) rn1Var, z3, (byte) 10)), (byte) 3);
-                    du1Var.d();
+                    cu1Var.b = new wu2(connectionsManager, connectionsManager.sendRequest(tL_contacts_resolveUsername, new wj1((Object) bs7Var, (Object) qn1Var, z3, (byte) 11)), (byte) 3);
+                    cu1Var.d();
                     break;
                 } else {
-                    rn1Var.a(tLObject3, Boolean.valueOf(z3));
+                    qn1Var.a(tLObject3, Boolean.valueOf(z3));
                     break;
                 }
             case 9:
                 TLObject tLObject5 = (TLObject) obj6;
-                gu8 gu8Var = (gu8) obj8;
+                nv8 nv8Var = (nv8) obj8;
                 fj0 fj0Var3 = (fj0) obj4;
-                sy4 sy4Var = (sy4) obj3;
+                az4 az4Var = (az4) obj3;
                 Activity activity = (Activity) obj2;
                 TLRPC.TL_inputStorePaymentStarsGift tL_inputStorePaymentStarsGift = (TLRPC.TL_inputStorePaymentStarsGift) obj;
                 List list3 = (List) obj5;
@@ -247,27 +247,27 @@ public final /* synthetic */ class lo0 implements Runnable {
                     boolean z4 = tLObject5 instanceof TLRPC.TL_boolFalse;
                     Boolean bool = Boolean.FALSE;
                     if (!z4) {
-                        sy4Var.a(bool, tL_error4 != null ? tL_error4.text : "SERVER_ERROR");
+                        az4Var.a(bool, tL_error4 != null ? tL_error4.text : "SERVER_ERROR");
                         break;
                     } else {
-                        sy4Var.a(bool, "PURCHASE_FORBIDDEN");
+                        az4Var.a(bool, "PURCHASE_FORBIDDEN");
                         break;
                     }
                 } else {
-                    bj0.h().c(gu8Var.c, new ad0(fj0Var3, sy4Var, (byte) 4));
-                    bj0.h().h = new q1b(sy4Var, b3);
+                    bj0.h().c(nv8Var.c, new ad0(fj0Var3, az4Var, (byte) 4));
+                    bj0.h().h = new d3b(az4Var, b3);
                     bj0 h3 = bj0.h();
-                    k5 a3 = k5.a(ygc.t0);
-                    o17 o17Var3 = new o17(b4, (boolean) (objArr5 == true ? 1 : 0));
-                    o17Var3.V((gu8) list3.get(0));
-                    h3.k(activity, a3, tL_inputStorePaymentStarsGift, Collections.singletonList(o17Var3.t()));
+                    k5 a3 = k5.a(nic.t0);
+                    y17 y17Var3 = new y17(b4, (boolean) (objArr5 == true ? 1 : 0));
+                    y17Var3.V((nv8) list3.get(0));
+                    h3.k(activity, a3, tL_inputStorePaymentStarsGift, Collections.singletonList(y17Var3.v()));
                     break;
                 }
             case 10:
                 TLObject tLObject6 = (TLObject) obj6;
-                gu8 gu8Var2 = (gu8) obj8;
+                nv8 nv8Var2 = (nv8) obj8;
                 fj0 fj0Var4 = (fj0) obj4;
-                hg2 hg2Var2 = (hg2) obj3;
+                gg2 gg2Var2 = (gg2) obj3;
                 Activity activity2 = (Activity) obj2;
                 TLRPC.TL_inputStorePaymentStarsGiveaway tL_inputStorePaymentStarsGiveaway = (TLRPC.TL_inputStorePaymentStarsGiveaway) obj;
                 List list4 = (List) obj5;
@@ -276,20 +276,20 @@ public final /* synthetic */ class lo0 implements Runnable {
                     boolean z5 = tLObject6 instanceof TLRPC.TL_boolFalse;
                     Boolean bool2 = Boolean.FALSE;
                     if (!z5) {
-                        hg2Var2.a(bool2, tL_error5 != null ? tL_error5.text : "SERVER_ERROR");
+                        gg2Var2.a(bool2, tL_error5 != null ? tL_error5.text : "SERVER_ERROR");
                         break;
                     } else {
-                        hg2Var2.a(bool2, "PURCHASE_FORBIDDEN");
+                        gg2Var2.a(bool2, "PURCHASE_FORBIDDEN");
                         break;
                     }
                 } else {
-                    bj0.h().c(gu8Var2.c, new ad0(fj0Var4, hg2Var2, (byte) 5));
-                    bj0.h().h = new v1b(hg2Var2, b2);
+                    bj0.h().c(nv8Var2.c, new ad0(fj0Var4, gg2Var2, (byte) 5));
+                    bj0.h().h = new i3b(gg2Var2, b2);
                     bj0 h4 = bj0.h();
-                    k5 a4 = k5.a(ygc.t0);
-                    o17 o17Var4 = new o17(b4, z);
-                    o17Var4.V((gu8) list4.get(0));
-                    h4.k(activity2, a4, tL_inputStorePaymentStarsGiveaway, Collections.singletonList(o17Var4.t()));
+                    k5 a4 = k5.a(nic.t0);
+                    y17 y17Var4 = new y17(b4, z);
+                    y17Var4.V((nv8) list4.get(0));
+                    h4.k(activity2, a4, tL_inputStorePaymentStarsGiveaway, Collections.singletonList(y17Var4.v()));
                     break;
                 }
             default:
@@ -310,12 +310,12 @@ public final /* synthetic */ class lo0 implements Runnable {
         this.r = obj5;
     }
 
-    public /* synthetic */ lo0(TLObject tLObject, gu8 gu8Var, fj0 fj0Var, jic jicVar, Activity activity, TLRPC.InputStorePaymentPurpose inputStorePaymentPurpose, List list, TLRPC.TL_error tL_error, byte b) {
+    public /* synthetic */ lo0(TLObject tLObject, nv8 nv8Var, fj0 fj0Var, yjc yjcVar, Activity activity, TLRPC.InputStorePaymentPurpose inputStorePaymentPurpose, List list, TLRPC.TL_error tL_error, byte b) {
         this.a = b;
         this.c = tLObject;
-        this.h = gu8Var;
+        this.h = nv8Var;
         this.e = fj0Var;
-        this.n = jicVar;
+        this.n = yjcVar;
         this.f = activity;
         this.r = inputStorePaymentPurpose;
         this.d = list;

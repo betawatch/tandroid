@@ -1,52 +1,33 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.RenderNode;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ee5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ge5 b;
+public final class ee5 extends ae5 {
+    public final /* synthetic */ he5 h;
 
-    public /* synthetic */ ee5(ge5 ge5Var, byte b) {
-        this.a = b;
-        this.b = ge5Var;
+    public ee5(he5 he5Var) {
+        this.h = he5Var;
+        this.e = -1;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ge5 ge5Var = this.b;
-        switch (b) {
-            case 0:
-                ge5Var.F = false;
-                ge5Var.invalidate();
-                break;
-            case 1:
-                fe5 fe5Var = ge5Var.b0;
-                float f = ge5Var.W ? 0.0f : 1.0f;
-                ge5Var.a0 = f;
-                fe5Var.setAlpha(f);
-                fe5Var.setVisibility(ge5Var.W ? 8 : 0);
-                ge5Var.a.invalidate();
-                break;
-            case 2:
-                super.onAnimationEnd(animator);
-                ge5Var.H0 = null;
-                ce5 ce5Var = ge5Var.a;
-                ce5Var.setRotationY(0.0f);
-                if (!ge5Var.I0) {
-                    ce5Var.d.a();
-                    break;
-                }
-                break;
-            case 3:
-                ge5Var.F = false;
-                break;
-            default:
-                ge5Var.F = false;
-                break;
-        }
+    @Override // yd9
+    public final ue9 x(ViewGroup viewGroup, int i) {
+        zd5 zd5Var = new zd5(viewGroup.getContext());
+        zd5Var.setPadding(pl.M(22.0f), 0, pl.M(22.0f), 0);
+        yd5 yd5Var = new yd5(zd5Var);
+        he5 he5Var = this.h;
+        View view = he5Var.X0;
+        RenderNode renderNode = he5Var.V0;
+        float f = he5Var.W0;
+        zd5 zd5Var2 = yd5Var.v;
+        zd5Var2.H = view;
+        zd5Var2.F = renderNode;
+        zd5Var2.G = f;
+        zd5Var2.setDelegate(he5Var.Z0);
+        return yd5Var;
     }
 }

@@ -1,50 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class gse extends zte {
-    public final int e;
-    public final int f;
+public final class gse {
+    public final Long a;
+    public final yte b;
+    public final Boolean c;
 
-    public gse(byte[] bArr, int i, int i2) {
-        super(bArr);
-        zte.l(i, i + i2, bArr.length);
-        this.e = i;
-        this.f = i2;
-    }
-
-    @Override // zte
-    public final byte h(int i) {
-        int i2 = this.f;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[this.e + i];
-        }
-        if (i < 0) {
-            StringBuilder sb = new StringBuilder(22);
-            sb.append("Index < 0: ");
-            sb.append(i);
-            throw new ArrayIndexOutOfBoundsException(sb.toString());
-        }
-        StringBuilder sb2 = new StringBuilder(40);
-        sb2.append("Index > length: ");
-        sb2.append(i);
-        sb2.append(", ");
-        sb2.append(i2);
-        throw new ArrayIndexOutOfBoundsException(sb2.toString());
-    }
-
-    @Override // zte
-    public final int i() {
-        return this.f;
-    }
-
-    @Override // zte
-    public final byte k(int i) {
-        return this.b[this.e + i];
-    }
-
-    @Override // zte
-    public final int m() {
-        return this.e;
+    public /* synthetic */ gse(c0e c0eVar) {
+        this.a = (Long) c0eVar.b;
+        this.b = (yte) c0eVar.c;
+        this.c = (Boolean) c0eVar.d;
     }
 }

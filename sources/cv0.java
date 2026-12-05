@@ -8,9 +8,9 @@ import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cv0 implements jic {
+public final /* synthetic */ class cv0 implements yjc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ pw0 b;
     public final /* synthetic */ nw0 c;
@@ -23,10 +23,10 @@ public final /* synthetic */ class cv0 implements jic {
         this.d = str;
     }
 
-    @Override // jic
+    @Override // yjc
     public final void a(Object obj, Object obj2) {
         int i;
-        rm7 rm7Var;
+        cn7 cn7Var;
         byte b = this.a;
         String str = this.d;
         nw0 nw0Var = this.c;
@@ -34,18 +34,18 @@ public final /* synthetic */ class cv0 implements jic {
         switch (b) {
             case 0:
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer = (TL_keyboard.TL_buttonTypeRequestPeer) anb.a((TL_keyboard.KeyboardButton) obj, TL_keyboard.TL_buttonTypeRequestPeer.class);
+                TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer = (TL_keyboard.TL_buttonTypeRequestPeer) nob.a((TL_keyboard.KeyboardButton) obj, TL_keyboard.TL_buttonTypeRequestPeer.class);
                 pw0 pw0Var2 = this.b;
                 nw0 nw0Var2 = this.c;
                 String str2 = this.d;
                 if (tL_buttonTypeRequestPeer == null) {
-                    stb stbVar = pw0Var2.e;
+                    hvb hvbVar = pw0Var2.e;
                     if (tL_error == null) {
-                        new c41(pw0Var2, stbVar).f0("UNKNOWN_BUTTON", false);
+                        new c41(pw0Var2, hvbVar).f0("UNKNOWN_BUTTON", false);
                         pw0Var2.u(nw0Var2, "requested_chat_failed", pw0.x(str2, "req_id"));
                         break;
                     } else {
-                        new c41(pw0Var2, stbVar).g0(tL_error, false);
+                        new c41(pw0Var2, hvbVar).g0(tL_error, false);
                         pw0Var2.u(nw0Var2, "requested_chat_failed", pw0.x(str2, "req_id"));
                         break;
                     }
@@ -58,25 +58,25 @@ public final /* synthetic */ class cv0 implements jic {
                             Boolean bool = tL_requestPeerTypeUser.bot;
                             Boolean bool2 = tL_requestPeerTypeUser.premium;
                             kv0 kv0Var = new kv0(pw0Var2, zArr, str2, tL_buttonTypeRequestPeer, nw0Var2);
-                            rm7 rm7Var2 = rm7.l2;
+                            cn7 cn7Var2 = cn7.l2;
                             e Q = LaunchActivity.Q();
                             if (Q == null) {
-                                rm7Var = null;
+                                cn7Var = null;
                             } else {
-                                rm7Var = rm7.l2;
-                                if (rm7Var == null) {
-                                    rm7 rm7Var3 = new rm7(Q, i, bool, bool2, kv0Var);
-                                    rm7Var3.show();
-                                    rm7.l2 = rm7Var3;
-                                    rm7Var = rm7Var3;
+                                cn7Var = cn7.l2;
+                                if (cn7Var == null) {
+                                    cn7 cn7Var3 = new cn7(Q, i, bool, bool2, kv0Var);
+                                    cn7Var3.show();
+                                    cn7.l2 = cn7Var3;
+                                    cn7Var = cn7Var3;
                                 }
                             }
-                            if (rm7Var != null) {
-                                rm7Var.setOnDismissListener(new lv0(pw0Var2, zArr, nw0Var2, str2));
+                            if (cn7Var != null) {
+                                cn7Var.setOnDismissListener(new lv0(pw0Var2, zArr, nw0Var2, str2));
                                 break;
                             }
                         } else {
-                            Bundle j = en4.j(15, "onlySelect", "dialogsType", true);
+                            Bundle j = tg4.j(15, "onlySelect", "dialogsType", true);
                             j.putLong("requestPeerBotId", pw0Var2.V.id);
                             try {
                                 SerializedData serializedData = new SerializedData(tL_buttonTypeRequestPeer.peer_type.getObjectSize());
@@ -84,7 +84,7 @@ public final /* synthetic */ class cv0 implements jic {
                                 j.putByteArray("requestPeerType", serializedData.toByteArray());
                                 serializedData.cleanup();
                             } catch (Exception e) {
-                                ve4.g(e, true);
+                                ef4.g(e, true);
                             }
                             boolean[] zArr2 = new boolean[1];
                             rv0 rv0Var = new rv0(pw0Var2, j, zArr2, nw0Var2);
@@ -102,8 +102,8 @@ public final /* synthetic */ class cv0 implements jic {
                         int i2 = pw0Var2.N;
                         TLRPC.User user = pw0Var2.V;
                         jv0 jv0Var = new jv0((Object) pw0Var2, (Object) nw0Var2, (Object) str2, (Object) tL_buttonTypeRequestPeer, (byte) 0);
-                        stb stbVar2 = pw0Var2.e;
-                        q23.e(context, i2, user, (TLRPC.TL_requestPeerTypeCreateBot) requestPeerType, false, jv0Var, stbVar2, new c41(pw0Var2, stbVar2));
+                        hvb hvbVar2 = pw0Var2.e;
+                        p23.e(context, i2, user, (TLRPC.TL_requestPeerTypeCreateBot) requestPeerType, false, jv0Var, hvbVar2, new c41(pw0Var2, hvbVar2));
                         break;
                     }
                 }
@@ -112,18 +112,18 @@ public final /* synthetic */ class cv0 implements jic {
                 TLRPC.Updates updates = (TLRPC.Updates) obj;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
                 if (updates == null) {
-                    stb stbVar3 = pw0Var.e;
+                    hvb hvbVar3 = pw0Var.e;
                     if (tL_error2 == null) {
-                        new c41(pw0Var, stbVar3).f0("UNKNOWN_BUTTON", false);
+                        new c41(pw0Var, hvbVar3).f0("UNKNOWN_BUTTON", false);
                         pw0Var.u(nw0Var, "requested_chat_failed", pw0.x(str, "req_id"));
                         break;
                     } else {
-                        new c41(pw0Var, stbVar3).g0(tL_error2, false);
+                        new c41(pw0Var, hvbVar3).g0(tL_error2, false);
                         pw0Var.u(nw0Var, "requested_chat_failed", pw0.x(str, "req_id"));
                         break;
                     }
                 } else {
-                    ah7.s1(pw0Var.N).Z3(updates, false);
+                    kh7.s1(pw0Var.N).Z3(updates, false);
                     pw0Var.u(nw0Var, "requested_chat_sent", pw0.x(str, "req_id"));
                     break;
                 }
@@ -131,18 +131,18 @@ public final /* synthetic */ class cv0 implements jic {
                 TLRPC.Updates updates2 = (TLRPC.Updates) obj;
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
                 if (updates2 == null) {
-                    stb stbVar4 = pw0Var.e;
+                    hvb hvbVar4 = pw0Var.e;
                     if (tL_error3 == null) {
-                        new c41(pw0Var, stbVar4).f0("UNKNOWN_BUTTON", false);
+                        new c41(pw0Var, hvbVar4).f0("UNKNOWN_BUTTON", false);
                         pw0Var.u(nw0Var, "requested_chat_failed", pw0.x(str, "req_id"));
                         break;
                     } else {
-                        new c41(pw0Var, stbVar4).g0(tL_error3, false);
+                        new c41(pw0Var, hvbVar4).g0(tL_error3, false);
                         pw0Var.u(nw0Var, "requested_chat_failed", pw0.x(str, "req_id"));
                         break;
                     }
                 } else {
-                    ah7.s1(pw0Var.N).Z3(updates2, false);
+                    kh7.s1(pw0Var.N).Z3(updates2, false);
                     pw0Var.u(nw0Var, "requested_chat_sent", pw0.x(str, "req_id"));
                     break;
                 }

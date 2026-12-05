@@ -1,209 +1,239 @@
 // default package
 
-import android.text.TextUtils;
-import android.util.LongSparseArray;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class tab implements Runnable {
-    public final /* synthetic */ uab a;
-
-    public tab(uab uabVar) {
-        this.a = uabVar;
-    }
-
-    public final void a() {
-        uab uabVar = this.a;
-        if (uabVar.R) {
-            return;
-        }
-        uabVar.R = true;
-        uabVar.J.clear();
-        uabVar.K.clear();
-        uabVar.G.clear();
-        uabVar.F.clear();
-        uabVar.H.clear();
-        uabVar.I.clear();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x007d, code lost:
-    
-        if (r14.charAt(r7) <= 57343) goto L25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x009a, code lost:
-    
-        if (r14.charAt(r7) != 9794) goto L28;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r7v27, types: [java.lang.CharSequence] */
-    /* JADX WARN: Type inference failed for: r7v37, types: [java.lang.CharSequence] */
-    @Override // java.lang.Runnable
+public final class tab extends q31 {
+    /* JADX WARN: Removed duplicated region for block: B:110:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0078 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:124:0x0111  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x008f  */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x0124  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x0138  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x01d2  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x026e  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x0280  */
+    /* JADX WARN: Removed duplicated region for block: B:64:0x0292  */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x02a4  */
+    /* JADX WARN: Removed duplicated region for block: B:82:0x031d  */
+    /* JADX WARN: Removed duplicated region for block: B:94:0x0388  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void run() {
-        int i;
-        int i2;
-        int A1;
-        HashMap hashMap;
-        int A12;
-        int i3;
-        String str;
-        uab uabVar = this.a;
-        HashMap hashMap2 = uabVar.H;
-        HashMap hashMap3 = uabVar.I;
-        HashMap hashMap4 = uabVar.J;
-        ArrayList arrayList = uabVar.G;
-        pbc pbcVar = uabVar.e;
-        int i4 = uabVar.c;
-        if (TextUtils.isEmpty(uabVar.S)) {
-            return;
-        }
-        il2 progressDrawable = pbcVar.b.h.getProgressDrawable();
-        progressDrawable.e = true;
-        progressDrawable.b = System.currentTimeMillis();
-        progressDrawable.invalidateSelf();
-        uabVar.R = false;
-        int i5 = uabVar.Q + 1;
-        uabVar.Q = i5;
-        ArrayList arrayList2 = new ArrayList(0);
-        LongSparseArray longSparseArray = new LongSparseArray(0);
-        HashMap hashMap5 = iw6.d0(i4).e0;
-        if (uabVar.S.length() <= 14) {
-            String str2 = uabVar.S;
-            int length = str2.length();
-            i2 = 1;
-            int i6 = 0;
-            while (i6 < length) {
-                int i7 = i4;
-                if (i6 < length - 1) {
-                    if (str2.charAt(i6) == 55356) {
-                        int i8 = i6 + 1;
-                        i3 = length;
-                        if (str2.charAt(i8) >= 57339) {
-                        }
-                    } else {
-                        i3 = length;
-                    }
-                    if (str2.charAt(i6) == 8205) {
-                        int i9 = i6 + 1;
-                        if (str2.charAt(i9) != 9792) {
-                        }
-                        length = i3 - 2;
-                        str = TextUtils.concat(str2.subSequence(0, i6), str2.subSequence(i6 + 2, str2.length()));
-                        i6--;
-                        str2 = str;
-                        i6++;
-                        i4 = i7;
-                    }
-                } else {
-                    i3 = length;
+    public tab(Context context, TLObject tLObject, int i, int i2, TLRPC.Document document, hvb hvbVar) {
+        super(context, hvbVar);
+        TLRPC.Document document2;
+        TLRPC.StickerSet stickerSet;
+        TLRPC.TL_stickerSetFullCovered tL_stickerSetFullCovered;
+        ArrayList<TLRPC.Document> arrayList;
+        TLRPC.Document document3;
+        lr5 k;
+        TLRPC.TL_messages_stickerSet n0;
+        boolean z = tLObject instanceof TLRPC.TL_messages_stickerSet;
+        if (z) {
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject;
+            stickerSet = tL_messages_stickerSet.set;
+            ArrayList<TLRPC.Document> arrayList2 = tL_messages_stickerSet.documents;
+            if (arrayList2 != null && !arrayList2.isEmpty()) {
+                document3 = arrayList2.get(0);
+                document2 = document3;
+                if (stickerSet == null && document2 != null && (n0 = sw6.d0(nic.t0).n0(e97.j1(document2), true)) != null) {
+                    stickerSet = n0.set;
                 }
-                if (str2.charAt(i6) == 65039) {
-                    length = i3 - 1;
-                    str = TextUtils.concat(str2.subSequence(0, i6), str2.subSequence(i6 + 1, str2.length()));
-                    i6--;
-                    str2 = str;
-                    i6++;
-                    i4 = i7;
+                TLRPC.StickerSet stickerSet2 = stickerSet;
+                if (document2 == null) {
+                    TLObject x = stickerSet2 == null ? null : ze4.x(stickerSet2.thumbs, 90, false, null, false);
+                    x = x == null ? document2 : x;
+                    boolean z2 = x instanceof TLRPC.Document;
+                    if (z2) {
+                        k = lr5.c(ze4.x(document2.thumbs, 90, false, null, false), document2);
+                    } else {
+                        k = lr5.k((TLRPC.PhotoSize) x, document2, tLObject instanceof TLRPC.StickerSetCovered ? ((TLRPC.StickerSetCovered) tLObject).set.thumb_version : z ? ((TLRPC.TL_messages_stickerSet) tLObject).set.thumb_version : 0);
+                    }
+                    lr5 lr5Var = k;
+                    if (z2 && (e97.L2(document2, true) || e97.N4(document2) || e97.t3(document2, false))) {
+                        this.a.j(lr5.b(document2), "50_50", lr5Var, null, 0, tLObject);
+                    } else if (lr5Var == null || lr5Var.p != 1) {
+                        this.a.o(lr5Var, "50_50", "webp", null, tLObject);
+                    } else {
+                        this.a.o(lr5Var, "50_50", "tgs", null, tLObject);
+                    }
                 } else {
-                    length = i3;
-                    i6++;
-                    i4 = i7;
+                    this.a.o(null, null, "webp", null, tLObject);
+                }
+                if (e97.C4(document2)) {
+                    this.a.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+                }
+                switch (i2) {
+                    case 0:
+                        if (stickerSet2 != null) {
+                            if (stickerSet2.masks) {
+                                this.b.setText(ag6.M0(2131748415, null));
+                                this.c.setText(ag6.a0("MasksRemovedInfo", null, 2131748414, stickerSet2.title));
+                                return;
+                            }
+                            boolean z3 = stickerSet2.emojis;
+                            TextView textView = this.b;
+                            if (!z3) {
+                                textView.setText(ag6.M0(2131744451, null));
+                                this.c.setText(ag6.a0("StickersRemovedInfo", null, 2131744450, stickerSet2.title));
+                                return;
+                            }
+                            textView.setText(ag6.M0(2131751128, null));
+                            TextView textView2 = this.c;
+                            if (i > 1) {
+                                textView2.setText(ag6.G(i, "EmojiRemovedMultipleInfo", new Object[0]));
+                                return;
+                            } else {
+                                textView2.setText(ag6.a0("EmojiRemovedInfo", null, 2131751127, stickerSet2.title));
+                                return;
+                            }
+                        }
+                        return;
+                    case 1:
+                        if (stickerSet2 != null) {
+                            if (stickerSet2.masks) {
+                                this.b.setText(ag6.M0(2131748421, null));
+                                this.c.setText(ag6.a0("MasksArchivedInfo", null, 2131748420, stickerSet2.title));
+                                return;
+                            }
+                            boolean z4 = stickerSet2.emojis;
+                            TextView textView3 = this.b;
+                            if (z4) {
+                                textView3.setText(ag6.M0(2131751144, null));
+                                this.c.setText(ag6.a0("EmojiArchivedInfo", null, 2131751143, stickerSet2.title));
+                                return;
+                            } else {
+                                textView3.setText(ag6.M0(2131744466, null));
+                                this.c.setText(ag6.a0("StickersArchivedInfo", null, 2131744465, stickerSet2.title));
+                                return;
+                            }
+                        }
+                        return;
+                    case 2:
+                        if (stickerSet2 != null) {
+                            if (stickerSet2.masks) {
+                                this.b.setText(ag6.M0(2131754396, null));
+                                this.c.setText(ag6.a0("AddMasksInstalledInfo", null, 2131754395, stickerSet2.title));
+                                return;
+                            }
+                            boolean z5 = stickerSet2.emojis;
+                            TextView textView4 = this.b;
+                            if (!z5) {
+                                textView4.setText(ag6.M0(2131754380, null));
+                                this.c.setText(ag6.a0("AddStickersInstalledInfo", null, 2131754379, stickerSet2.title));
+                                return;
+                            }
+                            textView4.setText(ag6.M0(2131754433, null));
+                            TextView textView5 = this.c;
+                            if (i > 1) {
+                                textView5.setText(ag6.G(i, "AddEmojiMultipleInstalledInfo", new Object[0]));
+                                return;
+                            } else {
+                                textView5.setText(ag6.a0("AddEmojiInstalledInfo", null, 2131754432, stickerSet2.title));
+                                return;
+                            }
+                        }
+                        return;
+                    case 3:
+                        this.b.setText(ag6.M0(2131745956, null));
+                        this.c.setVisibility(8);
+                        return;
+                    case 4:
+                        this.b.setText(ag6.M0(2131745957, null));
+                        this.c.setVisibility(8);
+                        return;
+                    case 5:
+                        this.b.setText(ag6.M0(2131754347, null));
+                        this.c.setVisibility(8);
+                        return;
+                    case 6:
+                        if (nic.h(nic.t0).p() || kh7.s1(nic.t0).N3()) {
+                            this.b.setText(ag6.a0("LimitReachedFavoriteStickers", null, 2131748709, Integer.valueOf(kh7.s1(nic.t0).n4.h1.f())));
+                            this.c.setText(ag6.a0("LimitReachedFavoriteStickersSubtitlePremium", null, 2131748707, new Object[0]));
+                            return;
+                        } else {
+                            this.b.setText(ag6.a0("LimitReachedFavoriteStickers", null, 2131748709, Integer.valueOf(kh7.s1(nic.t0).n4.g1.f())));
+                            this.c.setText(pl.P2(ag6.a0("LimitReachedFavoriteStickersSubtitle", null, 2131748708, Integer.valueOf(kh7.s1(nic.t0).n4.h1.f())), -1, 2, new yg1(context, (byte) 22), null));
+                            return;
+                        }
+                    case 7:
+                        boolean p = nic.h(nic.t0).p();
+                        if (!kh7.s1(nic.t0).N3() && !p) {
+                            this.b.setText(ag6.a0(null, null, 2131748712, Integer.valueOf(kh7.s1(nic.t0).n4.e1.f())));
+                            this.c.setText(pl.P2(ag6.a0(null, null, 2131748711, Integer.valueOf(kh7.s1(nic.t0).n4.f1.f())), -1, 2, new yg1(context, (byte) 23), null));
+                            return;
+                        } else {
+                            TextView textView6 = this.b;
+                            tr trVar = kh7.s1(nic.t0).n4;
+                            textView6.setText(ag6.a0(null, null, 2131748712, Integer.valueOf((p ? trVar.f1 : trVar.e1).f())));
+                            this.c.setText(ag6.M0(2131748710, null));
+                            return;
+                        }
+                    default:
+                        return;
                 }
             }
-            i = i4;
-            ArrayList arrayList3 = hashMap5 != null ? (ArrayList) hashMap5.get(str2.toString()) : null;
-            if (arrayList3 != null && !arrayList3.isEmpty()) {
-                a();
-                arrayList2.addAll(arrayList3);
-                int i10 = 0;
-                for (int size = arrayList3.size(); i10 < size; size = size) {
-                    TLRPC.Document document = (TLRPC.Document) arrayList3.get(i10);
-                    longSparseArray.put(document.id, document);
-                    i10++;
-                    arrayList3 = arrayList3;
+            document3 = document;
+            document2 = document3;
+            if (stickerSet == null) {
+                stickerSet = n0.set;
+            }
+            TLRPC.StickerSet stickerSet22 = stickerSet;
+            if (document2 == null) {
+            }
+            if (e97.C4(document2)) {
+            }
+            switch (i2) {
+            }
+        } else if (tLObject instanceof TLRPC.StickerSetCovered) {
+            TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) tLObject;
+            stickerSet = stickerSetCovered.set;
+            TLRPC.Document document4 = stickerSetCovered.cover;
+            if (document4 != null) {
+                document3 = document4;
+            } else if (stickerSetCovered.covers.isEmpty()) {
+                if ((stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) && (arrayList = (tL_stickerSetFullCovered = (TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents) != null && !arrayList.isEmpty()) {
+                    document3 = tL_stickerSetFullCovered.documents.get(0);
                 }
-                hashMap4.put(arrayList2, uabVar.S);
-                uabVar.K.add(arrayList2);
+                document3 = document;
+            } else {
+                document3 = stickerSetCovered.covers.get(0);
+            }
+            document2 = document3;
+            if (stickerSet == null) {
+            }
+            TLRPC.StickerSet stickerSet222 = stickerSet;
+            if (document2 == null) {
+            }
+            if (e97.C4(document2)) {
+            }
+            switch (i2) {
             }
         } else {
-            i = i4;
-            i2 = 1;
-        }
-        if (hashMap5 != null && !hashMap5.isEmpty() && uabVar.S.length() > i2) {
-            String[] G0 = pl.G0();
-            if (!Arrays.equals(pbcVar.a.b(), G0)) {
-                iw6.d0(i).O(G0, false);
+            if (document == null && tLObject != null) {
+                boolean z6 = e21.a;
+                k32.b(tLObject.getClass(), "Invalid type of the given setObject: ");
+                throw null;
             }
-            pbcVar.a.i(G0);
-            iw6.d0(i).W(pbcVar.a.b(), uabVar.S, false, new kf(this, i5, hashMap5, (byte) 19), false);
-        }
-        ArrayList t0 = iw6.d0(i).t0(0);
-        int size2 = t0.size();
-        int i11 = 0;
-        while (i11 < size2) {
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) t0.get(i11);
-            int A13 = pl.A1(tL_messages_stickerSet.set.title, uabVar.S);
-            if (A13 >= 0) {
-                if (A13 != 0) {
-                    hashMap = hashMap4;
-                    if (tL_messages_stickerSet.set.title.charAt(A13 - 1) != ' ') {
-                    }
-                } else {
-                    hashMap = hashMap4;
-                }
-                a();
-                arrayList.add(tL_messages_stickerSet);
-                hashMap3.put(tL_messages_stickerSet, Integer.valueOf(A13));
-            } else {
-                hashMap = hashMap4;
-                String str3 = tL_messages_stickerSet.set.short_name;
-                if (str3 != null && (A12 = pl.A1(str3, uabVar.S)) >= 0 && (A12 == 0 || tL_messages_stickerSet.set.short_name.charAt(A12 - 1) == ' ')) {
-                    a();
-                    arrayList.add(tL_messages_stickerSet);
-                    hashMap2.put(tL_messages_stickerSet, Boolean.TRUE);
-                }
+            document2 = document;
+            stickerSet = null;
+            if (stickerSet == null) {
             }
-            i11++;
-            hashMap4 = hashMap;
-        }
-        HashMap hashMap6 = hashMap4;
-        ArrayList t02 = iw6.d0(i).t0(3);
-        int size3 = t02.size();
-        for (int i12 = 0; i12 < size3; i12++) {
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) t02.get(i12);
-            int A14 = pl.A1(tL_messages_stickerSet2.set.title, uabVar.S);
-            if (A14 < 0) {
-                String str4 = tL_messages_stickerSet2.set.short_name;
-                if (str4 != null && (A1 = pl.A1(str4, uabVar.S)) >= 0 && (A1 == 0 || tL_messages_stickerSet2.set.short_name.charAt(A1 - 1) == ' ')) {
-                    a();
-                    arrayList.add(tL_messages_stickerSet2);
-                    hashMap2.put(tL_messages_stickerSet2, Boolean.TRUE);
-                }
-            } else if (A14 == 0 || tL_messages_stickerSet2.set.title.charAt(A14 - 1) == ' ') {
-                a();
-                arrayList.add(tL_messages_stickerSet2);
-                hashMap3.put(tL_messages_stickerSet2, Integer.valueOf(A14));
+            TLRPC.StickerSet stickerSet2222 = stickerSet;
+            if (document2 == null) {
+            }
+            if (e97.C4(document2)) {
+            }
+            switch (i2) {
             }
         }
-        if (!arrayList.isEmpty() || !hashMap6.isEmpty()) {
-            pbcVar.b(true);
-        }
-        TLRPC.TL_messages_searchStickerSets tL_messages_searchStickerSets = new TLRPC.TL_messages_searchStickerSets();
-        tL_messages_searchStickerSets.q = uabVar.S;
-        uabVar.O = ConnectionsManager.getInstance(i).sendRequest(tL_messages_searchStickerSets, new zxa(this, tL_messages_searchStickerSets, (byte) 8));
-        if (tx3.h(uabVar.S)) {
-            TLRPC.TL_messages_getStickers tL_messages_getStickers = new TLRPC.TL_messages_getStickers();
-            tL_messages_getStickers.emoticon = uabVar.S;
-            tL_messages_getStickers.hash = 0L;
-            uabVar.P = ConnectionsManager.getInstance(i).sendRequest(tL_messages_getStickers, new zu0((Object) this, (Object) tL_messages_getStickers, (Object) arrayList2, (Object) longSparseArray, (byte) 25));
-        }
-        uabVar.f();
     }
 }

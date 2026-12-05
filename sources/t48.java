@@ -1,72 +1,44 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t48 implements View.OnTouchListener {
+public final /* synthetic */ class t48 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ b68 b;
+    public final /* synthetic */ PasscodeActivity b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ t48(b68 b68Var, byte b) {
+    public /* synthetic */ t48(PasscodeActivity passcodeActivity, boolean z, byte b) {
         this.a = b;
-        this.b = b68Var;
+        this.b = passcodeActivity;
+        this.c = z;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        byte b2 = 2;
-        byte b3 = 3;
-        b68 b68Var = this.b;
+        boolean z = this.c;
+        PasscodeActivity passcodeActivity = this.b;
         switch (b) {
             case 0:
-                if (b68Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        i03 i03Var = new i03(null, false);
-                        i03Var.r = new rq6(b68Var, view, (byte) 14);
-                        b68Var.presentFragment(i03Var);
+                passcodeActivity.getMediaDataController().o();
+                if (z) {
+                    passcodeActivity.presentFragment(new PasscodeActivity(0), true);
+                    fa6 fa6Var = passcodeActivity.V;
+                    if (fa6Var != null) {
+                        pl.e3(fa6Var);
+                        passcodeActivity.V = null;
                     }
-                    break;
+                } else {
+                    passcodeActivity.finishFragment();
                 }
-                break;
-            case 1:
-                if (b68Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(b68Var.getParentActivity());
-                        String M0 = qf6.M0(2131747180, null);
-                        qd qdVar = alertDialog$Builder.a;
-                        qdVar.S = M0;
-                        alertDialog$Builder.e(new CharSequence[]{qf6.M0(2131747222, null), qf6.M0(2131747283, null)}, new p30(b68Var, b3));
-                        alertDialog$Builder.j(qf6.M0(2131752562, null), null);
-                        b68Var.showDialog(qdVar);
-                    }
-                    break;
-                }
-                break;
-            case 2:
-                if (b68Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        i03 i03Var2 = new i03(null, false);
-                        i03Var2.r = new u48(b68Var, b2);
-                        b68Var.presentFragment(i03Var2);
-                    }
-                    break;
-                }
+                rt7.e().k(53, new Object[0]);
                 break;
             default:
-                if (b68Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        i03 i03Var3 = new i03(null, false);
-                        i03Var3.r = new u48(b68Var, b3);
-                        b68Var.presentFragment(i03Var3);
-                    }
-                    break;
-                }
+                passcodeActivity.x.e(true, z);
+                pl.r(passcodeActivity.U);
                 break;
         }
-        return true;
     }
 }

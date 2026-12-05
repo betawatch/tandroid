@@ -1,40 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class jef extends cqf {
-    private static final jef zzb;
-    private int zzd;
-    private int zze;
-    private double zzf;
-    private double zzg;
-    private double zzh;
-    private double zzi;
-
-    static {
-        jef jefVar = new jef();
-        zzb = jefVar;
-        cqf.e(jef.class, jefVar);
+public abstract class jef {
+    public void a(vcf vcfVar, vcf vcfVar2) {
+        vcfVar.b = vcfVar2;
     }
 
-    @Override // cqf
-    public final Object h(int i, cqf cqfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public void b(vcf vcfVar, Thread thread) {
+        vcfVar.a = thread;
+    }
+
+    public boolean c(vhf vhfVar, cpe cpeVar, cpe cpeVar2) {
+        synchronized (vhfVar) {
+            if (vhfVar.b != cpeVar) {
+                return false;
+            }
+            vhfVar.b = cpeVar2;
+            return true;
         }
-        if (i2 == 2) {
-            return new zrf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဋ\u0000\u0002က\u0001\u0003က\u0002\u0004က\u0003\u0005က\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+    }
+
+    public boolean d(vhf vhfVar, Object obj, Object obj2) {
+        synchronized (vhfVar) {
+            if (vhfVar.a != obj) {
+                return false;
+            }
+            vhfVar.a = obj2;
+            return true;
         }
-        if (i2 == 3) {
-            return new jef();
+    }
+
+    public boolean e(vhf vhfVar, vcf vcfVar, vcf vcfVar2) {
+        synchronized (vhfVar) {
+            if (vhfVar.c != vcfVar) {
+                return false;
+            }
+            vhfVar.c = vcfVar2;
+            return true;
         }
-        if (i2 == 4) {
-            return new cke(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
     }
 }

@@ -1,57 +1,22 @@
 // default package
 
-import java.util.Comparator;
-import org.telegram.tgnet.tl.TL_stars;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qh9 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yi9 b;
+public final class qh9 extends FrameLayout {
+    public View a;
+    public TextView b;
 
-    public /* synthetic */ qh9(yi9 yi9Var, byte b) {
-        this.a = b;
-        this.b = yi9Var;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(80.0f), TLObject.FLAG_30));
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        yi9 yi9Var = this.b;
-        switch (b) {
-            case 0:
-                pi9 pi9Var = yi9Var.e;
-                Integer num = (Integer) pi9Var.o.get(Integer.valueOf(((TL_stars.starGiftAttributeBackdrop) obj).backdrop_id));
-                Integer num2 = (Integer) pi9Var.o.get(Integer.valueOf(((TL_stars.starGiftAttributeBackdrop) obj2).backdrop_id));
-                if (num == null) {
-                    return 1;
-                }
-                if (num2 != null) {
-                    return num2.intValue() - num.intValue();
-                }
-                return -1;
-            case 1:
-                pi9 pi9Var2 = yi9Var.e;
-                Integer num3 = (Integer) pi9Var2.n.get(Long.valueOf(((TL_stars.starGiftAttributeModel) obj).document.id));
-                Integer num4 = (Integer) pi9Var2.n.get(Long.valueOf(((TL_stars.starGiftAttributeModel) obj2).document.id));
-                if (num3 == null) {
-                    return 1;
-                }
-                if (num4 != null) {
-                    return num4.intValue() - num3.intValue();
-                }
-                return -1;
-            default:
-                pi9 pi9Var3 = yi9Var.e;
-                Integer num5 = (Integer) pi9Var3.p.get(Long.valueOf(((TL_stars.starGiftAttributePattern) obj).document.id));
-                Integer num6 = (Integer) pi9Var3.p.get(Long.valueOf(((TL_stars.starGiftAttributePattern) obj2).document.id));
-                if (num5 == null) {
-                    return 1;
-                }
-                if (num6 != null) {
-                    return num6.intValue() - num5.intValue();
-                }
-                return -1;
-        }
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

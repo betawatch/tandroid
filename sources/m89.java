@@ -1,38 +1,12 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+import android.R;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class m89 extends bf0 {
-    public final /* synthetic */ boolean H;
-    public final /* synthetic */ n89 I;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public m89(n89 n89Var, Context context, int i) {
-        super(context);
-        this.I = n89Var;
-        this.H = i;
-    }
-
-    @Override // bf0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        n89 n89Var = this.I;
-        p92 p92Var = n89Var.F;
-        aa7 aa7Var = n89.I;
-        if (!this.H) {
-            super.onDraw(canvas);
-        } else {
-            p92Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            ocb.h(n89Var.E, canvas, getImageReceiver(), p92Var);
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.I.F.a(this, motionEvent);
-    }
+/* loaded from: classes.dex */
+public abstract class m89 {
+    public static final int[] a = {R.attr.color, R.attr.alpha, R.attr.lStar, org.telegram.messenger.beta.R.attr.alpha, org.telegram.messenger.beta.R.attr.lStar};
+    public static final int[] b = {org.telegram.messenger.beta.R.attr.fontProviderAuthority, org.telegram.messenger.beta.R.attr.fontProviderCerts, org.telegram.messenger.beta.R.attr.fontProviderFallbackQuery, org.telegram.messenger.beta.R.attr.fontProviderFetchStrategy, org.telegram.messenger.beta.R.attr.fontProviderFetchTimeout, org.telegram.messenger.beta.R.attr.fontProviderPackage, org.telegram.messenger.beta.R.attr.fontProviderQuery, org.telegram.messenger.beta.R.attr.fontProviderSystemFontFamily};
+    public static final int[] c = {R.attr.font, R.attr.fontWeight, R.attr.fontStyle, R.attr.ttcIndex, R.attr.fontVariationSettings, org.telegram.messenger.beta.R.attr.font, org.telegram.messenger.beta.R.attr.fontStyle, org.telegram.messenger.beta.R.attr.fontVariationSettings, org.telegram.messenger.beta.R.attr.fontWeight, org.telegram.messenger.beta.R.attr.ttcIndex};
+    public static final int[] d = {R.attr.startColor, R.attr.endColor, R.attr.type, R.attr.centerX, R.attr.centerY, R.attr.gradientRadius, R.attr.tileMode, R.attr.centerColor, R.attr.startX, R.attr.startY, R.attr.endX, R.attr.endY};
+    public static final int[] e = {R.attr.color, R.attr.offset};
 }

@@ -10,19 +10,19 @@ import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ov extends View implements yrb, qw {
-    public final tm5 a;
+public final class ov extends View implements ltb, qw {
+    public final an5 a;
     public final qx b;
     public ow c;
     public int d;
     public int e;
     public TL_iv.pageBlockParagraph f;
 
-    public ov(Activity activity, tm5 tm5Var, qx qxVar) {
+    public ov(Activity activity, an5 an5Var, qx qxVar) {
         super(activity);
-        this.a = tm5Var;
+        this.a = an5Var;
         this.b = qxVar;
     }
 
@@ -32,7 +32,7 @@ public final class ov extends View implements yrb, qw {
         if (owVar == null) {
             return -1;
         }
-        return op8.h(this.a, 18.0f, owVar.m() + owVar.s);
+        return xq8.h(this.a, 18.0f, owVar.m() + owVar.s);
     }
 
     @Override // qw
@@ -41,7 +41,7 @@ public final class ov extends View implements yrb, qw {
         if (owVar == null) {
             return -1;
         }
-        return op8.C(this.a, 18.0f, owVar.n() + owVar.s);
+        return xq8.C(this.a, 18.0f, owVar.n() + owVar.s);
     }
 
     @Override // qw
@@ -50,14 +50,14 @@ public final class ov extends View implements yrb, qw {
         if (owVar == null) {
             return -1;
         }
-        return op8.C(this.a, 18.0f, owVar.o() + owVar.s);
+        return xq8.C(this.a, 18.0f, owVar.o() + owVar.s);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return op8.a(this);
+        return xq8.a(this);
     }
 
-    @Override // yrb
+    @Override // ltb
     public final void k(ArrayList arrayList) {
         ow owVar = this.c;
         if (owVar != null) {
@@ -89,15 +89,15 @@ public final class ov extends View implements yrb, qw {
             return;
         }
         ow owVar = this.c;
-        tm5 tm5Var = this.a;
+        an5 an5Var = this.a;
         if (owVar != null) {
             canvas.save();
             canvas.translate(this.d, this.e);
-            o.s(tm5Var, canvas, this, 0);
+            o.s(an5Var, canvas, this, 0);
             this.c.d(canvas, this);
             canvas.restore();
         }
-        o.r(canvas, tm5Var, this.f, getMeasuredHeight());
+        o.r(canvas, an5Var, this.f, getMeasuredHeight());
     }
 
     @Override // android.view.View
@@ -120,32 +120,32 @@ public final class ov extends View implements yrb, qw {
         TL_iv.pageBlockParagraph pageblockparagraph = this.f;
         if (pageblockparagraph != null) {
             int i4 = pageblockparagraph.level;
-            tm5 tm5Var = this.a;
+            an5 an5Var = this.a;
             i3 = 0;
             if (i4 == 0) {
-                tm5Var.getClass();
+                an5Var.getClass();
                 this.e = pl.M(8.0f);
-                tm5Var.getClass();
+                an5Var.getClass();
                 this.d = pl.M(18.0f);
             } else {
                 this.e = 0;
-                tm5Var.getClass();
+                an5Var.getClass();
                 this.d = pl.M((this.f.level * 14) + 18);
             }
             if (this.f.text instanceof TL_iv.textMath) {
                 a = Layout.Alignment.ALIGN_CENTER;
             } else {
                 qx qxVar = this.b;
-                a = (qxVar == null || !qxVar.H) ? Layout.Alignment.ALIGN_NORMAL : g6b.a();
+                a = (qxVar == null || !qxVar.H) ? Layout.Alignment.ALIGN_NORMAL : u7b.a();
             }
             Layout.Alignment alignment = a;
             TL_iv.RichText richText = this.f.text;
-            tm5 tm5Var2 = this.a;
-            ow n = o.n(tm5Var2, this, null, richText, op8.h(tm5Var2, 18.0f, size) - this.d, this.e, this.f, alignment, 0, this.b);
+            an5 an5Var2 = this.a;
+            ow n = o.n(an5Var2, this, null, richText, xq8.h(an5Var2, 18.0f, size) - this.d, this.e, this.f, alignment, 0, this.b);
             this.c = n;
             if (n != null) {
                 int height = n.d.getHeight();
-                i3 = this.f.level > 0 ? op8.C(tm5Var, 8.0f, height) : op8.C(tm5Var, 16.0f, height);
+                i3 = this.f.level > 0 ? xq8.C(an5Var, 8.0f, height) : xq8.C(an5Var, 16.0f, height);
                 ow owVar = this.c;
                 owVar.s = this.d;
                 owVar.w = this.e;

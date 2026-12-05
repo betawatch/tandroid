@@ -1,22 +1,37 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class h3f extends c4 {
-    public static final Parcelable.Creator<h3f> CREATOR = new yse((byte) 20);
-    public final byte[] a;
+public enum h3f implements xwd {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(8),
+    b(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF69(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF78(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF91(9);
 
-    public h3f(byte[] bArr) {
-        this.a = bArr;
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    h3f(int i) {
+        this.a = i;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.c(parcel, 2, this.a);
-        v4f.s(parcel, r);
+    @Override // xwd
+    public final int zza() {
+        return this.a;
     }
 }

@@ -10,9 +10,9 @@ import android.text.Spanned;
 import android.text.TextUtils;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public class x51 extends oa6 {
+public class x51 extends ya6 {
     private final Path M;
     public final RectF N;
     public y51 O;
@@ -38,7 +38,7 @@ public class x51 extends oa6 {
         this.P = null;
     }
 
-    @Override // oa6, android.widget.TextView, android.view.View
+    @Override // ya6, android.widget.TextView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         y51 y51Var;
         Runnable runnable;
@@ -100,8 +100,8 @@ public class x51 extends oa6 {
         return this.O != null || super.onTouchEvent(motionEvent);
     }
 
-    public x51(Context context, stb stbVar) {
-        super(context, stbVar);
+    public x51(Context context, hvb hvbVar) {
+        super(context, hvbVar);
         this.M = new Path();
         this.N = new RectF();
     }

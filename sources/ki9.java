@@ -1,36 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.net.Uri;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class ki9 extends a8 {
-    public final int W;
-    public long a0;
-    public ii9 b0;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class ki9 extends li9 {
+    public final g99 f;
+    public final vp8 h;
 
-    public ki9(int i, stb stbVar, Context context) {
-        super(0, stbVar, context, false, false);
-        this.W = i;
-        setPadding(pl.M(18.0f), 0, pl.M(18.0f), 0);
-        c(wtb.E8, wtb.F8);
-        setIconColor(-1);
-        this.c.setTranslationX(pl.M(2.0f));
-        this.c.setScaleX(1.2f);
-        this.c.setScaleY(1.2f);
-        a(2);
-        setBackground(null);
-        this.c.addOnAttachStateChangeListener(new fd(this, (byte) 16));
+    public ki9(mr4 mr4Var, rs5 rs5Var, f6a f6aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        super(mr4Var, rs5Var, f6aVar, arrayList, arrayList2, arrayList3);
+        Uri.parse(((vh0) rs5Var.get(0)).a);
+        long j = f6aVar.e;
+        g99 g99Var = j <= 0 ? null : new g99(f6aVar.d, j, null);
+        this.f = g99Var;
+        this.h = g99Var == null ? new vp8(new g99(0L, -1L, null), (byte) 18) : null;
     }
 
-    @Override // a8, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = pl.M(250.0f);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
+    @Override // li9
+    public final String a() {
+        return null;
+    }
+
+    @Override // li9
+    public final i83 b() {
+        return this.h;
+    }
+
+    @Override // li9
+    public final g99 c() {
+        return this.f;
     }
 }

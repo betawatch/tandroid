@@ -1,22 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import java.io.Closeable;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class t73 implements dm4 {
-    public ku5 a;
-    public ku5 b;
-    public d29 c;
-    public d29 d;
-    public ku5 e;
-    public d29 f;
-    public ku5 g;
-    public d29 h;
-    public ku5 i;
-    public d29 j;
-    public d29 k;
-    public d29 l;
-    public d29 m;
-    public d29 n;
-    public d29 o;
-    public d29 p;
+public final class t73 implements Closeable {
+    public l39 a;
+    public su5 b;
+    public l39 c;
+    public mc9 d;
+    public l39 e;
+    public l39 f;
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        ((uy9) this.e.get()).close();
+    }
 }

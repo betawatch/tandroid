@@ -1,37 +1,31 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public abstract class wpb {
-    public static final String a;
-    public static final long b;
-    public static final int c;
-    public static final int d;
-    public static final long e;
-    public static final qdf f;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class wpb extends aqb {
+    public int d;
 
-    static {
-        String str;
-        int i = ymb.a;
-        try {
-            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
-        } catch (SecurityException unused) {
-            str = null;
-        }
-        if (str == null) {
-            str = "DefaultDispatcher";
-        }
-        a = str;
-        b = l6f.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
-        int i2 = ymb.a;
-        if (i2 < 2) {
-            i2 = 2;
-        }
-        c = l6f.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
-        d = l6f.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
-        e = TimeUnit.SECONDS.toNanos(l6f.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
-        f = qdf.d;
+    @Override // aqb
+    public final int a(jqb jqbVar, cqb cqbVar, vpb vpbVar, int i, boolean z) {
+        return Math.max(0, this.a - vpbVar.a(cqbVar, i));
+    }
+
+    @Override // aqb
+    public final void b(int i, int i2) {
+        super.b(i, i2);
+        this.d = Math.max(this.d, i + i2);
+    }
+
+    @Override // aqb
+    public final void c() {
+        super.c();
+        this.d = TLObject.FLAG_31;
+    }
+
+    @Override // aqb
+    public final int d(boolean z) {
+        return Math.max(super.d(z), this.d);
     }
 }

@@ -5,10 +5,10 @@ import android.view.View;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class i04 extends View {
-    public gr5[] a;
+    public nr5[] a;
     public vl b;
     public pm c;
     public ValueAnimator d;
@@ -23,7 +23,7 @@ public final class i04 extends View {
         if (document != null) {
             return document;
         }
-        return em.e(ygc.t0, pmVar.getDocumentId());
+        return em.e(nic.t0, pmVar.getDocumentId());
     }
 
     @Override // android.view.View
@@ -49,8 +49,8 @@ public final class i04 extends View {
             if (f != 0.0f) {
                 ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
                 this.d = ofFloat;
-                ofFloat.addUpdateListener(new ht1(this, (byte) 23));
-                this.d.addListener(new fi2(this, (byte) 18));
+                ofFloat.addUpdateListener(new gt1(this, (byte) 23));
+                this.d.addListener(new ei2(this, (byte) 18));
                 a10.o(5.0f, this.d);
                 this.d.setDuration(350L);
                 this.d.start();

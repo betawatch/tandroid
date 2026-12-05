@@ -1,112 +1,64 @@
 // default package
 
-import java.io.IOException;
-import java.util.Arrays;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ProviderInfo;
+import android.content.pm.ResolveInfo;
+import android.content.pm.Signature;
+import android.os.Build;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class kqe extends zqe {
-    public final int a;
-    public final wud b;
-
-    public kqe(wud wudVar) {
-        wudVar.getClass();
-        this.b = wudVar;
-        vfc u = wudVar.entrySet().u();
-        int i = 0;
-        while (u.hasNext()) {
-            Map.Entry entry = (Map.Entry) u.next();
-            int a = ((zqe) entry.getKey()).a();
-            i = i < a ? a : i;
-            int a2 = ((zqe) entry.getValue()).a();
-            if (i < a2) {
-                i = a2;
+public abstract class kqe {
+    /* JADX WARN: Removed duplicated region for block: B:19:0x007c  */
+    /* JADX WARN: Removed duplicated region for block: B:22:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static yq4 a(Context context) {
+        ProviderInfo providerInfo;
+        wq4 wq4Var;
+        ApplicationInfo applicationInfo;
+        aje yc3Var = Build.VERSION.SDK_INT >= 28 ? new yc3() : new aje();
+        PackageManager packageManager = context.getPackageManager();
+        s4f.a(packageManager, "Package manager required to locate emoji font provider");
+        Iterator<ResolveInfo> it = packageManager.queryIntentContentProviders(new Intent("androidx.content.action.LOAD_EMOJI_FONT"), 0).iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                providerInfo = null;
+                break;
+            }
+            providerInfo = it.next().providerInfo;
+            if (providerInfo != null && (applicationInfo = providerInfo.applicationInfo) != null && (applicationInfo.flags & 1) == 1) {
+                break;
             }
         }
-        int i2 = i + 1;
-        this.a = i2;
-        if (i2 > 8) {
-            throw new om2("Exceeded cutoff limit for max depth of cbor value");
-        }
-    }
-
-    @Override // zqe
-    public final int a() {
-        return this.a;
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        int compareTo;
-        zqe zqeVar = (zqe) obj;
-        int zza = zqeVar.zza();
-        int c = zqe.c((byte) -96);
-        if (c != zza) {
-            return c - zqeVar.zza();
-        }
-        wud wudVar = ((kqe) zqeVar).b;
-        wud wudVar2 = this.b;
-        if (wudVar2.d.size() != wudVar.d.size()) {
-            return wudVar2.d.size() - wudVar.d.size();
-        }
-        vfc u = wudVar2.entrySet().u();
-        vfc u2 = wudVar.entrySet().u();
-        do {
-            if (!u.hasNext() && !u2.hasNext()) {
-                return 0;
+        if (providerInfo != null) {
+            try {
+                String str = providerInfo.authority;
+                String str2 = providerInfo.packageName;
+                Signature[] j = yc3Var.j(packageManager, str2);
+                ArrayList arrayList = new ArrayList();
+                for (Signature signature : j) {
+                    arrayList.add(signature.toByteArray());
+                }
+                wq4Var = new wq4(str, str2, "emojicompat-emoji-font", Collections.singletonList(arrayList));
+            } catch (PackageManager.NameNotFoundException e) {
+                Log.wtf("emoji2.text.DefaultEmojiConfig", e);
             }
-            Map.Entry entry = (Map.Entry) u.next();
-            Map.Entry entry2 = (Map.Entry) u2.next();
-            int compareTo2 = ((zqe) entry.getKey()).compareTo((zqe) entry2.getKey());
-            if (compareTo2 != 0) {
-                return compareTo2;
+            if (wq4Var == null) {
+                return new yq4(new xq4(context, wq4Var));
             }
-            compareTo = ((zqe) entry.getValue()).compareTo((zqe) entry2.getValue());
-        } while (compareTo == 0);
-        return compareTo;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && kqe.class == obj.getClass()) {
-            return this.b.equals(((kqe) obj).b);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(zqe.c((byte) -96)), this.b});
-    }
-
-    public final String toString() {
-        wud wudVar = this.b;
-        if (wudVar.isEmpty()) {
-            return "{}";
-        }
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        vfc u = wudVar.entrySet().u();
-        while (u.hasNext()) {
-            Map.Entry entry = (Map.Entry) u.next();
-            linkedHashMap.put(((zqe) entry.getKey()).toString().replace("\n", "\n  "), ((zqe) entry.getValue()).toString().replace("\n", "\n  "));
-        }
-        snd sndVar = new snd();
-        StringBuilder sb = new StringBuilder("{\n  ");
-        try {
-            pbf.a(sb, linkedHashMap.entrySet().iterator(), sndVar);
-            sb.append("\n}");
-            return sb.toString();
-        } catch (IOException e) {
-            c37.c(e);
             return null;
         }
-    }
-
-    @Override // zqe
-    public final int zza() {
-        return zqe.c((byte) -96);
+        wq4Var = null;
+        if (wq4Var == null) {
+        }
     }
 }

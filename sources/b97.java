@@ -1,66 +1,319 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextUtils;
 import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class b97 extends woc {
-    public final /* synthetic */ w97 W;
+public final class b97 implements fn7 {
+    public float E;
+    public e97 F;
+    public int G;
+    public u51 H;
+    public boolean I;
+    public boolean J;
+    public boolean K;
+    public String L;
+    public asb M;
+    public int N;
+    public boolean O;
+    public int P;
+    public Drawable Q;
+    public asb R;
+    public int S;
+    public fg0 T;
+    public Paint U;
+    public boolean V;
+    public Paint W;
+    public boolean a;
+    public boolean b;
+    public int c;
+    public StaticLayout e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
+    public byte x;
+    public final AtomicReference d = new AtomicReference();
+    public final ArrayList y = new ArrayList();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b97(w97 w97Var, Context context, s97 s97Var) {
-        super(context, s97Var);
-        this.W = w97Var;
+    public static String b(String str) {
+        if (str == null) {
+            return null;
+        }
+        String replaceAll = str.toLowerCase().replaceAll("\\W|lang$", "");
+        replaceAll.getClass();
+        switch (replaceAll) {
+            case "actionscript":
+                return "ActionScript";
+            case "aspnet":
+                return "ASP.NET";
+            case "bbcode":
+                return "BBCode";
+            case "csharp":
+            case "cs":
+                return "C#";
+            case "fsharp":
+                return "F#";
+            case "matlab":
+            case "r":
+            case "tl":
+            case "asm":
+            case "css":
+            case "csv":
+            case "ini":
+            case "jsx":
+            case "php":
+            case "qml":
+            case "sql":
+            case "tsx":
+            case "xml":
+            case "yml":
+            case "glsl":
+            case "hlsl":
+            case "html":
+            case "http":
+            case "json":
+            case "less":
+            case "nasm":
+            case "sass":
+            case "scss":
+            case "wasm":
+            case "yaml":
+            case "cobol":
+            case "json5":
+            case "jsonp":
+                return str.toUpperCase();
+            case "python":
+            case "py":
+                return "Python";
+            case "typescript":
+            case "ts":
+                return "TypeScript";
+            case "js":
+            case "javascript":
+                return "JavaScript";
+            case "md":
+            case "markdown":
+                return "Markdown";
+            case "rb":
+            case "ruby":
+                return "Ruby";
+            case "cpp":
+                return "C++";
+            case "tlb":
+            case "tl-b":
+                return "TL-B";
+            case "func":
+                return "FunC";
+            case "objc":
+            case "objectivec":
+                return "Objective-C";
+            case "vbnet":
+                return "VB.NET";
+            case "autohotkey":
+                return "AutoHotKey";
+            case "visual-basic":
+                return "Visual Basic";
+            case "gdscript":
+                return "GDScript";
+            default:
+                return str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase();
+        }
     }
 
-    @Override // woc, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        int i = 0;
-        while (true) {
-            View[] viewArr = this.W.f.e;
-            if (i >= viewArr.length) {
-                z = false;
-                break;
+    @Override // fn7
+    public final Layout a() {
+        return this.e;
+    }
+
+    public final int c() {
+        return pl.M(this.V ? 28.0f : 15.0f);
+    }
+
+    public final float d(sd2 sd2Var) {
+        boolean h;
+        if (sd2Var.f3) {
+            HashSet hashSet = sd2Var.e3;
+            h = true;
+            if (hashSet != null && hashSet.contains(Integer.valueOf(this.c))) {
+                h = false;
             }
-            View view = viewArr[i];
-            if (view != null) {
-                q97 q97Var = (q97) view;
-                if (q97Var.a == 0) {
-                    z = q97Var.e.i;
-                    break;
-                }
-            }
-            i++;
+        } else {
+            h = h();
         }
-        if (z) {
+        return pl.T1(h ? 1.0f : 0.0f, h() ? 1.0f : 0.0f, sd2Var.L1);
+    }
+
+    @Override // fn7
+    public final boolean e() {
+        return false;
+    }
+
+    @Override // fn7
+    public final View f() {
+        return null;
+    }
+
+    @Override // fn7
+    public final String g() {
+        return null;
+    }
+
+    public final boolean h() {
+        HashSet hashSet;
+        e97 e97Var = this.F;
+        return e97Var == null || (hashSet = e97Var.K0) == null || !hashSet.contains(Integer.valueOf(this.c));
+    }
+
+    public final int i() {
+        return pl.M(this.M != null ? 32.0f : 12.0f);
+    }
+
+    public final int j() {
+        StaticLayout staticLayout;
+        return (this.M != null || (staticLayout = this.e) == null || staticLayout.getLineCount() == 0) ? pl.M(8.0f) + (-i()) : Math.round(((this.e.getLineBottom(0) + this.e.getLineTop(0)) / 2.0f) - (pl.M(18.0f) / 2.0f));
+    }
+
+    public final void k(Canvas canvas, float f, int i, int i2, boolean z, float f2) {
+        Canvas canvas2;
+        int i3;
+        float f3;
+        Paint paint = this.W;
+        if (paint == null) {
+            paint = new Paint(1);
+            this.W = paint;
+        }
+        paint.setColor(lvb.p1(f2, i));
+        RectF rectF = pl.P;
+        rectF.set(0.0f, -i(), f, pl.M(12.0f) + this.w);
+        canvas.drawRoundRect(rectF, pl.M(12.0f), pl.M(12.0f), this.W);
+        int M = this.O ? pl.M(28.0f) : 0;
+        asb asbVar = this.M;
+        if (asbVar != null) {
+            asbVar.p = wx6.y(26.0f, (int) f, M);
+            canvas2 = canvas;
+            i3 = i2;
+            f3 = f2;
+            asbVar.c(pl.M(14.0f), pl.M(17.0f) + (-i()), f3, i3, canvas2);
+        } else {
+            canvas2 = canvas;
+            i3 = i2;
+            f3 = f2;
+        }
+        if (this.O) {
+            if (this.P != i3) {
+                Drawable drawable = this.Q;
+                this.P = i3;
+                drawable.setColorFilter(new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN));
+            }
+            this.Q.setAlpha((int) (f3 * 255.0f * (z ? 0.5f : 1.0f)));
+            int M2 = ((int) f) - pl.M(10.0f);
+            int j = j();
+            this.Q.setBounds(M2 - pl.M(18.0f), j, M2, pl.M(18.0f) + j);
+            this.Q.draw(canvas2);
+        }
+    }
+
+    public final int l(sd2 sd2Var) {
+        boolean z = this.K;
+        int i = this.w;
+        if (!z) {
+            return i;
+        }
+        return pl.W1(d(sd2Var), i, this.G);
+    }
+
+    public final boolean m(float f, float f2, float f3) {
+        if (!this.O || f < f3 - pl.M(38.0f) || f > f3 || f2 < (-i())) {
             return false;
         }
-        return A(motionEvent);
+        return f2 <= ((float) (pl.M(26.0f) + j()));
     }
 
-    @Override // woc
-    public final void t() {
-        View view = this.e[0];
-        if (view instanceof q97) {
-            ((q97) view).e.U();
-        }
+    public final boolean n() {
+        byte b = this.x;
+        return (b & 1) != 0 && (b & 2) == 0;
     }
 
-    @Override // woc
-    public final void v(boolean z) {
-        w97 w97Var = this.W;
-        w97Var.e.setSelectedTab(w97Var.f.getPositionAnimated());
-        View[] viewArr = this.e;
-        View view = viewArr[0];
-        if (view instanceof q97) {
-            ((q97) view).e.F();
+    public final void o(int i, String str, boolean z) {
+        boolean z2 = i >= 75 && !z;
+        this.O = z2;
+        if (z2) {
+            this.R = new asb(ag6.M0(2131751722, null).toUpperCase(), tla.R0 - 3, pl.o());
+            Drawable e = a10.e(a.b, R.drawable.msg_copy);
+            this.Q = e;
+            e.setColorFilter(new PorterDuffColorFilter(this.P, PorterDuff.Mode.SRC_IN));
+            this.T = lvb.a0(this.S, 0, 0, Math.min(5, tla.T0), 0);
+            this.U = new Paint(1);
         }
-        View view2 = viewArr[1];
-        if (view2 instanceof q97) {
-            ((q97) view2).e.F();
+        if (TextUtils.isEmpty(str)) {
+            this.L = null;
+            this.M = null;
+            return;
         }
+        this.L = str;
+        String b = b(str);
+        int i2 = tla.R0 - 1;
+        nt8 nt8Var = cm2.a;
+        asb asbVar = new asb(b, i2 - ((i <= 120 ? i > 50 ? 3 : 2 : 5) / 2), pl.o());
+        this.M = asbVar;
+        this.N = pl.M(4.0f) + ((int) (asbVar.a.getTextSize() * 1.714f));
+    }
+
+    public final void p(String str, boolean z) {
+        this.V = true;
+        this.O = !z;
+        if (!z) {
+            Drawable e = a10.e(a.b, R.drawable.msg_copy);
+            this.Q = e;
+            e.setColorFilter(new PorterDuffColorFilter(this.P, PorterDuff.Mode.SRC_IN));
+            this.T = lvb.a0(this.S, 0, 0, Math.min(5, tla.T0), 0);
+        }
+        if (TextUtils.isEmpty(str)) {
+            str = null;
+        }
+        this.L = str;
+        this.M = str != null ? new asb(str, Math.max(8, tla.R0 - 4), null) : null;
+        this.N = 0;
+    }
+
+    public final float q(ArrayList arrayList) {
+        b97 b97Var;
+        if (arrayList == null) {
+            return 0.0f;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size() && (b97Var = (b97) arrayList.get(i2)) != this; i2++) {
+            i += ((b97Var.K && b97Var.h()) ? b97Var.G : b97Var.w) + b97Var.f + b97Var.h;
+        }
+        return i;
+    }
+
+    public final float r(ArrayList arrayList, sd2 sd2Var) {
+        b97 b97Var;
+        if (arrayList == null) {
+            return 0.0f;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size() && (b97Var = (b97) arrayList.get(i2)) != this; i2++) {
+            i += b97Var.l(sd2Var) + b97Var.f + b97Var.h;
+        }
+        return i;
     }
 }

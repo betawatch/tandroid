@@ -1,26 +1,11 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public interface mp4 {
+    void a(int i, int i2, int i3);
 
-/* loaded from: classes.dex */
-public final class mp4 extends yy2 {
-    public /* synthetic */ Object a;
-    public int b;
-    public final /* synthetic */ em4 c;
-    public em4 d;
-    public hp4 e;
-    public qx9 f;
+    void b(int i, int i2, int i3);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mp4(em4 em4Var, xy2 xy2Var) {
-        super(xy2Var);
-        this.c = em4Var;
-    }
-
-    @Override // og0
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= TLObject.FLAG_31;
-        return this.c.k(null, this);
-    }
+    int c(int i, int i2);
 }

@@ -1,32 +1,8 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.R;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class o89 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y89 b;
-    public final /* synthetic */ TLObject c;
-
-    public /* synthetic */ o89(y89 y89Var, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = y89Var;
-        this.c = tLObject;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLObject tLObject = this.c;
-        y89 y89Var = this.b;
-        switch (b) {
-            case 0:
-                es7.f(y89Var.b).d(new o89(y89Var, tLObject, (byte) 1));
-                break;
-            default:
-                y89Var.b(tLObject);
-                break;
-        }
-    }
+/* loaded from: classes.dex */
+public abstract class o89 {
+    public static final int[] a = {R.attr.minWidth, R.attr.minHeight, org.telegram.messenger.beta.R.attr.externalRouteEnabledDrawable, org.telegram.messenger.beta.R.attr.externalRouteEnabledDrawableStatic, org.telegram.messenger.beta.R.attr.mediaRouteButtonTint};
 }

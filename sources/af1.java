@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class af1 {
     public final /* synthetic */ byte a;
@@ -20,7 +20,7 @@ public final class af1 {
     public final void a() {
         int i;
         int i2 = this.c;
-        v2f.p(i2 >= 0 && (i2 < (i = this.e) || (i2 == i && this.d == 0)));
+        q4f.p(i2 >= 0 && (i2 < (i = this.e) || (i2 == i && this.d == 0)));
     }
 
     public final int b() {
@@ -37,7 +37,7 @@ public final class af1 {
     }
 
     public final int d() {
-        v2f.p(this.d == 0);
+        q4f.p(this.d == 0);
         return this.c;
     }
 
@@ -87,7 +87,7 @@ public final class af1 {
                 int min = Math.min(i, 8 - this.e);
                 byte[] bArr3 = this.b;
                 int i9 = i8 + 1;
-                int i10 = ((bArr3[i8] & 255) >> this.e) & (es7.d4 >> (8 - min));
+                int i10 = ((bArr3[i8] & 255) >> this.e) & (rt7.d4 >> (8 - min));
                 while (min < i) {
                     i10 |= (bArr3[i9] & 255) << min;
                     min += 8;
@@ -116,7 +116,7 @@ public final class af1 {
         if (i7 == 0) {
             return;
         }
-        byte b3 = (byte) (bArr[i2] & (es7.d4 >> i7));
+        byte b3 = (byte) (bArr[i2] & (rt7.d4 >> i7));
         bArr[i2] = b3;
         int i8 = this.d;
         if (i8 + i7 > 8) {
@@ -142,17 +142,17 @@ public final class af1 {
     public final long h(int i) {
         if (i <= 32) {
             int f = f(i);
-            String str = hic.a;
+            String str = wjc.a;
             return f & 4294967295L;
         }
         int f2 = f(i - 32);
         int f3 = f(32);
-        String str2 = hic.a;
+        String str2 = wjc.a;
         return ((f2 & 4294967295L) << 32) | (f3 & 4294967295L);
     }
 
     public final void i(int i, byte[] bArr) {
-        v2f.p(this.d == 0);
+        q4f.p(this.d == 0);
         System.arraycopy(this.b, this.c, bArr, 0, i);
         this.c += i;
         a();
@@ -165,9 +165,9 @@ public final class af1 {
         this.e = i;
     }
 
-    public final void k(d38 d38Var) {
-        j(d38Var.c, d38Var.a);
-        l(d38Var.b << 3);
+    public final void k(l48 l48Var) {
+        j(l48Var.c, l48Var.a);
+        l(l48Var.b << 3);
     }
 
     public final void l(int i) {
@@ -214,13 +214,13 @@ public final class af1 {
                     i8 -= 8;
                     this.e = i8;
                 }
-                v2f.p(i7 >= 0 && (i7 < (i2 = this.c) || (i7 == i2 && i8 == 0)));
+                q4f.p(i7 >= 0 && (i7 < (i2 = this.c) || (i7 == i2 && i8 == 0)));
                 break;
         }
     }
 
     public final void o(int i) {
-        v2f.p(this.d == 0);
+        q4f.p(this.d == 0);
         this.c += i;
         a();
     }
@@ -239,6 +239,6 @@ public final class af1 {
 
     public af1() {
         this.a = (byte) 1;
-        this.b = hic.b;
+        this.b = wjc.b;
     }
 }

@@ -1,66 +1,265 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
+import java.io.ByteArrayOutputStream;
+import java.io.OutputStream;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.charset.Charset;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class h39 extends c4 {
-    public static final Parcelable.Creator<h39> CREATOR;
-    public final l39 a;
-    public final xle b;
-    public final ArrayList c;
+public final class h39 implements hx7 {
+    public static final Charset e = Charset.forName("UTF-8");
+    public static final ud4 f = new ud4("key", a10.n(a10.m(e39.class, new jy(1))));
+    public static final ud4 g = new ud4("value", a10.n(a10.m(e39.class, new jy(2))));
+    public static final y06 h = new y06((byte) 1);
+    public OutputStream a;
+    public final HashMap b;
+    public final HashMap c;
+    public final j39 d = new j39(this, (byte) 0);
 
-    static {
-        vtd.y(2, ivd.a, ivd.b);
-        CREATOR = new dgd((byte) 27);
+    public h39(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
+        this.a = byteArrayOutputStream;
+        this.b = hashMap;
+        this.c = hashMap2;
     }
 
-    public h39(String str, byte[] bArr, ArrayList arrayList) {
-        xle xleVar = xle.c;
-        xle o = xle.o(bArr.length, bArr);
-        u2f.h(str);
+    public static int k(ud4 ud4Var) {
+        e39 e39Var = (e39) ud4Var.b(e39.class);
+        if (e39Var != null) {
+            return e39Var.tag();
+        }
+        throw new s54("Field has no @Protobuf config");
+    }
+
+    @Override // hx7
+    public final hx7 a(ud4 ud4Var, Object obj) {
+        i(ud4Var, obj, true);
+        return this;
+    }
+
+    public final void b(ud4 ud4Var, double d, boolean z) {
+        if (z && d == 0.0d) {
+            return;
+        }
+        l((k(ud4Var) << 3) | 1);
+        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
+    }
+
+    public final void c(ud4 ud4Var, int i, boolean z) {
+        if (z && i == 0) {
+            return;
+        }
+        e39 e39Var = (e39) ud4Var.b(e39.class);
+        if (e39Var == null) {
+            throw new s54("Field has no @Protobuf config");
+        }
+        int ordinal = e39Var.intEncoding().ordinal();
+        if (ordinal == 0) {
+            l(e39Var.tag() << 3);
+            l(i);
+        } else if (ordinal == 1) {
+            l(e39Var.tag() << 3);
+            l((i << 1) ^ (i >> 31));
+        } else {
+            if (ordinal != 2) {
+                return;
+            }
+            l((e39Var.tag() << 3) | 5);
+            this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
+        }
+    }
+
+    @Override // hx7
+    public final hx7 d(ud4 ud4Var, boolean z) {
+        c(ud4Var, z ? 1 : 0, true);
+        return this;
+    }
+
+    @Override // hx7
+    public final hx7 e(ud4 ud4Var, int i) {
+        c(ud4Var, i, true);
+        return this;
+    }
+
+    @Override // hx7
+    public final hx7 f(ud4 ud4Var, double d) {
+        b(ud4Var, d, true);
+        return this;
+    }
+
+    @Override // hx7
+    public final hx7 g(ud4 ud4Var, long j) {
+        h(ud4Var, j, true);
+        return this;
+    }
+
+    public final void h(ud4 ud4Var, long j, boolean z) {
+        if (z && j == 0) {
+            return;
+        }
+        e39 e39Var = (e39) ud4Var.b(e39.class);
+        if (e39Var == null) {
+            throw new s54("Field has no @Protobuf config");
+        }
+        int ordinal = e39Var.intEncoding().ordinal();
+        if (ordinal == 0) {
+            l(e39Var.tag() << 3);
+            m(j);
+        } else if (ordinal == 1) {
+            l(e39Var.tag() << 3);
+            m((j << 1) ^ (j >> 63));
+        } else {
+            if (ordinal != 2) {
+                return;
+            }
+            l((e39Var.tag() << 3) | 1);
+            this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
+        }
+    }
+
+    public final void i(ud4 ud4Var, Object obj, boolean z) {
+        if (obj != null) {
+            if (obj instanceof CharSequence) {
+                CharSequence charSequence = (CharSequence) obj;
+                if (z && charSequence.length() == 0) {
+                    return;
+                }
+                l((k(ud4Var) << 3) | 2);
+                byte[] bytes = charSequence.toString().getBytes(e);
+                l(bytes.length);
+                this.a.write(bytes);
+                return;
+            }
+            if (obj instanceof Collection) {
+                Iterator it = ((Collection) obj).iterator();
+                while (it.hasNext()) {
+                    i(ud4Var, it.next(), false);
+                }
+                return;
+            }
+            if (obj instanceof Map) {
+                Iterator it2 = ((Map) obj).entrySet().iterator();
+                while (it2.hasNext()) {
+                    j(h, ud4Var, (Map.Entry) it2.next(), false);
+                }
+                return;
+            }
+            if (obj instanceof Double) {
+                b(ud4Var, ((Double) obj).doubleValue(), z);
+                return;
+            }
+            if (obj instanceof Float) {
+                float floatValue = ((Float) obj).floatValue();
+                if (z && floatValue == 0.0f) {
+                    return;
+                }
+                l((k(ud4Var) << 3) | 5);
+                this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
+                return;
+            }
+            if (obj instanceof Number) {
+                h(ud4Var, ((Number) obj).longValue(), z);
+                return;
+            }
+            if (obj instanceof Boolean) {
+                c(ud4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
+                return;
+            }
+            if (obj instanceof byte[]) {
+                byte[] bArr = (byte[]) obj;
+                if (z && bArr.length == 0) {
+                    return;
+                }
+                l((k(ud4Var) << 3) | 2);
+                l(bArr.length);
+                this.a.write(bArr);
+                return;
+            }
+            gx7 gx7Var = (gx7) this.b.get(obj.getClass());
+            if (gx7Var != null) {
+                j(gx7Var, ud4Var, obj, z);
+                return;
+            }
+            okc okcVar = (okc) this.c.get(obj.getClass());
+            if (okcVar != null) {
+                j39 j39Var = this.d;
+                j39Var.b = false;
+                j39Var.d = ud4Var;
+                j39Var.c = z;
+                okcVar.a(obj, j39Var);
+                return;
+            }
+            if (obj instanceof c39) {
+                c(ud4Var, ((c39) obj).a(), true);
+            } else if (obj instanceof Enum) {
+                c(ud4Var, ((Enum) obj).ordinal(), true);
+            } else {
+                j(npd.a, ud4Var, obj, z);
+            }
+        }
+    }
+
+    public final void j(gx7 gx7Var, ud4 ud4Var, Object obj, boolean z) {
+        y66 y66Var = new y66((byte) 0);
+        y66Var.b = 0L;
         try {
-            this.a = l39.a(str);
-            this.b = o;
-            this.c = arrayList;
-        } catch (k39 e) {
-            throw new IllegalArgumentException(e);
+            OutputStream outputStream = this.a;
+            this.a = y66Var;
+            try {
+                gx7Var.a(obj, this);
+                this.a = outputStream;
+                long j = y66Var.b;
+                y66Var.close();
+                if (z && j == 0) {
+                    return;
+                }
+                l((k(ud4Var) << 3) | 2);
+                m(j);
+                gx7Var.a(obj, this);
+            } catch (Throwable th) {
+                this.a = outputStream;
+                throw th;
+            }
+        } catch (Throwable th2) {
+            try {
+                y66Var.close();
+            } catch (Throwable th3) {
+                th2.addSuppressed(th3);
+            }
+            throw th2;
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof h39)) {
-            return false;
+    public final void l(int i) {
+        while (true) {
+            long j = i & (-128);
+            OutputStream outputStream = this.a;
+            if (j == 0) {
+                outputStream.write(i & rt7.K1);
+                return;
+            } else {
+                outputStream.write((i & rt7.K1) | 128);
+                i >>>= 7;
+            }
         }
-        h39 h39Var = (h39) obj;
-        ArrayList arrayList = h39Var.c;
-        if (!this.a.equals(h39Var.a) || !p1f.a(this.b, h39Var.b)) {
-            return false;
+    }
+
+    public final void m(long j) {
+        while (true) {
+            long j2 = (-128) & j;
+            OutputStream outputStream = this.a;
+            if (j2 == 0) {
+                outputStream.write(((int) j) & rt7.K1);
+                return;
+            } else {
+                outputStream.write((((int) j) & rt7.K1) | 128);
+                j >>>= 7;
+            }
         }
-        ArrayList arrayList2 = this.c;
-        return arrayList2 == null ? arrayList == null : arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        String b = kzd.b(this.b.p());
-        return a10.k(zzb.l("PublicKeyCredentialDescriptor{\n type=", valueOf, ", \n id=", b, ", \n transports="), String.valueOf(this.c), "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        this.a.getClass();
-        v4f.l(parcel, 2, "public-key");
-        v4f.c(parcel, 3, this.b.p());
-        v4f.p(parcel, 4, this.c);
-        v4f.s(parcel, r);
     }
 }

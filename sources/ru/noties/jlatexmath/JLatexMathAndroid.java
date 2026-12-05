@@ -5,7 +5,7 @@ import android.graphics.Typeface;
 import java.io.IOException;
 import java.io.InputStream;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class JLatexMathAndroid {
     private static final String BASE = "org/scilab/forge/jlatexmath/";
@@ -19,7 +19,7 @@ public abstract class JLatexMathAndroid {
         if (context != null) {
             return context;
         }
-        h7d.j("Please call `#init(Context)` method to initialize jLatexMath");
+        b8d.i("Please call `#init(Context)` method to initialize jLatexMath");
         return null;
     }
 
@@ -27,7 +27,7 @@ public abstract class JLatexMathAndroid {
         try {
             return context().getAssets().open(BASE + str);
         } catch (IOException e) {
-            knb.h(e);
+            xob.d(e);
             return null;
         }
     }

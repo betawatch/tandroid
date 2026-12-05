@@ -1,30 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fg4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hg4 b;
-    public final /* synthetic */ int[] c;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ fg4(hg4 hg4Var, int[] iArr, byte b) {
-        this.a = b;
-        this.b = hg4Var;
-        this.c = iArr;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class fg4 extends xy2 {
+    public hg4 a;
+    public of4 b;
+    public boolean c;
+    public /* synthetic */ Object d;
+    public final /* synthetic */ hg4 e;
+    public int f;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fg4(hg4 hg4Var, xy2 xy2Var) {
+        super(xy2Var);
+        this.e = hg4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int[] iArr = this.c;
-        hg4 hg4Var = this.b;
-        switch (b) {
-            case 0:
-                hg4Var.q.add(Integer.valueOf(iArr[0]));
-                break;
-            default:
-                hg4Var.q.remove(Integer.valueOf(iArr[0]));
-                break;
-        }
+    @Override // og0
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= TLObject.FLAG_31;
+        return this.e.a(null, this);
     }
 }

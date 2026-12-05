@@ -1,32 +1,36 @@
 // default package
 
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.play.core.integrity.IntegrityTokenResponse;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class cv2 implements OnSuccessListener, OnFailureListener {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ String d;
+public final /* synthetic */ class cv2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yjc b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ TLRPC.TL_error d;
 
-    public /* synthetic */ cv2(int i, long j, String str, int i2) {
-        this.a = i;
-        this.b = j;
-        this.c = i2;
-        this.d = str;
+    public /* synthetic */ cv2(yjc yjcVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = yjcVar;
+        this.c = tLObject;
+        this.d = tL_error;
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        ConnectionsManager.lambda$onIntegrityCheckClassic$26(this.a, this.b, this.c, this.d, exc);
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        ConnectionsManager.lambda$onIntegrityCheckClassic$25(this.a, this.b, this.c, this.d, (IntegrityTokenResponse) obj);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.d;
+        TLObject tLObject = this.c;
+        yjc yjcVar = this.b;
+        switch (b) {
+            case 0:
+                yjcVar.a(tLObject, tL_error);
+                break;
+            default:
+                yjcVar.a(tLObject instanceof TLRPC.TL_payments_starsRevenueStats ? ((TLRPC.TL_payments_starsRevenueStats) tLObject).status : null, tL_error);
+                break;
+        }
     }
 }

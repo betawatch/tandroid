@@ -1,63 +1,28 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r6c implements ta4, oic, pic {
-    public final /* synthetic */ j7c a;
+public final class r6c extends d7c {
+    public final /* synthetic */ f7c p3;
 
-    public /* synthetic */ r6c(j7c j7cVar) {
-        this.a = j7cVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r6c(f7c f7cVar, Context context) {
+        super(f7cVar, context);
+        this.p3 = f7cVar;
     }
 
-    @Override // ta4
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
-        this.a.e();
+    @Override // td9
+    public final boolean W0() {
+        ArrayList arrayList = this.p3.b;
+        return (getAdapter() == null || this.W1 || (arrayList == null || arrayList.size() != 1 || arrayList.get(0) == null || ((x6c) arrayList.get(0)).c == null || ((x6c) arrayList.get(0)).c.id != 1 ? getAdapter().b() > 1 : getAdapter().b() > 2)) ? false : true;
     }
 
-    @Override // pic
-    public final Boolean e(cec cecVar, View view, Integer num, Float f, Float f2) {
-        j7c j7cVar = this.a;
-        boolean z = false;
-        if (!j7cVar.K.k3 && !j7cVar.y.k3) {
-            Object obj = cecVar.H;
-            if (obj instanceof TLRPC.TL_forumTopic) {
-                z = j7cVar.l((TLRPC.TL_forumTopic) obj, view, false);
-            }
-        }
-        return Boolean.valueOf(z);
-    }
-
-    @Override // oic
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        cec cecVar = (cec) obj;
-        j7c j7cVar = this.a;
-        if (j7cVar.n) {
-            jic jicVar = j7cVar.j0;
-            if (jicVar != null) {
-                jicVar.a(Long.valueOf(cecVar.C), Boolean.FALSE);
-                return;
-            }
-            return;
-        }
-        if (cecVar.C == -2) {
-            Runnable runnable = j7cVar.i0;
-            if (runnable != null) {
-                runnable.run();
-                return;
-            }
-            return;
-        }
-        jic jicVar2 = j7cVar.h0;
-        if (jicVar2 != null) {
-            jicVar2.a(Integer.valueOf(cecVar.d), Boolean.FALSE);
-        }
-    }
-
-    @Override // ta4
-    public final void G(float f, int i) {
+    @Override // td9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.p3.z0();
     }
 }

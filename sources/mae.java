@@ -1,51 +1,19 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class mae extends AbstractList implements xxd, RandomAccess {
-    public final mxd a;
+public final class mae implements gx7 {
+    public static final mae a = new mae();
 
-    public mae(mxd mxdVar) {
-        this.a = mxdVar;
+    static {
+        wub.z(wub.p(ild.class, new akd(1)));
     }
 
-    @Override // xxd
-    public final List c() {
-        return DesugarCollections.unmodifiableList(this.a.b);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final /* synthetic */ Object get(int i) {
-        return (String) this.a.get(i);
-    }
-
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final Iterator iterator() {
-        ond ondVar = new ond((byte) 2);
-        ondVar.b = this.a.iterator();
-        return ondVar;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final ListIterator listIterator(int i) {
-        nae naeVar = new nae((byte) 0);
-        naeVar.b = this.a.listIterator(i);
-        return naeVar;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.size();
-    }
-
-    @Override // xxd
-    public final xxd g() {
-        return this;
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -4,7 +4,7 @@ import android.media.AudioManager;
 import android.os.Handler;
 import android.os.Looper;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class d10 implements AudioManager.OnAudioFocusChangeListener {
     public final Handler a;
@@ -13,12 +13,12 @@ public final class d10 implements AudioManager.OnAudioFocusChangeListener {
     public d10(AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler) {
         this.b = onAudioFocusChangeListener;
         Looper looper = handler.getLooper();
-        String str = hic.a;
+        String str = wjc.a;
         this.a = new Handler(looper, null);
     }
 
     @Override // android.media.AudioManager.OnAudioFocusChangeListener
     public final void onAudioFocusChange(int i) {
-        hic.X(this.a, new he((Object) this, i, (byte) 3));
+        wjc.X(this.a, new he((Object) this, i, (byte) 3));
     }
 }

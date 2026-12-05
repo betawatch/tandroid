@@ -1,36 +1,25 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dq4 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fq4 b;
+/* loaded from: classes.dex */
+public final class dq4 extends xy2 {
+    public yp4 a;
+    public /* synthetic */ Object b;
+    public int c;
+    public final /* synthetic */ yp4 d;
+    public Object e;
 
-    public /* synthetic */ dq4(fq4 fq4Var, byte b) {
-        this.a = b;
-        this.b = fq4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dq4(yp4 yp4Var, wy2 wy2Var) {
+        super(wy2Var);
+        this.d = yp4Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        fq4 fq4Var = this.b;
-        switch (b) {
-            case 0:
-                fq4Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                fq4Var.invalidate();
-                break;
-            case 1:
-                fq4Var.getClass();
-                fq4Var.w = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                fq4Var.invalidate();
-                break;
-            default:
-                fq4Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                fq4Var.invalidate();
-                break;
-        }
+    @Override // og0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.c |= TLObject.FLAG_31;
+        return this.d.c(null, this);
     }
 }

@@ -1,83 +1,71 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_update;
-import org.telegram.ui.LaunchActivity;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class aa6 extends ng5 {
-    public aa6(da6 da6Var, Bundle bundle) {
-        super(bundle);
+public final class aa6 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ea6 b;
+
+    public /* synthetic */ aa6(ea6 ea6Var, byte b) {
+        this.a = b;
+        this.b = ea6Var;
     }
 
-    @Override // ng5
-    public final void r0(HashSet hashSet) {
-        if (hashSet.size() == 1) {
-            TLRPC.User X1 = getMessagesController().X1((Long) hashSet.iterator().next());
-            TLRPC.UserFull Y1 = getMessagesController().Y1(X1.id);
-            if (Y1 == null) {
-                TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
-                tL_users_getFullUser.id = getMessagesController().o1(X1.id);
-                getConnectionsManager().sendRequest(tL_users_getFullUser, new qy3(this, X1, (byte) 17));
-                return;
-            }
-            brc.m(X1, false, Y1.video_calls_available, getParentActivity(), Y1, getAccountInstance());
-        } else {
-            TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
-            createconferencecall.random_id = Utilities.b.nextInt();
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(createconferencecall, new qy3(this, hashSet, (byte) 18));
-        }
-        finishFragment();
-    }
-
-    public final void z0(TLObject tLObject, HashSet hashSet, TLRPC.TL_error tL_error) {
-        int i = 0;
-        if (!(tLObject instanceof TLRPC.Updates)) {
-            if (!(tLObject instanceof TL_phone.groupCall)) {
-                if (tL_error != null) {
-                    da6.d().g0(tL_error, false);
-                    return;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        ea6 ea6Var = this.b;
+        switch (b) {
+            case 0:
+                if (!ea6Var.O) {
+                    if (editable.toString().equals("0")) {
+                        ea6Var.G.setText("");
+                        break;
+                    } else {
+                        try {
+                            int parseInt = Integer.parseInt(editable.toString());
+                            if (parseInt <= 100000) {
+                                ea6Var.b0(parseInt);
+                                break;
+                            } else {
+                                ea6Var.c0();
+                                break;
+                            }
+                        } catch (NumberFormatException unused) {
+                            ea6Var.c0();
+                            return;
+                        }
+                    }
                 }
-                return;
-            }
-            TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
-            ah7.s1(this.currentAccount).k4(groupcall.users, false);
-            ah7.s1(this.currentAccount).d4(groupcall.chats, false);
-            if (LaunchActivity.H1 != null) {
-                TLRPC.TL_inputGroupCall tL_inputGroupCall = new TLRPC.TL_inputGroupCall();
-                TLRPC.GroupCall groupCall = groupcall.call;
-                tL_inputGroupCall.id = groupCall.id;
-                tL_inputGroupCall.access_hash = groupCall.access_hash;
-                brc.g(LaunchActivity.H1, this.currentAccount, tL_inputGroupCall, false, groupCall, hashSet);
-                return;
-            }
-            return;
+                break;
+            default:
+                ux3.l(editable, ea6Var.L.getPaint().getFontMetricsInt(), false);
+                break;
         }
-        TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-        ah7.s1(this.currentAccount).k4(updates.users, false);
-        ah7.s1(this.currentAccount).d4(updates.chats, false);
-        ArrayList z0 = ah7.z0(updates, TL_update.TL_updateGroupCall.class);
-        int size = z0.size();
-        TLRPC.GroupCall groupCall2 = null;
-        while (i < size) {
-            Object obj = z0.get(i);
-            i++;
-            groupCall2 = ((TL_update.TL_updateGroupCall) obj).call;
-        }
-        if (LaunchActivity.H1 == null || groupCall2 == null) {
-            return;
-        }
-        TLRPC.TL_inputGroupCall tL_inputGroupCall2 = new TLRPC.TL_inputGroupCall();
-        tL_inputGroupCall2.id = groupCall2.id;
-        tL_inputGroupCall2.access_hash = groupCall2.access_hash;
-        brc.g(LaunchActivity.H1, this.currentAccount, tL_inputGroupCall2, false, groupCall2, hashSet);
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

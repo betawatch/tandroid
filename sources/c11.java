@@ -13,7 +13,7 @@ import java.util.Iterator;
 import java.util.TreeMap;
 import org.webrtc.SurfaceTextureHelper;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class c11 {
     public final String a;
@@ -167,7 +167,7 @@ public final class c11 {
                         this.h = str5;
                         String c2 = d11.c(string2);
                         if (c2 == null) {
-                            knb.g(a10.i("no hardware decoder for ", string2));
+                            xob.c(a10.i("no hardware decoder for ", string2));
                             return;
                         }
                         MediaCodec createByCodecName = MediaCodec.createByCodecName(c2);
@@ -186,11 +186,11 @@ public final class c11 {
                         this.d.setTextureSize(integer, integer2);
                         if (e21.a) {
                             StringBuilder sb = new StringBuilder("[BroadcastHwVideo] ");
-                            x07.u(sb, this.a, ": ", c2, " ");
+                            wx6.v(sb, this.a, ": ", c2, " ");
                             sb.append(integer);
                             sb.append("x");
                             sb.append(integer2);
-                            ve4.b(sb.toString());
+                            ef4.b(sb.toString());
                         }
                         this.d.setFrameRotation(z01Var.b);
                         arrayDeque.clear();

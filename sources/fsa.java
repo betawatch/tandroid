@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import org.telegram.tgnet.tl.TL_account;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class fsa {
-    public static final fsa b;
-    public final oz3 a = new oz3((byte) 4);
+    public final long a;
+    public final TL_account.inputSimBindDiagnosticEvent b;
 
-    static {
-        fsa fsaVar = new fsa();
-        synchronized (fsa.class) {
-            b = fsaVar;
-        }
+    public fsa(long j, TL_account.inputSimBindDiagnosticEvent inputsimbinddiagnosticevent) {
+        this.a = j;
+        this.b = inputsimbinddiagnosticevent;
     }
 }

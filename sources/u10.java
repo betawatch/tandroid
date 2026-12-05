@@ -4,9 +4,9 @@ import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u10 implements jic {
+public final /* synthetic */ class u10 implements yjc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ g30 b;
 
@@ -15,7 +15,7 @@ public final /* synthetic */ class u10 implements jic {
         this.b = g30Var;
     }
 
-    @Override // jic
+    @Override // yjc
     public final void a(Object obj, Object obj2) {
         byte b = this.a;
         g30 g30Var = this.b;
@@ -23,9 +23,9 @@ public final /* synthetic */ class u10 implements jic {
             case 0:
                 g30Var.N1 = !((Boolean) obj2).booleanValue();
                 MediaController z = MediaController.z();
-                v7 v7Var = g30Var.M1;
+                w7 w7Var = g30Var.M1;
                 float floatValue = ((Float) obj).floatValue();
-                v7Var.getClass();
+                w7Var.getClass();
                 z.o0(true, (floatValue * 2.8f) + 0.2f);
                 break;
             default:

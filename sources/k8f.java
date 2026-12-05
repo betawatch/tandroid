@@ -1,54 +1,56 @@
 // default package
 
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.content.res.XmlResourceParser;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.util.TypedValue;
-import org.xmlpull.v1.XmlPullParser;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class k8f {
-    public static xp a(TypedArray typedArray, XmlPullParser xmlPullParser, Resources.Theme theme, String str, int i) {
-        xp xpVar;
-        String attributeValue = xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
-        byte b = 3;
-        Object obj = null;
-        int i2 = 0;
-        if (attributeValue != null) {
-            TypedValue typedValue = new TypedValue();
-            typedArray.getValue(i, typedValue);
-            int i3 = typedValue.type;
-            if (i3 >= 28 && i3 <= 31) {
-                return new xp(obj, obj, typedValue.data, b);
-            }
-            try {
-                xpVar = xp.g(typedArray.getResources(), typedArray.getResourceId(i, 0), theme);
-            } catch (Exception e) {
-                Log.e("ComplexColorCompat", "Failed to inflate ComplexColor.", e);
-                xpVar = null;
-            }
-            if (xpVar != null) {
-                return xpVar;
+    public static String a(m61 m61Var) {
+        StringBuilder sb = new StringBuilder(m61Var.size());
+        for (int i = 0; i < m61Var.size(); i++) {
+            byte h = m61Var.h(i);
+            if (h == 34) {
+                sb.append("\\\"");
+            } else if (h == 39) {
+                sb.append("\\'");
+            } else if (h != 92) {
+                switch (h) {
+                    case 7:
+                        sb.append("\\a");
+                        break;
+                    case 8:
+                        sb.append("\\b");
+                        break;
+                    case 9:
+                        sb.append("\\t");
+                        break;
+                    case 10:
+                        sb.append("\\n");
+                        break;
+                    case 11:
+                        sb.append("\\v");
+                        break;
+                    case 12:
+                        sb.append("\\f");
+                        break;
+                    case 13:
+                        sb.append("\\r");
+                        break;
+                    default:
+                        if (h < 32 || h > 126) {
+                            sb.append('\\');
+                            sb.append((char) (((h >>> 6) & 3) + 48));
+                            sb.append((char) (((h >>> 3) & 7) + 48));
+                            sb.append((char) ((h & 7) + 48));
+                            break;
+                        } else {
+                            sb.append((char) h);
+                            break;
+                        }
+                        break;
+                }
+            } else {
+                sb.append("\\\\");
             }
         }
-        return new xp(obj, obj, i2, b);
-    }
-
-    public static String b(TypedArray typedArray, XmlResourceParser xmlResourceParser, String str, int i) {
-        if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
-            return typedArray.getString(i);
-        }
-        return null;
-    }
-
-    public static boolean c(XmlPullParser xmlPullParser, String str) {
-        return xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null;
-    }
-
-    public static TypedArray d(Resources resources, Resources.Theme theme, AttributeSet attributeSet, int[] iArr) {
-        return theme == null ? resources.obtainAttributes(attributeSet, iArr) : theme.obtainStyledAttributes(attributeSet, iArr, 0, 0);
+        return sb.toString();
     }
 }

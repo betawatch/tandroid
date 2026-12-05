@@ -1,111 +1,76 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.app.Activity;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class fv1 extends k11 {
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ md2 e;
-    public final /* synthetic */ mv1 f;
+public final class fv1 extends fla {
+    public final /* synthetic */ e97 Q2;
+    public final /* synthetic */ lv1 R2;
 
-    public /* synthetic */ fv1(mv1 mv1Var, md2 md2Var, byte b) {
-        this.d = b;
-        this.f = mv1Var;
-        this.e = md2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fv1(lv1 lv1Var, Activity activity, bw1 bw1Var, ArrayList arrayList, boolean z, boolean z2, hvb hvbVar, boolean z3, e97 e97Var) {
+        super(activity, bw1Var, arrayList, null, null, z, null, null, false, false, z2, null, hvbVar);
+        this.R2 = lv1Var;
+        this.Q2 = e97Var;
+        this.R1 = z3;
     }
 
-    @Override // k11
-    public final void c(boolean z) {
-        byte b = this.d;
-        byte b2 = 7;
-        mv1 mv1Var = this.f;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    pl.f3(new bq1(mv1Var.a, b2), 250L);
-                    break;
-                }
-                break;
-            case 1:
-                if (!z) {
-                    pl.f3(new bq1(mv1Var.a, b2), 250L);
-                    break;
-                }
-                break;
-            case 2:
-                if (!z) {
-                    pl.f3(new bq1(mv1Var.a, b2), 250L);
-                    break;
-                }
-                break;
-            case 3:
-                if (!z) {
-                    pl.f3(new bq1(mv1Var.a, b2), 250L);
-                    break;
-                }
-                break;
-            case 4:
-                if (!z) {
-                    pl.f3(new bq1(mv1Var.a, b2), 250L);
-                    break;
-                }
-                break;
-            default:
-                if (!z) {
-                    pl.f3(new bq1(mv1Var.a, b2), 250L);
-                    break;
-                }
-                break;
+    @Override // fla, ly0
+    public final void E() {
+        int i;
+        bw1 bw1Var = this.R2.a;
+        Activity parentActivity = bw1Var.getParentActivity();
+        i = ((e) bw1Var).classGuid;
+        pl.X2(parentActivity, i);
+        super.E();
+        if (bw1Var.a0.getVisibility() == 0) {
+            bw1Var.fragmentView.requestLayout();
         }
     }
 
-    @Override // k11
-    public final void d() {
-        byte b = this.d;
-        md2 md2Var = this.e;
-        mv1 mv1Var = this.f;
-        switch (b) {
-            case 0:
-                cw1 cw1Var = mv1Var.a;
-                cw1Var.pc = md2Var.getMessageObject().f1();
-                cw1Var.qc = 2;
-                cw1Var.rc = null;
-                md2Var.invalidate();
-                break;
-            case 1:
-                cw1 cw1Var2 = mv1Var.a;
-                cw1Var2.pc = md2Var.getMessageObject().f1();
-                cw1Var2.qc = 2;
-                cw1Var2.rc = null;
-                md2Var.invalidate();
-                break;
-            case 2:
-                cw1 cw1Var3 = mv1Var.a;
-                cw1Var3.pc = md2Var.getMessageObject().f1();
-                cw1Var3.qc = 2;
-                cw1Var3.rc = null;
-                md2Var.invalidate();
-                break;
-            case 3:
-                cw1 cw1Var4 = mv1Var.a;
-                cw1Var4.pc = md2Var.getMessageObject().f1();
-                cw1Var4.qc = 2;
-                cw1Var4.rc = null;
-                md2Var.invalidate();
-                break;
-            case 4:
-                cw1 cw1Var5 = mv1Var.a;
-                cw1Var5.pc = md2Var.getMessageObject().f1();
-                cw1Var5.qc = 2;
-                cw1Var5.rc = null;
-                md2Var.invalidate();
-                break;
-            default:
-                cw1 cw1Var6 = mv1Var.a;
-                cw1Var6.pc = md2Var.getMessageObject().f1();
-                cw1Var6.qc = 2;
-                cw1Var6.rc = null;
-                md2Var.invalidate();
-                break;
+    @Override // fla
+    public final void G0(lm6 lm6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        int i2;
+        bw1 bw1Var = this.R2.a;
+        int i3 = bw1.Md;
+        bw1Var.i6();
+        if (bw1Var.N3 == null || !z) {
+            return;
         }
+        if (lm6Var.m() != 1) {
+            bw1Var.N3.k(0L, 53, Integer.valueOf(i), Integer.valueOf(lm6Var.m()), null, null);
+            return;
+        }
+        if (((TLRPC.Dialog) lm6Var.n(0)).id == bw1Var.getUserConfig().e()) {
+            i2 = i;
+            if (c41.b0(bw1Var).h0(i2, ((TLRPC.Dialog) lm6Var.n(0)).id)) {
+                return;
+            }
+        } else {
+            i2 = i;
+        }
+        bw1Var.N3.k(((TLRPC.Dialog) lm6Var.n(0)).id, 53, Integer.valueOf(i2), tL_forumTopic, null, null);
+    }
+
+    @Override // fla
+    public final void H0(View view) {
+        bw1 bw1Var = this.R2.a;
+        uib b = view instanceof ila ? wib.b((ila) view) : null;
+        ArrayList arrayList = new ArrayList();
+        e97 e97Var = this.Q2;
+        z87 z87Var = e97Var.d1() != 0 ? (z87) bw1Var.P6.f(e97Var.d1()) : null;
+        if (z87Var != null) {
+            arrayList.addAll(z87Var.d);
+        } else {
+            arrayList.add(e97Var);
+        }
+        bjb D = bjb.D(bw1Var.getParentActivity(), this.a);
+        D.S = new av1(this, D, view, (byte) 0);
+        D.U(b, lfb.x(arrayList));
     }
 }

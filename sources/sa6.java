@@ -1,108 +1,36 @@
 // default package
 
-import java.util.List;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class sa6 implements bea {
-    public final bea a;
-    public final bea b;
+public final class sa6 {
+    public StringBuilder d;
+    public String e;
+    public String f;
+    public char g;
+    public StringBuilder h;
+    public int a = 1;
+    public final StringBuilder b = new StringBuilder();
+    public final ArrayList c = new ArrayList();
+    public boolean i = false;
 
-    public sa6(bea beaVar, bea beaVar2) {
-        beaVar.getClass();
-        beaVar2.getClass();
-        this.a = beaVar;
-        this.b = beaVar2;
-    }
-
-    @Override // bea
-    public final String a() {
-        return "kotlin.collections.LinkedHashMap";
-    }
-
-    @Override // bea
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // bea
-    public final int d(String str) {
-        str.getClass();
-        Integer b = hjb.b(str);
-        if (b != null) {
-            return b.intValue();
+    public final void a() {
+        if (this.i) {
+            String a = w64.a(this.f);
+            StringBuilder sb = this.h;
+            String a2 = sb != null ? w64.a(sb.toString()) : null;
+            String str = this.e;
+            ra6 ra6Var = new ra6();
+            ra6Var.g = str;
+            ra6Var.h = a;
+            ra6Var.i = a2;
+            this.c.add(ra6Var);
+            this.d = null;
+            this.i = false;
+            this.e = null;
+            this.f = null;
+            this.h = null;
         }
-        pf6.i(str.concat(" is not a valid map index"));
-        return 0;
-    }
-
-    @Override // bea
-    public final h5f e() {
-        return qjb.d;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof sa6)) {
-            return false;
-        }
-        sa6 sa6Var = (sa6) obj;
-        return qv5.a(this.a, sa6Var.a) && qv5.a(this.b, sa6Var.b);
-    }
-
-    @Override // bea
-    public final int f() {
-        return 2;
-    }
-
-    @Override // bea
-    public final String g(int i) {
-        return String.valueOf(i);
-    }
-
-    @Override // bea
-    public final List getAnnotations() {
-        return b54.a;
-    }
-
-    @Override // bea
-    public final List h(int i) {
-        if (i >= 0) {
-            return b54.a;
-        }
-        cqa.h(en4.n(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
-        return null;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ((this.a.hashCode() + 710441009) * 31);
-    }
-
-    @Override // bea
-    public final bea i(int i) {
-        if (i < 0) {
-            cqa.h(en4.n(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
-            return null;
-        }
-        int i2 = i % 2;
-        if (i2 == 0) {
-            return this.a;
-        }
-        if (i2 == 1) {
-            return this.b;
-        }
-        knb.g("Unreached");
-        return null;
-    }
-
-    @Override // bea
-    public final boolean isInline() {
-        return false;
-    }
-
-    public final String toString() {
-        return "kotlin.collections.LinkedHashMap(" + this.a + ", " + this.b + ')';
     }
 }

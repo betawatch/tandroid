@@ -1,35 +1,39 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hb3 implements RequestDelegate {
+public final /* synthetic */ class hb3 implements DialogInterface.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kb3 b;
+    public final /* synthetic */ int b;
 
-    public /* synthetic */ hb3(kb3 kb3Var, byte b) {
+    public /* synthetic */ hb3(int i, byte b) {
         this.a = b;
-        this.b = kb3Var;
+        this.b = i;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        byte b2 = 1;
-        kb3 kb3Var = this.b;
-        switch (b) {
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        switch (this.a) {
             case 0:
-                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
-                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
-                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
-                kb3Var.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new hb3(kb3Var, b2));
-                break;
+                int i2 = 2 - i;
+                if (i2 != this.b) {
+                    tla.v(i2);
+                    break;
+                } else {
+                    tla.v(-1);
+                    break;
+                }
             default:
-                kb3Var.getMessagesController().a3(true);
-                break;
+                int i3 = 2 - i;
+                if (i3 != this.b) {
+                    tla.v(i3);
+                    break;
+                } else {
+                    tla.v(-1);
+                    break;
+                }
         }
     }
 }

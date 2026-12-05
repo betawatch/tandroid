@@ -2,9 +2,9 @@
 
 import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ww0 implements osa {
+public final /* synthetic */ class ww0 implements aua {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -13,10 +13,10 @@ public final /* synthetic */ class ww0 implements osa {
         this.b = obj;
     }
 
-    @Override // osa
+    @Override // aua
     public final void M(int i, boolean z) {
-        hl6 hl6Var;
-        l38 l38Var;
+        sl6 sl6Var;
+        t48 t48Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -28,31 +28,31 @@ public final /* synthetic */ class ww0 implements osa {
                 }
                 break;
             case 1:
-                tl6 tl6Var = (tl6) obj;
-                if (i > pl.M(20.0f) && tl6Var.s1()) {
-                    pl.v1(tl6Var.fragmentView);
+                dm6 dm6Var = (dm6) obj;
+                if (i > pl.M(20.0f) && dm6Var.s1()) {
+                    pl.v1(dm6Var.fragmentView);
                 }
-                if (i <= pl.M(20.0f) && (hl6Var = tl6Var.U) != null) {
-                    hl6Var.run();
-                    tl6Var.U = null;
+                if (i <= pl.M(20.0f) && (sl6Var = dm6Var.U) != null) {
+                    sl6Var.run();
+                    dm6Var.U = null;
                     break;
                 }
                 break;
             case 2:
                 PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (i >= pl.M(20.0f) && (l38Var = passcodeActivity.U) != null) {
-                    l38Var.run();
+                if (i >= pl.M(20.0f) && (t48Var = passcodeActivity.U) != null) {
+                    t48Var.run();
                     passcodeActivity.U = null;
                     break;
                 }
                 break;
             default:
-                f1d f1dVar = (f1d) obj;
+                u2d u2dVar = (u2d) obj;
                 if (i <= pl.M(20.0f)) {
                     i = 0;
                 }
-                f1dVar.n = i;
-                f1dVar.onInsets(f1dVar.r, f1dVar.s, f1dVar.w, f1dVar.x);
+                u2dVar.n = i;
+                u2dVar.onInsets(u2dVar.r, u2dVar.s, u2dVar.w, u2dVar.x);
                 break;
         }
     }

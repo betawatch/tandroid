@@ -1,87 +1,107 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import java.io.File;
+import java.util.HashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class srb extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class srb implements vv9, nt7 {
+    public final int a;
+    public final boolean b;
+    public final HashMap c = new HashMap();
+    public boolean d;
 
-    public srb(Context context) {
-        super(context);
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        op8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setGravity((qf6.a0 ? 5 : 3) | 16);
-        addView(textView, sye.d(-2, -1.0f, (qf6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextSize(1, 16.0f);
-        textView2.setTypeface(pl.o());
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(truncateAt);
-        textView2.setGravity((qf6.a0 ? 3 : 5) | 16);
-        addView(textView2, sye.d(-2, -1.0f, (qf6.a0 ? 3 : 5) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+    public srb(int i, boolean z) {
+        this.a = i;
+        this.b = z;
+        rt7.f(i).a(this, rt7.W1);
     }
 
-    public final void a(String str, String str2, boolean z) {
-        TextView textView = this.a;
-        textView.setText(str);
-        TextView textView2 = this.b;
-        if (str2 != null) {
-            textView2.setText(str2);
-            textView2.setVisibility(0);
-        } else {
-            textView2.setVisibility(4);
+    public final synchronized void a(long j, File file, long j2, long j3) {
+        qrb qrbVar = (qrb) this.c.get(Long.valueOf(j));
+        if (this.d || qrbVar == null || qrbVar.e) {
+            return;
         }
+        e(qrbVar);
+        qrbVar.b = Math.max(qrbVar.b, j2 + j3);
+        ze4.H(this.a).o(file.getAbsolutePath(), this.b, qrbVar.b, 0L, null);
+    }
+
+    public final synchronized void b(long j, long j2, File file) {
+        qrb qrbVar = (qrb) this.c.get(Long.valueOf(j));
+        if (this.d || qrbVar == null || qrbVar.e) {
+            return;
+        }
+        e(qrbVar);
+        qrbVar.b = Math.max(qrbVar.b, j2);
+        qrbVar.c = j2;
+        ze4.H(this.a).o(file.getAbsolutePath(), this.b, qrbVar.b, j2, null);
+    }
+
+    public final synchronized void c(long j) {
+        qrb qrbVar = (qrb) this.c.remove(Long.valueOf(j));
+        if (qrbVar == null) {
+            return;
+        }
+        qrbVar.e = true;
+        if (qrbVar.d) {
+            ze4.H(this.a).b(qrbVar.a.getAbsolutePath(), this.b);
+        }
+    }
+
+    public final synchronized void d(boolean z) {
+        if (this.d) {
+            return;
+        }
+        this.d = true;
+        rt7.f(this.a).n(this, rt7.W1);
         if (z) {
-            int i = wtb.G6;
-            setTag(Integer.valueOf(i));
-            uub.X(textView, i, null);
-            uub.X(textView2, i, null);
-            textView.setTypeface(pl.o());
-            textView2.setTypeface(pl.o());
-        } else {
-            int i2 = wtb.z6;
-            setTag(Integer.valueOf(i2));
-            uub.X(textView, i2, null);
-            uub.X(textView2, i2, null);
-            Typeface typeface = Typeface.DEFAULT;
-            textView.setTypeface(typeface);
-            textView2.setTypeface(typeface);
+            Iterator it = this.c.values().iterator();
+            while (it.hasNext()) {
+                qrb qrbVar = (qrb) it.next();
+                if (qrbVar.d && !qrbVar.e) {
+                    ze4.H(this.a).b(qrbVar.a.getAbsolutePath(), this.b);
+                }
+                it.remove();
+            }
         }
-        requestLayout();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), pl.M(40.0f));
-        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - pl.M(34.0f);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(measuredWidth / 2, TLObject.FLAG_31);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30);
-        TextView textView = this.b;
-        textView.measure(makeMeasureSpec, makeMeasureSpec2);
-        this.a.measure(View.MeasureSpec.makeMeasureSpec((measuredWidth - textView.getMeasuredWidth()) - pl.M(8.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0038, code lost:
+    
+        r0.f = (org.telegram.tgnet.TLRPC.InputFile) r6[1];
+        r0.g = (org.telegram.tgnet.TLRPC.InputEncryptedFile) r6[2];
+        r0.h = (byte[]) r6[3];
+        r0.i = (byte[]) r6[4];
+        r0.c = java.lang.Math.max(r0.c, ((java.lang.Long) r6[5]).longValue());
+     */
+    @Override // nt7
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final synchronized void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (this.d || i != rt7.W1 || objArr.length < 6) {
+            return;
+        }
+        String str = (String) objArr[0];
+        Iterator it = this.c.values().iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                break;
+            }
+            qrb qrbVar = (qrb) it.next();
+            if (!qrbVar.e && qrbVar.a.getAbsolutePath().equals(str)) {
+                break;
+            }
+        }
     }
 
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
-    }
-
-    public void setTextValueColor(int i) {
-        this.b.setTextColor(i);
+    public final void e(qrb qrbVar) {
+        if (qrbVar.d) {
+            return;
+        }
+        qrbVar.d = true;
+        ze4.H(this.a).i0(qrbVar.a.getAbsolutePath(), this.b, false, 1L, 33554432, false);
     }
 }

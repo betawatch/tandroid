@@ -1,27 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fac implements c36, b36 {
-    public final /* synthetic */ zac a;
-    public final /* synthetic */ u87 b;
-    public final /* synthetic */ u21 c;
-    public final /* synthetic */ qq2 d;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import org.telegram.messenger.beta.R;
 
-    public /* synthetic */ fac(zac zacVar, u87 u87Var, u21 u21Var, qq2 qq2Var) {
-        this.a = zacVar;
-        this.b = u87Var;
-        this.c = u21Var;
-        this.d = qq2Var;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class fac extends Drawable {
+    public final u89 a;
+    public int b;
+    public final TextPaint c;
+
+    public fac(TextPaint textPaint) {
+        wn wnVar = new wn(this, (byte) 12);
+        this.c = textPaint;
+        float textSize = textPaint.getTextSize() * 0.89f;
+        u89 u89Var = new u89(R.raw.dots_loading, (int) textSize, (int) (textSize * 1.25f));
+        this.a = u89Var;
+        u89Var.setCallback(wnVar);
+        u89Var.G(1);
+        u89Var.I((int) ((SystemClock.elapsedRealtime() / 16.0f) % 60.0f));
+        u89Var.F(true);
+        u89Var.start();
     }
 
-    @Override // c36
-    public final void a(String str) {
-        pl.e3(new m2b(this.a, this.b, str, this.c, this.d, (byte) 8));
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int color = this.c.getColor();
+        int i = this.b;
+        u89 u89Var = this.a;
+        if (color != i) {
+            u89Var.a0 = true;
+            u89Var.M(color, "Comp 1");
+            u89Var.j();
+            u89Var.F(true);
+            u89Var.R(0L);
+            this.b = color;
+        }
+        u89Var.draw(canvas);
     }
 
-    @Override // b36
-    public final void l(Exception exc) {
-        pl.e3(new aya((Object) this.a, (Object) this.b, (Object) this.c, (Object) this.d, (byte) 17));
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

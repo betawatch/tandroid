@@ -1,369 +1,201 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
+import android.os.Looper;
+import android.view.SurfaceHolder;
+import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class qm8 extends Drawable implements ls3 {
-    public final dn0 E;
-    public final RadialProgress2 F;
-    public u87 G;
-    public final xp H;
-    public String I;
-    public final int J;
-    public boolean K;
-    public int L;
-    public int M;
-    public final un a;
-    public final jd0 b;
-    public final ImageReceiver c;
-    public final View d;
-    public final int e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public Drawable s;
-    public boolean w;
-    public final Paint x;
-    public final Paint y;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public interface qm8 {
+    int A();
 
-    public qm8(int i, View view) {
-        Paint paint = new Paint(1);
-        this.x = paint;
-        this.y = new Paint(1);
-        this.H = new xp((byte) 11, false);
-        this.e = i;
-        this.d = view;
-        this.E = new dn0(380L, view, k63.h);
-        un unVar = new un(false, false, false);
-        this.a = unVar;
-        unVar.b = 21;
-        unVar.w(pl.M(11.0f));
-        unVar.setCallback(view);
-        this.b = new jd0(i, view, pl.M(18.0f), pl.M(8.33f), pl.O(1.0f));
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.c = imageReceiver;
-        imageReceiver.q0(pl.M(5.0f));
-        paint.setColor(TLObject.FLAG_30);
-        RadialProgress2 radialProgress2 = new RadialProgress2(view, null);
-        this.F = radialProgress2;
-        radialProgress2.setCircleRadius(pl.M(18.0f));
-        radialProgress2.d = -1;
-        this.J = ns3.q(i).k();
-    }
+    void A0(int i, nx6 nx6Var);
 
-    public final void a(TLRPC.Photo photo, u87 u87Var) {
-        TLRPC.PhotoSize x = qe4.x(photo.sizes, 40, false, null, false);
-        TLRPC.PhotoSize x2 = qe4.x(photo.sizes, pl.M(36.0f), false, x, true);
-        this.c.Z(er5.f(x2, photo), "36_36", er5.f(x, photo), "36_36_b", null, x2 != null ? x2.size : 0L, null, u87Var, 1);
-    }
+    ync B();
 
-    public final void b(boolean z) {
-        if (this.G.o4() || this.G.Z2()) {
-            return;
-        }
-        if (TextUtils.isEmpty(this.I) || !qe4.H(this.e).U(this.I)) {
-            f(this.w ? 0 : 4, z);
-        } else {
-            f(3, z);
-        }
-    }
+    Looper B0();
 
-    public final void c(Canvas canvas) {
-        int w0;
-        Rect bounds = getBounds();
-        int M = pl.M(this.f ? 56.33f : 19.0f);
-        if (this.E.e > 0.0f) {
-            za6 za6Var = this.b.c.d;
-            float f = za6Var.c.a;
-            int i = (int) za6Var.f.a;
-            int W1 = (bounds.right - M) - pl.W1(f, pl.M(2.0f), pl.M(4.0f) + i);
-            if (f > 0.0f) {
-                jd0 jd0Var = this.b;
-                jd0Var.i = (int) (this.E.e * 255.0f);
-                jd0Var.setBounds((bounds.right - M) - i, bounds.bottom - pl.M(31.33f), bounds.right - M, bounds.bottom);
-                this.b.c(canvas);
-            }
-            int M2 = bounds.bottom - pl.M(21.33f);
-            un unVar = this.a;
-            unVar.C = (int) (this.E.e * 255.0f);
-            unVar.setBounds(bounds.left, pl.M(15.0f) + M2, W1, M2 - pl.M(15.0f));
-            this.a.draw(canvas);
-        }
-        if (this.h) {
-            int M3 = pl.M(36.0f);
-            Rect rect = pl.Q;
-            rect.set(x07.x(9.0f, bounds.right, M3), x07.x(4.0f, bounds.bottom, M3), bounds.right - pl.M(9.0f), bounds.bottom - pl.M(4.0f));
-            RectF rectF = pl.P;
-            rectF.set(rect);
-            this.F.a.set(rectF.left, rectF.top, rectF.right, rectF.bottom);
-            this.c.j0(rect);
-            if (!this.n || this.r) {
-                this.c.h(canvas, null);
-            }
-            if (this.w || this.n) {
-                if (!this.n || this.r) {
-                    canvas.drawRoundRect(rectF, pl.M(5.0f), pl.M(5.0f), this.x);
-                } else {
-                    this.y.setColor(mo2.o(wtb.w0(null, this.G.P3() ? wtb.Wc : wtb.Vc, false), 16));
-                    canvas.drawRoundRect(rectF, pl.M(5.0f), pl.M(5.0f), this.y);
-                }
-            }
-            if (this.n) {
-                Drawable drawable = this.s;
-                if (drawable == null) {
-                    drawable = a10.e(a.b, R.drawable.media_link_24);
-                    this.s = drawable;
-                }
-                xp xpVar = this.H;
-                if (this.r) {
-                    w0 = -1;
-                } else {
-                    w0 = wtb.w0(null, this.G.P3() ? wtb.jc : wtb.ee, false);
-                }
-                PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-                xpVar.getClass();
-                PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) xpVar.c;
-                if (porterDuffColorFilter == null || xpVar.b != w0 || ((PorterDuff.Mode) xpVar.d) != mode) {
-                    porterDuffColorFilter = new PorterDuffColorFilter(w0, mode);
-                    xpVar.c = porterDuffColorFilter;
-                    xpVar.b = w0;
-                    xpVar.d = mode;
-                }
-                drawable.setColorFilter(porterDuffColorFilter);
-                dt3.e(this.s, rectF.centerX(), rectF.centerY(), pl.M(24.0f), pl.M(24.0f), 17);
-                this.s.draw(canvas);
-            }
-            b(true);
-            if (this.K) {
-                this.F.draw(canvas);
-            }
-        }
-    }
+    void C();
 
-    public final float d(float f) {
-        jd0 jd0Var = this.b;
-        float c = this.a.c() + jd0Var.c.d.f.a;
-        float M = jd0Var.c.d.c.a * pl.M(4.0f);
-        float f2 = this.E.e;
-        return (f * f2) + (M * f2) + c;
-    }
+    void C0();
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        c(canvas);
-    }
+    float D();
 
-    public final float e() {
-        return this.a.d + (this.L > 0 ? pl.M((r2 * 9.34f) + 8.66f) : 0);
-    }
+    void D0(nx6 nx6Var);
 
-    public final void f(int i, boolean z) {
-        if (this.M != i) {
-            this.M = i;
-            this.F.setIcon(i, true, z);
-        }
-    }
+    void E();
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0139  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0142  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0178  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x0152  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(u87 u87Var, TLRPC.MessageMedia messageMedia, u87 u87Var2, String str, boolean z) {
-        ImageReceiver imageReceiver;
-        boolean z2;
-        boolean z3;
-        TLRPC.GeoPoint geoPoint;
-        this.G = u87Var;
-        String str2 = this.I;
-        this.K = false;
-        this.I = null;
-        ImageReceiver imageReceiver2 = this.c;
-        if (messageMedia != null && !(messageMedia instanceof TLRPC.TL_messageMediaEmpty)) {
-            this.r = false;
-            this.n = false;
-            this.w = false;
-            z2 = true;
-            if (messageMedia instanceof TLRPC.TL_messageMediaWebPage) {
-                TLRPC.WebPage webPage = ((TLRPC.TL_messageMediaWebPage) messageMedia).webpage;
-                this.n = true;
-                TLRPC.Photo photo = webPage.photo;
-                if (photo != null) {
-                    this.r = true;
-                    a(photo, u87Var2);
-                } else {
-                    imageReceiver2.f();
-                }
-            } else {
-                if (!(messageMedia instanceof TLRPC.TL_messageMediaPhoto)) {
-                    if (messageMedia instanceof TLRPC.TL_messageMediaDocument) {
-                        TLRPC.TL_messageMediaDocument tL_messageMediaDocument = (TLRPC.TL_messageMediaDocument) messageMedia;
-                        TLRPC.Document document = tL_messageMediaDocument.document;
-                        if (document != null) {
-                            this.I = !TextUtils.isEmpty(str) ? str : u87.V0(messageMedia);
-                            if (u87.K4(tL_messageMediaDocument.document)) {
-                                TLRPC.PhotoSize x = qe4.x(document.thumbs, 40, false, null, false);
-                                TLRPC.PhotoSize x2 = qe4.x(document.thumbs, pl.M(36.0f), false, x, true);
-                                this.w = true;
-                                this.K = true;
-                                er5 f = er5.f(x2, document);
-                                er5 f2 = er5.f(x, document);
-                                imageReceiver = imageReceiver2;
-                                imageReceiver.Z(f, "36_36", f2, "36_36_b", null, x2 != null ? x2.size : 0L, null, u87Var2, 1);
-                            } else {
-                                imageReceiver = imageReceiver2;
-                                boolean z4 = u87.u4(document) || u87.N4(document);
-                                boolean L2 = u87.L2(document, true);
-                                if (z4 || L2) {
-                                    imageReceiver.c0(er5.b(document), "36_36", nr3.f(document, wtb.cd, 1.0f, null), document.size, z4 ? "webp" : null, u87Var2, 1);
-                                }
-                                z2 = false;
-                            }
-                        }
-                    } else if (((messageMedia instanceof TLRPC.TL_messageMediaGeo) || (messageMedia instanceof TLRPC.TL_messageMediaVenue)) && (geoPoint = messageMedia.geo) != null) {
-                        int min = Math.min(2, (int) Math.ceil(pl.p));
-                        int i = b4d.i;
-                        er5 p = er5.p(b4d.a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, 36, 36, 13, min));
-                        imageReceiver = imageReceiver2;
-                        imageReceiver.a0(p, null, null, null, null, u87Var2, 0);
-                    } else {
-                        imageReceiver = imageReceiver2;
-                        z2 = false;
-                    }
-                    this.h = z2;
-                    if (!z2) {
-                        imageReceiver.f();
-                    }
-                    z3 = this.w;
-                    RadialProgress2 radialProgress2 = this.F;
-                    if (z3) {
-                        radialProgress2.setColors(0, 0, wtb.w0(null, wtb.ef, false), wtb.w0(null, wtb.ff, false));
-                    } else {
-                        int i2 = wtb.cf;
-                        int w0 = wtb.w0(null, i2, false);
-                        int i3 = wtb.df;
-                        int w02 = wtb.w0(null, i3, false);
-                        int i4 = wtb.ef;
-                        int w03 = wtb.w0(null, i4, false);
-                        int i5 = wtb.ff;
-                        radialProgress2.setColors(w0, w02, w03, wtb.w0(null, i5, false));
-                        radialProgress2.g(i2, i3, i4, i5);
-                    }
-                    if (!TextUtils.equals(str2, this.I)) {
-                        boolean isEmpty = TextUtils.isEmpty(str2);
-                        int i6 = this.e;
-                        if (!isEmpty) {
-                            ns3.q(i6).v(this);
-                        }
-                        if (!TextUtils.isEmpty(this.I)) {
-                            ns3.q(i6).a(this.I, null, this);
-                        }
-                    }
-                    b(z);
-                }
-                TLRPC.TL_messageMediaPhoto tL_messageMediaPhoto = (TLRPC.TL_messageMediaPhoto) messageMedia;
-                this.K = true;
-                this.I = !TextUtils.isEmpty(str) ? str : u87.V0(messageMedia);
-                a(tL_messageMediaPhoto.photo, u87Var2);
-            }
-            imageReceiver = imageReceiver2;
-            this.h = z2;
-            if (!z2) {
-            }
-            z3 = this.w;
-            RadialProgress2 radialProgress22 = this.F;
-            if (z3) {
-            }
-            if (!TextUtils.equals(str2, this.I)) {
-            }
-            b(z);
-        }
-        imageReceiver = imageReceiver2;
-        z2 = false;
-        this.h = z2;
-        if (!z2) {
-        }
-        z3 = this.w;
-        RadialProgress2 radialProgress222 = this.F;
-        if (z3) {
-        }
-        if (!TextUtils.equals(str2, this.I)) {
-        }
-        b(z);
-    }
+    void E0();
 
-    @Override // ls3
-    public final int getObserverTag() {
-        return this.J;
-    }
+    o00 F();
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
+    boolean F0();
 
-    @Override // ls3
-    public final void h(long j, long j2) {
-        float min = j2 == 0 ? 0.0f : Math.min(1.0f, j / j2);
-        this.F.o(true, min);
-        f(min < 1.0f ? 3 : this.w ? 0 : 4, true);
-        this.d.invalidate();
-    }
+    void G(int i, boolean z);
 
-    public final void i(ArrayList arrayList, boolean z) {
-        this.L = arrayList != null ? arrayList.size() : 0;
-        this.b.d(arrayList, z);
-    }
+    o9c G0();
 
-    public final void j(int i, boolean z) {
-        this.a.t(i > 0 ? qf6.S(null, i) : null, z, true);
-    }
+    vg3 H();
 
-    public final void k(int i) {
-        this.a.u(i);
-    }
+    long H0();
 
-    @Override // ls3
-    public final void m(long j, long j2) {
-        float min = j2 == 0 ? 0.0f : Math.min(1.0f, j / j2);
-        this.F.o(true, min);
-        f(min < 1.0f ? 3 : this.w ? 0 : 4, true);
-        this.d.invalidate();
-    }
+    void I();
 
-    @Override // ls3
-    public final void B(boolean z) {
-    }
+    void I0(int i);
 
-    @Override // ls3
-    public final void O(String str) {
-    }
+    void J(int i, int i2);
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
+    void J0();
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
+    void K(int i);
+
+    void K0();
+
+    int L();
+
+    void L0();
+
+    void M(o9c o9cVar);
+
+    vx6 M0();
+
+    boolean N();
+
+    void N0(List list);
+
+    void O(int i);
+
+    long O0();
+
+    void P(int i, int i2);
+
+    boolean P0();
+
+    void Q(SurfaceHolder surfaceHolder);
+
+    void R(float f);
+
+    void S();
+
+    void T(List list, int i, long j);
+
+    f84 U();
+
+    void V(boolean z);
+
+    void W(int i);
+
+    long X();
+
+    long Y();
+
+    void Z(int i, List list);
+
+    void a();
+
+    void a0();
+
+    void b();
+
+    long b0();
+
+    void c(bm8 bm8Var);
+
+    boolean c0();
+
+    void d(long j);
+
+    void d0();
+
+    void e(float f);
+
+    void e0(int i);
+
+    boolean f();
+
+    r9c f0();
+
+    boolean g();
+
+    vx6 g0();
+
+    long getDuration();
+
+    int h();
+
+    m63 h0();
+
+    bm8 i();
+
+    void i0(o00 o00Var, boolean z);
+
+    void j();
+
+    void j0(vx6 vx6Var);
+
+    long k();
+
+    int k0();
+
+    int l();
+
+    int l0();
+
+    boolean m();
+
+    boolean m0(int i);
+
+    long n();
+
+    void n0(int i);
+
+    long o();
+
+    void o0(boolean z);
+
+    void p(int i, long j);
+
+    void p0(om8 om8Var);
+
+    mm8 q();
+
+    void q0(nx6 nx6Var);
+
+    void r(nx6 nx6Var, long j);
+
+    void r0(List list, int i, int i2);
+
+    boolean s();
+
+    void s0(int i, int i2);
+
+    void stop();
+
+    void t();
+
+    void t0(int i, int i2, int i3);
+
+    nx6 u();
+
+    boolean u0();
+
+    void v(boolean z);
+
+    int v0();
+
+    int w();
+
+    void w0(List list);
+
+    long x();
+
+    int x0();
+
+    void y(om8 om8Var);
+
+    nzb y0();
+
+    long z();
+
+    boolean z0();
 }

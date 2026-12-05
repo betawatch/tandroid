@@ -1,15 +1,23 @@
 // default package
 
-import org.telegram.ui.LaunchActivity;
+import android.graphics.Paint;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class wb5 extends ht8 {
-    public final /* synthetic */ fd5 F;
+public final class wb5 extends Paint {
+    public final /* synthetic */ nd5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wb5(fd5 fd5Var, LaunchActivity launchActivity, boolean z) {
-        super(launchActivity, z);
-        this.F = fd5Var;
+    public wb5(nd5 nd5Var) {
+        this.a = nd5Var;
+    }
+
+    @Override // android.graphics.Paint
+    public final void setAlpha(int i) {
+        super.setAlpha(i);
+        ViewGroup viewGroup = this.a.b;
+        if (viewGroup != null) {
+            viewGroup.invalidate();
+        }
     }
 }

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class vu extends lp {
     public final /* synthetic */ zu c;
@@ -12,6 +12,6 @@ public final class vu extends lp {
     @Override // lp
     public final int i(int i) {
         zu zuVar = this.c;
-        return ((m87) zuVar.w.b.get(zuVar.s.items.get((r0.size() - i) - 1))).i;
+        return ((w87) zuVar.w.b.get(zuVar.s.items.get((r0.size() - i) - 1))).i;
     }
 }

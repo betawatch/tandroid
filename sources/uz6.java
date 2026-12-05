@@ -1,37 +1,32 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.View;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class uz6 implements Runnable {
+public final class uz6 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ap3 b;
-    public final /* synthetic */ bz6 c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ wz6 e;
+    public final /* synthetic */ e07 b;
 
-    public /* synthetic */ uz6(wz6 wz6Var, ap3 ap3Var, bz6 bz6Var, ArrayList arrayList, byte b) {
+    public /* synthetic */ uz6(e07 e07Var, byte b) {
         this.a = b;
-        this.e = wz6Var;
-        this.b = ap3Var;
-        this.c = bz6Var;
-        this.d = arrayList;
+        this.b = e07Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        ArrayList arrayList = this.d;
-        bz6 bz6Var = this.c;
-        wz6 wz6Var = this.e;
-        ap3 ap3Var = this.b;
+        e07 e07Var = this.b;
         switch (b) {
             case 0:
-                ap3Var.V(wz6Var, bz6Var, arrayList);
+                e07Var.dismiss();
                 break;
             default:
-                ap3Var.V(wz6Var, bz6Var, arrayList);
+                if (e07Var.r.g()) {
+                    e07Var.f.getClass();
+                    t07.j(2);
+                }
+                e07Var.dismiss();
                 break;
         }
     }

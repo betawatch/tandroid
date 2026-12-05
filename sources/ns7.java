@@ -1,25 +1,21 @@
 // default package
 
-import android.app.Notification;
-import android.app.PendingIntent;
-import androidx.core.graphics.drawable.IconCompat;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ns7 implements l36, k36 {
+    public final /* synthetic */ jv0 a;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public abstract class ns7 {
-    public static Notification.BubbleMetadata a(ps7 ps7Var) {
-        PendingIntent pendingIntent;
-        if (ps7Var == null || (pendingIntent = ps7Var.a) == null) {
-            return null;
-        }
-        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder();
-        IconCompat iconCompat = ps7Var.b;
-        iconCompat.getClass();
-        Notification.BubbleMetadata.Builder suppressNotification = builder.setIcon(iwe.a(iconCompat, null)).setIntent(pendingIntent).setDeleteIntent(null).setAutoExpandBubble((ps7Var.d & 1) != 0).setSuppressNotification((ps7Var.d & 2) != 0);
-        int i = ps7Var.c;
-        if (i != 0) {
-            suppressNotification.setDesiredHeight(i);
-        }
-        return suppressNotification.build();
+    public /* synthetic */ ns7(jv0 jv0Var) {
+        this.a = jv0Var;
+    }
+
+    @Override // l36
+    public final void a(String str) {
+        pl.e3(new mj7(this.a, str, (byte) 15));
+    }
+
+    @Override // k36
+    public final void l(Exception exc) {
+        pl.e3(new ob7(this.a, (byte) 17));
     }
 }

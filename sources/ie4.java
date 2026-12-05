@@ -1,9 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ie4 implements be4 {
-    @Override // be4
-    public final void a() {
-    }
+public final class ie4 {
+    public int a;
+    public long b;
+    public int c;
+    public int d;
+    public long e;
+    public TLRPC.TL_upload_file f;
+    public TLRPC.TL_upload_webFile g;
+    public TLRPC.TL_upload_cdnFile h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public Runnable l;
 }

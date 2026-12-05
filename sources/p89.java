@@ -1,215 +1,34 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.SecretMediaViewer;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class p89 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-
-    public /* synthetic */ p89(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                y89 y89Var = (y89) obj;
-                y89Var.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                y89Var.e.setAlpha(floatValue);
-                y89Var.h.setAlpha(1.0f - floatValue);
-                break;
-            case 1:
-                s99 s99Var = (s99) obj;
-                s99Var.C0 = ((Float) s99Var.z0.getAnimatedValue()).floatValue();
-                fu fuVar = s99Var.T;
-                if (fuVar != null) {
-                    fuVar.invalidate();
-                }
-                s99Var.invalidate();
-                break;
-            case 2:
-                i73 i73Var = (i73) obj;
-                i73Var.getClass();
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                i73Var.setScaleX(floatValue2);
-                i73Var.setScaleY(floatValue2);
-                ((s99) i73Var.c).T.invalidate();
-                break;
-            case 3:
-                ((mv2) obj).accept((Float) valueAnimator.getAnimatedValue());
-                break;
-            case 4:
-                q99 q99Var = (q99) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                q99Var.J = floatValue3;
-                p99 p99Var = q99Var.b;
-                p99Var.setScaleY(floatValue3 * (q99Var.x ? 0.76f : 1.0f));
-                p99Var.setScaleX(q99Var.J * (q99Var.x ? 0.76f : 1.0f));
-                break;
-            case 5:
-                ig9 ig9Var = (ig9) obj;
-                ig9Var.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ig9Var.invalidateSelf();
-                break;
-            case 6:
-                uo9 uo9Var = (uo9) obj;
-                uo9Var.b0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uo9Var.requestLayout();
-                uo9Var.invalidate();
-                break;
-            case 7:
-                op9 op9Var = (op9) obj;
-                op9Var.v = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                op9Var.t.run();
-                break;
-            case 8:
-                eq9 eq9Var = (eq9) obj;
-                eq9Var.e0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View view = eq9Var.Y;
-                if (view != null) {
-                    view.invalidate();
-                    break;
-                }
-                break;
-            case 9:
-                kk3 kk3Var = (kk3) obj;
-                kk3Var.getClass();
-                kk3Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kk3Var.g();
-                break;
-            case 10:
-                au9 au9Var = (au9) obj;
-                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                au9Var.F = floatValue4;
-                zt9 zt9Var = au9Var.a;
-                zt9Var.setScaleX(1.0f - floatValue4);
-                zt9Var.setScaleY(1.0f - au9Var.F);
-                au9Var.invalidate();
-                break;
-            case 11:
-                ((nw9) obj).k(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 12:
-                wz9 wz9Var = (wz9) obj;
-                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wz9Var.r = floatValue5;
-                wz9Var.E.setScaleX(pl.T1(0.8f, 1.0f, floatValue5));
-                wz9Var.E.setScaleY(pl.T1(0.8f, 1.0f, wz9Var.r));
-                wz9Var.E.setAlpha(wz9Var.r);
-                wz9Var.s.invalidate();
-                wz9Var.w.invalidate();
-                break;
-            case 13:
-                h0a h0aVar = (h0a) obj;
-                h0aVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h0aVar.j();
-                break;
-            case 14:
-                ((h0a) ((oh8) obj).b).invalidate();
-                break;
-            case 15:
-                ((m0a) obj).setScrollX((int) ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 16:
-                a2a a2aVar = (a2a) obj;
-                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                a2aVar.G = floatValue6;
-                a2aVar.setShown(floatValue6);
-                a2aVar.b(false);
-                break;
-            case 17:
-                SecretMediaViewer secretMediaViewer = ((l3a) obj).d;
-                secretMediaViewer.Z.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                secretMediaViewer.Z.invalidate();
-                break;
-            case 18:
-                SecretMediaViewer secretMediaViewer2 = ((l3a) obj).d;
-                secretMediaViewer2.Z.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                secretMediaViewer2.Z.invalidate();
-                break;
-            case 19:
-                ((SecretMediaViewer) ((oh8) obj).b).Z.scrollTo(0, ((Integer) valueAnimator.getAnimatedValue()).intValue());
-                break;
-            case 20:
-                v3a v3aVar = (v3a) obj;
-                v3aVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (v3aVar.T) {
-                    v3aVar.O.invalidate();
-                    break;
-                }
-                break;
-            case 21:
-                ((o5a) obj).e.V0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                break;
-            case 22:
-                p5a p5aVar = (p5a) obj;
-                float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                p5aVar.r = floatValue7;
-                View view2 = p5aVar.e;
-                if (view2 != null) {
-                    view2.setAlpha(floatValue7);
-                    break;
-                } else {
-                    el3 el3Var = p5aVar.d;
-                    if (el3Var != null) {
-                        el3Var.invalidate();
-                        break;
-                    }
-                }
-                break;
-            case 23:
-                u6a u6aVar = (u6a) obj;
-                float floatValue8 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                u6aVar.M = floatValue8;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = u6aVar.w;
-                actionBarPopupWindow$ActionBarPopupWindowLayout.setBackScaleY(floatValue8);
-                kub kubVar = actionBarPopupWindow$ActionBarPopupWindowLayout.M;
-                actionBarPopupWindow$ActionBarPopupWindowLayout.setAlpha(k63.g.getInterpolation(u6aVar.M));
-                int itemsCount = actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount();
-                for (int i = 0; i < itemsCount; i++) {
-                    float s = pl.s(u6aVar.M, i, itemsCount, 4.0f);
-                    kubVar.getChildAt(i).setTranslationY((1.0f - s) * pl.M(-12.0f));
-                    kubVar.getChildAt(i).setAlpha(s);
-                }
-                break;
-            case 24:
-                ((m8a) obj).setContainerHeight(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 25:
-                c9a c9aVar = (c9a) obj;
-                c9aVar.r = ((Float) c9aVar.x.getAnimatedValue()).floatValue();
-                c9aVar.invalidate();
-                break;
-            case 26:
-                r9a r9aVar = (r9a) obj;
-                r9aVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                r9aVar.e.setTranslationY(((-r9aVar.d) + r9aVar.getMeasuredHeight()) - r9aVar.w);
-                break;
-            case 27:
-                pda pdaVar = (pda) obj;
-                pdaVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pdaVar.invalidate();
-                break;
-            case 28:
-                ((gha) obj).l0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                cja cjaVar = (cja) obj;
-                zja zjaVar = cjaVar.b;
-                zjaVar.l2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zjaVar.i1.invalidate();
-                cjaVar.invalidate();
-                break;
-        }
-    }
+/* loaded from: classes.dex */
+public abstract class p89 {
+    public static final int[] a = {R.attr.background, R.attr.backgroundSplit, R.attr.backgroundStacked, R.attr.contentInsetEnd, R.attr.contentInsetEndWithActions, R.attr.contentInsetLeft, R.attr.contentInsetRight, R.attr.contentInsetStart, R.attr.contentInsetStartWithNavigation, R.attr.customNavigationLayout, R.attr.displayOptions, R.attr.divider, R.attr.elevation, R.attr.height, R.attr.hideOnContentScroll, R.attr.homeAsUpIndicator, R.attr.homeLayout, R.attr.icon, R.attr.indeterminateProgressStyle, R.attr.itemPadding, R.attr.logo, R.attr.navigationMode, R.attr.popupTheme, R.attr.progressBarPadding, R.attr.progressBarStyle, R.attr.subtitle, R.attr.subtitleTextStyle, R.attr.title, R.attr.titleTextStyle};
+    public static final int[] b = {android.R.attr.layout_gravity};
+    public static final int[] c = {android.R.attr.minWidth};
+    public static final int[] d = {R.attr.background, R.attr.backgroundSplit, R.attr.closeItemLayout, R.attr.height, R.attr.subtitleTextStyle, R.attr.titleTextStyle};
+    public static final int[] e = {android.R.attr.layout, R.attr.buttonIconDimen, R.attr.buttonPanelSideLayout, R.attr.listItemLayout, R.attr.listLayout, R.attr.multiChoiceItemLayout, R.attr.showTitle, R.attr.singleChoiceItemLayout};
+    public static final int[] f = {android.R.attr.src, R.attr.srcCompat, R.attr.tint, R.attr.tintMode};
+    public static final int[] g = {android.R.attr.thumb, R.attr.tickMark, R.attr.tickMarkTint, R.attr.tickMarkTintMode};
+    public static final int[] h = {android.R.attr.textAppearance, android.R.attr.drawableTop, android.R.attr.drawableBottom, android.R.attr.drawableLeft, android.R.attr.drawableRight, android.R.attr.drawableStart, android.R.attr.drawableEnd};
+    public static final int[] i = {android.R.attr.textAppearance, R.attr.autoSizeMaxTextSize, R.attr.autoSizeMinTextSize, R.attr.autoSizePresetSizes, R.attr.autoSizeStepGranularity, R.attr.autoSizeTextType, R.attr.drawableBottomCompat, R.attr.drawableEndCompat, R.attr.drawableLeftCompat, R.attr.drawableRightCompat, R.attr.drawableStartCompat, R.attr.drawableTint, R.attr.drawableTintMode, R.attr.drawableTopCompat, R.attr.emojiCompatEnabled, R.attr.firstBaselineToTopHeight, R.attr.fontFamily, R.attr.fontVariationSettings, R.attr.lastBaselineToBottomHeight, R.attr.lineHeight, R.attr.textAllCaps, R.attr.textLocale};
+    public static final int[] j = {android.R.attr.windowIsFloating, android.R.attr.windowAnimationStyle, R.attr.actionBarDivider, R.attr.actionBarItemBackground, R.attr.actionBarPopupTheme, R.attr.actionBarSize, R.attr.actionBarSplitStyle, R.attr.actionBarStyle, R.attr.actionBarTabBarStyle, R.attr.actionBarTabStyle, R.attr.actionBarTabTextStyle, R.attr.actionBarTheme, R.attr.actionBarWidgetTheme, R.attr.actionButtonStyle, R.attr.actionDropDownStyle, R.attr.actionMenuTextAppearance, R.attr.actionMenuTextColor, R.attr.actionModeBackground, R.attr.actionModeCloseButtonStyle, R.attr.actionModeCloseContentDescription, R.attr.actionModeCloseDrawable, R.attr.actionModeCopyDrawable, R.attr.actionModeCutDrawable, R.attr.actionModeFindDrawable, R.attr.actionModePasteDrawable, R.attr.actionModePopupWindowStyle, R.attr.actionModeSelectAllDrawable, R.attr.actionModeShareDrawable, R.attr.actionModeSplitBackground, R.attr.actionModeStyle, R.attr.actionModeTheme, R.attr.actionModeWebSearchDrawable, R.attr.actionOverflowButtonStyle, R.attr.actionOverflowMenuStyle, R.attr.activityChooserViewStyle, R.attr.alertDialogButtonGroupStyle, R.attr.alertDialogCenterButtons, R.attr.alertDialogStyle, R.attr.alertDialogTheme, R.attr.autoCompleteTextViewStyle, R.attr.borderlessButtonStyle, R.attr.buttonBarButtonStyle, R.attr.buttonBarNegativeButtonStyle, R.attr.buttonBarNeutralButtonStyle, R.attr.buttonBarPositiveButtonStyle, R.attr.buttonBarStyle, R.attr.buttonStyle, R.attr.buttonStyleSmall, R.attr.checkboxStyle, R.attr.checkedTextViewStyle, R.attr.colorAccent, R.attr.colorBackgroundFloating, R.attr.colorButtonNormal, R.attr.colorControlActivated, R.attr.colorControlHighlight, R.attr.colorControlNormal, R.attr.colorError, R.attr.colorPrimary, R.attr.colorPrimaryDark, R.attr.colorSwitchThumbNormal, R.attr.controlBackground, R.attr.dialogCornerRadius, R.attr.dialogPreferredPadding, R.attr.dialogTheme, R.attr.dividerHorizontal, R.attr.dividerVertical, R.attr.dropDownListViewStyle, R.attr.dropdownListPreferredItemHeight, R.attr.editTextBackground, R.attr.editTextColor, R.attr.editTextStyle, R.attr.homeAsUpIndicator, R.attr.imageButtonStyle, R.attr.listChoiceBackgroundIndicator, R.attr.listChoiceIndicatorMultipleAnimated, R.attr.listChoiceIndicatorSingleAnimated, R.attr.listDividerAlertDialog, R.attr.listMenuViewStyle, R.attr.listPopupWindowStyle, R.attr.listPreferredItemHeight, R.attr.listPreferredItemHeightLarge, R.attr.listPreferredItemHeightSmall, R.attr.listPreferredItemPaddingEnd, R.attr.listPreferredItemPaddingLeft, R.attr.listPreferredItemPaddingRight, R.attr.listPreferredItemPaddingStart, R.attr.panelBackground, R.attr.panelMenuListTheme, R.attr.panelMenuListWidth, R.attr.popupMenuStyle, R.attr.popupWindowStyle, R.attr.radioButtonStyle, R.attr.ratingBarStyle, R.attr.ratingBarStyleIndicator, R.attr.ratingBarStyleSmall, R.attr.searchViewStyle, R.attr.seekBarStyle, R.attr.selectableItemBackground, R.attr.selectableItemBackgroundBorderless, R.attr.spinnerDropDownItemStyle, R.attr.spinnerStyle, R.attr.switchStyle, R.attr.textAppearanceLargePopupMenu, R.attr.textAppearanceListItem, R.attr.textAppearanceListItemSecondary, R.attr.textAppearanceListItemSmall, R.attr.textAppearancePopupMenuHeader, R.attr.textAppearanceSearchResultSubtitle, R.attr.textAppearanceSearchResultTitle, R.attr.textAppearanceSmallPopupMenu, R.attr.textColorAlertDialogListItem, R.attr.textColorSearchUrl, R.attr.toolbarNavigationButtonStyle, R.attr.toolbarStyle, R.attr.tooltipForegroundColor, R.attr.tooltipFrameBackground, R.attr.viewInflaterClass, R.attr.windowActionBar, R.attr.windowActionBarOverlay, R.attr.windowActionModeOverlay, R.attr.windowFixedHeightMajor, R.attr.windowFixedHeightMinor, R.attr.windowFixedWidthMajor, R.attr.windowFixedWidthMinor, R.attr.windowMinWidthMajor, R.attr.windowMinWidthMinor, R.attr.windowNoTitle};
+    public static final int[] k = {R.attr.allowStacking};
+    public static final int[] l = {android.R.attr.checkMark, R.attr.checkMarkCompat, R.attr.checkMarkTint, R.attr.checkMarkTintMode};
+    public static final int[] m = {android.R.attr.button, R.attr.buttonCompat, R.attr.buttonTint, R.attr.buttonTintMode};
+    public static final int[] n = {android.R.attr.gravity, android.R.attr.orientation, android.R.attr.baselineAligned, android.R.attr.baselineAlignedChildIndex, android.R.attr.weightSum, R.attr.divider, R.attr.dividerPadding, R.attr.measureWithLargestChild, R.attr.showDividers};
+    public static final int[] o = {android.R.attr.dropDownHorizontalOffset, android.R.attr.dropDownVerticalOffset};
+    public static final int[] p = {android.R.attr.enabled, android.R.attr.id, android.R.attr.visible, android.R.attr.menuCategory, android.R.attr.orderInCategory, android.R.attr.checkableBehavior};
+    public static final int[] q = {android.R.attr.icon, android.R.attr.enabled, android.R.attr.id, android.R.attr.checked, android.R.attr.visible, android.R.attr.menuCategory, android.R.attr.orderInCategory, android.R.attr.title, android.R.attr.titleCondensed, android.R.attr.alphabeticShortcut, android.R.attr.numericShortcut, android.R.attr.checkable, android.R.attr.onClick, R.attr.actionLayout, R.attr.actionProviderClass, R.attr.actionViewClass, R.attr.alphabeticModifiers, R.attr.contentDescription, R.attr.iconTint, R.attr.iconTintMode, R.attr.numericModifiers, R.attr.showAsAction, R.attr.tooltipText};
+    public static final int[] r = {android.R.attr.windowAnimationStyle, android.R.attr.itemTextAppearance, android.R.attr.horizontalDivider, android.R.attr.verticalDivider, android.R.attr.headerBackground, android.R.attr.itemBackground, android.R.attr.itemIconDisabledAlpha, R.attr.preserveIconSpacing, R.attr.subMenuArrow};
+    public static final int[] s = {android.R.attr.popupBackground, android.R.attr.popupAnimationStyle, R.attr.overlapAnchor};
+    public static final int[] t = {R.attr.paddingBottomNoButtons, R.attr.paddingTopNoTitle};
+    public static final int[] u = {android.R.attr.focusable, android.R.attr.maxWidth, android.R.attr.inputType, android.R.attr.imeOptions, R.attr.closeIcon, R.attr.commitIcon, R.attr.defaultQueryHint, R.attr.goIcon, R.attr.iconifiedByDefault, R.attr.layout, R.attr.queryBackground, R.attr.queryHint, R.attr.searchHintIcon, R.attr.searchIcon, R.attr.submitBackground, R.attr.suggestionRowLayout, R.attr.voiceIcon};
+    public static final int[] v = {android.R.attr.entries, android.R.attr.popupBackground, android.R.attr.prompt, android.R.attr.dropDownWidth, R.attr.popupTheme};
+    public static final int[] w = {android.R.attr.textSize, android.R.attr.typeface, android.R.attr.textStyle, android.R.attr.textColor, android.R.attr.textColorHint, android.R.attr.textColorLink, android.R.attr.shadowColor, android.R.attr.shadowDx, android.R.attr.shadowDy, android.R.attr.shadowRadius, android.R.attr.fontFamily, android.R.attr.textFontWeight, R.attr.fontFamily, R.attr.fontVariationSettings, R.attr.textAllCaps, R.attr.textLocale};
+    public static final int[] x = {android.R.attr.gravity, android.R.attr.minHeight, R.attr.buttonGravity, R.attr.collapseContentDescription, R.attr.collapseIcon, R.attr.contentInsetEnd, R.attr.contentInsetEndWithActions, R.attr.contentInsetLeft, R.attr.contentInsetRight, R.attr.contentInsetStart, R.attr.contentInsetStartWithNavigation, R.attr.logo, R.attr.logoDescription, R.attr.maxButtonHeight, R.attr.menu, R.attr.navigationContentDescription, R.attr.navigationIcon, R.attr.popupTheme, R.attr.subtitle, R.attr.subtitleTextAppearance, R.attr.subtitleTextColor, R.attr.title, R.attr.titleMargin, R.attr.titleMarginBottom, R.attr.titleMarginEnd, R.attr.titleMarginStart, R.attr.titleMarginTop, R.attr.titleMargins, R.attr.titleTextAppearance, R.attr.titleTextColor};
+    public static final int[] y = {android.R.attr.theme, android.R.attr.focusable, R.attr.paddingEnd, R.attr.paddingStart, R.attr.theme};
+    public static final int[] z = {android.R.attr.background, R.attr.backgroundTint, R.attr.backgroundTintMode};
+    public static final int[] A = {android.R.attr.id, android.R.attr.layout, android.R.attr.inflatedId};
 }

@@ -6,9 +6,9 @@ import android.graphics.drawable.Drawable;
 import android.util.SparseIntArray;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class od implements stb {
+public final class od implements hvb {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -17,7 +17,7 @@ public final class od implements stb {
         this.b = obj;
     }
 
-    @Override // stb
+    @Override // hvb
     public final boolean b() {
         byte b = this.a;
         Object obj = this.b;
@@ -26,15 +26,15 @@ public final class od implements stb {
             case 1:
             case 2:
             default:
-                return wtb.I.o();
+                return lvb.I.o();
             case 3:
-                return ((h98) obj).T;
+                return ((pa8) obj).T;
             case 4:
-                return ((iwb) obj).f.a.b();
+                return ((yxb) obj).f.a.b();
         }
     }
 
-    @Override // stb
+    @Override // hvb
     public final void c(float f, float f2, int i, int i2) {
         switch (this.a) {
             case 0:
@@ -42,48 +42,48 @@ public final class od implements stb {
             case 2:
             case 3:
             default:
-                wtb.q(f, f2, i, i2);
+                lvb.q(f, f2, i, i2);
                 break;
             case 4:
-                nvb nvbVar = ((iwb) this.b).f.a;
-                if (nvbVar == null) {
-                    wtb.q(f, f2, i, i2);
+                dxb dxbVar = ((yxb) this.b).f.a;
+                if (dxbVar == null) {
+                    lvb.q(f, f2, i, i2);
                     break;
                 } else {
-                    nvbVar.c(f, f2, i, i2);
+                    dxbVar.c(f, f2, i, i2);
                     break;
                 }
         }
     }
 
-    @Override // stb
+    @Override // hvb
     public final ColorFilter d() {
         byte b = this.a;
-        return wtb.v3;
+        return lvb.v3;
     }
 
-    @Override // stb
+    @Override // hvb
     public final Paint e(String str) {
         switch (this.a) {
             case 0:
             case 1:
             case 2:
             default:
-                return wtb.T0(str);
+                return lvb.T0(str);
             case 3:
-                return wtb.T0(str);
+                return lvb.T0(str);
             case 4:
-                return ((iwb) this.b).f.a.e(str);
+                return ((yxb) this.b).f.a.e(str);
         }
     }
 
-    @Override // stb
+    @Override // hvb
     public final boolean f() {
         byte b = this.a;
-        return mka.C0;
+        return tla.C0;
     }
 
-    @Override // stb
+    @Override // hvb
     public final int g(int i) {
         byte b = this.a;
         Object obj = this.b;
@@ -93,17 +93,17 @@ public final class od implements stb {
             case 1:
                 return ((e) obj).getThemedColor(i);
             case 2:
-                return ((cw1) obj).getThemedColor(i);
+                return ((bw1) obj).getThemedColor(i);
             case 3:
                 return i(i);
             case 4:
-                return ((iwb) obj).f.a.i(i);
+                return ((yxb) obj).f.a.i(i);
             default:
-                return ((lfc) obj).I(i);
+                return ((ahc) obj).I(i);
         }
     }
 
-    @Override // stb
+    @Override // hvb
     public final Drawable getDrawable(String str) {
         byte b = this.a;
         Object obj = this.b;
@@ -113,37 +113,37 @@ public final class od implements stb {
             case 2:
                 return null;
             case 3:
-                h98 h98Var = (h98) obj;
+                pa8 pa8Var = (pa8) obj;
                 if (str.equals("drawableMsgIn")) {
-                    return h98Var.x;
+                    return pa8Var.x;
                 }
                 if (str.equals("drawableMsgInSelected")) {
-                    return h98Var.y;
+                    return pa8Var.y;
                 }
-                stb stbVar = h98Var.s;
-                return stbVar != null ? stbVar.getDrawable(str) : wtb.P0(str);
+                hvb hvbVar = pa8Var.s;
+                return hvbVar != null ? hvbVar.getDrawable(str) : lvb.P0(str);
             case 4:
-                mwb mwbVar = ((iwb) obj).f;
+                cyb cybVar = ((yxb) obj).f;
                 if (str.equals("drawableMsgOut")) {
-                    return mwbVar.T;
+                    return cybVar.T;
                 }
                 if (str.equals("drawableMsgOutSelected")) {
-                    return mwbVar.U;
+                    return cybVar.U;
                 }
                 if (str.equals("drawableMsgOutMedia")) {
-                    return mwbVar.V;
+                    return cybVar.V;
                 }
                 if (str.equals("drawableMsgOutMediaSelected")) {
-                    return mwbVar.W;
+                    return cybVar.W;
                 }
-                nvb nvbVar = mwbVar.a;
-                return nvbVar != null ? nvbVar.getDrawable(str) : wtb.P0(str);
+                dxb dxbVar = cybVar.a;
+                return dxbVar != null ? dxbVar.getDrawable(str) : lvb.P0(str);
             default:
                 return null;
         }
     }
 
-    @Override // stb
+    @Override // hvb
     public final boolean h() {
         switch (this.a) {
             case 0:
@@ -152,13 +152,13 @@ public final class od implements stb {
             case 3:
                 return false;
             case 4:
-                return ((iwb) this.b).f.a.h();
+                return ((yxb) this.b).f.a.h();
             default:
                 return false;
         }
     }
 
-    @Override // stb
+    @Override // hvb
     public final int i(int i) {
         byte b = this.a;
         Object obj = this.b;
@@ -168,29 +168,29 @@ public final class od implements stb {
             case 1:
                 return ((e) obj).getThemedColor(i);
             case 2:
-                return ((cw1) obj).getThemedColor(i);
+                return ((bw1) obj).getThemedColor(i);
             case 3:
-                h98 h98Var = (h98) obj;
-                SparseIntArray sparseIntArray = h98Var.w;
+                pa8 pa8Var = (pa8) obj;
+                SparseIntArray sparseIntArray = pa8Var.w;
                 int indexOfKey = sparseIntArray.indexOfKey(i);
                 if (indexOfKey >= 0) {
                     return sparseIntArray.valueAt(indexOfKey);
                 }
-                stb stbVar = h98Var.s;
-                return stbVar != null ? stbVar.i(i) : wtb.w0(null, i, false);
+                hvb hvbVar = pa8Var.s;
+                return hvbVar != null ? hvbVar.i(i) : lvb.w0(null, i, false);
             case 4:
-                return ((iwb) obj).f.a.i(i);
+                return ((yxb) obj).f.a.i(i);
             default:
-                return ((lfc) obj).I(i);
+                return ((ahc) obj).I(i);
         }
     }
 
-    @Override // stb
+    @Override // hvb
     public final void j(int i, int i2) {
         byte b = this.a;
     }
 
-    @Override // stb
+    @Override // hvb
     public final int k(int i) {
         byte b = this.a;
         Object obj = this.b;
@@ -200,13 +200,13 @@ public final class od implements stb {
             case 1:
                 return ((e) obj).getThemedColor(i);
             case 2:
-                return ((cw1) obj).getThemedColor(i);
+                return ((bw1) obj).getThemedColor(i);
             case 3:
                 return i(i);
             case 4:
-                return ((iwb) obj).f.a.k(i);
+                return ((yxb) obj).f.a.k(i);
             default:
-                return ((lfc) obj).I(i);
+                return ((ahc) obj).I(i);
         }
     }
 

@@ -8,9 +8,9 @@ import android.view.ViewTreeObserver;
 import android.widget.ListAdapter;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class pq extends rb6 implements rq {
+public final class pq extends bc6 implements rq {
     public CharSequence T;
     public mq U;
     public final Rect V;
@@ -29,7 +29,7 @@ public final class pq extends rb6 implements rq {
     }
 
     @Override // rq
-    public final CharSequence d() {
+    public final CharSequence f() {
         return this.T;
     }
 
@@ -50,21 +50,21 @@ public final class pq extends rb6 implements rq {
         boolean isShowing = aqVar.isShowing();
         s();
         aqVar.setInputMethodMode(2);
-        h();
-        xt3 xt3Var = this.c;
+        g();
+        yt3 yt3Var = this.c;
         byte b = 1;
-        xt3Var.setChoiceMode(1);
-        jq.d(xt3Var, i);
-        jq.c(xt3Var, i2);
+        yt3Var.setChoiceMode(1);
+        jq.d(yt3Var, i);
+        jq.c(yt3Var, i2);
         sq sqVar = this.X;
         int selectedItemPosition = sqVar.getSelectedItemPosition();
-        xt3 xt3Var2 = this.c;
+        yt3 yt3Var2 = this.c;
         byte b2 = 0;
-        if (aqVar.isShowing() && xt3Var2 != null) {
-            xt3Var2.setListSelectionHidden(false);
-            xt3Var2.setSelection(selectedItemPosition);
-            if (xt3Var2.getChoiceMode() != 0) {
-                xt3Var2.setItemChecked(selectedItemPosition, true);
+        if (aqVar.isShowing() && yt3Var2 != null) {
+            yt3Var2.setListSelectionHidden(false);
+            yt3Var2.setSelection(selectedItemPosition);
+            if (yt3Var2.getChoiceMode() != 0) {
+                yt3Var2.setItemChecked(selectedItemPosition, true);
             }
         }
         if (isShowing || (viewTreeObserver = sqVar.getViewTreeObserver()) == null) {
@@ -75,7 +75,7 @@ public final class pq extends rb6 implements rq {
         aqVar.setOnDismissListener(new oq(this, hqVar, b2));
     }
 
-    @Override // rb6, rq
+    @Override // bc6, rq
     public final void p(ListAdapter listAdapter) {
         super.p(listAdapter);
         this.U = (mq) listAdapter;
@@ -89,7 +89,7 @@ public final class pq extends rb6 implements rq {
         Rect rect = sqVar.n;
         if (background != null) {
             background.getPadding(rect);
-            i = hpc.a(sqVar) ? rect.right : -rect.left;
+            i = wqc.a(sqVar) ? rect.right : -rect.left;
         } else {
             i = 0;
             rect.right = 0;
@@ -111,6 +111,6 @@ public final class pq extends rb6 implements rq {
         } else {
             r(i2);
         }
-        this.f = hpc.a(sqVar) ? (((width - paddingRight) - this.e) - this.W) + i : paddingLeft + this.W + i;
+        this.f = wqc.a(sqVar) ? (((width - paddingRight) - this.e) - this.W) + i : paddingLeft + this.W + i;
     }
 }

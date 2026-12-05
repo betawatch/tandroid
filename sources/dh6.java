@@ -1,43 +1,50 @@
 // default package
 
-import android.location.Location;
-import org.telegram.messenger.Utilities;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class dh6 implements mv2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kh6 b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class dh6 implements TextureView.SurfaceTextureListener {
+    public final TextureView.SurfaceTextureListener a;
+    public final /* synthetic */ gh6 b;
 
-    public /* synthetic */ dh6(kh6 kh6Var, byte b) {
-        this.a = b;
-        this.b = kh6Var;
+    public dh6(gh6 gh6Var, TextureView.SurfaceTextureListener surfaceTextureListener) {
+        this.b = gh6Var;
+        this.a = surfaceTextureListener;
     }
 
-    @Override // mv2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        kh6 kh6Var = this.b;
-        switch (b) {
-            case 0:
-                kh6Var.m((Location) obj);
-                break;
-            default:
-                Integer num = (Integer) obj;
-                kh6Var.getClass();
-                int intValue = num.intValue();
-                boolean z = true;
-                if (intValue == 0) {
-                    Utilities.d.b(new xgc((byte) 25, kh6Var, z));
-                    break;
-                } else if (intValue == 1) {
-                    Utilities.d.b(new eh6(kh6Var, num, (byte) 0));
-                    break;
-                } else if (intValue == 2) {
-                    Utilities.d.b(new bh6(kh6Var, (byte) 3));
-                    break;
-                }
-                break;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
         }
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        return surfaceTextureListener == null || surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
+        }
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        n25 n25Var;
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.a;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
+        }
+        n25Var = ((e) this.b).glassEngine;
+        n25Var.g();
     }
 }

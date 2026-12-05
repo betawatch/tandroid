@@ -1,26 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class yoe {
-    public static final Object a(long j, xy2 xy2Var) {
-        if (j > 0) {
-            wb1 wb1Var = new wb1(1, qwe.a(xy2Var));
-            wb1Var.s();
-            if (j < Long.MAX_VALUE) {
-                b(wb1Var.e).b(j, wb1Var);
-            }
-            Object q = wb1Var.q();
-            if (q == tz2.a) {
-                return q;
-            }
-        }
-        return gfc.a;
-    }
-
-    public static final wf3 b(kz2 kz2Var) {
-        iz2 iz2Var = kz2Var.get(hl2.b);
-        wf3 wf3Var = iz2Var instanceof wf3 ? (wf3) iz2Var : null;
-        return wf3Var == null ? bd3.a : wf3Var;
-    }
+public abstract class yoe extends acd implements mue {
+    public static final /* synthetic */ int b = 0;
 }

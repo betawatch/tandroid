@@ -1,66 +1,135 @@
 // default package
 
-import java.io.IOException;
+import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class f83 implements me6 {
-    public final /* synthetic */ i83 a;
+public final class f83 extends nzb {
+    public final long e;
+    public final long f;
+    public final long g;
+    public final int h;
+    public final long i;
+    public final long j;
+    public final long k;
+    public final y73 l;
+    public final nx6 m;
+    public final hx6 n;
 
-    public /* synthetic */ f83(i83 i83Var) {
-        this.a = i83Var;
+    public f83(long j, long j2, long j3, int i, long j4, long j5, long j6, y73 y73Var, nx6 nx6Var, hx6 hx6Var) {
+        q4f.p(y73Var.d == (hx6Var != null));
+        this.e = j;
+        this.f = j2;
+        this.g = j3;
+        this.h = i;
+        this.i = j4;
+        this.j = j5;
+        this.k = j6;
+        this.l = y73Var;
+        this.m = nx6Var;
+        this.n = hx6Var;
     }
 
-    public final void a() {
-        long j;
-        i83 i83Var = this.a;
-        synchronized (pod.b) {
-            j = pod.c ? pod.d : -9223372036854775807L;
+    @Override // nzb
+    public final int b(Object obj) {
+        int intValue;
+        if ((obj instanceof Integer) && (intValue = ((Integer) obj).intValue() - this.h) >= 0 && intValue < h()) {
+            return intValue;
         }
-        i83Var.N = j;
-        i83Var.z(true);
+        return -1;
     }
 
-    @Override // me6
-    public final ne6 c2(pe6 pe6Var, long j, long j2, IOException iOException, int i) {
-        i38 i38Var = (i38) pe6Var;
-        i83 i83Var = this.a;
-        xp xpVar = i83Var.r;
-        je6 je6Var = new je6(i38Var.a, i38Var.b, j);
-        u7b u7bVar = i38Var.d;
-        je6Var.d = u7bVar.c;
-        je6Var.e = u7bVar.d;
-        je6Var.f = j2;
-        je6Var.g = u7bVar.b;
-        xpVar.s(new ke6(je6Var), i38Var.c, iOException, true);
-        i83Var.n.getClass();
-        i83Var.y(iOException);
-        return p17.y;
+    @Override // nzb
+    public final kzb f(int i, kzb kzbVar, boolean z) {
+        String str;
+        Integer num;
+        q4f.j(i, h());
+        y73 y73Var = this.l;
+        if (z) {
+            str = y73Var.b(i).a;
+            num = Integer.valueOf(this.h + i);
+        } else {
+            str = null;
+            num = null;
+        }
+        long d = y73Var.d(i);
+        long T = wjc.T(y73Var.b(i).b - y73Var.b(0).b) - this.i;
+        ea eaVar = ea.c;
+        kzbVar.h(str, num, 0, d, T, false);
+        return kzbVar;
     }
 
-    @Override // me6
-    public final void f0(pe6 pe6Var, long j, long j2) {
-        i38 i38Var = (i38) pe6Var;
-        i83 i83Var = this.a;
-        je6 je6Var = new je6(i38Var.a, i38Var.b, j);
-        u7b u7bVar = i38Var.d;
-        je6Var.d = u7bVar.c;
-        je6Var.e = u7bVar.d;
-        je6Var.f = j2;
-        je6Var.g = u7bVar.b;
-        ke6 ke6Var = new ke6(je6Var);
-        i83Var.n.getClass();
-        i83Var.r.p(ke6Var, i38Var.c);
-        i83Var.N = ((Long) i38Var.f).longValue() - j;
-        i83Var.z(true);
+    @Override // nzb
+    public final int h() {
+        return this.l.l.size();
     }
 
-    @Override // me6
-    public final void w(pe6 pe6Var, long j, long j2, boolean z) {
-        this.a.x((i38) pe6Var, j, j2);
+    @Override // nzb
+    public final Object l(int i) {
+        q4f.j(i, h());
+        return Integer.valueOf(this.h + i);
     }
 
-    @Override // me6
-    public final void R0(pe6 pe6Var, long j, long j2, int i) {
+    @Override // nzb
+    public final mzb m(int i, mzb mzbVar, long j) {
+        boolean z;
+        long j2;
+        boolean z2;
+        long j3;
+        i83 b;
+        q4f.j(i, 1);
+        y73 y73Var = this.l;
+        boolean z3 = y73Var.d;
+        long j4 = this.k;
+        if (z3 && y73Var.e != -9223372036854775807L && y73Var.b == -9223372036854775807L) {
+            long j5 = 0;
+            if (j > 0) {
+                j4 += j;
+                if (j4 > this.j) {
+                    z = true;
+                    z2 = false;
+                    j4 = -9223372036854775807L;
+                    j2 = -9223372036854775807L;
+                    mzbVar.b(mzb.p, this.m, y73Var, this.e, this.f, this.g, true, (y73Var.d || y73Var.e == j2 || y73Var.b != j2) ? z2 : z, this.n, j4, this.j, 0, h() - 1, this.i);
+                    return mzbVar;
+                }
+            }
+            long j6 = this.i + j4;
+            long d = y73Var.d(0);
+            int i2 = 0;
+            while (i2 < y73Var.l.size() - 1 && j6 >= d) {
+                j6 -= d;
+                i2++;
+                d = y73Var.d(i2);
+            }
+            dd8 b2 = y73Var.b(i2);
+            List list = b2.c;
+            z = true;
+            int size = list.size();
+            j2 = -9223372036854775807L;
+            int i3 = 0;
+            while (true) {
+                if (i3 >= size) {
+                    j3 = j5;
+                    i3 = -1;
+                    break;
+                }
+                j3 = j5;
+                if (((fa) list.get(i3)).b == 2) {
+                    break;
+                }
+                i3++;
+                j5 = j3;
+            }
+            if (i3 != -1 && (b = ((li9) ((fa) b2.c.get(i3)).c.get(0)).b()) != null && b.W(d) != j3) {
+                j4 = (b.f(b.C(j6, d)) + j4) - j6;
+            }
+        } else {
+            z = true;
+            j2 = -9223372036854775807L;
+        }
+        z2 = false;
+        mzbVar.b(mzb.p, this.m, y73Var, this.e, this.f, this.g, true, (y73Var.d || y73Var.e == j2 || y73Var.b != j2) ? z2 : z, this.n, j4, this.j, 0, h() - 1, this.i);
+        return mzbVar;
     }
 }

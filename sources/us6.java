@@ -1,108 +1,81 @@
 // default package
 
-import android.media.MediaMetadata;
-import android.media.session.MediaController;
-import android.media.session.MediaSession;
-import android.media.session.PlaybackState;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.support.v4.media.MediaDescriptionCompat;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.MediaSessionCompat$QueueItem;
-import android.support.v4.media.session.PlaybackStateCompat;
-import java.lang.ref.WeakReference;
+import android.util.Pair;
 import java.util.ArrayList;
-import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class us6 extends MediaController.Callback {
-    public final WeakReference a;
+public final class us6 {
+    public final int a;
+    public TLRPC.TL_inputDocument b;
+    public long c = -9223372036854775807L;
+    public final ArrayList d = new ArrayList();
+    public final ka6 e = new ka6(this, (byte) 18);
 
-    public us6(vy6 vy6Var) {
-        this.a = new WeakReference(vy6Var);
+    public us6(int i) {
+        this.a = i;
     }
 
-    @Override // android.media.session.MediaController.Callback
-    public final void onAudioInfoChanged(MediaController.PlaybackInfo playbackInfo) {
-        if (((vy6) this.a.get()) != null) {
-            playbackInfo.getPlaybackType();
-            playbackInfo.getAudioAttributes();
-            if (Build.VERSION.SDK_INT >= 26) {
-            }
-            playbackInfo.getVolumeControl();
-            playbackInfo.getMaxVolume();
-            playbackInfo.getCurrentVolume();
-        }
-    }
-
-    @Override // android.media.session.MediaController.Callback
-    public final void onExtrasChanged(Bundle bundle) {
-        p17.E(bundle);
-    }
-
-    @Override // android.media.session.MediaController.Callback
-    public final void onMetadataChanged(MediaMetadata mediaMetadata) {
-        MediaMetadataCompat mediaMetadataCompat;
-        vy6 vy6Var = (vy6) this.a.get();
-        if (vy6Var != null) {
-            ct ctVar = MediaMetadataCompat.d;
-            if (mediaMetadata != null) {
-                Parcel obtain = Parcel.obtain();
-                mediaMetadata.writeToParcel(obtain, 0);
-                obtain.setDataPosition(0);
-                mediaMetadataCompat = MediaMetadataCompat.CREATOR.createFromParcel(obtain);
-                obtain.recycle();
-                mediaMetadataCompat.b = mediaMetadata;
-            } else {
-                mediaMetadataCompat = null;
-            }
-            vy6Var.a(mediaMetadataCompat);
-        }
-    }
-
-    @Override // android.media.session.MediaController.Callback
-    public final void onPlaybackStateChanged(PlaybackState playbackState) {
-        vy6 vy6Var = (vy6) this.a.get();
-        if (vy6Var == null || vy6Var.c != null) {
+    public final void a() {
+        if (this.b == null) {
             return;
         }
-        vy6Var.b(PlaybackStateCompat.a(playbackState));
+        d();
+        this.b = null;
     }
 
-    @Override // android.media.session.MediaController.Callback
-    public final void onQueueChanged(List list) {
-        MediaSessionCompat$QueueItem mediaSessionCompat$QueueItem;
-        if (((vy6) this.a.get()) == null || list == null) {
+    public final long b() {
+        ArrayList arrayList = this.d;
+        int size = arrayList.size();
+        long j = 0;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Pair pair = (Pair) obj;
+            j += ((Long) pair.second).longValue() - ((Long) pair.first).longValue();
+        }
+        return j;
+    }
+
+    public final void c(long j, long j2) {
+        ArrayList arrayList;
+        int i = 0;
+        while (true) {
+            arrayList = this.d;
+            if (i >= arrayList.size() || ((Long) ((Pair) arrayList.get(i)).first).longValue() > j) {
+                break;
+            } else {
+                i++;
+            }
+        }
+        arrayList.add(i, new Pair(Long.valueOf(j), Long.valueOf(j2)));
+        int max = Math.max(0, i - 1);
+        while (max < arrayList.size() - 1) {
+            Pair pair = (Pair) arrayList.get(max);
+            int i2 = max + 1;
+            Pair pair2 = (Pair) arrayList.get(i2);
+            if (((Long) pair.second).longValue() >= ((Long) pair2.first).longValue()) {
+                arrayList.set(max, new Pair((Long) pair.first, Long.valueOf(Math.max(((Long) pair.second).longValue(), ((Long) pair2.second).longValue()))));
+                arrayList.remove(i2);
+            } else {
+                max = i2;
+            }
+        }
+    }
+
+    public final void d() {
+        pl.r(this.e);
+        if (this.b == null || b() < 3000) {
             return;
         }
-        ArrayList arrayList = new ArrayList(list.size());
-        for (Object obj : list) {
-            if (obj != null) {
-                MediaSession.QueueItem queueItem = (MediaSession.QueueItem) obj;
-                mediaSessionCompat$QueueItem = new MediaSessionCompat$QueueItem(queueItem, MediaDescriptionCompat.a(l17.b(queueItem)), l17.c(queueItem));
-            } else {
-                mediaSessionCompat$QueueItem = null;
-            }
-            arrayList.add(mediaSessionCompat$QueueItem);
-        }
-    }
-
-    @Override // android.media.session.MediaController.Callback
-    public final void onQueueTitleChanged(CharSequence charSequence) {
-    }
-
-    @Override // android.media.session.MediaController.Callback
-    public final void onSessionDestroyed() {
-        vy6 vy6Var = (vy6) this.a.get();
-        if (vy6Var != null) {
-            vy6Var.d();
-        }
-    }
-
-    @Override // android.media.session.MediaController.Callback
-    public final void onSessionEvent(String str, Bundle bundle) {
-        p17.E(bundle);
+        TLRPC.TL_messages_reportMusicListen tL_messages_reportMusicListen = new TLRPC.TL_messages_reportMusicListen();
+        tL_messages_reportMusicListen.id = this.b;
+        tL_messages_reportMusicListen.listened_duration = (int) Math.round(b() / 1000.0d);
+        ConnectionsManager.getInstance(this.a).sendRequest(tL_messages_reportMusicListen, null);
+        this.c = -9223372036854775807L;
+        this.d.clear();
     }
 }

@@ -1,29 +1,25 @@
 // default package
 
-import java.io.IOException;
+import java.util.concurrent.locks.AbstractOwnableSynchronizer;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public class xv5 extends IOException {
-    public boolean a;
+public final class xv5 extends AbstractOwnableSynchronizer implements Runnable {
+    public final udc a;
 
-    public static xv5 a() {
-        return new xv5("Protocol message had invalid UTF-8.");
+    public xv5(udc udcVar) {
+        this.a = udcVar;
     }
 
-    public static wv5 b() {
-        return new wv5("Protocol message tag had invalid wire type.");
+    public final void a(Thread thread) {
+        setExclusiveOwnerThread(thread);
     }
 
-    public static xv5 c() {
-        return new xv5("CodedInputStream encountered a malformed varint.");
+    public final String toString() {
+        return this.a.toString();
     }
 
-    public static xv5 d() {
-        return new xv5("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-    }
-
-    public static xv5 e() {
-        return new xv5("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+    @Override // java.lang.Runnable
+    public final void run() {
     }
 }

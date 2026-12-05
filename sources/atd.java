@@ -1,19 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class atd implements xv7 {
-    public static final atd a = new atd();
+public final class atd implements fvd {
+    public final short a;
 
-    static {
-        zzb.y(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, new lid(1)), 2)), 3)));
+    /* JADX WARN: Multi-variable type inference failed */
+    public atd(int i) {
+        this.a = i;
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return fvd.class;
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        throw null;
+        if (!(obj instanceof fvd)) {
+            return false;
+        }
+        fvd fvdVar = (fvd) obj;
+        return this.a == fvdVar.zza() && zud.a.equals(fvdVar.zzb());
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (zud.a.hashCode() ^ 2041407134);
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + zud.a + ')';
+    }
+
+    @Override // fvd
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override // fvd
+    public final zud zzb() {
+        return zud.a;
     }
 }

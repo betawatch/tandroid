@@ -1,153 +1,22 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class b15 extends bec {
-    public static final /* synthetic */ int b = 0;
+public final class b15 extends tba {
+    public final /* synthetic */ q15 q2;
 
-    static {
-        bec.h(new b15());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b15(q15 q15Var, Context context, int i, TL_stars.StarGift starGift, long j, w05 w05Var, boolean z, boolean z2) {
+        super(context, i, starGift, null, j, w05Var, z, z2);
+        this.q2 = q15Var;
     }
 
-    public static cec i(int i, TL_stars.StarGift starGift, boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
-        cec L = cec.L(b15.class);
-        L.v = 1;
-        L.A = i;
-        L.H = starGift;
-        L.e = z;
-        L.I = Boolean.valueOf(z2);
-        L.s = z4;
-        L.r = z3;
-        L.u = z5;
-        return L;
-    }
-
-    @Override // bec
-    public final void a(mc9 mc9Var, View view, cec cecVar) {
-        ((c15) view).e(cecVar.h, false);
-    }
-
-    @Override // bec
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        c15 c15Var = (c15) view;
-        Object obj = cecVar.H;
-        boolean z2 = false;
-        if (obj instanceof zz4) {
-            zz4 zz4Var = (zz4) obj;
-            hd hdVar = c15Var.K;
-            TextView textView = c15Var.J;
-            TextView textView2 = c15Var.I;
-            TextView textView3 = c15Var.N;
-            z05 z05Var = c15Var.e;
-            bf0 bf0Var = c15Var.E;
-            TextView textView4 = c15Var.M;
-            int d = zz4Var.d();
-            if (c15Var.k0 != zz4Var) {
-                y3b g1 = f5b.g1(bf0Var, bf0Var.getImageReceiver(), d);
-                c15Var.O = g1;
-                g1.run();
-                c15Var.O = null;
-            }
-            z05Var.d(null);
-            z05Var.e(null);
-            z05Var.g(null);
-            textView2.setText(qf6.G(d, "Gift2Months", new Object[0]));
-            textView.setText(qf6.M0(2131743866, null));
-            textView2.setVisibility(0);
-            textView.setVisibility(0);
-            bf0Var.setTranslationY(-pl.M(8.0f));
-            c15Var.n.setVisibility(8);
-            c15Var.G.setVisibility(8);
-            if (zz4Var.c == null && zz4Var.d == null) {
-                textView3.setVisibility(8);
-            } else {
-                textView3.setTextColor(wtb.I.o() ? -1333971 : -2722014);
-                textView3.setVisibility(0);
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(qf6.E(zz4Var.g(), ','));
-                spannableStringBuilder.setSpan(new zdc(pl.o()), 0, spannableStringBuilder.length(), 33);
-                no2[] no2VarArr = new no2[1];
-                textView3.setText(f5b.b1(false, qf6.V(null, null, 2131746744, spannableStringBuilder), 0.48f, no2VarArr));
-                no2VarArr[0].H = 0.8f;
-            }
-            FrameLayout.LayoutParams layoutParams = c15Var.F;
-            layoutParams.gravity = 49;
-            bf0Var.setLayoutParams(layoutParams);
-            textView4.setPadding(pl.M(10.0f), 0, pl.M(10.0f), 0);
-            textView4.setTextSize(1, 12.0f);
-            textView4.setText(zz4Var.c());
-            c15Var.t0 = (byte) 0;
-            c15Var.L.setBackground(wtb.b0(pl.M(13.0f), 422810068));
-            textView4.setTextColor(-13397548);
-            ((ViewGroup.MarginLayoutParams) hdVar.getLayoutParams()).topMargin = pl.M(130.0f);
-            ((FrameLayout.LayoutParams) hdVar.getLayoutParams()).gravity = 49;
-            c15Var.k0 = zz4Var;
-            c15Var.l0 = null;
-            c15Var.b0 = zz4Var;
-            c15Var.c0 = null;
-            c15Var.e0 = false;
-            c15Var.f0 = null;
-            c15Var.g0 = false;
-            c15Var.h0 = false;
-            c15Var.i0 = false;
-            c15Var.R = null;
-            c15Var.S = null;
-            c15Var.d(false, false);
-            c15Var.l();
-        } else if (obj instanceof TL_stars.StarGift) {
-            TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
-            boolean z3 = cecVar.e;
-            Object obj2 = cecVar.I;
-            c15Var.h(starGift, z3, obj2 instanceof Boolean ? ((Boolean) obj2).booleanValue() : false, cecVar.r, cecVar.s, cecVar.u);
-        } else if (obj instanceof TL_stars.SavedStarGift) {
-            z2 = c15Var.i((TL_stars.SavedStarGift) obj, cecVar.r, cecVar.s);
-        }
-        if (cecVar.f) {
-            c15Var.c(cecVar.e, z2);
-        }
-        c15Var.e(cecVar.h, z2);
-        c15Var.d.setAlpha(cecVar.g ? 1.0f : 0.65f);
-        c15Var.f.setAlpha(cecVar.g ? 1.0f : 0.5f);
-    }
-
-    @Override // bec
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new c15(i, stbVar, context);
-    }
-
-    @Override // bec
-    public final boolean e(cec cecVar, cec cecVar2) {
-        if (cecVar.r != cecVar2.r) {
-            return false;
-        }
-        Object obj = cecVar.H;
-        if (obj != null || cecVar2.H != null) {
-            if (obj instanceof zz4) {
-                return obj == cecVar2.H;
-            }
-            if (obj instanceof TL_stars.StarGift) {
-                Object obj2 = cecVar2.H;
-                if (obj2 instanceof TL_stars.StarGift) {
-                    return ((TL_stars.StarGift) obj).id == ((TL_stars.StarGift) obj2).id;
-                }
-            }
-            if (obj instanceof TL_stars.SavedStarGift) {
-                Object obj3 = cecVar2.H;
-                if (obj3 instanceof TL_stars.SavedStarGift) {
-                    TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
-                    TL_stars.SavedStarGift savedStarGift2 = (TL_stars.SavedStarGift) obj3;
-                    return savedStarGift.gift.id == savedStarGift2.gift.id && savedStarGift.date == savedStarGift2.date && savedStarGift.saved_id == savedStarGift2.saved_id;
-                }
-            }
-        }
-        return cecVar.A == cecVar2.A && cecVar.e == cecVar2.e && cecVar.C == cecVar2.C && TextUtils.equals(cecVar.m, cecVar2.m);
+    @Override // tba
+    public final c41 U0() {
+        q15 q15Var = this.q2;
+        return new c41(q15Var.c, q15Var.H0);
     }
 }

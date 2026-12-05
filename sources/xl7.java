@@ -1,48 +1,29 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class xl7 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public boolean f;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class xl7 extends gy5 {
-    public final long e;
-    public final ArrayList f;
-    public final ArrayList g;
-
-    public xl7(int i, long j) {
-        super(i, (byte) 1);
-        this.e = j;
-        this.f = new ArrayList();
-        this.g = new ArrayList();
+    public final void a(float f, float f2, float f3, float f4) {
+        this.a = f;
+        this.d = f3;
+        this.b = f - Math.max(0.0f, Math.min(f2, Math.max(0.0f, f3 - f4)));
+        this.c = Math.max(f, f3);
+        this.f = this.b <= f4 + 0.5f;
+        this.e = 0.0f;
     }
 
-    @Override // gy5
-    public final String toString() {
-        return gy5.e(this.b) + " leaves: " + Arrays.toString(this.f.toArray()) + " containers: " + Arrays.toString(this.g.toArray());
-    }
-
-    public final xl7 u(int i) {
-        ArrayList arrayList = this.g;
-        int size = arrayList.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            xl7 xl7Var = (xl7) arrayList.get(i2);
-            if (xl7Var.b == i) {
-                return xl7Var;
-            }
+    public final float b() {
+        if (this.f) {
+            return this.c;
         }
-        return null;
-    }
-
-    public final yl7 v(int i) {
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            yl7 yl7Var = (yl7) arrayList.get(i2);
-            if (yl7Var.b == i) {
-                return yl7Var;
-            }
-        }
-        return null;
+        float f = this.b;
+        return ((this.c - f) * this.e) + f;
     }
 }

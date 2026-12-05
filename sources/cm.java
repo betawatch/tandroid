@@ -10,11 +10,11 @@ import android.view.View;
 import android.view.animation.OvershootInterpolator;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public class cm extends Drawable implements mm {
     public boolean E;
-    public q5b F;
+    public e7b F;
     public Integer G;
     public int H;
     public PorterDuffColorFilter I;
@@ -29,7 +29,7 @@ public class cm extends Drawable implements mm {
     public final um e;
     public final Drawable[] f;
     public View h;
-    public y6a n;
+    public g8a n;
     public final boolean r;
     public final int s;
     public int w;
@@ -40,13 +40,13 @@ public class cm extends Drawable implements mm {
     public cm(int i, int i2, View view, boolean z) {
         this.a = false;
         this.c = new OvershootInterpolator(2.0f);
-        k63 k63Var = k63.g;
-        um umVar = new um(300L, (View) null, k63Var);
+        j63 j63Var = j63.g;
+        um umVar = new um(300L, (View) null, j63Var);
         this.d = umVar;
-        um umVar2 = new um(300L, (View) null, k63Var);
+        um umVar2 = new um(300L, (View) null, j63Var);
         this.e = umVar2;
         this.f = new Drawable[2];
-        this.w = es7.d4;
+        this.w = rt7.d4;
         this.L = new Rect();
         this.M = new c1(this, (byte) 15);
         umVar.a = view;
@@ -106,16 +106,16 @@ public class cm extends Drawable implements mm {
         float d = this.e.d(this.E);
         c1 c1Var = this.M;
         if (d > 0.0f) {
-            q5b q5bVar = this.F;
-            q5bVar.c.set(rect);
-            q5bVar.e();
+            e7b e7bVar = this.F;
+            e7bVar.c.set(rect);
+            e7bVar.e();
             this.F.d();
-            q5b q5bVar2 = this.F;
+            e7b e7bVar2 = this.F;
             Integer num = this.G;
-            q5bVar2.a(canvas, wtb.p1(d, num == null ? -1 : num.intValue()));
-            zi2.d().a(15, c1Var);
+            e7bVar2.a(canvas, lvb.p1(d, num == null ? -1 : num.intValue()));
+            yi2.d().a(15, c1Var);
         } else {
-            zi2.d().g(c1Var);
+            yi2.d().g(c1Var);
         }
         Drawable[] drawableArr = this.f;
         Drawable drawable = drawableArr[1];
@@ -269,7 +269,7 @@ public class cm extends Drawable implements mm {
             drawableArr[1] = drawableArr[0];
             if (document != null) {
                 Integer num = this.y;
-                em l = em.l(num != null ? num.intValue() : ygc.t0, i, document);
+                em l = em.l(num != null ? num.intValue() : nic.t0, i, document);
                 drawableArr[0] = l;
                 if (this.x) {
                     l.a(this);
@@ -285,7 +285,7 @@ public class cm extends Drawable implements mm {
             }
             if (document != null) {
                 Integer num2 = this.y;
-                drawableArr[0] = em.l(num2 != null ? num2.intValue() : ygc.t0, i, document);
+                drawableArr[0] = em.l(num2 != null ? num2.intValue() : nic.t0, i, document);
             } else {
                 drawableArr[0] = null;
             }
@@ -314,9 +314,9 @@ public class cm extends Drawable implements mm {
                 this.h.invalidate();
             }
         }
-        y6a y6aVar = this.n;
-        if (y6aVar != null) {
-            y6aVar.invalidate();
+        g8a g8aVar = this.n;
+        if (g8aVar != null) {
+            g8aVar.invalidate();
         }
         invalidateSelf();
     }
@@ -340,7 +340,7 @@ public class cm extends Drawable implements mm {
             }
             drawableArr[1] = drawableArr[0];
             Integer num = this.y;
-            em m = em.m(num != null ? num.intValue() : ygc.t0, j, null, b);
+            em m = em.m(num != null ? num.intValue() : nic.t0, j, null, b);
             drawableArr[0] = m;
             if (this.x) {
                 m.a(this);
@@ -352,7 +352,7 @@ public class cm extends Drawable implements mm {
                 b();
             }
             Integer num2 = this.y;
-            drawableArr[0] = em.m(num2 != null ? num2.intValue() : ygc.t0, j, null, b);
+            drawableArr[0] = em.m(num2 != null ? num2.intValue() : nic.t0, j, null, b);
             if (z2) {
                 a();
             }
@@ -401,19 +401,19 @@ public class cm extends Drawable implements mm {
         }
         if (z2) {
             if (this.F == null) {
-                this.F = new q5b(1, 8);
+                this.F = new e7b(1, 8);
             }
             this.E = z;
             invalidate();
             return;
         }
         this.E = z;
-        q5b q5bVar = this.F;
+        e7b e7bVar = this.F;
         if (z) {
-            if (q5bVar == null) {
-                this.F = new q5b(1, 8);
+            if (e7bVar == null) {
+                this.F = new e7b(1, 8);
             }
-        } else if (q5bVar != null) {
+        } else if (e7bVar != null) {
             this.F = null;
         }
         this.e.f(z, true);

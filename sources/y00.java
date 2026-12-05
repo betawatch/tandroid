@@ -4,7 +4,7 @@ import android.media.AudioManager;
 import j$.util.concurrent.ConcurrentHashMap;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class y00 implements AudioManager.OnAudioFocusChangeListener {
     public final /* synthetic */ byte a;
@@ -26,18 +26,18 @@ public final /* synthetic */ class y00 implements AudioManager.OnAudioFocusChang
                 b10Var.getClass();
                 if (i != -3 && i != -2) {
                     if (i == -1) {
-                        e94 e94Var = b10Var.c;
-                        if (e94Var != null) {
-                            e94Var.h.b(33, -1, 0).b();
+                        d94 d94Var = b10Var.c;
+                        if (d94Var != null) {
+                            d94Var.h.b(33, -1, 0).b();
                         }
                         b10Var.a();
                         b10Var.b(1);
                         break;
                     } else if (i == 1) {
                         b10Var.b(2);
-                        e94 e94Var2 = b10Var.c;
-                        if (e94Var2 != null) {
-                            e94Var2.h.b(33, 1, 0).b();
+                        d94 d94Var2 = b10Var.c;
+                        if (d94Var2 != null) {
+                            d94Var2.h.b(33, 1, 0).b();
                             break;
                         }
                     } else {
@@ -48,9 +48,9 @@ public final /* synthetic */ class y00 implements AudioManager.OnAudioFocusChang
                     b10Var.b(4);
                     break;
                 } else {
-                    e94 e94Var3 = b10Var.c;
-                    if (e94Var3 != null) {
-                        e94Var3.h.b(33, 0, 0).b();
+                    d94 d94Var3 = b10Var.c;
+                    if (d94Var3 != null) {
+                        d94Var3.h.b(33, 0, 0).b();
                     }
                     b10Var.b(3);
                     break;

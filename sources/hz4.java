@@ -1,10 +1,8 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hz4 implements View.OnClickListener {
+public final /* synthetic */ class hz4 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ jz4 b;
 
@@ -13,16 +11,20 @@ public final /* synthetic */ class hz4 implements View.OnClickListener {
         this.b = jz4Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
         jz4 jz4Var = this.b;
         switch (b) {
             case 0:
-                jz4Var.c(null);
+                jz4Var.E();
                 break;
             default:
-                jz4Var.d();
+                String str = "https://t.me/giftcode/" + jz4Var.h;
+                rl3 rl3Var = new rl3(tg4.j(3, "onlySelect", "dialogsType", true));
+                rl3Var.E2 = new y54(jz4Var, str, (byte) 4);
+                jz4Var.e.presentFragment(rl3Var);
+                ((kz4) jz4Var).r.dismiss();
                 break;
         }
     }

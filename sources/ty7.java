@@ -1,453 +1,688 @@
 // default package
 
 import android.content.Context;
+import android.graphics.PorterDuff;
+import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
-import j$.time.DayOfWeek;
-import j$.time.format.TextStyle;
-import java.util.ArrayList;
-import java.util.Calendar;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashMap;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ty7 extends e implements as7 {
-    public qfc a;
-    public era b;
-    public boolean c;
-    public boolean d;
-    public ArrayList[] e;
-    public ArrayList[] f;
-    public String h;
-    public String n;
+public final class ty7 extends oy0 {
+    public static final /* synthetic */ int u2 = 0;
+    public final c R1;
+    public final TextView S1;
+    public final ya6 T1;
+    public final rqb U1;
+    public final ya6 V1;
+    public final TextView W1;
+    public final b61 X1;
+    public final b61 Y1;
+    public t65 Z1;
+    public Runnable a2;
+    public long b2;
+    public boolean c2;
+    public boolean d2;
+    public boolean e2;
+    public boolean f2;
+    public boolean g2;
+    public final py7 h2;
+    public int i2;
+    public cl6 j2;
+    public final py7 k2;
+    public int l2;
+    public Runnable m2;
+    public fkc n2;
+    public na5 o2;
+    public fkc p2;
+    public final ImageView q2;
+    public final FrameLayout r2;
+    public jz7 s2;
+    public boolean t2;
 
-    public ty7() {
-        super(null);
-        this.e = null;
-        this.f = new ArrayList[]{new ArrayList(), new ArrayList(), new ArrayList(), new ArrayList(), new ArrayList(), new ArrayList(), new ArrayList()};
-    }
-
-    public static ArrayList[] c0(ArrayList arrayList) {
-        int i;
-        ArrayList[] arrayListArr = new ArrayList[7];
-        for (int i2 = 0; i2 < 7; i2++) {
-            arrayListArr[i2] = new ArrayList();
-        }
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            TL_account.TL_businessWeeklyOpen tL_businessWeeklyOpen = (TL_account.TL_businessWeeklyOpen) arrayList.get(i3);
-            int i4 = tL_businessWeeklyOpen.start_minute;
-            int i5 = i4 % 1440;
-            arrayListArr[(i4 / 1440) % 7].add(new sy7(i5, (tL_businessWeeklyOpen.end_minute - i4) + i5));
-        }
-        int i6 = 0;
-        while (i6 < 7) {
-            int i7 = i6 * 1440;
-            int i8 = i6 + 1;
-            int i9 = i8 * 1440;
-            int i10 = i7;
-            for (int i11 = 0; i11 < arrayList.size(); i11++) {
-                TL_account.TL_businessWeeklyOpen tL_businessWeeklyOpen2 = (TL_account.TL_businessWeeklyOpen) arrayList.get(i11);
-                if (tL_businessWeeklyOpen2.start_minute <= i10 && (i = tL_businessWeeklyOpen2.end_minute) >= i10) {
-                    i10 = i + 1;
-                }
-            }
-            if (i10 >= i9) {
-                int i12 = (i6 + 6) % 7;
-                if (!arrayListArr[i12].isEmpty() && ((sy7) a10.g(1, arrayListArr[i12])).b >= 1440) {
-                    ((sy7) a10.g(1, arrayListArr[i12])).b = 1439;
-                }
-                int min = Math.min((i10 - i7) - 1, 2879);
-                ArrayList arrayList2 = arrayListArr[(i6 + 8) % 7];
-                if (min >= 1440 && !arrayList2.isEmpty() && ((sy7) arrayList2.get(0)).a < min - 1440) {
-                    min = ((sy7) arrayList2.get(0)).a + 1439;
-                }
-                arrayListArr[i6].clear();
-                arrayListArr[i6].add(new sy7(0, min));
-            } else {
-                int i13 = i8 % 7;
-                if (!arrayListArr[i6].isEmpty() && !arrayListArr[i13].isEmpty()) {
-                    sy7 sy7Var = (sy7) a10.g(1, arrayListArr[i6]);
-                    sy7 sy7Var2 = (sy7) arrayListArr[i13].get(0);
-                    int i14 = sy7Var.b;
-                    if (i14 > 1440 && i14 - 1439 == sy7Var2.a) {
-                        sy7Var.b = 1439;
-                        sy7Var2.a = 0;
-                    }
-                }
-            }
-            i6 = i8;
-        }
-        return arrayListArr;
-    }
-
-    public static String d0(ArrayList arrayList) {
-        if (arrayList.isEmpty()) {
-            return qf6.M0(2131752728, null);
-        }
-        if (f0(arrayList)) {
-            return qf6.M0(2131752727, null);
-        }
-        String str = "";
-        for (int i = 0; i < arrayList.size(); i++) {
-            sy7 sy7Var = (sy7) arrayList.get(i);
-            if (i > 0) {
-                str = str.concat("\n");
-            }
-            str = str + sy7.a(sy7Var.a) + " - " + sy7.a(sy7Var.b);
-        }
-        return str;
-    }
-
-    public static boolean f0(ArrayList arrayList) {
-        if (arrayList == null || arrayList.isEmpty()) {
-            return false;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            sy7 sy7Var = (sy7) arrayList.get(i2);
-            if (i < sy7Var.a) {
-                return false;
-            }
-            i = sy7Var.b;
-        }
-        return i == 1439 || i == 1440;
-    }
-
-    public static String k0(int i, TLRPC.User user, TL_account.TL_businessWorkHours tL_businessWorkHours) {
-        if (tL_businessWorkHours == null) {
-            return null;
-        }
-        ArrayList[] c0 = c0(tL_businessWorkHours.weekly_open);
-        StringBuilder sb = new StringBuilder();
-        if (user != null) {
-            sb.append(qf6.a0(null, null, 2131752732, mhc.r(user)));
-            sb.append("\n");
-        }
-        for (int i2 = 0; i2 < 7; i2++) {
-            ArrayList arrayList = c0[i2];
-            String displayName = DayOfWeek.values()[i2].getDisplayName(TextStyle.FULL, qf6.D0().y);
-            sb.append(displayName.substring(0, 1).toUpperCase() + displayName.substring(1));
-            sb.append(": ");
-            if (f0(arrayList)) {
-                sb.append(qf6.M0(2131752714, null));
-            } else if (arrayList.isEmpty()) {
-                sb.append(qf6.M0(2131752718, null));
-            } else {
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    if (i3 > 0) {
-                        sb.append(", ");
-                    }
-                    sy7 sy7Var = (sy7) arrayList.get(i3);
-                    sb.append(sy7.a(sy7Var.a));
-                    sb.append(" - ");
-                    sb.append(sy7.a(sy7Var.b));
-                }
-            }
-            sb.append("\n");
-        }
-        TLRPC.TL_timezone a = uyb.b(i).a(tL_businessWorkHours.timezone_id);
-        if (((Calendar.getInstance().getTimeZone().getRawOffset() / 1000) - (a == null ? 0 : a.utc_offset)) / 60 != 0 && a != null) {
-            uyb.b(i);
-            sb.append(qf6.a0(null, null, 2131752733, uyb.e(a, true)));
-        }
-        return sb.toString();
-    }
-
-    public final void Z(int i) {
-        if ((this.f[i].isEmpty() ? null : (sy7) a10.g(1, this.f[i])) != null) {
-            int i2 = (i + 6) % 7;
-            sy7 sy7Var = this.f[i2].isEmpty() ? null : (sy7) a10.g(1, this.f[i2]);
-            if (sy7Var == null || sy7Var.b <= 1439) {
-                return;
-            }
-            sy7Var.b = 1439;
-            if (sy7Var.a >= 1439) {
-                this.f[i2].remove(sy7Var);
-            }
-            View I1 = this.a.I1(i2);
-            if (I1 instanceof qt7) {
-                ((qt7) I1).setValue(d0(this.f[i2]));
-            } else {
-                this.a.g3.O(true);
-            }
-        }
-    }
-
-    public final void a0(boolean z) {
-        if (this.b == null) {
-            return;
-        }
-        this.b.a(e0(), z);
-    }
-
-    public final void b0(ArrayList arrayList) {
-        String M0 = qf6.M0(2131752737, null);
-        String M02 = qf6.M0(2131752722, null);
-        cec cecVar = new cec(2);
-        cecVar.m = M0;
-        cecVar.p = M02;
-        cecVar.k = R.raw.biz_clock;
-        arrayList.add(cecVar);
-        cec i = cec.i(-1, qf6.M0(2131752702, null));
-        i.M(this.d);
-        arrayList.add(i);
-        arrayList.add(cec.C(-100, null));
-        if (!this.d) {
-            return;
-        }
-        arrayList.add(cec.v(qf6.M0(2131752737, null)));
-        int i2 = 0;
-        while (true) {
-            ArrayList[] arrayListArr = this.f;
-            if (i2 >= arrayListArr.length) {
-                arrayList.add(cec.C(-101, null));
-                arrayList.add(cec.f(qf6.M0(2131752701, null), uyb.b(this.currentAccount).d(this.n, false), -2));
-                arrayList.add(cec.C(-102, null));
-                return;
-            }
-            if (arrayListArr[i2] == null) {
-                arrayListArr[i2] = new ArrayList();
-            }
-            String displayName = DayOfWeek.values()[i2].getDisplayName(TextStyle.FULL, qf6.D0().y);
-            String str = displayName.substring(0, 1).toUpperCase() + displayName.substring(1);
-            String d0 = d0(this.f[i2]);
-            cec cecVar2 = new cec(5);
-            cecVar2.d = i2;
-            cecVar2.m = str;
-            cecVar2.n = d0;
-            cecVar2.M(!this.f[i2].isEmpty());
-            arrayList.add(cecVar2);
-            i2++;
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(qf6.M0(2131752737, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new zv5(this, (byte) 14));
-        this.b = this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
-        a0(false);
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r12v1 */
+    /* JADX WARN: Type inference failed for: r12v2, types: [boolean, byte, int] */
+    /* JADX WARN: Type inference failed for: r12v3 */
+    /* JADX WARN: Type inference failed for: r13v1 */
+    /* JADX WARN: Type inference failed for: r13v2, types: [hvb, java.lang.String] */
+    /* JADX WARN: Type inference failed for: r13v3 */
+    public ty7(Context context, int i, TL_stars.StarGift starGift, hvb hvbVar) {
+        super(context, hvbVar);
+        int i2;
+        final ?? r12;
+        ?? r13;
+        Object obj;
+        boolean z;
+        final byte b = 0;
+        this.h2 = new py7(this, (byte) 0);
+        this.k2 = new py7(this, (byte) 2);
+        this.l2 = 2131749568;
+        this.a = i;
+        this.R1 = c.D(i);
+        F();
+        this.O1.setLayoutParams(new ge9(-1, -2));
+        this.q1 = 0.1f;
+        float f = this.s0 / pl.p;
         FrameLayout frameLayout = new FrameLayout(context);
-        qfc qfcVar = new qfc(this, new ax4((Object) this, (byte) 24), new bq6(this, (byte) 23), null);
-        this.a = qfcVar;
-        qfcVar.y1();
-        qfc qfcVar2 = this.a;
-        qfcVar2.g3.r = false;
-        qfcVar2.setSectionsDrawBackground(true);
-        frameLayout.addView(this.a, sye.c(-1.0f, -1));
-        j0();
-        this.fragmentView = frameLayout;
-        return frameLayout;
+        this.O1.addView(frameLayout, j0f.o(-1, -2));
+        ImageView imageView = new ImageView(context);
+        this.q2 = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.msg_close);
+        jwb.s(imageView, lvb.m6, hvbVar, PorterDuff.Mode.SRC_IN);
+        imageView.setBackground(lvb.f0(lvb.v0(lvb.i6, hvbVar), 1, -1));
+        imageView.setContentDescription(ag6.M0(2131751998, null));
+        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: ry7
+            public final /* synthetic */ ty7 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b2 = b;
+                ty7 ty7Var = this.b;
+                switch (b2) {
+                    case 0:
+                        ty7Var.dismiss();
+                        break;
+                    case 1:
+                        if (!ty7Var.c2) {
+                            ty7Var.dismiss();
+                            break;
+                        }
+                        break;
+                    default:
+                        if (!ty7Var.c2 && !ty7Var.g2 && ty7Var.Z1 != null) {
+                            if (ty7Var.a2 == null) {
+                                ty7Var.V0();
+                                break;
+                            } else {
+                                ty7Var.g2 = true;
+                                ty7Var.Y1.setLoading(true);
+                                pl.f3(ty7Var.h2, 5000L);
+                                break;
+                            }
+                        }
+                        break;
+                }
+            }
+        });
+        imageView.setVisibility(8);
+        frameLayout.addView(imageView, j0f.d(40, 40.0f, 51, f + 8.0f, 8.0f, 0.0f, 0.0f));
+        if (starGift != null) {
+            sy7 sy7Var = new sy7(i, hvbVar, context);
+            if (o4b.i(starGift.attributes, TL_stars.starGiftAttributeBackdrop.class) != null) {
+                obj = null;
+                z = true;
+            } else {
+                obj = null;
+                z = false;
+            }
+            r12 = 1;
+            r13 = obj;
+            i2 = 8;
+            sy7Var.h(starGift, false, false, false, z, false);
+            sy7Var.setImageSize(pl.M(90.0f));
+            sy7Var.K.setVisibility(8);
+            frameLayout.addView(sy7Var, j0f.d(rt7.E1, 120.0f, 49, 0.0f, 20.0f, 0.0f, 12.0f));
+        } else {
+            i2 = 8;
+            r12 = 1;
+            r13 = 0;
+        }
+        int i3 = lvb.G6;
+        TextView b2 = n8f.b(context, 20.0f, i3, r12, r13);
+        this.S1 = b2;
+        b2.setGravity(17);
+        this.O1.addView(b2, j0f.t(-1, -2, 17, 32, starGift == null ? 20 : 0, 32, 0));
+        ya6 ya6Var = new ya6(context, hvbVar);
+        this.T1 = ya6Var;
+        ya6Var.setTextSize(r12, 15.0f);
+        ya6Var.setGravity(17);
+        jwb.X(ya6Var, i3, hvbVar);
+        jwb.G(ya6Var, lvb.J6, hvbVar);
+        this.O1.addView(ya6Var, j0f.t(-1, -2, 17, 32, 8, 32, 0));
+        rqb rqbVar = new rqb(context, hvbVar);
+        this.U1 = rqbVar;
+        float f2 = f + 14.0f;
+        this.O1.addView(rqbVar, j0f.s(-1, -2, 7, f2, 18.0f, f2, 0.0f));
+        ya6 ya6Var2 = new ya6(context, hvbVar);
+        this.V1 = ya6Var2;
+        ya6Var2.setTextSize(r12, 15.0f);
+        ya6Var2.setGravity(17);
+        jwb.X(ya6Var2, i3, hvbVar);
+        ya6Var2.setVisibility(i2);
+        this.O1.addView(ya6Var2, j0f.t(-1, -2, 17, 32, 16, 32, 0));
+        TextView b3 = n8f.b(context, 14.0f, lvb.y6, false, r13);
+        this.W1 = b3;
+        b3.setGravity(17);
+        this.O1.addView(b3, j0f.t(-1, -2, 17, 32, 14, 32, 12));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        jwb.h(lvb.h5, hvbVar, frameLayout2);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        b61 b61Var = new b61(hvbVar, context, false);
+        this.X1 = b61Var;
+        b61Var.f();
+        b61Var.setBackground(lvb.b0(pl.M(24.0f), lvb.p1(0.07f, lvb.v0(i3, hvbVar))));
+        b61Var.setTextColorKey(i3);
+        b61Var.i(ag6.M0(2131752562, r13), false, r12);
+        b61Var.setOnClickListener(new View.OnClickListener(this) { // from class: ry7
+            public final /* synthetic */ ty7 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b22 = r12;
+                ty7 ty7Var = this.b;
+                switch (b22) {
+                    case 0:
+                        ty7Var.dismiss();
+                        break;
+                    case 1:
+                        if (!ty7Var.c2) {
+                            ty7Var.dismiss();
+                            break;
+                        }
+                        break;
+                    default:
+                        if (!ty7Var.c2 && !ty7Var.g2 && ty7Var.Z1 != null) {
+                            if (ty7Var.a2 == null) {
+                                ty7Var.V0();
+                                break;
+                            } else {
+                                ty7Var.g2 = true;
+                                ty7Var.Y1.setLoading(true);
+                                pl.f3(ty7Var.h2, 5000L);
+                                break;
+                            }
+                        }
+                        break;
+                }
+            }
+        });
+        linearLayout.addView(b61Var, j0f.m(1.0f, 0, 48, 0, 6, 0));
+        b61 b61Var2 = new b61(hvbVar, context, r12);
+        this.Y1 = b61Var2;
+        b61Var2.f();
+        b61Var2.i(ag6.M0(2131751774, r13), false, r12);
+        final byte b4 = 2;
+        b61Var2.setOnClickListener(new View.OnClickListener(this) { // from class: ry7
+            public final /* synthetic */ ty7 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b22 = b4;
+                ty7 ty7Var = this.b;
+                switch (b22) {
+                    case 0:
+                        ty7Var.dismiss();
+                        break;
+                    case 1:
+                        if (!ty7Var.c2) {
+                            ty7Var.dismiss();
+                            break;
+                        }
+                        break;
+                    default:
+                        if (!ty7Var.c2 && !ty7Var.g2 && ty7Var.Z1 != null) {
+                            if (ty7Var.a2 == null) {
+                                ty7Var.V0();
+                                break;
+                            } else {
+                                ty7Var.g2 = true;
+                                ty7Var.Y1.setLoading(true);
+                                pl.f3(ty7Var.h2, 5000L);
+                                break;
+                            }
+                        }
+                        break;
+                }
+            }
+        });
+        linearLayout.addView(b61Var2, j0f.m(1.0f, 0, 48, 6, 0, 0));
+        float f3 = f + 16.0f;
+        frameLayout2.addView(linearLayout, j0f.d(-1, 48.0f, rt7.D1, f3, 8.0f, f3, 16.0f));
+        this.b.addView(frameLayout2, j0f.e(-1, -2, 87));
+        FrameLayout frameLayout3 = new FrameLayout(context);
+        this.r2 = frameLayout3;
+        frameLayout3.setPadding(pl.M(6.0f) + this.s0, 0, pl.M(6.0f) + this.s0, 0);
+        this.b.addView(frameLayout3, j0f.d(-1, 200.0f, 87, 0.0f, 0.0f, 0.0f, 72.0f));
+        td9 td9Var = this.j1;
+        td9Var.setPadding(td9Var.getPaddingLeft(), this.j1.getPaddingTop(), this.j1.getPaddingRight(), pl.M(72.0f) + this.j1.getPaddingBottom());
     }
 
-    @Override // as7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        lfc lfcVar;
-        if (i == es7.E0) {
-            j0();
-            return;
-        }
-        if (i == es7.s3) {
-            if (this.e == null) {
-                this.n = uyb.b(this.currentAccount).c();
-            }
-            qfc qfcVar = this.a;
-            if (qfcVar == null || (lfcVar = qfcVar.g3) == null) {
-                return;
-            }
-            lfcVar.O(true);
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x006b, code lost:
-    
-        return true;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean e0() {
-        if ((this.e != null) != this.d || !TextUtils.equals(this.h, this.n)) {
+    public static boolean T0(Context context, int i, hvb hvbVar, long j, int i2) {
+        if (c.D(i).A() >= j) {
             return true;
         }
-        if (this.e != null && this.d) {
-            if (this.f == null) {
-                return true;
-            }
-            int i = 0;
-            loop0: while (true) {
-                ArrayList[] arrayListArr = this.e;
-                if (i >= arrayListArr.length) {
-                    break;
-                }
-                if (arrayListArr[i].size() != this.f[i].size()) {
-                    return true;
-                }
-                for (int i2 = 0; i2 < this.f[i].size(); i2++) {
-                    sy7 sy7Var = (sy7) this.e[i].get(i2);
-                    sy7 sy7Var2 = (sy7) this.f[i].get(i2);
-                    if (sy7Var.a != sy7Var2.a || sy7Var.b != sy7Var2.b) {
-                        break loop0;
-                    }
-                }
-                i++;
-            }
-        }
+        String a0 = ag6.a0(null, null, i2, c.r(j, false));
+        HashMap hashMap = pz7.a;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hvbVar, context);
+        String M0 = ag6.M0(2131742657, null);
+        qd qdVar = alertDialog$Builder.a;
+        qdVar.S = M0;
+        qdVar.U = a0;
+        alertDialog$Builder.g(ag6.M0(2131742655, null), null);
+        alertDialog$Builder.j(ag6.M0(2131742503, null), new kf(context, i, hvbVar, (byte) 11));
+        alertDialog$Builder.o();
         return false;
     }
 
-    public final /* synthetic */ void g0(View view, String str) {
-        uyb b = uyb.b(this.currentAccount);
-        this.n = str;
-        ((qqb) view).w(b.d(str, false), true);
-        a0(true);
+    public final void U0() {
+        if (this.c2 || this.e2) {
+            return;
+        }
+        if (this.i2 <= 0 || ConnectionsManager.getInstance(this.a).getCurrentTime() < this.i2) {
+            W0();
+            return;
+        }
+        dismiss();
+        cl6 cl6Var = this.j2;
+        if (cl6Var != null) {
+            cl6Var.run();
+        }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final mc9 getListViewForSimpleGlass() {
-        return this.a;
-    }
+    public final void V0() {
+        if (this.c2 || this.Z1 == null) {
+            return;
+        }
+        if (this.i2 > 0 && ConnectionsManager.getInstance(this.a).getCurrentTime() >= this.i2) {
+            U0();
+            return;
+        }
+        jz7 jz7Var = this.s2;
+        b61 b61Var = this.Y1;
+        final byte b = 1;
+        if (jz7Var != null && !this.t2) {
+            this.c2 = true;
+            b61Var.setLoading(true);
+            final byte b2 = 2;
+            this.s2.a(new fkc(this) { // from class: qy7
+                public final /* synthetic */ ty7 b;
 
-    public final void h0(TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (tL_error != null) {
-            this.b.b(false);
-            c41.e0(tL_error);
-        } else {
-            if (tLObject instanceof TLRPC.TL_boolFalse) {
-                if (getParentActivity() != null) {
-                    this.b.b(false);
-                    zzb.x(null, 2131743517, c41.b0(this), null);
-                    return;
+                {
+                    this.b = this;
                 }
-                return;
-            }
-            if (this.isFinished || this.finishing) {
-                return;
-            }
-            finishFragment();
-        }
-    }
 
-    public final void i0() {
-        if (this.b.y.f) {
-            return;
-        }
-        if (!e0()) {
-            finishFragment();
-            return;
-        }
-        this.b.b(true);
-        TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
-        TL_account.updateBusinessWorkHours updatebusinessworkhours = new TL_account.updateBusinessWorkHours();
-        ArrayList[] arrayListArr = this.f;
-        ArrayList arrayList = new ArrayList();
-        if (arrayListArr != null) {
-            for (int i = 0; i < arrayListArr.length; i++) {
-                if (arrayListArr[i] != null) {
-                    for (int i2 = 0; i2 < arrayListArr[i].size(); i2++) {
-                        sy7 sy7Var = (sy7) arrayListArr[i].get(i2);
-                        TL_account.TL_businessWeeklyOpen tL_businessWeeklyOpen = new TL_account.TL_businessWeeklyOpen();
-                        int i3 = i * 1440;
-                        tL_businessWeeklyOpen.start_minute = sy7Var.a + i3;
-                        tL_businessWeeklyOpen.end_minute = i3 + sy7Var.b;
-                        arrayList.add(tL_businessWeeklyOpen);
+                @Override // fkc
+                public final void a(Object obj) {
+                    byte b3 = b2;
+                    ty7 ty7Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            String str = (String) obj;
+                            if (str == null) {
+                                ty7Var.d2 = true;
+                                break;
+                            } else {
+                                ty7Var.c2 = false;
+                                ty7Var.Y1.setLoading(false);
+                                if (ty7Var.p2 != null && !c.N(str)) {
+                                    ty7Var.p2.a(str);
+                                    break;
+                                }
+                            }
+                            break;
+                        case 1:
+                            Boolean bool = (Boolean) obj;
+                            if (ty7Var.d2) {
+                                if (!bool.booleanValue()) {
+                                    ty7Var.d2 = false;
+                                    ty7Var.c2 = false;
+                                    ty7Var.Y1.setLoading(false);
+                                    if (!ty7Var.Z1.m) {
+                                        fkc fkcVar = ty7Var.p2;
+                                        if (fkcVar != null) {
+                                            fkcVar.a("WALLET_SEND_FAILED");
+                                            break;
+                                        }
+                                    } else {
+                                        ty7Var.e2 = true;
+                                        ty7Var.dismiss();
+                                        fkc fkcVar2 = ty7Var.p2;
+                                        if (fkcVar2 != null) {
+                                            fkcVar2.a("WALLET_SEND_UNCERTAIN");
+                                            break;
+                                        }
+                                    }
+                                } else {
+                                    if (!ty7Var.e2) {
+                                        ty7Var.e2 = true;
+                                        ty7Var.d2 = false;
+                                        ty7Var.c2 = false;
+                                        ty7Var.dismiss();
+                                        Runnable runnable = ty7Var.m2;
+                                        if (runnable != null) {
+                                            runnable.run();
+                                        }
+                                    }
+                                    if (!ty7Var.f2) {
+                                        ty7Var.f2 = true;
+                                        na5 na5Var = ty7Var.o2;
+                                        if (na5Var != null) {
+                                            na5Var.run();
+                                        }
+                                    }
+                                }
+                            }
+                            fkc fkcVar3 = ty7Var.n2;
+                            if (fkcVar3 != null) {
+                                fkcVar3.a(bool);
+                                break;
+                            }
+                            break;
+                        default:
+                            t65 t65Var = (t65) obj;
+                            ty7Var.c2 = false;
+                            ty7Var.Y1.setLoading(false);
+                            if (t65Var != null && !ty7Var.e2 && !ty7Var.I) {
+                                ty7Var.Z1 = t65Var;
+                                ty7Var.t2 = true;
+                                ty7Var.V0();
+                                ty7Var.t2 = false;
+                                break;
+                            }
+                            break;
                     }
                 }
-            }
-        }
-        if (this.d && !arrayList.isEmpty()) {
-            TL_account.TL_businessWorkHours tL_businessWorkHours = new TL_account.TL_businessWorkHours();
-            tL_businessWorkHours.timezone_id = this.n;
-            tL_businessWorkHours.weekly_open.addAll(arrayList);
-            updatebusinessworkhours.flags |= 1;
-            updatebusinessworkhours.business_work_hours = tL_businessWorkHours;
-            if (Y1 != null) {
-                Y1.flags2 |= 1;
-                Y1.business_work_hours = tL_businessWorkHours;
-            }
-        } else if (Y1 != null) {
-            Y1.flags2 &= -2;
-            Y1.business_work_hours = null;
-        }
-        getConnectionsManager().sendRequest(updatebusinessworkhours, new h55(this, (byte) 16));
-        getMessagesStorage().m2(Y1, false);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    public final void j0() {
-        lfc lfcVar;
-        if (this.c) {
+            });
             return;
         }
-        TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
-        if (Y1 == null) {
-            getMessagesController().o3(getClassGuid(), getUserConfig().f(), true);
+        t65 t65Var = this.Z1.f;
+        c cVar = this.R1;
+        long j = (t65Var == null || !cVar.O()) ? this.Z1.b + this.b2 : this.Z1.f.b;
+        final byte b3 = 0;
+        if (cVar.A() >= j) {
+            this.c2 = true;
+            b61Var.setLoading(true);
+            cVar.s0(this.Z1, new fkc(this) { // from class: qy7
+                public final /* synthetic */ ty7 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // fkc
+                public final void a(Object obj) {
+                    byte b32 = b3;
+                    ty7 ty7Var = this.b;
+                    switch (b32) {
+                        case 0:
+                            String str = (String) obj;
+                            if (str == null) {
+                                ty7Var.d2 = true;
+                                break;
+                            } else {
+                                ty7Var.c2 = false;
+                                ty7Var.Y1.setLoading(false);
+                                if (ty7Var.p2 != null && !c.N(str)) {
+                                    ty7Var.p2.a(str);
+                                    break;
+                                }
+                            }
+                            break;
+                        case 1:
+                            Boolean bool = (Boolean) obj;
+                            if (ty7Var.d2) {
+                                if (!bool.booleanValue()) {
+                                    ty7Var.d2 = false;
+                                    ty7Var.c2 = false;
+                                    ty7Var.Y1.setLoading(false);
+                                    if (!ty7Var.Z1.m) {
+                                        fkc fkcVar = ty7Var.p2;
+                                        if (fkcVar != null) {
+                                            fkcVar.a("WALLET_SEND_FAILED");
+                                            break;
+                                        }
+                                    } else {
+                                        ty7Var.e2 = true;
+                                        ty7Var.dismiss();
+                                        fkc fkcVar2 = ty7Var.p2;
+                                        if (fkcVar2 != null) {
+                                            fkcVar2.a("WALLET_SEND_UNCERTAIN");
+                                            break;
+                                        }
+                                    }
+                                } else {
+                                    if (!ty7Var.e2) {
+                                        ty7Var.e2 = true;
+                                        ty7Var.d2 = false;
+                                        ty7Var.c2 = false;
+                                        ty7Var.dismiss();
+                                        Runnable runnable = ty7Var.m2;
+                                        if (runnable != null) {
+                                            runnable.run();
+                                        }
+                                    }
+                                    if (!ty7Var.f2) {
+                                        ty7Var.f2 = true;
+                                        na5 na5Var = ty7Var.o2;
+                                        if (na5Var != null) {
+                                            na5Var.run();
+                                        }
+                                    }
+                                }
+                            }
+                            fkc fkcVar3 = ty7Var.n2;
+                            if (fkcVar3 != null) {
+                                fkcVar3.a(bool);
+                                break;
+                            }
+                            break;
+                        default:
+                            t65 t65Var2 = (t65) obj;
+                            ty7Var.c2 = false;
+                            ty7Var.Y1.setLoading(false);
+                            if (t65Var2 != null && !ty7Var.e2 && !ty7Var.I) {
+                                ty7Var.Z1 = t65Var2;
+                                ty7Var.t2 = true;
+                                ty7Var.V0();
+                                ty7Var.t2 = false;
+                                break;
+                            }
+                            break;
+                    }
+                }
+            }, new fkc(this) { // from class: qy7
+                public final /* synthetic */ ty7 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // fkc
+                public final void a(Object obj) {
+                    byte b32 = b;
+                    ty7 ty7Var = this.b;
+                    switch (b32) {
+                        case 0:
+                            String str = (String) obj;
+                            if (str == null) {
+                                ty7Var.d2 = true;
+                                break;
+                            } else {
+                                ty7Var.c2 = false;
+                                ty7Var.Y1.setLoading(false);
+                                if (ty7Var.p2 != null && !c.N(str)) {
+                                    ty7Var.p2.a(str);
+                                    break;
+                                }
+                            }
+                            break;
+                        case 1:
+                            Boolean bool = (Boolean) obj;
+                            if (ty7Var.d2) {
+                                if (!bool.booleanValue()) {
+                                    ty7Var.d2 = false;
+                                    ty7Var.c2 = false;
+                                    ty7Var.Y1.setLoading(false);
+                                    if (!ty7Var.Z1.m) {
+                                        fkc fkcVar = ty7Var.p2;
+                                        if (fkcVar != null) {
+                                            fkcVar.a("WALLET_SEND_FAILED");
+                                            break;
+                                        }
+                                    } else {
+                                        ty7Var.e2 = true;
+                                        ty7Var.dismiss();
+                                        fkc fkcVar2 = ty7Var.p2;
+                                        if (fkcVar2 != null) {
+                                            fkcVar2.a("WALLET_SEND_UNCERTAIN");
+                                            break;
+                                        }
+                                    }
+                                } else {
+                                    if (!ty7Var.e2) {
+                                        ty7Var.e2 = true;
+                                        ty7Var.d2 = false;
+                                        ty7Var.c2 = false;
+                                        ty7Var.dismiss();
+                                        Runnable runnable = ty7Var.m2;
+                                        if (runnable != null) {
+                                            runnable.run();
+                                        }
+                                    }
+                                    if (!ty7Var.f2) {
+                                        ty7Var.f2 = true;
+                                        na5 na5Var = ty7Var.o2;
+                                        if (na5Var != null) {
+                                            na5Var.run();
+                                        }
+                                    }
+                                }
+                            }
+                            fkc fkcVar3 = ty7Var.n2;
+                            if (fkcVar3 != null) {
+                                fkcVar3.a(bool);
+                                break;
+                            }
+                            break;
+                        default:
+                            t65 t65Var2 = (t65) obj;
+                            ty7Var.c2 = false;
+                            ty7Var.Y1.setLoading(false);
+                            if (t65Var2 != null && !ty7Var.e2 && !ty7Var.I) {
+                                ty7Var.Z1 = t65Var2;
+                                ty7Var.t2 = true;
+                                ty7Var.V0();
+                                ty7Var.t2 = false;
+                                break;
+                            }
+                            break;
+                    }
+                }
+            }, new py7(this, (byte) 1));
             return;
         }
-        TL_account.TL_businessWorkHours tL_businessWorkHours = Y1.business_work_hours;
-        boolean z = tL_businessWorkHours != null;
-        this.d = z;
-        if (!z) {
-            String c = uyb.b(this.currentAccount).c();
-            this.n = c;
-            this.h = c;
-            this.e = null;
-            this.f = new ArrayList[7];
-            int i = 0;
-            while (true) {
-                ArrayList[] arrayListArr = this.f;
-                if (i >= arrayListArr.length) {
-                    break;
-                }
-                arrayListArr[i] = new ArrayList();
-                if (i >= 0 && i < 5) {
-                    this.f[i].add(new sy7(0, 1439));
-                }
-                i++;
+        Context context = getContext();
+        int i = this.a;
+        hvb hvbVar = this.H0;
+        String a0 = ag6.a0(null, null, this.l2, c.r(j, false));
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hvbVar, context);
+        String M0 = ag6.M0(2131742657, null);
+        qd qdVar = alertDialog$Builder.a;
+        qdVar.S = M0;
+        qdVar.U = a0;
+        alertDialog$Builder.g(ag6.M0(2131742655, null), null);
+        alertDialog$Builder.j(ag6.M0(2131742503, null), new kf(context, i, hvbVar, (byte) 11));
+        alertDialog$Builder.o();
+    }
+
+    public final void W0() {
+        py7 py7Var = this.k2;
+        pl.r(py7Var);
+        int i = this.i2;
+        if (i <= 0) {
+            return;
+        }
+        pl.f3(py7Var, Math.max(0L, (i - ConnectionsManager.getInstance(this.a).getCurrentTime()) * 1000));
+    }
+
+    public final void X0(Runnable runnable, fkc fkcVar, fkc fkcVar2) {
+        this.m2 = runnable;
+        this.n2 = fkcVar;
+        this.p2 = fkcVar2;
+    }
+
+    public final void Y0(String str) {
+        this.Y1.i(str, false, true);
+    }
+
+    public final void Z0(t65 t65Var) {
+        this.Z1 = t65Var;
+        Runnable runnable = this.a2;
+        if (runnable != null) {
+            runnable.run();
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(" ");
+        int M = pl.M(140.0f);
+        TextView textView = this.W1;
+        spannableStringBuilder.setSpan(new jf6(M, textView), 0, spannableStringBuilder.length(), 33);
+        textView.setText(spannableStringBuilder);
+        textView.setVisibility(0);
+        this.b2 = 0L;
+        this.a2 = this.R1.k(t65Var, new ix4((Object) this, (byte) 24));
+    }
+
+    public final void a1(CharSequence charSequence) {
+        ya6 ya6Var = this.V1;
+        ya6Var.setText(charSequence);
+        ya6Var.setVisibility(TextUtils.isEmpty(charSequence) ? 8 : 0);
+    }
+
+    public final void b1(CharSequence charSequence, String str) {
+        this.S1.setText(str);
+        setTitle(str);
+        ya6 ya6Var = this.T1;
+        ya6Var.setText(charSequence);
+        ya6Var.setVisibility(TextUtils.isEmpty(charSequence) ? 8 : 0);
+    }
+
+    @Override // ly0, android.app.Dialog, android.content.DialogInterface, yg0
+    public final void dismiss() {
+        if (this.d2 && !this.e2) {
+            this.e2 = true;
+            this.d2 = false;
+            Runnable runnable = this.m2;
+            if (runnable != null) {
+                runnable.run();
             }
-        } else {
-            String str = tL_businessWorkHours.timezone_id;
-            this.n = str;
-            this.h = str;
-            this.e = c0(tL_businessWorkHours.weekly_open);
-            this.f = c0(Y1.business_work_hours.weekly_open);
         }
-        qfc qfcVar = this.a;
-        if (qfcVar != null && (lfcVar = qfcVar.g3) != null) {
-            lfcVar.O(true);
+        this.g2 = false;
+        pl.r(this.h2);
+        pl.r(this.k2);
+        Runnable runnable2 = this.a2;
+        if (runnable2 != null) {
+            runnable2.run();
+            this.a2 = null;
         }
-        a0(false);
-        this.c = true;
+        super.dismiss();
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        uyb.b(this.currentAccount).g();
-        this.n = uyb.b(this.currentAccount).c();
-        getNotificationCenter().b(this, es7.E0);
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, es7.E0);
-        super.onFragmentDestroy();
-        i0();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    @Override // ly0, yg0
+    public final c41 j() {
+        return new c41(this.r2, this.H0);
     }
 }

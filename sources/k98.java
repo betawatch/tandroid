@@ -1,33 +1,22 @@
 // default package
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class k98 implements NativeLifecycleLock.NativeRunnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PeerConnection b;
-    public final /* synthetic */ boolean c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class k98 extends c4 {
+    public static final Parcelable.Creator<k98> CREATOR = new shd(13);
+    public int a;
+    public String b;
 
-    public /* synthetic */ k98(PeerConnection peerConnection, boolean z, byte b) {
-        this.a = b;
-        this.b = peerConnection;
-        this.c = z;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                peerConnection.lambda$setAudioRecording$11(z);
-                break;
-            default:
-                peerConnection.lambda$setAudioPlayout$10(z);
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        int i2 = this.a;
+        q6f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        q6f.l(parcel, 3, this.b);
+        q6f.s(parcel, r);
     }
 }

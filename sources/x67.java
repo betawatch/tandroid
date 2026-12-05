@@ -1,9 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public interface x67 {
-    boolean C(e67 e67Var);
+import android.graphics.RectF;
+import android.view.View;
 
-    void f(e67 e67Var, boolean z);
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public interface x67 {
+    boolean a();
+
+    void b(wsa wsaVar, s7 s7Var);
+
+    boolean c(s7 s7Var, RectF rectF);
+
+    boolean d();
+
+    boolean e(s7 s7Var);
+
+    boolean g();
+
+    int getButtonsGlassBackgroundColor();
+
+    zl0 getButtonsGlassColorProvider();
+
+    int getMenuAnchorTint();
+
+    int getMenuDimAlpha();
+
+    int getMenuExtraBelow();
+
+    zl0 getMenuGlassColorProvider();
+
+    View getMenuHostView();
+
+    int getMenuMaxHeight();
+
+    hvb getMenuResourcesProvider();
+
+    int getMenuRise();
+
+    View getMenuView();
+
+    wsa getOpenMenuOverlay();
+
+    boolean h();
+
+    boolean i();
+
+    boolean j(s7 s7Var);
+
+    hm0 k(wsa wsaVar);
+
+    boolean l();
+
+    void setMenuGlassFrostedProgress(float f);
 }

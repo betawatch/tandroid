@@ -11,7 +11,7 @@ import android.util.Property;
 import android.view.View;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class a6 extends ChangeBounds {
     public final /* synthetic */ byte a;
@@ -26,8 +26,8 @@ public final class a6 extends ChangeBounds {
             case 0:
                 super.captureEndValues(transitionValues);
                 View view = transitionValues.view;
-                if (view instanceof ura) {
-                    transitionValues.values.put("text_size", Float.valueOf(((ura) view).getTextPaint().getTextSize()));
+                if (view instanceof gta) {
+                    transitionValues.values.put("text_size", Float.valueOf(((gta) view).getTextPaint().getTextSize()));
                     break;
                 }
                 break;
@@ -55,8 +55,8 @@ public final class a6 extends ChangeBounds {
             case 0:
                 super.captureStartValues(transitionValues);
                 View view = transitionValues.view;
-                if (view instanceof ura) {
-                    transitionValues.values.put("text_size", Float.valueOf(((ura) view).getTextPaint().getTextSize()));
+                if (view instanceof gta) {
+                    transitionValues.values.put("text_size", Float.valueOf(((gta) view).getTextPaint().getTextSize()));
                     break;
                 }
                 break;
@@ -84,7 +84,7 @@ public final class a6 extends ChangeBounds {
         final byte b2 = 1;
         switch (this.a) {
             case 0:
-                if (transitionValues != null && (transitionValues.view instanceof ura)) {
+                if (transitionValues != null && (transitionValues.view instanceof gta)) {
                     AnimatorSet animatorSet = new AnimatorSet();
                     if (transitionValues2 != null) {
                         Animator createAnimator = super.createAnimator(viewGroup, transitionValues, transitionValues2);

@@ -1,13 +1,10 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.os.SystemClock;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class gy1 implements Runnable {
+public final class gy1 implements hoc, pj {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ChatActivityEnterView b;
 
@@ -16,88 +13,32 @@ public final class gy1 implements Runnable {
         this.b = chatActivityEnterView;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        long j;
-        long j2;
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 0:
-                gy1 gy1Var = chatActivityEnterView.g4;
-                if ((chatActivityEnterView.J0() && chatActivityEnterView.z()) || e.hasSheets(chatActivityEnterView.E3) || chatActivityEnterView.N2 || chatActivityEnterView.F0 == null || !chatActivityEnterView.Z3 || chatActivityEnterView.o3 || pl.D || pl.E) {
-                    return;
-                }
-                a02 a02Var = chatActivityEnterView.O3;
-                if (a02Var != null) {
-                    a02Var.W0();
-                }
-                chatActivityEnterView.F0.requestFocus();
-                pl.G3(chatActivityEnterView.F0);
-                pl.r(gy1Var);
-                pl.f3(gy1Var, 100L);
-                return;
+    @Override // pj
+    public final void y(int i, int i2, boolean z) {
+        switch (this.a) {
             case 1:
-                tp3 tp3Var = chatActivityEnterView.A6;
-                if (tp3Var == null || !tp3Var.d) {
-                    j = 0;
-                } else {
-                    long j3 = tp3Var.e;
-                    if (j3 == 0) {
-                        j2 = 0;
-                    } else {
-                        j2 = j3 + tp3Var.a + (tp3Var.C ? 180L : 0L);
-                    }
-                    j = j2 - SystemClock.uptimeMillis();
-                }
-                if (j > 0) {
-                    pl.f3(this, j + 16);
-                    return;
-                }
-                chatActivityEnterView.E6 = null;
-                chatActivityEnterView.C6 = false;
-                chatActivityEnterView.D6 = true;
-                chatActivityEnterView.F6 = SystemClock.uptimeMillis();
-                tp3 tp3Var2 = chatActivityEnterView.A6;
-                if (tp3Var2 != null) {
-                    tp3Var2.c();
-                }
-                try {
-                    chatActivityEnterView.D1();
-                    return;
-                } finally {
-                    chatActivityEnterView.D6 = false;
-                    pl.f3(new ix1(chatActivityEnterView, (byte) 26), 450L);
-                }
+                this.b.E1(z, i, 0, 0L, true);
+                break;
             case 2:
-                ey1 ey1Var = chatActivityEnterView.K0;
-                if (chatActivityEnterView.N2 || chatActivityEnterView.u3 || chatActivityEnterView.F0 == null || ey1Var == null) {
-                    return;
+                ChatActivityEnterView chatActivityEnterView = this.b;
+                boolean E1 = chatActivityEnterView.E1(z, i, i2, 0L, true);
+                eb7 eb7Var = chatActivityEnterView.M0;
+                if (eb7Var != null) {
+                    eb7Var.f(!E1);
+                    chatActivityEnterView.M0 = null;
+                    break;
                 }
-                dp3 dp3Var = chatActivityEnterView.j1;
-                if (dp3Var == null || !dp3Var.s()) {
-                    if (chatActivityEnterView.F0.length() == 0) {
-                        return;
-                    }
-                    if (ey1Var.getVisibility() == 0 && ey1Var.getAlpha() >= 0.99f && chatActivityEnterView.p2.getVisibility() == 0 && chatActivityEnterView.g3 == null) {
-                        chatActivityEnterView.j1(ey1Var);
-                        return;
-                    }
-                }
-                int i = chatActivityEnterView.Z6 + 1;
-                chatActivityEnterView.Z6 = i;
-                if (i < 40) {
-                    pl.f3(this, 50L);
-                    return;
-                }
-                return;
+                break;
             default:
-                AnimatorSet animatorSet = chatActivityEnterView.W0;
-                if (animatorSet == null || animatorSet.isRunning()) {
-                    return;
+                ChatActivityEnterView chatActivityEnterView2 = this.b;
+                boolean E12 = chatActivityEnterView2.E1(z, i, i2, 0L, true);
+                eb7 eb7Var2 = chatActivityEnterView2.M0;
+                if (eb7Var2 != null) {
+                    eb7Var2.f(!E12);
+                    chatActivityEnterView2.M0 = null;
+                    break;
                 }
-                chatActivityEnterView.W0.start();
-                return;
+                break;
         }
     }
 }

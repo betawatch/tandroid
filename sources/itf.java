@@ -1,47 +1,72 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class itf extends c4 {
-    public static final Parcelable.Creator<itf> CREATOR = new dgd((byte) 6);
-    public final int a;
-    public final boolean b;
-    public final boolean c;
+public final class itf implements ptf {
+    public final fqf a;
+    public final ztf b;
 
-    public itf(int i, boolean z, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = z2;
+    public itf(ztf ztfVar, krf krfVar, fqf fqfVar) {
+        this.b = ztfVar;
+        this.a = fqfVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // ptf
+    public final void a(Object obj) {
+        this.b.getClass();
+        ytf ytfVar = ((rrf) obj).zzc;
+        if (ytfVar.d) {
+            ytfVar.d = false;
         }
-        if (!(obj instanceof itf)) {
-            return false;
+        obj.getClass();
+        throw new ClassCastException();
+    }
+
+    @Override // ptf
+    public final boolean b(rrf rrfVar, rrf rrfVar2) {
+        this.b.getClass();
+        return rrfVar.zzc.equals(rrfVar2.zzc);
+    }
+
+    @Override // ptf
+    public final void c(Object obj, Object obj2) {
+        qtf.o(this.b, obj, obj2);
+    }
+
+    @Override // ptf
+    public final int d(rrf rrfVar) {
+        this.b.getClass();
+        ytf ytfVar = rrfVar.zzc;
+        int i = ytfVar.c;
+        if (i != -1) {
+            return i;
         }
-        itf itfVar = (itf) obj;
-        return this.a == itfVar.a && this.b == itfVar.b && this.c == itfVar.c;
+        ytfVar.c = 0;
+        return 0;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Boolean.valueOf(this.b), Boolean.valueOf(this.c)});
+    @Override // ptf
+    public final int e(rrf rrfVar) {
+        this.b.getClass();
+        rrfVar.zzc.getClass();
+        return 506991;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        v4f.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        v4f.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        v4f.s(parcel, r);
+    @Override // ptf
+    public final boolean f(Object obj) {
+        zt2.t(obj);
+        throw null;
+    }
+
+    @Override // ptf
+    public final void g(Object obj, wyd wydVar) {
+        zt2.t(obj);
+        throw null;
+    }
+
+    @Override // ptf
+    public final rrf zzc() {
+        fqf fqfVar = this.a;
+        return fqfVar instanceof rrf ? (rrf) ((rrf) fqfVar).h(4, null) : ((qrf) ((rrf) fqfVar).h(5, null)).b();
     }
 }

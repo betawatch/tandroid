@@ -10,9 +10,9 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.ThemeActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ag implements nd, lv2 {
+public final /* synthetic */ class ag implements nd, kv2 {
     public final /* synthetic */ byte a = 3;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ Object c;
@@ -20,18 +20,18 @@ public final /* synthetic */ class ag implements nd, lv2 {
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
 
-    public /* synthetic */ ag(xp xpVar, ke6 ke6Var, hx6 hx6Var, IOException iOException, boolean z) {
+    public /* synthetic */ ag(xp xpVar, ue6 ue6Var, rx6 rx6Var, IOException iOException, boolean z) {
         this.c = xpVar;
-        this.d = ke6Var;
-        this.e = hx6Var;
+        this.d = ue6Var;
+        this.e = rx6Var;
         this.f = iOException;
         this.b = z;
     }
 
-    @Override // lv2
+    @Override // kv2
     public final void accept(Object obj) {
         xp xpVar = (xp) this.c;
-        ((x37) obj).w(xpVar.b, (t37) xpVar.c, (ke6) this.d, (hx6) this.e, (IOException) this.f, this.b);
+        ((h47) obj).w(xpVar.b, (d47) xpVar.c, (ue6) this.d, (rx6) this.e, (IOException) this.f, this.b);
     }
 
     @Override // nd
@@ -45,21 +45,21 @@ public final /* synthetic */ class ag implements nd, lv2 {
         Object obj4 = this.c;
         switch (b) {
             case 0:
-                fv7 fv7Var = (fv7) obj4;
-                fv7 fv7Var2 = (fv7) obj3;
-                fv7 fv7Var3 = (fv7) obj2;
+                pw7 pw7Var = (pw7) obj4;
+                pw7 pw7Var2 = (pw7) obj3;
+                pw7 pw7Var3 = (pw7) obj2;
                 kf kfVar = (kf) obj;
                 if (z) {
-                    rj.d(fv7Var, fv7Var2, fv7Var3);
+                    rj.d(pw7Var, pw7Var2, pw7Var3);
                 }
-                int value = fv7Var3.getValue();
-                int value2 = fv7Var2.getValue();
-                int value3 = fv7Var.getValue();
-                b68 b68Var = (b68) kfVar.c;
+                int value = pw7Var3.getValue();
+                int value2 = pw7Var2.getValue();
+                int value3 = pw7Var.getValue();
+                k78 k78Var = (k78) kfVar.c;
                 int i3 = kfVar.b;
                 EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) kfVar.d;
                 if (i3 == 8) {
-                    int[] iArr = b68Var.y;
+                    int[] iArr = k78Var.y;
                     iArr[0] = value;
                     iArr[1] = value2 + 1;
                     iArr[2] = value3;
@@ -67,10 +67,10 @@ public final /* synthetic */ class ag implements nd, lv2 {
                 editTextBoldCursor.setText(String.format(Locale.US, "%02d.%02d.%d", Integer.valueOf(value3), Integer.valueOf(value2 + 1), Integer.valueOf(value)));
                 break;
             case 1:
-                mv1 mv1Var = (mv1) obj4;
+                lv1 lv1Var = (lv1) obj4;
                 TL_account.contentSettings contentsettings = (TL_account.contentSettings) obj;
-                cw1 cw1Var = mv1Var.a;
-                y0 y0Var = new y0(mv1Var, (md2) obj3, (byte) 26);
+                bw1 bw1Var = lv1Var.a;
+                y0 y0Var = new y0(lv1Var, (ld2) obj3, (byte) 26);
                 if (!((boolean[]) obj2)[0]) {
                     y0Var.a(Boolean.FALSE);
                     break;
@@ -78,43 +78,43 @@ public final /* synthetic */ class ag implements nd, lv2 {
                     y0Var.a(Boolean.TRUE);
                     break;
                 } else {
-                    Activity parentActivity = cw1Var.getParentActivity();
-                    i2 = ((e) cw1Var).currentAccount;
-                    ThemeActivity.H0(i2, cw1Var.getResourceProvider(), new y0(mv1Var, y0Var, (byte) 27), parentActivity);
+                    Activity parentActivity = bw1Var.getParentActivity();
+                    i2 = ((e) bw1Var).currentAccount;
+                    ThemeActivity.H0(i2, bw1Var.getResourceProvider(), new y0(lv1Var, y0Var, (byte) 27), parentActivity);
                     break;
                 }
             default:
-                cw1 cw1Var2 = (cw1) obj;
+                bw1 bw1Var2 = (bw1) obj;
                 TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                px1 px1Var = new px1(cw1Var2, (u87) obj3, (dda) obj4, (TL_keyboard.KeyboardButtonProto) obj2, twoStepVerificationActivity, this.b);
+                ox1 ox1Var = new ox1(bw1Var2, (e97) obj3, (kea) obj4, (TL_keyboard.KeyboardButtonProto) obj2, twoStepVerificationActivity, this.b);
                 twoStepVerificationActivity.a0 = (byte) 0;
-                twoStepVerificationActivity.c0 = px1Var;
-                cw1Var2.presentFragment(twoStepVerificationActivity);
+                twoStepVerificationActivity.c0 = ox1Var;
+                bw1Var2.presentFragment(twoStepVerificationActivity);
                 break;
         }
     }
 
-    public /* synthetic */ ag(mv1 mv1Var, md2 md2Var, boolean[] zArr, boolean z, TL_account.contentSettings contentsettings) {
-        this.c = mv1Var;
-        this.d = md2Var;
+    public /* synthetic */ ag(lv1 lv1Var, ld2 ld2Var, boolean[] zArr, boolean z, TL_account.contentSettings contentsettings) {
+        this.c = lv1Var;
+        this.d = ld2Var;
         this.e = zArr;
         this.b = z;
         this.f = contentsettings;
     }
 
-    public /* synthetic */ ag(dda ddaVar, boolean z, u87 u87Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto, cw1 cw1Var) {
-        this.c = ddaVar;
+    public /* synthetic */ ag(kea keaVar, boolean z, e97 e97Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto, bw1 bw1Var) {
+        this.c = keaVar;
         this.b = z;
-        this.d = u87Var;
+        this.d = e97Var;
         this.e = keyboardButtonProto;
-        this.f = cw1Var;
+        this.f = bw1Var;
     }
 
-    public /* synthetic */ ag(boolean z, fv7 fv7Var, fv7 fv7Var2, fv7 fv7Var3, kf kfVar) {
+    public /* synthetic */ ag(boolean z, pw7 pw7Var, pw7 pw7Var2, pw7 pw7Var3, kf kfVar) {
         this.b = z;
-        this.c = fv7Var;
-        this.d = fv7Var2;
-        this.e = fv7Var3;
+        this.c = pw7Var;
+        this.d = pw7Var2;
+        this.e = pw7Var3;
         this.f = kfVar;
     }
 }

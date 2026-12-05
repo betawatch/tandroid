@@ -1,38 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public enum a2c extends q2c {
+public enum a2c extends f4c {
     public a2c() {
-        super("DoctypePublicIdentifier_doubleQuoted", 56);
+        super("Data", 0);
     }
 
-    @Override // q2c
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        qzb qzbVar = a0cVar.m;
-        char d = kl1Var.d();
-        if (d == 0) {
-            a0cVar.m(this);
-            qzbVar.f.append((char) 65533);
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x002f, code lost:
+    
+        r6 = jl1.c(r3, r8.h, r0, r4 - r0);
+     */
+    @Override // f4c
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        char c;
+        char i = jl1Var.i();
+        if (i == 0) {
+            p1cVar.m(this);
+            p1cVar.f(jl1Var.d());
             return;
         }
-        if (d == '\"') {
-            a0cVar.c = q2c.w0;
+        if (i == '&') {
+            p1cVar.a(f4c.b);
             return;
         }
-        l0c l0cVar = q2c.a;
-        if (d == '>') {
-            a0cVar.m(this);
-            a0cVar.j();
-            a0cVar.c = l0cVar;
-        } else {
-            if (d != 65535) {
-                qzbVar.f.append(d);
-                return;
+        if (i == '<') {
+            p1cVar.a(f4c.h);
+            return;
+        }
+        if (i == 65535) {
+            p1cVar.g(new h1c());
+            return;
+        }
+        jl1Var.b();
+        int i2 = jl1Var.e;
+        int i3 = jl1Var.c;
+        char[] cArr = jl1Var.a;
+        while (true) {
+            int i4 = jl1Var.e;
+            if (i4 >= i3 || (c = cArr[i4]) == '&' || c == '<' || c == 0) {
+                break;
+            } else {
+                jl1Var.e = i4 + 1;
             }
-            a0cVar.l(this);
-            a0cVar.j();
-            a0cVar.c = l0cVar;
         }
+        String str = "";
+        p1cVar.h(str);
     }
 }

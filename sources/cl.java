@@ -6,7 +6,7 @@ import android.text.style.ClickableSpan;
 import android.view.View;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class cl extends ClickableSpan {
     public final /* synthetic */ byte a;
@@ -32,7 +32,7 @@ public final class cl extends ClickableSpan {
                 l11.u(a.b, (String) this.c);
                 break;
             case 1:
-                ((tm5) this.b).a((qx) this.c, (nrb) this.d);
+                ((an5) this.b).a((qx) this.c, (atb) this.d);
                 break;
             default:
                 qd qdVar = ((qd[]) this.b)[0];
@@ -48,7 +48,7 @@ public final class cl extends ClickableSpan {
     public final void updateDrawState(TextPaint textPaint) {
         switch (this.a) {
             case 0:
-                textPaint.setColor(wtb.v0(wtb.Xc, (stb) this.d));
+                textPaint.setColor(lvb.v0(lvb.Xc, (hvb) this.d));
                 textPaint.setUnderlineText(false);
                 break;
             case 1:

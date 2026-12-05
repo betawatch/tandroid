@@ -2,22 +2,40 @@
 
 import android.app.Dialog;
 import android.content.DialogInterface;
+import android.widget.ImageView;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class ph3 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ sh3 a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class ph3 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public ph3(sh3 sh3Var) {
-        this.a = sh3Var;
+    public /* synthetic */ ph3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        sh3 sh3Var = this.a;
-        Dialog dialog = sh3Var.w0;
-        if (dialog != null) {
-            sh3Var.onCancel(dialog);
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                rh3 rh3Var = (rh3) obj;
+                Dialog dialog = rh3Var.w0;
+                if (dialog != null) {
+                    rh3Var.onDismiss(dialog);
+                    break;
+                }
+                break;
+            default:
+                ImageView imageView = ((PhotoViewer) obj).E3;
+                if (imageView != null) {
+                    imageView.animate().alpha(0.0f).withEndAction(new s58(this, (byte) 20)).setDuration(150L).start();
+                    break;
+                }
+                break;
         }
     }
 }

@@ -1,47 +1,25 @@
 // default package
 
-import java.util.concurrent.CancellationException;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class dz5 extends CancellationException {
-    public final transient cz5 a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class dz5 extends yt5 {
+    public static final Pattern e = Pattern.compile("(\\${2})([\\s\\S]+?)\\1");
 
-    public dz5(String str, Throwable th, cz5 cz5Var) {
-        super(str);
-        this.a = cz5Var;
-        if (th != null) {
-            initCause(th);
+    @Override // yt5
+    public final jn6 b() {
+        String a = a(e);
+        if (a == null) {
+            return null;
         }
+        ez5 ez5Var = new ez5();
+        ez5Var.g = zt2.m(2, 2, a);
+        return ez5Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof dz5)) {
-            return false;
-        }
-        dz5 dz5Var = (dz5) obj;
-        return qv5.a(dz5Var.getMessage(), getMessage()) && qv5.a(dz5Var.a, this.a) && qv5.a(dz5Var.getCause(), getCause());
-    }
-
-    @Override // java.lang.Throwable
-    public final Throwable fillInStackTrace() {
-        setStackTrace(new StackTraceElement[0]);
-        return this;
-    }
-
-    public final int hashCode() {
-        String message = getMessage();
-        message.getClass();
-        int hashCode = (this.a.hashCode() + (message.hashCode() * 31)) * 31;
-        Throwable cause = getCause();
-        return hashCode + (cause != null ? cause.hashCode() : 0);
-    }
-
-    @Override // java.lang.Throwable
-    public final String toString() {
-        return super.toString() + "; job=" + this.a;
+    @Override // yt5
+    public final char c() {
+        return '$';
     }
 }

@@ -1,29 +1,62 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.os.Bundle;
+import android.text.TextPaint;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class mo4 implements su3 {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ m53 b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class mo4 extends FrameLayout {
+    public n5a a;
+    public float b;
+    public float c;
+    public float d;
+    public fo e;
+    public String f;
+    public TextPaint h;
+    public int n;
 
-    public mo4(m53 m53Var, ArrayList arrayList) {
-        this.b = m53Var;
-        this.a = arrayList;
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
     }
 
-    @Override // su3
-    public final void a(nva nvaVar, boolean z, float f, float f2) {
-        ArrayList arrayList = nvaVar.k;
-        int indexOf = arrayList.indexOf(this);
-        if (indexOf >= 0) {
-            arrayList.set(indexOf, null);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        TextPaint textPaint = this.h;
+        textPaint.setColor(lvb.w0(null, lvb.G6, false));
+        canvas.drawText(this.f, pl.M(24.0f), pl.M(24.0f), textPaint);
+        textPaint.setColor(lvb.w0(null, lvb.I6, false));
+        String format = String.format(Locale.ROOT, "%.2f", Float.valueOf(this.d));
+        canvas.drawText(format, (getMeasuredWidth() - pl.M(8.0f)) - textPaint.measureText(format), this.a.getY() + pl.M(23.0f), textPaint);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.a.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        int size = View.MeasureSpec.getSize(i);
+        if (this.n != size) {
+            n5a n5aVar = this.a;
+            float floatValue = ((Float) this.e.get(null)).floatValue();
+            float f = this.b;
+            n5aVar.setProgress((floatValue - f) / (this.c - f));
+            this.n = size;
         }
-        ArrayList arrayList2 = this.a;
-        arrayList2.add(nvaVar);
-        if (arrayList2.size() == 2) {
-            this.b.b();
-        }
+    }
+
+    @Override // android.view.View
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        return super.performAccessibilityAction(i, bundle) || this.a.getSeekBarAccessibilityDelegate().g(this, i, bundle);
     }
 }

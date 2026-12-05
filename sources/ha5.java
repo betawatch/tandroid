@@ -1,31 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class ha5 extends lp {
-    public final /* synthetic */ fd5 c;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-    public ha5(fd5 fd5Var) {
-        this.c = fd5Var;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ha5 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
+
+    public /* synthetic */ ha5(ag6 ag6Var, boolean z, int i) {
+        this.a = (byte) 1;
+        this.d = ag6Var;
+        this.b = z;
+        this.c = i;
     }
 
-    @Override // lp
-    public final int i(int i) {
-        ad5 ad5Var;
-        int i2;
-        int i3;
-        int i4 = fd5.q5 ? 6 : 2;
-        if (fd5.r5 || i < (i2 = (ad5Var = this.c.E1).H) || i >= (i3 = ad5Var.I)) {
-            return i4;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                pl.e3(new qt1(obj, (Object) tLObject, this.c, this.b, (byte) 5));
+                break;
+            case 1:
+                ag6 ag6Var = (ag6) obj;
+                if (tLObject instanceof Vector) {
+                    pl.e3(new qt1((Object) ag6Var, tLObject, this.b, this.c, (byte) 7));
+                    break;
+                }
+                break;
+            default:
+                ((VoIPService) obj).lambda$startGroupCall$32(this.c, this.b, tLObject, tL_error);
+                break;
         }
-        int i5 = i3 - i2;
-        int i6 = (i != i3 - 1 || (!fd5.q5 && i5 % 2 == 0)) ? 1 : 2;
-        if (!fd5.q5) {
-            return i6;
-        }
-        if (i5 == 1) {
-            return 6;
-        }
-        return i5 == 2 ? 3 : 2;
+    }
+
+    public /* synthetic */ ha5(nt7 nt7Var, int i, boolean z, byte b) {
+        this.a = b;
+        this.d = nt7Var;
+        this.c = i;
+        this.b = z;
     }
 }

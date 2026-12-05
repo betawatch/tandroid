@@ -1,177 +1,159 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class vc6 extends Drawable {
-    public static final float[][] h = {new float[]{7.0f, 9.5f, 10.25f}, new float[]{12.0f, 17.0f, 10.25f}, new float[]{7.0f, 13.0f, 13.75f}, new float[]{15.5f, 17.0f, 13.75f}};
-    public final Paint a;
-    public final Paint b;
-    public final RectF c;
-    public float d;
-    public boolean e;
-    public ValueAnimator f;
-    public int g;
+public final class vc6 extends l5a {
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ View e;
 
-    public vc6(boolean z) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        this.c = new RectF();
-        this.g = es7.d4;
-        this.e = z;
-        this.d = z ? 1.0f : 0.0f;
-        paint.setColor(-1);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint2.setStyle(style);
-        paint2.setStrokeCap(cap);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public /* synthetic */ vc6(View view, byte b) {
+        this.d = b;
+        this.e = view;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.e == z) {
-            if (this.f != null) {
-                return;
-            }
-            if (this.d == (z ? 1.0f : 0.0f)) {
-                return;
-            }
-        }
-        this.e = z;
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.f = null;
-        }
-        if (!z2) {
-            this.d = z ? 1.0f : 0.0f;
-            invalidateSelf();
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f);
-        this.f = ofFloat;
-        ofFloat.setDuration(z ? 420L : 340L);
-        this.f.setInterpolator(k63.h);
-        this.f.addUpdateListener(new yh4(this, (byte) 22));
-        this.f.start();
+    @Override // l5a
+    public final boolean a() {
+        return i() > 0;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:19:0x00c4  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x00c6  */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        float f;
-        Paint paint;
-        Rect bounds = getBounds();
-        float min = Math.min(bounds.width(), bounds.height()) / 24.0f;
-        float M = pl.M(1.33f);
-        Paint paint2 = this.a;
-        paint2.setStrokeWidth(M);
-        paint2.setAlpha(this.g);
-        Paint paint3 = this.b;
-        paint3.setStrokeWidth(1.5f * M);
-        Canvas canvas3 = canvas;
-        int saveLayerAlpha = canvas3.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, es7.d4);
-        float f2 = 12.0f * min;
-        canvas3.translate(bounds.centerX() - f2, bounds.centerY() - f2);
-        boolean z = this.e;
-        float f3 = this.d;
-        if (!z) {
-            f3 = 1.0f - f3;
+    @Override // l5a
+    public final boolean b() {
+        return i() < h();
+    }
+
+    @Override // l5a
+    public final void c(boolean z) {
+        int i;
+        int max;
+        switch (this.d) {
+            case 0:
+                i = 5;
+                break;
+            default:
+                i = 1;
+                break;
         }
-        float sin = 1.0f - ((((float) Math.sin(f3 * 3.141592653589793d)) * 0.1f) * ((f3 >= 1.0f || f3 <= 0.0f) ? 0.0f : 1.0f));
-        canvas3.save();
-        canvas3.scale(sin, sin, f2, f2);
-        float f4 = 3.5f * min;
-        RectF rectF = this.c;
-        rectF.set(f4, 5.5f * min, 20.5f * min, 18.5f * min);
-        canvas3.drawRoundRect(rectF, f4, f4, paint2);
-        int i = 0;
-        while (i < 4) {
-            float[] fArr = h[i];
-            if (this.e) {
-                float f5 = this.d;
-                if (f5 < 1.0f) {
-                    f = Math.max(0.0f, Math.min(1.0f, (f5 - (i * 0.12f)) / 0.5f));
-                    if (f > 0.0f) {
-                        paint = paint2;
-                    } else {
-                        float f6 = fArr[0];
-                        float z2 = en4.z(fArr[1], f6, f, f6);
-                        float f7 = fArr[2] * min;
-                        paint = paint2;
-                        canvas3.drawLine(f6 * min, f7, z2 * min, f7, paint);
+        if (z) {
+            i *= -1;
+        }
+        int min = Math.min(h(), Math.max(0, i() + i));
+        switch (this.d) {
+            case 0:
+                n5a n5aVar = ((xc6) this.e).h;
+                float f = min / 100.0f;
+                n5aVar.y.n(true, f);
+                n5aVar.setProgress(f);
+                break;
+            case 1:
+                if (((qj8) this.e).s.f8 > 0 && (max = Math.max(0, Math.min(((qj8) this.e).s.f8 - 1, min))) != ((qj8) this.e).s.e8) {
+                    qj8 qj8Var = (qj8) this.e;
+                    qj8Var.r = qj8Var.s.e8;
+                    ((qj8) this.e).s.e8 = max;
+                    ((qj8) this.e).s.O();
+                    ((qj8) this.e).invalidate();
+                    int i2 = ((qj8) this.e).s.e8;
+                    qj8 qj8Var2 = (qj8) this.e;
+                    if (i2 != qj8Var2.r) {
+                        qj8Var2.s.x1(1);
+                        break;
                     }
-                    i++;
-                    canvas3 = canvas;
-                    paint2 = paint;
                 }
-            }
-            f = 1.0f;
-            if (f > 0.0f) {
-            }
-            i++;
-            canvas3 = canvas;
-            paint2 = paint;
+                break;
+            default:
+                ((eua) this.e).setOption(min);
+                break;
         }
-        Paint paint4 = paint2;
-        canvas.restore();
-        float f8 = 1.0f - this.d;
-        if (f8 > 0.0f) {
-            float f9 = min * 3.75f;
-            float x = a10.x(min, 16.5f, f8, f9);
-            float f10 = M * 0.8f;
-            canvas.drawLine(f9 + f10, f9 - f10, x + f10, x - f10, paint3);
-            canvas.drawLine(f9, f9, x, x, paint4);
-            canvas2 = canvas;
-        } else {
-            canvas2 = canvas;
+    }
+
+    @Override // l5a
+    public final CharSequence d() {
+        switch (this.d) {
+            case 1:
+                StringBuilder sb = new StringBuilder(ag6.M0(2131754730, "AccDescrVideoQuality"));
+                if (((qj8) this.e).s.f8 > 0) {
+                    sb.append(", ");
+                    sb.append(((qj8) this.e).s.e8 + 1);
+                    sb.append(" / ");
+                    sb.append(((qj8) this.e).s.f8);
+                }
+                sb.append(", ");
+                sb.append(((qj8) this.e).h);
+                sb.append(" – ");
+                sb.append(((qj8) this.e).n);
+                return sb.toString();
+            case 2:
+                eua euaVar = (eua) this.e;
+                int i = euaVar.J;
+                String[] strArr = euaVar.G;
+                if (i < strArr.length) {
+                    return strArr[i];
+                }
+                return null;
+            default:
+                return super.d();
         }
-        canvas2.restoreToCount(saveLayerAlpha);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return pl.M(24.0f);
+    @Override // l5a
+    public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.d) {
+            case 0:
+                super.e(view, accessibilityNodeInfo);
+                accessibilityNodeInfo.setEnabled(true);
+                break;
+            default:
+                super.e(view, accessibilityNodeInfo);
+                break;
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return pl.M(24.0f);
+    public final int h() {
+        switch (this.d) {
+            case 0:
+                return 100;
+            case 1:
+                return Math.max(0, ((qj8) this.e).s.f8 - 1);
+            default:
+                return ((eua) this.e).G.length - 1;
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
+    public final int i() {
+        switch (this.d) {
+            case 0:
+                return rc6.c();
+            case 1:
+                return ((qj8) this.e).s.e8;
+            default:
+                return ((eua) this.e).J;
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.g = i;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        invalidateSelf();
+    @Override // android.view.View.AccessibilityDelegate
+    public final void onPopulateAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
+        switch (this.d) {
+            case 0:
+                super.onPopulateAccessibilityEvent(view, accessibilityEvent);
+                StringBuilder sb = new StringBuilder(ag6.M0(2131748611, null));
+                sb.append(", ");
+                int c = rc6.c();
+                if (c <= 0) {
+                    sb.append(ag6.M0(2131748619, null));
+                } else if (c >= 100) {
+                    sb.append(ag6.M0(2131748618, null));
+                } else {
+                    sb.append(ag6.a0(null, null, 2131754844, Integer.valueOf(Math.round(c))));
+                }
+                accessibilityEvent.setContentDescription(sb);
+                ((xc6) this.e).setContentDescription(sb);
+                break;
+            default:
+                super.onPopulateAccessibilityEvent(view, accessibilityEvent);
+                break;
+        }
     }
 }

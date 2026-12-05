@@ -1,34 +1,75 @@
 // default package
 
-import android.text.style.URLSpan;
 import android.view.View;
+import java.io.Serializable;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ip1 implements ric {
+public final /* synthetic */ class ip1 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ bw1 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ String f;
+    public final /* synthetic */ Serializable h;
+    public final /* synthetic */ TLRPC.InputPeer n;
+    public final /* synthetic */ int[] r;
+    public final /* synthetic */ boolean s;
+    public final /* synthetic */ hp1 w;
+    public final /* synthetic */ Object x;
 
-    public /* synthetic */ ip1(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ ip1(bw1 bw1Var, int i, ArrayList arrayList, String[] strArr, String str, String str2, TLRPC.InputPeer inputPeer, int[] iArr, CharSequence charSequence, boolean z, hp1 hp1Var) {
+        this.a = (byte) 2;
+        this.b = bw1Var;
+        this.c = i;
+        this.d = arrayList;
+        this.h = strArr;
+        this.e = str;
+        this.f = str2;
+        this.n = inputPeer;
+        this.r = iArr;
+        this.x = charSequence;
+        this.s = z;
+        this.w = hp1Var;
     }
 
-    @Override // ric
-    public final Object a(Object obj) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
+        Object obj = this.x;
+        Object obj2 = this.h;
         switch (b) {
             case 0:
-                cw1 cw1Var = (cw1) obj3;
-                View view = (View) obj2;
-                cw1Var.m6((URLSpan) obj, false, cw1Var.v5, view instanceof md2 ? (md2) view : null);
-                return Boolean.TRUE;
+                this.b.u8(this.c, this.d, this.e, this.f, (String) obj2, this.n, this.r, (TL_iv.RichMessage) obj, this.s, this.w);
+                break;
+            case 1:
+                this.b.v8(this.c, this.d, this.e, this.f, (String) obj2, this.n, this.r, (CharSequence) obj, this.s, this.w);
+                break;
             default:
-                return im8.d((View) obj, (String) obj3, (String) obj2, null, null);
+                boolean z = this.s;
+                hp1 hp1Var = this.w;
+                this.b.w8(this.c, this.d, (String[]) obj2, this.e, this.f, this.n, this.r, (CharSequence) obj, z, hp1Var);
+                break;
         }
+    }
+
+    public /* synthetic */ ip1(bw1 bw1Var, int i, ArrayList arrayList, String str, String str2, String str3, TLRPC.InputPeer inputPeer, int[] iArr, Object obj, boolean z, hp1 hp1Var, byte b) {
+        this.a = b;
+        this.b = bw1Var;
+        this.c = i;
+        this.d = arrayList;
+        this.e = str;
+        this.f = str2;
+        this.h = str3;
+        this.n = inputPeer;
+        this.r = iArr;
+        this.x = obj;
+        this.s = z;
+        this.w = hp1Var;
     }
 }

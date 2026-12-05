@@ -1,50 +1,27 @@
 // default package
 
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-import android.view.WindowInsetsController;
-import android.view.inputmethod.InputMethodManager;
-import java.util.concurrent.atomic.AtomicBoolean;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class uta implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bua b;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class uta extends yc9 {
-    public View c;
-
-    @Override // yc9
-    public final void o() {
-        View view = this.c;
-        WindowInsetsController windowInsetsController = view != null ? view.getWindowInsetsController() : null;
-        if (windowInsetsController == null) {
-            super.o();
-            return;
-        }
-        final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
-        WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListener = new WindowInsetsController.OnControllableInsetsChangedListener() { // from class: tta
-            @Override // android.view.WindowInsetsController.OnControllableInsetsChangedListener
-            public final void onControllableInsetsChanged(WindowInsetsController windowInsetsController2, int i) {
-                atomicBoolean.set((i & 8) != 0);
-            }
-        };
-        windowInsetsController.addOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
-        if (!atomicBoolean.get() && view != null) {
-            ((InputMethodManager) view.getContext().getSystemService("input_method")).hideSoftInputFromWindow(view.getWindowToken(), 0);
-        }
-        windowInsetsController.removeOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
-        windowInsetsController.hide(WindowInsets.Type.ime());
+    public /* synthetic */ uta(bua buaVar, byte b) {
+        this.a = b;
+        this.b = buaVar;
     }
 
-    @Override // yc9
-    public final void q() {
-        View view = this.c;
-        if (view != null && Build.VERSION.SDK_INT < 33) {
-            ((InputMethodManager) view.getContext().getSystemService("input_method")).isActive();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        bua buaVar = this.b;
+        switch (b) {
+            case 0:
+                buaVar.F();
+                break;
+            default:
+                buaVar.X();
+                break;
         }
-        WindowInsetsController windowInsetsController = view != null ? view.getWindowInsetsController() : null;
-        if (windowInsetsController != null) {
-            windowInsetsController.show(WindowInsets.Type.ime());
-        }
-        super.q();
     }
 }

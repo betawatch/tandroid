@@ -1,36 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class nbb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qbb b;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-    public /* synthetic */ nbb(qbb qbbVar, byte b) {
-        this.a = b;
-        this.b = qbbVar;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class nbb extends fla {
+    public final /* synthetic */ zbb Q2;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nbb(zbb zbbVar, Context context, String str, String str2, hvb hvbVar) {
+        super(context, null, str, false, str2, false, hvbVar);
+        this.Q2 = zbbVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qbb qbbVar = this.b;
-        switch (b) {
-            case 0:
-                qbbVar.u = false;
-                qbbVar.w = true;
-                es7.f(qbbVar.c).k(es7.A5, qbbVar, Boolean.FALSE);
-                break;
-            case 1:
-                qbbVar.z = false;
-                break;
-            case 2:
-                qbbVar.k.clear();
-                qbbVar.d(true);
-                break;
-            default:
-                es7.f(qbbVar.c).k(es7.A5, qbbVar);
-                break;
+    @Override // fla, ly0
+    public final void E() {
+        super.E();
+        e eVar = this.Q2.B1;
+        if (eVar instanceof bw1) {
+            pl.X2(eVar.getParentActivity(), eVar.getClassGuid());
+            if (((bw1) eVar).a0.getVisibility() == 0) {
+                eVar.getFragmentView().requestLayout();
+            }
+        }
+    }
+
+    @Override // fla
+    public final void G0(lm6 lm6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            pl.f3(new a69(this, lm6Var, i, (byte) 19), 100L);
         }
     }
 }

@@ -1,23 +1,88 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class v7f extends c4 {
-    public static final Parcelable.Creator<v7f> CREATOR = new kbf((byte) 3);
-    public final int a;
+public final class v7f implements u9f {
+    public final nqe a;
+    public final jcf b;
+    public final uxe c;
 
-    public v7f(int i) {
-        this.a = i;
+    public v7f(jcf jcfVar, uxe uxeVar, nqe nqeVar) {
+        this.b = jcfVar;
+        uxeVar.getClass();
+        this.c = uxeVar;
+        this.a = nqeVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        v4f.s(parcel, r);
+    @Override // u9f
+    public final boolean a(Object obj) {
+        this.c.getClass();
+        zt2.t(obj);
+        throw null;
+    }
+
+    @Override // u9f
+    public final void b(Object obj) {
+        this.b.getClass();
+        ((l0f) obj).zzb.e = false;
+        this.c.getClass();
+        zt2.t(obj);
+        throw null;
+    }
+
+    @Override // u9f
+    public final void c(Object obj, hpe hpeVar) {
+        this.c.getClass();
+        zt2.t(obj);
+        throw null;
+    }
+
+    @Override // u9f
+    public final void d(Object obj, byte[] bArr, int i, int i2, tnd tndVar) {
+        l0f l0fVar = (l0f) obj;
+        if (l0fVar.zzb == ncf.f) {
+            l0fVar.zzb = ncf.b();
+        }
+        obj.getClass();
+        throw new ClassCastException();
+    }
+
+    @Override // u9f
+    public final void e(l0f l0fVar, l0f l0fVar2) {
+        caf.h(this.b, l0fVar, l0fVar2);
+    }
+
+    @Override // u9f
+    public final boolean f(l0f l0fVar, l0f l0fVar2) {
+        this.b.getClass();
+        return l0fVar.zzb.equals(l0fVar2.zzb);
+    }
+
+    @Override // u9f
+    public final int g(l0f l0fVar) {
+        this.b.getClass();
+        return l0fVar.zzb.hashCode();
+    }
+
+    @Override // u9f
+    public final Object zza() {
+        return ((h0f) ((l0f) this.a).d(5)).e();
+    }
+
+    @Override // u9f
+    public final int zzb(Object obj) {
+        this.b.getClass();
+        ncf ncfVar = ((l0f) obj).zzb;
+        int i = ncfVar.d;
+        if (i != -1) {
+            return i;
+        }
+        int i2 = 0;
+        for (int i3 = 0; i3 < ncfVar.a; i3++) {
+            int i4 = ncfVar.b[i3] >>> 3;
+            i2 += jwe.i(3, (pve) ncfVar.c[i3]) + jwe.s(2, i4) + (jwe.t(8) << 1);
+        }
+        ncfVar.d = i2;
+        return i2;
     }
 }

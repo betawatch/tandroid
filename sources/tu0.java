@@ -5,18 +5,18 @@ import android.text.TextUtils;
 import android.text.TextWatcher;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class tu0 implements TextWatcher {
     public boolean a;
     public final /* synthetic */ EditTextBoldCursor b;
     public final /* synthetic */ int c;
-    public final /* synthetic */ iz7 d;
+    public final /* synthetic */ q08 d;
 
-    public tu0(EditTextBoldCursor editTextBoldCursor, int i, iz7 iz7Var) {
+    public tu0(EditTextBoldCursor editTextBoldCursor, int i, q08 q08Var) {
         this.b = editTextBoldCursor;
         this.c = i;
-        this.d = iz7Var;
+        this.d = q08Var;
     }
 
     @Override // android.text.TextWatcher

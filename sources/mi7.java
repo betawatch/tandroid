@@ -1,68 +1,85 @@
 // default package
 
-import org.telegram.messenger.Utilities;
+import java.util.ArrayList;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class mi7 implements Runnable {
-    public final /* synthetic */ int E;
-    public final /* synthetic */ boolean F;
-    public final /* synthetic */ boolean G;
-    public final /* synthetic */ pj7 a;
-    public final /* synthetic */ myb b;
-    public final /* synthetic */ nyb c;
-    public final /* synthetic */ long d;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ak7 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ ArrayList d;
     public final /* synthetic */ long e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ int h;
-    public final /* synthetic */ int n;
-    public final /* synthetic */ int r;
-    public final /* synthetic */ int s;
-    public final /* synthetic */ int w;
-    public final /* synthetic */ int x;
-    public final /* synthetic */ long y;
 
-    public /* synthetic */ mi7(pj7 pj7Var, myb mybVar, nyb nybVar, long j, long j2, int i, int i2, int i3, int i4, int i5, int i6, int i7, long j3, int i8, boolean z, boolean z2) {
-        this.a = pj7Var;
-        this.b = mybVar;
-        this.c = nybVar;
-        this.d = j;
-        this.e = j2;
-        this.f = i;
-        this.h = i2;
-        this.n = i3;
-        this.r = i4;
-        this.s = i5;
-        this.w = i6;
-        this.x = i7;
-        this.y = j3;
-        this.E = i8;
-        this.F = z;
-        this.G = z2;
+    public /* synthetic */ mi7(ak7 ak7Var, ArrayList arrayList, int i, long j) {
+        this.a = (byte) 2;
+        this.b = ak7Var;
+        this.d = arrayList;
+        this.c = i;
+        this.e = j;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        pj7 pj7Var = this.a;
-        myb mybVar = this.b;
-        nyb nybVar = this.c;
-        long j = this.d;
-        long j2 = this.e;
-        int i = this.f;
-        int i2 = this.h;
-        int i3 = this.n;
-        int i4 = this.r;
-        int i5 = this.s;
-        int i6 = this.w;
-        int i7 = this.x;
-        long j3 = this.y;
-        int i8 = this.E;
-        boolean z = this.F;
-        boolean z2 = this.G;
-        nyb.a(mybVar);
-        myb d = nyb.d(nybVar, "MessagesStorage.getMessages");
-        ti7 f0 = pj7Var.f0(j, j2, i, i2, i3, i4, i5, i6, i7, j3, i8, z, z2, nybVar);
-        nyb.a(d);
-        Utilities.d.b(new hd7(nyb.d(nybVar, "MessagesStorage.getMessages: stageQueue.postRunnable"), f0, (byte) 20));
+        byte b = this.a;
+        long j = this.e;
+        int i = this.c;
+        ArrayList arrayList = this.d;
+        ak7 ak7Var = this.b;
+        switch (b) {
+            case 0:
+                ak7Var.getMessagesController().y4(i, j, arrayList);
+                return;
+            case 1:
+                ak7Var.getMessagesController().c(null, this.c, -1, this.d, this.e);
+                return;
+            default:
+                SQLiteDatabase sQLiteDatabase = ak7Var.b;
+                SQLitePreparedStatement sQLitePreparedStatement = null;
+                try {
+                    try {
+                        sQLiteDatabase.executeFast("DELETE FROM star_gifts2").stepThis().dispose();
+                        if (arrayList != null) {
+                            sQLitePreparedStatement = sQLiteDatabase.executeFast("REPLACE INTO star_gifts2 VALUES(?, ?, ?, ?, ?)");
+                            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                                TL_stars.StarGift starGift = (TL_stars.StarGift) arrayList.get(i2);
+                                sQLitePreparedStatement.requery();
+                                sQLitePreparedStatement.bindLong(1, starGift.id);
+                                NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(starGift.getObjectSize());
+                                starGift.serializeToStream(nativeByteBuffer);
+                                sQLitePreparedStatement.bindByteBuffer(2, nativeByteBuffer);
+                                sQLitePreparedStatement.bindLong(3, i);
+                                sQLitePreparedStatement.bindLong(4, j);
+                                sQLitePreparedStatement.bindInteger(5, i2);
+                                sQLitePreparedStatement.step();
+                                nativeByteBuffer.reuse();
+                            }
+                        }
+                        if (sQLitePreparedStatement == null) {
+                            return;
+                        }
+                    } catch (Exception e) {
+                        ef4.g(e, true);
+                        if (sQLitePreparedStatement == null) {
+                            return;
+                        }
+                    }
+                    sQLitePreparedStatement.dispose();
+                    return;
+                } finally {
+                }
+        }
+    }
+
+    public /* synthetic */ mi7(ak7 ak7Var, int i, ArrayList arrayList, long j, byte b) {
+        this.a = b;
+        this.b = ak7Var;
+        this.c = i;
+        this.d = arrayList;
+        this.e = j;
     }
 }

@@ -1,42 +1,12 @@
 // default package
 
-import java.util.WeakHashMap;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class pb6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rb6 b;
+public final class pb6 extends hi6 {
+    public final byte d;
 
-    public /* synthetic */ pb6(rb6 rb6Var, byte b) {
-        this.a = b;
-        this.b = rb6Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        rb6 rb6Var = this.b;
-        switch (b) {
-            case 0:
-                xt3 xt3Var = rb6Var.c;
-                if (xt3Var != null) {
-                    xt3Var.setListSelectionHidden(true);
-                    xt3Var.requestLayout();
-                    break;
-                }
-                break;
-            default:
-                xt3 xt3Var2 = rb6Var.c;
-                if (xt3Var2 != null) {
-                    WeakHashMap weakHashMap = knc.a;
-                    if (xt3Var2.isAttachedToWindow() && rb6Var.c.getCount() > rb6Var.c.getChildCount() && rb6Var.c.getChildCount() <= rb6Var.y) {
-                        rb6Var.P.setInputMethodMode(2);
-                        rb6Var.h();
-                        break;
-                    }
-                }
-                break;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public pb6(int i) {
+        this.d = i;
     }
 }

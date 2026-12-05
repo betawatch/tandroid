@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class tg0 extends vg0 {
     public final char[] e;
@@ -9,7 +9,7 @@ public final class tg0 extends vg0 {
         super(sg0Var, (Character) null);
         this.e = new char[512];
         char[] cArr = sg0Var.b;
-        v2f.f(cArr.length == 16);
+        q4f.f(cArr.length == 16);
         for (int i = 0; i < 256; i++) {
             char[] cArr2 = this.e;
             cArr2[i] = cArr[i >>> 4];
@@ -19,7 +19,7 @@ public final class tg0 extends vg0 {
 
     @Override // vg0
     public final void b(StringBuilder sb, byte[] bArr, int i) {
-        v2f.n(0, i, bArr.length);
+        q4f.n(0, i, bArr.length);
         for (int i2 = 0; i2 < i; i2++) {
             int i3 = bArr[i2] & 255;
             char[] cArr = this.e;

@@ -1,38 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public enum h2c extends q2c {
+public enum h2c extends f4c {
     public h2c() {
-        super("DoctypeSystemIdentifier_doubleQuoted", 62);
+        super("ScriptDataEscapedEndTagOpen", 25);
     }
 
-    @Override // q2c
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        qzb qzbVar = a0cVar.m;
-        char d = kl1Var.d();
-        if (d == 0) {
-            a0cVar.m(this);
-            qzbVar.g.append((char) 65533);
+    @Override // f4c
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        if (!jl1Var.o()) {
+            p1cVar.h("</");
+            p1cVar.c = f4c.L;
             return;
         }
-        if (d == '\"') {
-            a0cVar.c = q2c.C0;
-            return;
-        }
-        l0c l0cVar = q2c.a;
-        if (d == '>') {
-            a0cVar.m(this);
-            a0cVar.j();
-            a0cVar.c = l0cVar;
-        } else {
-            if (d != 65535) {
-                qzbVar.g.append(d);
-                return;
-            }
-            a0cVar.l(this);
-            a0cVar.j();
-            a0cVar.c = l0cVar;
-        }
+        p1cVar.d(false);
+        k1c k1cVar = p1cVar.i;
+        char i = jl1Var.i();
+        k1cVar.getClass();
+        k1cVar.y(String.valueOf(i));
+        p1cVar.h.append(jl1Var.i());
+        p1cVar.a(f4c.Q);
     }
 }

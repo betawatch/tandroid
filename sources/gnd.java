@@ -1,17 +1,26 @@
 // default package
 
-import android.os.Looper;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class gnd {
-    public static final ki6 c = new ki6("MediaRouterOPTListener", null);
-    public final ipd a;
-    public final le9 b;
+public abstract class gnd {
+    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
 
-    public gnd(ipd ipdVar) {
-        u2f.h(ipdVar);
-        this.a = ipdVar;
-        this.b = new le9(Looper.getMainLooper(), (byte) 3);
+    public static String a(int i, byte[] bArr) {
+        int length = bArr.length;
+        char[] cArr = new char[(length << 1) + (i > 0 ? length / i : 0)];
+        int i2 = 0;
+        for (int i3 = 0; i3 < length; i3++) {
+            if (i > 0 && i3 % i == 0 && i2 > 0) {
+                cArr[i2] = '-';
+                i2++;
+            }
+            int i4 = i2 + 1;
+            byte b = bArr[i3];
+            char[] cArr2 = a;
+            cArr[i2] = cArr2[(b & 240) >>> 4];
+            i2 += 2;
+            cArr[i4] = cArr2[b & 15];
+        }
+        return new String(cArr);
     }
 }

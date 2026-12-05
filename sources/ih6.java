@@ -1,114 +1,65 @@
 // default package
 
-import android.location.Location;
-import android.location.LocationListener;
-import android.location.LocationManager;
-import android.os.Bundle;
-import android.os.SystemClock;
-import org.telegram.messenger.a;
-import org.telegram.ui.ThemeActivity;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class ih6 implements LocationListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public abstract class ih6 extends nh0 {
+    public final Context x;
+    public final hvb y;
 
-    public /* synthetic */ ih6(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ih6(hvb hvbVar, Context context, boolean z, boolean z2) {
+        super(z, z2);
+        this.x = context;
+        this.y = hvbVar;
+        new vn4(context, null).setIsSingleCell(true);
     }
 
-    @Override // android.location.LocationListener
-    public final void onLocationChanged(Location location) {
-        switch (this.a) {
-            case 0:
-                kh6 kh6Var = (kh6) this.b;
-                if (location != null) {
-                    Location location2 = kh6Var.s;
-                    if (location2 != null && (this == kh6Var.h || this == kh6Var.n)) {
-                        if (!kh6Var.E && location.distanceTo(location2) > 20.0f) {
-                            kh6Var.m(location);
-                            kh6Var.w = SystemClock.elapsedRealtime() - 25000;
-                            break;
-                        }
-                    } else {
-                        kh6Var.m(location);
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                rp rpVar = (rp) this.b;
-                if (location != null && ((d1a) rpVar.e) != null) {
-                    if (e21.a) {
-                        ve4.b("found location " + location);
-                    }
-                    rpVar.f = location;
-                    if (location.getAccuracy() < 100.0f) {
-                        ((zca) rpVar.a).N(location);
-                        d1a d1aVar = (d1a) rpVar.e;
-                        if (d1aVar != null) {
-                            pl.r(d1aVar);
-                        }
-                        rpVar.c();
-                        break;
-                    }
-                }
-                break;
-            default:
-                ThemeActivity themeActivity = (ThemeActivity) this.b;
-                if (location != null) {
-                    themeActivity.M0 = false;
-                    LocationManager locationManager = (LocationManager) a.b.getSystemService("location");
-                    locationManager.removeUpdates(themeActivity.S0);
-                    locationManager.removeUpdates(themeActivity.T0);
-                    themeActivity.G0(location, false);
-                    break;
-                }
-                break;
+    @Override // sd9
+    public final boolean D(ue9 ue9Var) {
+        return true;
+    }
+
+    public final TLRPC.TL_messageMediaVenue H(int i) {
+        int i2;
+        ArrayList arrayList = this.f;
+        if (arrayList.isEmpty() || i - 1 < 0 || i2 >= arrayList.size()) {
+            return null;
+        }
+        return (TLRPC.TL_messageMediaVenue) arrayList.get(i2);
+    }
+
+    @Override // yd9
+    public final int b() {
+        ArrayList arrayList = this.f;
+        return arrayList.isEmpty() ? this.w ? 3 : 0 : arrayList.size() + 1;
+    }
+
+    @Override // yd9
+    public final int d(int i) {
+        return (i != 0 || this.f.isEmpty()) ? 0 : 1;
+    }
+
+    @Override // yd9
+    public final void t(ue9 ue9Var, int i) {
+        int i2 = ue9Var.f;
+        View view = ue9Var.a;
+        if (i2 == 0) {
+            TLRPC.TL_messageMediaVenue H = H(i);
+            ((kh6) view).a(H, H != null ? 2 : i, i != b() - 1, false);
+        } else if (i2 == 1) {
+            ((q95) view).setText(ag6.M0(2131748495, null));
         }
     }
 
-    @Override // android.location.LocationListener
-    public final void onProviderDisabled(String str) {
-        byte b = this.a;
-    }
-
-    @Override // android.location.LocationListener
-    public final void onProviderEnabled(String str) {
-        byte b = this.a;
-    }
-
-    @Override // android.location.LocationListener
-    public final void onStatusChanged(String str, int i, Bundle bundle) {
-        byte b = this.a;
-    }
-
-    private final void a(String str) {
-    }
-
-    private final void b(String str) {
-    }
-
-    private final void c(String str) {
-    }
-
-    private final void d(String str) {
-    }
-
-    private final void e(String str) {
-    }
-
-    private final void f(String str) {
-    }
-
-    private final void g(String str, int i, Bundle bundle) {
-    }
-
-    private final void h(String str, int i, Bundle bundle) {
-    }
-
-    private final void i(String str, int i, Bundle bundle) {
+    @Override // yd9
+    public final ue9 x(ViewGroup viewGroup, int i) {
+        hvb hvbVar = this.y;
+        Context context = this.x;
+        return new dd9(i == 0 ? new kh6(context, hvbVar) : new q95(context, hvbVar));
     }
 }

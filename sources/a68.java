@@ -1,50 +1,123 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
 import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class a68 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public ImageView c;
-    public boolean d;
+public final /* synthetic */ class a68 implements TextView.OnEditorActionListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k78 b;
 
-    public final void a(String str, boolean z) {
-        this.a.setText(str);
-        this.b.setText("");
-        this.d = z;
-        setWillNotDraw(!z);
+    public /* synthetic */ a68(k78 k78Var, byte b) {
+        this.a = b;
+        this.b = k78Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawLine(qf6.a0 ? 0.0f : pl.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qf6.a0 ? pl.M(20.0f) : 0), getMeasuredHeight() - 1, wtb.j0);
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        k78 k78Var = this.b;
+        switch (b) {
+            case 0:
+                if (i != 5) {
+                    if (i != 6) {
+                        break;
+                    } else {
+                        k78Var.M.callOnClick();
+                        break;
+                    }
+                } else {
+                    k78Var.Z[2].requestFocus();
+                    break;
+                }
+            case 1:
+                if (i != 5) {
+                    break;
+                } else {
+                    int intValue = ((Integer) textView.getTag()).intValue() + 1;
+                    EditTextBoldCursor[] editTextBoldCursorArr = k78Var.Z;
+                    if (intValue < editTextBoldCursorArr.length) {
+                        boolean isFocusable = editTextBoldCursorArr[intValue].isFocusable();
+                        EditTextBoldCursor[] editTextBoldCursorArr2 = k78Var.Z;
+                        if (!isFocusable) {
+                            editTextBoldCursorArr2[intValue].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
+                            textView.clearFocus();
+                            pl.v1(textView);
+                            break;
+                        } else {
+                            editTextBoldCursorArr2[intValue].requestFocus();
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 2:
+                if (i != 5) {
+                    break;
+                } else {
+                    int intValue2 = ((Integer) textView.getTag()).intValue() + 1;
+                    EditTextBoldCursor[] editTextBoldCursorArr3 = k78Var.b0;
+                    if (intValue2 < editTextBoldCursorArr3.length) {
+                        boolean isFocusable2 = editTextBoldCursorArr3[intValue2].isFocusable();
+                        EditTextBoldCursor[] editTextBoldCursorArr4 = k78Var.b0;
+                        if (!isFocusable2) {
+                            editTextBoldCursorArr4[intValue2].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
+                            textView.clearFocus();
+                            pl.v1(textView);
+                            break;
+                        } else {
+                            editTextBoldCursorArr4[intValue2].requestFocus();
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 3:
+                if (i != 6 && i != 5) {
+                    break;
+                } else {
+                    k78Var.M.callOnClick();
+                    break;
+                }
+            case 4:
+                if (i != 5) {
+                    break;
+                } else {
+                    int intValue3 = ((Integer) textView.getTag()).intValue() + 1;
+                    EditTextBoldCursor[] editTextBoldCursorArr5 = k78Var.Z;
+                    if (intValue3 < editTextBoldCursorArr5.length) {
+                        boolean isFocusable3 = editTextBoldCursorArr5[intValue3].isFocusable();
+                        EditTextBoldCursor[] editTextBoldCursorArr6 = k78Var.Z;
+                        if (!isFocusable3) {
+                            editTextBoldCursorArr6[intValue3].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
+                            textView.clearFocus();
+                            pl.v1(textView);
+                            break;
+                        } else {
+                            editTextBoldCursorArr6[intValue3].requestFocus();
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 5:
+                if (i != 5 && i != 6) {
+                    break;
+                } else {
+                    k78Var.M.callOnClick();
+                    break;
+                }
+            default:
+                if (i != 6 && i != 5) {
+                    break;
+                } else {
+                    k78Var.M.callOnClick();
+                    break;
+                }
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(64.0f) + (this.d ? 1 : 0), TLObject.FLAG_30));
-    }
-
-    public void setChecked(boolean z) {
-        this.c.setVisibility(z ? 0 : 4);
-    }
-
-    public void setNeedDivider(boolean z) {
-        this.d = z;
-        setWillNotDraw(!z);
-        invalidate();
-    }
-
-    public void setValue(CharSequence charSequence) {
-        this.b.setText(charSequence);
+        return true;
     }
 }

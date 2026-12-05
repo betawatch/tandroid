@@ -5,7 +5,7 @@ import j$.util.Objects;
 import java.util.Date;
 import java.util.TimeZone;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class DateTimeWithZone {
     private static final long MAX_ZONE_OFFSET_SECONDS = 64800;
@@ -21,18 +21,18 @@ public final class DateTimeWithZone {
 
     public static DateTimeWithZone create(long j, int i, String str) {
         if (j < 0) {
-            pf6.i("Time since epoch must be greater than or equal to zero");
+            zf6.i("Time since epoch must be greater than or equal to zero");
             return null;
         }
         if (Math.abs(i) > MAX_ZONE_OFFSET_SECONDS) {
-            pf6.i("Zone offset not in valid range: -18:00 to +18:00");
+            zf6.i("Zone offset not in valid range: -18:00 to +18:00");
             return null;
         }
         Objects.requireNonNull(str);
         if (!str.isEmpty()) {
             return new DateTimeWithZone(j, i, str);
         }
-        pf6.i("The time zone short name can not be null or empty");
+        zf6.i("The time zone short name can not be null or empty");
         return null;
     }
 
@@ -85,11 +85,11 @@ public final class DateTimeWithZone {
             Objects.requireNonNull(timeZone);
             return create(j, (int) (timeZone.getOffset(j) / 1000), timeZone.getDisplayName(false, 0));
         }
-        pf6.i("timeSinceEpochMillis must be greater than or equal to zero");
+        zf6.i("timeSinceEpochMillis must be greater than or equal to zero");
         return null;
     }
 
     public static DateTimeWithZone create(ZonedDateTime zonedDateTime) {
-        return fb3.a(zonedDateTime);
+        return eb3.a(zonedDateTime);
     }
 }

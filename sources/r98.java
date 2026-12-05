@@ -1,34 +1,43 @@
 // default package
 
-import org.webrtc.AudioTrack;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-import org.webrtc.VideoTrack;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class r98 implements NativeLifecycleLock.NativePointerCallable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ String c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class r98 extends t98 {
+    public int H;
+    public final /* synthetic */ pa8 I;
 
-    public /* synthetic */ r98(long j, String str, byte b) {
-        this.a = b;
-        this.b = j;
-        this.c = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r98(pa8 pa8Var, Context context, hvb hvbVar) {
+        super(context, hvbVar);
+        this.I = pa8Var;
+        this.H = 0;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        AudioTrack lambda$createAudioTrack$6;
-        VideoTrack lambda$createVideoTrack$3;
-        switch (this.a) {
-            case 0:
-                lambda$createAudioTrack$6 = PeerConnectionFactory.lambda$createAudioTrack$6(this.b, this.c, j);
-                return lambda$createAudioTrack$6;
-            default:
-                lambda$createVideoTrack$3 = PeerConnectionFactory.lambda$createVideoTrack$3(this.b, this.c, j);
-                return lambda$createVideoTrack$3;
+    @Override // t98
+    public final void a() {
+        pa8 pa8Var = this.I;
+        if (pa8Var.getParentActivity() != null) {
+            pl.m3(pa8Var.getParentActivity(), pa8Var.isLightStatusBar());
         }
+        int actionBarButtonColor = getActionBarButtonColor();
+        if (this.H != actionBarButtonColor) {
+            ImageView imageView = pa8Var.K;
+            if (imageView != null) {
+                this.H = actionBarButtonColor;
+                imageView.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            }
+            ImageView imageView2 = pa8Var.L;
+            if (imageView2 != null) {
+                this.H = actionBarButtonColor;
+                imageView2.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            }
+        }
+        pa8Var.K0();
+        pa8Var.D0();
     }
 }

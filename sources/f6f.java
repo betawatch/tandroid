@@ -1,88 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class f6f implements e8f {
-    public final xoe a;
-    public final uaf b;
-    public final dwe c;
+public final class f6f implements gx7 {
+    public static final f6f a = new f6f();
 
-    public f6f(uaf uafVar, dwe dweVar, xoe xoeVar) {
-        this.b = uafVar;
-        dweVar.getClass();
-        this.c = dweVar;
-        this.a = xoeVar;
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)), 5)));
     }
 
-    @Override // e8f
-    public final boolean a(Object obj) {
-        this.c.getClass();
-        zt2.u(obj);
-        throw null;
-    }
-
-    @Override // e8f
-    public final void b(Object obj) {
-        this.b.getClass();
-        ((uye) obj).zzb.e = false;
-        this.c.getClass();
-        zt2.u(obj);
-        throw null;
-    }
-
-    @Override // e8f
-    public final void c(Object obj, byte[] bArr, int i, int i2, dmd dmdVar) {
-        uye uyeVar = (uye) obj;
-        if (uyeVar.zzb == yaf.f) {
-            uyeVar.zzb = yaf.b();
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override // e8f
-    public final void d(Object obj, yc9 yc9Var) {
-        this.c.getClass();
-        zt2.u(obj);
         throw null;
-    }
-
-    @Override // e8f
-    public final void e(uye uyeVar, uye uyeVar2) {
-        n8f.h(this.b, uyeVar, uyeVar2);
-    }
-
-    @Override // e8f
-    public final boolean f(uye uyeVar, uye uyeVar2) {
-        this.b.getClass();
-        return uyeVar.zzb.equals(uyeVar2.zzb);
-    }
-
-    @Override // e8f
-    public final int g(uye uyeVar) {
-        this.b.getClass();
-        return uyeVar.zzb.hashCode();
-    }
-
-    @Override // e8f
-    public final Object zza() {
-        return ((qye) ((uye) this.a).d(5)).e();
-    }
-
-    @Override // e8f
-    public final int zzb(Object obj) {
-        this.b.getClass();
-        yaf yafVar = ((uye) obj).zzb;
-        int i = yafVar.d;
-        if (i != -1) {
-            return i;
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < yafVar.a; i3++) {
-            int i4 = yafVar.b[i3] >>> 3;
-            i2 += sue.i(3, (zte) yafVar.c[i3]) + sue.s(2, i4) + (sue.t(8) << 1);
-        }
-        yafVar.d = i2;
-        return i2;
     }
 }

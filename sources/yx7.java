@@ -1,41 +1,38 @@
 // default package
 
-import org.telegram.messenger.voip.OpusDred;
+import android.window.BackEvent;
+import android.window.OnBackAnimationCallback;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yx7 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ es7 b;
-    public final /* synthetic */ as7[] c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class yx7 implements OnBackAnimationCallback {
+    public final /* synthetic */ vu4 a;
+    public final /* synthetic */ vu4 b;
+    public final /* synthetic */ tu4 c;
+    public final /* synthetic */ tu4 d;
 
-    public /* synthetic */ yx7(es7 es7Var, as7[] as7VarArr) {
-        this.b = es7Var;
-        this.c = as7VarArr;
+    public yx7(vu4 vu4Var, vu4 vu4Var2, tu4 tu4Var, tu4 tu4Var2) {
+        this.a = vu4Var;
+        this.b = vu4Var2;
+        this.c = tu4Var;
+        this.d = tu4Var2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        as7[] as7VarArr = this.c;
-        es7 es7Var = this.b;
-        switch (b) {
-            case 0:
-                as7 as7Var = as7VarArr[0];
-                if (as7Var != null) {
-                    es7Var.n(as7Var, 1);
-                    as7VarArr[0] = null;
-                    break;
-                }
-                break;
-            default:
-                OpusDred.lambda$loadDocument$12(es7Var, as7VarArr);
-                break;
-        }
+    public final void onBackCancelled() {
+        this.d.invoke();
     }
 
-    public /* synthetic */ yx7(as7[] as7VarArr, es7 es7Var) {
-        this.c = as7VarArr;
-        this.b = es7Var;
+    public final void onBackInvoked() {
+        this.c.invoke();
+    }
+
+    public final void onBackProgressed(BackEvent backEvent) {
+        backEvent.getClass();
+        this.b.invoke(new fe0(backEvent));
+    }
+
+    public final void onBackStarted(BackEvent backEvent) {
+        backEvent.getClass();
+        this.a.invoke(new fe0(backEvent));
     }
 }

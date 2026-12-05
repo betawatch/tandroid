@@ -1,15 +1,23 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public interface fp7 {
-    void addOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class fp7 extends FrameLayout {
+    public final FrameLayout a;
 
-    int getMeasuredHeight();
+    public fp7(Context context) {
+        super(context);
+        setClipChildren(false);
+        setClipToPadding(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.a = frameLayout;
+        addView(frameLayout, j0f.e(-1, -2, 80));
+    }
 
-    int getTop();
-
-    void removeOnLayoutChangeListener(View.OnLayoutChangeListener onLayoutChangeListener);
+    public FrameLayout getContent() {
+        return this.a;
+    }
 }

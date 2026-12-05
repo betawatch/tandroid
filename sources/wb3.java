@@ -1,41 +1,6 @@
 // default package
 
-import android.text.TextUtils;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class wb3 {
-    public final String a;
-    public final er4 b;
-    public final er4 c;
-    public final byte d;
-    public final int e;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public wb3(String str, er4 er4Var, er4 er4Var2, int i, int i2) {
-        v2f.f(i == 0 || i2 == 0);
-        v2f.f(!TextUtils.isEmpty(str));
-        this.a = str;
-        er4Var.getClass();
-        this.b = er4Var;
-        er4Var2.getClass();
-        this.c = er4Var2;
-        this.d = i;
-        this.e = i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || wb3.class != obj.getClass()) {
-            return false;
-        }
-        wb3 wb3Var = (wb3) obj;
-        return this.d == wb3Var.d && this.e == wb3Var.e && this.a.equals(wb3Var.a) && this.b.equals(wb3Var.b) && this.c.equals(wb3Var.c);
-    }
-
-    public final int hashCode() {
-        return this.c.hashCode() + ((this.b.hashCode() + zt2.i((((527 + this.d) * 31) + this.e) * 31, 31, this.a)) * 31);
-    }
+public abstract class wb3 extends rg0 {
 }

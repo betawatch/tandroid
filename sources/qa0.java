@@ -1,9 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class qa0 {
-    public static final qa0 f = new qa0(10485760, es7.d3, 10000, 81920, 604800000);
+    public static final qa0 f = new qa0(10485760, rt7.d3, 10000, 81920, 604800000);
     public final long a;
     public final int b;
     public final int c;
@@ -48,6 +48,6 @@ public final class qa0 {
         sb.append(", eventCleanUpAge=");
         sb.append(this.d);
         sb.append(", maxBlobByteSizePerRow=");
-        return ep9.k(sb, this.e, "}");
+        return io9.k(sb, this.e, "}");
     }
 }

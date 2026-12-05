@@ -1,52 +1,37 @@
 // default package
 
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Arrays;
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.content.Intent;
+import android.content.IntentSender;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class qv5 {
-    public static final qc a = new qc(1);
+public final class qv5 implements Parcelable {
+    public static final Parcelable.Creator<qv5> CREATOR = new f41((byte) 23);
+    public final IntentSender a;
+    public final Intent b;
+    public final int c;
+    public final int d;
 
-    public static boolean a(Object obj, Object obj2) {
-        return obj == null ? obj2 == null : obj.equals(obj2);
+    public qv5(IntentSender intentSender, Intent intent, int i, int i2) {
+        this.a = intentSender;
+        this.b = intent;
+        this.c = i;
+        this.d = i2;
     }
 
-    public static int b(int i, int i2) {
-        if (i < i2) {
-            return -1;
-        }
-        return i == i2 ? 0 : 1;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    public static Task c(Task task, Task task2) {
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
-        cw2 cw2Var = new cw2((Object) taskCompletionSource, (Object) new AtomicBoolean(false), (Object) cancellationTokenSource, (byte) 1);
-        qc qcVar = a;
-        task.continueWithTask(qcVar, cw2Var);
-        task2.continueWithTask(qcVar, cw2Var);
-        return taskCompletionSource.getTask();
-    }
-
-    public static void d(RuntimeException runtimeException, String str) {
-        StackTraceElement[] stackTrace = runtimeException.getStackTrace();
-        int length = stackTrace.length;
-        int i = -1;
-        for (int i2 = 0; i2 < length; i2++) {
-            if (str.equals(stackTrace[i2].getClassName())) {
-                i = i2;
-            }
-        }
-        runtimeException.setStackTrace((StackTraceElement[]) Arrays.copyOfRange(stackTrace, i + 1, length));
-    }
-
-    public static void e(String str) {
-        qr2 qr2Var = new qr2(en4.x("lateinit property ", str, " has not been initialized"));
-        d(qr2Var, qv5.class.getName());
-        throw qr2Var;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        parcel.writeParcelable(this.a, i);
+        parcel.writeParcelable(this.b, i);
+        parcel.writeInt(this.c);
+        parcel.writeInt(this.d);
     }
 }

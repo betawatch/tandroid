@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class au implements RequestDelegate {
     public final /* synthetic */ byte a = 1;
@@ -36,7 +36,7 @@ public final /* synthetic */ class au implements RequestDelegate {
         Object obj4 = this.d;
         switch (b) {
             case 0:
-                pl.e3(new rt((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (u87) obj2, this.c, (String) obj));
+                pl.e3(new rt((o) obj4, tLObject, this.b, (TLRPC.WebPage) obj3, (e97) obj2, this.c, (String) obj));
                 break;
             default:
                 pl.e3(new rt((k11) obj4, (qd[]) obj3, tLObject, this.b, (Uri) obj2, (Context) obj, this.c));
@@ -44,11 +44,11 @@ public final /* synthetic */ class au implements RequestDelegate {
         }
     }
 
-    public /* synthetic */ au(o oVar, int i, TLRPC.WebPage webPage, u87 u87Var, boolean z, String str) {
+    public /* synthetic */ au(o oVar, int i, TLRPC.WebPage webPage, e97 e97Var, boolean z, String str) {
         this.d = oVar;
         this.b = i;
         this.e = webPage;
-        this.f = u87Var;
+        this.f = e97Var;
         this.c = z;
         this.g = str;
     }

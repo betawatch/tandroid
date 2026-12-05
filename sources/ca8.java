@@ -1,42 +1,35 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class ca8 extends qo2 {
-    public final /* synthetic */ byte E;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class ca8 extends ke9 {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ ia8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ca8(Drawable drawable, Drawable drawable2, int i, int i2) {
-        super(drawable, drawable2, i, i2);
-        this.E = (byte) 3;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ca8(ia8 ia8Var, int i) {
+        this.b = ia8Var;
+        this.a = i;
     }
 
-    @Override // qo2, android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.E;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ca8(Drawable drawable, Drawable drawable2, byte b) {
-        super(drawable, drawable2);
-        this.E = b;
-    }
-
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    private final void d(ColorFilter colorFilter) {
-    }
-
-    private final void e(ColorFilter colorFilter) {
+    @Override // ke9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        ia8 ia8Var = this.b;
+        ia8Var.h();
+        if (ia8Var.L != null) {
+            if (ia8Var.K == null || !ia8Var.b()) {
+                return;
+            }
+            ia8Var.K.o(false);
+            return;
+        }
+        pa8 pa8Var = ia8Var.q0;
+        f4b f4bVar = this.a ? pa8Var.c : pa8Var.b;
+        if (f4bVar == null || !ia8Var.b()) {
+            return;
+        }
+        f4bVar.a();
     }
 }

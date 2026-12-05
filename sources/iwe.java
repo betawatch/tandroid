@@ -1,81 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Icon;
-import android.os.Build;
-import androidx.core.graphics.drawable.IconCompat;
-import java.io.InputStream;
+import com.google.android.recaptcha.internal.zzqv;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class iwe {
-    public static Icon a(IconCompat iconCompat, Context context) {
-        Icon createWithBitmap;
-        switch (iconCompat.a) {
-            case -1:
-                return (Icon) iconCompat.b;
-            case 0:
-            default:
-                pf6.i("Unknown type");
-                return null;
-            case 1:
-                createWithBitmap = Icon.createWithBitmap((Bitmap) iconCompat.b);
-                break;
-            case 2:
-                createWithBitmap = Icon.createWithResource(iconCompat.h(), iconCompat.e);
-                break;
-            case 3:
-                createWithBitmap = Icon.createWithData((byte[]) iconCompat.b, iconCompat.e, iconCompat.f);
-                break;
-            case 4:
-                createWithBitmap = Icon.createWithContentUri((String) iconCompat.b);
-                break;
-            case 5:
-                int i = Build.VERSION.SDK_INT;
-                Object obj = iconCompat.b;
-                if (i < 26) {
-                    createWithBitmap = Icon.createWithBitmap(IconCompat.b((Bitmap) obj, false));
-                    break;
-                } else {
-                    createWithBitmap = h10.b((Bitmap) obj);
-                    break;
-                }
-            case 6:
-                int i2 = Build.VERSION.SDK_INT;
-                if (i2 >= 30) {
-                    createWithBitmap = dqa.d(iconCompat.j());
-                    break;
-                } else {
-                    if (context == null) {
-                        l32.b(iconCompat.j(), "Context is required to resolve the file uri of the icon: ");
-                        return null;
-                    }
-                    InputStream k = iconCompat.k(context);
-                    if (k == null) {
-                        w95.p(iconCompat.j(), "Cannot load adaptive icon from uri: ");
-                        return null;
-                    }
-                    if (i2 < 26) {
-                        createWithBitmap = Icon.createWithBitmap(IconCompat.b(BitmapFactory.decodeStream(k), false));
-                        break;
-                    } else {
-                        createWithBitmap = h10.b(BitmapFactory.decodeStream(k));
-                        break;
-                    }
-                }
-        }
-        ColorStateList colorStateList = iconCompat.g;
-        if (colorStateList != null) {
-            createWithBitmap.setTintList(colorStateList);
-        }
-        PorterDuff.Mode mode = iconCompat.h;
-        if (mode != IconCompat.k) {
-            createWithBitmap.setTintMode(mode);
-        }
-        return createWithBitmap;
+public abstract /* synthetic */ class iwe {
+    public static int a(int i, int i2, int i3) {
+        return jwe.t(i) + i2 + i3;
+    }
+
+    public static int b(int i, int i2, int i3, int i4) {
+        return jwe.t(i) + i2 + i3 + i4;
+    }
+
+    public static int c(int i, int i2, long j, ArrayList arrayList) {
+        arrayList.add(Long.valueOf(j));
+        return i + i2;
+    }
+
+    public static int d(int i, int i2, int i3) {
+        return (jwe.m(i) * i2) + i3;
+    }
+
+    public static int e(int i, int i2, int i3) {
+        return zzqv.zzA(i) + i2 + i3;
+    }
+
+    public static int f(int i, int i2, int i3) {
+        return drf.o(i) + i2 + i3;
     }
 }

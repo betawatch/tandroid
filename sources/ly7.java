@@ -1,39 +1,11 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class ly7 implements TextWatcher {
-    public final /* synthetic */ my7 a;
-
-    public ly7(my7 my7Var) {
-        this.a = my7Var;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        String obj = editable == null ? "" : editable.toString();
-        int indexOf = obj.indexOf(46);
-        if (indexOf >= 0 && (obj.length() - indexOf) - 1 > 2) {
-            editable.delete(indexOf + 3, obj.length());
-            return;
-        }
-        boolean z = obj.isEmpty() || ".".equals(obj);
-        wj i = z ? null : wj.i(obj, xj.b);
-        if (z || i != null) {
-            this.a.z0(z ? 0L : i.b);
-        } else {
-            editable.delete(obj.length() - 1, obj.length());
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+@Retention(RetentionPolicy.RUNTIME)
+/* loaded from: classes.dex */
+public @interface ly7 {
+    f76 value();
 }

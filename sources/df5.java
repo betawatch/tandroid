@@ -1,49 +1,23 @@
 // default package
 
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public abstract class df5 extends ly0 {
-    public goc h1;
-    public bf5 i1;
-    public LinearLayout j1;
-    public TextView[] k1;
-    public float l1;
-    public int m1;
+public final class df5 implements RendererCommon.RendererEvents {
+    public final /* synthetic */ ef5 a;
 
-    public final void y0() {
-        TextView[] textViewArr = this.k1;
-        int i = this.m1;
-        TextView textView = textViewArr[i];
-        TextView textView2 = i < textViewArr.length + (-1) ? textViewArr[i + 1] : null;
-        this.b.getMeasuredWidth();
-        float measuredWidth = (textView.getMeasuredWidth() / 2) + textView.getLeft();
-        float measuredWidth2 = (this.b.getMeasuredWidth() / 2) - measuredWidth;
-        if (textView2 != null) {
-            measuredWidth2 -= (((textView2.getMeasuredWidth() / 2) + textView2.getLeft()) - measuredWidth) * this.l1;
-        }
-        for (int i2 = 0; i2 < textViewArr.length; i2++) {
-            int i3 = this.m1;
-            float f = 0.9f;
-            float f2 = 0.7f;
-            if (i2 >= i3 && i2 <= i3 + 1) {
-                float f3 = this.l1;
-                float f4 = 0.3f * f3;
-                if (i2 == i3) {
-                    f2 = 1.0f - f4;
-                    f = 1.0f - (f3 * 0.1f);
-                } else {
-                    f2 = 0.7f + f4;
-                    f = 0.9f + (f3 * 0.1f);
-                }
-            }
-            textViewArr[i2].setAlpha(f2);
-            textViewArr[i2].setScaleX(f);
-            textViewArr[i2].setScaleY(f);
-        }
-        this.j1.setTranslationX(measuredWidth2);
-        this.i1.invalidate();
+    public df5(ef5 ef5Var) {
+        this.a = ef5Var;
+    }
+
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        pl.e3(new xc5(this.a, (byte) 6));
+    }
+
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+        pl.e3(new xc5(this.a, (byte) 6));
     }
 }

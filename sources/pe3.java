@@ -1,17 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class pe3 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+public final class pe3 extends p74 {
+    public static final pe3 d;
+    public qz2 c;
 
-    public pe3(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+    static {
+        int i = jrb.c;
+        int i2 = jrb.d;
+        long j = jrb.e;
+        String str = jrb.a;
+        pe3 pe3Var = new pe3();
+        pe3Var.c = new qz2(i, j, str, i2);
+        d = pe3Var;
+    }
+
+    @Override // mz2
+    public final void c(jz2 jz2Var, Runnable runnable) {
+        this.c.b(runnable, false);
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        throw new UnsupportedOperationException("Dispatchers.Default cannot be closed");
+    }
+
+    @Override // mz2
+    public final String toString() {
+        return "Dispatchers.Default";
     }
 }

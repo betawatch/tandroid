@@ -1,46 +1,19 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class fzd extends cyd {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+public final class fzd implements gx7 {
+    public static final fzd a = new fzd();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // cyd
-    public final void b(eud eudVar, eud eudVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) cbe.l(j, eudVar2);
-        int size = list.size();
-        List list2 = (List) cbe.l(j, eudVar);
-        if (list2.isEmpty()) {
-            list2 = list2 instanceof xxd ? new mxd(size) : new ArrayList(size);
-            cbe.d(j, eudVar, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof mae) {
-                mae maeVar = (mae) list2;
-                mxd mxdVar = new mxd(maeVar.a.size() + size);
-                mxdVar.addAll(maeVar);
-                arrayList = mxdVar;
-            }
-            cbe.d(j, eudVar, arrayList);
-            list2 = arrayList;
+    static {
+        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)), 4)));
+    }
+
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
-        }
-        if (size2 > 0) {
-            list = list2;
-        }
-        cbe.d(j, eudVar, list);
+        throw null;
     }
 }

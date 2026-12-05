@@ -1,16 +1,9 @@
 // default package
 
-import android.app.Notification;
-import android.net.Uri;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class ws7 {
-    public static Notification.MessagingStyle.Message a(CharSequence charSequence, long j, CharSequence charSequence2) {
-        return new Notification.MessagingStyle.Message(charSequence, j, charSequence2);
-    }
-
-    public static Notification.MessagingStyle.Message b(Notification.MessagingStyle.Message message, String str, Uri uri) {
-        return message.setData(str, uri);
+public final class ws7 extends qy4 {
+    public ws7(CharSequence charSequence) {
+        super(charSequence, "android.credentials.GetCredentialException.TYPE_NO_CREDENTIAL");
     }
 }

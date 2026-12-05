@@ -1,58 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.InsetDrawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.media.VolumeProvider;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class zvc extends ooc {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ stb c;
-    public final /* synthetic */ Rect d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ mp7[] f;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class zvc extends VolumeProvider {
+    public final /* synthetic */ s04 a;
 
-    public zvc(ArrayList arrayList, Context context, stb stbVar, Rect rect, int i, mp7[] mp7VarArr) {
-        this.a = arrayList;
-        this.b = context;
-        this.c = stbVar;
-        this.d = rect;
-        this.e = i;
-        this.f = mp7VarArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zvc(s04 s04Var, int i, int i2, int i3, String str) {
+        super(i, i2, i3, str);
+        this.a = s04Var;
     }
 
-    @Override // ooc
-    public final void b(View view, int i, int i2) {
-        FrameLayout frameLayout = (FrameLayout) view;
-        frameLayout.removeAllViews();
-        frameLayout.addView(ywc.k0(this.b, this.e, (TL_wallet.walletTransaction) this.a.get(i), null, null, null, null, this.c, this.f, true), sye.c(-2.0f, -1));
+    @Override // android.media.VolumeProvider
+    public final void onAdjustVolume(int i) {
+        s04 s04Var = this.a;
+        ((t35) ((oo3) s04Var.f).d).a.post(new r35(s04Var, i, (byte) 1));
     }
 
-    @Override // ooc
-    public final View d(int i) {
-        FrameLayout frameLayout = new FrameLayout(this.b);
-        int M = pl.M(20.0f);
-        int i2 = wtb.d6;
-        stb stbVar = this.c;
-        ShapeDrawable c0 = wtb.c0(M, 0, wtb.v0(i2, stbVar));
-        Rect rect = this.d;
-        InsetDrawable insetDrawable = new InsetDrawable((Drawable) c0, rect.left, 0, rect.right, 0);
-        qub M2 = uub.M(i2);
-        frameLayout.setBackground(insetDrawable);
-        uub.j(frameLayout, insetDrawable, M2, null, stbVar);
-        return frameLayout;
-    }
-
-    @Override // ooc
-    public final int e() {
-        return this.a.size();
+    @Override // android.media.VolumeProvider
+    public final void onSetVolumeTo(int i) {
+        s04 s04Var = this.a;
+        ((t35) ((oo3) s04Var.f).d).a.post(new r35(s04Var, i, (byte) 0));
     }
 }

@@ -1,166 +1,115 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Point;
+import android.view.KeyEvent;
+import android.view.ViewGroup;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class tm2 extends Drawable {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final Path d;
-    public final float[] e;
-    public final boolean f;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class tm2 extends yd9 {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ Context d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ KeyEvent.Callback f;
 
-    public tm2(sm2 sm2Var, boolean z) {
-        sm2 sm2Var2 = sm2Var;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.c = new Paint(1);
-        Path path = new Path();
-        this.d = path;
-        this.e = new float[8];
-        this.f = z;
-        paint.setColor(-1);
-        float O = pl.O(13.333333f);
-        float O2 = pl.O(18.666666f);
-        float O3 = pl.O(3.0f);
-        float O4 = pl.O(10.0f);
-        float O5 = pl.O(15.333333f);
-        float O6 = pl.O(1.0f);
-        float f = 1.33f;
-        float O7 = pl.O(1.33f);
-        path.setFillType(Path.FillType.EVEN_ODD);
-        RectF rectF = pl.P;
-        float f2 = 2.0f;
-        rectF.set((-O) / 2.0f, (-O2) / 2.0f, O / 2.0f, O2 / 2.0f);
-        path.addRoundRect(rectF, O3, O3, Path.Direction.CW);
-        ArrayList arrayList = sm2Var2.e;
-        int i = sm2Var2.c;
-        int size = arrayList.size();
+    public /* synthetic */ tm2(KeyEvent.Callback callback, Context context, Object obj, byte b) {
+        this.c = b;
+        this.f = callback;
+        this.d = context;
+        this.e = obj;
+    }
+
+    @Override // yd9
+    public final int b() {
+        switch (this.c) {
+            case 0:
+                return rm2.a().size();
+            default:
+                return ((eb7) this.f).N.size();
+        }
+    }
+
+    @Override // yd9
+    public final void t(ue9 ue9Var, int i) {
+        byte b = this.c;
+        KeyEvent.Callback callback = this.f;
         int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            int i4 = i3 + 1;
-            rm2 rm2Var = (rm2) obj;
-            int[] iArr = sm2Var2.d;
-            float f3 = f;
-            int i5 = rm2Var.c;
-            int i6 = rm2Var.b;
-            int i7 = iArr[i5];
-            float f4 = f2;
-            int i8 = i7 - 1;
-            float max = (O4 - (Math.max(i2, i8) * O7)) / i7;
-            int i9 = i - 1;
-            int i10 = i2;
-            float max2 = (O5 - (Math.max(i2, i9) * O7)) / i;
-            RectF rectF2 = pl.P;
-            ArrayList arrayList2 = arrayList;
-            float f5 = (-O4) / f4;
-            int i11 = i;
-            float f6 = i6;
-            float f7 = (max * f6) + f5;
-            float f8 = f6 * O7;
-            int i12 = size;
-            float f9 = (-O5) / f4;
-            float f10 = O4;
-            float f11 = i5;
-            float f12 = (max2 * f11) + f9;
-            float f13 = f11 * O7;
-            float f14 = O5;
-            float f15 = f13 + f12;
-            float f16 = O6;
-            rectF2.set(f8 + f7, f15, zt2.h(max, i6 + 1, f5, f8), zt2.h(max2, i5 + 1, f9, f13));
-            float[] fArr = this.e;
-            float f17 = 0.0f;
-            float f18 = (i6 == 0 && i5 == 0) ? f16 : 0.0f;
-            fArr[1] = f18;
-            fArr[i10] = f18;
-            float f19 = (i6 == i8 && i5 == 0) ? f16 : 0.0f;
-            fArr[3] = f19;
-            fArr[2] = f19;
-            float f20 = (i6 == i8 && i5 == i9) ? f16 : 0.0f;
-            fArr[5] = f20;
-            fArr[4] = f20;
-            if (i6 == 0 && i5 == i9) {
-                f17 = f16;
-            }
-            fArr[7] = f17;
-            fArr[6] = f17;
-            this.d.addRoundRect(rectF2, fArr, Path.Direction.CW);
-            sm2Var2 = sm2Var;
-            f = f3;
-            f2 = f4;
-            i2 = i10;
-            arrayList = arrayList2;
-            i = i11;
-            i3 = i4;
-            size = i12;
-            O4 = f10;
-            O6 = f16;
-            O5 = f14;
+        switch (b) {
+            case 0:
+                um2 um2Var = (um2) ue9Var.a;
+                rm2 rm2Var = (rm2) rm2.a().get(i);
+                boolean z = i == um2Var.s;
+                um2Var.setDrawable(new sm2(rm2Var, false));
+                um2Var.b(rm2Var.equals(((vm2) callback).b), z);
+                um2Var.s = i;
+                break;
+            default:
+                eb7 eb7Var = (eb7) callback;
+                ArrayList arrayList = eb7Var.N;
+                e97 e97Var = (e97) arrayList.get((b() - 1) - i);
+                ld2 ld2Var = (ld2) ue9Var.a;
+                z87 j = eb7Var.j(e97Var);
+                ld2Var.setInvalidatesParent(j != null);
+                ld2Var.z3(e97Var, j, false, false, false, false);
+                if (!eb7Var.P.i() && arrayList.size() >= 10) {
+                    i2 = arrayList.size() % 10;
+                }
+                if (i == i2 && !e97Var.o5()) {
+                    eb7Var.Q = ld2Var;
+                    Point point = pl.q;
+                    ld2Var.B3(point.x, point.y);
+                    eb7Var.R = e97Var.f1();
+                    break;
+                }
+                break;
         }
-        Paint paint2 = this.b;
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        this.b.setStrokeWidth(pl.M(3.33f));
-        this.b.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        this.c.setStyle(style);
-        this.c.setStrokeWidth(pl.M(f));
-        this.c.setColor(-1);
-        this.c.setStrokeCap(Paint.Cap.ROUND);
-        this.c.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        boolean z = this.f;
-        if (z) {
-            canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, es7.d4, 31);
-        } else {
-            canvas.save();
+    @Override // yd9
+    public final ue9 x(ViewGroup viewGroup, int i) {
+        byte b = this.c;
+        Context context = this.d;
+        switch (b) {
+            case 0:
+                um2 um2Var = new um2((Activity) context);
+                um2Var.setLayoutParams(new ge9(pl.M(46.0f), pl.M(56.0f)));
+                um2Var.setBackground(lvb.f0(553648127, 1, -1));
+                return new dd9(um2Var);
+            default:
+                eb7 eb7Var = (eb7) this.f;
+                db7 db7Var = new db7(eb7Var, context, eb7Var.c, (hvb) this.e);
+                db7Var.setDelegate(new tj5((byte) 22));
+                return new dd9(db7Var);
         }
-        canvas.translate(getBounds().centerX(), getBounds().centerY());
-        canvas.drawPath(this.d, this.a);
-        if (z) {
-            canvas.drawLine(-pl.M(8.66f), -pl.M(8.66f), pl.M(8.66f), pl.M(8.66f), this.b);
-            canvas.drawLine(-pl.M(8.66f), -pl.M(8.66f), pl.M(8.66f), pl.M(8.66f), this.c);
+    }
+
+    @Override // yd9
+    public final void y(ue9 ue9Var) {
+        switch (this.c) {
+            case 0:
+                um2 um2Var = (um2) ue9Var.a;
+                ((tn4) this.e).a(um2Var);
+                int i = um2Var.s;
+                if (i >= 0 && i < rm2.a().size()) {
+                    rm2 rm2Var = (rm2) rm2.a().get(um2Var.s);
+                    um2Var.setDrawable(new sm2(rm2Var, false));
+                    um2Var.b(rm2Var.equals(((vm2) this.f).b), false);
+                    break;
+                }
+                break;
         }
-        canvas.restore();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return pl.M(32.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return pl.M(32.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    @Override // yd9
+    public final void z(ue9 ue9Var) {
+        switch (this.c) {
+            case 0:
+                tn4 tn4Var = (tn4) this.e;
+                tn4Var.d.remove((um2) ue9Var.a);
+                break;
+        }
     }
 }

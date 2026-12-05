@@ -1,107 +1,129 @@
 // default package
 
-import java.math.RoundingMode;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ryb {
-    public long a;
-    public long b;
-    public long c;
-    public final ThreadLocal d = new ThreadLocal();
+public abstract class ryb {
+    public static final /* synthetic */ long b = rx.a.objectFieldOffset(ryb.class.getDeclaredField("_size$volatile"));
+    private volatile /* synthetic */ int _size$volatile;
+    public d74[] a;
 
-    public ryb(long j) {
-        g(j);
+    public final void a(d74 d74Var) {
+        d74Var.d((e74) this);
+        d74[] d74VarArr = this.a;
+        if (d74VarArr == null) {
+            d74VarArr = new d74[4];
+            this.a = d74VarArr;
+        } else if (b() >= d74VarArr.length) {
+            d74VarArr = (d74[]) Arrays.copyOf(d74VarArr, b() << 1);
+            this.a = d74VarArr;
+        }
+        int b2 = b();
+        rx.a.putIntVolatile(this, b, b2 + 1);
+        d74VarArr[b2] = d74Var;
+        d74Var.b = b2;
+        e(b2);
     }
 
-    public final synchronized long a(long j) {
-        if (j == -9223372036854775807L) {
-            return -9223372036854775807L;
-        }
-        if (!f()) {
-            long j2 = this.a;
-            if (j2 == 9223372036854775806L) {
-                Long l = (Long) this.d.get();
-                l.getClass();
-                j2 = l.longValue();
-            }
-            this.b = j2 - j;
-            notifyAll();
-        }
-        this.c = j;
-        return j + this.b;
+    public final int b() {
+        return rx.a.getIntVolatile(this, b);
     }
 
-    public final synchronized long b(long j) {
-        if (j == -9223372036854775807L) {
-            return -9223372036854775807L;
-        }
-        long j2 = this.c;
-        if (j2 != -9223372036854775807L) {
-            String str = hic.a;
-            long b0 = hic.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
-            long j3 = (4294967296L + b0) / 8589934592L;
-            long j4 = ((j3 - 1) * 8589934592L) + j;
-            long j5 = (j3 * 8589934592L) + j;
-            j = Math.abs(j4 - b0) < Math.abs(j5 - b0) ? j4 : j5;
-        }
-        long j6 = j;
-        String str2 = hic.a;
-        return a(hic.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
-    }
-
-    public final synchronized long c(long j) {
-        if (j == -9223372036854775807L) {
-            return -9223372036854775807L;
-        }
-        long j2 = this.c;
-        if (j2 != -9223372036854775807L) {
-            String str = hic.a;
-            long b0 = hic.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
-            long j3 = b0 / 8589934592L;
-            Long.signum(j3);
-            long j4 = (j3 * 8589934592L) + j;
-            j = j4 >= b0 ? j4 : ((j3 + 1) * 8589934592L) + j;
-        }
-        long j5 = j;
-        String str2 = hic.a;
-        return a(hic.b0(j5, 1000000L, 90000L, RoundingMode.DOWN));
-    }
-
-    public final synchronized long d() {
-        long j;
-        j = this.a;
-        if (j == Long.MAX_VALUE || j == 9223372036854775806L) {
-            j = -9223372036854775807L;
-        }
-        return j;
-    }
-
-    public final synchronized long e() {
-        return this.b;
-    }
-
-    public final synchronized boolean f() {
-        return this.b != -9223372036854775807L;
-    }
-
-    public final synchronized void g(long j) {
-        this.a = j;
-        this.b = j == Long.MAX_VALUE ? 0L : -9223372036854775807L;
-        this.c = -9223372036854775807L;
-    }
-
-    public final synchronized void h(long j, boolean z) {
-        v2f.p(this.a == 9223372036854775806L);
-        if (f()) {
-            return;
-        }
-        if (z) {
-            this.d.set(Long.valueOf(j));
-        } else {
-            while (!f()) {
-                wait();
+    public final void c(d74 d74Var) {
+        synchronized (this) {
+            if (d74Var.b() != null) {
+                d(d74Var.b);
             }
         }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x0061, code lost:
+    
+        if (r5.compareTo(r6) >= 0) goto L15;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final d74 d(int i) {
+        Object[] objArr = this.a;
+        objArr.getClass();
+        rx.a.putIntVolatile(this, b, b() - 1);
+        if (i < b()) {
+            f(i, b());
+            int i2 = (i - 1) / 2;
+            if (i > 0) {
+                d74 d74Var = objArr[i];
+                d74Var.getClass();
+                Object obj = objArr[i2];
+                obj.getClass();
+                if (d74Var.compareTo(obj) < 0) {
+                    f(i, i2);
+                    e(i2);
+                }
+            }
+            while (true) {
+                int i3 = i << 1;
+                int i4 = i3 + 1;
+                if (i4 >= b()) {
+                    break;
+                }
+                Object[] objArr2 = this.a;
+                objArr2.getClass();
+                int i5 = i3 + 2;
+                if (i5 < b()) {
+                    Comparable comparable = objArr2[i5];
+                    comparable.getClass();
+                    Object obj2 = objArr2[i4];
+                    obj2.getClass();
+                }
+                i5 = i4;
+                Comparable comparable2 = objArr2[i];
+                comparable2.getClass();
+                Comparable comparable3 = objArr2[i5];
+                comparable3.getClass();
+                if (comparable2.compareTo(comparable3) <= 0) {
+                    break;
+                }
+                f(i, i5);
+                i = i5;
+            }
+        }
+        d74 d74Var2 = objArr[b()];
+        d74Var2.getClass();
+        d74Var2.d(null);
+        d74Var2.b = -1;
+        objArr[b()] = null;
+        return d74Var2;
+    }
+
+    public final void e(int i) {
+        while (i > 0) {
+            d74[] d74VarArr = this.a;
+            d74VarArr.getClass();
+            int i2 = (i - 1) / 2;
+            d74 d74Var = d74VarArr[i2];
+            d74Var.getClass();
+            d74 d74Var2 = d74VarArr[i];
+            d74Var2.getClass();
+            if (d74Var.compareTo(d74Var2) <= 0) {
+                return;
+            }
+            f(i, i2);
+            i = i2;
+        }
+    }
+
+    public final void f(int i, int i2) {
+        d74[] d74VarArr = this.a;
+        d74VarArr.getClass();
+        d74 d74Var = d74VarArr[i2];
+        d74Var.getClass();
+        d74 d74Var2 = d74VarArr[i];
+        d74Var2.getClass();
+        d74VarArr[i] = d74Var;
+        d74VarArr[i2] = d74Var2;
+        d74Var.b = i;
+        d74Var2.b = i2;
     }
 }

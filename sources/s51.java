@@ -9,21 +9,21 @@ import java.util.ArrayList;
 import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s51 implements aic, nd, yz2, ecb, ac6, mg7, n37, lv2, OnSuccessListener, jva {
+public final /* synthetic */ class s51 implements pjc, nd, xz2, tdb, kc6, wg7, x37, kv2, OnSuccessListener, wwa {
     public final /* synthetic */ byte a;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ Object c;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ s51(tk8 tk8Var, int i) {
+    public /* synthetic */ s51(am8 am8Var, int i) {
         this.a = (byte) 5;
-        this.c = tk8Var;
+        this.c = am8Var;
         this.b = i;
     }
 
-    @Override // aic
+    @Override // pjc
     public final void a(int i, ArrayList arrayList) {
         byte b = this.a;
         int i2 = 0;
@@ -54,21 +54,21 @@ public final /* synthetic */ class s51 implements aic, nd, yz2, ecb, ac6, mg7, n
                 t51Var.e.run();
                 break;
             default:
-                hi4 hi4Var = (hi4) obj;
-                LongSparseIntArray longSparseIntArray = hi4Var.I;
-                hi4Var.E = i;
+                ri4 ri4Var = (ri4) obj;
+                LongSparseIntArray longSparseIntArray = ri4Var.I;
+                ri4Var.E = i;
                 if (z) {
-                    hi4Var.u0(hi4Var.G, arrayList, true);
-                    hi4Var.G = arrayList;
-                    for (int i3 = 0; i3 < hi4Var.G.size(); i3++) {
-                        hi4Var.H.remove(hi4Var.G.get(i3));
+                    ri4Var.u0(ri4Var.G, arrayList, true);
+                    ri4Var.G = arrayList;
+                    for (int i3 = 0; i3 < ri4Var.G.size(); i3++) {
+                        ri4Var.H.remove(ri4Var.G.get(i3));
                     }
                     ArrayList arrayList4 = new ArrayList();
                     int size = longSparseIntArray.size();
                     for (int i4 = 0; i4 < size; i4++) {
                         long keyAt = longSparseIntArray.keyAt(i4);
                         Long valueOf = Long.valueOf(keyAt);
-                        if (!vh3.B(keyAt) && !hi4Var.G.contains(valueOf)) {
+                        if (!uh3.B(keyAt) && !ri4Var.G.contains(valueOf)) {
                             arrayList4.add(valueOf);
                         }
                     }
@@ -77,79 +77,79 @@ public final /* synthetic */ class s51 implements aic, nd, yz2, ecb, ac6, mg7, n
                         longSparseIntArray.delete(((Long) arrayList4.get(i5)).longValue());
                     }
                 } else {
-                    hi4Var.u0(hi4Var.H, arrayList, false);
-                    hi4Var.H = arrayList;
-                    for (int i6 = 0; i6 < hi4Var.H.size(); i6++) {
-                        Long l = (Long) hi4Var.H.get(i6);
-                        hi4Var.G.remove(l);
+                    ri4Var.u0(ri4Var.H, arrayList, false);
+                    ri4Var.H = arrayList;
+                    for (int i6 = 0; i6 < ri4Var.H.size(); i6++) {
+                        Long l = (Long) ri4Var.H.get(i6);
+                        ri4Var.G.remove(l);
                         longSparseIntArray.delete(l.longValue());
                     }
                 }
-                hi4Var.m0();
-                hi4Var.l0(false);
-                hi4Var.C0();
+                ri4Var.m0();
+                ri4Var.l0(false);
+                ri4Var.C0();
                 break;
         }
     }
 
-    @Override // lv2
+    @Override // kv2
     public final void accept(Object obj) {
-        ((ul8) obj).i0((o00) this.c, this.b);
+        ((bn8) obj).i0((o00) this.c, this.b);
     }
 
-    @Override // mg7
+    @Override // wg7
     public final boolean b(TLRPC.TL_error tL_error) {
-        h06 h06Var = (h06) this.c;
+        q06 q06Var = (q06) this.c;
         byte b = 0;
         if (tL_error != null && "INVITE_REQUEST_SENT".equals(tL_error.text)) {
-            h06Var.setOnDismissListener(new d06(h06Var, this.b, b));
+            q06Var.setOnDismissListener(new m06(q06Var, this.b, b));
         }
-        h06Var.dismiss();
+        q06Var.dismiss();
         return false;
     }
 
-    @Override // jva
-    public final void d(fva fvaVar, float f, float f2) {
-        lva lvaVar = (lva) this.c;
-        if (lvaVar.d || lvaVar.e || lvaVar.f || !this.b) {
+    @Override // wwa
+    public final void d(swa swaVar, float f, float f2) {
+        ywa ywaVar = (ywa) this.c;
+        if (ywaVar.d || ywaVar.e || ywaVar.f || !this.b) {
             return;
         }
-        lvaVar.c(f, f2);
+        ywaVar.c(f, f2);
     }
 
-    @Override // ac6
-    public final void invoke(Object obj) {
-        ((hl8) obj).D(((tk8) this.c).a, this.b ? 1 : 0);
-    }
-
-    @Override // ecb
-    public final void j(boolean z) {
-        oi3 oi3Var = (oi3) this.c;
+    @Override // tdb
+    public final void i(boolean z) {
+        ni3 ni3Var = (ni3) this.c;
         if (this.b || !z) {
             return;
         }
-        boolean z2 = oi3Var.b == 1;
-        xbb xbbVar = oi3Var.s;
+        boolean z2 = ni3Var.b == 1;
+        mdb mdbVar = ni3Var.s;
         if (z2) {
-            if (!xbbVar.z) {
+            if (!mdbVar.z) {
                 return;
             }
-        } else if (!xbbVar.p) {
+        } else if (!mdbVar.p) {
             return;
         }
-        xbbVar.S(z2);
+        mdbVar.S(z2);
     }
 
-    @Override // yz2
+    @Override // kc6
+    public final void invoke(Object obj) {
+        ((om8) obj).D(((am8) this.c).a, this.b ? 1 : 0);
+    }
+
+    @Override // xz2
     public final void k(long j) {
-        un unVar = ((sd2) this.c).a.C3;
+        un unVar = ((rd2) this.c).a.C3;
         if (unVar != null) {
-            unVar.t(qf6.M((int) j, this.b), true, true);
+            unVar.t(ag6.M((int) j, this.b), true, true);
         }
     }
 
-    @Override // n37
-    public final Object l(w17 w17Var, u07 u07Var, int i) {
+    @Override // x37
+    public final Object l(g27 g27Var, f17 f17Var, int i) {
         long k;
         int i2;
         byte b = this.a;
@@ -160,42 +160,42 @@ public final /* synthetic */ class s51 implements aic, nd, yz2, ecb, ac6, mg7, n
         switch (b) {
             case 9:
                 try {
-                    te9 u = ks5.u(dx6.a(u07Var.c, (Bundle) obj));
+                    yf9 u = rs5.u(nx6.a(f17Var.c, (Bundle) obj));
                     if (z) {
                         k = -9223372036854775807L;
                         i2 = -1;
                     } else {
-                        w17Var.t();
-                        int l0 = w17Var.t.l0();
-                        w17Var.t();
-                        k = w17Var.t.k();
+                        g27Var.t();
+                        int l0 = g27Var.t.l0();
+                        g27Var.t();
+                        k = g27Var.t.k();
                         i2 = l0;
                     }
-                    return w17Var.o(u07Var, u, i2, k);
+                    return g27Var.o(f17Var, u, i2, k);
                 } catch (RuntimeException e) {
-                    amd.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e);
-                    return due.b(e);
+                    qnd.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e);
+                    return tve.b(e);
                 }
             default:
                 try {
-                    ks5 a = e41.a((IBinder) obj);
-                    hs5 p = ks5.p();
+                    rs5 a = e41.a((IBinder) obj);
+                    os5 p = rs5.p();
                     for (int i4 = 0; i4 < a.size(); i4++) {
                         Bundle bundle = (Bundle) a.get(i4);
                         bundle.getClass();
-                        p.c(dx6.a(u07Var.c, bundle));
+                        p.c(nx6.a(f17Var.c, bundle));
                     }
-                    te9 f = p.f();
+                    yf9 f = p.f();
                     if (!z) {
-                        w17Var.t();
-                        i3 = w17Var.t.l0();
-                        w17Var.t();
-                        j = w17Var.t.k();
+                        g27Var.t();
+                        i3 = g27Var.t.l0();
+                        g27Var.t();
+                        j = g27Var.t.k();
                     }
-                    return w17Var.o(u07Var, f, i3, j);
+                    return g27Var.o(f17Var, f, i3, j);
                 } catch (RuntimeException e2) {
-                    amd.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e2);
-                    return due.b(e2);
+                    qnd.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e2);
+                    return tve.b(e2);
                 }
         }
     }
@@ -210,34 +210,34 @@ public final /* synthetic */ class s51 implements aic, nd, yz2, ecb, ac6, mg7, n
                 ((y71) obj).r0(z);
                 break;
             case 2:
-                cw1 cw1Var = (cw1) obj;
-                os1 os1Var = cw1Var.a0;
-                if (os1Var != null) {
+                bw1 bw1Var = (bw1) obj;
+                ns1 ns1Var = bw1Var.a0;
+                if (ns1Var != null) {
                     if (!z) {
-                        os1Var.H();
+                        ns1Var.G();
                         break;
                     } else {
-                        cw1Var.finishFragment();
+                        bw1Var.finishFragment();
                         break;
                     }
                 }
                 break;
             case 7:
-                fd5 fd5Var = ((gc5) obj).b;
-                fd5Var.P2.C(0, null);
-                fd5Var.X0().j(z ? 101 : 40, 0L, null);
+                nd5 nd5Var = ((oc5) obj).b;
+                nd5Var.P2.C(0, null);
+                nd5Var.X0().j(z ? 101 : 40, 0L, null);
                 break;
             default:
-                ow9 ow9Var = (ow9) obj;
-                ow9Var.c.C(0, null);
-                ow9Var.J.j(z ? 101 : 40, 0L, null);
+                wx9 wx9Var = (wx9) obj;
+                wx9Var.c.C(0, null);
+                wx9Var.J.j(z ? 101 : 40, 0L, null);
                 break;
         }
     }
 
     @Override // com.google.android.gms.tasks.OnSuccessListener
     public final void onSuccess(Object obj) {
-        SharedPreferences.Editor edit = o3f.a((Context) this.c).edit();
+        SharedPreferences.Editor edit = i5f.a((Context) this.c).edit();
         edit.putBoolean("proxy_retention", this.b);
         edit.apply();
     }

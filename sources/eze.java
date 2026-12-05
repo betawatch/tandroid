@@ -1,23 +1,22 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class eze {
-    public static wr2 a(String str, String str2) {
-        ya0 ya0Var = new ya0(str, str2);
-        vr2 b = wr2.b(ya0.class);
-        b.e = true;
-        b.f = new ur2(ya0Var, (byte) 1);
-        return b.b();
-    }
-
-    public static wr2 b(String str, yt3 yt3Var) {
-        vr2 b = wr2.b(ya0.class);
-        b.e = true;
-        b.a(qg3.b(Context.class));
-        b.f = new y54(str, yt3Var, (byte) 16);
-        return b.b();
+    public static epc a(Class cls) {
+        try {
+            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
+            newInstance.getClass();
+            return (epc) newInstance;
+        } catch (IllegalAccessException e) {
+            zv9.c("Cannot create an instance of ", cls, e);
+            return null;
+        } catch (InstantiationException e2) {
+            zv9.c("Cannot create an instance of ", cls, e2);
+            return null;
+        } catch (NoSuchMethodException e3) {
+            zv9.c("Cannot create an instance of ", cls, e3);
+            return null;
+        }
     }
 }

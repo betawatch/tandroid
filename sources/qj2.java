@@ -1,44 +1,50 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
+import android.animation.Animator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class qj2 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class qj2 implements Animator.AnimatorListener {
+    public final /* synthetic */ rj2 a;
+    public final /* synthetic */ tj2 b;
 
-    public /* synthetic */ qj2(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    public qj2(tj2 tj2Var, rj2 rj2Var) {
+        this.b = tj2Var;
+        this.a = rj2Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uj2 uj2Var = (uj2) obj2;
-                sj2 sj2Var = (sj2) obj;
-                uj2.b(floatValue, sj2Var);
-                uj2Var.a(floatValue, sj2Var, false);
-                uj2Var.invalidateSelf();
-                break;
-            case 1:
-                p9b p9bVar = (p9b) obj2;
-                p9bVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                p9bVar.invalidate();
-                ((h0a) obj).invalidate();
-                break;
-            default:
-                ((woc) obj2).E((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationRepeat(Animator animator) {
+        tj2 tj2Var = this.b;
+        rj2 rj2Var = this.a;
+        tj2Var.a(1.0f, rj2Var, true);
+        rj2Var.k = rj2Var.e;
+        rj2Var.l = rj2Var.f;
+        rj2Var.m = rj2Var.g;
+        rj2Var.a((rj2Var.j + 1) % rj2Var.i.length);
+        if (!tj2Var.f) {
+            tj2Var.e += 1.0f;
+            return;
         }
+        tj2Var.f = false;
+        animator.cancel();
+        animator.setDuration(1332L);
+        animator.start();
+        if (rj2Var.n) {
+            rj2Var.n = false;
+        }
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        this.b.e = 0.0f;
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+    }
+
+    @Override // android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
     }
 }

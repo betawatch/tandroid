@@ -1,40 +1,21 @@
 // default package
 
+import android.os.Build;
+import android.util.Log;
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class bud implements x1e {
-    public static final bud b = new bud(0);
-    public final /* synthetic */ byte a;
-
-    public /* synthetic */ bud(byte b2) {
-        this.a = b2;
-    }
-
-    @Override // x1e
-    public final boolean zza(Class cls) {
-        switch (this.a) {
-            case 0:
-                return eud.class.isAssignableFrom(cls);
-            default:
-                return false;
+public final class bud extends ClassLoader {
+    @Override // java.lang.ClassLoader
+    public final Class loadClass(String str, boolean z) {
+        if (!Objects.equals(str, "com.google.android.gms.iid.MessengerCompat")) {
+            return super.loadClass(str, z);
         }
-    }
-
-    @Override // x1e
-    public final n5e zzb(Class cls) {
-        switch (this.a) {
-            case 0:
-                if (!eud.class.isAssignableFrom(cls)) {
-                    String name = cls.getName();
-                    throw new IllegalArgumentException(name.length() != 0 ? "Unsupported message type: ".concat(name) : new String("Unsupported message type: "));
-                }
-                try {
-                    return (n5e) eud.d(cls.asSubclass(eud.class)).a(3);
-                } catch (Exception e) {
-                    String name2 = cls.getName();
-                    throw new RuntimeException(name2.length() != 0 ? "Unable to get message info for ".concat(name2) : new String("Unable to get message info for "), e);
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
+        if (!Log.isLoggable("CloudMessengerCompat", 3) && (Build.VERSION.SDK_INT != 23 || !Log.isLoggable("CloudMessengerCompat", 3))) {
+            return h0e.class;
         }
+        Log.d("CloudMessengerCompat", "Using renamed FirebaseIidMessengerCompat class");
+        return h0e.class;
     }
 }

@@ -16,21 +16,21 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class uw extends mc9 {
+public final class uw extends td9 {
     public final /* synthetic */ byte f3 = 0;
     public final Object g3;
     public final /* synthetic */ KeyEvent.Callback h3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uw(wm2 wm2Var, Activity activity) {
+    public uw(vm2 vm2Var, Activity activity) {
         super(activity, null);
-        this.h3 = wm2Var;
+        this.h3 = vm2Var;
         this.g3 = new oo3((byte) 8);
     }
 
-    public final void G1(boolean z, int i, int i2, int i3, int i4) {
+    public final void F1(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         int childCount = getChildCount();
         for (int i5 = 0; i5 < childCount; i5++) {
@@ -43,7 +43,7 @@ public final class uw extends mc9 {
         }
     }
 
-    @Override // mc9, android.view.ViewGroup, android.view.View
+    @Override // td9, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         byte b = this.f3;
         KeyEvent.Callback callback = this.h3;
@@ -55,22 +55,22 @@ public final class uw extends mc9 {
                 super.dispatchDraw(canvas);
                 break;
             case 1:
-                wm2 wm2Var = (wm2) callback;
-                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (wm2Var.d * 255.0f), 31);
+                vm2 vm2Var = (vm2) callback;
+                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (vm2Var.d * 255.0f), 31);
                 canvas.save();
                 float paddingLeft = getPaddingLeft();
                 float width = getWidth() - getPaddingRight();
                 canvas.clipRect(paddingLeft, 0.0f, width, getHeight());
-                canvas.translate((1.0f - wm2Var.d) * width, 0.0f);
+                canvas.translate((1.0f - vm2Var.d) * width, 0.0f);
                 super.dispatchDraw(canvas);
                 canvas.restore();
                 canvas.save();
                 RectF rectF = pl.P;
                 rectF.set(paddingLeft, 0.0f, pl.M(12.0f) + paddingLeft, getHeight());
                 oo3 oo3Var = (oo3) obj;
-                oo3Var.r(canvas, rectF, 0, wm2Var.d);
+                oo3Var.r(canvas, rectF, 0, vm2Var.d);
                 rectF.set(width - pl.M(12.0f), 0.0f, width, getHeight());
-                oo3Var.r(canvas, rectF, 2, wm2Var.d);
+                oo3Var.r(canvas, rectF, 2, vm2Var.d);
                 canvas.restore();
                 canvas.restore();
                 break;
@@ -92,7 +92,7 @@ public final class uw extends mc9 {
                             }
                         }
                         if (i < i2) {
-                            paint.setColor(wtb.p1(e, wtb.v0(wtb.Ce, this.o2)));
+                            paint.setColor(lvb.p1(e, lvb.v0(lvb.Ce, this.o2)));
                             canvas.drawRect(0.0f, i, getMeasuredWidth(), i2, paint);
                         }
                         invalidate();
@@ -103,7 +103,7 @@ public final class uw extends mc9 {
         }
     }
 
-    @Override // mc9, android.view.ViewGroup, android.view.View
+    @Override // td9, android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         switch (this.f3) {
             case 1:
@@ -115,7 +115,7 @@ public final class uw extends mc9 {
         return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // td9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean drawChild(Canvas canvas, View view, long j) {
         switch (this.f3) {
             case 2:
@@ -144,7 +144,7 @@ public final class uw extends mc9 {
         }
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // td9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         switch (this.f3) {
             case 2:
@@ -158,14 +158,14 @@ public final class uw extends mc9 {
         }
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // td9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         MotionEvent motionEvent2;
-        m8 m8Var;
+        n8 n8Var;
         switch (this.f3) {
             case 0:
                 o oVar = (o) this.g3;
-                if (oVar.d != null && oVar.b == null && (((m8Var = oVar.I) == null || !m8Var.isShowing()) && (motionEvent.getAction() == 1 || motionEvent.getAction() == 3))) {
+                if (oVar.d != null && oVar.b == null && (((n8Var = oVar.I) == null || !n8Var.isShowing()) && (motionEvent.getAction() == 1 || motionEvent.getAction() == 3))) {
                     oVar.b = null;
                     oVar.d = null;
                     oVar.f = null;
@@ -183,19 +183,19 @@ public final class uw extends mc9 {
                 getParent().requestDisallowInterceptTouchEvent(true);
                 return super.onInterceptTouchEvent(motionEvent);
             default:
-                py2 e = py2.e();
+                oy2 e = oy2.e();
                 p04 p04Var = (p04) this.h3;
                 return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, p04Var.m1, p04Var.D1, this.o2);
         }
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // td9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         byte b = this.f3;
         KeyEvent.Callback callback = this.h3;
         switch (b) {
             case 0:
-                G1(z, i, i2, i3, i4);
+                F1(z, i, i2, i3, i4);
                 ((m) callback).K = -1.0f;
                 break;
             case 1:
@@ -209,7 +209,7 @@ public final class uw extends mc9 {
         }
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // td9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
         switch (this.f3) {
             case 2:
@@ -223,13 +223,13 @@ public final class uw extends mc9 {
         }
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // td9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        m8 m8Var;
+        n8 n8Var;
         switch (this.f3) {
             case 0:
                 o oVar = (o) this.g3;
-                if (oVar.d != null && oVar.b == null && (((m8Var = oVar.I) == null || !m8Var.isShowing()) && (motionEvent.getAction() == 1 || motionEvent.getAction() == 3))) {
+                if (oVar.d != null && oVar.b == null && (((n8Var = oVar.I) == null || !n8Var.isShowing()) && (motionEvent.getAction() == 1 || motionEvent.getAction() == 3))) {
                     oVar.b = null;
                     oVar.d = null;
                     oVar.f = null;
@@ -240,8 +240,8 @@ public final class uw extends mc9 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uw(p04 p04Var, Context context, stb stbVar) {
-        super(context, stbVar);
+    public uw(p04 p04Var, Context context, hvb hvbVar) {
+        super(context, hvbVar);
         this.h3 = p04Var;
         this.g3 = new Paint(1);
     }

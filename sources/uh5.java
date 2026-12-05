@@ -1,325 +1,290 @@
 // default package
 
-import android.util.Pair;
-import java.util.Arrays;
-import java.util.Collections;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.style.ForegroundColorSpan;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class uh5 implements ex3 {
-    public static final double[] r = {23.976023976023978d, 24.0d, 25.0d, 29.97002997002997d, 30.0d, 50.0d, 59.94005994005994d, 60.0d};
-    public String a;
-    public v7c b;
-    public final z4a c;
-    public final String d;
-    public final d38 e;
-    public final ao7 f;
-    public final boolean[] g = new boolean[4];
-    public final th5 h;
-    public long i;
-    public boolean j;
-    public boolean k;
-    public long l;
-    public long m;
-    public long n;
-    public long o;
-    public boolean p;
-    public boolean q;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class uh5 extends sd9 {
+    public final Context c;
+    public final j2a d;
+    public sh5 e;
+    public int f;
+    public boolean h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
+    public final /* synthetic */ vh5 x;
 
-    public uh5(z4a z4aVar, String str) {
-        this.c = z4aVar;
-        this.d = str;
-        th5 th5Var = new th5();
-        th5Var.a = new byte[128];
-        this.h = th5Var;
-        if (z4aVar != null) {
-            this.f = new ao7(es7.H2);
-            this.e = new d38();
-        } else {
-            this.f = null;
-            this.e = null;
-        }
-        this.m = -9223372036854775807L;
-        this.o = -9223372036854775807L;
+    public uh5(vh5 vh5Var, Context context) {
+        this.x = vh5Var;
+        this.c = context;
+        j2a j2aVar = new j2a(true);
+        this.d = j2aVar;
+        j2aVar.a = new th5(this);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:44:0x01b1  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x01cb  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x01f8  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x01fa  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x01de  */
-    @Override // ex3
+    @Override // yd9
+    public final void A(ue9 ue9Var) {
+        View view = ue9Var.a;
+        if (view instanceof wn6) {
+            ((wn6) view).a();
+        }
+    }
+
+    @Override // sd9
+    public final boolean D(ue9 ue9Var) {
+        View view = ue9Var.a;
+        return !((view instanceof wn6) && this.x.V1.contains(Long.valueOf(((wn6) view).getUserId()))) && ue9Var.f == 0;
+    }
+
+    @Override // yd9
+    public final int b() {
+        return this.f;
+    }
+
+    @Override // yd9
+    public final int d(int i) {
+        if (i == 0) {
+            return 2;
+        }
+        if (i == this.r) {
+            return 3;
+        }
+        return (i == this.w || i == this.s) ? 1 : 0;
+    }
+
+    @Override // yd9
+    public final void f() {
+        this.f = 1;
+        j2a j2aVar = this.d;
+        int size = j2aVar.g.size();
+        if (size != 0) {
+            int i = this.f;
+            this.s = i;
+            this.f = size + 1 + i;
+        } else {
+            this.s = -1;
+        }
+        int size2 = j2aVar.e.size();
+        if (size2 != 0) {
+            int i2 = this.f;
+            this.w = i2;
+            this.f = size2 + 1 + i2;
+        } else {
+            this.w = -1;
+        }
+        int i3 = this.f;
+        this.f = i3 + 1;
+        this.r = i3;
+        super.f();
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x006b  */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x00aa  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x00b9 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x0107  */
+    /* JADX WARN: Removed duplicated region for block: B:61:0x006e  */
+    @Override // yd9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void b(d38 d38Var) {
-        th5 th5Var;
-        ao7 ao7Var;
-        int i;
+    public final void t(ue9 ue9Var, int i) {
+        TLObject tLObject;
         boolean z;
-        long j;
-        long j2;
+        TLRPC.User X1;
+        int size;
+        String str;
         boolean z2;
-        boolean z3;
-        long j3;
-        int i2;
-        float f;
-        int i3;
-        float f2;
-        int i4;
-        long j4;
-        this.b.getClass();
-        int i5 = d38Var.b;
-        int i6 = d38Var.c;
-        byte[] bArr = d38Var.a;
-        this.i += d38Var.a();
-        this.b.e(d38Var.a(), d38Var);
-        while (true) {
-            int b = kmd.b(bArr, i5, i6, this.g);
-            th5Var = this.h;
-            ao7Var = this.f;
-            if (b == i6) {
-                break;
-            }
-            int i7 = b + 3;
-            int i8 = d38Var.a[i7] & 255;
-            int i9 = b - i5;
-            if (this.k) {
-                i = i6;
-            } else {
-                if (i9 > 0) {
-                    th5Var.a(i5, b, bArr);
+        int size2;
+        j2a j2aVar = this.d;
+        ArrayList arrayList = j2aVar.e;
+        ArrayList arrayList2 = j2aVar.g;
+        int i2 = ue9Var.f;
+        View view = ue9Var.a;
+        SpannableStringBuilder spannableStringBuilder = null;
+        if (i2 != 0) {
+            if (i2 == 1) {
+                q95 q95Var = (q95) view;
+                if (i == this.s) {
+                    q95Var.setText(ag6.M0(2131752341, null));
+                    return;
+                } else {
+                    if (i == this.w) {
+                        q95Var.setText(ag6.M0(2131749298, null));
+                        return;
+                    }
+                    return;
                 }
-                int i10 = i9 < 0 ? -i9 : 0;
-                if (th5Var.d) {
-                    int i11 = th5Var.b - i10;
-                    th5Var.b = i11;
-                    if (th5Var.c == 0 && i8 == 181) {
-                        th5Var.c = i11;
-                        i = i6;
-                    } else {
-                        th5Var.d = false;
-                        String str = this.a;
-                        str.getClass();
-                        byte[] copyOf = Arrays.copyOf(th5Var.a, th5Var.b);
-                        int i12 = copyOf[4] & 255;
-                        byte b2 = copyOf[5];
-                        i = i6;
-                        int i13 = (i12 << 4) | ((b2 & 255) >> 4);
-                        int i14 = ((b2 & 15) << 8) | (copyOf[6] & 255);
-                        int i15 = (copyOf[7] & 240) >> 4;
-                        if (i15 == 2) {
-                            f = i14 << 2;
-                            i3 = i13 * 3;
-                        } else if (i15 == 3) {
-                            f = i14 << 4;
-                            i3 = i13 * 9;
-                        } else if (i15 != 4) {
-                            f2 = 1.0f;
-                            dr4 dr4Var = new dr4();
-                            dr4Var.a = str;
-                            dr4Var.r = jk7.n(this.d);
-                            dr4Var.s = jk7.n("video/mpeg2");
-                            dr4Var.z = i13;
-                            dr4Var.A = i14;
-                            dr4Var.H = f2;
-                            dr4Var.v = Collections.singletonList(copyOf);
-                            er4 er4Var = new er4(dr4Var);
-                            i4 = (copyOf[7] & 15) - 1;
-                            if (i4 >= 0 || i4 >= 8) {
-                                j4 = 0;
-                            } else {
-                                double d = r[i4];
-                                byte b3 = copyOf[th5Var.c + 9];
-                                int i16 = (b3 & 96) >> 5;
-                                if (i16 != (b3 & 31)) {
-                                    d = ((i16 + 1.0d) / (r6 + 1)) * d;
-                                }
-                                j4 = (long) (1000000.0d / d);
-                            }
-                            Pair create = Pair.create(er4Var, Long.valueOf(j4));
-                            this.b.g((er4) create.first);
-                            this.l = ((Long) create.second).longValue();
-                            this.k = true;
+            }
+            return;
+        }
+        int i3 = this.s;
+        if (i3 >= 0 && i > i3) {
+            if (i < arrayList2.size() + i3 + 1) {
+                tLObject = (TLObject) arrayList2.get((i - this.s) - 1);
+                z = tLObject instanceof TLRPC.User;
+                vh5 vh5Var = this.x;
+                if (z) {
+                    X1 = (TLRPC.User) tLObject;
+                } else if (tLObject instanceof TLRPC.ChannelParticipant) {
+                    X1 = kh7.s1(vh5Var.a).X1(Long.valueOf(e97.C1(((TLRPC.ChannelParticipant) tLObject).peer)));
+                } else if (!(tLObject instanceof TLRPC.ChatParticipant)) {
+                    return;
+                } else {
+                    X1 = kh7.s1(vh5Var.a).X1(Long.valueOf(((TLRPC.ChatParticipant) tLObject).user_id));
+                }
+                String p = bjc.p(X1);
+                size = arrayList2.size();
+                if (size != 0) {
+                    int i4 = size + 1;
+                    if (i4 > i) {
+                        str = j2aVar.n;
+                        z2 = true;
+                        if (!z2 || p == null || (size2 = arrayList.size()) == 0 || size2 + 1 <= i) {
+                            p = null;
                         } else {
-                            f = i14 * 121;
-                            i3 = i13 * 100;
-                        }
-                        f2 = f / i3;
-                        dr4 dr4Var2 = new dr4();
-                        dr4Var2.a = str;
-                        dr4Var2.r = jk7.n(this.d);
-                        dr4Var2.s = jk7.n("video/mpeg2");
-                        dr4Var2.z = i13;
-                        dr4Var2.A = i14;
-                        dr4Var2.H = f2;
-                        dr4Var2.v = Collections.singletonList(copyOf);
-                        er4 er4Var2 = new er4(dr4Var2);
-                        i4 = (copyOf[7] & 15) - 1;
-                        if (i4 >= 0) {
-                        }
-                        j4 = 0;
-                        Pair create2 = Pair.create(er4Var2, Long.valueOf(j4));
-                        this.b.g((er4) create2.first);
-                        this.l = ((Long) create2.second).longValue();
-                        this.k = true;
-                    }
-                } else {
-                    i = i6;
-                    if (i8 == 179) {
-                        th5Var.d = true;
-                    }
-                }
-                th5Var.a(0, 3, th5.e);
-            }
-            if (ao7Var != null) {
-                if (i9 > 0) {
-                    ao7Var.a(i5, b, bArr);
-                    i2 = 0;
-                } else {
-                    i2 = -i9;
-                }
-                if (ao7Var.b(i2)) {
-                    int m = kmd.m(ao7Var.e, ao7Var.d);
-                    String str2 = hic.a;
-                    byte[] bArr2 = ao7Var.d;
-                    d38 d38Var2 = this.e;
-                    d38Var2.L(m, bArr2);
-                    this.c.a(this.o, d38Var2);
-                }
-                if (i8 == 178) {
-                    z = true;
-                    if (d38Var.a[b + 2] == 1) {
-                        ao7Var.d(i8);
-                    }
-                    if (i8 != 0 || i8 == 179) {
-                        int i17 = i - b;
-                        if (this.q && this.k) {
-                            j3 = this.o;
-                            if (j3 != -9223372036854775807L) {
-                                j = -9223372036854775807L;
-                                this.b.a(j3, this.p ? 1 : 0, ((int) (this.i - this.n)) - i17, i17, null);
-                                if (this.j || this.q) {
-                                    this.n = this.i - i17;
-                                    j2 = this.m;
-                                    if (j2 == j) {
-                                        long j5 = this.o;
-                                        j2 = j5 != j ? j5 + this.l : j;
+                            String str2 = j2aVar.c;
+                            if (str2.startsWith("@")) {
+                                str2 = str2.substring(1);
+                            }
+                            try {
+                                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+                                spannableStringBuilder2.append((CharSequence) "@");
+                                spannableStringBuilder2.append((CharSequence) p);
+                                int A1 = pl.A1(p, str2);
+                                if (A1 != -1) {
+                                    int length = str2.length();
+                                    if (A1 == 0) {
+                                        length++;
+                                    } else {
+                                        A1++;
                                     }
-                                    this.o = j2;
-                                    z2 = false;
-                                    this.p = false;
-                                    this.m = j;
-                                    z3 = true;
-                                    this.j = true;
-                                } else {
-                                    z3 = true;
-                                    z2 = false;
+                                    spannableStringBuilder2.setSpan(new ForegroundColorSpan(lvb.w0(null, lvb.gh, false)), A1, length + A1, 33);
                                 }
-                                this.q = i8 == 0 ? z3 : z2;
+                                p = spannableStringBuilder2;
+                            } catch (Exception e) {
+                                ef4.g(e, true);
                             }
                         }
-                        j = -9223372036854775807L;
-                        if (this.j) {
+                        if (str != null) {
+                            String r = bjc.r(X1);
+                            SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(r);
+                            int A12 = pl.A1(r, str);
+                            if (A12 != -1) {
+                                spannableStringBuilder3.setSpan(new ForegroundColorSpan(lvb.w0(null, lvb.gh, false)), A12, str.length() + A12, 33);
+                            }
+                            spannableStringBuilder = spannableStringBuilder3;
                         }
-                        this.n = this.i - i17;
-                        j2 = this.m;
-                        if (j2 == j) {
-                        }
-                        this.o = j2;
-                        z2 = false;
-                        this.p = false;
-                        this.m = j;
-                        z3 = true;
-                        this.j = true;
-                        this.q = i8 == 0 ? z3 : z2;
-                    } else if (i8 == 184) {
-                        this.p = z;
+                        wn6 wn6Var = (wn6) view;
+                        wn6Var.setTag(Integer.valueOf(i));
+                        wn6Var.setCustomImageVisible(vh5Var.V1.contains(Long.valueOf(X1.id)));
+                        wn6Var.c(X1, spannableStringBuilder, p, false);
                     }
-                    i5 = i7;
-                    i6 = i;
+                    i -= i4;
                 }
-            }
-            z = true;
-            if (i8 != 0) {
-            }
-            int i172 = i - b;
-            if (this.q) {
-                j3 = this.o;
-                if (j3 != -9223372036854775807L) {
+                str = null;
+                z2 = false;
+                if (z2) {
                 }
+                p = null;
+                if (str != null) {
+                }
+                wn6 wn6Var2 = (wn6) view;
+                wn6Var2.setTag(Integer.valueOf(i));
+                wn6Var2.setCustomImageVisible(vh5Var.V1.contains(Long.valueOf(X1.id)));
+                wn6Var2.c(X1, spannableStringBuilder, p, false);
             }
-            j = -9223372036854775807L;
-            if (this.j) {
+        }
+        int i5 = this.w;
+        if (i5 >= 0 && i > i5) {
+            if (i < arrayList.size() + i5 + 1) {
+                tLObject = (TLObject) arrayList.get((i - this.w) - 1);
+                z = tLObject instanceof TLRPC.User;
+                vh5 vh5Var2 = this.x;
+                if (z) {
+                }
+                String p2 = bjc.p(X1);
+                size = arrayList2.size();
+                if (size != 0) {
+                }
+                str = null;
+                z2 = false;
+                if (z2) {
+                }
+                p2 = null;
+                if (str != null) {
+                }
+                wn6 wn6Var22 = (wn6) view;
+                wn6Var22.setTag(Integer.valueOf(i));
+                wn6Var22.setCustomImageVisible(vh5Var2.V1.contains(Long.valueOf(X1.id)));
+                wn6Var22.c(X1, spannableStringBuilder, p2, false);
             }
-            this.n = this.i - i172;
-            j2 = this.m;
-            if (j2 == j) {
+        }
+        tLObject = null;
+        z = tLObject instanceof TLRPC.User;
+        vh5 vh5Var22 = this.x;
+        if (z) {
+        }
+        String p22 = bjc.p(X1);
+        size = arrayList2.size();
+        if (size != 0) {
+        }
+        str = null;
+        z2 = false;
+        if (z2) {
+        }
+        p22 = null;
+        if (str != null) {
+        }
+        wn6 wn6Var222 = (wn6) view;
+        wn6Var222.setTag(Integer.valueOf(i));
+        wn6Var222.setCustomImageVisible(vh5Var22.V1.contains(Long.valueOf(X1.id)));
+        wn6Var222.c(X1, spannableStringBuilder, p22, false);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r8v4, types: [android.view.View, q95] */
+    /* JADX WARN: Type inference failed for: r8v6, types: [android.view.View] */
+    /* JADX WARN: Type inference failed for: r8v7, types: [android.view.View] */
+    @Override // yd9
+    public final ue9 x(ViewGroup viewGroup, int i) {
+        wn6 wn6Var;
+        if (i != 0) {
+            Context context = this.c;
+            if (i == 1) {
+                ?? q95Var = new q95(context, null);
+                jwb.h(lvb.ah, null, q95Var);
+                q95Var.setTextColor(lvb.Hh);
+                wn6Var = q95Var;
+            } else if (i != 2) {
+                wn6Var = new View(context);
+            } else {
+                ?? view = new View(context);
+                view.setLayoutParams(new ge9(-1, pl.M(56.0f)));
+                wn6Var = view;
             }
-            this.o = j2;
-            z2 = false;
-            this.p = false;
-            this.m = j;
-            z3 = true;
-            this.j = true;
-            this.q = i8 == 0 ? z3 : z2;
-            i5 = i7;
-            i6 = i;
+        } else {
+            wn6 wn6Var2 = new wn6(this.c, 2, 2, false, null);
+            wn6Var2.setCustomRightImage(R.drawable.msg_invited);
+            wn6Var2.setNameColor(lvb.w0(null, lvb.eh, false));
+            int w0 = lvb.w0(null, lvb.ch, false);
+            int w02 = lvb.w0(null, lvb.gh, false);
+            wn6Var2.P = true;
+            wn6Var2.I = w0;
+            wn6Var2.J = w02;
+            wn6Var2.setDividerColor(lvb.kh);
+            wn6Var = wn6Var2;
         }
-        if (!this.k) {
-            th5Var.a(i5, i6, bArr);
-        }
-        if (ao7Var != null) {
-            ao7Var.a(i5, i6, bArr);
-        }
-    }
-
-    @Override // ex3
-    public final void d() {
-        kmd.a(this.g);
-        th5 th5Var = this.h;
-        th5Var.d = false;
-        th5Var.b = 0;
-        th5Var.c = 0;
-        ao7 ao7Var = this.f;
-        if (ao7Var != null) {
-            ao7Var.c();
-        }
-        this.i = 0L;
-        this.j = false;
-        this.m = -9223372036854775807L;
-        this.o = -9223372036854775807L;
-    }
-
-    @Override // ex3
-    public final void f() {
-        this.b.getClass();
-        long j = this.o;
-        if (j != -9223372036854775807L) {
-            boolean z = this.p;
-            this.b.a(j, z ? 1 : 0, (int) (this.i - this.n), 0, null);
-        }
-    }
-
-    @Override // ex3
-    public final void g(int i, long j) {
-        this.m = j;
-    }
-
-    @Override // ex3
-    public final void h(ha4 ha4Var, jcc jccVar) {
-        jccVar.a();
-        jccVar.b();
-        this.a = jccVar.e;
-        jccVar.b();
-        this.b = ha4Var.e0(jccVar.d, 2);
-        z4a z4aVar = this.c;
-        if (z4aVar != null) {
-            z4aVar.b(ha4Var, jccVar);
-        }
-    }
-
-    @Override // ex3
-    public final void e() {
+        return new dd9(wn6Var);
     }
 }

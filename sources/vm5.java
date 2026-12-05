@@ -1,45 +1,51 @@
 // default package
 
-import android.os.IBinder;
-import android.os.Parcel;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class vm5 implements xm5 {
-    public IBinder a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public abstract class vm5 extends FrameLayout {
+    public static final HashSet b = new HashSet();
+    public static boolean c = false;
+    public final boolean a;
 
-    public final boolean a(p73 p73Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.customtabs.ICustomTabsService");
-            obtain.writeStrongBinder(p73Var);
-            this.a.transact(3, obtain, obtain2, 0);
-            obtain2.readException();
-            return obtain2.readInt() != 0;
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
+    public vm5(Context context) {
+        super(context);
+        this.a = tla.o() == 2;
+    }
+
+    public final void a(boolean z) {
+        c = false;
+        if (z) {
+            setLayerType(0, null);
+        }
+        HashSet hashSet = b;
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            ((View) it.next()).invalidate();
+        }
+        hashSet.clear();
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        if (c) {
+            b.add(this);
+        } else {
+            super.invalidate();
         }
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
-    }
-
-    public final boolean b() {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.customtabs.ICustomTabsService");
-            obtain.writeLong(0L);
-            this.a.transact(2, obtain, obtain2, 0);
-            obtain2.readException();
-            return obtain2.readInt() != 0;
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (c) {
+            b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
         }
     }
 }

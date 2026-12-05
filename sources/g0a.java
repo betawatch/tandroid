@@ -1,27 +1,40 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class g0a {
-    public static final g0a a;
-    public static final g0a b;
-    public static final /* synthetic */ g0a[] c;
+import java.io.Closeable;
 
-    static {
-        g0a g0aVar = new g0a("LINE", 0);
-        a = g0aVar;
-        g0a g0aVar2 = new g0a("TAB", 1);
-        b = g0aVar2;
-        c = new g0a[]{g0aVar, g0aVar2};
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class g0a implements m76, Closeable {
+    public final String a;
+    public final f0a b;
+    public boolean c;
+
+    public g0a(String str, f0a f0aVar) {
+        this.a = str;
+        this.b = f0aVar;
     }
 
-    public static g0a valueOf(String str) {
-        return (g0a) Enum.valueOf(g0a.class, str);
+    public final void a(bp bpVar, h76 h76Var) {
+        bpVar.getClass();
+        h76Var.getClass();
+        if (this.c) {
+            xob.c("Already attached to lifecycleOwner");
+            return;
+        }
+        this.c = true;
+        h76Var.a(this);
+        bpVar.f(this.a, this.b.e);
     }
 
-    public static g0a[] values() {
-        return (g0a[]) c.clone();
+    @Override // m76
+    public final void b(p76 p76Var, f76 f76Var) {
+        if (f76Var == f76.ON_DESTROY) {
+            this.c = false;
+            p76Var.m().b(this);
+        }
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
     }
 }

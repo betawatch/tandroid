@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wg implements DialogInterface.OnClickListener {
     public final /* synthetic */ byte a;
@@ -33,35 +33,35 @@ public final /* synthetic */ class wg implements DialogInterface.OnClickListener
         switch (b) {
             case 0:
                 Context context = (Context) obj3;
-                x73 x73Var = (x73) obj2;
+                w73 w73Var = (w73) obj2;
                 vg vgVar = (vg) obj;
                 int i2 = ((int[]) obj4)[i];
                 if (i2 != 100) {
                     vgVar.a(Integer.valueOf(i2), "");
                     break;
                 } else {
-                    new fj(context, i2, x73Var, vgVar).show();
+                    new fj(context, i2, w73Var, vgVar).show();
                     break;
                 }
             default:
                 p pVar = (p) obj4;
                 ArrayList arrayList = (ArrayList) obj2;
                 ArrayList arrayList2 = (ArrayList) obj;
-                q78 q78Var = new q78(pVar, (Runnable) obj3);
+                y88 y88Var = new y88(pVar, (Runnable) obj3);
                 TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard = pVar.z0;
                 int i3 = (tL_paymentSavedCredentialsCard == null && pVar.y0 == null) ? 0 : 1;
                 if ((tL_paymentSavedCredentialsCard == null && pVar.y0 == null) || i != 0) {
                     if (i >= i3 && i < arrayList.size() + i3) {
                         TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard2 = (TLRPC.TL_paymentSavedCredentialsCard) arrayList.get(i - i3);
                         pVar.z0 = tL_paymentSavedCredentialsCard2;
-                        q78Var.c(null, tL_paymentSavedCredentialsCard2.title, true, null, tL_paymentSavedCredentialsCard2);
+                        y88Var.c(null, tL_paymentSavedCredentialsCard2.title, true, null, tL_paymentSavedCredentialsCard2);
                         break;
                     } else if (i >= arrayList2.size() - 1) {
                         if (i == arrayList2.size() - 1) {
                             p pVar2 = new p(pVar.c1, pVar.D0, pVar.O0, pVar.P0, 2, pVar.F0, pVar.H0, pVar.I0, null, pVar.y0, pVar.J0, pVar.V0, null, pVar.s0, pVar.X0);
                             pVar2.d1 = pVar.d1;
                             pVar2.e1 = pVar.e1;
-                            pVar2.U = q78Var;
+                            pVar2.U = y88Var;
                             pVar.presentFragment(pVar2);
                             break;
                         }
@@ -71,7 +71,7 @@ public final /* synthetic */ class wg implements DialogInterface.OnClickListener
                         pVar3.d1 = pVar.d1;
                         pVar3.e1 = pVar.e1;
                         pVar3.G0 = tL_paymentFormMethod;
-                        pVar3.U = q78Var;
+                        pVar3.U = y88Var;
                         pVar.presentFragment(pVar3);
                         break;
                     }

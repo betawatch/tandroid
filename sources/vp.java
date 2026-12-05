@@ -4,21 +4,19 @@ import android.content.res.TypedArray;
 import android.util.AttributeSet;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class vp {
     public final TextView a;
-    public final vu2 b;
+    public final p35 b;
 
     public vp(TextView textView) {
         this.a = textView;
-        vu2 vu2Var = new vu2();
-        vu2Var.a = new d14(textView);
-        this.b = vu2Var;
+        this.b = new p35(textView);
     }
 
     public final void a(AttributeSet attributeSet, int i) {
-        TypedArray obtainStyledAttributes = this.a.getContext().obtainStyledAttributes(attributeSet, g79.i, i, 0);
+        TypedArray obtainStyledAttributes = this.a.getContext().obtainStyledAttributes(attributeSet, p89.i, i, 0);
         try {
             boolean z = obtainStyledAttributes.hasValue(14) ? obtainStyledAttributes.getBoolean(14, true) : true;
             obtainStyledAttributes.recycle();
@@ -30,10 +28,10 @@ public final class vp {
     }
 
     public final void b(boolean z) {
-        ((wqe) this.b.a).b(z);
+        ((mse) this.b.a).b(z);
     }
 
     public final void c(boolean z) {
-        ((wqe) this.b.a).c(z);
+        ((mse) this.b.a).c(z);
     }
 }

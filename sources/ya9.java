@@ -1,22 +1,21 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ya9 extends bec {
-    public static final /* synthetic */ int b = 0;
+public interface ya9 {
+    void j(View view, nb9 nb9Var, boolean z, boolean z2);
 
-    static {
-        bec.h(new ya9());
-    }
+    boolean k();
 
-    @Override // bec
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        mn4 mn4Var = new mn4(context, null);
-        mn4Var.setViewType(16);
-        mn4Var.setMinimumHeight(pl.M(48.0f));
-        return mn4Var;
-    }
+    boolean m();
+
+    void q(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z);
+
+    void s();
+
+    boolean u();
 }

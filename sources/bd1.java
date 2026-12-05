@@ -15,7 +15,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
 public final class bd1 extends View {
     public Layout.Alignment E;
@@ -34,8 +34,8 @@ public final class bd1 extends View {
     public ad1 R;
     public String S;
     public String T;
-    public qic U;
-    public qic V;
+    public fkc U;
+    public fkc V;
     public final ad1[] a;
     public final Paint b;
     public final TextPaint c;
@@ -78,12 +78,12 @@ public final class bd1 extends View {
         if (TextUtils.isEmpty(str) || f5 <= 0.0f || f4 <= 0.0f) {
             return;
         }
-        int p1 = wtb.p1(f5, this.F);
+        int p1 = lvb.p1(f5, this.F);
         TextPaint textPaint = this.c;
         textPaint.setColor(p1);
         float f6 = this.G;
         if (f6 > 0.0f) {
-            textPaint.setShadowLayer(f6, this.H, this.I, wtb.p1(f5 * f5, this.J));
+            textPaint.setShadowLayer(f6, this.H, this.I, lvb.p1(f5 * f5, this.J));
         } else {
             textPaint.clearShadowLayer();
         }
@@ -124,12 +124,12 @@ public final class bd1 extends View {
         for (ad1 ad1Var : this.a) {
             ad1Var.i = null;
             um umVar = ad1Var.e;
-            nqb nqbVar = ad1Var.h;
-            umVar.e(true, nqbVar == null ? 0.0f : nqbVar.j() + pl.M(31.0f) + pl.M(31.0f));
+            asb asbVar = ad1Var.h;
+            umVar.e(true, asbVar == null ? 0.0f : asbVar.j() + pl.M(31.0f) + pl.M(31.0f));
         }
-        qic qicVar = this.V;
-        if (qicVar != null) {
-            qicVar.a(Float.valueOf(1.0f));
+        fkc fkcVar = this.V;
+        if (fkcVar != null) {
+            fkcVar.a(Float.valueOf(1.0f));
         }
         invalidate();
     }
@@ -201,10 +201,10 @@ public final class bd1 extends View {
                 f = 1.0f;
                 z = false;
             } else {
-                float interpolation = k63.h.getInterpolation(elapsedRealtime);
-                qic qicVar = this.V;
-                if (qicVar != null) {
-                    qicVar.a(Float.valueOf(interpolation));
+                float interpolation = j63.h.getInterpolation(elapsedRealtime);
+                fkc fkcVar = this.V;
+                if (fkcVar != null) {
+                    fkcVar.a(Float.valueOf(interpolation));
                 }
                 invalidate();
                 z = z4;
@@ -225,8 +225,8 @@ public final class bd1 extends View {
             RectF rectF = ad1Var2.f;
             float f7 = f6;
             float d = umVar.d(ad1Var2.h != null ? z3 : false);
-            nqb nqbVar = ad1Var2.h;
-            float j = nqbVar == null ? 0.0f : nqbVar.j() + pl.M(31.0f) + pl.M(31.0f);
+            asb asbVar = ad1Var2.h;
+            float j = asbVar == null ? 0.0f : asbVar.j() + pl.M(31.0f) + pl.M(31.0f);
             if (z) {
                 float f8 = ad1Var2.k ? ad1Var2.j : j;
                 if (ad1Var2.h == null) {
@@ -268,7 +268,7 @@ public final class bd1 extends View {
                 float T1 = pl.T1(0.8f, 1.0f, d) * ad1Var2.c.a(0.04f);
                 canvas2.save();
                 canvas2.scale(T1, T1, i2, a);
-                int p1 = wtb.p1(d, -1946157056);
+                int p1 = lvb.p1(d, -1946157056);
                 Paint paint = this.b;
                 paint.setColor(p1);
                 canvas2.drawRoundRect(rectF, f11, f11, paint);
@@ -286,21 +286,21 @@ public final class bd1 extends View {
                 }
                 canvas2.save();
                 canvas2.clipRect(rectF.left + pl.M(24.0f), rectF.top, rectF.right - pl.M(24.0f), rectF.bottom);
-                nqb nqbVar2 = ad1Var2.i;
-                if (nqbVar2 == null) {
+                asb asbVar2 = ad1Var2.i;
+                if (asbVar2 == null) {
                     ad1Var = ad1Var2;
                     f5 = 0.0f;
                 } else if (f10 > 0.0f) {
                     ad1Var = ad1Var2;
                     f5 = 0.0f;
-                    nqbVar2.c(i2 - (nqbVar2.j() / 2.0f), a, d * 0.85f * f10, -1, canvas);
+                    asbVar2.c(i2 - (asbVar2.j() / 2.0f), a, d * 0.85f * f10, -1, canvas);
                 } else {
                     ad1Var = ad1Var2;
                     f5 = 0.0f;
                 }
-                nqb nqbVar3 = ad1Var.h;
-                if (nqbVar3 != null && f4 > f5) {
-                    nqbVar3.c(i2 - (nqbVar3.j() / 2.0f), a, d * 0.85f * f4, -1, canvas);
+                asb asbVar3 = ad1Var.h;
+                if (asbVar3 != null && f4 > f5) {
+                    asbVar3.c(i2 - (asbVar3.j() / 2.0f), a, d * 0.85f * f4, -1, canvas);
                 }
                 canvas.restore();
                 canvas.restore();
@@ -336,7 +336,7 @@ public final class bd1 extends View {
 
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        qic qicVar;
+        fkc fkcVar;
         if (motionEvent.getAction() == 0) {
             this.d = null;
             for (ad1 ad1Var : this.a) {
@@ -357,8 +357,8 @@ public final class bd1 extends View {
                 ad1 ad1Var2 = this.d;
                 this.d = null;
                 ad1Var2.c.c(false);
-                if (motionEvent.getAction() == 1 && (qicVar = this.U) != null) {
-                    qicVar.a(Integer.valueOf(ad1Var2.a));
+                if (motionEvent.getAction() == 1 && (fkcVar = this.U) != null) {
+                    fkcVar.a(Integer.valueOf(ad1Var2.a));
                 }
             }
             return true;
@@ -366,11 +366,11 @@ public final class bd1 extends View {
         return false;
     }
 
-    public void setOnClick(qic qicVar) {
-        this.U = qicVar;
+    public void setOnClick(fkc fkcVar) {
+        this.U = fkcVar;
     }
 
-    public void setOnSwitchProgress(qic qicVar) {
-        this.V = qicVar;
+    public void setOnSwitchProgress(fkc fkcVar) {
+        this.V = fkcVar;
     }
 }

@@ -1,18 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class x2f implements xv7 {
-    public static final x2f a = new x2f();
+public final class x2f extends afe {
+    private static final x2f zzb;
+    private int zzd;
+    private cwe zze;
+    private long zzf;
 
     static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)));
+        x2f x2fVar = new x2f();
+        zzb = x2fVar;
+        afe.k(x2f.class, x2fVar);
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static /* synthetic */ void n(x2f x2fVar, cwe cweVar) {
+        x2fVar.zze = cweVar;
+        x2fVar.zzd |= 1;
+    }
+
+    public static /* synthetic */ void o(x2f x2fVar, long j) {
+        x2fVar.zzd |= 2;
+        x2fVar.zzf = j;
+    }
+
+    public static m2f p() {
+        return (m2f) zzb.f();
+    }
+
+    @Override // afe
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new rne(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
+        }
+        if (i2 == 3) {
+            return new x2f();
+        }
+        if (i2 == 4) {
+            return new m2f(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
         }
         throw null;
     }

@@ -3,9 +3,9 @@
 import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class sk implements su3 {
+public final /* synthetic */ class sk implements tu3 {
     public final /* synthetic */ byte a = 0;
     public final /* synthetic */ float b;
     public final /* synthetic */ Object c;
@@ -17,8 +17,8 @@ public final /* synthetic */ class sk implements su3 {
         this.b = f;
     }
 
-    @Override // su3
-    public final void a(nva nvaVar, boolean z, float f, float f2) {
+    @Override // tu3
+    public final void a(axa axaVar, boolean z, float f, float f2) {
         byte b = this.a;
         Object obj = this.d;
         float f3 = this.b;
@@ -35,16 +35,16 @@ public final /* synthetic */ class sk implements su3 {
                 view.setTag(R.id.spring_was_translation_x_tag, null);
                 break;
             default:
-                cx4 cx4Var = (cx4) obj2;
-                zw4 zw4Var = (zw4) obj;
-                bx4 bx4Var = cx4Var.h1;
+                kx4 kx4Var = (kx4) obj2;
+                hx4 hx4Var = (hx4) obj;
+                jx4 jx4Var = kx4Var.h1;
                 if (!z) {
-                    bx4Var.setTranslationY(f3);
-                    bx4Var.L = false;
-                    cx4Var.j1 = null;
-                    cx4Var.k1 = null;
-                    if (zw4Var != null) {
-                        zw4Var.run();
+                    jx4Var.setTranslationY(f3);
+                    jx4Var.L = false;
+                    kx4Var.j1 = null;
+                    kx4Var.k1 = null;
+                    if (hx4Var != null) {
+                        hx4Var.run();
                         break;
                     }
                 }
@@ -52,9 +52,9 @@ public final /* synthetic */ class sk implements su3 {
         }
     }
 
-    public /* synthetic */ sk(cx4 cx4Var, float f, zw4 zw4Var) {
-        this.c = cx4Var;
+    public /* synthetic */ sk(kx4 kx4Var, float f, hx4 hx4Var) {
+        this.c = kx4Var;
         this.b = f;
-        this.d = zw4Var;
+        this.d = hx4Var;
     }
 }

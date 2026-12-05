@@ -1,34 +1,43 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class gmb extends fv7 {
-    public final /* synthetic */ hmb z0;
+public final class gmb extends td9 {
+    public boolean f3;
+    public boolean g3;
+    public final /* synthetic */ jmb h3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gmb(hmb hmbVar, Context context) {
-        super(13, null, context);
-        this.z0 = hmbVar;
+    public gmb(jmb jmbVar, Context context) {
+        super(context, null);
+        this.h3 = jmbVar;
     }
 
-    @Override // fv7, android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int w0 = wtb.w0(null, wtb.j5, false);
-        hmb hmbVar = this.z0;
-        Paint paint = hmbVar.e;
-        if (w0 != hmbVar.a) {
-            hmbVar.a = w0;
-            setTextColor(w0);
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void o0(int i) {
+        boolean canScrollHorizontally = canScrollHorizontally(-1);
+        boolean canScrollHorizontally2 = canScrollHorizontally(1);
+        if (this.f3 == canScrollHorizontally && this.g3 == canScrollHorizontally2) {
+            return;
         }
-        super.onDraw(canvas);
-        float M = pl.M(31.0f);
-        paint.setColor(wtb.w0(null, wtb.h7, false));
-        canvas.drawLine(pl.M(2.0f), M, getMeasuredWidth() - pl.M(2.0f), M, paint);
-        float measuredHeight = getMeasuredHeight() - pl.M(31.0f);
-        canvas.drawLine(pl.M(2.0f), measuredHeight, getMeasuredWidth() - pl.M(2.0f), measuredHeight, paint);
+        qfb qfbVar = this.h3.d;
+        if (qfbVar != null) {
+            qfbVar.invalidate();
+        }
+        this.f3 = canScrollHorizontally;
+        this.g3 = canScrollHorizontally2;
+    }
+
+    @Override // td9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        my2 previewDelegate;
+        oy2 e = oy2.e();
+        jmb jmbVar = this.h3;
+        gmb gmbVar = jmbVar.e;
+        previewDelegate = jmbVar.getPreviewDelegate();
+        return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, gmbVar, previewDelegate, this.o2);
     }
 }

@@ -2,16 +2,16 @@
 
 import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class oe1 implements rb8 {
+public final /* synthetic */ class oe1 implements zc8 {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ oe1(byte b) {
         this.a = b;
     }
 
-    @Override // rb8
+    @Override // zc8
     public final void a(Status status) {
         switch (this.a) {
             case 0:

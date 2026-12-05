@@ -1,80 +1,32 @@
 // default package
 
-import android.os.Bundle;
-import org.json.JSONObject;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class jme {
-    public static c43 a(String str, Bundle bundle) {
-        bundle.getClass();
-        try {
-            switch (str.hashCode()) {
-                case -1678407252:
-                    if (str.equals("androidx.credentials.TYPE_DIGITAL_CREDENTIAL")) {
-                        try {
-                            String string = bundle.getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON");
-                            string.getClass();
-                            x63 x63Var = new x63("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle);
-                            if (string.length() != 0) {
-                                try {
-                                    new JSONObject(string);
-                                    return x63Var;
-                                } catch (Exception unused) {
-                                }
-                            }
-                            throw new IllegalArgumentException("credentialJson must not be empty, and must be a valid JSON");
-                        } catch (Exception unused2) {
-                            throw new gu4();
-                        }
-                    }
-                    throw new gu4();
-                case -1072734346:
-                    if (str.equals("androidx.credentials.TYPE_RESTORE_CREDENTIAL")) {
-                        String string2 = bundle.getString("androidx.credentials.BUNDLE_KEY_GET_RESTORE_CREDENTIAL_RESPONSE");
-                        if (string2 == null) {
-                            throw new jr7("The device does not contain a restore credential.");
-                        }
-                        x63 x63Var2 = new x63("androidx.credentials.TYPE_RESTORE_CREDENTIAL", bundle);
-                        if (string2.length() != 0) {
-                            try {
-                                new JSONObject(string2);
-                                return x63Var2;
-                            } catch (Exception unused3) {
-                            }
-                        }
-                        throw new IllegalArgumentException("authenticationResponseJson must not be empty, and must be a valid JSON");
-                    }
-                    throw new gu4();
-                case -543568185:
-                    if (str.equals("android.credentials.TYPE_PASSWORD_CREDENTIAL")) {
-                        try {
-                            String string3 = bundle.getString("androidx.credentials.BUNDLE_KEY_ID");
-                            String string4 = bundle.getString("androidx.credentials.BUNDLE_KEY_PASSWORD");
-                            string3.getClass();
-                            string4.getClass();
-                            return new x63(string4, bundle, (byte) 2);
-                        } catch (Exception unused4) {
-                            throw new gu4();
-                        }
-                    }
-                    throw new gu4();
-                case -95037569:
-                    if (str.equals("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL")) {
-                        try {
-                            String string5 = bundle.getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON");
-                            string5.getClass();
-                            return new x63(string5, bundle, (byte) 3);
-                        } catch (Exception unused5) {
-                            throw new gu4();
-                        }
-                    }
-                    throw new gu4();
-                default:
-                    throw new gu4();
+    public static final void a(jz2 jz2Var, Throwable th) {
+        Throwable runtimeException;
+        Iterator it = nz2.a.iterator();
+        while (it.hasNext()) {
+            try {
+                ((mk) it.next()).c(th);
+            } catch (Throwable th2) {
+                if (th == th2) {
+                    runtimeException = th;
+                } else {
+                    runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
+                    wse.a(runtimeException, th);
+                }
+                Thread currentThread = Thread.currentThread();
+                currentThread.getUncaughtExceptionHandler().uncaughtException(currentThread, runtimeException);
             }
-        } catch (gu4 unused6) {
-            return new x63(str, bundle, (byte) 0);
         }
+        try {
+            wse.a(th, new yg3(jz2Var));
+        } catch (Throwable unused) {
+        }
+        Thread currentThread2 = Thread.currentThread();
+        currentThread2.getUncaughtExceptionHandler().uncaughtException(currentThread2, th);
     }
 }

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class nb0 {
     public final String a;
@@ -8,32 +8,32 @@ public final class nb0 {
     public final String c;
     public final String d;
     public final byte e;
-    public final bj2 f;
+    public final aj2 f;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public nb0(String str, String str2, String str3, String str4, int i, bj2 bj2Var) {
+    public nb0(String str, String str2, String str3, String str4, int i, aj2 aj2Var) {
         if (str == null) {
-            h7d.j("Null appIdentifier");
+            b8d.i("Null appIdentifier");
             throw null;
         }
         this.a = str;
         if (str2 == null) {
-            h7d.j("Null versionCode");
+            b8d.i("Null versionCode");
             throw null;
         }
         this.b = str2;
         if (str3 == null) {
-            h7d.j("Null versionName");
+            b8d.i("Null versionName");
             throw null;
         }
         this.c = str3;
         if (str4 == null) {
-            h7d.j("Null installUuid");
+            b8d.i("Null installUuid");
             throw null;
         }
         this.d = str4;
         this.e = i;
-        this.f = bj2Var;
+        this.f = aj2Var;
     }
 
     public final boolean equals(Object obj) {

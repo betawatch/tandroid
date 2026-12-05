@@ -1,40 +1,35 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j0b implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m0b b;
+public final class j0b extends TextView {
+    public final /* synthetic */ float a;
 
-    public /* synthetic */ j0b(m0b m0bVar, byte b) {
-        this.a = b;
-        this.b = m0bVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public j0b(Context context, float f) {
+        super(context);
+        this.a = f;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        m0b m0bVar = this.b;
-        switch (b) {
-            case 0:
-                m0bVar.z0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                m0bVar.d(m0bVar.b0);
-                break;
-            case 1:
-                float x = a10.x((float) Math.pow((r5 * 2.0f) - 2.0f, 2.0d), 0.075f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
-                m0bVar.A0 = x;
-                FrameLayout frameLayout = m0bVar.b;
-                frameLayout.setScaleX(x);
-                frameLayout.setScaleY(m0bVar.A0);
-                m0bVar.invalidate();
-                break;
-            default:
-                m0bVar.z0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                m0bVar.d(m0bVar.b0);
-                break;
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (View.MeasureSpec.getMode(i) != 0) {
+            int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
+            TextPaint textPaint = new TextPaint(getPaint());
+            float f = this.a;
+            textPaint.setTextSize(f);
+            if (textPaint.measureText("0000 0000 0000 0000") > size && size > 0) {
+                f = (float) Math.floor((f * r3) / r1);
+            }
+            if (getTextSize() != f) {
+                setTextSize(0, f);
+            }
         }
+        super.onMeasure(i, i2);
     }
 }

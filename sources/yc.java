@@ -7,7 +7,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.ListAdapter;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class yc {
     public final ContextThemeWrapper a;
@@ -17,7 +17,7 @@ public final class yc {
     public View e;
     public CharSequence f;
     public kk0 g;
-    public f67 h;
+    public p67 h;
     public ListAdapter i;
     public DialogInterface.OnClickListener j;
     public View k;

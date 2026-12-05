@@ -2,72 +2,50 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.text.TextUtils;
+import android.graphics.Path;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class a36 extends FrameLayout {
-    public final RadioButton a;
-    public final TextView b;
-    public final TextView c;
-    public boolean d;
-    public nf6 e;
-    public final byte f;
+    Path a;
+    public final /* synthetic */ b36 b;
 
-    public a36(Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a36(b36 b36Var, Context context) {
         super(context);
-        this.f = (byte) 62;
-        if (wtb.j0 == null) {
-            wtb.Q(context);
+        this.b = b36Var;
+        this.a = new Path();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        float f;
+        b36 b36Var = this.b;
+        if (b36Var.h != null) {
+            if (b36Var.f) {
+                if (view == b36Var.d) {
+                    f = b36Var.e;
+                    canvas.save();
+                    this.a.rewind();
+                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
+                    canvas.clipPath(this.a);
+                    boolean drawChild = super.drawChild(canvas, view, j);
+                    canvas.restore();
+                    return drawChild;
+                }
+            } else if (view == b36Var.c) {
+                f = 1.0f - b36Var.e;
+                canvas.save();
+                this.a.rewind();
+                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
+                canvas.clipPath(this.a);
+                boolean drawChild2 = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild2;
+            }
         }
-        setWillNotDraw(false);
-        RadioButton radioButton = new RadioButton(context);
-        this.a = radioButton;
-        radioButton.setSize(pl.M(20.0f));
-        uub.O(radioButton, wtb.D5, wtb.E5, null);
-        boolean z = qf6.a0;
-        addView(radioButton, sye.d(22, 22.0f, (z ? 5 : 3) | 16, z ? 0 : 20, 0.0f, z ? 20 : 0, 0.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        uub.X(textView, wtb.j5, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setGravity((qf6.a0 ? 5 : 3) | 16);
-        boolean z2 = qf6.a0;
-        addView(textView, sye.d(-1, -1.0f, (z2 ? 5 : 3) | 48, z2 ? 23.0f : 62.0f, 0.0f, z2 ? 62.0f : 23.0f, 17.0f));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        uub.X(textView2, wtb.r5, null);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(truncateAt);
-        textView2.setGravity((qf6.a0 ? 5 : 3) | 16);
-        boolean z3 = qf6.a0;
-        addView(textView2, sye.d(-1, -1.0f, (z3 ? 5 : 3) | 48, z3 ? 23.0f : 62.0f, 20.0f, z3 ? 62.0f : 23.0f, 0.0f));
-    }
-
-    public nf6 getCurrentLocale() {
-        return this.e;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            boolean z = qf6.a0;
-            byte b = this.f;
-            canvas.drawLine(z ? 0.0f : pl.M(b - 3), getMeasuredHeight() - 1, getMeasuredWidth() - (qf6.a0 ? pl.M(b - 3) : 0), getMeasuredHeight() - 1, wtb.j0);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(60.0f) + (this.d ? 1 : 0), TLObject.FLAG_30));
+        return super.drawChild(canvas, view, j);
     }
 }

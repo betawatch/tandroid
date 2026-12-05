@@ -1,39 +1,107 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class kyc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ jic c;
-    public final /* synthetic */ TL_wallet.walletTransaction d;
-    public final /* synthetic */ String e;
+public final class kyc extends FrameLayout implements evb {
+    public final hvb a;
+    public final x0 b;
+    public final TextView[] c;
+    public int d;
+    public boolean e;
+    public final um f;
+    public final Paint h;
 
-    public /* synthetic */ kyc(WalletEngine2 walletEngine2, jic jicVar, TL_wallet.walletTransaction wallettransaction, String str, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = jicVar;
-        this.d = wallettransaction;
-        this.e = str;
+    public kyc(Context context, CharSequence[] charSequenceArr, pw9 pw9Var, hvb hvbVar) {
+        super(context);
+        this.d = 0;
+        this.e = false;
+        this.h = new Paint(1);
+        this.a = hvbVar;
+        x0 x0Var = new x0(this, context, hvbVar);
+        this.b = x0Var;
+        this.f = new um(new jyc(this, (byte) 0), 420L, j63.h);
+        x0Var.setOrientation(0);
+        x0Var.setPadding(pl.M(3.0f), pl.M(3.0f), pl.M(3.0f), pl.M(3.0f));
+        this.c = new TextView[charSequenceArr.length];
+        int i = 0;
+        while (i < charSequenceArr.length) {
+            TextView textView = new TextView(context);
+            textView.setPadding(pl.M(12.0f), pl.M(6.0f), pl.M(12.0f), pl.M(6.0f));
+            textView.setTypeface(pl.o());
+            textView.setTextSize(1, 14.0f);
+            textView.setText(charSequenceArr[i]);
+            textView.setOnClickListener(new ie((Object) this, (Object) pw9Var, i, (byte) 21));
+            x6f.a(textView);
+            this.b.addView(textView, j0f.q(-2, -2, 0.0f, 19, i == 0 ? 0 : 3, 0, 0, 0));
+            this.c[i] = textView;
+            i++;
+        }
+        addView(this.b, j0f.e(-2, -2, 17));
+        updateColors();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.e;
-        TL_wallet.walletTransaction wallettransaction = this.d;
-        jic jicVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$emulateRotateKey$32(jicVar, wallettransaction, str);
-                break;
-            default:
-                walletEngine2.lambda$previewTonConnect$1(jicVar, wallettransaction, str);
-                break;
+    public final void a() {
+        int i = 0;
+        float e = this.f.e(false, this.d);
+        while (true) {
+            TextView[] textViewArr = this.c;
+            if (i >= textViewArr.length) {
+                this.b.invalidate();
+                return;
+            }
+            float l = Utilities.l(1.0f - Math.abs(e - i));
+            TextView textView = textViewArr[i];
+            int i2 = lvb.z6;
+            hvb hvbVar = this.a;
+            textView.setTextColor(mo2.f(l, lvb.v0(i2, hvbVar), lvb.v0(lvb.Fi, hvbVar)));
+            i++;
         }
+    }
+
+    @Override // evb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(lvb.z6));
+        hashSet.add(Integer.valueOf(lvb.Fi));
+        hashSet.add(Integer.valueOf(lvb.d6));
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        x0 x0Var;
+        if (this.e && view == (x0Var = this.b)) {
+            float O = pl.O(1.67f);
+            float O2 = pl.O(0.67f);
+            Paint paint = this.h;
+            paint.setShadowLayer(O, 0.0f, O2, 520093696);
+            paint.setColor(lvb.v0(lvb.d6, this.a));
+            RectF rectF = pl.P;
+            rectF.set(x0Var.getX(), x0Var.getY(), x0Var.getX() + x0Var.getWidth(), x0Var.getY() + x0Var.getHeight());
+            canvas.drawRoundRect(rectF, pl.M(18.0f), pl.M(18.0f), paint);
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    public void setSelected(int i) {
+        if (this.d == i) {
+            return;
+        }
+        this.d = i;
+        a();
+    }
+
+    @Override // evb
+    public final void updateColors() {
+        a();
+        this.b.setBackground(this.e ? null : lvb.b0(pl.M(18.0f), lvb.v0(lvb.d6, this.a)));
     }
 }

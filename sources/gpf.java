@@ -1,20 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class gpf {
-    public static faf a;
+public final class gpf {
+    public final boolean equals(Object obj) {
+        return obj == this || (obj instanceof gpf);
+    }
 
-    public static synchronized oof a(rnf rnfVar) {
-        oof oofVar;
-        synchronized (gpf.class) {
-            faf fafVar = a;
-            if (fafVar == null) {
-                fafVar = new faf((byte) 3);
-                a = fafVar;
-            }
-            oofVar = (oof) fafVar.c(rnfVar);
-        }
-        return oofVar;
+    public final int hashCode() {
+        return -228219804;
+    }
+
+    public final String toString() {
+        return "MLKitLoggingOptions{libraryName=common, enableFirelog=true, firelogEventType=1}";
     }
 }

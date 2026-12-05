@@ -1,30 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ll7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nl7 b;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public /* synthetic */ ll7(nl7 nl7Var, byte b) {
-        this.a = b;
-        this.b = nl7Var;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class ll7 extends c4 {
+    public static final Parcelable.Creator<ll7> CREATOR = new u17((byte) 29);
+    public final boolean a;
+    public final int b;
+
+    public ll7(int i, boolean z) {
+        this.a = z;
+        this.b = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        nl7 nl7Var = this.b;
-        switch (b) {
-            case 0:
-                nl7Var.z();
-                break;
-            case 1:
-                nl7Var.a();
-                break;
-            default:
-                nl7Var.o(true);
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        q6f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        q6f.s(parcel, r);
     }
 }

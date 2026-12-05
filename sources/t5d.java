@@ -1,114 +1,77 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public abstract class t5d {
-    public static final qo a;
-    public static final qo b;
-    public static final qo c;
-    public static final qo d;
-    public static final qo e;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class t5d extends WebViewClient {
+    public boolean a = true;
+    public boolean b;
+    public final /* synthetic */ InputStream c;
+    public final /* synthetic */ y5d d;
 
-    static {
-        new qo("VISUAL_STATE_CALLBACK", "VISUAL_STATE_CALLBACK", (byte) 0);
-        new qo("OFF_SCREEN_PRERASTER", "OFF_SCREEN_PRERASTER", (byte) 0);
-        new qo("SAFE_BROWSING_ENABLE", "SAFE_BROWSING_ENABLE", (byte) 3);
-        new qo("DISABLED_ACTION_MODE_MENU_ITEMS", "DISABLED_ACTION_MODE_MENU_ITEMS", (byte) 1);
-        new qo("START_SAFE_BROWSING", "START_SAFE_BROWSING", (byte) 4);
-        new qo("SAFE_BROWSING_WHITELIST", "SAFE_BROWSING_WHITELIST", (byte) 4);
-        new qo("SAFE_BROWSING_WHITELIST", "SAFE_BROWSING_ALLOWLIST", (byte) 4);
-        new qo("SAFE_BROWSING_ALLOWLIST", "SAFE_BROWSING_WHITELIST", (byte) 4);
-        new qo("SAFE_BROWSING_ALLOWLIST", "SAFE_BROWSING_ALLOWLIST", (byte) 4);
-        new qo("SAFE_BROWSING_PRIVACY_POLICY_URL", "SAFE_BROWSING_PRIVACY_POLICY_URL", (byte) 4);
-        new qo("SERVICE_WORKER_BASIC_USAGE", "SERVICE_WORKER_BASIC_USAGE", (byte) 1);
-        new qo("SERVICE_WORKER_CACHE_MODE", "SERVICE_WORKER_CACHE_MODE", (byte) 1);
-        new qo("SERVICE_WORKER_CONTENT_ACCESS", "SERVICE_WORKER_CONTENT_ACCESS", (byte) 1);
-        new qo("SERVICE_WORKER_FILE_ACCESS", "SERVICE_WORKER_FILE_ACCESS", (byte) 1);
-        new qo("SERVICE_WORKER_BLOCK_NETWORK_LOADS", "SERVICE_WORKER_BLOCK_NETWORK_LOADS", (byte) 1);
-        new qo("SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST", "SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST", (byte) 1);
-        new qo("RECEIVE_WEB_RESOURCE_ERROR", "RECEIVE_WEB_RESOURCE_ERROR", (byte) 0);
-        new qo("RECEIVE_HTTP_ERROR", "RECEIVE_HTTP_ERROR", (byte) 0);
-        new qo("SHOULD_OVERRIDE_WITH_REDIRECTS", "SHOULD_OVERRIDE_WITH_REDIRECTS", (byte) 1);
-        new qo("SAFE_BROWSING_HIT", "SAFE_BROWSING_HIT", (byte) 4);
-        new qo("WEB_RESOURCE_REQUEST_IS_REDIRECT", "WEB_RESOURCE_REQUEST_IS_REDIRECT", (byte) 1);
-        new qo("WEB_RESOURCE_ERROR_GET_DESCRIPTION", "WEB_RESOURCE_ERROR_GET_DESCRIPTION", (byte) 0);
-        new qo("WEB_RESOURCE_ERROR_GET_CODE", "WEB_RESOURCE_ERROR_GET_CODE", (byte) 0);
-        new qo("SAFE_BROWSING_RESPONSE_BACK_TO_SAFETY", "SAFE_BROWSING_RESPONSE_BACK_TO_SAFETY", (byte) 4);
-        new qo("SAFE_BROWSING_RESPONSE_PROCEED", "SAFE_BROWSING_RESPONSE_PROCEED", (byte) 4);
-        new qo("SAFE_BROWSING_RESPONSE_SHOW_INTERSTITIAL", "SAFE_BROWSING_RESPONSE_SHOW_INTERSTITIAL", (byte) 4);
-        new qo("WEB_MESSAGE_PORT_POST_MESSAGE", "WEB_MESSAGE_PORT_POST_MESSAGE", (byte) 0);
-        new qo("WEB_MESSAGE_PORT_CLOSE", "WEB_MESSAGE_PORT_CLOSE", (byte) 0);
-        a = new qo("WEB_MESSAGE_ARRAY_BUFFER", "WEB_MESSAGE_ARRAY_BUFFER", (byte) 2);
-        new qo("WEB_MESSAGE_PORT_SET_MESSAGE_CALLBACK", "WEB_MESSAGE_PORT_SET_MESSAGE_CALLBACK", (byte) 0);
-        new qo("CREATE_WEB_MESSAGE_CHANNEL", "CREATE_WEB_MESSAGE_CHANNEL", (byte) 0);
-        new qo("POST_WEB_MESSAGE", "POST_WEB_MESSAGE", (byte) 0);
-        new qo("WEB_MESSAGE_CALLBACK_ON_MESSAGE", "WEB_MESSAGE_CALLBACK_ON_MESSAGE", (byte) 0);
-        new qo("GET_WEB_VIEW_CLIENT", "GET_WEB_VIEW_CLIENT", (byte) 3);
-        new qo("GET_WEB_CHROME_CLIENT", "GET_WEB_CHROME_CLIENT", (byte) 3);
-        new qo("GET_WEB_VIEW_RENDERER", "GET_WEB_VIEW_RENDERER", (byte) 6);
-        new qo("WEB_VIEW_RENDERER_TERMINATE", "WEB_VIEW_RENDERER_TERMINATE", (byte) 6);
-        new qo("TRACING_CONTROLLER_BASIC_USAGE", "TRACING_CONTROLLER_BASIC_USAGE", (byte) 5);
-        new y5b();
-        new y5b();
-        new y5b();
-        new qo("WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE", "WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE", (byte) 6);
-        new r5d();
-        new qo("PROXY_OVERRIDE", "PROXY_OVERRIDE:3", (byte) 2);
-        b = new qo("MULTI_PROCESS", "MULTI_PROCESS_QUERY", (byte) 2);
-        new qo("FORCE_DARK", "FORCE_DARK", (byte) 6);
-        new qo("FORCE_DARK_STRATEGY", "FORCE_DARK_BEHAVIOR", (byte) 2);
-        c = new qo("WEB_MESSAGE_LISTENER", "WEB_MESSAGE_LISTENER", (byte) 2);
-        d = new qo("DOCUMENT_START_SCRIPT", "DOCUMENT_START_SCRIPT:1", (byte) 2);
-        new qo("PROXY_OVERRIDE_REVERSE_BYPASS", "PROXY_OVERRIDE_REVERSE_BYPASS", (byte) 2);
-        new qo("GET_VARIATIONS_HEADER", "GET_VARIATIONS_HEADER", (byte) 2);
-        new qo("ENTERPRISE_AUTHENTICATION_APP_LINK_POLICY", "ENTERPRISE_AUTHENTICATION_APP_LINK_POLICY", (byte) 2);
-        new qo("GET_COOKIE_INFO", "GET_COOKIE_INFO", (byte) 2);
-        new qo("REQUESTED_WITH_HEADER_ALLOW_LIST", "REQUESTED_WITH_HEADER_ALLOW_LIST", (byte) 2);
-        new qo("USER_AGENT_METADATA", "USER_AGENT_METADATA", (byte) 2);
-        new s5d("MULTI_PROFILE", "MULTI_PROFILE", (byte) 0);
-        new qo("ATTRIBUTION_REGISTRATION_BEHAVIOR", "ATTRIBUTION_BEHAVIOR", (byte) 2);
-        new qo("WEBVIEW_MEDIA_INTEGRITY_API_STATUS", "WEBVIEW_INTEGRITY_API_STATUS", (byte) 2);
-        new qo("MUTE_AUDIO", "MUTE_AUDIO", (byte) 2);
-        new qo("WEB_AUTHENTICATION", "WEB_AUTHENTICATION", (byte) 2);
-        new qo("SPECULATIVE_LOADING_STATUS", "SPECULATIVE_LOADING", (byte) 2);
-        new qo("BACK_FORWARD_CACHE", "BACK_FORWARD_CACHE", (byte) 2);
-        new qo("DELETE_BROWSING_DATA", "WEB_STORAGE_DELETE_BROWSING_DATA", (byte) 2);
-        new s5d("PREFETCH_URL_V4", "PREFETCH_URL_V4", (byte) 1);
-        new qo("IMPLEMENTATION_ONLY_FEATURE", "ASYNC_WEBVIEW_STARTUP", (byte) 2);
-        new qo("DEFAULT_TRAFFICSTATS_TAGGING", "DEFAULT_TRAFFICSTATS_TAGGING", (byte) 2);
-        new qo("PRERENDER_URL_V2", "PRERENDER_URL_V2", (byte) 2);
-        new qo("SPECULATIVE_LOADING_CONFIG_V2", "SPECULATIVE_LOADING_CONFIG_V2", (byte) 2);
-        new qo("SAVE_STATE", "SAVE_STATE", (byte) 2);
-        new qo("WEB_VIEW_NAVIGATION_CLIENT_BASIC_USAGE", "WEB_VIEW_NAVIGATION_CLIENT_BASIC_USAGE", (byte) 2);
-        e = new qo("CACHE_PROVIDER", "PROVIDER_WEAKLY_REF_WEBVIEW", (byte) 2);
-        new qo("PAYMENT_REQUEST", "PAYMENT_REQUEST", (byte) 2);
-        new qo("WEBVIEW_BUILDER", "WEBVIEW_BUILDER", (byte) 2);
+    public t5d(y5d y5dVar, InputStream inputStream) {
+        this.d = y5dVar;
+        this.c = inputStream;
     }
 
-    public static boolean a(String str) {
-        Set<ro> unmodifiableSet = DesugarCollections.unmodifiableSet(ro.c);
-        HashSet hashSet = new HashSet();
-        for (ro roVar : unmodifiableSet) {
-            if (roVar.a.equals(str)) {
-                hashSet.add(roVar);
+    @Override // android.webkit.WebViewClient
+    public final WebResourceResponse shouldInterceptRequest(WebView webView, String str) {
+        InputStream a;
+        String str2;
+        if (this.a) {
+            this.a = false;
+            String x2 = pl.x2(null, R.raw.instant);
+            boolean z = e21.a;
+            return new WebResourceResponse("text/html", "UTF-8", new ByteArrayInputStream(wx6.o("<script>\n", x2.replace("$DEBUG$", "true"), "\n</script>").getBytes(StandardCharsets.UTF_8)));
+        }
+        y5d y5dVar = this.d;
+        if (str == null || !str.endsWith("/index.html")) {
+            s6d s6dVar = y5dVar.b;
+            zm6 zm6Var = s6dVar != null ? (zm6) ((HashMap) s6dVar.d).get(str) : null;
+            if (zm6Var == null) {
+                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
+            }
+            an6 an6Var = (an6) zm6Var.a.get("content-type");
+            String str3 = an6Var == null ? null : an6Var.a;
+            if (!"text/html".equalsIgnoreCase(str3) && !"text/css".equalsIgnoreCase(str3)) {
+                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
+            }
+            try {
+                a = zm6Var.a();
+                str2 = str3;
+            } catch (IOException e) {
+                ef4.g(e, true);
+                return new WebResourceResponse("text/plain", "utf-8", 503, "Server error", null, null);
+            }
+        } else {
+            str2 = "application/octet-stream";
+            if (this.b) {
+                s6d s6dVar2 = y5dVar.b;
+                zm6 zm6Var2 = s6dVar2 != null ? (zm6) ((ArrayList) s6dVar2.c).get(0) : null;
+                if (zm6Var2 == null) {
+                    return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
+                }
+                try {
+                    a = zm6Var2.a();
+                } catch (IOException e2) {
+                    ef4.g(e2, true);
+                    return new WebResourceResponse("text/plain", "utf-8", 503, "Server error", null, null);
+                }
+            } else {
+                this.b = true;
+                a = this.c;
             }
         }
-        if (hashSet.isEmpty()) {
-            el4.i("Unknown feature ".concat(str));
-            return false;
-        }
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            ro roVar2 = (ro) it.next();
-            if (roVar2.a() || roVar2.b()) {
-                return true;
-            }
-        }
-        return false;
+        return new WebResourceResponse(str2, null, a);
     }
 }

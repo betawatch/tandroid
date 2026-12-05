@@ -1,7 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import java.util.Date;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public interface x8f {
-    void a(ey eyVar);
+public abstract class x8f {
+    public static du9 a(String str) {
+        JSONObject jSONObject = new JSONObject(str);
+        String a = w7f.a(jSONObject.getString("id"));
+        long j = jSONObject.getLong("created");
+        jSONObject.getBoolean("livemode");
+        String str2 = "card".equals(w7f.a(jSONObject.getString(TeXSymbolParser.TYPE_ATTR))) ? "card" : null;
+        Boolean valueOf = Boolean.valueOf(jSONObject.getBoolean("used"));
+        JSONObject jSONObject2 = jSONObject.getJSONObject("card");
+        ae1 ae1Var = new ae1(null, Integer.valueOf(jSONObject2.getInt("exp_month")), Integer.valueOf(jSONObject2.getInt("exp_year")), null, w7f.a(jSONObject2.optString("name")), w7f.a(jSONObject2.optString("address_line1")), w7f.a(jSONObject2.optString("address_line2")), w7f.a(jSONObject2.optString("address_city")), w7f.a(jSONObject2.optString("address_state")), w7f.a(jSONObject2.optString("address_zip")), w7f.a(jSONObject2.optString("address_country")), y7f.a(w7f.a(jSONObject2.optString("brand"))), w7f.a(jSONObject2.optString("last4")), w7f.a(jSONObject2.optString("fingerprint")), y7f.b(w7f.a(jSONObject2.optString("funding"))), w7f.a(jSONObject2.optString("country")), w7f.a(jSONObject2.optString("currency")));
+        new Date(j * 1000);
+        return new du9(a, valueOf, ae1Var, str2);
+    }
 }

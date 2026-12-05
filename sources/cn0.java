@@ -2,17 +2,17 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cn0 implements ta4, oi0 {
+public final /* synthetic */ class cn0 implements sa4, oi0 {
     public final /* synthetic */ View a;
 
-    @Override // ta4
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
+    @Override // sa4
+    public final void A(int i, float f, float f2, ta4 ta4Var) {
         this.a.invalidate();
     }
 
-    @Override // ta4
-    public final void G(float f, int i) {
+    @Override // sa4
+    public final void J(float f, int i) {
     }
 }

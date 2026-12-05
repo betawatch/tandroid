@@ -1,102 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.style.CharacterStyle;
-import android.text.style.ClickableSpan;
-import android.view.MotionEvent;
+import android.os.Bundle;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class ma6 extends ura {
-    public final stb N0;
-    public final la6 O0;
-    public pa6 P0;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class ma6 extends bw1 {
+    public boolean Vd;
+    public final /* synthetic */ TLRPC.User Wd;
+    public final /* synthetic */ TLRPC.User[] Xd;
+    public final /* synthetic */ long Yd;
 
-    public ma6(Context context, stb stbVar) {
-        super(context);
-        this.O0 = new la6(this);
-        this.N0 = stbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ma6(Bundle bundle, TLRPC.User user, TLRPC.User[] userArr, long j) {
+        super(bundle);
+        this.Wd = user;
+        this.Xd = userArr;
+        this.Yd = j;
     }
 
-    @Override // ura, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(getLayoutX(), getLayoutY());
-        if (this.O0.g(canvas)) {
-            invalidate();
+    @Override // bw1, org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (this.Vd) {
+            return;
         }
-        canvas.restore();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00b4  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x00d4  */
-    @Override // ura, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        ClickableSpan clickableSpan;
-        CharacterStyle characterStyle;
-        la6 la6Var = this.O0;
-        if (la6Var != null) {
-            Layout layout = getLayout();
-            int x = (int) motionEvent.getX();
-            int y = (int) motionEvent.getY();
-            Layout layout2 = getLayout();
-            if (layout2 != null) {
-                int layoutX = (int) (x - getLayoutX());
-                int layoutY = (int) (y - getLayoutY());
-                int lineForVertical = layout2.getLineForVertical(layoutY);
-                float f = layoutX;
-                int offsetForHorizontal = layout2.getOffsetForHorizontal(lineForVertical, f);
-                float lineLeft = layout2.getLineLeft(lineForVertical);
-                if (lineLeft <= f && layout2.getLineWidth(lineForVertical) + lineLeft >= f && layoutY >= 0 && layoutY <= layout2.getHeight()) {
-                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) new SpannableString(layout2.getText()).getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
-                    if (clickableSpanArr.length != 0 && !pl.C1()) {
-                        clickableSpan = clickableSpanArr[0];
-                        if (clickableSpan == null && motionEvent.getAction() == 0) {
-                            pa6 pa6Var = new pa6(clickableSpan, this.N0, motionEvent.getX(), motionEvent.getY(), 0);
-                            this.P0 = pa6Var;
-                            la6Var.a(pa6Var, null);
-                            SpannableString spannableString = new SpannableString(layout.getText());
-                            int spanStart = spannableString.getSpanStart(this.P0.i);
-                            int spanEnd = spannableString.getSpanEnd(this.P0.i);
-                            ea6 b = this.P0.b();
-                            b.d(layout, spanStart, 0.0f);
-                            layout.getSelectionPath(spanStart, spanEnd, b);
-                            return true;
-                        }
-                        if (motionEvent.getAction() == 1) {
-                            la6Var.e(true);
-                            pa6 pa6Var2 = this.P0;
-                            if (pa6Var2 != null && (characterStyle = pa6Var2.i) == clickableSpan) {
-                                if (characterStyle instanceof ClickableSpan) {
-                                    ((ClickableSpan) characterStyle).onClick(this);
-                                }
-                                this.P0 = null;
-                                return true;
-                            }
-                            this.P0 = null;
-                        }
-                        if (motionEvent.getAction() == 3) {
-                            la6Var.e(true);
-                            this.P0 = null;
-                        }
-                    }
-                }
-            }
-            clickableSpan = null;
-            if (clickableSpan == null) {
-            }
-            if (motionEvent.getAction() == 1) {
-            }
-            if (motionEvent.getAction() == 3) {
-            }
-        }
-        return this.P0 != null || super.onTouchEvent(motionEvent);
+        this.Vd = true;
+        c41.b0(this).I(R.raw.contact_check, ag6.a0(null, null, 2131751696, bjc.r(this.Wd)), pl.P2(ag6.a0(null, null, 2131751697, bjc.r(this.Xd[0])), -1, 0, new wt((Object) this, this.Yd, (byte) 18), null)).j();
     }
 }

@@ -4,38 +4,38 @@ import android.content.Context;
 import android.view.View;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class h54 extends qfc {
+public final class h54 extends fhc {
     public final /* synthetic */ byte n3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ h54(Context context, int i, int i2, boolean z, jic jicVar, oic oicVar, pic picVar, stb stbVar, int i3, int i4) {
-        super(context, i, i2, z, jicVar, oicVar, picVar, stbVar, i3, i4);
+    public /* synthetic */ h54(Context context, int i, int i2, boolean z, yjc yjcVar, dkc dkcVar, ekc ekcVar, hvb hvbVar, int i3, int i4) {
+        super(context, i, i2, z, yjcVar, dkcVar, ekcVar, hvbVar, i3, i4);
         this.n3 = (byte) 9;
     }
 
-    @Override // mc9
-    public final boolean B1(View view) {
+    @Override // td9
+    public final boolean A1(View view) {
         switch (this.n3) {
             case 9:
-                if (view instanceof j8c) {
-                    j8c j8cVar = (j8c) view;
-                    if (j8cVar.K > 0.0f || j8cVar.N.d()) {
+                if (view instanceof x9c) {
+                    x9c x9cVar = (x9c) view;
+                    if (x9cVar.K > 0.0f || x9cVar.N.d()) {
                         return false;
                     }
                 }
                 return true;
             default:
-                return super.B1(view);
+                return super.A1(view);
         }
     }
 
-    @Override // mc9
+    @Override // td9
     public final Integer a1(int i) {
         switch (this.n3) {
             case 0:
-                cec G = this.g3.G(i);
+                rfc G = this.g3.G(i);
                 if (G == null || G.d != 2) {
                     return super.a1(i);
                 }
@@ -48,7 +48,7 @@ public final class h54 extends qfc {
         }
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // td9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
         switch (this.n3) {
             case 1:
@@ -80,14 +80,14 @@ public final class h54 extends qfc {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ h54(Context context, int i, int i2, boolean z, jic jicVar, oic oicVar, pic picVar, stb stbVar, byte b) {
-        super(context, i, i2, z, jicVar, oicVar, picVar, stbVar);
+    public /* synthetic */ h54(Context context, int i, int i2, boolean z, yjc yjcVar, dkc dkcVar, ekc ekcVar, hvb hvbVar, byte b) {
+        super(context, i, i2, z, yjcVar, dkcVar, ekcVar, hvbVar);
         this.n3 = b;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ h54(e eVar, jic jicVar, oic oicVar, pic picVar, byte b) {
-        super(eVar, jicVar, oicVar, picVar);
+    public /* synthetic */ h54(e eVar, yjc yjcVar, dkc dkcVar, ekc ekcVar, byte b) {
+        super(eVar, yjcVar, dkcVar, ekcVar);
         this.n3 = b;
     }
 }

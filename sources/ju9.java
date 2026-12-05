@@ -1,41 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ju9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yc9 b;
-    public final /* synthetic */ Exception c;
+import android.os.SystemClock;
+import java.util.concurrent.atomic.AtomicLong;
 
-    public /* synthetic */ ju9(yc9 yc9Var, Exception exc, byte b) {
-        this.a = b;
-        this.b = yc9Var;
-        this.c = exc;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class ju9 {
+    public static final AtomicLong c = new AtomicLong(1);
+    public final long a = c.getAndIncrement();
+    public final long b = SystemClock.elapsedRealtime();
+
+    public final void a(String str, Throwable th) {
+        ef4.d(c() + str + ": " + th);
+        ef4.g(th, true);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Exception exc = this.c;
-        yc9 yc9Var = this.b;
-        switch (b) {
-            case 0:
-                ((tu9) yc9Var.b).h(exc);
-                break;
-            default:
-                tu9 tu9Var = (tu9) yc9Var.b;
-                tu9Var.m.a("recording segment interrupted in state=".concat(ep9.A(tu9Var.b0)), exc);
-                int i = tu9Var.b0;
-                if (i != 3) {
-                    if (i == 2) {
-                        tu9Var.E = true;
-                        break;
-                    }
-                } else {
-                    tu9Var.q();
-                    break;
-                }
-                break;
-        }
+    public final void b(String str) {
+        ef4.b(c().concat(str));
+    }
+
+    public final String c() {
+        return "RoundVideo[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] ";
     }
 }

@@ -2,49 +2,49 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class mu2 extends o5d {
+public final class mu2 extends d7d {
     public final /* synthetic */ byte b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mu2(String str, i5d i5dVar, int i, byte b) {
-        super(str, i5dVar, i);
+    public /* synthetic */ mu2(String str, x6d x6dVar, int i, byte b) {
+        super(str, x6dVar, i);
         this.b = b;
     }
 
-    @Override // o5d
+    @Override // d7d
     public final void a() {
         byte b = this.b;
-        i5d i5dVar = this.a;
+        x6d x6dVar = this.a;
         switch (b) {
             case 0:
                 try {
-                    i5dVar.b();
+                    x6dVar.b();
                     break;
-                } catch (j5d e) {
-                    qk4 qk4Var = i5dVar.d;
-                    qk4Var.f(e);
-                    ArrayList arrayList = (ArrayList) qk4Var.u();
+                } catch (y6d e) {
+                    bl4 bl4Var = x6dVar.d;
+                    bl4Var.e(e);
+                    ArrayList arrayList = (ArrayList) bl4Var.u();
                     int size = arrayList.size();
                     int i = 0;
                     while (i < size) {
                         Object obj = arrayList.get(i);
                         i++;
-                        m75 m75Var = (m75) obj;
+                        u75 u75Var = (u75) obj;
                         try {
                             try {
-                                pl.e3(new ft6((Object) m75Var.c, qk4Var.b, m75Var.a, (Object) "connect error: ".concat(n75.b(e)), (byte) 25));
+                                pl.e3(new pt6((Object) u75Var.c, bl4Var.b, u75Var.a, (Object) "connect error: ".concat(v75.b(e)), (byte) 25));
                             } catch (Throwable unused) {
                             }
                         } catch (Throwable unused2) {
-                            m75Var.getClass();
+                            u75Var.getClass();
                         }
                     }
                     return;
                 }
             default:
-                i5dVar.d();
+                x6dVar.d();
                 break;
         }
     }

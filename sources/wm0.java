@@ -10,7 +10,7 @@ import java.nio.FloatBuffer;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class wm0 {
     public FloatBuffer e;
@@ -65,8 +65,8 @@ public final class wm0 {
                 GLES20.glUniformMatrix4fv(sm0Var.l, 1, false, fArr, 0);
             }
             GLES20.glUniform1f(sm0Var.m, c == 0 ? 0.0f : 1.0f);
-            cia.a(sm0Var.h, this.l);
-            cia.a(sm0Var.i, this.m);
+            jja.a(sm0Var.h, this.l);
+            jja.a(sm0Var.i, this.m);
             synchronized (this.k) {
                 GLES20.glUniformMatrix4fv(sm0Var.d, 1, false, this.j, 0);
             }
@@ -84,8 +84,8 @@ public final class wm0 {
                 GLES20.glUniform2f(sm0Var.f, this.a, this.b);
                 GLES20.glUniform2f(sm0Var.g, f, f2);
                 GLES20.glUniform1i(sm0Var.j, 0);
-                cia.a(sm0Var.h, this.l);
-                cia.a(sm0Var.i, this.m);
+                jja.a(sm0Var.h, this.l);
+                jja.a(sm0Var.i, this.m);
                 GLES20.glUniform1f(sm0Var.k, 0.0f);
                 synchronized (this.k) {
                     GLES20.glUniformMatrix4fv(sm0Var.d, 1, false, this.j, 0);
@@ -213,8 +213,8 @@ public final class wm0 {
                 if (i5 == 1) {
                     x22 = "#extension GL_OES_EGL_image_external : require\n" + x22.replace("sampler2D tex", "samplerExternalOES tex");
                 }
-                int h = pi4.h(35633, x2);
-                int h2 = pi4.h(35632, x22);
+                int h = zi4.h(35633, x2);
+                int h2 = zi4.h(35632, x22);
                 if (h == 0 || h2 == 0) {
                     break;
                 }

@@ -1,30 +1,90 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class z63 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e73 b;
+public final class z63 extends g8a {
+    public final /* synthetic */ za9 f2;
+    public final /* synthetic */ e g2;
+    public final /* synthetic */ d73 h2;
 
-    public /* synthetic */ z63(e73 e73Var, byte b) {
-        this.a = b;
-        this.b = e73Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z63(d73 d73Var, e eVar, Context context, int i, boolean z, hvb hvbVar, za9 za9Var, e eVar2) {
+        super(eVar, context, false, null, i, z, hvbVar, 16);
+        this.h2 = d73Var;
+        this.f2 = za9Var;
+        this.g2 = eVar2;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        e73 e73Var = this.b;
-        switch (b) {
-            case 0:
-                e73Var.getClass();
-                e73Var.a.setAlpha(1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                e73Var.a.invalidate();
-                break;
+    @Override // g8a
+    public final void l() {
+        this.h2.a.invalidate();
+    }
+
+    @Override // g8a
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        fu fuVar = this.h2.c;
+        za9 za9Var = this.f2;
+        e eVar = this.g2;
+        if (eVar != null && !za9Var.B0 && za9Var.getWindowType() != 13 && !nic.h(eVar.getCurrentAccount()).p()) {
+            try {
+                fuVar.performHapticFeedback(3);
+            } catch (Exception unused) {
+            }
+            new c41(fuVar, null).r(document, pl.U2(ag6.M0(2131743457, null)), ag6.M0(2131746709, null), new be2(this, (byte) 25)).j();
+            return;
         }
+        if (l == null && document == null) {
+            return;
+        }
+        if (document != null) {
+            em.g(nic.t0).e(document);
+        }
+        long longValue = l == null ? document.id : l.longValue();
+        nb9 nb9Var = new nb9();
+        nb9Var.g = longValue;
+        nb9Var.h = longValue;
+        za9Var.i(view, nb9Var, false);
+        pl.v1(fuVar);
+    }
+
+    @Override // g8a
+    public final void p() {
+        d73 d73Var = this.h2;
+        if (d73Var.w) {
+            return;
+        }
+        d73Var.w = true;
+        if (!d73Var.d) {
+            d73Var.b.updateViewLayout(d73Var.c, d73Var.b(true));
+        }
+        e eVar = this.g2;
+        if (eVar instanceof bw1) {
+            ((bw1) eVar).ea();
+        }
+        za9 za9Var = this.f2;
+        if (za9Var.getDelegate() != null) {
+            za9Var.getDelegate().m();
+        }
+    }
+
+    @Override // g8a
+    public final void q(p7a p7aVar, nb9 nb9Var) {
+        this.f2.i(p7aVar, nb9Var, false);
+        pl.v1(this.h2.c);
+    }
+
+    @Override // g8a
+    public final boolean t() {
+        za9 za9Var = this.f2;
+        if (za9Var.getDelegate() != null) {
+            return za9Var.getDelegate().m();
+        }
+        return false;
     }
 }

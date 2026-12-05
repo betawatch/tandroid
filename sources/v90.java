@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class v90 extends i13 {
+public final class v90 extends h13 {
     public final long a;
     public final long b;
     public final String c;
@@ -19,8 +19,8 @@ public final class v90 extends i13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof i13) {
-            v90 v90Var = (v90) ((i13) obj);
+        if (obj instanceof h13) {
+            v90 v90Var = (v90) ((h13) obj);
             if (this.a == v90Var.a && this.b == v90Var.b && this.c.equals(v90Var.c)) {
                 String str = v90Var.d;
                 String str2 = this.d;

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class zzju implements zzjt {
     public static final zzju zza = new zzju();
@@ -23,7 +23,7 @@ public final class zzju implements zzjt {
                 return b54Var;
             }
             if (length == 1) {
-                return ln2.a(Byte.valueOf(bArr[0]));
+                return kn2.a(Byte.valueOf(bArr[0]));
             }
             ArrayList arrayList = new ArrayList(bArr.length);
             int length2 = bArr.length;
@@ -40,7 +40,7 @@ public final class zzju implements zzjt {
                 return b54Var;
             }
             if (length3 == 1) {
-                return ln2.a(Short.valueOf(sArr[0]));
+                return kn2.a(Short.valueOf(sArr[0]));
             }
             ArrayList arrayList2 = new ArrayList(sArr.length);
             int length4 = sArr.length;
@@ -57,12 +57,12 @@ public final class zzju implements zzjt {
                 return b54Var;
             }
             if (length5 == 1) {
-                return ln2.a(Integer.valueOf(iArr[0]));
+                return kn2.a(Integer.valueOf(iArr[0]));
             }
             ArrayList arrayList3 = new ArrayList(iArr.length);
             int length6 = iArr.length;
             while (i < length6) {
-                i = en4.g(iArr[i], i, 1, arrayList3);
+                i = tg4.g(iArr[i], i, 1, arrayList3);
             }
             return arrayList3;
         }
@@ -76,7 +76,7 @@ public final class zzju implements zzjt {
                 return b54Var;
             }
             if (length7 == 1) {
-                return ln2.a(Float.valueOf(fArr[0]));
+                return kn2.a(Float.valueOf(fArr[0]));
             }
             ArrayList arrayList4 = new ArrayList(fArr.length);
             int length8 = fArr.length;
@@ -95,7 +95,7 @@ public final class zzju implements zzjt {
             return b54Var;
         }
         if (length9 == 1) {
-            return ln2.a(Double.valueOf(dArr[0]));
+            return kn2.a(Double.valueOf(dArr[0]));
         }
         ArrayList arrayList5 = new ArrayList(dArr.length);
         int length10 = dArr.length;
@@ -109,7 +109,7 @@ public final class zzju implements zzjt {
     @Override // com.google.android.recaptcha.internal.zzjt
     public final void zza(int i, zziz zzizVar, zzzt... zzztVarArr) {
         if (zzztVarArr.length != 2) {
-            h7d.e(4, 3, null);
+            b8d.e(4, 3, null);
             return;
         }
         Object zza2 = zzizVar.zzc().zza(zzztVarArr[0]);
@@ -117,7 +117,7 @@ public final class zzju implements zzjt {
             zza2 = null;
         }
         if (zza2 == null) {
-            h7d.e(4, 5, null);
+            b8d.e(4, 5, null);
             return;
         }
         Object zza3 = zzizVar.zzc().zza(zzztVarArr[1]);
@@ -127,7 +127,7 @@ public final class zzju implements zzjt {
         if (zza3 != null) {
             zzizVar.zzc().zze(i, zzb(zza2, zza3));
         } else {
-            h7d.e(4, 5, null);
+            b8d.e(4, 5, null);
         }
     }
 
@@ -140,7 +140,7 @@ public final class zzju implements zzjt {
             }
             if (zzc2 != null) {
                 List list = zzc2;
-                ArrayList arrayList = new ArrayList(mn2.c(list, 10));
+                ArrayList arrayList = new ArrayList(ln2.c(list, 10));
                 Iterator it = list.iterator();
                 while (it.hasNext()) {
                     arrayList.add(Double.valueOf(Math.pow(((Number) it.next()).doubleValue(), ((Number) obj).doubleValue())));
@@ -151,7 +151,7 @@ public final class zzju implements zzjt {
         if (zzc != null) {
             if (obj2 instanceof Number) {
                 List list2 = zzc;
-                ArrayList arrayList2 = new ArrayList(mn2.c(list2, 10));
+                ArrayList arrayList2 = new ArrayList(ln2.c(list2, 10));
                 Iterator it2 = list2.iterator();
                 while (it2.hasNext()) {
                     arrayList2.add(Double.valueOf(Math.pow(((Number) it2.next()).doubleValue(), ((Number) obj2).doubleValue())));
@@ -168,7 +168,7 @@ public final class zzju implements zzjt {
                 return dArr;
             }
         }
-        h7d.e(4, 5, null);
+        b8d.e(4, 5, null);
         return null;
     }
 }

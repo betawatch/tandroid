@@ -1,41 +1,59 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.Animation;
-import android.view.animation.Transformation;
+import android.media.MediaRouter2$RouteCallback;
+import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ry6 extends Animation {
+public final class ry6 extends MediaRouter2$RouteCallback {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ View d;
+    public final /* synthetic */ ty6 b;
 
-    public /* synthetic */ ry6(int i, int i2, View view, byte b) {
+    public /* synthetic */ ry6(ty6 ty6Var, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = i2;
-        this.d = view;
+        this.b = ty6Var;
     }
 
-    @Override // android.view.animation.Animation
-    public final void applyTransformation(float f, Transformation transformation) {
-        byte b = this.a;
-        View view = this.d;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
+    public final void onRoutesAdded(List list) {
+        switch (this.a) {
             case 0:
-                yy6.o(i2 - ((int) ((i2 - i) * f)), view);
+                this.b.q();
                 break;
             default:
-                int i3 = i + ((int) ((i2 - i) * f));
-                int i4 = tz6.k0;
-                ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-                layoutParams.height = i3;
-                view.setLayoutParams(layoutParams);
+                super.onRoutesAdded(list);
+                break;
+        }
+    }
+
+    public final void onRoutesChanged(List list) {
+        switch (this.a) {
+            case 0:
+                this.b.q();
+                break;
+            default:
+                super.onRoutesChanged(list);
+                break;
+        }
+    }
+
+    public final void onRoutesRemoved(List list) {
+        switch (this.a) {
+            case 0:
+                this.b.q();
+                break;
+            default:
+                super.onRoutesRemoved(list);
+                break;
+        }
+    }
+
+    public final void onRoutesUpdated(List list) {
+        switch (this.a) {
+            case 1:
+                this.b.q();
+                break;
+            default:
+                super.onRoutesUpdated(list);
                 break;
         }
     }

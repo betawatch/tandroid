@@ -5,7 +5,7 @@ import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
 public final class ad1 {
     public final int a;
@@ -15,8 +15,8 @@ public final class ad1 {
     public final um e;
     public final RectF f;
     public String g;
-    public nqb h;
-    public nqb i;
+    public asb h;
+    public asb i;
     public float j;
     public boolean k;
     public final /* synthetic */ bd1 l;
@@ -24,9 +24,9 @@ public final class ad1 {
     public ad1(bd1 bd1Var, int i) {
         this.l = bd1Var;
         this.c = new u51(bd1Var);
-        k63 k63Var = k63.h;
-        this.d = new um(bd1Var, 0L, 260L, k63Var);
-        this.e = new um(bd1Var, 0L, 260L, k63Var);
+        j63 j63Var = j63.h;
+        this.d = new um(bd1Var, 0L, 260L, j63Var);
+        this.e = new um(bd1Var, 0L, 260L, j63Var);
         this.f = new RectF();
         this.a = i;
         this.b = bd1Var.getContext().getResources().getDrawable(i < 0 ? R.drawable.caption_arrow_up : R.drawable.caption_arrow_down).mutate();
@@ -44,20 +44,20 @@ public final class ad1 {
     }
 
     public final void b(String str) {
-        nqb nqbVar;
+        asb asbVar;
         if (TextUtils.equals(str, this.g)) {
             return;
         }
         this.g = str;
         bd1 bd1Var = this.l;
         if (str == null) {
-            nqbVar = null;
+            asbVar = null;
         } else {
-            nqb nqbVar2 = new nqb(str, 14.0f, pl.o());
-            nqbVar2.p = a10.d(110.0f, bd1Var.getWidth(), pl.M(40.0f));
-            nqbVar = nqbVar2;
+            asb asbVar2 = new asb(str, 14.0f, pl.o());
+            asbVar2.p = a10.d(110.0f, bd1Var.getWidth(), pl.M(40.0f));
+            asbVar = asbVar2;
         }
-        this.h = nqbVar;
+        this.h = asbVar;
         bd1Var.invalidate();
     }
 }

@@ -1,40 +1,55 @@
 // default package
 
-import android.content.Context;
+import android.content.ActivityNotFoundException;
+import android.content.DialogInterface;
 import android.content.Intent;
-import android.os.Bundle;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
-import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
-import java.util.Iterator;
-import java.util.Set;
+import android.os.Build;
+import android.util.Log;
+import com.google.android.gms.common.api.GoogleApiActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class qfd {
-    public static final ki0 a = new ki0("GoogleSignInCommon", new String[0]);
+public final class qfd implements DialogInterface.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Intent b;
+    public final /* synthetic */ Object c;
 
-    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
-        a.a("getSignInIntent()", new Object[0]);
-        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
-        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
-        intent.setPackage(context.getPackageName());
-        intent.setClass(context, SignInHubActivity.class);
-        Bundle bundle = new Bundle();
-        bundle.putParcelable("config", signInConfiguration);
-        intent.putExtra("config", bundle);
-        return intent;
+    public /* synthetic */ qfd(Intent intent, Object obj, byte b) {
+        this.a = b;
+        this.b = intent;
+        this.c = obj;
     }
 
-    public static void b(Context context) {
-        rfd.c1(context).d1();
-        Set set = x35.a;
-        synchronized (set) {
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.c;
+        Intent intent = this.b;
+        switch (b) {
+            case 0:
+                if (intent != null) {
+                    ((GoogleApiActivity) obj).startActivityForResult(intent, 2);
+                    break;
+                }
+                break;
+            default:
+                if (intent != null) {
+                    ((n76) obj).startActivityForResult(intent, 2);
+                    break;
+                }
+                break;
         }
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            ((x35) it.next()).b();
+    }
+
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        try {
+            try {
+                a();
+            } catch (ActivityNotFoundException e) {
+                Log.e("DialogRedirect", true == Build.FINGERPRINT.contains("generic") ? "Failed to start resolution intent. This may occur when resolving Google Play services connection issues on emulators with Google APIs but not Google Play Store." : "Failed to start resolution intent.", e);
+            }
+        } finally {
+            dialogInterface.dismiss();
         }
-        y35.a();
     }
 }

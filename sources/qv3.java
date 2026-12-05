@@ -1,62 +1,62 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import androidx.appcompat.widget.SearchView;
-import org.telegram.ui.ActionBar.a;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class qv3 implements View.OnFocusChangeListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
+public final class qv3 implements TextWatcher {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ bw3 b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ sv3 d;
 
-    public /* synthetic */ qv3(KeyEvent.Callback callback, byte b) {
-        this.a = b;
-        this.b = callback;
+    public qv3(sv3 sv3Var, int i, bw3 bw3Var, boolean z) {
+        this.d = sv3Var;
+        this.a = i;
+        this.b = bw3Var;
+        this.c = z;
     }
 
-    @Override // android.view.View.OnFocusChangeListener
-    public final void onFocusChange(View view, boolean z) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                rv3 rv3Var = (rv3) callback;
-                rv3Var.n = z;
-                if (rv3Var.h) {
-                    rv3Var.c();
-                    break;
-                }
-                break;
-            case 1:
-                cw3 cw3Var = (cw3) callback;
-                cw3Var.s = z;
-                if (cw3Var.n) {
-                    cw3Var.c();
-                }
-                cw3Var.a(z);
-                break;
-            case 2:
-                SearchView searchView = (SearchView) callback;
-                View.OnFocusChangeListener onFocusChangeListener = searchView.e0;
-                if (onFocusChangeListener != null) {
-                    onFocusChangeListener.onFocusChange(searchView, z);
-                    break;
-                }
-                break;
-            default:
-                if (z) {
-                    c7a c7aVar = (c7a) callback;
-                    c7aVar.Z1 = true;
-                    w86 w86Var = (w86) c7aVar.j1.getLayoutManager();
-                    y86 y86Var = new y86(c7aVar.getContext(), 2);
-                    y86Var.a = 1;
-                    y86Var.p = (a.getCurrentActionBarHeight() + pl.m) - pl.M(1.0f);
-                    w86Var.v0(y86Var);
-                    break;
-                }
-                break;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        sv3 sv3Var = this.d;
+        boolean z = sv3Var.a;
+        int i = this.a;
+        if (!z) {
+            if (i > 0 && editable != null && editable.length() > i) {
+                sv3Var.a = true;
+                CharSequence subSequence = editable.subSequence(0, i);
+                bw3 bw3Var = this.b;
+                bw3Var.setText(subSequence);
+                bw3Var.setSelection(bw3Var.length());
+                sv3Var.a = false;
+            }
+            sv3Var.b(editable);
         }
+        if (this.c) {
+            while (true) {
+                int indexOf = editable.toString().indexOf("\n");
+                if (indexOf < 0) {
+                    break;
+                } else {
+                    editable.delete(indexOf, indexOf + 1);
+                }
+            }
+        }
+        un unVar = sv3Var.y;
+        if (unVar == null || i <= 0) {
+            return;
+        }
+        unVar.a();
+        sv3Var.c();
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

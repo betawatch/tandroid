@@ -1,27 +1,97 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class x5b extends qr4 {
-    public final /* synthetic */ k4a b;
-    public final /* synthetic */ pi2 c;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x5b(pi2 pi2Var, k4a k4aVar, k4a k4aVar2) {
-        super(k4aVar);
-        this.c = pi2Var;
-        this.b = k4aVar2;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class x5b implements TextWatcher {
+    public boolean a;
+    public int b = 2;
+    public final /* synthetic */ EditTextBoldCursor c;
+    public final /* synthetic */ q08 d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ b61 h;
+    public final /* synthetic */ TextView n;
+
+    public x5b(EditTextBoldCursor editTextBoldCursor, q08 q08Var, long j, boolean z, b61 b61Var, TextView textView) {
+        this.c = editTextBoldCursor;
+        this.d = q08Var;
+        this.e = j;
+        this.f = z;
+        this.h = b61Var;
+        this.n = textView;
     }
 
-    @Override // qr4, k4a
-    public final j4a e(long j) {
-        j4a e = this.b.e(j);
-        m4a m4aVar = e.a;
-        long j2 = m4aVar.a;
-        long j3 = m4aVar.b;
-        long j4 = this.c.b;
-        m4a m4aVar2 = new m4a(j2, j3 + j4);
-        m4a m4aVar3 = e.b;
-        return new j4a(m4aVar2, new m4a(m4aVar3.a, m4aVar3.b + j4));
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0086  */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x00ac  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x00be  */
+    @Override // android.text.TextWatcher
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void afterTextChanged(Editable editable) {
+        long j;
+        if (this.a) {
+            return;
+        }
+        try {
+            j = TextUtils.isEmpty(editable) ? 0L : Long.parseLong(editable.toString());
+            try {
+                if (j > kh7.s1(nic.t0).n4.C2.f()) {
+                    this.a = true;
+                    EditTextBoldCursor editTextBoldCursor = this.c;
+                    j = kh7.s1(nic.t0).n4.C2.f();
+                    editTextBoldCursor.setText(Long.toString(j));
+                    EditTextBoldCursor editTextBoldCursor2 = this.c;
+                    editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                    q08 q08Var = this.d;
+                    int i = -this.b;
+                    this.b = i;
+                    pl.C3(i, q08Var, null);
+                }
+            } catch (Exception unused) {
+                this.a = true;
+                EditTextBoldCursor editTextBoldCursor3 = this.c;
+                long j2 = this.e;
+                editTextBoldCursor3.setText(j2 <= 0 ? "" : Long.toString(j2));
+                EditTextBoldCursor editTextBoldCursor4 = this.c;
+                editTextBoldCursor4.setSelection(editTextBoldCursor4.getText().length());
+                this.a = false;
+                if (!this.f) {
+                }
+                this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+                TextView textView = this.n;
+                if (j != 0) {
+                }
+            }
+        } catch (Exception unused2) {
+            j = 0;
+        }
+        this.a = false;
+        if (!this.f) {
+            this.h.setEnabled(j > 0);
+        }
+        this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+        TextView textView2 = this.n;
+        if (j != 0) {
+            textView2.animate().alpha(0.0f).start();
+            this.n.setText("");
+            return;
+        }
+        textView2.animate().alpha(1.0f).start();
+        this.n.setText("≈" + bj0.h().e((long) ((j / 1000.0d) * kh7.s1(nic.t0).n4.D3.i), "USD"));
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

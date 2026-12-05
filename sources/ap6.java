@@ -1,25 +1,22 @@
 // default package
 
-import java.util.regex.Pattern;
+import java.util.Map;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class ap6 extends rt5 {
-    public static final Pattern e = Pattern.compile("\\$([^\\s\\$][^\\$]*?)(?<!\\s)\\$(?![0-9])");
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class ap6 implements fv4 {
+    public final /* synthetic */ cp6 a;
 
-    @Override // rt5
-    public final zm6 b() {
-        String a = a(e);
-        if (a == null) {
-            return null;
-        }
-        uy5 uy5Var = new uy5();
-        uy5Var.g = zt2.m(1, 1, a);
-        return uy5Var;
+    public ap6(cp6 cp6Var) {
+        this.a = cp6Var;
     }
 
-    @Override // rt5
-    public final char c() {
-        return '$';
+    @Override // fv4
+    public final Object apply(Object obj) {
+        Map.Entry entry = (Map.Entry) obj;
+        cp6 cp6Var = this.a;
+        cp6Var.getClass();
+        entry.getClass();
+        return new zo6(entry, cp6Var);
     }
 }

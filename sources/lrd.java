@@ -1,23 +1,27 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class lrd extends c4 {
-    public static final Parcelable.Creator<lrd> CREATOR = new rrd((byte) 0);
-    public final int a;
+public abstract class lrd {
+    public static final ab4 a;
+    public static final ab4 b;
+    public static final ab4 c;
+    public static final ab4 d;
+    public static final ab4[] e;
 
-    public lrd(int i) {
-        this.a = i;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        v4f.s(parcel, r);
+    static {
+        ab4 ab4Var = new ab4("client_side_logging", 1L);
+        ab4 ab4Var2 = new ab4("cxless_client_minimal", 1L);
+        a = ab4Var2;
+        ab4 ab4Var3 = new ab4("cxless_caf_control", 1L);
+        ab4 ab4Var4 = new ab4("module_flag_control", 1L);
+        b = ab4Var4;
+        ab4 ab4Var5 = new ab4("discovery_hint_supply", 1L);
+        ab4 ab4Var6 = new ab4("relay_casting_set_active_account", 1L);
+        ab4 ab4Var7 = new ab4("analytics_proto_enum_translation", 1L);
+        c = ab4Var7;
+        ab4 ab4Var8 = new ab4("integer_to_integer_map", 1L);
+        d = ab4Var8;
+        e = new ab4[]{ab4Var, ab4Var2, ab4Var3, ab4Var4, ab4Var5, ab4Var6, ab4Var7, ab4Var8, new ab4("relay_casting_set_remote_casting_mode", 1L), new ab4("get_relay_access_token", 1L), new ab4("get_cast_settings", 1L), new ab4("set_bundle_setting", 1L), new ab4("get_client_updated_info", 1L)};
     }
 }

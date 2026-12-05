@@ -1,42 +1,42 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public interface cm1 {
-    void C(fm1 fm1Var, int i);
+public final class cm1 {
+    public float a;
+    public float b;
+    public int c;
+    public StaticLayout d;
+    public TextPaint e;
+    public final ArrayList f = new ArrayList();
+    public final AtomicReference g = new AtomicReference();
+    public lm h;
+    public final /* synthetic */ em1 i;
 
-    void I(long j);
+    public cm1(em1 em1Var) {
+        this.i = em1Var;
+    }
 
-    void J(fm1 fm1Var);
-
-    long a();
-
-    void b0(fm1 fm1Var);
-
-    long c();
-
-    void f0(fm1 fm1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str);
-
-    boolean g();
-
-    void i(fm1 fm1Var);
-
-    boolean i0(fm1 fm1Var, float f, float f2);
-
-    void k(fm1 fm1Var, String str);
-
-    void m(fm1 fm1Var, int i, int i2);
-
-    void n(fm1 fm1Var);
-
-    void q(fm1 fm1Var, TLRPC.Document document, TLRPC.VideoSize videoSize);
-
-    e w();
-
-    void x(TLRPC.TL_chatInviteExported tL_chatInviteExported);
-
-    void y(fm1 fm1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
+    public final void a(int i, TextPaint textPaint, CharSequence charSequence) {
+        this.e = textPaint;
+        this.c = i;
+        StaticLayout staticLayout = new StaticLayout(charSequence, textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.1f, 0.0f, false);
+        this.d = staticLayout;
+        em1 em1Var = this.i;
+        e97 e97Var = em1Var.Q0;
+        ArrayList arrayList = this.f;
+        if (e97Var == null || !e97Var.N0) {
+            swa.b(em1Var, staticLayout, -1, i, null, arrayList);
+        } else {
+            arrayList.clear();
+        }
+        this.h = pm.update(0, (View) em1Var, false, this.h, this.d);
+    }
 }

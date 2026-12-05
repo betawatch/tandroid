@@ -1,68 +1,61 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class efb implements qic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nfb b;
+public final class efb extends TLObject {
+    public final TL_stories.StoryItem a;
+    public int b;
 
-    public /* synthetic */ efb(nfb nfbVar, byte b) {
-        this.a = b;
-        this.b = nfbVar;
+    public efb(TL_stories.StoryItem storyItem) {
+        this.b = 0;
+        this.a = storyItem;
+        boolean z = storyItem.translated;
+        this.b = z ? 1 : 0;
+        int i = (z ? 1 : 0) + (storyItem.detectedLng != null ? 2 : 0);
+        this.b = i;
+        int i2 = i + (storyItem.translatedText != null ? 4 : 0);
+        this.b = i2;
+        this.b = i2 + (storyItem.translatedLng != null ? 8 : 0);
     }
 
-    @Override // qic
-    public final void a(Object obj) {
-        byte b = this.a;
-        byte b2 = 1;
-        nfb nfbVar = this.b;
-        switch (b) {
-            case 0:
-                sfb sfbVar = nfbVar.a0;
-                sfbVar.i1 = (TLRPC.InputPeer) obj;
-                HashSet hashSet = sfbVar.q1;
-                hashSet.clear();
-                if (sfbVar.A1 && sfbVar.w1) {
-                    sfbVar.w1 = false;
-                }
-                qic qicVar = sfbVar.M1;
-                if (qicVar != null) {
-                    qicVar.a(sfbVar.i1);
-                }
-                yfb yfbVar = sfbVar.N1;
-                if (yfbVar != null) {
-                    yfbVar.a(new HashSet(hashSet));
-                }
-                nfbVar.h(true);
-                break;
-            case 1:
-                sfb sfbVar2 = nfbVar.a0;
-                int i = sfb.T1;
-                sfbVar2.B0(new qfb(5, sfbVar2.a, (ArrayList) obj), new ab8(sfbVar2, b2), false);
-                break;
-            case 2:
-                sfb sfbVar3 = nfbVar.a0;
-                HashSet hashSet2 = sfbVar3.q1;
-                hashSet2.add(Integer.valueOf(((rbb) obj).a));
-                nfbVar.h(true);
-                yfb yfbVar2 = sfbVar3.N1;
-                if (yfbVar2 != null) {
-                    yfbVar2.a(new HashSet(hashSet2));
-                    break;
-                }
-                break;
-            default:
-                String str = (String) obj;
-                if (str != null && str.isEmpty()) {
-                    str = null;
-                }
-                nfbVar.J = str;
-                nfbVar.h(false);
-                break;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(true);
+        this.b = readInt32;
+        boolean z2 = (readInt32 & 1) != 0;
+        TL_stories.StoryItem storyItem = this.a;
+        storyItem.translated = z2;
+        if ((readInt32 & 2) != 0) {
+            storyItem.detectedLng = inputSerializedData.readString(z);
+        }
+        if ((this.b & 4) != 0) {
+            storyItem.translatedText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if ((this.b & 8) != 0) {
+            storyItem.translatedLng = inputSerializedData.readString(z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1);
+        outputSerializedData.writeInt32(this.b);
+        int i = this.b & 2;
+        TL_stories.StoryItem storyItem = this.a;
+        if (i != 0) {
+            outputSerializedData.writeString(storyItem.detectedLng);
+        }
+        if ((this.b & 4) != 0) {
+            storyItem.translatedText.serializeToStream(outputSerializedData);
+        }
+        if ((this.b & 8) != 0) {
+            outputSerializedData.writeString(storyItem.translatedLng);
         }
     }
 }

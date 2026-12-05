@@ -1,14 +1,12 @@
 // default package
 
-import android.view.animation.Interpolator;
+import android.view.MenuItem;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ap4 implements Interpolator {
-    public final float a = 1.0f / ((float) (1.0d - Math.pow(100.0d, -1.0d)));
-
-    @Override // android.animation.TimeInterpolator
-    public final float getInterpolation(float f) {
-        return 1.0f - (((float) (1.0d - Math.pow(100.0d, -(1.0f - f)))) * this.a);
+public final /* synthetic */ class ap4 implements MenuItem.OnMenuItemClickListener {
+    @Override // android.view.MenuItem.OnMenuItemClickListener
+    public final boolean onMenuItemClick(MenuItem menuItem) {
+        return false;
     }
 }

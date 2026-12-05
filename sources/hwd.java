@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class hwd implements xv7 {
-    public static final hwd a = new hwd();
+public final class hwd {
+    public static final hwd c;
+    public static final hwd d;
+    public final boolean a;
+    public final RuntimeException b;
 
     static {
-        zzb.y(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, new nhd(1)), 2)), 3)), 4)));
+        if (zwd.f) {
+            d = null;
+            c = null;
+        } else {
+            d = new hwd(false, null);
+            c = new hwd(true, null);
+        }
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public hwd(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
     }
 }

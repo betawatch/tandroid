@@ -1,75 +1,118 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RenderNode;
+import android.os.Build;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class oib implements Comparable, Parcelable {
-    public static final Parcelable.Creator<oib> CREATOR = new k17((byte) 20);
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final int b;
-    public final int c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class oib extends FrameLayout {
+    public final Rect a;
+    public final Rect b;
+    public RenderNode c;
+    public final /* synthetic */ bjb d;
 
-    static {
-        String str = hic.a;
-        d = "0";
-        e = "1";
-        f = "2";
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oib(bjb bjbVar, Activity activity) {
+        super(activity);
+        this.d = bjbVar;
+        this.a = new Rect();
+        this.b = new Rect();
     }
 
-    public oib(Parcel parcel) {
-        this.a = parcel.readInt();
-        this.b = parcel.readInt();
-        this.c = parcel.readInt();
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        oib oibVar = (oib) obj;
-        int i = this.a - oibVar.a;
-        return (i == 0 && (i = this.b - oibVar.b) == 0) ? this.c - oibVar.c : i;
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && oib.class == obj.getClass()) {
-            oib oibVar = (oib) obj;
-            if (this.a == oibVar.a && this.b == oibVar.b && this.c == oibVar.c) {
-                return true;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z;
+        Canvas canvas2;
+        int i = Build.VERSION.SDK_INT;
+        if (i < 31 || !canvas.isHardwareAccelerated() || pl.n0) {
+            z = false;
+            canvas2 = canvas;
+        } else {
+            RenderNode renderNode = this.c;
+            if (renderNode == null) {
+                renderNode = new RenderNode("StoryRecorder.PreviewView");
+                this.c = renderNode;
             }
+            renderNode.setPosition(0, 0, getWidth(), getHeight());
+            canvas2 = this.c.beginRecording();
+            z = true;
         }
-        return false;
+        super.dispatchDraw(canvas2);
+        if (!z || i < 31) {
+            return;
+        }
+        this.c.endRecording();
+        rm0 rm0Var = this.d.s0;
+        if (rm0Var != null) {
+            rm0Var.g(this, this.c);
+        }
+        canvas.drawRenderNode(this.c);
     }
 
-    public final int hashCode() {
-        return (((this.a * 31) + this.b) * 31) + this.c;
+    @Override // android.view.View
+    public final void invalidate() {
+        ValueAnimator valueAnimator = this.d.F;
+        if (valueAnimator == null || !valueAnimator.isRunning()) {
+            super.invalidate();
+        }
     }
 
-    public final String toString() {
-        return this.a + "." + this.b + "." + this.c;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (Build.VERSION.SDK_INT >= 29) {
+            int i5 = i3 - i;
+            int i6 = i4 - i2;
+            int M = i6 - pl.M(120.0f);
+            int M2 = pl.M(40.0f);
+            Rect rect = this.a;
+            rect.set(0, M, M2, i6);
+            int M3 = i5 - pl.M(40.0f);
+            int M4 = i6 - pl.M(120.0f);
+            Rect rect2 = this.b;
+            rect2.set(M3, M4, i5, i6);
+            setSystemGestureExclusionRects(Arrays.asList(rect, rect2));
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
-        parcel.writeInt(this.b);
-        parcel.writeInt(this.c);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        bjb bjbVar = this.d;
+        cf8 cf8Var = bjbVar.G1;
+        if (cf8Var != null) {
+            float measuredWidth = cf8Var.getMeasuredWidth();
+            float measuredHeight = bjbVar.G1.getMeasuredHeight();
+            rc9 rc9Var = cf8Var.e;
+            rc9Var.a = 0.0f;
+            rc9Var.b = 0.0f;
+            rc9Var.c = measuredWidth;
+            rc9Var.d = measuredHeight;
+        }
+        af8 af8Var = bjbVar.F1;
+        if (af8Var != null) {
+            float measuredWidth2 = af8Var.getMeasuredWidth();
+            float measuredHeight2 = bjbVar.F1.getMeasuredHeight();
+            sta staVar = af8Var.d;
+            staVar.a = measuredWidth2;
+            staVar.b = measuredHeight2;
+        }
     }
 
-    public oib(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        xib xibVar = this.d.w2;
+        if (xibVar == null) {
+            return super.onTouchEvent(motionEvent);
+        }
+        xibVar.h(motionEvent);
+        return true;
     }
 }

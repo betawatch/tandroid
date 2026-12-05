@@ -1,46 +1,52 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import j$.util.Objects;
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class cc4 extends bec {
-    public static final /* synthetic */ int b = 0;
+public final class cc4 extends bf0 {
+    public boolean H;
+    public float I;
+    public final Paint J;
+    public final iq6 K;
 
-    static {
-        bec.h(new cc4());
+    public cc4(Context context) {
+        super(context);
+        this.I = 1.0f;
+        Paint paint = new Paint(1);
+        this.J = paint;
+        iq6 iq6Var = new iq6();
+        this.K = iq6Var;
+        paint.setColor(1711276032);
+        iq6Var.d(0, false);
+        iq6Var.c(-1);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // bec
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        hc4 hc4Var = (hc4) view;
-        hc4Var.R = z;
-        hc4Var.setHost(qfcVar instanceof ec4 ? (ec4) qfcVar : null);
-        if (hc4Var.k0 != 0.0f) {
-            hc4Var.k0 = 0.0f;
-            hc4Var.invalidate();
+    @Override // bf0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (!this.H || this.I <= 0.0f) {
+            return;
         }
-        hc4Var.setScrimHidden(false);
-        hc4Var.r((u87) cecVar.H, (ArrayList) cecVar.I);
-        hc4Var.invalidate();
-    }
-
-    @Override // bec
-    public final boolean c(cec cecVar, cec cecVar2) {
-        return cecVar.H == cecVar2.H && Objects.equals(cecVar.I, cecVar2.I) && cecVar.j == cecVar2.j;
-    }
-
-    @Override // bec
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new hc4(i, stbVar, context);
-    }
-
-    @Override // bec
-    public final boolean e(cec cecVar, cec cecVar2) {
-        return cecVar.d == cecVar2.d && cecVar.C == cecVar2.C;
+        int width = getWidth() / 2;
+        int height = getHeight() / 2;
+        int M = pl.M(22.0f);
+        float T1 = pl.T1(0.5f, 1.0f, this.I);
+        canvas.save();
+        float f = width;
+        float f2 = height;
+        canvas.scale(T1, T1, f, f2);
+        int i = (int) (this.I * 102.0f);
+        Paint paint = this.J;
+        paint.setAlpha(i);
+        canvas.drawCircle(f, f2, M, paint);
+        float f3 = this.I;
+        iq6 iq6Var = this.K;
+        iq6Var.o = f3;
+        iq6Var.setBounds(width - M, height - M, width + M, height + M);
+        iq6Var.draw(canvas);
+        canvas.restore();
     }
 }

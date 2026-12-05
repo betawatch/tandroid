@@ -1,184 +1,203 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
 import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.messenger.Utilities;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.Locale;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public abstract class uj8 extends View {
-    public Bitmap a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public float e;
-    public float f;
-    private Path h;
-    public final Rect n;
-    public final RectF r;
-    public int s;
-    public boolean w;
-    public mv2 x;
-    public float y;
+public final class uj8 extends FrameLayout {
+    public float a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public int e;
+    public int f;
+    public int h;
+    public final zn4 n;
+    public final axa r;
+    public final /* synthetic */ PhotoViewer s;
 
-    public uj8(Context context, Bitmap bitmap) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uj8(Context context, PhotoViewer photoViewer) {
         super(context);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        Paint paint3 = new Paint(1);
-        this.d = paint3;
-        this.e = 0.5f;
-        this.f = 0.5f;
-        this.h = new Path();
-        this.n = new Rect();
-        this.r = new RectF();
-        this.a = bitmap;
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(pl.M(4.0f));
-        paint.setColor(-1);
-        paint2.setStyle(style);
-        paint2.setStrokeWidth(pl.M(1.0f));
-        paint2.setColor(-1711276033);
-        paint3.setStyle(style);
-        paint3.setStrokeWidth(pl.M(12.0f));
+        this.s = photoViewer;
+        this.a = 1.0f;
+        this.c = true;
+        zn4 zn4Var = new zn4(0.0f);
+        this.n = zn4Var;
+        axa axaVar = new axa(zn4Var);
+        axaVar.m = cq1.k(0.0f, 750.0f, 1.0f);
+        axaVar.b(new g20(this, (byte) 12));
+        this.r = axaVar;
+        setWillNotDraw(false);
     }
 
-    public final void a(boolean z) {
-        if (this.w) {
+    public final void a(float f) {
+        PhotoViewer photoViewer = this.s;
+        photoViewer.o3.setAlpha(f);
+        photoViewer.p3.setAlpha(f);
+        if (!this.b) {
+            if (this.c) {
+                setTranslationY((1.0f - f) * pl.O(24.0f));
+            }
+            photoViewer.r3.setAlpha(f);
             return;
         }
-        this.w = true;
-        ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);
-        duration.setInterpolator(k63.f);
-        duration.addUpdateListener(new mt7(this, (byte) 13));
-        duration.addListener(new ai4((byte) 22, this, z));
-        duration.start();
+        photoViewer.o3.setPivotX(r3.getWidth());
+        photoViewer.o3.setPivotY(r3.getHeight());
+        float f2 = 1.0f - f;
+        float f3 = 1.0f - (0.1f * f2);
+        photoViewer.o3.setScaleX(f3);
+        photoViewer.o3.setScaleY(f3);
+        jnc jncVar = photoViewer.q3;
+        if (jncVar.y != f2) {
+            jncVar.y = f2;
+            jncVar.v.invalidate();
+        }
     }
 
-    @Override // android.view.View
+    public final void b(float f) {
+        if (this.a != f) {
+            this.a = f;
+            a(f);
+        }
+    }
+
+    public final void c(boolean z) {
+        if (this.b != z) {
+            this.b = z;
+            PhotoViewer photoViewer = this.s;
+            if (z) {
+                setTranslationY(0.0f);
+                photoViewer.r3.setAlpha(1.0f);
+            } else {
+                photoViewer.o3.setScaleX(1.0f);
+                photoViewer.o3.setScaleY(1.0f);
+                jnc jncVar = photoViewer.q3;
+                if (jncVar.y != 0.0f) {
+                    jncVar.y = 0.0f;
+                    jncVar.v.invalidate();
+                }
+            }
+            a(this.a);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        ((ao2) this).E.n1.e();
-        this.a.recycle();
-        this.a = null;
+        this.n.a = 0.0f;
+        this.h = 0;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float min = Math.min(getWidth(), getHeight()) * 0.2f;
-        float width = this.e * getWidth();
-        float height = this.f * getHeight();
-        int round = Math.round(this.e * this.a.getWidth());
-        int round2 = Math.round(this.f * this.a.getHeight());
-        int pixel = this.a.getPixel(Utilities.j(round, r5.getWidth() - 1, 0), Utilities.j(round2, this.a.getHeight() - 1, 0));
-        this.s = pixel;
-        Paint paint = this.d;
-        paint.setColor(pixel);
-        float f = this.y;
-        if (f == 0.0f || f == 1.0f) {
-            canvas.save();
-        } else {
-            RectF rectF = pl.P;
-            rectF.set(width - min, height - min, width + min, height + min);
-            canvas.saveLayerAlpha(rectF, (int) (this.y * 255.0f), 31);
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        PhotoViewer photoViewer = this.s;
+        float S = photoViewer.G2 != null ? r1.S() / photoViewer.G2.U() : 0.0f;
+        if (photoViewer.W2) {
+            photoViewer.q3.h(false, S);
         }
-        float f2 = (this.y * 0.5f) + 0.5f;
-        canvas.scale(f2, f2, width, height);
-        this.h.rewind();
-        Path path = this.h;
-        Path.Direction direction = Path.Direction.CW;
-        path.addCircle(width, height, min, direction);
-        canvas.clipPath(this.h);
-        Rect rect = this.n;
-        rect.set(round - 4, round2 - 4, round + 4, round2 + 4);
-        RectF rectF2 = this.r;
-        rectF2.set(width - min, height - min, width + min, height + min);
-        canvas.drawBitmap(this.a, rect, rectF2, (Paint) null);
-        float strokeWidth = min - (paint.getStrokeWidth() / 2.0f);
-        canvas.drawCircle(width, height, strokeWidth, paint);
-        float strokeWidth2 = strokeWidth - (paint.getStrokeWidth() / 2.0f);
-        Paint paint2 = this.b;
-        float strokeWidth3 = strokeWidth2 - (paint2.getStrokeWidth() / 2.0f);
-        canvas.drawCircle(width, height, strokeWidth3, paint2);
-        float strokeWidth4 = strokeWidth3 - (paint2.getStrokeWidth() / 2.0f);
-        this.h.rewind();
-        this.h.addCircle(width, height, strokeWidth4, direction);
-        canvas.clipPath(this.h);
-        float f3 = (strokeWidth4 * 2.0f) / 8.0f;
-        this.h.rewind();
-        float f4 = -3.5f;
-        for (float f5 = -3.5f; f5 < 4.5f; f5 += 1.0f) {
-            float f6 = (f5 * f3) + width;
-            this.h.moveTo(f6, height - strokeWidth4);
-            this.h.lineTo(f6, height + strokeWidth4);
-        }
-        while (true) {
-            Path path2 = this.h;
-            if (f4 >= 4.5f) {
-                canvas.drawPath(path2, this.c);
-                float f7 = f3 / 2.0f;
-                rectF2.set(width - f7, height - f7, width + f7, height + f7);
-                canvas.drawRoundRect(rectF2, pl.M(1.0f), pl.M(1.0f), paint2);
-                canvas.restore();
-                return;
+        photoViewer.Y7.setProgress(S);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        Locale locale;
+        String format;
+        this.d = true;
+        PhotoViewer photoViewer = this.s;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) photoViewer.o3.getLayoutParams();
+        int i4 = this.e;
+        int i5 = this.f;
+        ImageView imageView = photoViewer.p3;
+        if (i4 > i5) {
+            if (imageView.getVisibility() != 0) {
+                photoViewer.p3.setVisibility(0);
             }
-            float f8 = (f4 * f3) + height;
-            path2.moveTo(width - strokeWidth4, f8);
-            this.h.lineTo(width + strokeWidth4, f8);
-            f4 += 1.0f;
+            i3 = pl.M(48.0f);
+            layoutParams.rightMargin = pl.M(47.0f);
+        } else {
+            if (imageView.getVisibility() != 4) {
+                photoViewer.p3.setVisibility(4);
+            }
+            layoutParams.rightMargin = pl.M(12.0f);
+            i3 = 0;
         }
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        if (i == 0 || i2 == 0 || i3 == 0 || i4 == 0 || !isLaidOut()) {
-            return;
+        this.d = false;
+        super.onMeasure(i, i2);
+        bnc bncVar = photoViewer.G2;
+        long j = 0;
+        if (bncVar != null) {
+            long U = bncVar.U();
+            if (U != -9223372036854775807L) {
+                j = U;
+            }
+        } else {
+            xi8 xi8Var = photoViewer.g0;
+            if (xi8Var != null && xi8Var.y) {
+                j = xi8Var.getVideoDuration();
+            }
         }
-        this.e = (i3 * this.e) / i;
-        this.f = (i4 * this.f) / i2;
+        long j2 = j / 1000;
+        long j3 = j2 / 60;
+        if (j3 > 60) {
+            locale = Locale.ROOT;
+            format = String.format(locale, "%02d:%02d:%02d", Long.valueOf(j3 / 60), Long.valueOf(j3 % 60), Long.valueOf(j2 % 60));
+        } else {
+            locale = Locale.ROOT;
+            format = String.format(locale, "%02d:%02d", Long.valueOf(j3), Long.valueOf(j2 % 60));
+        }
+        int ceil = (int) Math.ceil(photoViewer.o3.getPaint().measureText(String.format(locale, "%1$s / %1$s", format)));
+        axa axaVar = this.r;
+        axaVar.d();
+        int i6 = this.h;
+        zn4 zn4Var = this.n;
+        if (i6 != 0) {
+            float f = ceil;
+            if (zn4Var.a != f) {
+                axaVar.m.i = f;
+                axaVar.h();
+                this.h = ceil;
+            }
+        }
+        jnc jncVar = photoViewer.q3;
+        int measuredWidth = ((getMeasuredWidth() - pl.M(16.0f)) - ceil) - i3;
+        int measuredHeight = getMeasuredHeight();
+        jncVar.h = measuredWidth;
+        jncVar.i = measuredHeight;
+        View view = jncVar.v;
+        if (view != null) {
+            view.invalidate();
+        }
+        zn4Var.a = ceil;
+        this.h = ceil;
     }
 
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            this.e = motionEvent.getX() / getWidth();
-            this.f = motionEvent.getY() / getHeight();
-            invalidate();
+        if (this.a < 1.0f) {
+            return false;
+        }
+        PhotoViewer photoViewer = this.s;
+        if (photoViewer.q3.e(motionEvent.getX() - pl.M(2.0f), motionEvent.getY(), motionEvent.getAction())) {
             getParent().requestDisallowInterceptTouchEvent(true);
-            return true;
+            photoViewer.r3.invalidate();
         }
-        if (actionMasked == 1) {
-            a(true);
-            return true;
-        }
-        if (actionMasked != 2) {
-            if (actionMasked != 3) {
-                return true;
-            }
-            a(false);
-            return true;
-        }
-        this.e = motionEvent.getX() / getWidth();
-        this.f = motionEvent.getY() / getHeight();
-        invalidate();
         return true;
     }
 
-    public void setColorListener(mv2 mv2Var) {
-        this.x = mv2Var;
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.d) {
+            return;
+        }
+        super.requestLayout();
     }
 }

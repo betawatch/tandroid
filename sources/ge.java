@@ -3,9 +3,9 @@
 import j$.time.LocalDate;
 import j$.time.ZoneOffset;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ge implements bv7, xb9, ac6, lv2 {
+public final /* synthetic */ class ge implements lw7, ed9, kc6, kv2 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
 
@@ -14,28 +14,28 @@ public final /* synthetic */ class ge implements bv7, xb9, ac6, lv2 {
         this.b = i;
     }
 
-    @Override // lv2
+    @Override // kv2
     public final void accept(Object obj) {
         byte b = this.a;
         int i = this.b;
-        ul8 ul8Var = (ul8) obj;
+        bn8 bn8Var = (bn8) obj;
         switch (b) {
             case 6:
-                ul8Var.e0(i);
+                bn8Var.e0(i);
                 break;
             case 7:
-                ul8Var.K(i);
+                bn8Var.K(i);
                 break;
             case 8:
-                ul8Var.n0(i);
+                bn8Var.n0(i);
                 break;
             default:
-                ul8Var.I0(i);
+                bn8Var.I0(i);
                 break;
         }
     }
 
-    @Override // bv7
+    @Override // lw7
     public final String c(int i) {
         byte b = this.a;
         int i2 = this.b;
@@ -44,34 +44,34 @@ public final /* synthetic */ class ge implements bv7, xb9, ac6, lv2 {
                 return i == i2 ? "—" : String.format("%02d", Integer.valueOf(i));
             default:
                 if (i == 0) {
-                    return qf6.M0(2131748274, null);
+                    return ag6.M0(2131748274, null);
                 }
                 LocalDate plusDays = LocalDate.now().plusDays(i);
                 int year = plusDays.getYear();
                 long epochMilli = plusDays.atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli();
                 if (year != i2) {
-                    return qf6.D0().x0().format(epochMilli);
+                    return ag6.D0().x0().format(epochMilli);
                 }
-                return qf6.D0().z0().format(epochMilli) + ", " + qf6.D0().v0().format(epochMilli);
+                return ag6.D0().z0().format(epochMilli) + ", " + ag6.D0().v0().format(epochMilli);
         }
     }
 
-    @Override // ac6
+    @Override // kc6
     public final void invoke(Object obj) {
         byte b = this.a;
         int i = this.b;
-        hl8 hl8Var = (hl8) obj;
+        om8 om8Var = (om8) obj;
         switch (b) {
             case 3:
-                hl8Var.g(i);
+                om8Var.g(i);
                 break;
             default:
-                hl8Var.f(i);
+                om8Var.e(i);
                 break;
         }
     }
 
-    @Override // xb9
+    @Override // ed9
     public final int run() {
         return this.b;
     }

@@ -1,33 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class td4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ae4 b;
-    public final /* synthetic */ zd4 c;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    public /* synthetic */ td4(ae4 ae4Var, zd4 zd4Var, byte b) {
-        this.a = b;
-        this.b = ae4Var;
-        this.c = zd4Var;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class td4 extends c4 {
+    public static final Parcelable.Creator<td4> CREATOR = new tsf((byte) 11);
+    public final String a;
+
+    public td4(String str) {
+        n4f.h(str);
+        this.a = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        zd4 zd4Var = this.c;
-        ae4 ae4Var = this.b;
-        switch (b) {
-            case 0:
-                ae4Var.k(zd4Var, null);
-                zd4Var.f.freeResources();
-                break;
-            default:
-                zd4Var.l = null;
-                ae4Var.H0.remove(zd4Var);
-                zd4Var.k = true;
-                break;
+    public final boolean equals(Object obj) {
+        if (obj instanceof td4) {
+            return this.a.equals(((td4) obj).a);
         }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    public final String toString() {
+        return a10.k(new StringBuilder("FidoAppIdExtension{appid='"), this.a, "'}");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.l(parcel, 2, this.a);
+        q6f.s(parcel, r);
     }
 }

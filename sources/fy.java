@@ -12,21 +12,21 @@ import android.view.Surface;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class fy implements jq6 {
+public final class fy implements uq6 {
     public final MediaCodec a;
     public final iy b;
-    public final lq6 c;
-    public final hm6 d;
+    public final wq6 c;
+    public final rm6 d;
     public boolean e;
     public byte f = 0;
 
-    public fy(MediaCodec mediaCodec, HandlerThread handlerThread, lq6 lq6Var, hm6 hm6Var) {
+    public fy(MediaCodec mediaCodec, HandlerThread handlerThread, wq6 wq6Var, rm6 rm6Var) {
         this.a = mediaCodec;
         this.b = new iy(handlerThread);
-        this.c = lq6Var;
-        this.d = hm6Var;
+        this.c = wq6Var;
+        this.d = rm6Var;
     }
 
     public static String o(int i, String str) {
@@ -43,32 +43,32 @@ public final class fy implements jq6 {
         return sb.toString();
     }
 
-    @Override // jq6
-    public final void a(int i, g63 g63Var, long j, int i2) {
-        this.c.a(i, g63Var, j, i2);
+    @Override // uq6
+    public final void a(int i, f63 f63Var, long j, int i2) {
+        this.c.a(i, f63Var, j, i2);
     }
 
-    @Override // jq6
+    @Override // uq6
     public final void b(int i, int i2, int i3, long j) {
         this.c.b(i, i2, i3, j);
     }
 
-    @Override // jq6
+    @Override // uq6
     public final void c(int i) {
         this.a.releaseOutputBuffer(i, false);
     }
 
-    @Override // jq6
+    @Override // uq6
     public final void d() {
         this.a.detachOutputSurface();
     }
 
-    @Override // jq6
+    @Override // uq6
     public final void e(int i, long j) {
         this.a.releaseOutputBuffer(i, j);
     }
 
-    @Override // jq6
+    @Override // uq6
     public final int f() {
         this.c.c();
         iy iyVar = this.b;
@@ -92,7 +92,7 @@ public final class fy implements jq6 {
         }
     }
 
-    @Override // jq6
+    @Override // uq6
     public final void flush() {
         this.c.flush();
         this.a.flush();
@@ -100,13 +100,13 @@ public final class fy implements jq6 {
         synchronized (iyVar.a) {
             iyVar.l++;
             Handler handler = iyVar.c;
-            String str = hic.a;
+            String str = wjc.a;
             handler.post(new c1(iyVar, (byte) 26));
         }
         this.a.start();
     }
 
-    @Override // jq6
+    @Override // uq6
     public final int g(MediaCodec.BufferInfo bufferInfo) {
         this.c.c();
         iy iyVar = this.b;
@@ -137,17 +137,17 @@ public final class fy implements jq6 {
         }
     }
 
-    @Override // jq6
+    @Override // uq6
     public final ByteBuffer getInputBuffer(int i) {
         return this.a.getInputBuffer(i);
     }
 
-    @Override // jq6
+    @Override // uq6
     public final ByteBuffer getOutputBuffer(int i) {
         return this.a.getOutputBuffer(i);
     }
 
-    @Override // jq6
+    @Override // uq6
     public final MediaFormat getOutputFormat() {
         MediaFormat mediaFormat;
         iy iyVar = this.b;
@@ -160,22 +160,22 @@ public final class fy implements jq6 {
         return mediaFormat;
     }
 
-    @Override // jq6
-    public final void h(fxb fxbVar) {
+    @Override // uq6
+    public final void h(wyb wybVar) {
         iy iyVar = this.b;
         synchronized (iyVar.a) {
             iyVar.b();
             this.c.c();
-            fxbVar.run();
+            wybVar.run();
         }
     }
 
-    @Override // jq6
+    @Override // uq6
     public final void i(int i) {
         this.a.setVideoScalingMode(i);
     }
 
-    @Override // jq6
+    @Override // uq6
     public final boolean j(ap3 ap3Var) {
         iy iyVar = this.b;
         synchronized (iyVar.a) {
@@ -184,31 +184,31 @@ public final class fy implements jq6 {
         return true;
     }
 
-    @Override // jq6
+    @Override // uq6
     public final void k(Surface surface) {
         this.a.setOutputSurface(surface);
     }
 
-    @Override // jq6
+    @Override // uq6
     public final void l(ArrayList arrayList) {
         this.a.subscribeToVendorParameters(arrayList);
     }
 
-    @Override // jq6
-    public final void m(ar6 ar6Var, Handler handler) {
-        this.a.setOnFrameRenderedListener(new cy(this, ar6Var, (byte) 0), handler);
+    @Override // uq6
+    public final void m(lr6 lr6Var, Handler handler) {
+        this.a.setOnFrameRenderedListener(new cy(this, lr6Var, (byte) 0), handler);
     }
 
-    @Override // jq6
+    @Override // uq6
     public final void n(ArrayList arrayList) {
         this.a.unsubscribeFromVendorParameters(arrayList);
     }
 
     public final void p(MediaFormat mediaFormat, Surface surface, MediaCrypto mediaCrypto, int i) {
-        hm6 hm6Var;
+        rm6 rm6Var;
         iy iyVar = this.b;
         HandlerThread handlerThread = iyVar.b;
-        v2f.p(iyVar.c == null);
+        q4f.p(iyVar.c == null);
         handlerThread.start();
         Handler handler = new Handler(handlerThread.getLooper());
         MediaCodec mediaCodec = this.a;
@@ -221,8 +221,8 @@ public final class fy implements jq6 {
         Trace.beginSection("startCodec");
         mediaCodec.start();
         Trace.endSection();
-        if (Build.VERSION.SDK_INT >= 35 && (hm6Var = this.d) != null) {
-            hm6Var.a(mediaCodec);
+        if (Build.VERSION.SDK_INT >= 35 && (rm6Var = this.d) != null) {
+            rm6Var.a(mediaCodec);
         }
         this.f = (byte) 1;
     }
@@ -239,14 +239,14 @@ public final class fy implements jq6 {
     
         if (r1 != null) goto L51;
      */
-    @Override // jq6
+    @Override // uq6
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void release() {
-        hm6 hm6Var;
-        hm6 hm6Var2;
-        hm6 hm6Var3;
+        rm6 rm6Var;
+        rm6 rm6Var2;
+        rm6 rm6Var3;
         try {
             if (this.f == 1) {
                 this.c.shutdown();
@@ -269,15 +269,15 @@ public final class fy implements jq6 {
                 if (i >= 30 && i < 33) {
                     this.a.stop();
                 }
-                if (i >= 35 && (hm6Var3 = this.d) != null) {
-                    hm6Var3.c(this.a);
+                if (i >= 35 && (rm6Var3 = this.d) != null) {
+                    rm6Var3.c(this.a);
                 }
                 this.a.release();
                 this.e = true;
             } catch (Throwable th) {
                 th = th;
                 if (Build.VERSION.SDK_INT >= 35) {
-                    hm6Var = this.d;
+                    rm6Var = this.d;
                 }
                 this.a.release();
                 this.e = true;
@@ -290,15 +290,15 @@ public final class fy implements jq6 {
                     if (i2 >= 30 && i2 < 33) {
                         this.a.stop();
                     }
-                    if (i2 >= 35 && (hm6Var2 = this.d) != null) {
-                        hm6Var2.c(this.a);
+                    if (i2 >= 35 && (rm6Var2 = this.d) != null) {
+                        rm6Var2.c(this.a);
                     }
                     this.a.release();
                     this.e = true;
                 } catch (Throwable th3) {
                     th = th3;
                     if (Build.VERSION.SDK_INT >= 35) {
-                        hm6Var = this.d;
+                        rm6Var = this.d;
                     }
                     this.a.release();
                     this.e = true;
@@ -309,7 +309,7 @@ public final class fy implements jq6 {
         }
     }
 
-    @Override // jq6
+    @Override // uq6
     public final void setParameters(Bundle bundle) {
         this.c.setParameters(bundle);
     }

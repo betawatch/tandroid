@@ -5,7 +5,7 @@ import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pn implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -35,19 +35,19 @@ public final /* synthetic */ class pn implements ValueAnimator.AnimatorUpdateLis
                 break;
             case 1:
                 int S0 = pl.S0(valueAnimator.getAnimatedFraction(), 1.0f, i2, i);
-                o79 o79Var = ((vf5) obj).f;
-                o79Var.setColorFilter(new PorterDuffColorFilter(S0, PorterDuff.Mode.SRC_IN));
-                wtb.F1(o79Var.getDrawable(), S0 & 620756991, true);
+                x89 x89Var = ((cg5) obj).f;
+                x89Var.setColorFilter(new PorterDuffColorFilter(S0, PorterDuff.Mode.SRC_IN));
+                lvb.F1(x89Var.getDrawable(), S0 & 620756991, true);
                 break;
             case 2:
-                u26 u26Var = (u26) obj;
-                u26Var.E1.a = mo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
-                u26Var.W0.invalidate();
+                d36 d36Var = (d36) obj;
+                d36Var.E1.a = mo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                d36Var.W0.invalidate();
                 break;
             case 3:
-                c28 c28Var = (c28) obj;
-                c28Var.u1.a = mo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
-                c28Var.N0.invalidate();
+                j38 j38Var = (j38) obj;
+                j38Var.u1.a = mo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                j38Var.N0.invalidate();
                 break;
             case 4:
                 ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = (ScrollSlidingTextTabStrip) obj;
@@ -60,13 +60,13 @@ public final /* synthetic */ class pn implements ValueAnimator.AnimatorUpdateLis
                 break;
             default:
                 float animatedFraction = valueAnimator.getAnimatedFraction();
-                nab nabVar = (nab) ((oh8) obj).b;
-                nabVar.i1.setAlpha(animatedFraction);
-                nabVar.m1.setAlpha(animatedFraction);
+                zbb zbbVar = (zbb) ((vi8) obj).b;
+                zbbVar.i1.setAlpha(animatedFraction);
+                zbbVar.m1.setAlpha(animatedFraction);
                 if (i2 != 0) {
                     int i4 = (int) ((1.0f - animatedFraction) * i2);
-                    nabVar.L0(i + i4);
-                    nabVar.i1.setTranslationY(i4);
+                    zbbVar.L0(i + i4);
+                    zbbVar.i1.setTranslationY(i4);
                     break;
                 }
                 break;

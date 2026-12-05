@@ -1,34 +1,31 @@
 // default package
 
-import android.util.Log;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class uod implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ipd b;
+public final class uod extends n3 implements Serializable {
+    public final Object b;
+    public final m3 c;
 
-    public /* synthetic */ uod(ipd ipdVar, byte b) {
-        this.a = b;
-        this.b = ipdVar;
+    public uod(Object obj, m3 m3Var) {
+        super((byte) 1, false);
+        this.b = obj;
+        this.c = m3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ipd ipdVar = this.b;
-        switch (b) {
-            case 0:
-                ki6 ki6Var = ipd.i;
-                Log.i(ki6Var.a, ki6Var.d("transfer with type = %d has timed out", Integer.valueOf(ipdVar.e)));
-                ipdVar.b(101);
-                break;
-            default:
-                wed wedVar = new wed((Object) ipdVar, (byte) 3);
-                ofa ofaVar = ipdVar.f;
-                u2f.h(ofaVar);
-                ofaVar.a(wedVar);
-                break;
-        }
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.b;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        return this.c;
+    }
+
+    @Override // n3, java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

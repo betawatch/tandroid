@@ -1,63 +1,36 @@
 // default package
 
-import android.text.TextUtils;
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class oq7 extends fd9 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ tq7 b;
-    public final /* synthetic */ uq7 c;
-    public final /* synthetic */ xq7 d;
+public final /* synthetic */ class oq7 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lr7 b;
 
-    public oq7(xq7 xq7Var, int i, tq7 tq7Var, uq7 uq7Var) {
-        this.d = xq7Var;
-        this.a = i;
-        this.b = tq7Var;
-        this.c = uq7Var;
+    public /* synthetic */ oq7(lr7 lr7Var, byte b) {
+        this.a = b;
+        this.b = lr7Var;
     }
 
-    @Override // fd9
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            xq7 xq7Var = this.d;
-            qq7[] qq7VarArr = xq7Var.Y;
-            int i2 = this.a;
-            qq7VarArr[i2] = null;
-            if (i2 == 2) {
-                if (xq7Var.getParentActivity() != null) {
-                    pl.v1(xq7Var.getParentActivity().getCurrentFocus());
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        lr7 lr7Var = this.b;
+        switch (b) {
+            case 0:
+                pl.e3(new mj7(lr7Var, tLObject, (byte) 7));
+                break;
+            default:
+                if (!(tLObject instanceof TLRPC.Updates)) {
+                    lr7Var.getClass();
+                    break;
+                } else {
+                    lr7Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    break;
                 }
-            } else if (xq7Var.N && TextUtils.isEmpty(xq7Var.R)) {
-                xq7Var.n0();
-            }
         }
-    }
-
-    @Override // fd9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        xq7 xq7Var = this.d;
-        int i3 = this.a;
-        if (i3 != 2) {
-            xq7Var.x1();
-            xq7Var.p1(i3);
-            xq7Var.u1(i3, true);
-        }
-        uq7 uq7Var = this.c;
-        if (i2 >= 0) {
-            if (this.b.f3.M0() >= r2.g3.E.size() - 5 && !uq7Var.v) {
-                xq7Var.S0(i3, false);
-            }
-        }
-        if (i3 == 1) {
-            xq7Var.T0(uq7Var);
-        }
-        if (xq7Var.H0()) {
-            return;
-        }
-        xq7Var.w1(i3);
-        xq7Var.b1(i3);
-        xq7Var.Z0(i3);
     }
 }

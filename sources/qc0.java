@@ -15,9 +15,9 @@ import android.view.View;
 import java.util.Arrays;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public abstract class qc0 extends View implements ly8 {
+public abstract class qc0 extends View implements sz8 {
     public final GradientDrawable[] E;
     public final boolean[] F;
     public final float[] G;
@@ -30,7 +30,7 @@ public abstract class qc0 extends View implements ly8 {
     public int N;
     public float O;
     public int P;
-    public py8 Q;
+    public wz8 Q;
     public final TextPaint R;
     public float S;
     public int T;
@@ -91,7 +91,7 @@ public abstract class qc0 extends View implements ly8 {
         paint3.setAlpha(66);
         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
         ofFloat.setDuration(250L);
-        ofFloat.setInterpolator(k63.j);
+        ofFloat.setInterpolator(j63.j);
         ofFloat.addUpdateListener(new g0(this, (byte) 12));
         ofFloat.addListener(new h0(this, (byte) 18));
         TextPaint textPaint = new TextPaint(1);
@@ -110,24 +110,24 @@ public abstract class qc0 extends View implements ly8 {
         return this.U;
     }
 
-    @Override // ly8
+    @Override // sz8
     public final void a() {
         Arrays.fill(this.F, false);
         postInvalidateOnAnimation();
     }
 
-    @Override // ly8
+    @Override // sz8
     public final void b(boolean z) {
         this.F[!z ? 1 : 0] = true;
         postInvalidateOnAnimation();
     }
 
-    @Override // ly8
+    @Override // sz8
     public final void d() {
         invalidate();
     }
 
-    public py8 getProfileGalleryView() {
+    public wz8 getProfileGalleryView() {
         return this.Q;
     }
 
@@ -210,7 +210,7 @@ public abstract class qc0 extends View implements ly8 {
                 paint5.setAlpha((int) (this.H * 255.0f));
             }
             z = true;
-            int D = op8.D((realCount - 1) << 1, getMeasuredWidth() - pl.M(10.0f), realCount);
+            int D = xq8.D((realCount - 1) << 1, getMeasuredWidth() - pl.M(10.0f), realCount);
             int M = pl.M(8.0f);
             int i4 = 0;
             z2 = false;
@@ -280,7 +280,7 @@ public abstract class qc0 extends View implements ly8 {
                 if (i4 == this.N) {
                     this.I[i4] = 0.75f;
                 } else if (this.b == 3) {
-                    paint6.setAlpha((int) (pl.W1(k63.j.getInterpolation(this.I[i4]), i2, es7.d4) * this.H));
+                    paint6.setAlpha((int) (pl.W1(j63.j.getInterpolation(this.I[i4]), i2, rt7.d4) * this.H));
                 }
                 canvas.drawRoundRect(rectF, pl.M(1.0f), pl.M(1.0f), i4 == this.N ? paint3 : paint6);
                 i4++;
@@ -426,8 +426,8 @@ public abstract class qc0 extends View implements ly8 {
         gradientDrawableArr[1].setBounds(i - i5, 0, i, i2);
     }
 
-    public void setProfileGalleryView(py8 py8Var) {
-        this.Q = py8Var;
+    public void setProfileGalleryView(wz8 wz8Var) {
+        this.Q = wz8Var;
     }
 
     public void c() {

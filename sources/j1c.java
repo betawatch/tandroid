@@ -1,35 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public enum j1c extends q2c {
-    public j1c() {
-        super("AfterAttributeValue_quoted", 40);
+public final class j1c extends k1c {
+    @Override // k1c
+    /* renamed from: B */
+    public final k1c s() {
+        super.s();
+        this.m = new fz();
+        return this;
     }
 
-    @Override // q2c
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        char d = kl1Var.d();
-        b1c b1cVar = q2c.X;
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            a0cVar.c = b1cVar;
-            return;
+    @Override // k1c, qy5
+    public final /* bridge */ /* synthetic */ qy5 s() {
+        s();
+        return this;
+    }
+
+    @Override // qy5
+    public final String toString() {
+        fz fzVar = this.m;
+        if (fzVar == null || fzVar.a <= 0) {
+            return "<" + z() + ">";
         }
-        if (d == '/') {
-            a0cVar.c = q2c.f0;
-            return;
-        }
-        l0c l0cVar = q2c.a;
-        if (d == '>') {
-            a0cVar.k();
-            a0cVar.c = l0cVar;
-        } else if (d == 65535) {
-            a0cVar.l(this);
-            a0cVar.c = l0cVar;
-        } else {
-            a0cVar.m(this);
-            kl1Var.q();
-            a0cVar.c = b1cVar;
-        }
+        return "<" + z() + " " + this.m.toString() + ">";
     }
 }

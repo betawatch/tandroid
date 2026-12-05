@@ -1,81 +1,88 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class uyc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ezc b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.View;
 
-    public /* synthetic */ uyc(ezc ezcVar, byte b) {
-        this.a = b;
-        this.b = ezcVar;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class uyc extends View {
+    public boolean a;
+    public final /* synthetic */ wyc b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uyc(wyc wycVar, Context context) {
+        super(context);
+        this.b = wycVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        syc j;
-        byte b = this.a;
-        ezc ezcVar = this.b;
-        switch (b) {
-            case 0:
-                ezcVar.t0 = false;
-                ezcVar.h0 = null;
-                ezcVar.h0();
-                break;
-            case 1:
-                ezcVar.R();
-                break;
-            case 2:
-                dzc dzcVar = ezcVar.h0;
-                if (dzcVar != null && !ezcVar.n0) {
-                    if (!ezcVar.v0) {
-                        if (ezcVar.q0 && (j = ezcVar.j(dzcVar)) != null) {
-                            ezcVar.T(j);
-                            break;
-                        }
-                    } else {
-                        ezcVar.o0 = true;
-                        ezcVar.i0 = dzcVar;
-                        ezcVar.C0 = Float.NaN;
-                        ezcVar.F0 = Float.NaN;
-                        ezcVar.D0 = 0.0f;
-                        ezcVar.M0 = false;
-                        ezcVar.E0 = dzcVar.i.b;
-                        dzcVar.q.a(0.0f);
-                        dzc dzcVar2 = ezcVar.h0;
-                        czc czcVar = dzcVar2.l;
-                        czcVar.d = 260.0f;
-                        czcVar.e = 0.58f;
-                        czcVar.b = 1.0f;
-                        long j2 = ezcVar.O0 + 1;
-                        ezcVar.O0 = j2;
-                        dzcVar2.I = j2;
-                        vl vlVar = dzcVar2.c;
-                        vlVar.v0 = true;
-                        vlVar.w0(false);
-                        ezcVar.performHapticFeedback(0);
-                        ezcVar.h0();
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (ezcVar.r0 && ezcVar.h0 != null) {
-                    ezcVar.r0 = false;
-                    ezcVar.q0 = true;
-                    ezcVar.removeCallbacks(ezcVar.C1);
-                    ((ug6) ezcVar.d.b).Z();
-                    ezcVar.getParent().requestDisallowInterceptTouchEvent(true);
-                    ezcVar.performHapticFeedback(4);
-                    syc j3 = ezcVar.j(ezcVar.h0);
-                    if (j3 != null) {
-                        j3.o();
-                        j3.animate().scaleX(0.94f).scaleY(0.94f).setDuration(100L).start();
-                    }
-                    ezcVar.h0();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int save = canvas.save();
+        float f = 336.0f;
+        float f2 = 205.0f;
+        canvas.scale(getWidth() / 336.0f, getHeight() / 205.0f);
+        wyc wycVar = this.b;
+        ryc rycVar = wycVar.b;
+        int i = 0;
+        if (rycVar != null) {
+            rycVar.g(canvas, !wycVar.a && this.a);
+        }
+        ryc rycVar2 = wycVar.b;
+        if (rycVar2 != null && !wycVar.a) {
+            rycVar2.f(canvas);
+        }
+        ryc rycVar3 = wycVar.b;
+        if (rycVar3 != null) {
+            RectF rectF = rycVar3.g;
+            Paint paint = rycVar3.d;
+            double radians = Math.toRadians((rycVar3.T * 3.6d) - (rycVar3.S * 3.2d)) - 2.0420352248333655d;
+            float cos = (float) Math.cos(radians);
+            float sin = (float) Math.sin(radians);
+            float abs = ((Math.abs(sin) * 205.0f) + (Math.abs(cos) * 336.0f)) * 0.5f;
+            while (true) {
+                float f3 = 0.8f;
+                if (i >= 3) {
                     break;
                 }
-                break;
+                if (i == 0) {
+                    f3 = 0.66f;
+                } else if (i != 1) {
+                    f3 = 0.92f;
+                }
+                float f4 = i == 0 ? 0.4f : i == 1 ? 0.24f : 0.1f;
+                float f5 = f;
+                float f6 = f2;
+                int rgb = Color.rgb(Math.round(Color.red(rycVar3.g0) * f3), Math.round(Color.green(rycVar3.g0) * f3), Math.round(Color.blue(rycVar3.g0) * f3));
+                int f7 = mo2.f(0.45f, rycVar3.g0, rycVar3.h0);
+                int f8 = mo2.f(f4, rycVar3.h0, -1);
+                float f9 = cos * abs;
+                float f10 = sin * abs;
+                paint.setShader(new LinearGradient(168.0f - f9, 102.5f - f10, f9 + 168.0f, f10 + 102.5f, new int[]{rgb, rgb, f7, f8, f8}, new float[]{0.0f, 0.32f, 0.53f, 0.76f, 1.0f}, Shader.TileMode.CLAMP));
+                float f11 = i == 0 ? 0.3f : i == 1 ? 0.88f : 1.47f;
+                paint.setStrokeWidth(i == 0 ? 0.6f : i == 1 ? 1.0f : 0.43f);
+                rectF.set(f11, f11, f5 - f11, f6 - f11);
+                float f12 = 25.2f - f11;
+                canvas.drawRoundRect(rectF, f12, f12, paint);
+                i++;
+                f = f5;
+                f2 = f6;
+            }
+            float c = ryc.c(((float) Math.sin(Math.toRadians(rycVar3.T))) * 1.7f);
+            float c2 = ryc.c((-((float) Math.sin(Math.toRadians(rycVar3.T)))) * 1.7f);
+            int f13 = mo2.f(0.38f, rycVar3.h0, -1);
+            paint.setShader(new LinearGradient(0.0f, 102.5f, 336.0f, 102.5f, new int[]{ryc.a(c2 * 0.8f, f13), ryc.a(c2 * 0.38f, f13), ryc.a(0.0f, f13), ryc.a(0.0f, f13), ryc.a(0.38f * c, f13), ryc.a(c * 0.8f, f13)}, new float[]{0.0f, 0.15f, 0.34f, 0.66f, 0.85f, 1.0f}, Shader.TileMode.CLAMP));
+            paint.setStrokeWidth(1.05f);
+            rectF.set(0.95f, 0.95f, 335.05f, 204.05f);
+            canvas.drawRoundRect(rectF, 24.25f, 24.25f, paint);
+            paint.setShader(null);
         }
+        canvas.restoreToCount(save);
     }
 }

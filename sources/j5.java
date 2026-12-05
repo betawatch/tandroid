@@ -5,14 +5,14 @@ import android.util.Log;
 import java.io.IOException;
 import java.io.InputStream;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class j5 {
     public String a;
     public String b;
 
-    public j5(bj2 bj2Var) {
-        Context context = (Context) bj2Var.b;
+    public j5(aj2 aj2Var) {
+        Context context = (Context) aj2Var.b;
         int e = zo2.e(context, "com.google.firebase.crashlytics.unity_version", "string");
         if (e != 0) {
             this.a = "Unity";
@@ -45,19 +45,19 @@ public final class j5 {
         this.b = null;
     }
 
-    public final u59 a() {
+    public final d79 a() {
         if ("first_party".equals(this.b)) {
-            pf6.i("Serialized doc id must be provided for first party products.");
+            zf6.i("Serialized doc id must be provided for first party products.");
             return null;
         }
         if (this.a == null) {
-            pf6.i("Product id must be provided.");
+            zf6.i("Product id must be provided.");
             return null;
         }
         if (this.b != null) {
-            return new u59(this);
+            return new d79(this);
         }
-        pf6.i("Product type must be provided.");
+        zf6.i("Product type must be provided.");
         return null;
     }
 

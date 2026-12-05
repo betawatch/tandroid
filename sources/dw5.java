@@ -1,143 +1,174 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.util.Property;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import java.io.Serializable;
+import java.util.AbstractList;
+import java.util.Collections;
+import java.util.List;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class dw5 extends ViewGroup {
-    public AnimatorSet a;
-    public boolean b;
-    public final ArrayList c;
-    public vg5 d;
-    public int e;
-    public final /* synthetic */ ew5 f;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class dw5 extends AbstractList implements RandomAccess, Serializable {
+    public final int[] a;
+    public final int b;
+    public final int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dw5(ew5 ew5Var, Context context) {
-        super(context);
-        this.f = ew5Var;
-        this.c = new ArrayList();
+    public dw5(int i, int i2, int[] iArr) {
+        this.a = iArr;
+        this.b = i;
+        this.c = i2;
     }
 
-    public final void a(vg5 vg5Var) {
-        ew5 ew5Var = this.f;
-        ew5Var.E.remove(vg5Var.getKey());
-        ew5Var.F.remove(vg5Var);
-        vg5Var.setOnClickListener(null);
-        AnimatorSet animatorSet = this.a;
-        if (animatorSet != null && animatorSet.isRunning()) {
-            this.a.setupEndValues();
-            this.a.cancel();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        if (!(obj instanceof Integer)) {
+            return false;
         }
-        this.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.a = animatorSet2;
-        animatorSet2.addListener(new v5(this, vg5Var, (byte) 26));
-        this.a.setInterpolator(k63.h);
-        this.a.setDuration(320L);
-        this.d = vg5Var;
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<vg5, Float>) View.SCALE_X, 1.0f, 0.75f));
-        arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<vg5, Float>) View.SCALE_Y, 1.0f, 0.75f));
-        arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<vg5, Float>) View.ALPHA, 1.0f, 0.0f));
-        requestLayout();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        ArrayList arrayList;
-        int i3;
-        int childCount = getChildCount();
-        int size = View.MeasureSpec.getSize(i);
-        int M = pl.M(8.0f);
-        int i4 = size - (M << 1);
-        int i5 = M;
-        int i6 = i5;
-        int i7 = 0;
-        int i8 = 0;
-        int i9 = 0;
-        int i10 = 0;
+        int intValue = ((Integer) obj).intValue();
+        int i = this.b;
         while (true) {
-            arrayList = this.c;
-            if (i7 >= childCount) {
+            if (i >= this.c) {
+                i = -1;
                 break;
             }
-            View childAt = getChildAt(i7);
-            if (childAt instanceof vg5) {
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pl.M(28.0f), TLObject.FLAG_30));
-                if (childAt != this.d && childAt.getMeasuredWidth() + i9 > i4) {
-                    i6 += pl.M(34.0f);
-                    i9 = 0;
-                }
-                if (childAt.getMeasuredWidth() + i10 > i4) {
-                    i5 += pl.M(34.0f);
-                    i10 = 0;
-                }
-                int i11 = M + i9;
-                if (!this.b) {
-                    vg5 vg5Var = this.d;
-                    if (childAt == vg5Var) {
-                        childAt.setTranslationX(M + i10);
-                        childAt.setTranslationY(i5);
-                    } else if (vg5Var != null) {
-                        float f = i11;
-                        if (childAt.getTranslationX() != f) {
-                            i3 = 1;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_X, f));
-                        } else {
-                            i3 = 1;
-                        }
-                        float f2 = i6;
-                        if (childAt.getTranslationY() != f2) {
-                            float[] fArr = new float[i3];
-                            fArr[0] = f2;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_Y, fArr));
-                        }
-                    } else {
-                        childAt.setTranslationX(i11);
-                        childAt.setTranslationY(i6);
-                    }
-                }
-                if (childAt != this.d) {
-                    int v = ep9.v(6.0f, childAt.getMeasuredWidth(), i9);
-                    i8 = Math.max(i8, i6);
-                    i9 = v;
-                }
-                i10 = ep9.v(6.0f, childAt.getMeasuredWidth(), i10);
+            if (this.a[i] == intValue) {
+                break;
             }
-            i7++;
+            i++;
         }
-        int v2 = ep9.v(28.0f, i8, M);
-        if (!this.b) {
-            AnimatorSet animatorSet = this.a;
-            if (animatorSet != null) {
-                this.e = v2;
-                animatorSet.playTogether(arrayList);
-                this.a.start();
-                this.b = true;
-            } else {
-                this.e = Math.max(v2, pl.M(28.0f) + i5 + M);
+        return i != -1;
+    }
+
+    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof dw5)) {
+            return super.equals(obj);
+        }
+        dw5 dw5Var = (dw5) obj;
+        int size = size();
+        if (dw5Var.size() != size) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (this.a[this.b + i] != dw5Var.a[dw5Var.b + i]) {
+                return false;
             }
         }
-        ew5 ew5Var = this.f;
-        ew5Var.a.a(ew5Var.F.isEmpty() ? 0.0f : Math.min(v2, ew5Var.x));
-        setMeasuredDimension(size, this.e);
+        return true;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object get(int i) {
+        q4f.j(i, size());
+        return Integer.valueOf(this.a[this.b + i]);
+    }
+
+    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = this.b; i2 < this.c; i2++) {
+            i = (i * 31) + this.a[i2];
+        }
+        return i;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final int indexOf(Object obj) {
+        if (obj instanceof Integer) {
+            int intValue = ((Integer) obj).intValue();
+            int i = this.b;
+            int i2 = i;
+            while (true) {
+                if (i2 >= this.c) {
+                    i2 = -1;
+                    break;
+                }
+                if (this.a[i2] == intValue) {
+                    break;
+                }
+                i2++;
+            }
+            if (i2 >= 0) {
+                return i2 - i;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean isEmpty() {
+        return false;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final int lastIndexOf(Object obj) {
+        int i;
+        if (obj instanceof Integer) {
+            int intValue = ((Integer) obj).intValue();
+            int i2 = this.c;
+            while (true) {
+                i2--;
+                i = this.b;
+                if (i2 < i) {
+                    i2 = -1;
+                    break;
+                }
+                if (this.a[i2] == intValue) {
+                    break;
+                }
+            }
+            if (i2 >= 0) {
+                return i2 - i;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object set(int i, Object obj) {
+        Integer num = (Integer) obj;
+        q4f.j(i, size());
+        int i2 = this.b + i;
+        int[] iArr = this.a;
+        int i3 = iArr[i2];
+        num.getClass();
+        iArr[i2] = num.intValue();
+        return Integer.valueOf(i3);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c - this.b;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final List subList(int i, int i2) {
+        q4f.n(i, i2, size());
+        if (i == i2) {
+            return Collections.EMPTY_LIST;
+        }
+        int i3 = this.b;
+        return new dw5(i + i3, i3 + i2, this.a);
+    }
+
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(size() * 5);
+        sb.append('[');
+        int[] iArr = this.a;
+        int i = this.b;
+        sb.append(iArr[i]);
+        while (true) {
+            i++;
+            if (i >= this.c) {
+                sb.append(']');
+                return sb.toString();
+            }
+            sb.append(", ");
+            sb.append(iArr[i]);
+        }
     }
 }

@@ -1,42 +1,70 @@
 // default package
 
-import android.graphics.RectF;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class cjc {
-    public final RectF e = new RectF();
-    public final bjc a = new bjc(0.0f);
-    public final bjc b = new bjc(0.0f);
-    public final bjc c = new bjc(0.0f);
-    public final bjc d = new bjc(0.0f);
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cjc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ijc b;
 
-    public final boolean a(float f) {
-        return this.d.a(f) || (this.c.a(f) || (this.b.a(f) || this.a.a(f)));
+    public /* synthetic */ cjc(ijc ijcVar, byte b) {
+        this.a = b;
+        this.b = ijcVar;
     }
 
-    public final boolean b(float f, float f2, float f3, float f4) {
-        return this.a.b(f) || this.b.b(f2) || this.c.b(f3) || this.d.b(f4);
-    }
-
-    public final void c(boolean z) {
-        this.a.c(z);
-        this.b.c(z);
-        this.c.c(z);
-        this.d.c(z);
-    }
-
-    public final void d(float f, float f2, float f3, float f4) {
-        this.a.d(f);
-        this.b.d(f2);
-        this.c.d(f3);
-        this.d.d(f4);
-    }
-
-    public final void e(float f, float f2, float f3, float f4) {
-        this.a.c = f;
-        this.b.c = f2;
-        this.c.c = f3;
-        this.d.c = f4;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ijc ijcVar = this.b;
+        switch (b) {
+            case 0:
+                ijcVar.X0(true);
+                break;
+            case 1:
+                ijcVar.U1.setVisibility(8);
+                break;
+            case 2:
+                ijcVar.T0();
+                ijcVar.b1(true, false);
+                break;
+            case 3:
+                zm7 zm7Var = ijcVar.Q1;
+                zm7Var.b.s(ag6.M0(2131745508, null), true);
+                break;
+            case 4:
+                zm7 zm7Var2 = ijcVar.Q1;
+                zm7Var2.b.s(ag6.M0(2131749431, null), true);
+                break;
+            case 5:
+                ijcVar.T0();
+                ijcVar.b1(true, false);
+                break;
+            case 6:
+                ijcVar.U1.setVisibility(8);
+                break;
+            case 7:
+                ArrayList arrayList = ijcVar.Z1;
+                if (arrayList.isEmpty()) {
+                    arrayList.addAll(sw6.d0(ijcVar.a).j1);
+                    ijcVar.a1(true, true);
+                    break;
+                }
+                break;
+            case 8:
+                ijcVar.T0();
+                ijcVar.b1(true, false);
+                break;
+            case 9:
+                ijcVar.a1(true, true);
+                break;
+            case 10:
+                ijcVar.dismiss();
+                break;
+            default:
+                ijcVar.T0();
+                ijcVar.b1(true, false);
+                break;
+        }
     }
 }

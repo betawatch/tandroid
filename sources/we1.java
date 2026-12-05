@@ -9,7 +9,7 @@ import android.text.style.UnderlineSpan;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class we1 {
     public final ArrayList a;
@@ -63,7 +63,7 @@ public final class we1 {
         }
     }
 
-    public final m63 c(int i) {
+    public final l63 c(int i) {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         int i2 = 0;
         while (true) {
@@ -93,7 +93,7 @@ public final class we1 {
         } else if (this.g == 1) {
             i6 -= this.h - 1;
         }
-        return new m63(spannableStringBuilder, Layout.Alignment.ALIGN_NORMAL, null, null, i6, 1, TLObject.FLAG_31, B, i5, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
+        return new l63(spannableStringBuilder, Layout.Alignment.ALIGN_NORMAL, null, null, i6, 1, TLObject.FLAG_31, B, i5, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
     }
 
     public final SpannableString d() {

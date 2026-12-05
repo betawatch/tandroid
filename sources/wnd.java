@@ -1,13 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import java.util.Iterator;
+import java.util.Set;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class wnd {
-    public static final byte[] a = {48, 49, 53, 0};
-    public static final byte[] b = {48, 49, 48, 0};
-    public static final byte[] c = {48, 48, 57, 0};
-    public static final byte[] d = {48, 48, 53, 0};
-    public static final byte[] e = {48, 48, 49, 0};
-    public static final byte[] f = {48, 48, 49, 0};
-    public static final byte[] g = {48, 48, 50, 0};
+public abstract class wnd extends yld implements Set {
+    public transient bnd f;
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
+        }
+        return i;
+    }
 }

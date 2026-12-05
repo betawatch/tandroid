@@ -5,7 +5,7 @@ import android.text.Layout;
 import android.view.View;
 import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class km implements mm {
     public final WeakReference a;
@@ -14,7 +14,7 @@ public final class km implements mm {
     public pm d;
     public Rect e;
     public em f;
-    public px3 h;
+    public qx3 h;
     public boolean n;
     public float r;
     public float s;

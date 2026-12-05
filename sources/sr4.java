@@ -1,46 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public abstract class sr4 implements v7c {
-    public final v7c a;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-    public sr4(v7c v7cVar) {
-        this.a = v7cVar;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class sr4 extends Drawable {
+    public Drawable a;
+    public float b;
+    public int c;
+
+    public final void a(int i) {
+        if (this.c != i) {
+            this.c = i;
+            setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+        }
     }
 
-    @Override // v7c
-    public void a(long j, int i, int i2, int i3, u7c u7cVar) {
-        this.a.a(j, i, i2, i3, u7cVar);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float f = this.b;
+        Drawable drawable = this.a;
+        if (f == 1.0f) {
+            drawable.setBounds(bounds);
+        } else {
+            drawable.setBounds((int) io9.x(bounds.width(), 2.0f, f, bounds.centerX()), (int) io9.x(bounds.height(), 2.0f, f, bounds.centerY()), (int) a10.B(bounds.width(), 2.0f, f, bounds.centerX()), (int) a10.B(bounds.height(), 2.0f, f, bounds.centerY()));
+        }
+        drawable.draw(canvas);
     }
 
-    @Override // v7c
-    public void b(d38 d38Var, int i, int i2) {
-        this.a.b(d38Var, i, i2);
+    @Override // android.graphics.drawable.Drawable
+    public final ColorFilter getColorFilter() {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            return drawable.getColorFilter();
+        }
+        return null;
     }
 
-    @Override // v7c
-    public int c(z83 z83Var, int i, boolean z) {
-        return this.a.c(z83Var, i, z);
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    @Override // v7c
-    public final void d(long j) {
-        this.a.d(j);
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
     }
 
-    @Override // v7c
-    public void e(int i, d38 d38Var) {
-        this.a.e(i, d38Var);
-    }
-
-    @Override // v7c
-    public int f(z83 z83Var, int i, boolean z) {
-        return this.a.f(z83Var, i, z);
-    }
-
-    @Override // v7c
-    public void g(er4 er4Var) {
-        this.a.g(er4Var);
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

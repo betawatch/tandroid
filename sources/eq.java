@@ -7,17 +7,17 @@ import android.util.AttributeSet;
 import android.widget.SeekBar;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public class eq extends SeekBar {
     public final fq a;
 
     public eq(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, R.attr.seekBarStyle);
-        ywb.a(getContext(), this);
+        pyb.a(getContext(), this);
         fq fqVar = new fq(this);
         this.a = fqVar;
-        fqVar.D(attributeSet, R.attr.seekBarStyle);
+        fqVar.E(attributeSet, R.attr.seekBarStyle);
     }
 
     @Override // android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View

@@ -1,66 +1,23 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class yb9 extends zc9 implements um5 {
-    public final ric a;
-    public final mc9 b;
-    public final int c;
-    public final boolean d;
+public final class yb9 extends AnimatorListenerAdapter {
+    public final /* synthetic */ xb9 a;
+    public final /* synthetic */ zb9 b;
 
-    public yb9(mc9 mc9Var, ric ricVar, int i, boolean z) {
-        this.b = mc9Var;
-        this.a = ricVar;
-        this.c = i;
-        this.d = z;
+    public yb9(zb9 zb9Var, xb9 xb9Var) {
+        this.b = zb9Var;
+        this.a = xb9Var;
     }
 
-    @Override // um5
-    public final void a(nkb nkbVar, RectF rectF) {
-        nkbVar.b = true;
-    }
-
-    @Override // zc9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, md9 md9Var) {
-        int b;
-        if (((Boolean) this.a.a(view)).booleanValue()) {
-            int i = this.c;
-            rect.right = i;
-            rect.left = i;
-            pd9 U = recyclerView.U(view);
-            sc9 adapter = recyclerView.getAdapter();
-            if (U == null || adapter == null || (b = U.b()) == -1) {
-                return;
-            }
-            boolean z = b == 0;
-            boolean z2 = b == adapter.b() - 1;
-            if (z) {
-                rect.top = this.d ? i : pl.M(4.0f);
-            }
-            if (z2) {
-                rect.bottom = i;
-            }
-        }
-    }
-
-    @Override // um5
-    public final void e(Canvas canvas, RectF rectF) {
-        canvas.save();
-        canvas.clipRect(rectF);
-        this.b.U0(canvas);
-        canvas.restore();
-    }
-
-    @Override // zc9
-    public final void f(Canvas canvas, RecyclerView recyclerView) {
-        if (recyclerView instanceof mc9) {
-            ((mc9) recyclerView).U0(canvas);
-        }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        xb9 xb9Var = this.a;
+        xb9Var.setLayerType(0, null);
+        this.b.d.removeView(xb9Var);
     }
 }

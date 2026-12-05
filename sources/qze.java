@@ -1,25 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class qze {
-    public static long[] a(long[]... jArr) {
-        long j = 0;
-        for (long[] jArr2 : jArr) {
-            j += jArr2.length;
-        }
-        int i = (int) j;
-        v2f.d(j, "the total number of elements (%s) in the arrays must fit in an int", j == ((long) i));
-        long[] jArr3 = new long[i];
-        int i2 = 0;
-        for (long[] jArr4 : jArr) {
-            System.arraycopy(jArr4, 0, jArr3, i2, jArr4.length);
-            i2 += jArr4.length;
-        }
-        return jArr3;
+public final class qze extends acd {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ TaskCompletionSource c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qze(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 13);
+        this.b = b;
+        this.c = taskCompletionSource;
     }
 
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+    @Override // acd
+    public final void P(Status status, st5 st5Var) {
+        switch (this.b) {
+            case 0:
+                break;
+            default:
+                status.getClass();
+                i8f.a(status, st5Var, this.c);
+                break;
+        }
+    }
+
+    @Override // acd
+    public final void f(Status status, o74 o74Var) {
+        switch (this.b) {
+            case 0:
+                status.getClass();
+                i8f.a(status, o74Var, this.c);
+                break;
+        }
+    }
+
+    private final void T(Status status, o74 o74Var) {
+    }
+
+    private final void U(Status status, st5 st5Var) {
     }
 }

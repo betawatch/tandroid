@@ -5,15 +5,15 @@ import java.util.concurrent.PriorityBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class yq3 extends ThreadPoolExecutor implements AutoCloseable {
-    public final /* synthetic */ qy2 a;
+    public final /* synthetic */ py2 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yq3(qy2 qy2Var, PriorityBlockingQueue priorityBlockingQueue) {
+    public yq3(py2 py2Var, PriorityBlockingQueue priorityBlockingQueue) {
         super(1, 1, 60L, TimeUnit.SECONDS, priorityBlockingQueue);
-        this.a = qy2Var;
+        this.a = py2Var;
     }
 
     @Override // java.util.concurrent.ThreadPoolExecutor
@@ -23,7 +23,7 @@ public final class yq3 extends ThreadPoolExecutor implements AutoCloseable {
             try {
                 countDownLatch.await();
             } catch (InterruptedException e) {
-                ve4.g(e, true);
+                ef4.g(e, true);
             }
         }
     }

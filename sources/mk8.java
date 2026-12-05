@@ -1,11 +1,246 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class mk8 extends qk8 {
-    @Override // qk8
-    public void u(ok8 ok8Var, az6 az6Var) {
-        super.u(ok8Var, az6Var);
-        az6Var.a.putInt("deviceType", ok8Var.a.getDeviceType());
+import android.app.Activity;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class mk8 implements x67 {
+    public int E;
+    public int G;
+    public int H;
+    public Runnable I;
+    public Runnable J;
+    public jg2 K;
+    public final Activity a;
+    public final View b;
+    public final mj1 c;
+    public final wsa d;
+    public final jm0 e;
+    public final i35 f;
+    public final zl0 h;
+    public final lr1 n;
+    public final hvb r;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout s;
+    public boolean w;
+    public boolean y;
+    public boolean x = true;
+    public int F = -1;
+
+    public mk8(Activity activity, View view, mj1 mj1Var, wsa wsaVar, jm0 jm0Var, i35 i35Var, zl0 zl0Var, lr1 lr1Var, hvb hvbVar) {
+        this.a = activity;
+        this.b = view;
+        this.c = mj1Var;
+        this.d = wsaVar;
+        this.e = jm0Var;
+        this.f = i35Var;
+        this.h = zl0Var;
+        this.n = lr1Var;
+        this.r = hvbVar;
+        this.s = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert2, 1, hvbVar, activity);
+    }
+
+    @Override // x67
+    public final boolean a() {
+        return true;
+    }
+
+    @Override // x67
+    public final void b(wsa wsaVar, s7 s7Var) {
+        boolean z = wsaVar != null;
+        this.w = z;
+        this.c.D(z);
+    }
+
+    @Override // x67
+    public final boolean c(s7 s7Var, RectF rectF) {
+        this.c.F(rectF);
+        if (this.x) {
+            rectF.bottom += pl.M(6.0f);
+            return true;
+        }
+        rectF.top -= pl.M(6.0f);
+        return true;
+    }
+
+    @Override // x67
+    public final boolean d() {
+        return true;
+    }
+
+    @Override // x67
+    public final boolean e(s7 s7Var) {
+        return false;
+    }
+
+    public final void f(FrameLayout frameLayout, int i, Runnable runnable) {
+        frameLayout.setBackground(lvb.f0(lvb.p1(0.12f, lvb.v0(lvb.E8, this.r)), 2, -1));
+        frameLayout.setMinimumWidth(pl.M(220.0f));
+        frameLayout.setOnClickListener(new lk8(this, runnable, (byte) 0));
+        this.s.a(frameLayout, j0f.o(-1, i));
+        this.G = pl.M(i) + this.G;
+    }
+
+    @Override // x67
+    public final boolean g() {
+        return true;
+    }
+
+    @Override // x67
+    public final int getButtonsGlassBackgroundColor() {
+        return this.n.Q1();
+    }
+
+    @Override // x67
+    public final zl0 getButtonsGlassColorProvider() {
+        return this.n;
+    }
+
+    @Override // x67
+    public final int getMenuAnchorTint() {
+        return 0;
+    }
+
+    @Override // x67
+    public final int getMenuDimAlpha() {
+        return 51;
+    }
+
+    @Override // x67
+    public final int getMenuExtraBelow() {
+        return this.E;
+    }
+
+    @Override // x67
+    public final zl0 getMenuGlassColorProvider() {
+        return this.h;
+    }
+
+    @Override // x67
+    public final View getMenuHostView() {
+        return this.c.H();
+    }
+
+    @Override // x67
+    public final int getMenuMaxHeight() {
+        return this.H;
+    }
+
+    @Override // x67
+    public final hvb getMenuResourcesProvider() {
+        return this.r;
+    }
+
+    @Override // x67
+    public final int getMenuRise() {
+        return 0;
+    }
+
+    @Override // x67
+    public final View getMenuView() {
+        return this.b;
+    }
+
+    @Override // x67
+    public final wsa getOpenMenuOverlay() {
+        if (this.w) {
+            return this.d;
+        }
+        return null;
+    }
+
+    @Override // x67
+    public final boolean h() {
+        return false;
+    }
+
+    @Override // x67
+    public final boolean i() {
+        return this.x;
+    }
+
+    @Override // x67
+    public final boolean j(s7 s7Var) {
+        return true;
+    }
+
+    @Override // x67
+    public final hm0 k(wsa wsaVar) {
+        hm0 c = this.e.c(wsaVar, null, false);
+        c.q(this.h);
+        xq8.r(c, pl.M(22.0f), 6.0f);
+        return c;
+    }
+
+    @Override // x67
+    public final boolean l() {
+        return false;
+    }
+
+    public final void m() {
+        wsa wsaVar = this.d;
+        if (wsaVar.e(this)) {
+            return;
+        }
+        RectF rectF = new RectF();
+        mj1 mj1Var = this.c;
+        mj1Var.F(rectF);
+        View H = mj1Var.H();
+        int[] iArr = new int[2];
+        H.getLocationInWindow(iArr);
+        Rect rect = new Rect();
+        H.getWindowVisibleDisplayFrame(rect);
+        float M = pl.M(24.0f) + this.G;
+        int i = this.H;
+        if (i > 0) {
+            M = Math.min(M, i);
+        }
+        int i2 = this.F;
+        int i3 = rect.bottom;
+        if (i2 > 0) {
+            i3 = Math.min(i3, i2);
+        }
+        float f = iArr[1];
+        float f2 = i3 - (rectF.bottom + f);
+        float f3 = (f + rectF.top) - rect.top;
+        int i4 = 0;
+        boolean z = f2 < M && f2 <= f3;
+        this.x = z;
+        if (z && f3 < M) {
+            i4 = (int) Math.max(0.0f, Math.min(f2 - pl.M(8.0f), M - f3));
+        }
+        this.E = i4;
+        this.I = null;
+        wsaVar.setOnClosed(new kk8(this, (byte) 1));
+        wsaVar.f(this, null, this.s);
+    }
+
+    @Override // x67
+    public final void setMenuGlassFrostedProgress(float f) {
+        i35 i35Var = this.f;
+        if (i35Var != null) {
+            i35Var.k(f);
+        }
+        jg2 jg2Var = this.K;
+        if (jg2Var != null) {
+            ((ovc) jg2Var.b).setEditMenuProgress(f);
+        }
+        if (f > 0.9f) {
+            this.y = true;
+        }
+        if (!this.y || f >= 0.06f) {
+            return;
+        }
+        wsa wsaVar = this.d;
+        if (wsaVar.I || !this.w) {
+            return;
+        }
+        this.y = false;
+        wsaVar.post(new kk8(this, (byte) 0));
     }
 }

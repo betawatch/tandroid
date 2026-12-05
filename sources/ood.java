@@ -1,114 +1,13 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Iterator;
+import java.util.ArrayList;
 
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ood implements Serializable, Iterable {
-    public static final ood c = new ood(nud.b);
-    public static final bod d;
-    public int a = 0;
-    public final byte[] b;
+public interface ood {
+    ArrayList a(lu5 lu5Var);
 
-    static {
-        d = uld.a() ? new zfd() : new rnd();
-    }
+    void zzb();
 
-    public ood(byte[] bArr) {
-        this.b = bArr;
-    }
-
-    public static ood i(int i, int i2, byte[] bArr) {
-        return new ood(d.c(i, i2, bArr));
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ood) || size() != ((ood) obj).size()) {
-            return false;
-        }
-        if (size() == 0) {
-            return true;
-        }
-        if (!(obj instanceof ood)) {
-            return obj.equals(this);
-        }
-        ood oodVar = (ood) obj;
-        int i = this.a;
-        int i2 = oodVar.a;
-        if (i != 0 && i2 != 0 && i != i2) {
-            return false;
-        }
-        int size = size();
-        if (size > oodVar.size()) {
-            int size2 = size();
-            StringBuilder sb = new StringBuilder(40);
-            sb.append("Length too large: ");
-            sb.append(size);
-            sb.append(size2);
-            throw new IllegalArgumentException(sb.toString());
-        }
-        if (size > oodVar.size()) {
-            int size3 = oodVar.size();
-            StringBuilder sb2 = new StringBuilder(59);
-            sb2.append("Ran off end of other: 0, ");
-            sb2.append(size);
-            sb2.append(", ");
-            sb2.append(size3);
-            throw new IllegalArgumentException(sb2.toString());
-        }
-        byte[] bArr = oodVar.b;
-        int h = h() + size;
-        int h2 = h();
-        int h3 = oodVar.h();
-        while (h2 < h) {
-            if (this.b[h2] != bArr[h3]) {
-                return false;
-            }
-            h2++;
-            h3++;
-        }
-        return true;
-    }
-
-    public final int h() {
-        return 0;
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        if (i != 0) {
-            return i;
-        }
-        int size = size();
-        int h = h();
-        int i2 = size;
-        for (int i3 = h; i3 < h + size; i3++) {
-            i2 = (i2 * 31) + this.b[i3];
-        }
-        if (i2 == 0) {
-            i2 = 1;
-        }
-        this.a = i2;
-        return i2;
-    }
-
-    @Override // java.lang.Iterable
-    public final /* synthetic */ Iterator iterator() {
-        return new j61(this);
-    }
-
-    public final byte j(int i) {
-        return this.b[i];
-    }
-
-    public final int size() {
-        return this.b.length;
-    }
-
-    public final String toString() {
-        return String.format("<ByteString@%s size=%d>", Integer.toHexString(System.identityHashCode(this)), Integer.valueOf(size()));
-    }
+    void zzc();
 }

@@ -1,13 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class bo7 {
-    public final int a;
-    public final int b;
+import java.util.LinkedHashMap;
 
-    public bo7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class bo7 extends b43 {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bo7(b43 b43Var) {
+        super((byte) 0);
+        b43Var.getClass();
+        ((LinkedHashMap) this.a).putAll((LinkedHashMap) b43Var.a);
+    }
+
+    @Override // b43
+    public final Object b(a43 a43Var) {
+        return ((LinkedHashMap) this.a).get(a43Var);
+    }
+
+    public bo7() {
+        this(z33.b);
     }
 }

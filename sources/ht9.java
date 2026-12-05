@@ -1,118 +1,158 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.util.Size;
-import java.util.concurrent.CountDownLatch;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.SweepGradient;
+import android.os.Build;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ht9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jt9 b;
-    public final /* synthetic */ Size c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ RuntimeException[] f;
-    public final /* synthetic */ CountDownLatch h;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class ht9 {
+    public static float i;
+    public static float j;
+    public final Paint a = new Paint(1);
+    public final Paint b;
+    public final SweepGradient[] c;
+    public int d;
+    public final Matrix e;
+    private final Path f;
+    public final RectF g;
+    public final RectF h;
 
-    public /* synthetic */ ht9(jt9 jt9Var, Size size, int i, boolean z, RuntimeException[] runtimeExceptionArr, CountDownLatch countDownLatch, byte b) {
-        this.a = b;
-        this.b = jt9Var;
-        this.c = size;
-        this.d = i;
-        this.e = z;
-        this.f = runtimeExceptionArr;
-        this.h = countDownLatch;
+    public ht9() {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new SweepGradient[4];
+        this.d = -1;
+        this.e = new Matrix();
+        this.f = new Path();
+        this.g = new RectF();
+        this.h = new RectF();
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        CountDownLatch countDownLatch = this.h;
-        RuntimeException[] runtimeExceptionArr = this.f;
-        boolean z = this.e;
-        int i = this.d;
-        Size size = this.c;
-        jt9 jt9Var = this.b;
-        switch (b) {
-            case 0:
-                jt9Var.getClass();
-                try {
-                    try {
-                        jt9Var.c = size;
-                        jt9Var.l = i;
-                        jt9Var.o = z;
-                        SurfaceTexture surfaceTexture = jt9Var.x;
-                        if (surfaceTexture != null) {
-                            surfaceTexture.setDefaultBufferSize(size.getWidth(), size.getHeight());
-                        }
-                        int i2 = jt9Var.E;
-                        if (i2 != 0) {
-                            jt9Var.k(i2, i);
-                        }
-                        et9 et9Var = jt9Var.i;
-                        StringBuilder sb = new StringBuilder("GL secondary input configured: input=");
-                        sb.append(size);
-                        sb.append(", crop=");
-                        sb.append(i);
-                        sb.append(", filter=");
-                        sb.append(i == jt9Var.g ? "NEAREST" : "LINEAR");
-                        sb.append(", timestampRealtime=");
-                        sb.append(z);
-                        et9Var.b(sb.toString());
-                    } finally {
-                    }
-                } catch (RuntimeException e) {
-                    runtimeExceptionArr[0] = e;
+    public final void a(float f, float f2, int i2, Canvas canvas, RectF rectF) {
+        float f3;
+        float f4;
+        float f5 = 0.004f;
+        if (f2 <= 0.004f || y59.a(f, f2, i2, canvas, rectF)) {
+            return;
+        }
+        int i3 = this.d;
+        float[][] fArr = tpd.a;
+        int i4 = 4;
+        SweepGradient[] sweepGradientArr = this.c;
+        int i5 = 1;
+        if (i3 != 1) {
+            this.d = 1;
+            int i6 = 0;
+            while (i6 < i4) {
+                float[] fArr2 = fArr[i6];
+                int[] iArr = new int[73];
+                float f6 = f5;
+                float[] fArr3 = new float[73];
+                int i7 = i4;
+                int i8 = 0;
+                for (int i9 = 73; i8 < i9; i9 = 73) {
+                    int i10 = i5;
+                    double radians = Math.toRadians(i8 * 5);
+                    int[] iArr2 = iArr;
+                    SweepGradient[] sweepGradientArr2 = sweepGradientArr;
+                    float pow = (float) Math.pow(Math.abs(Math.cos(radians)), fArr2[6]);
+                    float f7 = (((float) Math.sin(radians)) < 0.0f ? fArr2[11] : fArr2[12]) / 100.0f;
+                    iArr2[i8] = ((int) ((Math.max(0.0f, Math.min(1.0f, (((fArr2[5] / 100.0f) - f7) * pow) + f7)) * 255.0f) + 0.5f)) << 24;
+                    fArr3[i8] = i8 / 72.0f;
+                    i8++;
+                    i5 = i10;
+                    iArr = iArr2;
+                    sweepGradientArr = sweepGradientArr2;
                 }
-                return;
-            default:
-                try {
-                    try {
-                        jt9Var.a = size;
-                        jt9Var.b = size;
-                        jt9Var.c = size;
-                        jt9Var.j = i;
-                        jt9Var.k = i;
-                        jt9Var.l = i;
-                        jt9Var.m = z;
-                        jt9Var.n = z;
-                        jt9Var.o = z;
-                        SurfaceTexture surfaceTexture2 = jt9Var.v;
-                        if (surfaceTexture2 != null) {
-                            surfaceTexture2.setDefaultBufferSize(size.getWidth(), size.getHeight());
-                        }
-                        SurfaceTexture surfaceTexture3 = jt9Var.x;
-                        if (surfaceTexture3 != null) {
-                            surfaceTexture3.setDefaultBufferSize(size.getWidth(), size.getHeight());
-                        }
-                        jt9Var.k(jt9Var.D, jt9Var.k);
-                        int i3 = jt9Var.E;
-                        if (i3 != 0) {
-                            jt9Var.k(i3, jt9Var.l);
-                        }
-                        tt9 tt9Var = jt9Var.N;
-                        if (tt9Var != null) {
-                            tt9Var.c = size;
-                            tt9Var.d = i;
-                            tt9Var.v();
-                            tt9Var.B = false;
-                            tt9Var.A = 0L;
-                        }
-                        et9 et9Var2 = jt9Var.i;
-                        StringBuilder sb2 = new StringBuilder("GL input updated: input=");
-                        sb2.append(size);
-                        sb2.append(", crop=");
-                        sb2.append(i);
-                        sb2.append(", filter=");
-                        sb2.append(jt9Var.j == jt9Var.g ? "NEAREST" : "LINEAR");
-                        et9Var2.b(sb2.toString());
-                    } catch (RuntimeException e2) {
-                        runtimeExceptionArr[0] = e2;
-                    }
-                    return;
-                } finally {
+                SweepGradient[] sweepGradientArr3 = sweepGradientArr;
+                sweepGradientArr3[i6] = new SweepGradient(0.0f, 0.0f, iArr, fArr3);
+                i6++;
+                f5 = f6;
+                i4 = i7;
+                sweepGradientArr = sweepGradientArr3;
+            }
+        }
+        float f8 = f5;
+        int i11 = i4;
+        SweepGradient[] sweepGradientArr4 = sweepGradientArr;
+        int i12 = i5;
+        float[] fArr4 = fArr[i2];
+        float f9 = i;
+        float f10 = j;
+        float O = pl.O(fArr4[8]);
+        RectF rectF2 = this.g;
+        rectF2.set(rectF);
+        rectF2.inset(O, O);
+        float max = Math.max(0.0f, f - O);
+        Matrix matrix = this.e;
+        matrix.setRotate(f9);
+        matrix.postScale(rectF2.width() / Math.max(1.0f, rectF2.height()), 1.0f);
+        matrix.postTranslate(rectF2.centerX(), rectF2.centerY());
+        float O2 = pl.O(fArr4[i11]);
+        RectF rectF3 = this.h;
+        if (O2 > 0.05f) {
+            sweepGradientArr4[i2].setLocalMatrix(matrix);
+            SweepGradient sweepGradient = sweepGradientArr4[i2];
+            Paint paint = this.b;
+            paint.setShader(sweepGradient);
+            paint.setColor(-1);
+            paint.setAlpha((int) (f2 * 255.0f));
+            paint.setStrokeWidth(O2);
+            rectF3.set(rectF2);
+            float f11 = (-O2) / 2.0f;
+            rectF3.inset(f11, f11);
+            float f12 = (O2 / 2.0f) + max;
+            canvas.drawRoundRect(rectF3, f12, f12, paint);
+            paint.setShader(null);
+        }
+        double radians2 = Math.toRadians(f9);
+        float f13 = (float) (-Math.sin(radians2));
+        float cos = (float) Math.cos(radians2);
+        float O3 = pl.O(fArr4[0]);
+        float O4 = pl.O(fArr4[2]);
+        float min = Math.min(1.0f, (fArr4[i12] / 100.0f) * (f10 + 1.0f));
+        float min2 = Math.min(1.0f, (1.0f - f10) * (fArr4[3] / 100.0f));
+        int i13 = Build.VERSION.SDK_INT >= 29 ? i12 : 0;
+        float min3 = Math.min(max, Math.min(rectF2.width(), rectF2.height()) / 2.0f);
+        int i14 = 0;
+        for (int i15 = 2; i14 < i15; i15 = 2) {
+            if (i14 == 0) {
+                f3 = O3;
+                f4 = min;
+            } else {
+                f3 = -O4;
+                f4 = min2;
+            }
+            if (f4 > f8 && Math.abs(f3) >= 0.1f) {
+                rectF3.set(rectF2);
+                rectF3.offset(f13 * f3, f3 * cos);
+                this.f.rewind();
+                this.f.addRoundRect(rectF3, min3, min3, Path.Direction.CW);
+                canvas.save();
+                vy.f(canvas, this.f);
+                Paint paint2 = this.a;
+                if (i13 != 0) {
+                    int round = Math.round(Math.min(1.0f, f4) * 255.0f);
+                    paint2.setColor((round << 16) | (-16777216) | (round << 8) | round);
+                    paint2.setAlpha((int) (f2 * 255.0f));
+                    vy.w(i12, paint2);
+                } else {
+                    paint2.setColor(-1);
+                    paint2.setAlpha((int) (f4 * 255.0f * f2));
                 }
+                canvas.drawRoundRect(rectF2, min3, min3, paint2);
+                if (i13 != 0) {
+                    vy.w(0, paint2);
+                }
+                canvas.restore();
+            }
+            i14++;
         }
     }
 }

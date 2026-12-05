@@ -1,48 +1,54 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Set;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class qsf extends ikd implements Set {
-    public transient qqf f;
+public final class qsf extends usf {
+    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
 
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    return containsAll(set);
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // usf
+    public final void b(long j, Object obj, Object obj2) {
+        ArrayList arrayList;
+        List list = (List) cuf.g(obj2, j);
+        int size = list.size();
+        List list2 = (List) cuf.g(obj, j);
+        if (list2.isEmpty()) {
+            list2 = list2 instanceof osf ? new msf(size) : ((list2 instanceof ltf) && (list2 instanceof zrf)) ? ((zrf) list2).zzg(size) : new ArrayList(size);
+            cuf.i(obj, j, list2);
+        } else {
+            if (c.isAssignableFrom(list2.getClass())) {
+                ArrayList arrayList2 = new ArrayList(list2.size() + size);
+                arrayList2.addAll(list2);
+                cuf.i(obj, j, arrayList2);
+                arrayList = arrayList2;
+            } else if (list2 instanceof auf) {
+                auf aufVar = (auf) list2;
+                msf msfVar = new msf(aufVar.size() + size);
+                msfVar.addAll(msfVar.b.size(), aufVar);
+                cuf.i(obj, j, msfVar);
+                arrayList = msfVar;
+            } else if ((list2 instanceof ltf) && (list2 instanceof zrf)) {
+                zrf zrfVar = (zrf) list2;
+                if (!((hqf) zrfVar).a) {
+                    list2 = zrfVar.zzg(list2.size() + size);
+                    cuf.i(obj, j, list2);
                 }
-            } catch (ClassCastException | NullPointerException unused) {
             }
+            list2 = arrayList;
         }
-        return false;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
+        int size2 = list2.size();
+        int size3 = list.size();
+        if (size2 > 0 && size3 > 0) {
+            list2.addAll(list);
         }
-        return i;
-    }
-
-    public final qqf l() {
-        qqf qqfVar = this.f;
-        if (qqfVar != null) {
-            return qqfVar;
+        if (size2 > 0) {
+            list = list2;
         }
-        gtf gtfVar = new gtf((mgd) this);
-        this.f = gtfVar;
-        return gtfVar;
+        cuf.i(obj, j, list);
     }
 }

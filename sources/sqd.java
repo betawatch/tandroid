@@ -1,20 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class sqd {
-    public final Object a;
-    public final Object b;
-    public final Object c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public abstract class sqd {
+    public static final Object a = new Object();
+    public static int b;
+    public static boolean c;
 
-    public sqd(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
-    }
-
-    public final IllegalArgumentException a() {
-        Object obj = this.a;
-        return new IllegalArgumentException(x07.o(String.valueOf(obj), "=", String.valueOf(this.c), zzb.l("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
+    public static void a() {
+        synchronized (a) {
+            if (c) {
+                return;
+            }
+            c = true;
+            Thread thread = new Thread(new wua((byte) 24), "widget-engine-memory");
+            thread.setDaemon(true);
+            thread.start();
+        }
     }
 }

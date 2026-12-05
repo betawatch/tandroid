@@ -1,41 +1,60 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import java.util.ArrayList;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class nad extends acd {
-    public final /* synthetic */ IBinder h;
-    public final /* synthetic */ gea n;
+public class nad extends mad {
+    public nu5 o;
+    public nu5 p;
+    public nu5 q;
 
-    public nad(gea geaVar, IBinder iBinder) {
-        this.h = iBinder;
-        this.n = geaVar;
+    public nad(tad tadVar, WindowInsets windowInsets) {
+        super(tadVar, windowInsets);
+        this.o = null;
+        this.p = null;
+        this.q = null;
     }
 
-    @Override // acd
-    public final void b() {
-        pad padVar = (pad) this.n.b;
-        padVar.n = (IInterface) padVar.i.a(this.h);
-        ybd ybdVar = padVar.b;
-        int i = 0;
-        ybdVar.b("linkToDeath", new Object[0]);
-        try {
-            padVar.n.asBinder().linkToDeath(padVar.k, 0);
-        } catch (RemoteException e) {
-            ybdVar.a(e, "linkToDeath failed", new Object[0]);
+    @Override // qad
+    public nu5 h() {
+        nu5 nu5Var = this.p;
+        if (nu5Var != null) {
+            return nu5Var;
         }
-        padVar.g = false;
-        ArrayList arrayList = padVar.d;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
+        nu5 c = nu5.c(this.c.getMandatorySystemGestureInsets());
+        this.p = c;
+        return c;
+    }
+
+    @Override // qad
+    public nu5 j() {
+        nu5 nu5Var = this.o;
+        if (nu5Var != null) {
+            return nu5Var;
         }
-        padVar.d.clear();
+        nu5 c = nu5.c(this.c.getSystemGestureInsets());
+        this.o = c;
+        return c;
+    }
+
+    @Override // qad
+    public nu5 l() {
+        nu5 nu5Var = this.q;
+        if (nu5Var != null) {
+            return nu5Var;
+        }
+        nu5 c = nu5.c(this.c.getTappableElementInsets());
+        this.q = c;
+        return c;
+    }
+
+    @Override // kad, qad
+    public tad m(int i, int i2, int i3, int i4) {
+        return tad.h(null, this.c.inset(i, i2, i3, i4));
+    }
+
+    @Override // lad, qad
+    public void s(nu5 nu5Var) {
     }
 }

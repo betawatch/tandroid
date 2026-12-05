@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class xe0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kx4 b;
+    public final /* synthetic */ sx4 b;
     public final /* synthetic */ Object c;
 
-    public /* synthetic */ xe0(kx4 kx4Var, Object obj, byte b) {
+    public /* synthetic */ xe0(sx4 sx4Var, Object obj, byte b) {
         this.a = b;
-        this.b = kx4Var;
+        this.b = sx4Var;
         this.c = obj;
     }
 
@@ -17,19 +17,19 @@ public final /* synthetic */ class xe0 implements Runnable {
     public final void run() {
         byte b = this.a;
         Object obj = this.c;
-        kx4 kx4Var = this.b;
+        sx4 sx4Var = this.b;
         switch (b) {
             case 0:
-                if (kx4Var.a == 0) {
-                    kx4Var.t(obj);
+                if (sx4Var.a == 0) {
+                    sx4Var.t(obj);
                     break;
                 }
                 break;
             default:
-                int i = kx4Var.a - 1;
-                kx4Var.a = i;
+                int i = sx4Var.a - 1;
+                sx4Var.a = i;
                 if (i == 0) {
-                    kx4Var.t(obj);
+                    sx4Var.t(obj);
                     break;
                 }
                 break;

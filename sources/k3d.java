@@ -1,15 +1,23 @@
 // default package
 
-import java.util.TimeZone;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public abstract class k3d {
-    public static String a;
-    public static j3d b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class k3d extends BitmapDrawable {
+    public final List a;
 
-    public static boolean a() {
-        String id = TimeZone.getDefault().getID();
-        return (id.startsWith("US/") || "America/Nassau".equals(id) || "America/Belize".equals(id) || "America/Cayman".equals(id) || "Pacific/Palau".equals(id)) ? false : true;
+    public k3d(Bitmap bitmap, List list) {
+        super(bitmap);
+        this.a = list;
+    }
+
+    public static BitmapDrawable a(Bitmap bitmap, List list) {
+        if (bitmap == null) {
+            return null;
+        }
+        return (list == null || list.isEmpty()) ? new BitmapDrawable(bitmap) : new k3d(bitmap, list);
     }
 }

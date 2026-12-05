@@ -1,87 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class m9a extends goc {
-    public boolean x0;
-    public final /* synthetic */ r9a y0;
-    public final /* synthetic */ r9a z0;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class m9a extends ReplacementSpan {
+    public final byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m9a(r9a r9aVar, Context context) {
-        super(context);
-        this.z0 = r9aVar;
-        this.y0 = r9aVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public m9a(int i) {
+        this.a = i;
     }
 
-    public final boolean A(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.x0 = true;
-        }
-        if (this.x0 && this.y0.y <= 0) {
-            try {
-                return super.onInterceptTouchEvent(motionEvent);
-            } catch (Exception unused) {
-            }
-        }
-        return false;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return pl.M(this.a);
     }
 
-    public final boolean B(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.x0 = true;
-        }
-        if (!this.x0 || this.y0.y > 0) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float y = motionEvent.getY();
-        currentTopOffset = this.z0.getCurrentTopOffset();
-        if (y >= currentTopOffset || motionEvent.getAction() != 0) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return false;
-    }
-
-    @Override // goc, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float currentTopOffset2;
-        float y = motionEvent.getY();
-        r9a r9aVar = this.z0;
-        currentTopOffset = r9aVar.getCurrentTopOffset();
-        if (y < currentTopOffset) {
-            return false;
-        }
-        currentTopOffset2 = r9aVar.getCurrentTopOffset();
-        if (Math.abs(currentTopOffset2 - r9aVar.d) > pl.M(1.0f)) {
-            return false;
-        }
-        return A(motionEvent);
-    }
-
-    @Override // goc, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float currentTopOffset2;
-        float y = motionEvent.getY();
-        r9a r9aVar = this.z0;
-        currentTopOffset = r9aVar.getCurrentTopOffset();
-        if (y < currentTopOffset) {
-            return false;
-        }
-        currentTopOffset2 = r9aVar.getCurrentTopOffset();
-        if (Math.abs(currentTopOffset2 - r9aVar.d) > pl.M(1.0f)) {
-            return false;
-        }
-        return B(motionEvent);
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

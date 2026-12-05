@@ -1,44 +1,13 @@
 // default package
 
-import android.app.RemoteInput;
-import android.os.Build;
-import android.os.Bundle;
-import java.util.HashSet;
-import java.util.Iterator;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class df9 {
-    public final String a;
-    public final Bundle b;
-    public final HashSet c;
+public final class df9 implements Serializable {
+    public long a;
 
-    public df9(String str, Bundle bundle, HashSet hashSet) {
-        this.a = str;
-        this.b = bundle;
-        this.c = hashSet;
-    }
-
-    public static RemoteInput[] a(df9[] df9VarArr) {
-        if (df9VarArr == null) {
-            return null;
-        }
-        RemoteInput[] remoteInputArr = new RemoteInput[df9VarArr.length];
-        for (int i = 0; i < df9VarArr.length; i++) {
-            df9 df9Var = df9VarArr[i];
-            df9Var.getClass();
-            RemoteInput.Builder addExtras = new RemoteInput.Builder("extra_voice_reply").setLabel(df9Var.a).setChoices(null).setAllowFreeFormInput(true).addExtras(df9Var.b);
-            if (Build.VERSION.SDK_INT >= 26) {
-                Iterator it = df9Var.c.iterator();
-                while (it.hasNext()) {
-                    h10.j(addExtras, (String) it.next());
-                }
-            }
-            if (Build.VERSION.SDK_INT >= 29) {
-                es.s(addExtras);
-            }
-            remoteInputArr[i] = addExtras.build();
-        }
-        return remoteInputArr;
+    public final String toString() {
+        return String.valueOf(this.a);
     }
 }

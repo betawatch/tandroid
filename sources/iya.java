@@ -1,32 +1,17 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iya implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q0b b;
-    public final /* synthetic */ TLRPC.TL_payments_paymentResult c;
+public final class iya {
+    public final TL_stars.starGiftAttributeBackdrop a;
+    public final TL_stars.starGiftAttributePattern b;
+    public final TL_stars.starGiftAttributeModel c;
 
-    public /* synthetic */ iya(q0b q0bVar, TLRPC.TL_payments_paymentResult tL_payments_paymentResult, byte b) {
-        this.a = b;
-        this.b = q0bVar;
-        this.c = tL_payments_paymentResult;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = this.c;
-        q0b q0bVar = this.b;
-        switch (b) {
-            case 0:
-                ah7.s1(q0bVar.a).Z3(tL_payments_paymentResult.updates, false);
-                break;
-            default:
-                ah7.s1(q0bVar.a).Z3(tL_payments_paymentResult.updates, false);
-                break;
-        }
+    public iya(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop, TL_stars.starGiftAttributePattern stargiftattributepattern, TL_stars.starGiftAttributeModel stargiftattributemodel) {
+        this.a = stargiftattributebackdrop;
+        this.b = stargiftattributepattern;
+        this.c = stargiftattributemodel;
     }
 }

@@ -1,48 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.os.Build;
+import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ifa {
-    public static final ifa a = new ifa();
-    public static final do4 b;
+public interface ifa {
+    String a();
 
-    static {
-        s06 s06Var = new s06();
-        s06Var.a(hfa.class, s80.a);
-        s06Var.a(nfa.class, t80.a);
-        s06Var.a(t83.class, q80.a);
-        s06Var.a(fs.class, p80.a);
-        s06Var.a(gk.class, o80.a);
-        s06Var.a(ut8.class, r80.a);
-        s06Var.d = true;
-        b = new do4((Object) s06Var, (byte) 10);
-    }
+    boolean c();
 
-    public static fs a(cl4 cl4Var) {
-        cl4Var.a();
-        Context context = cl4Var.a;
-        context.getClass();
-        String packageName = context.getPackageName();
-        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
-        String valueOf = Build.VERSION.SDK_INT >= 28 ? String.valueOf(packageInfo.getLongVersionCode()) : String.valueOf(packageInfo.versionCode);
-        cl4Var.a();
-        String str = cl4Var.c.b;
-        str.getClass();
-        Build.MODEL.getClass();
-        Build.VERSION.RELEASE.getClass();
-        packageName.getClass();
-        String str2 = packageInfo.versionName;
-        if (str2 == null) {
-            str2 = valueOf;
-        }
-        Build.MANUFACTURER.getClass();
-        cl4Var.a();
-        ut8 f = t4.f(context);
-        cl4Var.a();
-        return new fs(str, new gk(packageName, str2, valueOf, f, t4.c(context)));
-    }
+    int d(String str);
+
+    c7f e();
+
+    int f();
+
+    String g(int i);
+
+    List getAnnotations();
+
+    List h(int i);
+
+    ifa i(int i);
+
+    boolean isInline();
 }

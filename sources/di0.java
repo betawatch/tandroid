@@ -4,16 +4,16 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class di0 extends c4 {
-    public static final Parcelable.Creator<di0> CREATOR = new jcd((byte) 20);
+    public static final Parcelable.Creator<di0> CREATOR = new ydd((byte) 20);
     public final boolean a;
     public final String b;
 
     public di0(String str, boolean z) {
         if (z) {
-            u2f.h(str);
+            n4f.h(str);
         }
         this.a = z;
         this.b = str;
@@ -27,7 +27,7 @@ public final class di0 extends c4 {
             return false;
         }
         di0 di0Var = (di0) obj;
-        return this.a == di0Var.a && p1f.a(this.b, di0Var.b);
+        return this.a == di0Var.a && k3f.a(this.b, di0Var.b);
     }
 
     public final int hashCode() {
@@ -36,10 +36,10 @@ public final class di0 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 1, 4);
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 1, 4);
         parcel.writeInt(this.a ? 1 : 0);
-        v4f.l(parcel, 2, this.b);
-        v4f.s(parcel, r);
+        q6f.l(parcel, 2, this.b);
+        q6f.s(parcel, r);
     }
 }

@@ -1,51 +1,9 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.graphics.Typeface;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class z18 extends FrameLayout {
-    Path a;
-    public final /* synthetic */ a28 b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z18(a28 a28Var, Context context) {
-        super(context);
-        this.b = a28Var;
-        this.a = new Path();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float f;
-        a28 a28Var = this.b;
-        if (a28Var.h != null) {
-            if (a28Var.f) {
-                if (view == a28Var.d) {
-                    f = a28Var.e;
-                    canvas.save();
-                    this.a.rewind();
-                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                    canvas.clipPath(this.a);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    return drawChild;
-                }
-            } else if (view == a28Var.c) {
-                f = 1.0f - a28Var.e;
-                canvas.save();
-                this.a.rewind();
-                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                canvas.clipPath(this.a);
-                boolean drawChild2 = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild2;
-            }
-        }
-        return super.drawChild(canvas, view, j);
-    }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public interface z18 {
+    Typeface a();
 }

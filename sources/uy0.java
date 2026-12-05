@@ -18,7 +18,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class uy0 {
     private final Path A;
@@ -42,8 +42,8 @@ public final class uy0 {
     public final Bitmap r;
     public final Drawable s;
     public int t;
-    public final nqb u;
-    public nqb v;
+    public final asb u;
+    public asb v;
     public float w;
     public final float[] x;
     private final Path y;
@@ -55,7 +55,7 @@ public final class uy0 {
         Paint paint = new Paint(1);
         this.i = paint;
         this.j = new Paint(3);
-        fg0 f0 = wtb.f0(822083583, 1, -1);
+        fg0 f0 = lvb.f0(822083583, 1, -1);
         this.l = f0;
         this.t = -1;
         this.x = new float[8];
@@ -70,13 +70,13 @@ public final class uy0 {
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeJoin(Paint.Join.ROUND);
         paint.setStrokeCap(Paint.Cap.ROUND);
-        k63 k63Var = k63.h;
-        this.e = new um(320L, view, k63Var);
-        this.f = new um(320L, view, k63Var);
+        j63 j63Var = j63.h;
+        this.e = new um(320L, view, j63Var);
+        this.f = new um(320L, view, j63Var);
         this.r = wy0Var.F;
         String b = wy0Var.b();
         textPaint = xy0.getTextPaint();
-        this.u = new nqb(tx3.m(b, textPaint.getFontMetricsInt(), false, null, 0), 17.0f, pl.o());
+        this.u = new asb(ux3.m(b, textPaint.getFontMetricsInt(), false, null, 0), 17.0f, pl.o());
         int i = wy0Var.q;
         this.n = i;
         this.p = pl.B(i) < 0.721f;
@@ -110,7 +110,7 @@ public final class uy0 {
         paint.setColor(f5);
         float f6 = f2 * 255.0f;
         paint.setAlpha((int) f6);
-        paint.setShadowLayer(pl.M(2.33f), 0.0f, pl.M(1.0f), wtb.p1(f2, TLObject.FLAG_28));
+        paint.setShadowLayer(pl.M(2.33f), 0.0f, pl.M(1.0f), lvb.p1(f2, TLObject.FLAG_28));
         float[] fArr = this.x;
         fArr[3] = f;
         fArr[2] = f;
@@ -131,7 +131,7 @@ public final class uy0 {
         } else {
             canvas.save();
             canvas.clipPath(this.y);
-            int p1 = wtb.p1(0.07f * f2 * this.w, pl.B(f5) > 0.721f ? -16777216 : -1);
+            int p1 = lvb.p1(0.07f * f2 * this.w, pl.B(f5) > 0.721f ? -16777216 : -1);
             Paint paint2 = this.h;
             paint2.setColor(p1);
             float f8 = rectF.left;
@@ -157,7 +157,7 @@ public final class uy0 {
         fg0Var.setBounds(M, i3, M2, M3);
         if (this.k != f11) {
             this.k = f11;
-            wtb.F1(fg0Var, f11, false);
+            lvb.F1(fg0Var, f11, false);
         }
         fg0Var.draw(canvas);
         canvas.restore();
@@ -204,23 +204,23 @@ public final class uy0 {
                 i2 = intrinsicHeight - pl.M(2.0f);
             }
         }
-        nqb nqbVar = this.v;
-        if (nqbVar != null) {
-            nqbVar.p = (int) ((rectF.width() - pl.M(100.0f)) - r6);
+        asb asbVar = this.v;
+        if (asbVar != null) {
+            asbVar.p = (int) ((rectF.width() - pl.M(100.0f)) - r6);
             f4 = 1.0f;
-            nqbVar.c(rectF.left + pl.M(60.0f) + i2, rectF.centerY(), en4.y(1.0f, this.w, f2, f3), f10, canvas);
+            asbVar.c(rectF.left + pl.M(60.0f) + i2, rectF.centerY(), tg4.z(1.0f, this.w, f2, f3), f10, canvas);
         } else {
             f4 = 1.0f;
         }
         float width2 = rectF.width() - pl.M(100.0f);
-        nqb nqbVar2 = this.u;
-        nqbVar2.p = (int) (width2 - r6);
+        asb asbVar2 = this.u;
+        asbVar2.p = (int) (width2 - r6);
         float M6 = rectF.left + pl.M(60.0f) + i2;
         float centerY = rectF.centerY();
         if (this.v != null) {
             f4 = this.w;
         }
-        nqbVar2.c(M6, centerY, f3 * f4 * f2, f10, canvas);
+        asbVar2.c(M6, centerY, f3 * f4 * f2, f10, canvas);
     }
 
     public final float b() {

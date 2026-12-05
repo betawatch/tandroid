@@ -1,37 +1,62 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.json.JSONArray;
+import org.json.JSONException;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class mkc extends TLRPC.TL_messageEntityCustomEmoji {
-    public String a;
-    public nkc b;
-    public byte c;
+public final class mkc extends c4 {
+    public static final Parcelable.Creator<mkc> CREATOR = new kmd((byte) 22);
+    public final ArrayList a;
 
-    @Override // org.telegram.tgnet.TLRPC.TL_messageEntityCustomEmoji, org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        super.readParams(inputSerializedData, z);
-        this.c = inputSerializedData.readByte(z);
-        if (inputSerializedData.readBool(z)) {
-            this.a = inputSerializedData.readString(z);
-        }
-        if (TextUtils.isEmpty(this.a)) {
-            this.a = null;
+    public mkc(ArrayList arrayList) {
+        this.a = arrayList;
+    }
+
+    public final JSONArray b() {
+        try {
+            JSONArray jSONArray = new JSONArray();
+            ArrayList arrayList = this.a;
+            if (arrayList != null) {
+                for (int i = 0; i < arrayList.size(); i++) {
+                    nkc nkcVar = (nkc) arrayList.get(i);
+                    JSONArray jSONArray2 = new JSONArray();
+                    jSONArray2.put((int) nkcVar.c);
+                    jSONArray2.put((int) nkcVar.b);
+                    jSONArray2.put((int) nkcVar.c);
+                    jSONArray.put(i, jSONArray2);
+                }
+            }
+            return jSONArray;
+        } catch (JSONException e) {
+            ucc.g("Error encoding UvmEntries to JSON object", e);
+            return null;
         }
     }
 
-    @Override // org.telegram.tgnet.TLRPC.TL_messageEntityCustomEmoji, org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        super.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByte(this.c);
-        outputSerializedData.writeBool(!TextUtils.isEmpty(this.a));
-        if (TextUtils.isEmpty(this.a)) {
-            return;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof mkc)) {
+            return false;
         }
-        outputSerializedData.writeString(this.a);
+        ArrayList arrayList = ((mkc) obj).a;
+        ArrayList arrayList2 = this.a;
+        return arrayList2 == null ? arrayList == null : arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
+    }
+
+    public final int hashCode() {
+        ArrayList arrayList = this.a;
+        return Arrays.hashCode(new Object[]{arrayList == null ? null : new HashSet(arrayList)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.p(parcel, 1, this.a);
+        q6f.s(parcel, r);
     }
 }

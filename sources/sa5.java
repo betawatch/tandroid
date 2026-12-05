@@ -1,39 +1,20 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class sa5 implements Runnable {
-    public final /* synthetic */ fd5 a;
+public final class sa5 extends lp {
+    public final /* synthetic */ nd5 c;
 
-    public sa5(fd5 fd5Var) {
-        this.a = fd5Var;
+    public sa5(nd5 nd5Var) {
+        this.c = nd5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        fd5 fd5Var = this.a;
-        ura uraVar = fd5Var.J1;
-        mc5 mc5Var = fd5Var.K1;
-        if (mc5Var == null || fd5Var.I) {
-            return;
+    @Override // lp
+    public final int i(int i) {
+        int size = this.c.c4.e.size();
+        if (size <= 1 || size == 2) {
+            return 6;
         }
-        me2 me2Var = fd5Var.P2;
-        int i = me2Var != null ? me2Var.b.schedule_date : fd5Var.Y3;
-        if (i != 0) {
-            int currentTime = i - ConnectionsManager.getInstance(fd5Var.j1.a).getCurrentTime();
-            if (currentTime >= 86400) {
-                mc5Var.l(qf6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]), false);
-            } else {
-                mc5Var.l(pl.k0(Math.abs(currentTime)), false);
-                if (currentTime < 0 && uraVar.getTag() == null) {
-                    uraVar.setTag(1);
-                    uraVar.l(qf6.M0(2131743076, null), false);
-                }
-            }
-            fd5Var.L1.l(qf6.W(3, i, true), false);
-            pl.f3(fd5Var.k4, 1000L);
-        }
+        return (size != 3 || i == 0 || i == 1) ? 3 : 6;
     }
 }

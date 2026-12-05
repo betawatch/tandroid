@@ -1,49 +1,31 @@
 // default package
 
-import android.content.LocusId;
-import android.os.Build;
-import android.text.TextUtils;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class bi6 {
-    public final String a;
-    public final LocusId b;
+public final class bi6 extends c4 implements zk9 {
+    public static final Parcelable.Creator<bi6> CREATOR = new shd((byte) 3);
+    public final Status a;
+    public final ci6 b;
 
-    public bi6(String str) {
-        if (TextUtils.isEmpty(str)) {
-            pf6.i("id cannot be empty");
-            throw null;
-        }
-        this.a = str;
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.b = es.c(str);
-        } else {
-            this.b = null;
-        }
+    public bi6(Status status, ci6 ci6Var) {
+        this.a = status;
+        this.b = ci6Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || bi6.class != obj.getClass()) {
-            return false;
-        }
-        String str = ((bi6) obj).a;
-        String str2 = this.a;
-        return str2 == null ? str == null : str2.equals(str);
+    @Override // zk9
+    public final Status a() {
+        return this.a;
     }
 
-    public final int hashCode() {
-        String str = this.a;
-        return 31 + (str == null ? 0 : str.hashCode());
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("LocusIdCompat[");
-        sb.append(this.a.length() + "_chars");
-        sb.append("]");
-        return sb.toString();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.k(parcel, 1, this.a, i);
+        q6f.k(parcel, 2, this.b, i);
+        q6f.s(parcel, r);
     }
 }

@@ -1,50 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class b3e extends v2e {
-    public static final b3e e = new b3e(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final class b3e extends c4 {
+    public static final Parcelable.Creator<b3e> CREATOR = new p2e((byte) 1);
+    public final int a;
+    public final int b;
 
-    public b3e(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    public b3e(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        vcf.a(i, this.d);
-        Object obj = this.c[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // v2e, i2e
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // i2e
-    public final int i() {
-        return this.d;
-    }
-
-    @Override // i2e
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // i2e
-    public final Object[] l() {
-        return this.c;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        q6f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        q6f.s(parcel, r);
     }
 }

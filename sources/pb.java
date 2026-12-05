@@ -3,7 +3,7 @@
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.tgnet.tl.TL_payments;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pb implements Runnable {
     public final /* synthetic */ byte a;
@@ -21,10 +21,10 @@ public final /* synthetic */ class pb implements Runnable {
         cc ccVar = this.b;
         switch (b) {
             case 0:
-                l11.u(ccVar.getParentActivity(), qf6.M0((ccVar.Z || ccVar.b0.end_date != 0) ? 2131754299 : 2131754312, null));
+                l11.u(ccVar.getParentActivity(), ag6.M0((ccVar.Z || ccVar.b0.end_date != 0) ? 2131754299 : 2131754312, null));
                 break;
             case 1:
-                ccVar.W.g(ccVar.b0.end_date != 0 ? p8a.f((r3 - ccVar.getConnectionsManager().getCurrentTime()) * 1000) : null, true);
+                ccVar.W.g(ccVar.b0.end_date != 0 ? w9a.f((r3 - ccVar.getConnectionsManager().getCurrentTime()) * 1000) : null, true);
                 if (ccVar.b0.end_date != 0 && ccVar.e0) {
                     pl.f3(ccVar.Y, 1000L);
                     break;

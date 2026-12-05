@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import javax.microedition.khronos.egl.EGL10;
 import org.telegram.messenger.video.MediaCodecVideoConvertor;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public class OutputSurface implements SurfaceTexture.OnFrameAvailableListener {
     private static final int EGL_CONTEXT_CLIENT_VERSION = 12440;
@@ -29,8 +29,8 @@ public class OutputSurface implements SurfaceTexture.OnFrameAvailableListener {
     private EGLSurface mEGLSurface = null;
     private final Object mFrameSyncObject = new Object();
 
-    public OutputSurface(os6 os6Var, String str, String str2, String str3, ArrayList<nkc> arrayList, es6 es6Var, int i, int i2, int i3, int i4, int i5, float f, boolean z, Integer num, Integer num2, vdb vdbVar, MediaCodecVideoConvertor.ConvertVideoParams convertVideoParams) {
-        TextureRenderer textureRenderer = new TextureRenderer(os6Var, str, str2, str3, arrayList, es6Var, i, i2, i3, i4, i5, f, z, num, num2, vdbVar, convertVideoParams);
+    public OutputSurface(ys6 ys6Var, String str, String str2, String str3, ArrayList<cmc> arrayList, os6 os6Var, int i, int i2, int i3, int i4, int i5, float f, boolean z, Integer num, Integer num2, kfb kfbVar, MediaCodecVideoConvertor.ConvertVideoParams convertVideoParams) {
+        TextureRenderer textureRenderer = new TextureRenderer(ys6Var, str, str2, str3, arrayList, os6Var, i, i2, i3, i4, i5, f, z, num, num2, kfbVar, convertVideoParams);
         this.mTextureRender = textureRenderer;
         textureRenderer.surfaceCreated();
         this.mSurfaceTexture = new SurfaceTexture(this.mTextureRender.getTextureId());
@@ -45,7 +45,7 @@ public class OutputSurface implements SurfaceTexture.OnFrameAvailableListener {
         if (EGL14.eglGetError() == 12288) {
             return;
         }
-        el4.i(a10.i("EGL error encountered (see log) at: ", str));
+        ol4.i(a10.i("EGL error encountered (see log) at: ", str));
     }
 
     public void awaitNewImage() {
@@ -113,7 +113,7 @@ public class OutputSurface implements SurfaceTexture.OnFrameAvailableListener {
         try {
             return GLES20.glGetString(7939).contains("GL_EXT_YUV_target");
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
             return false;
         }
     }

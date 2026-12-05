@@ -1,25 +1,19 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class fwd extends hye {
-    public final /* synthetic */ TaskCompletionSource b;
-    public final /* synthetic */ nxd c;
+public final class fwd implements gx7 {
+    public static final fwd a = new fwd();
 
-    public fwd(TaskCompletionSource taskCompletionSource, nxd nxdVar) {
-        this.b = taskCompletionSource;
-        this.c = nxdVar;
+    static {
+        wub.z(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, new akd(1)), 2)), 3)));
     }
 
-    @Override // n3f
-    public final void t(ehe eheVar) {
-        p6f.a(eheVar.a, null, this.b);
-    }
-
-    @Override // n3f
-    public final void zze() {
-        this.c.T();
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

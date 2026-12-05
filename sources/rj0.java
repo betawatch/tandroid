@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class rj0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -18,12 +18,12 @@ public final class rj0 implements Runnable {
         switch (b) {
             case 0:
                 lk0 lk0Var = ak0Var.m0;
-                vzd vzdVar = lk0Var.c;
-                if (vzdVar == null) {
-                    vzdVar = new ik0();
-                    lk0Var.c = vzdVar;
+                l1e l1eVar = lk0Var.c;
+                if (l1eVar == null) {
+                    l1eVar = new ik0();
+                    lk0Var.c = l1eVar;
                 }
-                vzdVar.b();
+                l1eVar.b();
                 break;
             default:
                 ak0Var.m0.u = false;

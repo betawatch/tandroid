@@ -1,583 +1,236 @@
 // default package
 
-import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class xy9 {
-    public final int a;
-    public boolean b;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public int g;
-    public int h;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean o;
-    public final ArrayList c = new ArrayList();
-    public final ArrayList i = new ArrayList();
-    public final ArrayList j = new ArrayList();
-    public final vy9 n = new vy9(this, 4);
-    public final bm6 p = new bm6();
+public final class xy9 extends xy2 implements pp4 {
+    public final pp4 a;
+    public final jz2 b;
+    public final int c;
+    public jz2 d;
+    public wy2 e;
 
-    public xy9(int i) {
-        this.a = i;
-        this.b = ah7.s1(i).a4.getBoolean("savedMessagesUnsupported", true);
+    public xy9(pp4 pp4Var, jz2 jz2Var) {
+        super(or2.c, y44.a);
+        this.a = pp4Var;
+        this.b = jz2Var;
+        this.c = ((Number) jz2Var.fold(0, new oo2((byte) 5))).intValue();
     }
 
-    public static ArrayList d(ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList();
-        for (int i = 0; i < arrayList.size(); i++) {
-            wy9 wy9Var = (wy9) arrayList.get(i);
-            if (wy9Var.b) {
-                arrayList2.add(Long.valueOf(wy9Var.a));
-            }
-        }
-        return arrayList2;
-    }
-
-    public static boolean j(ArrayList arrayList, ArrayList arrayList2) {
-        if (arrayList.size() == arrayList2.size()) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (Objects.equals(arrayList.get(i), arrayList2.get(i))) {
-                }
-            }
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean n(ArrayList arrayList, ArrayList arrayList2) {
-        if (j(arrayList2, d(arrayList))) {
-            return false;
-        }
-        ArrayList arrayList3 = new ArrayList();
-        int i = 0;
-        while (i < arrayList.size()) {
-            wy9 wy9Var = (wy9) arrayList.get(i);
-            if (wy9Var.b) {
-                wy9Var.b = false;
-                arrayList3.add(wy9Var);
-                arrayList.remove(i);
-                i--;
-            }
-            i++;
-        }
-        arrayList.addAll(arrayList3);
-        ArrayList arrayList4 = new ArrayList();
-        int i2 = 0;
-        while (i2 < arrayList.size()) {
-            wy9 wy9Var2 = (wy9) arrayList.get(i2);
-            int indexOf = arrayList2.indexOf(Long.valueOf(wy9Var2.a));
-            if (indexOf >= 0) {
-                wy9Var2.k = indexOf;
-                wy9Var2.b = true;
-                arrayList4.add(wy9Var2);
-                arrayList.remove(i2);
-                i2--;
-            }
-            i2++;
-        }
-        Collections.sort(arrayList, new pq7((byte) 17));
-        Collections.sort(arrayList4, new pq7((byte) 18));
-        arrayList.addAll(0, arrayList4);
-        return true;
-    }
-
-    public final void a() {
-        this.c.clear();
-        this.i.clear();
-        this.e = false;
-        this.g = 0;
-        this.h = 0;
-        this.f = false;
-        this.l = true;
-        boolean z = this.o;
-        int i = this.a;
-        if (!z) {
-            this.o = true;
-            pj7 a0 = pj7.a0(i);
-            a0.a.b(new zo9(this, a0, (byte) 16));
-        }
-        this.b = true;
-        ah7.s1(i).a4.edit().remove("savedMessagesUnsupported").apply();
-    }
-
-    public final void b() {
-        this.g = 0;
-        this.j.clear();
-        this.i.clear();
-        this.c.clear();
-        k();
-    }
-
-    public final int c() {
-        return this.f ? this.j.size() : this.e ? this.g - this.h : this.c.size();
-    }
-
-    public final boolean e() {
-        if (c() <= 0) {
-            return false;
-        }
-        long e = ygc.h(this.a).e();
-        ArrayList arrayList = this.j;
-        return (arrayList.size() == 1 && ((wy9) arrayList.get(0)).a == e) ? false : true;
-    }
-
-    public final void f(long j, qic qicVar) {
-        wy9 wy9Var;
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.j;
-            if (i >= arrayList.size()) {
-                wy9Var = null;
-                break;
-            }
-            wy9Var = (wy9) arrayList.get(i);
-            if (wy9Var.a == j) {
-                break;
-            } else {
-                i++;
-            }
-        }
-        if (wy9Var != null && wy9Var.e > 0 && wy9Var.i) {
-            if (qicVar != null) {
-                qicVar.a(Boolean.TRUE);
-                return;
-            }
-            return;
-        }
-        bm6 bm6Var = this.p;
-        ArrayList arrayList2 = (ArrayList) bm6Var.f(j);
-        if (arrayList2 != null) {
-            if (qicVar != null) {
-                arrayList2.add(qicVar);
-                return;
-            }
-            return;
-        }
-        ArrayList arrayList3 = new ArrayList();
-        if (qicVar != null) {
-            arrayList3.add(qicVar);
-        }
-        bm6Var.k(j, arrayList3);
-        TLRPC.TL_messages_getSavedHistory tL_messages_getSavedHistory = new TLRPC.TL_messages_getSavedHistory();
-        int i2 = this.a;
-        tL_messages_getSavedHistory.peer = ah7.s1(i2).j1(j);
-        tL_messages_getSavedHistory.limit = 1;
-        tL_messages_getSavedHistory.hash = 0L;
-        tL_messages_getSavedHistory.offset_id = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        tL_messages_getSavedHistory.offset_date = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        tL_messages_getSavedHistory.add_offset = -1;
-        ConnectionsManager.getInstance(i2).sendRequest(tL_messages_getSavedHistory, new ww2(this, j, (byte) 3));
-    }
-
-    public final void g(boolean z) {
-        boolean z2;
-        this.m = z;
-        if (this.d || this.f || (z2 = this.k)) {
-            return;
-        }
-        boolean z3 = this.l;
-        int i = this.a;
-        if (!z3) {
-            vy9 vy9Var = new vy9(this, (byte) 3);
-            if (z2) {
-                return;
-            }
-            this.k = true;
-            long e = ygc.h(i).e();
-            pj7 a0 = pj7.a0(i);
-            a0.a.b(new j69((Object) this, (Object) a0, e, (Object) vy9Var, (byte) 2));
-            return;
-        }
-        if (z) {
-            return;
-        }
-        this.d = true;
-        TLRPC.TL_messages_getSavedDialogs tL_messages_getSavedDialogs = new TLRPC.TL_messages_getSavedDialogs();
-        ArrayList arrayList = this.i;
-        wy9 wy9Var = arrayList.isEmpty() ? null : (wy9) a10.g(1, arrayList);
-        if (wy9Var != null) {
-            tL_messages_getSavedDialogs.offset_id = wy9Var.c;
-            tL_messages_getSavedDialogs.offset_date = wy9Var.c();
-            tL_messages_getSavedDialogs.offset_peer = ah7.s1(i).j1(wy9Var.a);
-        } else {
-            tL_messages_getSavedDialogs.offset_id = ConnectionsManager.DEFAULT_DATACENTER_ID;
-            tL_messages_getSavedDialogs.offset_date = 0;
-            tL_messages_getSavedDialogs.offset_peer = new TLRPC.TL_inputPeerEmpty();
-        }
-        byte b = 20;
-        tL_messages_getSavedDialogs.limit = 20;
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        ArrayList arrayList3 = this.j;
-        arrayList2.addAll(arrayList3.subList(Math.min(size, arrayList3.size()), Math.min(arrayList.size() + tL_messages_getSavedDialogs.limit, arrayList3.size())));
-        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-            wy9 wy9Var2 = (wy9) arrayList2.get(i2);
-            long r = iw6.r(tL_messages_getSavedDialogs.hash, wy9Var2.b ? 1L : 0L);
-            tL_messages_getSavedDialogs.hash = r;
-            long r2 = iw6.r(r, Math.abs(wy9Var2.a));
-            tL_messages_getSavedDialogs.hash = r2;
-            long r3 = iw6.r(r2, wy9Var2.c);
-            tL_messages_getSavedDialogs.hash = r3;
-            tL_messages_getSavedDialogs.hash = iw6.r(r3, wy9Var2.c());
-        }
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getSavedDialogs, new rp7(this, arrayList2, b));
-    }
-
-    public final void h(TLRPC.Update update) {
-        boolean z = false;
-        if (update instanceof TL_update.TL_updateSavedDialogPinned) {
-            TL_update.TL_updateSavedDialogPinned tL_updateSavedDialogPinned = (TL_update.TL_updateSavedDialogPinned) update;
-            TLRPC.DialogPeer dialogPeer = tL_updateSavedDialogPinned.peer;
-            if (dialogPeer instanceof TLRPC.TL_dialogPeer) {
-                long n = vh3.n(((TLRPC.TL_dialogPeer) dialogPeer).peer);
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(Long.valueOf(n));
-                z = m(arrayList, tL_updateSavedDialogPinned.pinned, false);
-            }
-        } else if (update instanceof TL_update.TL_updatePinnedSavedDialogs) {
-            TL_update.TL_updatePinnedSavedDialogs tL_updatePinnedSavedDialogs = (TL_update.TL_updatePinnedSavedDialogs) update;
-            ArrayList arrayList2 = new ArrayList(tL_updatePinnedSavedDialogs.order.size());
-            for (int i = 0; i < tL_updatePinnedSavedDialogs.order.size(); i++) {
-                TLRPC.DialogPeer dialogPeer2 = tL_updatePinnedSavedDialogs.order.get(i);
-                if (dialogPeer2 instanceof TLRPC.TL_dialogPeer) {
-                    arrayList2.add(Long.valueOf(vh3.n(((TLRPC.TL_dialogPeer) dialogPeer2).peer)));
-                }
-            }
-            boolean n2 = n(this.i, arrayList2);
-            boolean n3 = n(this.c, arrayList2);
-            if (n2 || n3) {
-                z = true;
-            }
-        }
-        if (z) {
-            k();
+    @Override // pp4
+    public final Object c(Object obj, wy2 wy2Var) {
+        try {
+            Object d = d(wy2Var, obj);
+            return d == sz2.a ? d : vgc.a;
+        } catch (Throwable th) {
+            this.d = new xs3(wy2Var.getContext(), th);
+            throw th;
         }
     }
 
-    public final int i(long j) {
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.j;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            if (((wy9) arrayList.get(i2)).a == j) {
-                arrayList.remove(i2);
-                i3++;
-                i2--;
-            }
-            i2++;
-        }
-        int i4 = 0;
-        int i5 = 0;
-        while (true) {
-            ArrayList arrayList2 = this.i;
-            if (i4 >= arrayList2.size()) {
-                break;
-            }
-            if (((wy9) arrayList2.get(i4)).a == j) {
-                arrayList2.remove(i4);
-                i5++;
-                i4--;
-            }
-            i4++;
-        }
-        while (true) {
-            ArrayList arrayList3 = this.c;
-            if (i >= arrayList3.size()) {
-                return Math.max(i3, i5);
-            }
-            if (((wy9) arrayList3.get(i)).a == j) {
-                arrayList3.remove(i);
-                i--;
-            }
-            i++;
-        }
-    }
-
-    public final void k() {
-        l();
-        vy9 vy9Var = this.n;
-        pl.r(vy9Var);
-        pl.f3(vy9Var, 450L);
-    }
-
-    public final void l() {
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        ArrayList arrayList3 = this.j;
-        arrayList3.clear();
-        HashSet hashSet = new HashSet();
-        int i = 0;
-        while (true) {
-            arrayList = this.c;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            wy9 wy9Var = (wy9) arrayList.get(i);
-            if (wy9Var.b && !hashSet.contains(Long.valueOf(wy9Var.a)) && !wy9Var.d()) {
-                arrayList3.add(wy9Var);
-                hashSet.add(Long.valueOf(wy9Var.a));
-            }
-            i++;
-        }
-        int i2 = 0;
-        while (true) {
-            arrayList2 = this.i;
-            if (i2 >= arrayList2.size()) {
-                break;
-            }
-            wy9 wy9Var2 = (wy9) arrayList2.get(i2);
-            if (wy9Var2.b && !hashSet.contains(Long.valueOf(wy9Var2.a)) && !wy9Var2.d()) {
-                arrayList3.add(wy9Var2);
-                hashSet.add(Long.valueOf(wy9Var2.a));
-            }
-            i2++;
-        }
-        ArrayList arrayList4 = new ArrayList();
-        for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-            wy9 wy9Var3 = (wy9) arrayList2.get(i3);
-            if (!hashSet.contains(Long.valueOf(wy9Var3.a)) && !wy9Var3.d()) {
-                arrayList4.add(wy9Var3);
-                hashSet.add(Long.valueOf(wy9Var3.a));
-            }
-        }
-        if (!this.f) {
-            for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                wy9 wy9Var4 = (wy9) arrayList.get(i4);
-                if (!hashSet.contains(Long.valueOf(wy9Var4.a)) && !wy9Var4.d()) {
-                    arrayList4.add(wy9Var4);
-                    hashSet.add(Long.valueOf(wy9Var4.a));
-                }
-            }
-        }
-        Collections.sort(arrayList4, new pq7((byte) 19));
-        arrayList3.addAll(arrayList4);
-        int i5 = this.a;
-        es7.f(i5).k(es7.h3, new Object[0]);
-        if (e() || !ah7.s1(i5).S3) {
-            return;
-        }
-        ah7.s1(i5).c5(false);
-    }
-
-    public final boolean m(ArrayList arrayList, boolean z, boolean z2) {
-        ArrayList d = d(this.j);
-        ArrayList arrayList2 = new ArrayList(d);
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            Long l = (Long) arrayList.get(size);
-            l.getClass();
-            if (!z) {
-                arrayList2.remove(l);
-            } else if (!arrayList2.contains(l)) {
-                arrayList2.add(0, l);
-            }
-        }
-        int i = this.a;
-        if (arrayList2.size() <= (ygc.h(i).p() ? ah7.s1(i).n4.s2.f() : ah7.s1(i).n4.r2.f()) && !j(d, arrayList2)) {
-            if (z2) {
-                o(arrayList2);
-                return true;
-            }
-            boolean n = n(this.i, arrayList2);
-            boolean n2 = n(this.c, arrayList2);
-            if (n || n2) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final void o(ArrayList arrayList) {
-        boolean n = n(this.i, arrayList);
-        boolean n2 = n(this.c, arrayList);
-        if (!n && !n2) {
-            return;
-        }
-        TLRPC.TL_messages_reorderPinnedSavedDialogs tL_messages_reorderPinnedSavedDialogs = new TLRPC.TL_messages_reorderPinnedSavedDialogs();
-        tL_messages_reorderPinnedSavedDialogs.force = true;
-        int i = 0;
-        while (true) {
-            int size = arrayList.size();
-            int i2 = this.a;
-            if (i >= size) {
-                ConnectionsManager.getInstance(i2).sendRequest(tL_messages_reorderPinnedSavedDialogs, null);
-                k();
-                return;
-            } else {
-                long longValue = ((Long) arrayList.get(i)).longValue();
-                TLRPC.TL_inputDialogPeer tL_inputDialogPeer = new TLRPC.TL_inputDialogPeer();
-                tL_inputDialogPeer.peer = ah7.s1(i2).j1(longValue);
-                tL_messages_reorderPinnedSavedDialogs.order.add(tL_inputDialogPeer);
-                i++;
-            }
-        }
-    }
-
-    public final boolean p(ArrayList arrayList) {
-        ArrayList arrayList2;
-        bm6 bm6Var;
-        boolean z;
-        ArrayList arrayList3;
-        int i;
-        boolean z2;
-        int i2 = 0;
-        if (arrayList == null) {
-            return false;
-        }
-        bm6 bm6Var2 = new bm6();
-        bm6 bm6Var3 = new bm6();
-        int i3 = this.a;
-        long e = ygc.h(i3).e();
-        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-            TLRPC.Message message = (TLRPC.Message) arrayList.get(i4);
-            long R1 = u87.R1(e, message);
-            if (R1 == e || (message.id >= 0 && (message.send_state == 0 || message.fwd_from == null))) {
-                TLRPC.Message message2 = (TLRPC.Message) bm6Var2.f(R1);
-                if (message2 == null || message2.id < message.id) {
-                    bm6Var2.k(R1, message);
-                }
-                Integer num = (Integer) bm6Var3.f(R1);
-                bm6Var3.k(R1, Integer.valueOf((num == null ? 0 : num.intValue()) + 1));
-            }
-        }
-        int i5 = 0;
-        boolean z3 = false;
-        while (i5 < bm6Var2.m()) {
-            long j = bm6Var2.j(i5);
-            TLRPC.Message message3 = (TLRPC.Message) bm6Var2.n(i5);
-            Integer num2 = (Integer) bm6Var3.f(j);
-            int i6 = i2;
-            while (true) {
-                arrayList2 = this.c;
-                if (i6 >= arrayList2.size()) {
-                    bm6Var = bm6Var2;
-                    z = false;
-                    break;
-                }
-                wy9 wy9Var = (wy9) arrayList2.get(i6);
-                bm6Var = bm6Var2;
-                if (wy9Var.a == j) {
-                    int i7 = wy9Var.c;
-                    int i8 = message3.id;
-                    if (i7 < i8 || (i8 < 0 && message3.date > wy9Var.c())) {
-                        if (wy9Var.c < message3.id) {
-                            int i9 = 0;
-                            for (int i10 = 0; i10 < arrayList.size(); i10++) {
-                                if (((TLRPC.Message) arrayList.get(i10)).id > wy9Var.c) {
-                                    i9++;
-                                }
-                            }
-                            wy9Var.e += i9;
+    /* JADX WARN: Removed duplicated region for block: B:67:0x0190  */
+    /* JADX WARN: Removed duplicated region for block: B:70:0x0193 A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object d(wy2 wy2Var, Object obj) {
+        List list;
+        Comparable comparable;
+        String str;
+        jz2 context = wy2Var.getContext();
+        tye.a(context);
+        jz2 jz2Var = this.d;
+        if (jz2Var != context) {
+            int i = 0;
+            if (jz2Var instanceof xs3) {
+                String str2 = "\n            Flow exception transparency is violated:\n                Previous 'emit' call has thrown exception " + ((xs3) jz2Var).b + ", but then emission attempt of value '" + obj + "' has been detected.\n                Emissions from 'catch' blocks are prohibited in order to avoid unspecified behaviour, 'Flow.catch' operator can be used instead.\n                For a more detailed explanation, please refer to Flow documentation.\n            ";
+                j96 j96Var = new j96(str2);
+                if (j96Var.hasNext()) {
+                    Object next = j96Var.next();
+                    if (j96Var.hasNext()) {
+                        ArrayList arrayList = new ArrayList();
+                        arrayList.add(next);
+                        while (j96Var.hasNext()) {
+                            arrayList.add(j96Var.next());
                         }
-                        u87 u87Var = new u87(i3, message3, false, false);
-                        wy9Var.d = u87Var;
-                        wy9Var.c = u87Var.f1();
-                        z3 = true;
-                    }
-                    int i11 = wy9Var.e;
-                    if (num2 != null) {
-                        i11 = Math.max(num2.intValue(), i11);
-                    }
-                    num2 = Integer.valueOf(i11);
-                    z = true;
-                } else {
-                    i6++;
-                    bm6Var2 = bm6Var;
-                }
-            }
-            if (!z) {
-                wy9 a = wy9.a(i3, message3);
-                if (num2 != null) {
-                    a.e = num2.intValue();
-                }
-                arrayList2.add(a);
-                z3 = true;
-            }
-            int i12 = 0;
-            while (true) {
-                arrayList3 = this.i;
-                if (i12 >= arrayList3.size()) {
-                    i = 0;
-                    z2 = false;
-                    break;
-                }
-                wy9 wy9Var2 = (wy9) arrayList3.get(i12);
-                if (wy9Var2.a == j) {
-                    int i13 = wy9Var2.c;
-                    int i14 = message3.id;
-                    if (i13 < i14 || (i14 < 0 && message3.date > wy9Var2.c())) {
-                        if (wy9Var2.c < message3.id) {
-                            int i15 = 0;
-                            for (int i16 = 0; i16 < arrayList.size(); i16++) {
-                                if (((TLRPC.Message) arrayList.get(i16)).id > wy9Var2.c) {
-                                    i15++;
-                                }
-                            }
-                            wy9Var2.e += i15;
-                        }
-                        i = 0;
-                        u87 u87Var2 = new u87(i3, message3, false, false);
-                        wy9Var2.d = u87Var2;
-                        wy9Var2.c = u87Var2.f1();
-                        z3 = true;
+                        list = arrayList;
                     } else {
-                        i = 0;
+                        list = kn2.a(next);
                     }
-                    int i17 = wy9Var2.e;
-                    if (num2 != null) {
-                        i17 = Math.max(num2.intValue(), i17);
-                    }
-                    num2 = Integer.valueOf(i17);
-                    z2 = true;
                 } else {
-                    i12++;
+                    list = b54.a;
                 }
-            }
-            if (!z2) {
-                wy9 a2 = wy9.a(i3, message3);
-                if (num2 != null) {
-                    a2.e = num2.intValue();
+                List list2 = list;
+                ArrayList arrayList2 = new ArrayList();
+                for (Object obj2 : list2) {
+                    if (!nkb.h((String) obj2)) {
+                        arrayList2.add(obj2);
+                    }
                 }
-                arrayList3.add(a2);
-                z3 = true;
+                ArrayList arrayList3 = new ArrayList(ln2.c(arrayList2, 10));
+                int size = arrayList2.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj3 = arrayList2.get(i2);
+                    i2++;
+                    String str3 = (String) obj3;
+                    int length = str3.length();
+                    int i3 = 0;
+                    while (true) {
+                        if (i3 >= length) {
+                            i3 = -1;
+                            break;
+                        }
+                        char charAt = str3.charAt(i3);
+                        if (!Character.isWhitespace(charAt) && !Character.isSpaceChar(charAt)) {
+                            break;
+                        }
+                        i3++;
+                    }
+                    if (i3 == -1) {
+                        i3 = str3.length();
+                    }
+                    arrayList3.add(Integer.valueOf(i3));
+                }
+                Iterator it = arrayList3.iterator();
+                if (it.hasNext()) {
+                    comparable = (Comparable) it.next();
+                    while (it.hasNext()) {
+                        Comparable comparable2 = (Comparable) it.next();
+                        if (comparable.compareTo(comparable2) > 0) {
+                            comparable = comparable2;
+                        }
+                    }
+                } else {
+                    comparable = null;
+                }
+                Integer num = (Integer) comparable;
+                int intValue = num != null ? num.intValue() : 0;
+                int length2 = str2.length();
+                list.size();
+                int size2 = list.size() - 1;
+                ArrayList arrayList4 = new ArrayList();
+                for (Object obj4 : list2) {
+                    int i4 = i + 1;
+                    if (i < 0) {
+                        throw new ArithmeticException("Index overflow has happened.");
+                    }
+                    String str4 = (String) obj4;
+                    if ((i != 0 && i != size2) || !nkb.h(str4)) {
+                        str4.getClass();
+                        if (intValue >= 0) {
+                            int length3 = str4.length();
+                            if (intValue <= length3) {
+                                length3 = intValue;
+                            }
+                            str = str4.substring(length3);
+                            if (str == null) {
+                                arrayList4.add(str);
+                            }
+                            i = i4;
+                        } else {
+                            rla.j(tg4.o(intValue, "Requested character count ", " is less than zero."));
+                        }
+                    }
+                    str = null;
+                    if (str == null) {
+                    }
+                    i = i4;
+                }
+                StringBuilder sb = new StringBuilder(length2);
+                jn2.e(arrayList4, sb, "\n", "", "", "...", null);
+                throw new IllegalStateException(sb.toString().toString());
             }
-            i5++;
-            i2 = i;
-            bm6Var2 = bm6Var;
+            if (((Number) context.fold(0, new jv4() { // from class: az9
+                /* JADX WARN: Code restructure failed: missing block: B:26:0x002e, code lost:
+                
+                    if (r4 != null) goto L15;
+                 */
+                @Override // jv4
+                /*
+                    Code decompiled incorrectly, please refer to instructions dump.
+                */
+                public final Object invoke(Object obj5, Object obj6) {
+                    int intValue2 = ((Integer) obj5).intValue();
+                    hz2 hz2Var = (hz2) obj6;
+                    iz2 key = hz2Var.getKey();
+                    hz2 hz2Var2 = xy9.this.b.get(key);
+                    if (key != tj5.c) {
+                        if (hz2Var != hz2Var2) {
+                            intValue2 = TLObject.FLAG_31;
+                        }
+                        intValue2++;
+                    } else {
+                        mz5 mz5Var = (mz5) hz2Var2;
+                        mz5 mz5Var2 = (mz5) hz2Var;
+                        while (true) {
+                            if (mz5Var2 != null) {
+                                if (mz5Var2 == mz5Var || !(mz5Var2 instanceof a1a)) {
+                                    break;
+                                }
+                                mi2 mi2Var = (mi2) rx.a.getObjectVolatile((a1a) mz5Var2, a06.a);
+                                mz5Var2 = mi2Var != null ? mi2Var.getParent() : null;
+                            } else {
+                                mz5Var2 = null;
+                                break;
+                            }
+                        }
+                        if (mz5Var2 != mz5Var) {
+                            throw new IllegalStateException(("Flow invariant is violated:\n\t\tEmission from another coroutine is detected.\n\t\tChild of " + mz5Var2 + ", expected child of " + mz5Var + ".\n\t\tFlowCollector is not thread-safe and concurrent emissions are prohibited.\n\t\tTo mitigate this restriction please use 'channelFlow' builder instead of 'flow'").toString());
+                        }
+                    }
+                    return Integer.valueOf(intValue2);
+                }
+            })).intValue() != this.c) {
+                throw new IllegalStateException(("Flow invariant is violated:\n\t\tFlow was collected in " + this.b + ",\n\t\tbut emission happened in " + context + ".\n\t\tPlease refer to 'flow' documentation or use 'flowOn' instead").toString());
+            }
+            this.d = context;
         }
-        return z3;
+        this.e = wy2Var;
+        lv4 lv4Var = zy9.a;
+        pp4 pp4Var = this.a;
+        pp4Var.getClass();
+        Object a = lv4Var.a(pp4Var, obj, this);
+        if (!yv5.a(a, sz2.a)) {
+            this.e = null;
+        }
+        return a;
     }
 
-    public final boolean q(int i, long j, boolean z) {
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.j;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            wy9 wy9Var = (wy9) arrayList.get(i2);
-            if (wy9Var.a != j) {
-                i2++;
-            } else if (wy9Var.e != i || (!wy9Var.i && z)) {
-                wy9Var.e = i;
-                wy9Var.i = true;
-                return true;
-            }
+    @Override // og0, tz2
+    public final tz2 getCallerFrame() {
+        wy2 wy2Var = this.e;
+        if (wy2Var instanceof tz2) {
+            return (tz2) wy2Var;
         }
-        return false;
+        return null;
+    }
+
+    @Override // xy2, wy2
+    public final jz2 getContext() {
+        jz2 jz2Var = this.d;
+        return jz2Var == null ? y44.a : jz2Var;
+    }
+
+    @Override // og0
+    public final StackTraceElement getStackTraceElement() {
+        return null;
+    }
+
+    @Override // og0
+    public final Object invokeSuspend(Object obj) {
+        Throwable a = yk9.a(obj);
+        if (a != null) {
+            this.d = new xs3(getContext(), a);
+        }
+        wy2 wy2Var = this.e;
+        if (wy2Var != null) {
+            wy2Var.resumeWith(obj);
+        }
+        return sz2.a;
     }
 }

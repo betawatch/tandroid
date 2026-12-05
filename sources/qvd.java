@@ -1,57 +1,39 @@
 // default package
 
-import android.location.Location;
 import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class qvd extends lad {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ TaskCompletionSource c;
+public final class qvd extends c4 {
+    public static final Parcelable.Creator<qvd> CREATOR = new htd((byte) 13);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qvd(TaskCompletionSource taskCompletionSource, byte b) {
-        super("com.google.android.gms.location.internal.ILocationStatusCallback", (byte) 8);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = taskCompletionSource;
-                super("com.google.android.gms.location.internal.ISettingsCallbacks", (byte) 8);
-                break;
-            default:
-                this.c = taskCompletionSource;
-                break;
-        }
+    public qvd(int i, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
+        this.e = z4;
     }
 
-    @Override // lad
-    public final boolean e(Parcel parcel, int i) {
-        byte b = this.b;
-        TaskCompletionSource taskCompletionSource = this.c;
-        switch (b) {
-            case 0:
-                if (i == 1) {
-                    Status status = (Status) asd.a(parcel, Status.CREATOR);
-                    Location location = (Location) asd.a(parcel, Location.CREATOR);
-                    asd.b(parcel);
-                    p6f.a(status, location, taskCompletionSource);
-                    break;
-                }
-                break;
-            default:
-                if (i == 1) {
-                    rh6 rh6Var = (rh6) asd.a(parcel, rh6.CREATOR);
-                    asd.b(parcel);
-                    Status status2 = rh6Var.a;
-                    qh6 qh6Var = new qh6();
-                    qh6Var.a = rh6Var;
-                    p6f.a(status2, qh6Var, taskCompletionSource);
-                    break;
-                }
-                break;
-        }
-        return true;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        q6f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        q6f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        q6f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        q6f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        q6f.s(parcel, r);
     }
 }

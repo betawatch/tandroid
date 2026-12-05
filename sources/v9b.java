@@ -1,28 +1,37 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.StickersActivity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v9b implements oic, pic {
-    public final /* synthetic */ StickersActivity a;
+public final class v9b extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w9b b;
 
-    @Override // pic
-    public final Boolean e(cec cecVar, View view, Integer num, Float f, Float f2) {
-        StickersActivity stickersActivity = this.a;
-        boolean z = false;
-        if (stickersActivity.x.isEmpty() && (cecVar.H instanceof TLRPC.TL_messages_stickerSet)) {
-            stickersActivity.r0((k9b) view);
-            z = true;
-        }
-        return Boolean.valueOf(z);
+    public /* synthetic */ v9b(w9b w9bVar, byte b) {
+        this.a = b;
+        this.b = w9bVar;
     }
 
-    @Override // oic
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.l0((cec) obj, (View) obj2);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        w9b w9bVar = this.b;
+        switch (b) {
+            case 0:
+                w9bVar.E = 1.0f;
+                w9bVar.invalidate();
+                w9bVar.H = null;
+                break;
+            case 1:
+                w9bVar.m(((Float) w9bVar.w.getAnimatedValue()).floatValue());
+                w9bVar.w = null;
+                break;
+            default:
+                super.onAnimationEnd(animator);
+                w9bVar.G = null;
+                break;
+        }
     }
 }

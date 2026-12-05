@@ -4,9 +4,9 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class Row implements ox5 {
+public final class Row implements wx5 {
     public static final int IMAGE_TYPE_ICON = 4;
     public static final int IMAGE_TYPE_LARGE = 2;
     public static final int IMAGE_TYPE_SMALL = 1;
@@ -18,7 +18,7 @@ public final class Row implements ox5 {
     private final boolean mIsEnabled;
     private final Metadata mMetadata;
     private final int mNumericDecoration;
-    private final ww7 mOnClickDelegate;
+    private final fy7 mOnClickDelegate;
     private final int mRowImageType;
     private final List<CarText> mTexts;
     private final CarText mTitle;
@@ -71,7 +71,7 @@ public final class Row implements ox5 {
         return this.mNumericDecoration;
     }
 
-    public ww7 getOnClickDelegate() {
+    public fy7 getOnClickDelegate() {
         return this.mOnClickDelegate;
     }
 
@@ -128,7 +128,7 @@ public final class Row implements ox5 {
         return this;
     }
 
-    public Row(dv9 dv9Var) {
+    public Row(kw9 kw9Var) {
         throw null;
     }
 }

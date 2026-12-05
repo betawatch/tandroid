@@ -1,211 +1,478 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Matrix;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Shader;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
+import android.view.MotionEvent;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_toncenter;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class aab implements jic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public abstract class aab extends td9 implements evb {
+    public static final y9b F3 = new y9b();
+    public static final z9b G3 = new z9b();
+    public final um A3;
+    public final RectF B3;
+    public final RectF C3;
+    public final RectF D3;
+    public boolean E3;
+    public float f3;
+    public x9b[] g3;
+    public final s9b h3;
+    public final um i3;
+    public Drawable j3;
+    public Drawable k3;
+    public Paint l3;
+    public final Paint m3;
+    public int n3;
+    public int o3;
+    public fkc p3;
+    public fkc q3;
+    public boolean r3;
+    public boolean s3;
+    public fx8 t3;
+    public int u3;
+    public fkc v3;
+    public float w3;
+    public ValueAnimator x3;
+    public boolean y3;
+    public final um z3;
 
-    public /* synthetic */ aab(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public aab(int i, hvb hvbVar, Context context) {
+        super(context, hvbVar);
+        this.f3 = 6.5f;
+        this.g3 = null;
+        j63 j63Var = j63.h;
+        this.i3 = new um(360L, this, j63Var);
+        Paint paint = new Paint(1);
+        this.m3 = paint;
+        this.u3 = -1;
+        this.w3 = 0.0f;
+        this.y3 = true;
+        this.z3 = new um(350L, this, j63Var);
+        this.A3 = new um(350L, this, j63Var);
+        this.B3 = new RectF();
+        this.C3 = new RectF();
+        this.D3 = new RectF();
+        setPadding(0, 0, pl.M(2.0f), 0);
+        s9b s9bVar = new s9b(this);
+        this.h3 = s9bVar;
+        setAdapter(s9bVar);
+        g96 g96Var = new g96();
+        setLayoutManager(g96Var);
+        g96Var.i1(0);
+        setSelectorRadius(pl.M(15.0f));
+        setSelectorType(1);
+        int i2 = lvb.i6;
+        jwb.l(this, 20, i2, hvbVar);
+        paint.setColor(lvb.v0(i2, this.o2));
+        setWillNotDraw(false);
+        setOnItemClickListener(new la9(this, (byte) 16));
+        long currentTimeMillis = System.currentTimeMillis();
+        F3.c(nic.t0, Integer.valueOf(i), new g14(this, currentTimeMillis, (byte) 1));
     }
 
-    @Override // jic
-    public final void a(Object obj, Object obj2) {
-        lfc lfcVar;
-        String str;
-        byte b = this.a;
-        byte b2 = 3;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                nab nabVar = (nab) obj3;
-                CharSequence charSequence = (CharSequence) obj;
-                nabVar.m1.setText(charSequence);
-                TLRPC.TL_stickers_renameStickerSet tL_stickers_renameStickerSet = new TLRPC.TL_stickers_renameStickerSet();
-                tL_stickers_renameStickerSet.stickerset = iw6.b0(nabVar.I1.set);
-                tL_stickers_renameStickerSet.title = charSequence.toString();
-                ConnectionsManager.getInstance(ygc.t0).sendRequest(tL_stickers_renameStickerSet, new wh1((qic) obj2, b2));
+    public static void G1(View view, RectF rectF) {
+        float left = (view.getLeft() + view.getRight()) / 2.0f;
+        float top = (view.getTop() + view.getBottom()) / 2.0f;
+        float f = 1.0f;
+        float width = (view.getWidth() / 2.0f) - pl.M(1.0f);
+        if (view instanceof w9b) {
+            w9b w9bVar = (w9b) view;
+            f = tg4.A(1.0f, w9bVar.F, 0.15f, 0.85f) * w9bVar.E;
+        }
+        float f2 = width * f;
+        rectF.set(left - f2, top - f2, left + f2, top + f2);
+    }
+
+    private int getScrollToStartWidth() {
+        if (getChildCount() <= 0) {
+            return 0;
+        }
+        View childAt = getChildAt(0);
+        if (!(childAt instanceof w9b)) {
+            return -childAt.getLeft();
+        }
+        return Math.max(0, getHeight() * (RecyclerView.S(childAt) - 1)) + this.n3 + (-childAt.getLeft());
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void setCategoriesShownT(float f) {
+        this.w3 = f;
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            if (childAt instanceof w9b) {
+                float s = pl.s(f, (getChildCount() - 1) - RecyclerView.S(childAt), getChildCount() - 1, 3.0f);
+                if (s > 0.0f && childAt.getAlpha() <= 0.0f) {
+                    ((w9b) childAt).j();
+                }
+                childAt.setAlpha(s);
+                childAt.setScaleX(s);
+                childAt.setScaleY(s);
+            }
+        }
+        invalidate();
+    }
+
+    public boolean H1() {
+        return rc6.e(8200);
+    }
+
+    public final void I1(TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups, long j) {
+        x9b[] x9bVarArr;
+        this.g3 = new x9b[tL_messages_emojiGroups.groups.size()];
+        int i = 0;
+        while (true) {
+            int size = tL_messages_emojiGroups.groups.size();
+            x9bVarArr = this.g3;
+            if (i >= size) {
                 break;
-            case 1:
-                meb mebVar = (meb) obj3;
-                ArrayList arrayList = (ArrayList) obj;
-                if (mebVar.Y1 || mebVar.X1 != null) {
-                    TLRPC.WebPage webPage = mebVar.X1;
-                    geb gebVar = new geb(mebVar, (byte) 0);
-                    int i = keb.b;
-                    cec L = cec.L(keb.class);
-                    L.H = webPage;
-                    L.E = gebVar;
-                    arrayList.add(L);
-                }
-                arrayList.add(cec.k(mebVar.P1));
-                arrayList.add(cec.C(1, null));
-                cec i2 = cec.i(2, qf6.M0(2131744274, null));
-                i2.M(mebVar.d2);
-                arrayList.add(i2);
-                if (mebVar.d2) {
-                    arrayList.add(cec.k(mebVar.Q1));
-                }
-                arrayList.add(cec.C(3, null));
-                arrayList.add(cec.k(mebVar.R1));
-                break;
-            case 2:
-                ohb ohbVar = (ohb) obj3;
-                Float f = (Float) obj2;
-                long duration = ohbVar.Y0.getDuration() < 100 ? ohbVar.L1.h0 : ohbVar.Y0.getDuration();
-                float floatValue = ((f.floatValue() / 0.96f) * 0.04f) + f.floatValue();
-                wdb wdbVar = ohbVar.L1;
-                float f2 = wdbVar.a0;
-                float f3 = wdbVar.Z;
-                float f4 = (f2 - f3) * floatValue;
-                float f5 = duration;
-                long j = (long) (f4 * f5);
-                dhb dhbVar = ohbVar.Y0;
-                long j2 = (long) ((f3 * f5) + j);
-                ohbVar.N1 = j2;
-                dhbVar.m(j2);
-                sgb sgbVar = ohbVar.w1;
-                if (sgbVar != null) {
-                    sgbVar.setCoverTime(ohbVar.N1);
-                }
-                wdb wdbVar2 = ohbVar.L1;
-                if (wdbVar2 != null && wdbVar2.g) {
-                    wdbVar2.j = true;
+            }
+            TLRPC.EmojiGroup emojiGroup = tL_messages_emojiGroups.groups.get(i);
+            x9b x9bVar = new x9b();
+            x9bVar.c = emojiGroup.icon_emoji_id;
+            if (emojiGroup instanceof TLRPC.TL_emojiGroupPremium) {
+                x9bVar.a = "premium";
+            } else {
+                x9bVar.a = TextUtils.concat((CharSequence[]) emojiGroup.emoticons.toArray(new String[0])).toString();
+            }
+            x9bVar.b = emojiGroup instanceof TLRPC.TL_emojiGroupGreeting;
+            x9bVar.d = emojiGroup.title;
+            x9bVarArr[i] = x9bVar;
+            i++;
+        }
+        this.g3 = K1(x9bVarArr);
+        this.h3.f();
+        setCategoriesShownT(0.0f);
+        P1(this.y3, System.currentTimeMillis() - j > 16);
+    }
+
+    public final /* synthetic */ void J1(ValueAnimator valueAnimator) {
+        setCategoriesShownT(((Float) valueAnimator.getAnimatedValue()).floatValue());
+    }
+
+    public final void L1() {
+        int M = (pl.M(34.0f) * this.u3) + ((-getScrollToStartWidth()) - Math.max(0, this.o3));
+        scrollBy(M, 0);
+        post(new yma((wy3) this, M));
+    }
+
+    public final void M1() {
+        A0(-getScrollToStartWidth(), 0, j63.h);
+    }
+
+    public void N1(int i) {
+        if (this.u3 < 0 && i >= 0) {
+            this.A3.e(true, i);
+        }
+        this.u3 = i;
+        for (int i2 = 0; i2 < getChildCount(); i2++) {
+            View childAt = getChildAt(i2);
+            if (childAt instanceof w9b) {
+                ((w9b) childAt).l(this.u3 == RecyclerView.S(childAt) - 1, true);
+            }
+        }
+        invalidate();
+    }
+
+    public final void O1(x9b x9bVar) {
+        int i;
+        if (this.g3 != null) {
+            i = 0;
+            while (true) {
+                x9b[] x9bVarArr = this.g3;
+                if (i >= x9bVarArr.length) {
                     break;
+                } else if (x9bVarArr[i] == x9bVar) {
+                    break;
+                } else {
+                    i++;
                 }
-                break;
-            case 3:
-                ((xkb) obj3).Z((ArrayList) obj, (lfc) obj2);
-                break;
-            case 4:
-                ((pnb) obj3).D0((ArrayList) obj, (lfc) obj2);
-                break;
-            case 5:
-                onb onbVar = (onb) obj3;
-                ArrayList arrayList2 = (ArrayList) obj;
-                arrayList2.add(cec.k(onbVar.P1));
-                arrayList2.add(cec.k(onbVar.Q1));
-                break;
-            case 6:
-                ((zxb) obj3).b((short[]) obj, ((Integer) obj2).intValue());
-                break;
-            case 7:
-                ((syb) obj3).Z((ArrayList) obj, (lfc) obj2);
-                break;
-            case 8:
-                izb izbVar = (izb) obj3;
-                y25 y25Var = izbVar.F;
-                Bitmap bitmap = (Bitmap) obj2;
-                izbVar.r = (Bitmap) obj;
-                Paint paint = new Paint(1);
-                izbVar.w = paint;
-                Bitmap bitmap2 = izbVar.r;
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                BitmapShader bitmapShader = new BitmapShader(bitmap2, tileMode, tileMode);
-                izbVar.s = bitmapShader;
-                paint.setShader(bitmapShader);
-                ColorMatrix colorMatrix = new ColorMatrix();
-                pl.i(colorMatrix, wtb.I.o() ? 0.05f : 0.25f);
-                pl.h(colorMatrix, wtb.I.o() ? -0.02f : -0.04f);
-                izbVar.w.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-                izbVar.x = new Matrix();
-                y25Var.a(bitmap);
-                sl0.d(y25Var, izbVar.b);
-                izbVar.G.d();
-                break;
-            case 9:
-                p9c p9cVar = (p9c) obj3;
-                String str2 = (String) obj;
-                Boolean bool = (Boolean) obj2;
-                z8c z8cVar = p9cVar.u1;
-                o9c o9cVar = p9cVar.D1;
-                if (str2 == null) {
-                    if (!p9cVar.I) {
-                        if (!p9cVar.K1) {
-                            zzb.x(null, bool.booleanValue() ? 2131743585 : 2131743584, new c41((FrameLayout) p9cVar.b, p9cVar.H0), null);
-                            k9c k9cVar = p9cVar.s1.e;
-                            String str3 = p9cVar.r1;
-                            p9cVar.q1 = str3;
-                            k9cVar.setText(p9c.E0(str3, null, null));
-                            o9cVar.D(z8cVar);
-                            break;
-                        } else {
-                            p9cVar.dismiss();
-                            es7.e().k(es7.S4, 1, qf6.M0(bool.booleanValue() ? 2131743585 : 2131743584, null));
+            }
+            N1(i);
+        }
+        i = -1;
+        N1(i);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r5v1, types: [int] */
+    /* JADX WARN: Type inference failed for: r5v8 */
+    /* JADX WARN: Type inference failed for: r5v9 */
+    public final void P1(boolean z, boolean z2) {
+        this.y3 = z;
+        ?? r5 = z;
+        if (this.g3 == null) {
+            r5 = 0;
+        }
+        if (this.w3 == ((float) r5)) {
+            return;
+        }
+        ValueAnimator valueAnimator = this.x3;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.x3 = null;
+        }
+        if (!z2) {
+            setCategoriesShownT(r5 != 0 ? 1.0f : 0.0f);
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.w3, r5 != 0 ? 1.0f : 0.0f);
+        this.x3 = ofFloat;
+        ofFloat.addUpdateListener(new saa(this, (byte) 18));
+        this.x3.addListener(new x49((Object) this, (byte) 27));
+        this.x3.setInterpolator(j63.h);
+        this.x3.setDuration((this.g3 == null ? 5 : r6.length) * 120);
+        this.x3.start();
+    }
+
+    @Override // td9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            View F = F(motionEvent.getX(), motionEvent.getY());
+            if (!(F instanceof w9b) || F.getAlpha() < 0.5f) {
+                return false;
+            }
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:21:0x008d  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x009c  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00a8  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x011e  */
+    /* JADX WARN: Removed duplicated region for block: B:63:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:64:0x00a2  */
+    /* JADX WARN: Removed duplicated region for block: B:65:0x008f  */
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        float e;
+        Drawable drawable;
+        Drawable drawable2;
+        if (this.l3 != null) {
+            int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+            int i2 = TLObject.FLAG_31;
+            for (int i3 = 0; i3 < getChildCount(); i3++) {
+                View childAt = getChildAt(i3);
+                if (childAt instanceof w9b) {
+                    i = Math.min(i, childAt.getLeft());
+                    i2 = Math.max(i2, childAt.getRight());
+                }
+            }
+            if (i < i2) {
+                int A = (int) tg4.A(1.0f, this.w3, pl.M(32.0f) + getWidth(), i);
+                int A2 = (int) tg4.A(1.0f, this.w3, pl.M(32.0f) + getWidth(), i2);
+                canvas2 = canvas;
+                canvas2.drawRect(A, 0.0f, A2, getHeight(), this.l3);
+                if (A2 < getWidth() && (drawable2 = this.j3) != null) {
+                    drawable2.setAlpha(rt7.d4);
+                    Drawable drawable3 = this.j3;
+                    drawable3.setBounds(A2, 0, drawable3.getIntrinsicWidth() + A2, getHeight());
+                    this.j3.draw(canvas2);
+                }
+                e = this.z3.e(false, this.u3 < 0 ? 1.0f : 0.0f);
+                int i4 = this.u3;
+                um umVar = this.A3;
+                float e2 = i4 < 0 ? umVar.e(false, i4) : umVar.c;
+                if (e > 0.0f) {
+                    float f = e2 + 1.0f;
+                    double d = f;
+                    int max = Math.max(1, (int) Math.floor(d));
+                    int max2 = Math.max(1, (int) Math.ceil(d));
+                    View view = null;
+                    View view2 = null;
+                    for (int i5 = 0; i5 < getChildCount(); i5++) {
+                        View childAt2 = getChildAt(i5);
+                        int S = RecyclerView.S(childAt2);
+                        if (S == max) {
+                            view = childAt2;
+                        }
+                        if (S == max2) {
+                            view2 = childAt2;
+                        }
+                        if (view != null && view2 != null) {
                             break;
                         }
                     }
-                } else {
-                    p9cVar.K1 = false;
-                    p9cVar.v1.setText(p9cVar.H0(str2));
-                    o9cVar.D(z8cVar);
-                    break;
-                }
-                break;
-            case 10:
-                ((nfc) obj3).Z((ArrayList) obj, (lfc) obj2);
-                break;
-            case 11:
-                ywc ywcVar = (ywc) obj3;
-                TL_account.Password password = (TL_account.Password) obj;
-                if (password != null) {
-                    ywcVar.a1 = true;
-                    ywcVar.b1 = password.has_password;
-                    wa waVar = ywcVar.a;
-                    if (waVar != null && (lfcVar = waVar.g3) != null) {
-                        lfcVar.O(true);
-                        break;
+                    Paint paint = this.m3;
+                    int alpha = paint.getAlpha();
+                    paint.setAlpha((int) (alpha * e));
+                    if (view != null && view2 != null) {
+                        float f2 = max == max2 ? 0.5f : (f - max) / (max2 - max);
+                        RectF rectF = this.B3;
+                        G1(view, rectF);
+                        RectF rectF2 = this.C3;
+                        G1(view2, rectF2);
+                        RectF rectF3 = this.D3;
+                        pl.X1(f2, rectF, rectF2, rectF3);
+                        canvas2.drawRoundRect(rectF3, pl.M(15.0f), pl.M(15.0f), paint);
                     }
+                    paint.setAlpha(alpha);
                 }
-                break;
-            case 12:
-                ovc ovcVar = (ovc) obj3;
-                TL_toncenter.onrampSession onrampsession = (TL_toncenter.onrampSession) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (onrampsession != null && !TextUtils.isEmpty(onrampsession.url)) {
-                    ovcVar.a(null);
-                    e S = LaunchActivity.S();
-                    if (S != null) {
-                        l11.u(S.getContext(), onrampsession.url);
-                        break;
+                super.draw(canvas2);
+                drawable = this.j3;
+                if (drawable == null) {
+                    drawable.setAlpha((int) (this.i3.e(false, (canScrollHorizontally(-1) && this.s3) ? 1.0f : 0.0f) * 255.0f * this.w3));
+                    if (this.j3.getAlpha() > 0) {
+                        Drawable drawable4 = this.j3;
+                        drawable4.setBounds(0, 0, drawable4.getIntrinsicWidth(), getHeight());
+                        this.j3.draw(canvas2);
+                        return;
                     }
-                } else {
-                    if (tL_error == null || (str = tL_error.text) == null) {
-                        str = "NO_SESSION";
-                    }
-                    ovcVar.a(str);
-                    break;
+                    return;
                 }
-                break;
-            case 13:
-                WalletEngine2.HttpTransport.lambda$execute$0((org.telegram.ui.Wallet.e) obj3, (TL_toncenter.apiResponse) obj, (TLRPC.TL_error) obj2);
-                break;
-            case 14:
-                ((s0d) obj3).h = false;
-                break;
-            default:
-                ((yn3) obj3).a((TLRPC.TL_messages_botWidgetQueryAnswer) obj, (TLRPC.TL_error) obj2);
-                break;
+                return;
+            }
         }
+        canvas2 = canvas;
+        e = this.z3.e(false, this.u3 < 0 ? 1.0f : 0.0f);
+        int i42 = this.u3;
+        um umVar2 = this.A3;
+        if (i42 < 0) {
+        }
+        if (e > 0.0f) {
+        }
+        super.draw(canvas2);
+        drawable = this.j3;
+        if (drawable == null) {
+        }
+    }
+
+    public int getCategoryIndex() {
+        return this.u3;
+    }
+
+    public x9b getSelectedCategory() {
+        int i;
+        x9b[] x9bVarArr = this.g3;
+        if (x9bVarArr == null || (i = this.u3) < 0 || i >= x9bVarArr.length) {
+            return null;
+        }
+        return x9bVarArr[i];
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void o0(int i) {
+        boolean z;
+        boolean z2;
+        fkc fkcVar;
+        if (getChildCount() > 0) {
+            View childAt = getChildAt(0);
+            if (childAt instanceof w9b) {
+                z = true;
+            } else {
+                z2 = childAt.getRight() <= this.o3;
+                z = false;
+            }
+        } else {
+            z = false;
+            z2 = false;
+        }
+        boolean z3 = this.r3;
+        if (z3 != z2) {
+            this.r3 = z2;
+            fkc fkcVar2 = this.p3;
+            if (fkcVar2 != null) {
+                fkcVar2.a(Integer.valueOf(z2 ? Math.max(0, getScrollToStartWidth() - (this.n3 - this.o3)) : 0));
+            }
+            invalidate();
+        } else if (z3 && (fkcVar = this.p3) != null) {
+            fkcVar.a(Integer.valueOf(Math.max(0, getScrollToStartWidth() - (this.n3 - this.o3))));
+        }
+        if (this.s3 != z) {
+            this.s3 = z;
+            fkc fkcVar3 = this.q3;
+            if (fkcVar3 != null) {
+                fkcVar3.a(Boolean.valueOf(z));
+            }
+            invalidate();
+        }
+    }
+
+    @Override // td9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        P1(this.y3, false);
+    }
+
+    @Override // android.view.View
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        fx8 fx8Var = this.t3;
+        if (fx8Var != null) {
+            fx8Var.requestLayout();
+        }
+    }
+
+    @Override // android.view.View
+    public void setBackgroundColor(int i) {
+        Paint paint = this.l3;
+        if (paint == null) {
+            paint = new Paint(1);
+            this.l3 = paint;
+        }
+        paint.setColor(i);
+        Drawable mutate = getContext().getResources().getDrawable(R.drawable.gradient_right).mutate();
+        this.j3 = mutate;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        mutate.setColorFilter(new PorterDuffColorFilter(i, mode));
+        Drawable mutate2 = getContext().getResources().getDrawable(R.drawable.gradient_left).mutate();
+        this.k3 = mutate2;
+        mutate2.setColorFilter(new PorterDuffColorFilter(i, mode));
+    }
+
+    public void setDontOccupyWidth(int i) {
+        this.o3 = i;
+    }
+
+    public void setOnCategoryClick(fkc fkcVar) {
+        this.v3 = fkcVar;
+    }
+
+    public void setOnScrollFully(fkc fkcVar) {
+        this.q3 = fkcVar;
+    }
+
+    public void setOnScrollIntoOccupiedWidth(fkc fkcVar) {
+        this.p3 = fkcVar;
+    }
+
+    public void setShownButtonsAtStart(float f) {
+        this.f3 = f;
+    }
+
+    @Override // evb
+    public final void updateColors() {
+        try {
+            this.m3.setColor(lvb.v0(lvb.i6, this.o2));
+            invalidate();
+        } catch (Exception e) {
+            ef4.g(e, true);
+        }
+    }
+
+    public x9b[] K1(x9b[] x9bVarArr) {
+        return x9bVarArr;
+    }
+
+    @Override // evb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

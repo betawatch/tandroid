@@ -1,22 +1,7 @@
 // default package
 
-import java.lang.ref.WeakReference;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class tcd extends kaf {
-    public final WeakReference a;
-
-    public tcd(ucd ucdVar) {
-        this.a = new WeakReference(ucdVar);
-    }
-
-    @Override // kaf
-    public final void a() {
-        ucd ucdVar = (ucd) this.a.get();
-        if (ucdVar == null) {
-            return;
-        }
-        ucdVar.h();
-    }
+public abstract class tcd {
+    public static final no a = new no("Fpnv.API", new vv5((byte) 1), new lo());
 }

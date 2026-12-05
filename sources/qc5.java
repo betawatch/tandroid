@@ -1,38 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qc5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rc5 b;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-    public /* synthetic */ qc5(rc5 rc5Var, byte b) {
-        this.a = b;
-        this.b = rc5Var;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class qc5 extends n8 {
+    public final /* synthetic */ nd5 p;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qc5(nd5 nd5Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = nd5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        rc5 rc5Var = this.b;
-        switch (b) {
-            case 0:
-                tb tbVar = rc5Var.b;
-                if (tbVar != null) {
-                    tbVar.setVisibility(0);
-                }
-                pl.f3(new qc5(rc5Var, (byte) 2), 16L);
-                break;
-            case 1:
-                tb tbVar2 = rc5Var.b;
-                if (tbVar2 != null) {
-                    tbVar2.setVisibility(4);
-                    break;
-                }
-                break;
-            default:
-                rc5Var.b();
-                break;
+    @Override // n8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        nd5 nd5Var = this.p;
+        if (nd5Var.Q4 != this) {
+            return;
         }
+        nd5Var.Q4 = null;
+        AnimatorSet animatorSet = nd5Var.P4;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            nd5Var.P4 = null;
+        }
+        nd5Var.N1.X = true;
+        nd5Var.P4 = new AnimatorSet();
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(ObjectAnimator.ofInt(nd5Var.H4, go.b, 0));
+        nd5Var.P4.playTogether(arrayList);
+        nd5Var.P4.setDuration(220L);
+        nd5Var.P4.addListener(new sw4(this, (byte) 2));
+        nd5Var.P4.start();
     }
 }

@@ -1,107 +1,54 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import org.telegram.ui.Dictation.DictationLid;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class tc6 {
-    public final int a;
-    public int c;
-    public so3 d;
-    public long e;
-    public long f;
-    public int g;
-    public int h;
-    public boolean i;
-    public String k;
-    public int l;
-    public String m;
-    public int n;
-    public int o;
-    public int r;
-    public int s;
-    public int t;
-    public boolean u;
-    public boolean v;
-    public int w;
-    public final /* synthetic */ uc6 x;
-    public final byte[] b = new byte[pd1.AUDIO_CONTENT_SAMPLING_RATE];
-    public String j = "";
-    public final ByteArrayOutputStream p = new ByteArrayOutputStream();
-    public final ByteArrayOutputStream q = new ByteArrayOutputStream();
+public final class tc6 extends ka {
+    public final String c;
+    public final int d;
+    public final int e;
+    public final boolean f;
 
-    public tc6(uc6 uc6Var, int i) {
-        this.x = uc6Var;
-        this.a = i;
+    /* JADX WARN: Multi-variable type inference failed */
+    public tc6(int i, int i2, int i3, int i4, String str) {
+        super(i, false);
+        this.c = str;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
     }
 
-    public final void a() {
-        ByteArrayOutputStream byteArrayOutputStream = this.p;
-        if (this.s < 0 || this.u || this.d == null || DictationLid.c == 0) {
-            return;
-        }
-        int size = byteArrayOutputStream.size();
-        if (size - this.t >= 16000) {
-            this.t = size;
-            this.u = true;
-            int i = this.r;
-            DictationLid.i(DictationLid.j[this.s], new eh((Object) this, i, (byte) 12), null, byteArrayOutputStream.toByteArray());
-        }
+    public static tc6 b(int i, String str) {
+        return new tc6(4, 0, i, 0, str);
     }
 
-    public final void b() {
-        tc6 tc6Var;
-        if (this.j.isEmpty()) {
-            tc6Var = this;
-        } else {
-            tc6Var = this;
-            pl.e3(new i71((Object) tc6Var, this.f, (Object) this.j, true, (byte) 2));
-            tc6Var.j = "";
-        }
-        uc6 uc6Var = tc6Var.x;
-        long j = uc6Var.f;
-        uc6Var.f = 1 + j;
-        tc6Var.f = j;
-        tc6Var.q.reset();
+    public static tc6 c(int i, int i2, String str) {
+        return new tc6(3, i, i2, 0, str);
     }
 
-    public final void c(int i, int i2, byte[] bArr) {
-        ByteArrayOutputStream byteArrayOutputStream = this.q;
-        ByteArrayOutputStream byteArrayOutputStream2 = this.p;
-        if (this.s < 0 || DictationLid.c == 0) {
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (byteArrayOutputStream2.size() <= 1920000) {
-            byteArrayOutputStream2.write(bArr, i, i2);
-            byteArrayOutputStream.write(bArr, i, i2);
-        } else {
-            this.s = -1;
-            byteArrayOutputStream2.reset();
-            byteArrayOutputStream.reset();
+        if (!(obj instanceof tc6)) {
+            return false;
         }
-    }
-
-    public final void d(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = this.b;
-        if (i2 >= 16000) {
-            System.arraycopy(bArr, (i + i2) - pd1.AUDIO_CONTENT_SAMPLING_RATE, bArr2, 0, pd1.AUDIO_CONTENT_SAMPLING_RATE);
-            this.c = pd1.AUDIO_CONTENT_SAMPLING_RATE;
-        } else {
-            int min = Math.min(this.c, 16000 - i2);
-            System.arraycopy(bArr2, this.c - min, bArr2, 0, min);
-            System.arraycopy(bArr, i, bArr2, min, i2);
-            this.c = min + i2;
+        tc6 tc6Var = (tc6) obj;
+        int i = tc6Var.a;
+        int i2 = this.a;
+        if (i != i2) {
+            return false;
         }
-    }
-
-    public final void e() {
-        this.r++;
-        this.p.reset();
-        this.q.reset();
-        this.s = this.x.c ? 0 : -1;
-        this.t = 0;
-        this.o = 0;
-        this.v = false;
+        if (i2 == 3 && tc6Var.d != this.d) {
+            return false;
+        }
+        if (i2 == 5 && tc6Var.f != this.f) {
+            return false;
+        }
+        if ((i2 == 3 || i2 == 4) && tc6Var.e != this.e) {
+            return false;
+        }
+        return !(i2 == 0 || i2 == 2 || i2 == 3 || i2 == 4 || i2 == 5) || TextUtils.equals(tc6Var.c, this.c);
     }
 }

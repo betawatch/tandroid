@@ -1,48 +1,55 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Point;
+import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class huc implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ juc b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class huc {
+    public float a;
+    public float b;
 
-    public /* synthetic */ huc(juc jucVar, byte b) {
-        this.a = b;
-        this.b = jucVar;
+    public static float a(RendererCommon.ScalingType scalingType) {
+        int i = guc.a[scalingType.ordinal()];
+        if (i == 1) {
+            return 1.0f;
+        }
+        if (i == 2) {
+            return 0.0f;
+        }
+        if (i == 3) {
+            return 0.5625f;
+        }
+        ab8.i();
+        return 0.0f;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        byte b2 = 2;
-        juc jucVar = this.b;
-        switch (b) {
-            case 0:
-                jucVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                jucVar.k.invalidate();
-                if (jucVar.n > 1.0f && jucVar.r == null) {
-                    ValueAnimator ofInt = ValueAnimator.ofInt(pl.M(12.0f), 0);
-                    jucVar.r = ofInt;
-                    ofInt.addUpdateListener(new huc(jucVar, b2));
-                    jucVar.r.setDuration(350 - valueAnimator.getCurrentPlayTime());
-                    jucVar.r.start();
-                    break;
-                }
-                break;
-            case 1:
-                jucVar.m = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                jucVar.k.invalidate();
-                break;
-            default:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                if (jucVar.i <= jucVar.o / 2) {
-                    intValue = -intValue;
-                }
-                jucVar.p = intValue;
-                jucVar.k.invalidate();
-                break;
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x0050, code lost:
+    
+        if ((r11 > 1.0f) == (r12 > 1.0f)) goto L31;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Point b(boolean z, int i, int i2, int i3, int i4) {
+        int defaultSize = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i);
+        int defaultSize2 = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i2);
+        if (i3 == 0 || i4 == 0 || defaultSize == 0 || defaultSize2 == 0) {
+            return new Point(defaultSize, defaultSize2);
         }
+        float f = i3 / i4;
+        float f2 = defaultSize / defaultSize2;
+        Point displaySize = RendererCommon.getDisplaySize(((f > 1.0f ? 1 : (f == 1.0f ? 0 : -1)) > 0) == ((f2 > 1.0f ? 1 : (f2 == 1.0f ? 0 : -1)) > 0) ? this.a : this.b, f, defaultSize, defaultSize2);
+        if (!z) {
+            if (View.MeasureSpec.getMode(i) == 1073741824) {
+                displaySize.x = defaultSize;
+            }
+            if (View.MeasureSpec.getMode(i2) != 1073741824) {
+            }
+            displaySize.y = defaultSize2;
+        }
+        return displaySize;
     }
 }

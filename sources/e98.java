@@ -1,75 +1,204 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import java.util.Calendar;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class e98 extends ReplacementSpan {
-    public final /* synthetic */ byte a;
-    public int b;
-    public final Object c;
+public final class e98 implements TextWatcher {
+    public int a = -1;
+    public boolean b;
+    public int c;
+    public final /* synthetic */ p d;
 
-    public e98(int i) {
-        this.a = (byte) 1;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.b = i;
-        paint.setColor(wtb.p1(0.3f, wtb.w0(null, wtb.ee, false)));
+    public e98(p pVar) {
+        this.d = pVar;
     }
 
-    public final void a(int i) {
-        b98 b98Var = (b98) this.c;
-        if (b98Var != null) {
-            b98Var.a = i / 2.0f;
-            b98Var.d();
-            this.b = i;
+    /* JADX WARN: Removed duplicated region for block: B:47:0x0155  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x0161  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x016f  */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x018a  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x0175  */
+    @Override // android.text.TextWatcher
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void afterTextChanged(Editable editable) {
+        int i;
+        int i2;
+        int i3;
+        d03 d03Var;
+        p pVar = this.d;
+        if (pVar.p0) {
+            return;
         }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                b98 b98Var = (b98) obj;
-                if (b98Var != null) {
-                    int i6 = (i3 + i5) / 2;
-                    int i7 = this.b;
-                    b98Var.setBounds((int) (pl.M(3.0f) + f), i6 - this.b, (int) (f + pl.M(5.0f) + i7), i6 + i7);
-                    b98Var.draw(canvas);
-                    break;
+        boolean z = true;
+        EditTextBoldCursor editTextBoldCursor = pVar.f[1];
+        int selectionStart = editTextBoldCursor.getSelectionStart();
+        String obj = editTextBoldCursor.getText().toString();
+        if (this.a == 3) {
+            obj = obj.substring(0, this.c).concat(obj.substring(this.c + 1));
+            selectionStart--;
+        }
+        StringBuilder sb = new StringBuilder(obj.length());
+        int i4 = 0;
+        while (i4 < obj.length()) {
+            int i5 = i4 + 1;
+            String substring = obj.substring(i4, i5);
+            if ("0123456789".contains(substring)) {
+                sb.append(substring);
+            }
+            i4 = i5;
+        }
+        pVar.p0 = true;
+        jwb.X(pVar.f[1], lvb.G6, pVar.Z0);
+        if (sb.length() > 4) {
+            sb.setLength(4);
+        }
+        if (sb.length() < 2) {
+            this.b = false;
+        }
+        if (!this.b) {
+            if (sb.length() == 1) {
+                int intValue = Utilities.z(sb.toString()).intValue();
+                if (intValue != 1 && intValue != 0) {
+                    sb.insert(0, "0");
+                    selectionStart++;
                 }
-                break;
-            default:
-                float M = ((i3 + i5) / 2.0f) + pl.M(1.33f);
-                float M2 = pl.M(6.66f);
-                RectF rectF = pl.P;
-                float f2 = M2 / 2.0f;
-                rectF.set(f, M - f2, this.b + f, M + f2);
-                Paint paint2 = (Paint) obj;
-                paint2.setColor(wtb.p1(0.3f, wtb.w0(null, wtb.ee, false)));
-                canvas.drawRoundRect(rectF, f2, f2, paint2);
-                break;
+            } else if (sb.length() == 2) {
+                int intValue2 = Utilities.z(sb.toString()).intValue();
+                if (intValue2 > 12 || intValue2 == 0) {
+                    jwb.X(pVar.f[1], lvb.p7, pVar.Z0);
+                } else {
+                    z = false;
+                }
+                selectionStart++;
+                if (!z) {
+                }
+                if (sb.length() == 2) {
+                }
+                selectionStart++;
+                editTextBoldCursor.setText(sb);
+                if (selectionStart >= 0) {
+                }
+                pVar.p0 = false;
+            }
+            z = false;
+            if (!z) {
+            }
+            if (sb.length() == 2) {
+            }
+            selectionStart++;
+            editTextBoldCursor.setText(sb);
+            if (selectionStart >= 0) {
+            }
+            pVar.p0 = false;
         }
+        int i6 = sb.length() > 2 ? 2 : 1;
+        String[] strArr = new String[i6];
+        strArr[0] = sb.substring(0, 2);
+        if (i6 == 2) {
+            strArr[1] = sb.substring(2);
+        }
+        if (sb.length() == 4 && i6 == 2) {
+            int intValue3 = Utilities.z(strArr[0]).intValue();
+            int intValue4 = Utilities.z(strArr[1]).intValue() + 2000;
+            Calendar calendar = Calendar.getInstance();
+            i = ((e) pVar).currentAccount;
+            if (nic.h(i).d().startsWith("7") || ((d03Var = pVar.B0) != null && d03Var.c.equals("7"))) {
+                i2 = 2022;
+                i3 = 1;
+            } else {
+                i2 = calendar.get(1);
+                i3 = calendar.get(2) + 1;
+            }
+            if (intValue4 < i2 || (intValue4 == i2 && intValue3 < i3)) {
+                jwb.X(pVar.f[1], lvb.p7, pVar.Z0);
+                if (!z) {
+                }
+                if (sb.length() == 2) {
+                }
+                selectionStart++;
+                editTextBoldCursor.setText(sb);
+                if (selectionStart >= 0) {
+                }
+                pVar.p0 = false;
+            }
+            z = false;
+            if (!z) {
+            }
+            if (sb.length() == 2) {
+            }
+            selectionStart++;
+            editTextBoldCursor.setText(sb);
+            if (selectionStart >= 0) {
+            }
+            pVar.p0 = false;
+        }
+        int intValue5 = Utilities.z(strArr[0]).intValue();
+        if (intValue5 > 12 || intValue5 == 0) {
+            jwb.X(pVar.f[1], lvb.p7, pVar.Z0);
+            if (!z && sb.length() == 4) {
+                pVar.f[pVar.j0 ? (char) 2 : (char) 3].requestFocus();
+            }
+            if (sb.length() == 2) {
+                if (sb.length() > 2 && sb.charAt(2) != '/') {
+                    sb.insert(2, '/');
+                }
+                editTextBoldCursor.setText(sb);
+                if (selectionStart >= 0) {
+                    editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
+                }
+                pVar.p0 = false;
+            }
+            sb.append('/');
+            selectionStart++;
+            editTextBoldCursor.setText(sb);
+            if (selectionStart >= 0) {
+            }
+            pVar.p0 = false;
+        }
+        z = false;
+        if (!z) {
+            pVar.f[pVar.j0 ? (char) 2 : (char) 3].requestFocus();
+        }
+        if (sb.length() == 2) {
+        }
+        selectionStart++;
+        editTextBoldCursor.setText(sb);
+        if (selectionStart >= 0) {
+        }
+        pVar.p0 = false;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                return pl.M(3.0f) + pl.M(3.0f) + this.b;
-            default:
-                return this.b;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        if (i2 == 0 && i3 == 1) {
+            this.b = TextUtils.indexOf((CharSequence) this.d.f[1].getText(), '/') != -1;
+            this.a = 1;
+            return;
         }
+        if (i2 != 1 || i3 != 0) {
+            this.a = -1;
+            return;
+        }
+        if (charSequence.charAt(i) != '/' || i <= 0) {
+            this.a = 2;
+            return;
+        }
+        this.b = false;
+        this.a = 3;
+        this.c = i - 1;
     }
 
-    public e98(boolean z, int i, int i2) {
-        this.a = (byte) 0;
-        this.b = pl.M(21.0f);
-        this.c = z ? b98.c(i, i2) : b98.a(i, i2);
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,35 +1,32 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class a55 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
-    public final /* synthetic */ TwoStepVerificationActivity c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class a55 extends c4 {
+    public static final Parcelable.Creator<a55> CREATOR = new shd((byte) 16);
+    public final boolean a;
 
-    public /* synthetic */ a55(e eVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = eVar;
-        this.c = twoStepVerificationActivity;
+    public a55(boolean z) {
+        this.a = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(twoStepVerificationActivity);
-                break;
-            default:
-                zg0 zg0Var = new zg0();
-                zg0Var.a = true;
-                eVar.showAsSheet(twoStepVerificationActivity, zg0Var);
-                break;
-        }
+    public final boolean equals(Object obj) {
+        return (obj instanceof a55) && this.a == ((a55) obj).a;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        q6f.s(parcel, r);
     }
 }

@@ -1,37 +1,16 @@
 // default package
 
-import android.content.Context;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lx7 implements qic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ stb d;
-    public final /* synthetic */ kx7 e;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class lx7 {
+    public final byte a;
+    public final ByteBuffer b;
 
-    public /* synthetic */ lx7(Context context, int i, stb stbVar, kx7 kx7Var, byte b) {
-        this.a = b;
-        this.b = context;
-        this.c = i;
-        this.d = stbVar;
-        this.e = kx7Var;
-    }
-
-    @Override // qic
-    public final void a(Object obj) {
-        byte b = this.a;
-        kx7 kx7Var = this.e;
-        switch (b) {
-            case 0:
-                c41 j = kx7Var.j();
-                gy7.u(this.b, this.c, this.d, j, (String) obj, null);
-                break;
-            default:
-                c41 j2 = kx7Var.j();
-                gy7.u(this.b, this.c, this.d, j2, (String) obj, null);
-                break;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public lx7(int i, ByteBuffer byteBuffer) {
+        this.a = i;
+        this.b = byteBuffer;
     }
 }

@@ -1,26 +1,15 @@
 // default package
 
-import android.content.Intent;
-import android.os.Bundle;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ihd implements Continuation, w8c, gqf {
-    public static final /* synthetic */ ihd a = new ihd();
-
-    @Override // w8c
-    public final Object apply(Object obj) {
-        return ((a0f) obj).a();
+public final class ihd implements ko {
+    public final boolean equals(Object obj) {
+        return obj instanceof ihd;
     }
 
-    @Override // com.google.android.gms.tasks.Continuation
-    public final /* synthetic */ Object then(Task task) {
-        Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
-        if (intent != null) {
-            return new ml2(intent);
-        }
-        return null;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{ihd.class});
     }
 }

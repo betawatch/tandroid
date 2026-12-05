@@ -1,20 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class fid {
-    public final Object a;
-    public final Object b;
-    public final Object c;
+import android.content.Context;
+import android.os.Build;
+import android.os.UserManager;
 
-    public fid(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+/* loaded from: classes.dex */
+public abstract class fid {
+    public static volatile UserManager a;
+    public static volatile boolean b;
+
+    static {
+        b = !(Build.VERSION.SDK_INT >= 24);
     }
 
-    public final IllegalArgumentException a() {
-        Object obj = this.a;
-        return new IllegalArgumentException(x07.o(String.valueOf(obj), "=", String.valueOf(this.c), zzb.l("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
+    public static boolean a(Context context) {
+        if (Build.VERSION.SDK_INT < 24) {
+            return false;
+        }
+        boolean z = b;
+        if (!z) {
+            UserManager userManager = a;
+            if (userManager == null) {
+                synchronized (fid.class) {
+                    userManager = a;
+                    if (userManager == null) {
+                        UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
+                        a = userManager2;
+                        if (userManager2 == null) {
+                            b = true;
+                            z = true;
+                        } else {
+                            userManager = userManager2;
+                        }
+                    }
+                }
+            }
+            z = userManager.isUserUnlocked();
+            b = z;
+            if (z) {
+                a = null;
+            }
+        }
+        return !z;
     }
 }

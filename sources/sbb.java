@@ -1,106 +1,59 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.tl.TL_stories;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class sbb extends qbb {
-    public final ArrayList C;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class sbb extends sy5 {
+    public int f;
+    public final /* synthetic */ zbb g;
 
-    public sbb(int i, ArrayList arrayList) {
-        super(i, 0L, 3, -1, null);
-        this.C = new ArrayList();
-        F(arrayList);
+    public sbb(zbb zbbVar) {
+        this.g = zbbVar;
+        this.e = (byte) 15;
+        this.f = -1;
     }
 
-    public final void F(ArrayList arrayList) {
-        int i;
-        ArrayList arrayList2 = this.i;
-        arrayList2.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            int size = arrayList.size();
-            i = this.c;
-            if (i2 >= size) {
-                break;
+    @Override // qy5
+    public final boolean o(RecyclerView recyclerView, ue9 ue9Var, ue9 ue9Var2) {
+        int i = ue9Var.f;
+        if (i == 3 || i != ue9Var2.f) {
+            return false;
+        }
+        zbb zbbVar = this.g;
+        if (zbbVar.I1 == null) {
+            return false;
+        }
+        int b = ue9Var.b();
+        int b2 = ue9Var2.b();
+        zbbVar.I1.documents.add(b2, zbbVar.I1.documents.remove(b));
+        zbbVar.j1.j(b, b2);
+        this.f = b2;
+        return true;
+    }
+
+    @Override // qy5
+    public final void q(ue9 ue9Var, int i) {
+        zbb zbbVar = this.g;
+        if (i != 0 || zbbVar.l1 == null || this.f <= 0) {
+            if (i == 2) {
+                zbbVar.l1 = ((eab) ue9Var.a).getSticker();
             }
-            TL_stories.StoryItem storyItem = (TL_stories.StoryItem) arrayList.get(i2);
-            if (storyItem != null) {
-                storyItem.messageId = arrayList2.size();
-                u87 u87Var = new u87(i, storyItem);
-                u87Var.r0(false);
-                ArrayList arrayList3 = new ArrayList();
-                arrayList3.add(Integer.valueOf(arrayList2.size()));
-                this.C.add(arrayList3);
-                arrayList2.add(u87Var);
-                i3++;
-            }
-            i2++;
-        }
-        if (i3 > 0) {
-            es7.f(i).k(es7.A5, this);
+        } else {
+            TLRPC.TL_stickers_changeStickerPosition tL_stickers_changeStickerPosition = new TLRPC.TL_stickers_changeStickerPosition();
+            tL_stickers_changeStickerPosition.position = this.f;
+            tL_stickers_changeStickerPosition.sticker = sw6.c0(zbbVar.l1, "").document;
+            this.f = -1;
+            zbbVar.l1 = null;
         }
     }
 
-    @Override // qbb
-    public final u87 f(int i) {
-        if (i < 0) {
-            return null;
-        }
-        ArrayList arrayList = this.i;
-        if (i < arrayList.size()) {
-            return (u87) arrayList.get(i);
-        }
-        return null;
+    @Override // qy5
+    public final void r(ue9 ue9Var) {
     }
 
-    @Override // qbb
-    public final int g() {
-        return this.i.size();
-    }
-
-    @Override // qbb
-    public final ArrayList h() {
-        return new ArrayList(this.C);
-    }
-
-    @Override // qbb
-    public final int i() {
-        return this.i.size();
-    }
-
-    @Override // qbb
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // qbb
-    public final boolean l() {
-        return false;
-    }
-
-    @Override // qbb
-    public final boolean q(int i, List list, boolean z) {
-        return false;
-    }
-
-    @Override // qbb
-    public final boolean r(int i) {
-        return false;
-    }
-
-    @Override // qbb
-    public final void j() {
-    }
-
-    @Override // qbb
-    public final void s() {
-    }
-
-    @Override // qbb
-    public final void x() {
+    @Override // qy5
+    public final void p(RecyclerView recyclerView, ue9 ue9Var, ue9 ue9Var2, int i, int i2, int i3) {
     }
 }

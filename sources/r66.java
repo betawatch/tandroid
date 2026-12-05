@@ -1,32 +1,35 @@
 // default package
 
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import j$.util.DesugarCollections;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class r66 extends FrameLayout {
-    public TextView a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class r66 implements m39 {
+    public volatile Set a;
+    public volatile Set b;
 
-    public void setCellHeight(int i) {
-        setLayoutParams(new ViewGroup.LayoutParams(pl.M(54.0f), i));
+    public final synchronized void a() {
+        Iterator it = this.a.iterator();
+        while (it.hasNext()) {
+            this.b.add(((m39) it.next()).get());
+        }
+        this.a = null;
     }
 
-    public void setLetter(String str) {
-        this.a.setText(str.toUpperCase());
-    }
-
-    public void setLetterProgress(float f) {
-        TextView textView = this.a;
-        textView.setAlpha(f);
-        float f2 = (0.4f * f) + 0.6f;
-        textView.setScaleX(f2);
-        textView.setScaleY(f2);
-        textView.setTranslationX((1.0f - f) * (-pl.M(10.0f)));
-    }
-
-    public void setLetterTextSize(float f) {
-        this.a.setTextSize(1, f);
+    @Override // m39
+    public final Object get() {
+        if (this.b == null) {
+            synchronized (this) {
+                if (this.b == null) {
+                    this.b = Collections.newSetFromMap(new ConcurrentHashMap());
+                    a();
+                }
+            }
+        }
+        return DesugarCollections.unmodifiableSet(this.b);
     }
 }

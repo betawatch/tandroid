@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class zn extends ir2 implements Animatable {
     public final Context d;
@@ -158,15 +158,15 @@ public final class zn extends ir2 implements Animatable {
                 String name = xmlPullParser.getName();
                 XmlResourceParser xmlResourceParser = null;
                 if ("animated-vector".equals(name)) {
-                    TypedArray d = k8f.d(resources, theme, attributeSet, pe0.f);
+                    TypedArray d = gaf.d(resources, theme, attributeSet, pe0.f);
                     int resourceId = d.getResourceId(0, 0);
                     if (resourceId != 0) {
-                        sjc c = sjc.c(resources, resourceId, theme);
+                        hlc c = hlc.c(resources, resourceId, theme);
                         c.h = false;
                         c.setCallback(this.e);
-                        sjc sjcVar = xnVar.a;
-                        if (sjcVar != null) {
-                            sjcVar.setCallback(null);
+                        hlc hlcVar = xnVar.a;
+                        if (hlcVar != null) {
+                            hlcVar.setCallback(null);
                         }
                         xnVar.a = c;
                     }
@@ -179,7 +179,7 @@ public final class zn extends ir2 implements Animatable {
                         Context context = this.d;
                         if (context == null) {
                             obtainAttributes.recycle();
-                            knb.g("Context can't be null when inflating animators");
+                            xob.c("Context can't be null when inflating animators");
                             return;
                         }
                         if (Build.VERSION.SDK_INT >= 24) {
@@ -194,7 +194,7 @@ public final class zn extends ir2 implements Animatable {
                                     th = th;
                                 }
                                 try {
-                                    a = lxd.a(context, resources2, theme2, animation, Xml.asAttributeSet(animation), null, 0);
+                                    a = bzd.a(context, resources2, theme2, animation, Xml.asAttributeSet(animation), null, 0);
                                     animation.close();
                                 } catch (IOException e) {
                                     e = e;

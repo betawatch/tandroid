@@ -1,21 +1,9 @@
 // default package
 
-import android.os.Looper;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public interface rt3 {
-    public static final lpf u = new lpf(18);
-
-    void a();
-
-    lt3 c(ot3 ot3Var, er4 er4Var);
-
-    qt3 f(ot3 ot3Var, er4 er4Var);
+    public static final cc3 t = new cc3((byte) 26);
 
     void release();
-
-    void s(Looper looper, ol8 ol8Var);
-
-    int x(er4 er4Var);
 }

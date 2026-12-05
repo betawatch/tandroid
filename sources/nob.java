@@ -1,41 +1,26 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public class nob {
-    public int a;
-    public int b;
-    public int c;
-
-    public nob() {
-        c();
-    }
-
-    public int a(wob wobVar, pob pobVar, iob iobVar, int i, boolean z) {
-        return this.a - iobVar.a(pobVar, i);
-    }
-
-    public void b(int i, int i2) {
-        this.a = Math.max(this.a, i);
-        this.b = Math.max(this.b, i2);
-    }
-
-    public void c() {
-        this.a = TLObject.FLAG_31;
-        this.b = TLObject.FLAG_31;
-        this.c = 2;
-    }
-
-    public int d(boolean z) {
-        if (!z) {
-            int i = this.c;
-            iob iobVar = wob.U;
-            if ((i & 2) != 0) {
-                return 100000;
-            }
+public abstract class nob {
+    public static TL_keyboard.ButtonTypeProto a(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
+        if (keyboardButtonProto == null) {
+            return null;
         }
-        return this.a + this.b;
+        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
+        if (cls.isInstance(type)) {
+            return (TL_keyboard.ButtonTypeProto) cls.cast(type);
+        }
+        return null;
+    }
+
+    public static boolean b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+        return c(keyboardButtonProto, TL_keyboard.TL_inlineButtonTypeWebView.class) || c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
+    }
+
+    public static boolean c(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
+        return a(keyboardButtonProto, cls) != null;
     }
 }

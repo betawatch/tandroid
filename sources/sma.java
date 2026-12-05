@@ -1,22 +1,32 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class sma implements View.OnLayoutChangeListener {
-    public final /* synthetic */ uoa a;
+public final /* synthetic */ class sma implements fkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bqa b;
 
-    public sma(uoa uoaVar) {
-        this.a = uoaVar;
+    public /* synthetic */ sma(bqa bqaVar, byte b) {
+        this.a = b;
+        this.b = bqaVar;
     }
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        r7 r7Var = this.a.q0;
-        if (r7Var == null) {
-            return;
+    @Override // fkc
+    public final void a(Object obj) {
+        r3a r3aVar;
+        byte b = this.a;
+        bqa bqaVar = this.b;
+        gdb gdbVar = (gdb) obj;
+        switch (b) {
+            case 0:
+                bqaVar.getClass();
+                r3aVar = new r3a(bqaVar, gdbVar, (byte) 20);
+                break;
+            default:
+                int[] iArr = bqa.v2;
+                r3aVar = new r3a(bqaVar, gdbVar, (byte) 20);
+                break;
         }
-        r7Var.setTranslationX(((View) r7Var.getParent()).getMeasuredWidth() - r7Var.getRight());
+        pl.f3(r3aVar, 100L);
     }
 }

@@ -1,31 +1,9 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.View;
+import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class h7f {
-    public static void a(View view, CharSequence charSequence) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            l3c.a(view, charSequence);
-            return;
-        }
-        n3c n3cVar = n3c.w;
-        if (n3cVar != null && n3cVar.a == view) {
-            n3c.b(null);
-        }
-        if (!TextUtils.isEmpty(charSequence)) {
-            new n3c(view, charSequence);
-            return;
-        }
-        n3c n3cVar2 = n3c.x;
-        if (n3cVar2 != null && n3cVar2.a == view) {
-            n3cVar2.a();
-        }
-        view.setOnLongClickListener(null);
-        view.setLongClickable(false);
-        view.setOnHoverListener(null);
-    }
+    public static SharedPreferences a;
 }

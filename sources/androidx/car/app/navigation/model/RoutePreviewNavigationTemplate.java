@@ -7,9 +7,9 @@ import androidx.car.app.model.Header;
 import androidx.car.app.model.ItemList;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class RoutePreviewNavigationTemplate implements iqb {
+public final class RoutePreviewNavigationTemplate implements vrb {
     private final ActionStrip mActionStrip;
     private final Header mHeader;
 
@@ -19,7 +19,7 @@ public final class RoutePreviewNavigationTemplate implements iqb {
     private final ItemList mItemList;
     private final ActionStrip mMapActionStrip;
     private final Action mNavigateAction;
-    private final v28 mPanModeDelegate;
+    private final d48 mPanModeDelegate;
 
     @Deprecated
     private final CarText mTitle;
@@ -77,7 +77,7 @@ public final class RoutePreviewNavigationTemplate implements iqb {
         return this.mNavigateAction;
     }
 
-    public v28 getPanModeDelegate() {
+    public d48 getPanModeDelegate() {
         return this.mPanModeDelegate;
     }
 
@@ -98,7 +98,7 @@ public final class RoutePreviewNavigationTemplate implements iqb {
         return "RoutePreviewNavigationTemplate";
     }
 
-    public RoutePreviewNavigationTemplate(bv9 bv9Var) {
+    public RoutePreviewNavigationTemplate(iw9 iw9Var) {
         throw null;
     }
 }

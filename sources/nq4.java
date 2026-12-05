@@ -1,148 +1,201 @@
 // default package
 
-import android.content.ContentUris;
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.content.pm.ProviderInfo;
-import android.content.pm.Signature;
-import android.content.res.Resources;
-import android.database.Cursor;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Trace;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public abstract class nq4 {
-    public static final lm6 a = new lm6(2);
-    public static final c23 b = new c23((byte) 20);
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class nq4 extends FrameLayout implements evb {
+    public float E;
+    public boolean F;
+    public ValueAnimator G;
+    public sj2 H;
+    public int I;
+    public boolean J;
+    public Paint a;
+    public un b;
+    public un c;
+    public float d;
+    public um e;
+    public View f;
+    public ShapeDrawable h;
+    public float n;
+    public boolean r;
+    public ValueAnimator s;
+    public float w;
+    public ValueAnimator x;
+    public int y;
 
-    public static zq4 a(Context context, List list) {
-        zq4 zq4Var;
-        c8f.a("FontProvider.getFontFamilyResult");
-        try {
-            ArrayList arrayList = new ArrayList();
-            int i = 0;
-            while (true) {
-                if (i >= list.size()) {
-                    zq4Var = new zq4(arrayList);
-                    break;
-                }
-                oq4 oq4Var = (oq4) list.get(i);
-                ProviderInfo b2 = b(context.getPackageManager(), oq4Var, context.getResources());
-                if (b2 == null) {
-                    zq4Var = new zq4();
-                    break;
-                }
-                arrayList.add(c(context, oq4Var, b2.authority));
-                i++;
+    public final void a(boolean z) {
+        if (this.r != z) {
+            ValueAnimator valueAnimator = this.s;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.s = null;
             }
-            return zq4Var;
-        } finally {
-            Trace.endSection();
+            float f = this.n;
+            this.r = z;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f, z ? 1.0f : 0.0f);
+            this.s = ofFloat;
+            ofFloat.addUpdateListener(new lq4(this, (byte) 2));
+            this.s.addListener(new ki4((byte) 2, this, z));
+            this.s.setDuration(320L);
+            this.s.setInterpolator(j63.h);
+            this.s.start();
         }
     }
 
-    public static ProviderInfo b(PackageManager packageManager, oq4 oq4Var, Resources resources) {
-        c23 c23Var = b;
-        lm6 lm6Var = a;
-        c8f.a("FontProvider.getProvider");
-        try {
-            List list = oq4Var.d;
-            String str = oq4Var.a;
-            String str2 = oq4Var.b;
-            if (list == null) {
-                list = vte.b(resources, 0);
+    public final void b(CharSequence charSequence, boolean z) {
+        un unVar = this.b;
+        if (z) {
+            unVar.a();
+        }
+        unVar.t(charSequence, z, true);
+        invalidate();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        return false;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        boolean z;
+        Paint paint = this.a;
+        un unVar = this.c;
+        un unVar2 = this.b;
+        this.f.draw(canvas);
+        if (this.n > 0.0f) {
+            if (this.H == null) {
+                this.H = new sj2(unVar2.a.getColor());
             }
-            mq4 mq4Var = new mq4();
-            mq4Var.a = str;
-            mq4Var.b = str2;
-            mq4Var.c = list;
-            ProviderInfo providerInfo = (ProviderInfo) lm6Var.a(mq4Var);
-            if (providerInfo == null) {
-                providerInfo = packageManager.resolveContentProvider(str, 0);
-                if (providerInfo == null) {
-                    throw new PackageManager.NameNotFoundException("No package found for authority: " + str);
-                }
-                if (!providerInfo.packageName.equals(str2)) {
-                    throw new PackageManager.NameNotFoundException("Found content provider " + str + ", but package was not " + str2);
-                }
-                Signature[] signatureArr = packageManager.getPackageInfo(providerInfo.packageName, 64).signatures;
-                ArrayList arrayList = new ArrayList();
-                for (Signature signature : signatureArr) {
-                    arrayList.add(signature.toByteArray());
-                }
-                Collections.sort(arrayList, c23Var);
-                for (int i = 0; i < list.size(); i++) {
-                    ArrayList arrayList2 = new ArrayList((Collection) list.get(i));
-                    Collections.sort(arrayList2, c23Var);
-                    if (arrayList.size() == arrayList2.size()) {
-                        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                            if (!Arrays.equals((byte[]) arrayList.get(i2), (byte[]) arrayList2.get(i2))) {
-                                break;
-                            }
-                        }
-                        lm6Var.b(mq4Var, providerInfo);
-                    }
-                }
-                Trace.endSection();
-                return null;
+            int M = (int) ((1.0f - this.n) * pl.M(24.0f));
+            this.H.setBounds(0, M, getWidth(), getHeight() + M);
+            this.H.setAlpha((int) (this.n * 255.0f));
+            this.H.draw(canvas);
+            invalidate();
+        }
+        float f = this.n;
+        if (f < 1.0f) {
+            if (f != 0.0f) {
+                canvas.save();
+                canvas.translate(0.0f, (int) (this.n * pl.M(-24.0f)));
+                canvas.scale(1.0f, 1.0f - (this.n * 0.4f));
+                z = true;
+            } else {
+                z = false;
             }
-            return providerInfo;
-        } finally {
-            Trace.endSection();
+            float c = unVar2.c();
+            float e = this.e.e(false, this.d);
+            float c2 = ((unVar.c() + pl.M(15.66f)) * e) + c;
+            Rect rect = pl.Q;
+            rect.set((int) (((getMeasuredWidth() - c2) - getWidth()) / 2.0f), (int) (((getMeasuredHeight() - unVar2.e) / 2.0f) - pl.M(1.0f)), (int) tg4.e(getMeasuredWidth() - c2, getWidth(), 2.0f, c), (int) (((getMeasuredHeight() + unVar2.e) / 2.0f) - pl.M(1.0f)));
+            unVar2.C = (int) (pl.T1(0.5f, 1.0f, this.E) * (1.0f - this.n) * 255.0f);
+            unVar2.setBounds(rect);
+            unVar2.draw(canvas);
+            rect.set((int) (cq1.y(getMeasuredWidth(), c2, 2.0f, c) + pl.M(5.0f)), (int) ((getMeasuredHeight() - pl.M(18.0f)) / 2.0f), (int) (Math.max(pl.M(9.0f), unVar.c()) + cq1.y(getMeasuredWidth(), c2, 2.0f, c) + pl.M(13.0f)), (int) ((pl.M(18.0f) + getMeasuredHeight()) / 2.0f));
+            RectF rectF = pl.P;
+            rectF.set(rect);
+            if (this.w != 1.0f) {
+                canvas.save();
+                float f2 = this.w;
+                canvas.scale(f2, f2, rect.centerX(), rect.centerY());
+            }
+            paint.setAlpha((int) ((1.0f - this.n) * 255.0f * e * e));
+            canvas.drawRoundRect(rectF, pl.M(10.0f), pl.M(10.0f), paint);
+            rect.offset(-pl.M(0.3f), -pl.M(0.4f));
+            unVar.C = (int) tg4.z(1.0f, this.n, 255.0f, e);
+            unVar.setBounds(rect);
+            unVar.draw(canvas);
+            if (this.w != 1.0f) {
+                canvas.restore();
+            }
+            if (z) {
+                canvas.restore();
+            }
         }
     }
 
-    /* JADX WARN: Finally extract failed */
-    public static ar4[] c(Context context, oq4 oq4Var, String str) {
-        c8f.a("FontProvider.query");
-        try {
-            ArrayList arrayList = new ArrayList();
-            Uri build = new Uri.Builder().scheme("content").authority(str).build();
-            Uri build2 = new Uri.Builder().scheme("content").authority(str).appendPath("file").build();
-            lq4 oz3Var = Build.VERSION.SDK_INT < 24 ? new oz3(context, build) : new do4(context, build);
-            Cursor cursor = null;
-            try {
-                String[] strArr = {"_id", "file_id", "font_ttc_index", "font_variation_settings", "font_weight", "font_italic", "result_code"};
-                c8f.a("ContentQueryWrapper.query");
-                try {
-                    cursor = oz3Var.A(build, strArr, new String[]{oq4Var.c});
-                    Trace.endSection();
-                    if (cursor != null && cursor.getCount() > 0) {
-                        int columnIndex = cursor.getColumnIndex("result_code");
-                        ArrayList arrayList2 = new ArrayList();
-                        int columnIndex2 = cursor.getColumnIndex("_id");
-                        int columnIndex3 = cursor.getColumnIndex("file_id");
-                        int columnIndex4 = cursor.getColumnIndex("font_ttc_index");
-                        int columnIndex5 = cursor.getColumnIndex("font_weight");
-                        int columnIndex6 = cursor.getColumnIndex("font_italic");
-                        while (cursor.moveToNext()) {
-                            int i = columnIndex != -1 ? cursor.getInt(columnIndex) : 0;
-                            arrayList2.add(new ar4(columnIndex3 == -1 ? ContentUris.withAppendedId(build, cursor.getLong(columnIndex2)) : ContentUris.withAppendedId(build2, cursor.getLong(columnIndex3)), columnIndex4 != -1 ? cursor.getInt(columnIndex4) : 0, columnIndex5 != -1 ? cursor.getInt(columnIndex5) : 400, columnIndex6 != -1 && cursor.getInt(columnIndex6) == 1, i));
-                        }
-                        arrayList = arrayList2;
-                    }
-                    if (cursor != null) {
-                        cursor.close();
-                    }
-                    oz3Var.close();
-                    return (ar4[]) arrayList.toArray(new ar4[0]);
-                } finally {
-                }
-            } catch (Throwable th) {
-                if (cursor != null) {
-                    cursor.close();
-                }
-                oz3Var.close();
-                throw th;
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Button");
+        StringBuilder sb = new StringBuilder();
+        sb.append((Object) this.b.i);
+        sb.append(this.y > 0 ? ", ".concat(ag6.G(this.y, "Chats", new Object[0])) : "");
+        accessibilityNodeInfo.setContentDescription(sb.toString());
+    }
+
+    @Override // android.view.View
+    public final void setEnabled(boolean z) {
+        if (this.F != z) {
+            ValueAnimator valueAnimator = this.G;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.G = null;
             }
-        } finally {
+            float f = this.E;
+            this.F = z;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f, z ? 1.0f : 0.0f);
+            this.G = ofFloat;
+            ofFloat.addUpdateListener(new lq4(this, (byte) 0));
+            this.G.addListener(new mq4());
+            this.G.start();
         }
+    }
+
+    @Override // evb
+    public final void updateColors() {
+        ShapeDrawable shapeDrawable = this.h;
+        un unVar = this.b;
+        Paint paint = this.a;
+        if (paint == null || unVar == null) {
+            return;
+        }
+        int i = lvb.Fi;
+        int w0 = lvb.w0(null, i, false);
+        if (w0 != this.I || this.J != lvb.I.o()) {
+            this.I = w0;
+            this.J = lvb.I.o();
+            View view = this.f;
+            if (view != null) {
+                view.setBackground(dvb.d(0, dvb.b(w0), 8.0f));
+            }
+            if (shapeDrawable != null) {
+                shapeDrawable.getPaint().setColor(w0);
+                shapeDrawable.invalidateSelf();
+            }
+        }
+        int i2 = lvb.Ji;
+        paint.setColor(lvb.w0(null, i2, false));
+        unVar.u(lvb.w0(null, i2, false));
+        try {
+            un unVar2 = this.c;
+            if (unVar2 != null) {
+                unVar2.u(lvb.w0(null, i, false));
+            }
+        } catch (Exception e) {
+            ef4.g(e, true);
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.b == drawable || this.c == drawable || super.verifyDrawable(drawable);
+    }
+
+    @Override // evb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class b34 implements Runnable {
     public final /* synthetic */ byte a;
@@ -25,23 +25,23 @@ public final /* synthetic */ class b34 implements Runnable {
             case 0:
                 s44 s44Var = ((c34) obj).G;
                 try {
-                    y86 y86Var = new y86(s44Var.Q.getContext(), 0, f);
-                    y86Var.a = i;
-                    s44Var.R.v0(y86Var);
+                    i96 i96Var = new i96(s44Var.Q.getContext(), 0, f);
+                    i96Var.a = i;
+                    s44Var.R.v0(i96Var);
                     break;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ef4.g(e, true);
                     return;
                 }
             default:
-                y6a y6aVar = (y6a) obj;
+                g8a g8aVar = (g8a) obj;
                 try {
-                    y86 y86Var2 = new y86(y6aVar.i0.getContext(), 0, f);
-                    y86Var2.a = i;
-                    y6aVar.s0.v0(y86Var2);
+                    i96 i96Var2 = new i96(g8aVar.i0.getContext(), 0, f);
+                    i96Var2.a = i;
+                    g8aVar.s0.v0(i96Var2);
                     break;
                 } catch (Exception e2) {
-                    ve4.g(e2, true);
+                    ef4.g(e2, true);
                 }
         }
     }

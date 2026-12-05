@@ -1,35 +1,33 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class c3a extends hre {
+    public final /* synthetic */ g3a a;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class c3a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h3a b;
-    public final /* synthetic */ TLRPC.TL_encryptedChatDiscarded c;
-
-    public /* synthetic */ c3a(h3a h3aVar, TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded, byte b) {
-        this.a = b;
-        this.b = h3aVar;
-        this.c = tL_encryptedChatDiscarded;
+    public c3a(g3a g3aVar) {
+        this.a = g3aVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded = this.c;
-        h3a h3aVar = this.b;
-        switch (b) {
-            case 0:
-                h3aVar.getMessagesController().g4(tL_encryptedChatDiscarded, false);
-                h3aVar.getNotificationCenter().k(36, tL_encryptedChatDiscarded);
-                break;
-            default:
-                h3aVar.getMessagesController().g4(tL_encryptedChatDiscarded, false);
-                h3aVar.getMessagesStorage().Y1(tL_encryptedChatDiscarded);
-                h3aVar.getNotificationCenter().k(36, tL_encryptedChatDiscarded);
-                break;
-        }
+    @Override // hre
+    public final boolean a(int i, int i2) {
+        g3a g3aVar = this.a;
+        return ((d3a) g3aVar.n.get(i)).equals(g3aVar.r.get(i2));
+    }
+
+    @Override // hre
+    public final boolean b(int i, int i2) {
+        g3a g3aVar = this.a;
+        return ((d3a) g3aVar.n.get(i)).a.h == ((d3a) g3aVar.r.get(i2)).a.h;
+    }
+
+    @Override // hre
+    public final int c() {
+        return this.a.r.size();
+    }
+
+    @Override // hre
+    public final int d() {
+        return this.a.n.size();
     }
 }

@@ -7,13 +7,13 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class zzig {
     private final List zza;
 
     public zzig(boolean z) {
-        this.zza = zzf(ln2.b("www.recaptcha.net", "www.gstatic.com/recaptcha", "www.gstatic.cn/recaptcha"));
+        this.zza = zzf(kn2.b("www.recaptcha.net", "www.gstatic.com/recaptcha", "www.gstatic.cn/recaptcha"));
     }
 
     public static final boolean zzc(Uri uri) {
@@ -27,7 +27,7 @@ public final class zzig {
         }
         Iterator it = list.iterator();
         while (it.hasNext()) {
-            if (ijb.d(str, (String) it.next())) {
+            if (vkb.d(str, (String) it.next())) {
                 return true;
             }
         }
@@ -40,7 +40,7 @@ public final class zzig {
 
     private static final List zzf(List list) {
         List list2 = list;
-        ArrayList arrayList = new ArrayList(mn2.c(list2, 10));
+        ArrayList arrayList = new ArrayList(ln2.c(list2, 10));
         Iterator it = list2.iterator();
         while (it.hasNext()) {
             arrayList.add("https://" + ((String) it.next()) + "/");

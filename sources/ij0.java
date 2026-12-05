@@ -2,9 +2,9 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ij0 extends sp5 {
+public final class ij0 extends zp5 {
     public final byte[] b;
 
     public ij0(String str, byte[] bArr) {
@@ -24,6 +24,6 @@ public final class ij0 extends sp5 {
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(this.b) + zt2.i(527, 31, this.a);
+        return Arrays.hashCode(this.b) + zt2.j(527, 31, this.a);
     }
 }

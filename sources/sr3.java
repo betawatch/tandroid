@@ -1,23 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class sr3 implements e29 {
+public final class sr3 implements k39 {
     public static final Object c = new Object();
-    public volatile e29 a;
+    public volatile k39 a;
     public volatile Object b;
 
-    public static e29 a(e29 e29Var) {
-        if (e29Var instanceof sr3) {
-            return e29Var;
+    public static k39 a(k39 k39Var) {
+        if (k39Var instanceof sr3) {
+            return k39Var;
         }
         sr3 sr3Var = new sr3();
         sr3Var.b = c;
-        sr3Var.a = e29Var;
+        sr3Var.a = k39Var;
         return sr3Var;
     }
 
-    @Override // e29
+    @Override // l39
     public final Object get() {
         Object obj;
         Object obj2 = this.b;

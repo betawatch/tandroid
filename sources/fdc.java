@@ -1,82 +1,44 @@
 // default package
 
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fdc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pdc b;
+public final class fdc extends t2a {
+    public final /* synthetic */ qdc f;
 
-    public /* synthetic */ fdc(pdc pdcVar, byte b) {
-        this.a = b;
-        this.b = pdcVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fdc(qdc qdcVar, Context context, hvb hvbVar) {
+        super(context, 14.0f, hvbVar);
+        this.f = qdcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        pdc pdcVar = this.b;
-        switch (b) {
-            case 0:
-                break;
-            case 1:
-                EditTextBoldCursor editTextBoldCursor = pdcVar.n;
-                if (editTextBoldCursor != null) {
-                    if (editTextBoldCursor.length() == 0) {
-                        pdcVar.K0(true);
-                        return;
-                    }
-                    pdcVar.g0[2].L(49);
-                    pdcVar.g0[2].P(false, 0.0f);
-                    pdcVar.a.d();
-                    return;
-                }
-                return;
-            case 2:
-                EditTextBoldCursor editTextBoldCursor2 = pdcVar.n;
-                if (editTextBoldCursor2 == null || editTextBoldCursor2.getVisibility() != 0) {
-                    return;
-                }
-                pdcVar.n.requestFocus();
-                pl.G3(pdcVar.n);
-                return;
-            case 3:
-                ej6 ej6Var = pdcVar.x;
-                if (ej6Var == null || ej6Var.getVisibility() != 0) {
-                    return;
-                }
-                pdcVar.x.f[0].requestFocus();
-                return;
-            case 4:
-                if (pdcVar.h0 != null) {
-                    pdcVar.K0(false);
-                    return;
-                }
-                return;
-            case 5:
-                pdcVar.v0();
-                return;
-            case 6:
-                pl.f3(new fdc(pdcVar, (byte) 7), 150L);
-                return;
-            default:
-                fm2[] fm2VarArr = pdcVar.x.f;
-                int length = fm2VarArr.length;
-                while (i < length) {
-                    fm2VarArr[i].B(0.0f);
-                    i++;
-                }
-                return;
+    @Override // t2a
+    public final void a(String str) {
+        gcb gcbVar = this.f.w;
+        fcb fcbVar = gcbVar.T;
+        int i = gcbVar.c;
+        if (gcbVar.O != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(gcbVar.O, true);
+            gcbVar.O = 0;
         }
-        while (true) {
-            fm2[] fm2VarArr2 = pdcVar.x.f;
-            if (i >= fm2VarArr2.length) {
-                return;
-            }
-            fm2VarArr2[i].B(0.0f);
-            i++;
+        if (gcbVar.P != 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(gcbVar.P, true);
+            gcbVar.P = 0;
         }
+        if (TextUtils.isEmpty(str)) {
+            gcbVar.S = null;
+            gcbVar.G.clear();
+            gcbVar.J.clear();
+            gcbVar.F.clear();
+            gcbVar.e.b(false);
+            gcbVar.f();
+        } else {
+            gcbVar.S = str.toLowerCase();
+        }
+        pl.r(fcbVar);
+        pl.f3(fcbVar, 300L);
     }
 }

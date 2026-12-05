@@ -1,13 +1,20 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.a;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ta5 extends View {
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), a.getCurrentActionBarHeight());
+public final class ta5 extends yd3 {
+    public final /* synthetic */ nd5 F;
+
+    public ta5(nd5 nd5Var) {
+        this.F = nd5Var;
+    }
+
+    @Override // yd3
+    public final void P(ue9 ue9Var) {
+        nd5 nd5Var = this.F;
+        nd5Var.F1.invalidate();
+        nd5Var.P3.invalidate();
+        nd5Var.b.invalidate();
+        nd5Var.A1();
     }
 }

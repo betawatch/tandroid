@@ -1,26 +1,25 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class eed extends c4 {
-    public static final Parcelable.Creator<eed> CREATOR = new jcd((byte) 11);
-    public final int a;
-    public final red b;
+public final class eed extends wdd {
+    public final WeakReference c;
 
-    public eed(int i, red redVar) {
-        this.a = i;
-        this.b = redVar;
+    public eed(ged gedVar) {
+        super((byte) 1);
+        this.c = new WeakReference(gedVar);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        v4f.k(parcel, 2, this.b, i);
-        v4f.s(parcel, r);
+    @Override // wdd
+    public final void U(zfd zfdVar) {
+        ged gedVar = (ged) this.c.get();
+        if (gedVar == null) {
+            return;
+        }
+        ced cedVar = new ced(this, gedVar, gedVar, zfdVar);
+        hed hedVar = gedVar.a.e;
+        hedVar.sendMessage(hedVar.obtainMessage(1, cedVar));
     }
 }

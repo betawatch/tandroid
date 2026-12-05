@@ -1,24 +1,237 @@
 // default package
 
-import android.os.Bundle;
+import android.util.Base64;
+import android.util.JsonWriter;
+import java.io.Writer;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class h16 extends c71 {
-    public final /* synthetic */ sl3 f;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class h16 implements hx7, pkc {
+    public final boolean a = true;
+    public final JsonWriter b;
+    public final HashMap c;
+    public final HashMap d;
+    public final y06 e;
+    public final boolean f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h16(Bundle bundle, sl3 sl3Var) {
-        super(bundle);
-        this.f = sl3Var;
+    public h16(Writer writer, HashMap hashMap, HashMap hashMap2, y06 y06Var, boolean z) {
+        this.b = new JsonWriter(writer);
+        this.c = hashMap;
+        this.d = hashMap2;
+        this.e = y06Var;
+        this.f = z;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        super.onTransitionAnimationEnd(z, z2);
-        if (!z || z2) {
+    @Override // hx7
+    public final hx7 a(ud4 ud4Var, Object obj) {
+        i(obj, ud4Var.a);
+        return this;
+    }
+
+    @Override // pkc
+    public final pkc b(String str) {
+        j();
+        this.b.value(str);
+        return this;
+    }
+
+    @Override // pkc
+    public final pkc c(boolean z) {
+        j();
+        this.b.value(z);
+        return this;
+    }
+
+    @Override // hx7
+    public final hx7 d(ud4 ud4Var, boolean z) {
+        String str = ud4Var.a;
+        j();
+        JsonWriter jsonWriter = this.b;
+        jsonWriter.name(str);
+        j();
+        jsonWriter.value(z);
+        return this;
+    }
+
+    @Override // hx7
+    public final hx7 e(ud4 ud4Var, int i) {
+        String str = ud4Var.a;
+        j();
+        JsonWriter jsonWriter = this.b;
+        jsonWriter.name(str);
+        j();
+        jsonWriter.value(i);
+        return this;
+    }
+
+    @Override // hx7
+    public final hx7 f(ud4 ud4Var, double d) {
+        String str = ud4Var.a;
+        j();
+        JsonWriter jsonWriter = this.b;
+        jsonWriter.name(str);
+        j();
+        jsonWriter.value(d);
+        return this;
+    }
+
+    @Override // hx7
+    public final hx7 g(ud4 ud4Var, long j) {
+        String str = ud4Var.a;
+        j();
+        JsonWriter jsonWriter = this.b;
+        jsonWriter.name(str);
+        j();
+        jsonWriter.value(j);
+        return this;
+    }
+
+    public final h16 h(Object obj) {
+        JsonWriter jsonWriter = this.b;
+        if (obj == null) {
+            jsonWriter.nullValue();
+            return this;
+        }
+        if (obj instanceof Number) {
+            jsonWriter.value((Number) obj);
+            return this;
+        }
+        int i = 0;
+        if (!obj.getClass().isArray()) {
+            if (obj instanceof Collection) {
+                jsonWriter.beginArray();
+                Iterator it = ((Collection) obj).iterator();
+                while (it.hasNext()) {
+                    h(it.next());
+                }
+                jsonWriter.endArray();
+                return this;
+            }
+            if (obj instanceof Map) {
+                jsonWriter.beginObject();
+                for (Map.Entry entry : ((Map) obj).entrySet()) {
+                    Object key = entry.getKey();
+                    try {
+                        i(entry.getValue(), (String) key);
+                    } catch (ClassCastException e) {
+                        throw new s54(String.format("Only String keys are currently supported in maps, got %s of type %s instead.", key, key.getClass()), e);
+                    }
+                }
+                jsonWriter.endObject();
+                return this;
+            }
+            gx7 gx7Var = (gx7) this.c.get(obj.getClass());
+            if (gx7Var != null) {
+                jsonWriter.beginObject();
+                gx7Var.a(obj, this);
+                jsonWriter.endObject();
+                return this;
+            }
+            okc okcVar = (okc) this.d.get(obj.getClass());
+            if (okcVar != null) {
+                okcVar.a(obj, this);
+                return this;
+            }
+            if (!(obj instanceof Enum)) {
+                jsonWriter.beginObject();
+                this.e.a(obj, this);
+                throw null;
+            }
+            if (obj instanceof rw7) {
+                int a = ((rw7) obj).a();
+                j();
+                jsonWriter.value(a);
+                return this;
+            }
+            String name = ((Enum) obj).name();
+            j();
+            jsonWriter.value(name);
+            return this;
+        }
+        if (obj instanceof byte[]) {
+            j();
+            jsonWriter.value(Base64.encodeToString((byte[]) obj, 2));
+            return this;
+        }
+        jsonWriter.beginArray();
+        if (obj instanceof int[]) {
+            int length = ((int[]) obj).length;
+            while (i < length) {
+                jsonWriter.value(r7[i]);
+                i++;
+            }
+        } else if (obj instanceof long[]) {
+            long[] jArr = (long[]) obj;
+            int length2 = jArr.length;
+            while (i < length2) {
+                long j = jArr[i];
+                j();
+                jsonWriter.value(j);
+                i++;
+            }
+        } else if (obj instanceof double[]) {
+            double[] dArr = (double[]) obj;
+            int length3 = dArr.length;
+            while (i < length3) {
+                jsonWriter.value(dArr[i]);
+                i++;
+            }
+        } else if (obj instanceof boolean[]) {
+            boolean[] zArr = (boolean[]) obj;
+            int length4 = zArr.length;
+            while (i < length4) {
+                jsonWriter.value(zArr[i]);
+                i++;
+            }
+        } else if (obj instanceof Number[]) {
+            Number[] numberArr = (Number[]) obj;
+            int length5 = numberArr.length;
+            while (i < length5) {
+                h(numberArr[i]);
+                i++;
+            }
+        } else {
+            Object[] objArr = (Object[]) obj;
+            int length6 = objArr.length;
+            while (i < length6) {
+                h(objArr[i]);
+                i++;
+            }
+        }
+        jsonWriter.endArray();
+        return this;
+    }
+
+    public final h16 i(Object obj, String str) {
+        boolean z = this.f;
+        JsonWriter jsonWriter = this.b;
+        if (z) {
+            if (obj == null) {
+                return this;
+            }
+            j();
+            jsonWriter.name(str);
+            h(obj);
+            return this;
+        }
+        j();
+        jsonWriter.name(str);
+        if (obj == null) {
+            jsonWriter.nullValue();
+            return this;
+        }
+        h(obj);
+        return this;
+    }
+
+    public final void j() {
+        if (this.a) {
             return;
         }
-        this.f.removeSelfFromStack();
+        xob.c("Parent context used since this context was created. Cannot use this context anymore.");
     }
 }

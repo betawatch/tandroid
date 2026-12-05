@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ka0 extends w13 {
+public final class ka0 extends v13 {
     public final int a;
     public final String b;
     public final String c;
@@ -19,8 +19,8 @@ public final class ka0 extends w13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof w13) {
-            ka0 ka0Var = (ka0) ((w13) obj);
+        if (obj instanceof v13) {
+            ka0 ka0Var = (ka0) ((v13) obj);
             if (this.a == ka0Var.a && this.b.equals(ka0Var.b) && this.c.equals(ka0Var.c) && this.d == ka0Var.d) {
                 return true;
             }

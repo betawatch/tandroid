@@ -10,9 +10,9 @@ import java.util.concurrent.atomic.AtomicReferenceArray;
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public class y11 implements zf1 {
+public class y11 implements yf1 {
     public static final /* synthetic */ long E;
     public static final /* synthetic */ long F;
     public static final /* synthetic */ AtomicLongFieldUpdater b = AtomicLongFieldUpdater.newUpdater(y11.class, "sendersAndCloseStatus$volatile");
@@ -58,31 +58,31 @@ public class y11 implements zf1 {
     public y11(int i) {
         this.a = i;
         if (i < 0) {
-            cqa.h(en4.n(i, "Invalid channel capacity: ", ", should be >=0"));
+            rla.j(tg4.o(i, "Invalid channel capacity: ", ", should be >=0"));
             throw null;
         }
-        sk1 sk1Var = a21.a;
+        rk1 rk1Var = a21.a;
         this.bufferEnd$volatile = i != 0 ? i != Integer.MAX_VALUE ? i : Long.MAX_VALUE : 0L;
         this.completedExpandBuffersAndPauseFlag$volatile = j();
-        sk1 sk1Var2 = new sk1(0L, null, this, 3);
-        this.sendSegment$volatile = sk1Var2;
-        this.receiveSegment$volatile = sk1Var2;
+        rk1 rk1Var2 = new rk1(0L, null, this, 3);
+        this.sendSegment$volatile = rk1Var2;
+        this.receiveSegment$volatile = rk1Var2;
         if (v()) {
-            sk1Var2 = a21.a;
-            sk1Var2.getClass();
+            rk1Var2 = a21.a;
+            rk1Var2.getClass();
         }
-        this.bufferEndSegment$volatile = sk1Var2;
+        this.bufferEndSegment$volatile = rk1Var2;
         this._closeCause$volatile = a21.s;
     }
 
     public static boolean B(Object obj) {
         if (!(obj instanceof ub1)) {
-            w95.i(obj, "Unexpected waiter: ");
+            ea5.i(obj, "Unexpected waiter: ");
             return false;
         }
         ub1 ub1Var = (ub1) obj;
-        sk1 sk1Var = a21.a;
-        ju5 b2 = ub1Var.b(gfc.a, null);
+        rk1 rk1Var = a21.a;
+        ct8 b2 = ub1Var.b(vgc.a, null);
         if (b2 == null) {
             return false;
         }
@@ -93,12 +93,12 @@ public class y11 implements zf1 {
     public final boolean A(Object obj, Object obj2) {
         if (!(obj instanceof x11)) {
             if (!(obj instanceof ub1)) {
-                w95.i(obj, "Unexpected receiver type: ");
+                ea5.i(obj, "Unexpected receiver type: ");
                 return false;
             }
             ub1 ub1Var = (ub1) obj;
-            sk1 sk1Var = a21.a;
-            ju5 b2 = ub1Var.b(obj2, null);
+            rk1 rk1Var = a21.a;
+            ct8 b2 = ub1Var.b(obj2, null);
             if (b2 == null) {
                 return false;
             }
@@ -111,8 +111,8 @@ public class y11 implements zf1 {
         x11Var.b = null;
         x11Var.a = obj2;
         Boolean bool = Boolean.TRUE;
-        sk1 sk1Var2 = a21.a;
-        ju5 b3 = wb1Var.b(bool, null);
+        rk1 rk1Var2 = a21.a;
+        ct8 b3 = wb1Var.b(bool, null);
         if (b3 == null) {
             return false;
         }
@@ -120,31 +120,31 @@ public class y11 implements zf1 {
         return true;
     }
 
-    public final Object C(sk1 sk1Var, int i, long j, Object obj) {
-        AtomicReferenceArray atomicReferenceArray = sk1Var.h;
-        Object l = sk1Var.l(i);
+    public final Object C(rk1 rk1Var, int i, long j, Object obj) {
+        AtomicReferenceArray atomicReferenceArray = rk1Var.h;
+        Object l = rk1Var.l(i);
         long j2 = F;
         if (l == null) {
             if (j >= (rx.a.getLongVolatile(this, j2) & 1152921504606846975L)) {
                 if (obj == null) {
                     return a21.n;
                 }
-                if (sk1Var.k(i, l, obj)) {
+                if (rk1Var.k(i, l, obj)) {
                     g();
                     return a21.m;
                 }
             }
-        } else if (l == a21.d && sk1Var.k(i, l, a21.i)) {
+        } else if (l == a21.d && rk1Var.k(i, l, a21.i)) {
             g();
             Object obj2 = atomicReferenceArray.get(i << 1);
-            sk1Var.n(i, null);
+            rk1Var.n(i, null);
             return obj2;
         }
         while (true) {
-            Object l2 = sk1Var.l(i);
+            Object l2 = rk1Var.l(i);
             if (l2 == null || l2 == a21.e) {
                 if (j < (rx.a.getLongVolatile(this, j2) & 1152921504606846975L)) {
-                    if (sk1Var.k(i, l2, a21.h)) {
+                    if (rk1Var.k(i, l2, a21.h)) {
                         g();
                         return a21.o;
                     }
@@ -152,14 +152,14 @@ public class y11 implements zf1 {
                     if (obj == null) {
                         return a21.n;
                     }
-                    if (sk1Var.k(i, l2, obj)) {
+                    if (rk1Var.k(i, l2, obj)) {
                         g();
                         return a21.m;
                     }
                 }
             } else if (l2 != a21.d) {
-                ju5 ju5Var = a21.j;
-                if (l2 == ju5Var) {
+                ct8 ct8Var = a21.j;
+                if (l2 == ct8Var) {
                     return a21.o;
                 }
                 if (l2 == a21.h) {
@@ -169,120 +169,120 @@ public class y11 implements zf1 {
                     g();
                     return a21.o;
                 }
-                if (l2 != a21.g && sk1Var.k(i, l2, a21.f)) {
-                    boolean z = l2 instanceof suc;
+                if (l2 != a21.g && rk1Var.k(i, l2, a21.f)) {
+                    boolean z = l2 instanceof hwc;
                     if (z) {
-                        l2 = ((suc) l2).a;
+                        l2 = ((hwc) l2).a;
                     }
                     if (B(l2)) {
-                        sk1Var.o(i, a21.i);
+                        rk1Var.o(i, a21.i);
                         g();
                         Object obj3 = atomicReferenceArray.get(i << 1);
-                        sk1Var.n(i, null);
+                        rk1Var.n(i, null);
                         return obj3;
                     }
-                    sk1Var.o(i, ju5Var);
-                    sk1Var.i();
+                    rk1Var.o(i, ct8Var);
+                    rk1Var.i();
                     if (z) {
                         g();
                     }
                     return a21.o;
                 }
-            } else if (sk1Var.k(i, l2, a21.i)) {
+            } else if (rk1Var.k(i, l2, a21.i)) {
                 g();
                 Object obj4 = atomicReferenceArray.get(i << 1);
-                sk1Var.n(i, null);
+                rk1Var.n(i, null);
                 return obj4;
             }
         }
     }
 
-    public final int D(sk1 sk1Var, int i, Object obj, long j, Object obj2, boolean z) {
-        sk1Var.n(i, obj);
+    public final int D(rk1 rk1Var, int i, Object obj, long j, Object obj2, boolean z) {
+        rk1Var.n(i, obj);
         if (z) {
-            return E(sk1Var, i, obj, j, obj2, z);
+            return E(rk1Var, i, obj, j, obj2, z);
         }
-        Object l = sk1Var.l(i);
+        Object l = rk1Var.l(i);
         if (l == null) {
             if (b(j)) {
-                if (sk1Var.k(i, null, a21.d)) {
+                if (rk1Var.k(i, null, a21.d)) {
                     return 1;
                 }
             } else {
                 if (obj2 == null) {
                     return 3;
                 }
-                if (sk1Var.k(i, null, obj2)) {
+                if (rk1Var.k(i, null, obj2)) {
                     return 2;
                 }
             }
-        } else if (l instanceof ruc) {
-            sk1Var.n(i, null);
+        } else if (l instanceof gwc) {
+            rk1Var.n(i, null);
             if (A(l, obj)) {
-                sk1Var.o(i, a21.i);
+                rk1Var.o(i, a21.i);
                 return 0;
             }
-            ju5 ju5Var = a21.k;
-            if (sk1Var.h.getAndSet((i << 1) + 1, ju5Var) == ju5Var) {
+            ct8 ct8Var = a21.k;
+            if (rk1Var.h.getAndSet((i << 1) + 1, ct8Var) == ct8Var) {
                 return 5;
             }
-            sk1Var.m(i, true);
+            rk1Var.m(i, true);
             return 5;
         }
-        return E(sk1Var, i, obj, j, obj2, z);
+        return E(rk1Var, i, obj, j, obj2, z);
     }
 
-    public final int E(sk1 sk1Var, int i, Object obj, long j, Object obj2, boolean z) {
+    public final int E(rk1 rk1Var, int i, Object obj, long j, Object obj2, boolean z) {
         while (true) {
-            Object l = sk1Var.l(i);
+            Object l = rk1Var.l(i);
             if (l == null) {
                 if (!b(j) || z) {
                     if (z) {
-                        if (sk1Var.k(i, null, a21.j)) {
-                            sk1Var.i();
+                        if (rk1Var.k(i, null, a21.j)) {
+                            rk1Var.i();
                             return 4;
                         }
                     } else {
                         if (obj2 == null) {
                             return 3;
                         }
-                        if (sk1Var.k(i, null, obj2)) {
+                        if (rk1Var.k(i, null, obj2)) {
                             return 2;
                         }
                     }
-                } else if (sk1Var.k(i, null, a21.d)) {
+                } else if (rk1Var.k(i, null, a21.d)) {
                     break;
                 }
             } else {
                 if (l != a21.e) {
-                    ju5 ju5Var = a21.k;
-                    if (l == ju5Var) {
-                        sk1Var.n(i, null);
+                    ct8 ct8Var = a21.k;
+                    if (l == ct8Var) {
+                        rk1Var.n(i, null);
                         return 5;
                     }
                     if (l == a21.h) {
-                        sk1Var.n(i, null);
+                        rk1Var.n(i, null);
                         return 5;
                     }
                     if (l == a21.l) {
-                        sk1Var.n(i, null);
+                        rk1Var.n(i, null);
                         t();
                         return 4;
                     }
-                    sk1Var.n(i, null);
-                    if (l instanceof suc) {
-                        l = ((suc) l).a;
+                    rk1Var.n(i, null);
+                    if (l instanceof hwc) {
+                        l = ((hwc) l).a;
                     }
                     if (A(l, obj)) {
-                        sk1Var.o(i, a21.i);
+                        rk1Var.o(i, a21.i);
                         return 0;
                     }
-                    if (sk1Var.h.getAndSet((i << 1) + 1, ju5Var) != ju5Var) {
-                        sk1Var.m(i, true);
+                    if (rk1Var.h.getAndSet((i << 1) + 1, ct8Var) != ct8Var) {
+                        rk1Var.m(i, true);
                     }
                     return 5;
                 }
-                if (sk1Var.k(i, l, a21.d)) {
+                if (rk1Var.k(i, l, a21.d)) {
                     break;
                 }
             }
@@ -350,11 +350,11 @@ public class y11 implements zf1 {
 
     /* JADX WARN: Removed duplicated region for block: B:51:0x014f  */
     /* JADX WARN: Removed duplicated region for block: B:53:0x0152 A[RETURN] */
-    @Override // z9a
+    @Override // hba
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public Object a(xy2 xy2Var, Object obj) {
+    public Object a(wy2 wy2Var, Object obj) {
         Object obj2;
         Object obj3;
         Object q;
@@ -364,7 +364,7 @@ public class y11 implements zf1 {
         y11 y11Var = this;
         Unsafe unsafe = rx.a;
         long j = E;
-        sk1 sk1Var = (sk1) unsafe.getObjectVolatile(y11Var, j);
+        rk1 rk1Var = (rk1) unsafe.getObjectVolatile(y11Var, j);
         while (true) {
             AtomicLongFieldUpdater atomicLongFieldUpdater = b;
             long andIncrement = atomicLongFieldUpdater.getAndIncrement(y11Var);
@@ -374,23 +374,23 @@ public class y11 implements zf1 {
             long j3 = i2;
             long j4 = j2 / j3;
             int i3 = (int) (j2 % j3);
-            long j5 = sk1Var.d;
-            Object obj5 = tz2.a;
-            obj2 = gfc.a;
+            long j5 = rk1Var.d;
+            Object obj5 = sz2.a;
+            obj2 = vgc.a;
             if (j5 != j4) {
-                sk1 i4 = y11Var.i(j4, sk1Var);
+                rk1 i4 = y11Var.i(j4, rk1Var);
                 if (i4 != null) {
-                    sk1Var = i4;
+                    rk1Var = i4;
                 } else if (r2) {
-                    Object x2 = x(xy2Var, obj);
+                    Object x2 = x(wy2Var, obj);
                     if (x2 == obj5) {
                         return x2;
                     }
                 }
             }
-            int D = y11Var.D(sk1Var, i3, obj, j2, null, r2);
+            int D = y11Var.D(rk1Var, i3, obj, j2, null, r2);
             if (D == 0) {
-                sk1Var.b();
+                rk1Var.b();
                 return obj2;
             }
             if (D == 1) {
@@ -398,9 +398,9 @@ public class y11 implements zf1 {
             }
             if (D != 2) {
                 if (D == 3) {
-                    wb1 a = a2e.a(qwe.a(xy2Var));
+                    wb1 a = q3e.a(hye.a(wy2Var));
                     try {
-                        int D2 = D(sk1Var, i3, obj, j2, a, false);
+                        int D2 = D(rk1Var, i3, obj, j2, a, false);
                         if (D2 != 0) {
                             if (D2 == 1) {
                                 obj3 = obj5;
@@ -411,8 +411,8 @@ public class y11 implements zf1 {
                                     if (D2 != 5) {
                                         throw new IllegalStateException("unexpected");
                                     }
-                                    sk1Var.b();
-                                    sk1 sk1Var2 = (sk1) rx.a.getObjectVolatile(this, j);
+                                    rk1Var.b();
+                                    rk1 rk1Var2 = (rk1) rx.a.getObjectVolatile(this, j);
                                     while (true) {
                                         long andIncrement2 = atomicLongFieldUpdater.getAndIncrement(this);
                                         long j6 = andIncrement2 & 1152921504606846975L;
@@ -423,12 +423,12 @@ public class y11 implements zf1 {
                                         obj3 = obj5;
                                         long j8 = j6 / j7;
                                         int i6 = (int) (j6 % j7);
-                                        if (sk1Var2.d != j8) {
-                                            sk1 i7 = i(j8, sk1Var2);
+                                        if (rk1Var2.d != j8) {
+                                            rk1 i7 = i(j8, rk1Var2);
                                             if (i7 != null) {
                                                 str = str2;
                                                 i = i6;
-                                                sk1Var2 = i7;
+                                                rk1Var2 = i7;
                                             } else {
                                                 if (r3) {
                                                     break;
@@ -440,9 +440,9 @@ public class y11 implements zf1 {
                                             str = str2;
                                             i = i6;
                                         }
-                                        int D3 = D(sk1Var2, i, obj, j6, a, r3);
+                                        int D3 = D(rk1Var2, i, obj, j6, a, r3);
                                         if (D3 == 0) {
-                                            sk1Var2.b();
+                                            rk1Var2.b();
                                             break;
                                         }
                                         if (D3 == 1) {
@@ -454,30 +454,30 @@ public class y11 implements zf1 {
                                             }
                                             if (D3 != 4) {
                                                 if (D3 == 5) {
-                                                    sk1Var2.b();
+                                                    rk1Var2.b();
                                                 }
                                                 str2 = str;
                                                 atomicLongFieldUpdater = atomicLongFieldUpdater2;
                                                 obj5 = obj3;
                                             } else if (j6 < m()) {
-                                                sk1Var2.b();
+                                                rk1Var2.b();
                                             }
                                         } else if (r3) {
-                                            sk1Var2.i();
+                                            rk1Var2.i();
                                         } else {
-                                            a.a(sk1Var2, i + i5);
+                                            a.a(rk1Var2, i + i5);
                                         }
                                     }
                                 } else {
                                     obj3 = obj5;
                                     if (j2 < m()) {
-                                        sk1Var.b();
+                                        rk1Var.b();
                                     }
                                 }
                                 y(obj, a);
                             } else {
                                 obj3 = obj5;
-                                a.a(sk1Var, i3 + i2);
+                                a.a(rk1Var, i3 + i2);
                             }
                             q = a.q();
                             obj4 = obj3;
@@ -489,7 +489,7 @@ public class y11 implements zf1 {
                             }
                         } else {
                             obj3 = obj5;
-                            sk1Var.b();
+                            rk1Var.b();
                         }
                         a.resumeWith(obj2);
                         q = a.q();
@@ -505,21 +505,21 @@ public class y11 implements zf1 {
                     }
                 } else if (D != 4) {
                     if (D == 5) {
-                        sk1Var.b();
+                        rk1Var.b();
                     }
                     y11Var = this;
                 } else {
                     if (j2 < m()) {
-                        sk1Var.b();
+                        rk1Var.b();
                     }
-                    Object x3 = x(xy2Var, obj);
+                    Object x3 = x(wy2Var, obj);
                     if (x3 == obj5) {
                         return x3;
                     }
                 }
             } else if (r2) {
-                sk1Var.i();
-                Object x4 = x(xy2Var, obj);
+                rk1Var.i();
+                Object x4 = x(wy2Var, obj);
                 if (x4 == obj5) {
                     return x4;
                 }
@@ -552,22 +552,22 @@ public class y11 implements zf1 {
                 if (((int) (longVolatile3 >> 60)) != 0) {
                     break;
                 }
-                sk1 sk1Var = a21.a;
+                rk1 rk1Var = a21.a;
                 if (unsafe4.compareAndSwapLong(y11Var, j4, longVolatile3, (longVolatile3 & 1152921504606846975L) + 1152921504606846976L)) {
                     break;
                 }
                 y11Var = this;
             }
         }
-        ju5 ju5Var = a21.s;
+        ct8 ct8Var = a21.s;
         while (true) {
             Unsafe unsafe5 = rx.a;
             long j5 = h;
-            if (unsafe5.compareAndSwapObject(this, j5, ju5Var, th)) {
+            if (unsafe5.compareAndSwapObject(this, j5, ct8Var, th)) {
                 z2 = true;
                 break;
             }
-            if (unsafe5.getObjectVolatile(this, j5) != ju5Var) {
+            if (unsafe5.getObjectVolatile(this, j5) != ct8Var) {
                 z2 = false;
                 break;
             }
@@ -600,24 +600,24 @@ public class y11 implements zf1 {
                 Unsafe unsafe6 = rx.a;
                 long j6 = s;
                 objectVolatile = unsafe6.getObjectVolatile(this, j6);
-                ju5 ju5Var2 = objectVolatile == null ? a21.q : a21.r;
+                ct8 ct8Var2 = objectVolatile == null ? a21.q : a21.r;
                 do {
                     unsafe2 = rx.a;
-                    if (unsafe2.compareAndSwapObject(this, s, objectVolatile, ju5Var2)) {
+                    if (unsafe2.compareAndSwapObject(this, s, objectVolatile, ct8Var2)) {
                         break loop3;
                     }
                 } while (unsafe2.getObjectVolatile(this, j6) == objectVolatile);
             }
             if (objectVolatile != null) {
-                rdc.a(1, objectVolatile);
-                ((nu4) objectVolatile).invoke(k());
+                gfc.a(1, objectVolatile);
+                ((vu4) objectVolatile).invoke(k());
                 return z2;
             }
         }
         return z2;
     }
 
-    @Override // zf1
+    @Override // yf1
     public final void cancel(CancellationException cancellationException) {
         if (cancellationException == null) {
             cancellationException = new CancellationException("Channel was cancelled");
@@ -625,18 +625,18 @@ public class y11 implements zf1 {
         c(cancellationException, true);
     }
 
-    @Override // z9a
+    @Override // hba
     public Object d(Object obj) {
         y11 y11Var = this;
         Unsafe unsafe = rx.a;
         long j = 1152921504606846975L;
         boolean z = y11Var.r(unsafe.getLongVolatile(y11Var, F), false) ? false : !y11Var.b(r2 & 1152921504606846975L);
-        qk1 qk1Var = rk1.b;
+        pk1 pk1Var = qk1.b;
         if (z) {
-            return qk1Var;
+            return pk1Var;
         }
         Object obj2 = a21.j;
-        sk1 sk1Var = (sk1) unsafe.getObjectVolatile(y11Var, E);
+        rk1 rk1Var = (rk1) unsafe.getObjectVolatile(y11Var, E);
         while (true) {
             long andIncrement = b.getAndIncrement(y11Var);
             long j2 = andIncrement & j;
@@ -645,50 +645,50 @@ public class y11 implements zf1 {
             long j3 = i;
             long j4 = j2 / j3;
             int i2 = (int) (j2 % j3);
-            if (sk1Var.d != j4) {
-                sk1 i3 = y11Var.i(j4, sk1Var);
+            if (rk1Var.d != j4) {
+                rk1 i3 = y11Var.i(j4, rk1Var);
                 if (i3 != null) {
-                    sk1Var = i3;
+                    rk1Var = i3;
                 } else {
                     if (r2) {
-                        return new pk1(y11Var.n());
+                        return new ok1(y11Var.n());
                     }
                     j = 1152921504606846975L;
                 }
             }
-            int D = y11Var.D(sk1Var, i2, obj, j2, obj2, r2);
-            gfc gfcVar = gfc.a;
+            int D = y11Var.D(rk1Var, i2, obj, j2, obj2, r2);
+            vgc vgcVar = vgc.a;
             if (D == 0) {
-                sk1Var.b();
-                return gfcVar;
+                rk1Var.b();
+                return vgcVar;
             }
             if (D == 1) {
-                return gfcVar;
+                return vgcVar;
             }
             if (D == 2) {
                 if (r2) {
-                    sk1Var.i();
-                    return new pk1(n());
+                    rk1Var.i();
+                    return new ok1(n());
                 }
-                ruc rucVar = obj2 instanceof ruc ? (ruc) obj2 : null;
-                if (rucVar != null) {
-                    rucVar.a(sk1Var, i2 + i);
+                gwc gwcVar = obj2 instanceof gwc ? (gwc) obj2 : null;
+                if (gwcVar != null) {
+                    gwcVar.a(rk1Var, i2 + i);
                 }
-                sk1Var.i();
-                return qk1Var;
+                rk1Var.i();
+                return pk1Var;
             }
             if (D == 3) {
-                knb.g("unexpected");
+                xob.c("unexpected");
                 return null;
             }
             if (D == 4) {
                 if (j2 < m()) {
-                    sk1Var.b();
+                    rk1Var.b();
                 }
-                return new pk1(n());
+                return new ok1(n());
             }
             if (D == 5) {
-                sk1Var.b();
+                rk1Var.b();
             }
             j = 1152921504606846975L;
             y11Var = this;
@@ -697,25 +697,25 @@ public class y11 implements zf1 {
 
     /* JADX WARN: Code restructure failed: missing block: B:50:0x0093, code lost:
     
-        r0 = (sk1) ((jt2) rx.a.getObjectVolatile(r0, jt2.b));
+        r0 = (rk1) ((jt2) rx.a.getObjectVolatile(r0, jt2.b));
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final sk1 e(long j) {
+    public final rk1 e(long j) {
         jt2 jt2Var;
         long j2;
         Unsafe unsafe;
         long j3;
         Unsafe unsafe2 = rx.a;
         Object objectVolatile = unsafe2.getObjectVolatile(this, r);
-        sk1 sk1Var = (sk1) unsafe2.getObjectVolatile(this, E);
-        if (sk1Var.d > ((sk1) objectVolatile).d) {
-            objectVolatile = sk1Var;
+        rk1 rk1Var = (rk1) unsafe2.getObjectVolatile(this, E);
+        if (rk1Var.d > ((rk1) objectVolatile).d) {
+            objectVolatile = rk1Var;
         }
-        sk1 sk1Var2 = (sk1) unsafe2.getObjectVolatile(this, x);
-        if (sk1Var2.d > ((sk1) objectVolatile).d) {
-            objectVolatile = sk1Var2;
+        rk1 rk1Var2 = (rk1) unsafe2.getObjectVolatile(this, x);
+        if (rk1Var2.d > ((rk1) objectVolatile).d) {
+            objectVolatile = rk1Var2;
         }
         jt2 jt2Var2 = (jt2) objectVolatile;
         loop0: while (true) {
@@ -724,8 +724,8 @@ public class y11 implements zf1 {
                 int i = jt2.c;
                 jt2Var.getClass();
                 Object objectVolatile2 = rx.a.getObjectVolatile(jt2Var, jt2.a);
-                ju5 ju5Var = uf3.a;
-                if (objectVolatile2 == ju5Var) {
+                ct8 ct8Var = tf3.a;
+                if (objectVolatile2 == ct8Var) {
                     break loop0;
                 }
                 jt2Var2 = (jt2) objectVolatile2;
@@ -733,75 +733,75 @@ public class y11 implements zf1 {
                     do {
                         unsafe = rx.a;
                         j3 = jt2.a;
-                        if (unsafe.compareAndSwapObject(jt2Var, j3, (Object) null, ju5Var)) {
+                        if (unsafe.compareAndSwapObject(jt2Var, j3, (Object) null, ct8Var)) {
                             break loop0;
                         }
                     } while (unsafe.getObjectVolatile(jt2Var, j3) == null);
                 }
             }
         }
-        sk1 sk1Var3 = (sk1) jt2Var;
+        rk1 rk1Var3 = (rk1) jt2Var;
         if (u()) {
-            sk1 sk1Var4 = sk1Var3;
+            rk1 rk1Var4 = rk1Var3;
             loop3: do {
                 int i2 = a21.b - 1;
                 while (true) {
                     if (-1 >= i2) {
                         break;
                     }
-                    j2 = (sk1Var4.d * a21.b) + i2;
+                    j2 = (rk1Var4.d * a21.b) + i2;
                     if (j2 < m()) {
                         break loop3;
                     }
                     while (true) {
-                        Object l = sk1Var4.l(i2);
+                        Object l = rk1Var4.l(i2);
                         if (l != null && l != a21.e) {
                             if (l == a21.d) {
                                 break loop3;
                             }
                         } else {
-                            if (sk1Var4.k(i2, l, a21.l)) {
-                                sk1Var4.i();
+                            if (rk1Var4.k(i2, l, a21.l)) {
+                                rk1Var4.i();
                                 break;
                             }
                         }
                     }
                     i2--;
                 }
-            } while (sk1Var4 != null);
+            } while (rk1Var4 != null);
             j2 = -1;
             if (j2 != -1) {
                 f(j2);
             }
         }
         Object obj = null;
-        loop6: for (sk1 sk1Var5 = sk1Var3; sk1Var5 != null; sk1Var5 = (sk1) ((jt2) rx.a.getObjectVolatile(sk1Var5, jt2.b))) {
+        loop6: for (rk1 rk1Var5 = rk1Var3; rk1Var5 != null; rk1Var5 = (rk1) ((jt2) rx.a.getObjectVolatile(rk1Var5, jt2.b))) {
             for (int i3 = a21.b - 1; -1 < i3; i3--) {
-                if ((sk1Var5.d * a21.b) + i3 < j) {
+                if ((rk1Var5.d * a21.b) + i3 < j) {
                     break loop6;
                 }
                 while (true) {
-                    Object l2 = sk1Var5.l(i3);
+                    Object l2 = rk1Var5.l(i3);
                     if (l2 != null && l2 != a21.e) {
-                        if (!(l2 instanceof suc)) {
-                            if (!(l2 instanceof ruc)) {
+                        if (!(l2 instanceof hwc)) {
+                            if (!(l2 instanceof gwc)) {
                                 break;
                             }
-                            if (sk1Var5.k(i3, l2, a21.l)) {
-                                obj = kwe.a(obj, l2);
-                                sk1Var5.m(i3, true);
+                            if (rk1Var5.k(i3, l2, a21.l)) {
+                                obj = bye.a(obj, l2);
+                                rk1Var5.m(i3, true);
                                 break;
                             }
                         } else {
-                            if (sk1Var5.k(i3, l2, a21.l)) {
-                                obj = kwe.a(obj, ((suc) l2).a);
-                                sk1Var5.m(i3, true);
+                            if (rk1Var5.k(i3, l2, a21.l)) {
+                                obj = bye.a(obj, ((hwc) l2).a);
+                                rk1Var5.m(i3, true);
                                 break;
                             }
                         }
                     } else {
-                        if (sk1Var5.k(i3, l2, a21.l)) {
-                            sk1Var5.i();
+                        if (rk1Var5.k(i3, l2, a21.l)) {
+                            rk1Var5.i();
                             break;
                         }
                     }
@@ -810,19 +810,19 @@ public class y11 implements zf1 {
         }
         if (obj != null) {
             if (!(obj instanceof ArrayList)) {
-                z((ruc) obj, true);
-                return sk1Var3;
+                z((gwc) obj, true);
+                return rk1Var3;
             }
             ArrayList arrayList = (ArrayList) obj;
             for (int size = arrayList.size() - 1; -1 < size; size--) {
-                z((ruc) arrayList.get(size), true);
+                z((gwc) arrayList.get(size), true);
             }
         }
-        return sk1Var3;
+        return rk1Var3;
     }
 
     public final void f(long j) {
-        sk1 sk1Var = (sk1) rx.a.getObjectVolatile(this, x);
+        rk1 rk1Var = (rk1) rx.a.getObjectVolatile(this, x);
         while (true) {
             Unsafe unsafe = rx.a;
             long j2 = y;
@@ -835,20 +835,20 @@ public class y11 implements zf1 {
                 long j3 = a21.b;
                 long j4 = longVolatile / j3;
                 int i = (int) (longVolatile % j3);
-                if (sk1Var.d != j4) {
-                    sk1 h2 = y11Var.h(j4, sk1Var);
+                if (rk1Var.d != j4) {
+                    rk1 h2 = y11Var.h(j4, rk1Var);
                     if (h2 != null) {
-                        sk1Var = h2;
+                        rk1Var = h2;
                     }
                 }
-                sk1 sk1Var2 = sk1Var;
-                if (y11Var.C(sk1Var2, i, longVolatile, null) != a21.o) {
-                    sk1Var2.b();
+                rk1 rk1Var2 = rk1Var;
+                if (y11Var.C(rk1Var2, i, longVolatile, null) != a21.o) {
+                    rk1Var2.b();
                 } else if (longVolatile < y11Var.o()) {
-                    sk1Var2.b();
+                    rk1Var2.b();
                 }
                 this = y11Var;
-                sk1Var = sk1Var2;
+                rk1Var = rk1Var2;
             }
             this = y11Var;
         }
@@ -862,53 +862,53 @@ public class y11 implements zf1 {
         }
         Unsafe unsafe2 = rx.a;
         long j = r;
-        sk1 sk1Var = (sk1) unsafe2.getObjectVolatile(this, j);
+        rk1 rk1Var = (rk1) unsafe2.getObjectVolatile(this, j);
         loop0: while (true) {
             long andIncrement = d.getAndIncrement(this);
             long j2 = andIncrement / a21.b;
             if (o() <= andIncrement) {
-                if (sk1Var.d < j2 && sk1Var.c() != null) {
-                    w(j2, sk1Var);
+                if (rk1Var.d < j2 && rk1Var.c() != null) {
+                    w(j2, rk1Var);
                 }
                 p(1L);
                 return;
             }
-            if (sk1Var.d != j2) {
+            if (rk1Var.d != j2) {
                 z11 z11Var = z11.a;
                 while (true) {
-                    b2 = uf3.b(sk1Var, j2, z11Var);
-                    if (g5f.b(b2)) {
+                    b2 = tf3.b(rk1Var, j2, z11Var);
+                    if (z6f.b(b2)) {
                         break;
                     }
-                    s4a a = g5f.a(b2);
+                    a6a a = z6f.a(b2);
                     while (true) {
-                        s4a s4aVar = (s4a) rx.a.getObjectVolatile(this, j);
-                        if (s4aVar.d >= a.d) {
+                        a6a a6aVar = (a6a) rx.a.getObjectVolatile(this, j);
+                        if (a6aVar.d >= a.d) {
                             break;
                         }
                         if (a.j()) {
                             do {
                                 unsafe = rx.a;
-                                if (unsafe.compareAndSwapObject(this, r, s4aVar, a)) {
-                                    if (s4aVar.f()) {
-                                        s4aVar.e();
+                                if (unsafe.compareAndSwapObject(this, r, a6aVar, a)) {
+                                    if (a6aVar.f()) {
+                                        a6aVar.e();
                                     }
                                 }
-                            } while (unsafe.getObjectVolatile(this, j) == s4aVar);
+                            } while (unsafe.getObjectVolatile(this, j) == a6aVar);
                             if (a.f()) {
                                 a.e();
                             }
                         }
                     }
                 }
-                sk1 sk1Var2 = null;
-                if (g5f.b(b2)) {
+                rk1 rk1Var2 = null;
+                if (z6f.b(b2)) {
                     t();
-                    w(j2, sk1Var);
+                    w(j2, rk1Var);
                     p(1L);
                 } else {
-                    sk1 sk1Var3 = (sk1) g5f.a(b2);
-                    long j3 = sk1Var3.d;
+                    rk1 rk1Var3 = (rk1) z6f.a(b2);
+                    long j3 = rk1Var3.d;
                     if (j3 > j2) {
                         long j4 = a21.b * j3;
                         if (rx.a.compareAndSwapLong(this, n, 1 + andIncrement, j4)) {
@@ -917,58 +917,58 @@ public class y11 implements zf1 {
                             p(1L);
                         }
                     } else {
-                        sk1Var2 = sk1Var3;
+                        rk1Var2 = rk1Var3;
                     }
                 }
-                if (sk1Var2 != null) {
-                    sk1Var = sk1Var2;
+                if (rk1Var2 != null) {
+                    rk1Var = rk1Var2;
                 } else {
                     continue;
                 }
             }
             int i = (int) (andIncrement % a21.b);
-            Object l = sk1Var.l(i);
-            boolean z = l instanceof ruc;
+            Object l = rk1Var.l(i);
+            boolean z = l instanceof gwc;
             long j5 = y;
-            if (!z || andIncrement < rx.a.getLongVolatile(this, j5) || !sk1Var.k(i, l, a21.g)) {
+            if (!z || andIncrement < rx.a.getLongVolatile(this, j5) || !rk1Var.k(i, l, a21.g)) {
                 while (true) {
-                    Object l2 = sk1Var.l(i);
-                    if (!(l2 instanceof ruc)) {
+                    Object l2 = rk1Var.l(i);
+                    if (!(l2 instanceof gwc)) {
                         if (l2 != a21.j) {
                             if (l2 != null) {
                                 if (l2 == a21.d || l2 == a21.h || l2 == a21.i || l2 == a21.k || l2 == a21.l) {
                                     break loop0;
                                 } else if (l2 != a21.f) {
-                                    w95.i(l2, "Unexpected cell state: ");
+                                    ea5.i(l2, "Unexpected cell state: ");
                                     return;
                                 }
-                            } else if (sk1Var.k(i, l2, a21.e)) {
+                            } else if (rk1Var.k(i, l2, a21.e)) {
                                 break loop0;
                             }
                         } else {
                             break;
                         }
                     } else if (andIncrement < rx.a.getLongVolatile(this, j5)) {
-                        if (sk1Var.k(i, l2, new suc((ruc) l2))) {
+                        if (rk1Var.k(i, l2, new hwc((gwc) l2))) {
                             break loop0;
                         }
-                    } else if (sk1Var.k(i, l2, a21.g)) {
+                    } else if (rk1Var.k(i, l2, a21.g)) {
                         if (B(l2)) {
-                            sk1Var.o(i, a21.d);
+                            rk1Var.o(i, a21.d);
                             break;
                         } else {
-                            sk1Var.o(i, a21.j);
-                            sk1Var.i();
+                            rk1Var.o(i, a21.j);
+                            rk1Var.i();
                         }
                     }
                 }
                 p(1L);
             } else if (B(l)) {
-                sk1Var.o(i, a21.d);
+                rk1Var.o(i, a21.d);
                 break;
             } else {
-                sk1Var.o(i, a21.j);
-                sk1Var.i();
+                rk1Var.o(i, a21.j);
+                rk1Var.i();
                 p(1L);
             }
         }
@@ -986,80 +986,80 @@ public class y11 implements zf1 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final sk1 h(long j, sk1 sk1Var) {
+    public final rk1 h(long j, rk1 rk1Var) {
         Object b2;
-        sk1 sk1Var2;
+        rk1 rk1Var2;
         Unsafe unsafe;
         long j2;
         long longVolatile;
         Unsafe unsafe2;
-        sk1 sk1Var3 = a21.a;
+        rk1 rk1Var3 = a21.a;
         z11 z11Var = z11.a;
         loop0: while (true) {
-            b2 = uf3.b(sk1Var, j, z11Var);
-            if (g5f.b(b2)) {
+            b2 = tf3.b(rk1Var, j, z11Var);
+            if (z6f.b(b2)) {
                 break;
             }
-            s4a a = g5f.a(b2);
+            a6a a = z6f.a(b2);
             while (true) {
                 Unsafe unsafe3 = rx.a;
                 long j3 = x;
-                s4a s4aVar = (s4a) unsafe3.getObjectVolatile(this, j3);
-                if (s4aVar.d >= a.d) {
+                a6a a6aVar = (a6a) unsafe3.getObjectVolatile(this, j3);
+                if (a6aVar.d >= a.d) {
                     break loop0;
                 }
                 if (a.j()) {
                     do {
                         unsafe2 = rx.a;
-                        if (unsafe2.compareAndSwapObject(this, x, s4aVar, a)) {
-                            if (s4aVar.f()) {
-                                s4aVar.e();
+                        if (unsafe2.compareAndSwapObject(this, x, a6aVar, a)) {
+                            if (a6aVar.f()) {
+                                a6aVar.e();
                             }
                         }
-                    } while (unsafe2.getObjectVolatile(this, j3) == s4aVar);
+                    } while (unsafe2.getObjectVolatile(this, j3) == a6aVar);
                     if (a.f()) {
                         a.e();
                     }
                 }
             }
         }
-        if (g5f.b(b2)) {
+        if (z6f.b(b2)) {
             t();
-            if (sk1Var.d * a21.b < o()) {
-                sk1Var.b();
+            if (rk1Var.d * a21.b < o()) {
+                rk1Var.b();
                 return null;
             }
         } else {
-            sk1 sk1Var4 = (sk1) g5f.a(b2);
-            long j4 = sk1Var4.d;
+            rk1 rk1Var4 = (rk1) z6f.a(b2);
+            long j4 = rk1Var4.d;
             if (!v() && j <= j() / a21.b) {
                 while (true) {
                     Unsafe unsafe4 = rx.a;
                     long j5 = r;
-                    s4a s4aVar2 = (s4a) unsafe4.getObjectVolatile(this, j5);
-                    if (s4aVar2.d >= j4 || !sk1Var4.j()) {
+                    a6a a6aVar2 = (a6a) unsafe4.getObjectVolatile(this, j5);
+                    if (a6aVar2.d >= j4 || !rk1Var4.j()) {
                         break;
                     }
                     while (true) {
                         Unsafe unsafe5 = rx.a;
-                        sk1Var2 = sk1Var4;
-                        if (unsafe5.compareAndSwapObject(this, r, s4aVar2, sk1Var4)) {
-                            if (s4aVar2.f()) {
-                                s4aVar2.e();
+                        rk1Var2 = rk1Var4;
+                        if (unsafe5.compareAndSwapObject(this, r, a6aVar2, rk1Var4)) {
+                            if (a6aVar2.f()) {
+                                a6aVar2.e();
                             }
                         } else {
-                            if (unsafe5.getObjectVolatile(this, j5) != s4aVar2) {
+                            if (unsafe5.getObjectVolatile(this, j5) != a6aVar2) {
                                 break;
                             }
-                            sk1Var4 = sk1Var2;
+                            rk1Var4 = rk1Var2;
                         }
                     }
-                    sk1Var4 = sk1Var2;
+                    rk1Var4 = rk1Var2;
                 }
             }
-            sk1Var2 = sk1Var4;
+            rk1Var2 = rk1Var4;
             if (j4 <= j) {
-                return sk1Var2;
+                return rk1Var2;
             }
             long j6 = j4 * a21.b;
             do {
@@ -1071,61 +1071,61 @@ public class y11 implements zf1 {
                 }
             } while (!unsafe.compareAndSwapLong(this, j2, longVolatile, j6));
             if (j4 * a21.b < o()) {
-                sk1Var2.b();
+                rk1Var2.b();
             }
         }
         return null;
     }
 
-    public final sk1 i(long j, sk1 sk1Var) {
+    public final rk1 i(long j, rk1 rk1Var) {
         Object b2;
-        sk1 sk1Var2;
+        rk1 rk1Var2;
         long j2;
         Unsafe unsafe;
         y11 y11Var = this;
-        sk1 sk1Var3 = a21.a;
+        rk1 rk1Var3 = a21.a;
         z11 z11Var = z11.a;
         loop0: while (true) {
-            b2 = uf3.b(sk1Var, j, z11Var);
-            if (g5f.b(b2)) {
+            b2 = tf3.b(rk1Var, j, z11Var);
+            if (z6f.b(b2)) {
                 break;
             }
-            s4a a = g5f.a(b2);
+            a6a a = z6f.a(b2);
             while (true) {
                 Unsafe unsafe2 = rx.a;
                 long j3 = E;
-                s4a s4aVar = (s4a) unsafe2.getObjectVolatile(y11Var, j3);
-                if (s4aVar.d >= a.d) {
+                a6a a6aVar = (a6a) unsafe2.getObjectVolatile(y11Var, j3);
+                if (a6aVar.d >= a.d) {
                     break loop0;
                 }
                 if (a.j()) {
                     do {
                         unsafe = rx.a;
-                        if (unsafe.compareAndSwapObject(y11Var, E, s4aVar, a)) {
-                            if (s4aVar.f()) {
-                                s4aVar.e();
+                        if (unsafe.compareAndSwapObject(y11Var, E, a6aVar, a)) {
+                            if (a6aVar.f()) {
+                                a6aVar.e();
                             }
                         }
-                    } while (unsafe.getObjectVolatile(y11Var, j3) == s4aVar);
+                    } while (unsafe.getObjectVolatile(y11Var, j3) == a6aVar);
                     if (a.f()) {
                         a.e();
                     }
                 }
             }
         }
-        sk1 sk1Var4 = null;
-        if (g5f.b(b2)) {
+        rk1 rk1Var4 = null;
+        if (z6f.b(b2)) {
             y11Var.t();
-            if (sk1Var.d * a21.b >= y11Var.m()) {
+            if (rk1Var.d * a21.b >= y11Var.m()) {
                 return null;
             }
-            sk1Var.b();
+            rk1Var.b();
             return null;
         }
-        sk1 sk1Var5 = (sk1) g5f.a(b2);
-        long j4 = sk1Var5.d;
+        rk1 rk1Var5 = (rk1) z6f.a(b2);
+        long j4 = rk1Var5.d;
         if (j4 <= j) {
-            return sk1Var5;
+            return rk1Var5;
         }
         long j5 = j4 * a21.b;
         while (true) {
@@ -1134,24 +1134,24 @@ public class y11 implements zf1 {
             long longVolatile = unsafe3.getLongVolatile(y11Var, j6);
             long j7 = 1152921504606846975L & longVolatile;
             if (j7 >= j5) {
-                sk1Var2 = sk1Var4;
+                rk1Var2 = rk1Var4;
                 j2 = j4;
                 break;
             }
-            sk1Var2 = sk1Var4;
+            rk1Var2 = rk1Var4;
             j2 = j4;
             if (unsafe3.compareAndSwapLong(y11Var, j6, longVolatile, j7 + (((int) (longVolatile >> 60)) << 60))) {
                 break;
             }
             y11Var = this;
-            sk1Var4 = sk1Var2;
+            rk1Var4 = rk1Var2;
             j4 = j2;
         }
         if (j2 * a21.b >= m()) {
-            return sk1Var2;
+            return rk1Var2;
         }
-        sk1Var5.b();
-        return sk1Var2;
+        rk1Var5.b();
+        return rk1Var2;
     }
 
     public final long j() {
@@ -1164,7 +1164,7 @@ public class y11 implements zf1 {
 
     public final Throwable l() {
         Throwable k = k();
-        return k == null ? new kl2("Channel was closed") : k;
+        return k == null ? new jl2("Channel was closed") : k;
     }
 
     public final long m() {
@@ -1173,7 +1173,7 @@ public class y11 implements zf1 {
 
     public final Throwable n() {
         Throwable k = k();
-        return k == null ? new ll2("Channel was closed") : k;
+        return k == null ? new kl2("Channel was closed") : k;
     }
 
     public final long o() {
@@ -1193,7 +1193,7 @@ public class y11 implements zf1 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:84:0x009d, code lost:
     
-        r12 = (sk1) ((jt2) rx.a.getObjectVolatile(r12, jt2.b));
+        r12 = (rk1) ((jt2) rx.a.getObjectVolatile(r12, jt2.b));
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
@@ -1207,24 +1207,24 @@ public class y11 implements zf1 {
                     while (true) {
                         Unsafe unsafe = rx.a;
                         long j2 = x;
-                        sk1 sk1Var = (sk1) unsafe.getObjectVolatile(this, j2);
+                        rk1 rk1Var = (rk1) unsafe.getObjectVolatile(this, j2);
                         long m = m();
                         if (o() <= m) {
                             break;
                         }
                         long j3 = a21.b;
                         long j4 = m / j3;
-                        if (sk1Var.d != j4 && (sk1Var = h(j4, sk1Var)) == null) {
-                            if (((sk1) unsafe.getObjectVolatile(this, j2)).d < j4) {
+                        if (rk1Var.d != j4 && (rk1Var = h(j4, rk1Var)) == null) {
+                            if (((rk1) unsafe.getObjectVolatile(this, j2)).d < j4) {
                                 break;
                             }
                         } else {
-                            sk1Var.b();
+                            rk1Var.b();
                             int i2 = (int) (m % j3);
                             while (true) {
-                                Object l = sk1Var.l(i2);
+                                Object l = rk1Var.l(i2);
                                 if (l == null || l == a21.e) {
-                                    if (sk1Var.k(i2, l, a21.h)) {
+                                    if (rk1Var.k(i2, l, a21.h)) {
                                         g();
                                         break;
                                     }
@@ -1253,9 +1253,9 @@ public class y11 implements zf1 {
                 }
             } else {
                 if (i != 3) {
-                    throw new IllegalStateException(ep9.j(i, "unexpected close status: ").toString());
+                    throw new IllegalStateException(io9.j(i, "unexpected close status: ").toString());
                 }
-                sk1 e2 = e(j & 1152921504606846975L);
+                rk1 e2 = e(j & 1152921504606846975L);
                 Object obj = null;
                 loop0: do {
                     int i3 = a21.b - 1;
@@ -1279,21 +1279,21 @@ public class y11 implements zf1 {
                                     break;
                                 }
                             } else if (l2 != a21.e && l2 != null) {
-                                if (!(l2 instanceof ruc) && !(l2 instanceof suc)) {
-                                    ju5 ju5Var = a21.g;
-                                    if (l2 == ju5Var || l2 == a21.f) {
+                                if (!(l2 instanceof gwc) && !(l2 instanceof hwc)) {
+                                    ct8 ct8Var = a21.g;
+                                    if (l2 == ct8Var || l2 == a21.f) {
                                         break loop0;
                                     }
-                                    if (l2 != ju5Var) {
+                                    if (l2 != ct8Var) {
                                         break;
                                     }
                                 } else {
                                     if (j5 < m()) {
                                         break loop0;
                                     }
-                                    ruc rucVar = l2 instanceof suc ? ((suc) l2).a : (ruc) l2;
+                                    gwc gwcVar = l2 instanceof hwc ? ((hwc) l2).a : (gwc) l2;
                                     if (e2.k(i3, l2, a21.l)) {
-                                        obj = kwe.a(obj, rucVar);
+                                        obj = bye.a(obj, gwcVar);
                                         e2.n(i3, null);
                                         e2.i();
                                         break;
@@ -1311,10 +1311,10 @@ public class y11 implements zf1 {
                     if (obj instanceof ArrayList) {
                         ArrayList arrayList = (ArrayList) obj;
                         for (int size = arrayList.size() - 1; -1 < size; size--) {
-                            z((ruc) arrayList.get(size), false);
+                            z((gwc) arrayList.get(size), false);
                         }
                     } else {
-                        z((ruc) obj, false);
+                        z((gwc) obj, false);
                     }
                 }
             }
@@ -1333,7 +1333,7 @@ public class y11 implements zf1 {
 
     /* JADX WARN: Code restructure failed: missing block: B:92:0x0188, code lost:
     
-        r3 = (sk1) r3.c();
+        r3 = (rk1) r3.c();
      */
     /* JADX WARN: Code restructure failed: missing block: B:93:0x018f, code lost:
     
@@ -1356,31 +1356,31 @@ public class y11 implements zf1 {
         sb.append("capacity=" + this.a + ',');
         sb.append("data=[");
         int i = 0;
-        List b2 = ln2.b(unsafe.getObjectVolatile(this, x), unsafe.getObjectVolatile(this, E), unsafe.getObjectVolatile(this, r));
+        List b2 = kn2.b(unsafe.getObjectVolatile(this, x), unsafe.getObjectVolatile(this, E), unsafe.getObjectVolatile(this, r));
         ArrayList arrayList = new ArrayList();
         for (Object obj : b2) {
-            if (((sk1) obj) != a21.a) {
+            if (((rk1) obj) != a21.a) {
                 arrayList.add(obj);
             }
         }
         Iterator it = arrayList.iterator();
         if (!it.hasNext()) {
-            w95.o();
+            ea5.o();
             return null;
         }
         Object next = it.next();
         if (it.hasNext()) {
-            long j = ((sk1) next).d;
+            long j = ((rk1) next).d;
             do {
                 Object next2 = it.next();
-                long j2 = ((sk1) next2).d;
+                long j2 = ((rk1) next2).d;
                 if (j > j2) {
                     next = next2;
                     j = j2;
                 }
             } while (it.hasNext());
         }
-        sk1 sk1Var = (sk1) next;
+        rk1 rk1Var = (rk1) next;
         long m = m();
         long o = o();
         loop2: while (true) {
@@ -1390,17 +1390,17 @@ public class y11 implements zf1 {
                 if (i3 >= i2) {
                     break;
                 }
-                long j3 = (sk1Var.d * a21.b) + i3;
+                long j3 = (rk1Var.d * a21.b) + i3;
                 if (j3 >= o && j3 >= m) {
                     break loop2;
                 }
-                Object l = sk1Var.l(i3);
-                Object obj2 = sk1Var.h.get(i3 << 1);
+                Object l = rk1Var.l(i3);
+                Object obj2 = rk1Var.h.get(i3 << 1);
                 if (l instanceof ub1) {
                     str = (j3 >= m || j3 < o) ? (j3 >= o || j3 < m) ? "cont" : "send" : "receive";
-                } else if (l instanceof suc) {
+                } else if (l instanceof hwc) {
                     str = "EB(" + l + ')';
-                } else if (qv5.a(l, a21.f) || qv5.a(l, a21.g)) {
+                } else if (yv5.a(l, a21.f) || yv5.a(l, a21.g)) {
                     str = "resuming_sender";
                 } else {
                     if (l != null && !l.equals(a21.e) && !l.equals(a21.i) && !l.equals(a21.h) && !l.equals(a21.k) && !l.equals(a21.j) && !l.equals(a21.l)) {
@@ -1447,38 +1447,38 @@ public class y11 implements zf1 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void w(long j, sk1 sk1Var) {
+    public final void w(long j, rk1 rk1Var) {
         y11 y11Var;
-        sk1 sk1Var2;
-        sk1 sk1Var3;
-        while (sk1Var.d < j && (sk1Var3 = (sk1) sk1Var.c()) != null) {
-            sk1Var = sk1Var3;
+        rk1 rk1Var2;
+        rk1 rk1Var3;
+        while (rk1Var.d < j && (rk1Var3 = (rk1) rk1Var.c()) != null) {
+            rk1Var = rk1Var3;
         }
         while (true) {
-            sk1 sk1Var4 = sk1Var;
-            while (sk1Var4.d() && (sk1Var2 = (sk1) sk1Var4.c()) != null) {
-                sk1Var4 = sk1Var2;
+            rk1 rk1Var4 = rk1Var;
+            while (rk1Var4.d() && (rk1Var2 = (rk1) rk1Var4.c()) != null) {
+                rk1Var4 = rk1Var2;
             }
             while (true) {
                 Unsafe unsafe = rx.a;
                 long j2 = r;
-                s4a s4aVar = (s4a) unsafe.getObjectVolatile(this, j2);
-                if (s4aVar.d >= sk1Var4.d) {
+                a6a a6aVar = (a6a) unsafe.getObjectVolatile(this, j2);
+                if (a6aVar.d >= rk1Var4.d) {
                     return;
                 }
-                if (!sk1Var4.j()) {
+                if (!rk1Var4.j()) {
                     break;
                 }
                 while (true) {
                     Unsafe unsafe2 = rx.a;
                     y11Var = this;
-                    if (unsafe2.compareAndSwapObject(y11Var, r, s4aVar, sk1Var4)) {
-                        if (s4aVar.f()) {
-                            s4aVar.e();
+                    if (unsafe2.compareAndSwapObject(y11Var, r, a6aVar, rk1Var4)) {
+                        if (a6aVar.f()) {
+                            a6aVar.e();
                             return;
                         }
                         return;
-                    } else if (unsafe2.getObjectVolatile(y11Var, j2) != s4aVar) {
+                    } else if (unsafe2.getObjectVolatile(y11Var, j2) != a6aVar) {
                         break;
                     } else {
                         this = y11Var;
@@ -1486,32 +1486,32 @@ public class y11 implements zf1 {
                 }
                 this = y11Var;
             }
-            sk1Var = sk1Var4;
+            rk1Var = rk1Var4;
         }
     }
 
-    public final Object x(xy2 xy2Var, Object obj) {
-        wb1 wb1Var = new wb1(1, qwe.a(xy2Var));
+    public final Object x(wy2 wy2Var, Object obj) {
+        wb1 wb1Var = new wb1(1, hye.a(wy2Var));
         wb1Var.s();
-        wb1Var.resumeWith(new rj9(n()));
+        wb1Var.resumeWith(new xk9(n()));
         Object q = wb1Var.q();
-        return q == tz2.a ? q : gfc.a;
+        return q == sz2.a ? q : vgc.a;
     }
 
     public final void y(Object obj, wb1 wb1Var) {
-        wb1Var.resumeWith(new rj9(n()));
+        wb1Var.resumeWith(new xk9(n()));
     }
 
-    public final void z(ruc rucVar, boolean z) {
-        if (rucVar instanceof ub1) {
-            ((xy2) rucVar).resumeWith(new rj9(z ? l() : n()));
+    public final void z(gwc gwcVar, boolean z) {
+        if (gwcVar instanceof ub1) {
+            ((wy2) gwcVar).resumeWith(new xk9(z ? l() : n()));
             return;
         }
-        if (!(rucVar instanceof x11)) {
-            w95.i(rucVar, "Unexpected waiter: ");
+        if (!(gwcVar instanceof x11)) {
+            ea5.i(gwcVar, "Unexpected waiter: ");
             return;
         }
-        x11 x11Var = (x11) rucVar;
+        x11 x11Var = (x11) gwcVar;
         wb1 wb1Var = x11Var.b;
         wb1Var.getClass();
         x11Var.b = null;
@@ -1520,7 +1520,7 @@ public class y11 implements zf1 {
         if (k == null) {
             wb1Var.resumeWith(Boolean.FALSE);
         } else {
-            wb1Var.resumeWith(new rj9(k));
+            wb1Var.resumeWith(new xk9(k));
         }
     }
 }

@@ -1,44 +1,93 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
+import android.content.Context;
+import android.view.ViewPropertyAnimator;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class gi4 extends ReplacementSpan {
-    public final stb a;
-    public final Paint b;
-    public final int c;
-    public final nqb d;
+public final class gi4 extends pj5 {
+    public final /* synthetic */ ri4 E;
+    public final TextView r;
+    public final fi4 s;
+    public int w;
+    public final tl x;
+    public boolean y;
 
-    public gi4(String str, int i, stb stbVar) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.a = stbVar;
-        this.c = i;
-        this.d = new nqb(str, 9.33f, pl.o());
-        paint.setStyle(Paint.Style.FILL);
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public gi4(ri4 ri4Var, Context context) {
+        super(context, r2, 22, 15, false, r6);
+        hvb hvbVar;
+        this.E = ri4Var;
+        int i = lvb.L6;
+        hvbVar = ((e) ri4Var).resourceProvider;
+        TextView textView = new TextView(getContext());
+        this.r = textView;
+        textView.setTextSize(1, 14.0f);
+        jwb.X(textView, lvb.z6, ri4Var.getResourceProvider());
+        textView.setText(ag6.M0(ri4Var.getUserConfig().p() ? 2131750572 : 2131750571, null));
+        textView.setGravity(5);
+        int i2 = (ag6.a0 ? 3 : 5) | 48;
+        float f = this.b;
+        addView(textView, j0f.d(-1, -1.0f, i2, f, 16.66f, f, this.c));
+        textView.setAlpha(0.0f);
+        fi4 fi4Var = new fi4(this, getContext());
+        this.s = fi4Var;
+        this.x = new tl(fi4Var, 320L, j63.h, 0);
+        fi4Var.setTextSize(pl.M(10.0f));
+        fi4Var.setTypeface(pl.o());
+        fi4Var.setGravity(5);
+        fi4Var.setPadding(pl.M(4.66f), 0, pl.M(4.66f), 0);
+        int i3 = ag6.a0 ? 3 : 5;
+        float f2 = this.b;
+        addView(fi4Var, j0f.d(-1, -1.0f, i3 | 48, f2, 16.66f, f2, this.c));
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int v0 = wtb.v0(this.c, this.a);
-        int p1 = wtb.p1(0.15f, v0);
-        Paint paint2 = this.b;
-        paint2.setColor(p1);
-        float f2 = (i5 + i3) / 2.0f;
-        float M = pl.M(14.66f);
-        RectF rectF = pl.P;
-        float f3 = M / 2.0f;
-        rectF.set(f, f2 - f3, this.d.j() + f + pl.M(9.33f), f3 + f2);
-        canvas.drawRoundRect(rectF, pl.M(4.0f), pl.M(4.0f), paint2);
-        this.d.c(f + pl.M(4.66f), f2, 1.0f, v0, canvas);
+    public final void d(int i, boolean z) {
+        ri4 ri4Var = this.E;
+        String M0 = ag6.M0(ri4Var.getUserConfig().p() ? 2131750572 : 2131750571, null);
+        TextView textView = this.r;
+        textView.setText(M0);
+        int i2 = 0;
+        boolean z2 = i < 0;
+        if (!z2) {
+            int[] iArr = lvb.r8;
+            i2 = ri4Var.getThemedColor(iArr[i % iArr.length]);
+        }
+        this.w = i2;
+        fi4 fi4Var = this.s;
+        if (!z2) {
+            fi4Var.setEmojiColor(i2);
+        }
+        if (!z) {
+            this.x.a(this.w, true);
+        }
+        if (z2 != this.y) {
+            this.y = z2;
+            ViewPropertyAnimator duration = textView.animate().alpha(z2 ? 1.0f : 0.0f).setDuration(320L);
+            j63 j63Var = j63.h;
+            duration.setInterpolator(j63Var).start();
+            fi4Var.animate().alpha(z2 ? 0.0f : 1.0f).setDuration(320L).setInterpolator(j63Var).start();
+        }
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) (this.d.j() + pl.M(9.33f));
+    public final void e(CharSequence charSequence, boolean z) {
+        if (charSequence == null) {
+            charSequence = "";
+        }
+        boolean z2 = false;
+        if (charSequence.length() > 12) {
+            charSequence = charSequence.subSequence(0, 12);
+        }
+        fi4 fi4Var = this.s;
+        CharSequence m = ux3.m(charSequence, fi4Var.getPaint().getFontMetricsInt(), false, null, 0);
+        if (z && !ag6.a0) {
+            z2 = true;
+        }
+        fi4Var.c(m, z2, true);
     }
 }

@@ -1,55 +1,7 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import java.util.Set;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class qdd extends hcd implements v35, w35 {
-    public static final nv5 l = vdd.a;
-    public final Context c;
-    public final le9 d;
-    public final nv5 e;
-    public final Set f;
-    public final ag4 i;
-    public oqa j;
-    public edd k;
-
-    public qdd(Context context, le9 le9Var, ag4 ag4Var) {
-        super((byte) 1);
-        this.c = context;
-        this.d = le9Var;
-        this.i = ag4Var;
-        this.f = (Set) ag4Var.b;
-        this.e = l;
-    }
-
-    @Override // hcd
-    public final void U(ked kedVar) {
-        this.d.post(new cxd((Object) this, (Object) kedVar, false, (byte) 13));
-    }
-
-    @Override // v35
-    public final void onConnected(Bundle bundle) {
-        this.j.B(this);
-    }
-
-    @Override // w35
-    public final void onConnectionFailed(su2 su2Var) {
-        this.k.b(su2Var);
-    }
-
-    @Override // v35
-    public final void onConnectionSuspended(int i) {
-        edd eddVar = this.k;
-        cdd cddVar = (cdd) eddVar.f.s.get(eddVar.b);
-        if (cddVar != null) {
-            if (cddVar.k) {
-                cddVar.k(new su2(17, null, null));
-            } else {
-                cddVar.onConnectionSuspended(i);
-            }
-        }
-    }
+public abstract class qdd extends acd implements sdd {
+    public static final /* synthetic */ int b = 0;
 }

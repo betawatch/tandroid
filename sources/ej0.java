@@ -9,7 +9,7 @@ import android.text.TextUtils;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class ej0 {
     public Object a;
@@ -19,18 +19,18 @@ public final class ej0 {
     public Object e;
     public Object f;
 
-    public ej0(Context context, bj0 bj0Var, qib qibVar) {
+    public ej0(Context context, bj0 bj0Var, dkb dkbVar) {
         this.a = context;
         this.c = bj0Var;
-        this.d = qibVar;
-        this.e = new omf(this, true);
-        this.f = new omf(this, false);
+        this.d = dkbVar;
+        this.e = new dof(this, true);
+        this.f = new dof(this, false);
     }
 
     public final void a() {
         this.a = null;
-        if (((waa) this.f) != null) {
-            Utilities.e.a((waa) this.f);
+        if (((eca) this.f) != null) {
+            Utilities.e.a((eca) this.f);
         }
         Bitmap bitmap = (Bitmap) this.c;
         if (bitmap != null && !bitmap.isRecycled()) {
@@ -39,11 +39,11 @@ public final class ej0 {
         this.c = null;
     }
 
-    public final Bitmap b(hr5 hr5Var) {
-        if (hr5Var == null) {
+    public final Bitmap b(or5 or5Var) {
+        if (or5Var == null) {
             return null;
         }
-        return c(hr5Var.c, hr5Var.a, hr5Var.e, 0, false);
+        return c(or5Var.c, or5Var.a, or5Var.e, 0, false);
     }
 
     public final Bitmap c(Bitmap bitmap, String str, int i, int i2, boolean z) {
@@ -55,18 +55,18 @@ public final class ej0 {
             if (bitmap2 != null) {
                 return bitmap2;
             }
-            if (((waa) this.f) != null) {
+            if (((eca) this.f) != null) {
                 return null;
             }
         }
-        if (((waa) this.f) != null) {
-            Utilities.e.a((waa) this.f);
+        if (((eca) this.f) != null) {
+            Utilities.e.a((eca) this.f);
         }
         this.a = str;
         vq3 vq3Var = Utilities.e;
-        waa waaVar = new waa(this, bitmap, i, i2, str, z);
-        this.f = waaVar;
-        vq3Var.b(waaVar);
+        eca ecaVar = new eca(this, bitmap, i, i2, str, z);
+        this.f = ecaVar;
+        vq3Var.b(ecaVar);
         return (Bitmap) this.c;
     }
 

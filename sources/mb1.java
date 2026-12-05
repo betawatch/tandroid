@@ -40,11 +40,11 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public class mb1 extends e {
     public boolean E;
-    public nva F;
+    public axa F;
     public float G;
     public final PointF[] H;
     public final PointF[] I;
@@ -61,16 +61,16 @@ public class mb1 extends e {
     public String T;
     public final byte U;
     public boolean V;
-    public gw8 W;
+    public e59 W;
     public yf0 X;
     public final byte Y;
     public ValueAnimator Z;
-    public gj4 a;
+    public ap3 a;
     public float a0;
     public kb1 b;
     public float b0;
     public TextView c;
-    public nva c0;
+    public axa c0;
     public CameraView d;
     public float d0;
     public final HandlerThread e;
@@ -126,7 +126,7 @@ public class mb1 extends e {
         if (f0()) {
             Utilities.e.b(new eb1(this, (byte) 7));
         }
-        int o = mka.o();
+        int o = tla.o();
         if (o == 0) {
             this.U = (byte) 8;
         } else if (o != 1) {
@@ -170,7 +170,7 @@ public class mb1 extends e {
         if (activity == null) {
             return null;
         }
-        ib1 ib1Var = new ib1(activity, new so5[]{new ActionBarLayout(activity, false)}, i, lb1Var);
+        ib1 ib1Var = new ib1(activity, new zo5[]{new ActionBarLayout(activity, false)}, i, lb1Var);
         ib1Var.v0(false);
         pl.k3(ib1Var, false);
         pl.q3(ib1Var, -16777216, false, null);
@@ -195,19 +195,19 @@ public class mb1 extends e {
         boolean z = this.E;
         a aVar = this.actionBar;
         byte b = this.Y;
-        dz7 dz7Var = null;
+        l08 l08Var = null;
         if (z) {
             aVar.L(-1, false);
             this.actionBar.K(-1, false);
             this.actionBar.setTitleColor(-1);
         } else if (b == 0) {
-            uub.l(aVar, 1, wtb.z6, null);
-            uub.l(this.actionBar, 3, wtb.u8, null);
-            uub.l(this.actionBar, 5, wtb.A8, null);
+            jwb.l(aVar, 1, lvb.z6, null);
+            jwb.l(this.actionBar, 3, lvb.u8, null);
+            jwb.l(this.actionBar, 5, lvb.A8, null);
         } else {
-            aVar.L(wtb.w0(null, wtb.z6, false), false);
-            this.actionBar.K(wtb.w0(null, wtb.u8, false), false);
-            this.actionBar.setTitleColor(wtb.w0(null, wtb.A8, false));
+            aVar.L(lvb.w0(null, lvb.z6, false), false);
+            this.actionBar.K(lvb.w0(null, lvb.u8, false), false);
+            this.actionBar.setTitleColor(lvb.w0(null, lvb.A8, false));
         }
         this.actionBar.setCastShadows(false);
         if (!pl.Q1() && !f0()) {
@@ -215,7 +215,7 @@ public class mb1 extends e {
             if (aVar2.J && aVar2.w == null) {
                 View view = new View(aVar2.getContext());
                 aVar2.w = view;
-                uub.h(wtb.x8, aVar2.K0, view);
+                jwb.h(lvb.x8, aVar2.K0, view);
                 aVar2.addView(aVar2.w);
                 FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) aVar2.w.getLayoutParams();
                 layoutParams.height = aVar2.getStatusBarInset();
@@ -224,13 +224,13 @@ public class mb1 extends e {
                 aVar2.w.setLayoutParams(layoutParams);
             }
         }
-        this.actionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 17));
+        this.actionBar.setActionBarMenuOnItemClick(new s8(this, (byte) 17));
         this.n.setColor(2130706432);
         Paint paint = this.r;
         paint.setColor(-1);
         paint.setStyle(Paint.Style.FILL);
         jb1 jb1Var = new jb1(this, context);
-        jb1Var.setOnTouchListener(new p8((byte) 21));
+        jb1Var.setOnTouchListener(new q8((byte) 21));
         this.fragmentView = jb1Var;
         if (f0()) {
             this.fragmentView.postDelayed(new eb1(this, (byte) 6), 450L);
@@ -239,9 +239,9 @@ public class mb1 extends e {
         }
         a aVar3 = this.actionBar;
         if (b == 0) {
-            int i = wtb.d6;
-            uub.h(i, null, aVar3);
-            uub.h(i, null, this.fragmentView);
+            int i = lvb.d6;
+            jwb.h(i, null, aVar3);
+            jwb.h(i, null, this.fragmentView);
         } else {
             aVar3.setBackgroundDrawable(null);
             this.actionBar.setAddToContainer(false);
@@ -252,10 +252,10 @@ public class mb1 extends e {
             jb1Var.addView(this.actionBar);
         }
         if (b == 2 || b == 3) {
-            this.actionBar.setTitle(qf6.M0(2131753870, null));
+            this.actionBar.setTitle(ag6.M0(2131753870, null));
         }
         Paint paint2 = new Paint(1);
-        paint2.setPathEffect(ea6.c());
+        paint2.setPathEffect(oa6.c());
         paint2.setColor(mo2.o(-1, 40));
         kb1 kb1Var = new kb1(context, paint2);
         this.b = kb1Var;
@@ -265,9 +265,9 @@ public class mb1 extends e {
         TextView textView = new TextView(context);
         this.c = textView;
         if (b == 3) {
-            textView.setTextColor(wtb.w0(null, wtb.D6, false));
+            textView.setTextColor(lvb.w0(null, lvb.D6, false));
         } else {
-            uub.X(textView, wtb.D6, null);
+            jwb.X(textView, lvb.D6, null);
         }
         this.c.setGravity(1);
         this.c.setTextSize(1, 16.0f);
@@ -278,16 +278,16 @@ public class mb1 extends e {
         this.h.setGravity(81);
         this.h.setAlpha(0.0f);
         if (b == 0) {
-            this.b.setText(qf6.M0(2131747184, null));
-            this.c.setText(qf6.M0(2131747183, null));
-            uub.X(this.b, wtb.G6, null);
+            this.b.setText(ag6.M0(2131747144, null));
+            this.c.setText(ag6.M0(2131747143, null));
+            jwb.X(this.b, lvb.G6, null);
             this.h.setTypeface(Typeface.MONOSPACE);
         } else {
             if (b == 1 || b == 3) {
-                this.b.setText(qf6.M0(2131753870, null));
+                this.b.setText(ag6.M0(2131753870, null));
             } else {
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(qf6.M0(2131753873, null));
-                String[] strArr = {qf6.M0(2131753878, null), qf6.M0(2131753868, null)};
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ag6.M0(2131753873, null));
+                String[] strArr = {ag6.M0(2131753878, null), ag6.M0(2131753868, null)};
                 int i2 = 0;
                 for (int i3 = 2; i2 < i3; i3 = 2) {
                     String spannableStringBuilder2 = spannableStringBuilder.toString();
@@ -300,8 +300,8 @@ public class mb1 extends e {
                     this.b.setMovementMethod(new ll((byte) 0));
                     spannableStringBuilder.replace(indexOf2, indexOf2 + 1, (CharSequence) " ");
                     spannableStringBuilder.replace(indexOf, i4, (CharSequence) " ");
-                    spannableStringBuilder.setSpan(new gec(strArr[i2], 0), i4, indexOf2, 33);
-                    spannableStringBuilder.setSpan(new zdc(pl.o()), i4, indexOf2, 33);
+                    spannableStringBuilder.setSpan(new vfc(strArr[i2], 0), i4, indexOf2, 33);
+                    spannableStringBuilder.setSpan(new ofc(pl.o()), i4, indexOf2, 33);
                     i2++;
                 }
                 this.b.setLinkTextColor(-1);
@@ -316,26 +316,26 @@ public class mb1 extends e {
             }
             this.h.setTextSize(1, 16.0f);
             this.h.setPadding(pl.M(10.0f), 0, pl.M(10.0f), pl.M(10.0f));
-            dz7Var = null;
-            this.h.setText(qf6.M0(2131753872, null));
+            l08Var = null;
+            this.h.setText(ag6.M0(2131753872, null));
             jb1Var.addView(this.h);
             ImageView imageView = new ImageView(context);
             this.w = imageView;
             imageView.setScaleType(ImageView.ScaleType.CENTER);
             this.w.setImageResource(R.drawable.qr_flashlight);
-            this.w.setBackgroundDrawable(wtb.K(pl.M(60.0f), 587202559));
+            this.w.setBackgroundDrawable(lvb.K(pl.M(60.0f), 587202559));
             jb1Var.addView(this.w);
             this.w.setOnClickListener(new s91(this, (byte) 2));
         }
         Activity parentActivity = getParentActivity();
         if (parentActivity instanceof LaunchActivity) {
-            dz7Var = ((LaunchActivity) parentActivity).t1;
+            l08Var = ((LaunchActivity) parentActivity).t1;
         }
-        if (dz7Var != null && this.a == null) {
-            gj4 gj4Var = new gj4((Object) dz7Var, (byte) 20);
-            dz7Var.b.add(gj4Var);
-            dz7Var.a();
-            this.a = gj4Var;
+        if (l08Var != null && this.a == null) {
+            ap3 ap3Var = new ap3(l08Var);
+            l08Var.b.add(ap3Var);
+            l08Var.a();
+            this.a = ap3Var;
         }
         this.fragmentView.setKeepScreenOn(true);
         return this.fragmentView;
@@ -352,7 +352,7 @@ public class mb1 extends e {
         cameraView.setUseMaxPreview(true);
         this.d.setOptimizeForBarcode(true);
         this.d.setDelegate(new bh0(this, (byte) 27));
-        ((ViewGroup) this.fragmentView).addView(this.d, 0, sye.c(-1.0f, -1));
+        ((ViewGroup) this.fragmentView).addView(this.d, 0, j0f.c(-1.0f, -1));
         if (this.Y != 0 || (textView = this.h) == null) {
             return;
         }
@@ -370,8 +370,8 @@ public class mb1 extends e {
         if (f0()) {
             return arrayList;
         }
-        arrayList.add(new wub(this.b, 256, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, wtb.G6));
-        arrayList.add(new wub(this.c, 256, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, wtb.D6));
+        arrayList.add(new lwb(this.b, 256, (Class[]) null, (Paint) null, (Drawable[]) null, (kwb) null, lvb.G6));
+        arrayList.add(new lwb(this.c, 256, (Class[]) null, (Paint) null, (Drawable[]) null, (kwb) null, lvb.D6));
         return arrayList;
     }
 
@@ -433,22 +433,22 @@ public class mb1 extends e {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void h0(Bitmap bitmap) {
-        hm7 hm7Var;
+        sm7 sm7Var;
         p1 p1Var = this.f0;
         if (this.d != null) {
             long elapsedRealtime = SystemClock.elapsedRealtime();
             try {
                 Size previewSize = this.d.getPreviewSize();
-                hm7 hm7Var2 = null;
+                sm7 sm7Var2 = null;
                 byte b = this.Y;
                 if (b == 0) {
                     try {
-                        hm7Var = MrzRecognizer.j(bitmap);
+                        sm7Var = MrzRecognizer.j(bitmap);
                     } catch (Exception unused) {
                     }
                 } else {
                     int min = (int) (Math.min(previewSize.getWidth(), previewSize.getHeight()) / 1.5f);
-                    p17 l0 = l0(previewSize, (previewSize.getWidth() - min) / 2, (previewSize.getHeight() - min) / 2, min, bitmap);
+                    z17 l0 = l0(previewSize, (previewSize.getWidth() - min) / 2, (previewSize.getHeight() - min) / 2, min, bitmap);
                     boolean z = this.P;
                     if (z) {
                         this.S++;
@@ -459,7 +459,7 @@ public class mb1 extends e {
                         this.T = str;
                         if (!z) {
                             this.P = true;
-                            this.V = this.O.I(str, new eb1(this, (byte) 0));
+                            this.V = this.O.C(str, new eb1(this, (byte) 0));
                             this.Q = SystemClock.elapsedRealtime();
                             pl.e3(new eb1(this, (byte) 1));
                         }
@@ -507,7 +507,7 @@ public class mb1 extends e {
             return;
         }
         return;
-        hm7Var = MrzRecognizer.i(bitmap);
+        sm7Var = MrzRecognizer.i(bitmap);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -528,21 +528,21 @@ public class mb1 extends e {
     /* JADX WARN: Type inference failed for: r5v6 */
     /* JADX WARN: Type inference failed for: r5v7 */
     /* JADX WARN: Type inference failed for: r5v9 */
-    public final p17 l0(Size size, int i, int i2, int i3, Bitmap bitmap) {
-        p17 p17Var;
+    public final z17 l0(Size size, int i, int i2, int i3, Bitmap bitmap) {
+        z17 z17Var;
         RectF rectF;
         yf0 yf0Var;
         float f;
         float f2;
         int i4;
-        p17 p17Var2;
+        z17 z17Var2;
         int i5;
         int i6;
-        mm6 mm6Var;
+        wm6 wm6Var;
         ?? r5;
         ?? r2;
         oo3 oo3Var;
-        p17 p17Var3 = null;
+        z17 z17Var3 = null;
         try {
             rectF = new RectF();
             yf0Var = this.X;
@@ -550,48 +550,48 @@ public class mb1 extends e {
             f2 = Float.MAX_VALUE;
             i4 = 0;
         } catch (Throwable unused) {
-            p17Var = p17Var3;
+            z17Var = z17Var3;
         }
         try {
             if (yf0Var == null || !yf0Var.b.k()) {
-                p17Var2 = null;
+                z17Var2 = null;
                 if (this.W != null) {
                     if (bitmap != null) {
                         int[] iArr = new int[bitmap.getWidth() * bitmap.getHeight()];
                         bitmap.getPixels(iArr, 0, bitmap.getWidth(), 0, 0, bitmap.getWidth(), bitmap.getHeight());
-                        mm6Var = new h79(bitmap.getWidth(), bitmap.getHeight(), iArr);
+                        wm6Var = new q89(bitmap.getWidth(), bitmap.getHeight(), iArr);
                         int width = bitmap.getWidth();
                         i6 = bitmap.getHeight();
                         i5 = width;
                     } else {
-                        kk8 kk8Var = new kk8(size.getWidth(), size.getHeight(), i, i2, i3, i3);
+                        rl8 rl8Var = new rl8(size.getWidth(), size.getHeight(), i, i2, i3, i3);
                         i5 = size.getWidth();
                         i6 = size.getHeight();
-                        mm6Var = kk8Var;
+                        wm6Var = rl8Var;
                     }
-                    oo3 j = this.W.j(new bj2((Object) new p17(mm6Var), (byte) 9));
-                    vj9[] vj9VarArr = (vj9[]) j.b;
-                    String str = (String) j.c;
-                    if (vj9VarArr.length == 0) {
+                    oo3 y = this.W.y(new aj2((Object) new z17(wm6Var), (byte) 9));
+                    bl9[] bl9VarArr = (bl9[]) y.b;
+                    String str = (String) y.c;
+                    if (bl9VarArr.length == 0) {
                         r5 = null;
                         rectF = null;
                     } else {
                         float f3 = Float.MIN_VALUE;
                         float f4 = Float.MAX_VALUE;
-                        for (vj9 vj9Var : vj9VarArr) {
-                            float f5 = vj9Var.a;
-                            float f6 = vj9Var.b;
+                        for (bl9 bl9Var : bl9VarArr) {
+                            float f5 = bl9Var.a;
+                            float f6 = bl9Var.b;
                             f2 = Math.min(f2, f5);
-                            f = Math.max(f, vj9Var.a);
+                            f = Math.max(f, bl9Var.a);
                             f4 = Math.min(f4, f6);
                             f3 = Math.max(f3, f6);
                         }
                         rectF.set(f2, f4, f, f3);
-                        if (vj9VarArr.length == 4) {
+                        if (bl9VarArr.length == 4) {
                             r5 = new PointF[4];
                             for (int i7 = 0; i7 < 4; i7++) {
-                                vj9 vj9Var2 = vj9VarArr[i7];
-                                r5[i7] = new PointF(vj9Var2.a / i5, vj9Var2.b / i6);
+                                bl9 bl9Var2 = bl9VarArr[i7];
+                                r5[i7] = new PointF(bl9Var2.a / i5, bl9Var2.b / i6);
                             }
                         } else {
                             r5 = null;
@@ -601,9 +601,9 @@ public class mb1 extends e {
                 } else {
                     i5 = 1;
                     i6 = 1;
-                    p17 p17Var4 = p17Var2;
-                    r5 = p17Var4;
-                    r2 = p17Var4;
+                    z17 z17Var4 = z17Var2;
+                    r5 = z17Var4;
+                    r2 = z17Var4;
                 }
             } else {
                 if (bitmap != null) {
@@ -642,7 +642,7 @@ public class mb1 extends e {
                     r5 = k0(pointArr, i5, i6);
                     if (pointArr.length == 0) {
                         rectF = null;
-                        p17Var2 = null;
+                        z17Var2 = null;
                         r2 = str2;
                     } else {
                         int length = pointArr.length;
@@ -650,20 +650,20 @@ public class mb1 extends e {
                         float f8 = Float.MAX_VALUE;
                         while (i4 < length) {
                             Point point = pointArr[i4];
-                            p17 p17Var5 = p17Var3;
+                            z17 z17Var5 = z17Var3;
                             f2 = Math.min(f2, point.x);
                             f = Math.max(f, point.x);
                             f8 = Math.min(f8, point.y);
                             f7 = Math.max(f7, point.y);
                             i4++;
-                            p17Var3 = p17Var5;
+                            z17Var3 = z17Var5;
                         }
-                        p17Var2 = p17Var3;
+                        z17Var2 = z17Var3;
                         rectF.set(f2, f8, f, f7);
                         r2 = str2;
                     }
                 } else {
-                    p17Var2 = null;
+                    z17Var2 = null;
                     if (bitmap != null) {
                         Bitmap e0 = e0(bitmap);
                         bitmap.recycle();
@@ -743,20 +743,20 @@ public class mb1 extends e {
                             }
                         }
                     }
-                    p17 p17Var42 = p17Var2;
-                    r5 = p17Var42;
-                    r2 = p17Var42;
+                    z17 z17Var42 = z17Var2;
+                    r5 = z17Var42;
+                    r2 = z17Var42;
                 }
             }
             if (TextUtils.isEmpty(r2)) {
                 pl.e3(new eb1(this, (byte) 8));
-                return p17Var2;
+                return z17Var2;
             }
             if (this.Y == 2 && !r2.startsWith("tg://login?token=")) {
                 pl.e3(new eb1(this, (byte) 8));
-                return p17Var2;
+                return z17Var2;
             }
-            p17 p17Var6 = new p17((byte) 13);
+            z17 z17Var6 = new z17((byte) 13);
             if (rectF != null) {
                 float M = pl.M(25.0f);
                 float M2 = pl.M(15.0f);
@@ -765,13 +765,13 @@ public class mb1 extends e {
                 float f14 = i6;
                 rectF.set(rectF.left / f13, rectF.top / f14, rectF.right / f13, rectF.bottom / f14);
             }
-            p17Var6.d = r5;
-            p17Var6.c = rectF;
-            p17Var6.b = r2;
-            return p17Var6;
+            z17Var6.d = r5;
+            z17Var6.c = rectF;
+            z17Var6.b = r2;
+            return z17Var6;
         } catch (Throwable unused2) {
             pl.e3(new eb1(this, (byte) 8));
-            return p17Var;
+            return z17Var;
         }
     }
 
@@ -793,16 +793,16 @@ public class mb1 extends e {
         }
         try {
             Point d1 = pl.d1();
-            p17 l0 = l0(null, 0, 0, 0, dr5.H(null, intent.getData(), d1.x, d1.y, true));
+            z17 l0 = l0(null, 0, 0, 0, kr5.H(null, intent.getData(), d1.x, d1.y, true));
             if (l0 != null) {
                 lb1 lb1Var = this.O;
                 if (lb1Var != null) {
-                    lb1Var.w((String) l0.b);
+                    lb1Var.v((String) l0.b);
                 }
                 finishFragment();
             }
         } catch (Throwable th) {
-            ve4.g(th, true);
+            ef4.g(th, true);
         }
     }
 
@@ -815,11 +815,11 @@ public class mb1 extends e {
             this.d = null;
         }
         this.e.quitSafely();
-        gj4 gj4Var = this.a;
-        if (gj4Var != null) {
-            dz7 dz7Var = (dz7) gj4Var.b;
-            if (dz7Var.b.remove(gj4Var)) {
-                dz7Var.a();
+        ap3 ap3Var = this.a;
+        if (ap3Var != null) {
+            l08 l08Var = (l08) ap3Var.a;
+            if (l08Var.b.remove(ap3Var)) {
+                l08Var.a();
             }
             this.a = null;
         }

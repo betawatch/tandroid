@@ -1,32 +1,15 @@
 // default package
 
-import android.os.StrictMode;
-import java.util.Locale;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.atomic.AtomicLong;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class q73 implements ThreadFactory {
-    public static final ThreadFactory e = Executors.defaultThreadFactory();
-    public final AtomicLong a = new AtomicLong();
-    public final String b;
-    public final byte c;
-    public final StrictMode.ThreadPolicy d;
+public final class q73 {
+    public final wr2 a;
+    public final HashSet b = new HashSet();
+    public final HashSet c = new HashSet();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public q73(String str, int i, StrictMode.ThreadPolicy threadPolicy) {
-        this.b = str;
-        this.c = i;
-        this.d = threadPolicy;
-    }
-
-    @Override // java.util.concurrent.ThreadFactory
-    public final Thread newThread(Runnable runnable) {
-        Thread newThread = e.newThread(new zw2((Object) this, (Object) runnable, (byte) 23));
-        Locale locale = Locale.ROOT;
-        newThread.setName(this.b + " Thread #" + this.a.getAndIncrement());
-        return newThread;
+    public q73(wr2 wr2Var) {
+        this.a = wr2Var;
     }
 }

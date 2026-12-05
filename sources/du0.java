@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class du0 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -39,7 +39,7 @@ public final /* synthetic */ class du0 implements RequestDelegate {
                                     for (int i = 0; i < vector.objects.size(); i++) {
                                         ju0Var2.j.add((TLRPC.User) vector.objects.get(i));
                                     }
-                                    ah7.s1(ju0Var2.a).k4(ju0Var2.j, false);
+                                    kh7.s1(ju0Var2.a).k4(ju0Var2.j, false);
                                     break;
                                 }
                                 break;
@@ -49,10 +49,10 @@ public final /* synthetic */ class du0 implements RequestDelegate {
                                 ju0Var2.k = false;
                                 if (tLObject2 instanceof TLRPC.messages_Chats) {
                                     TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject2;
-                                    ah7.s1(i2).d4(messages_chats.chats, false);
+                                    kh7.s1(i2).d4(messages_chats.chats, false);
                                     ju0Var2.l.addAll(messages_chats.chats);
                                 }
-                                es7.f(i2).k(es7.O3, new Object[0]);
+                                rt7.f(i2).k(rt7.Q3, new Object[0]);
                                 break;
                         }
                     }
@@ -75,7 +75,7 @@ public final /* synthetic */ class du0 implements RequestDelegate {
                                     for (int i = 0; i < vector.objects.size(); i++) {
                                         ju0Var2.j.add((TLRPC.User) vector.objects.get(i));
                                     }
-                                    ah7.s1(ju0Var2.a).k4(ju0Var2.j, false);
+                                    kh7.s1(ju0Var2.a).k4(ju0Var2.j, false);
                                     break;
                                 }
                                 break;
@@ -85,10 +85,10 @@ public final /* synthetic */ class du0 implements RequestDelegate {
                                 ju0Var2.k = false;
                                 if (tLObject2 instanceof TLRPC.messages_Chats) {
                                     TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject2;
-                                    ah7.s1(i2).d4(messages_chats.chats, false);
+                                    kh7.s1(i2).d4(messages_chats.chats, false);
                                     ju0Var2.l.addAll(messages_chats.chats);
                                 }
-                                es7.f(i2).k(es7.O3, new Object[0]);
+                                rt7.f(i2).k(rt7.Q3, new Object[0]);
                                 break;
                         }
                     }

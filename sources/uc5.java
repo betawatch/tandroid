@@ -1,195 +1,149 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class uc5 {
-    public final int a;
-    public px3 c;
-    public em d;
-    public boolean e;
-    public boolean f;
-    public long g;
-    public String l;
-    public final Drawable[] b = new Drawable[6];
-    public final oo3 h = new oo3((byte) 8);
-    public final HashSet i = new HashSet();
-    public boolean j = false;
-    public final xc2 k = new xc2(this, 1);
-    public final RectF m = new RectF();
+public final class uc5 extends gta {
+    public LinearGradient O0;
+    public int P0;
+    public final Matrix Q0;
+    public float R0;
+    public float S0;
+    public float T0;
+    public float U0;
+    public float V0;
+    public long W0;
+    public final /* synthetic */ nd5 X0;
 
-    public uc5(int i) {
-        int i2 = 0;
-        this.a = i;
-        while (true) {
-            Drawable[] drawableArr = this.b;
-            if (i2 >= drawableArr.length) {
-                this.g = System.currentTimeMillis();
-                return;
-            } else {
-                drawableArr[i2] = tx3.g(fd5.W0());
-                i2++;
-            }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uc5(nd5 nd5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.X0 = nd5Var;
+        this.Q0 = new Matrix();
+        this.R0 = -1.0f;
+    }
+
+    @Override // gta
+    public final void d(int i) {
+        super.d(i);
+        int textWidth = getTextWidth();
+        if (textWidth != this.P0) {
+            float f = textWidth;
+            this.V0 = 1.3f * f;
+            float textHeight = getTextHeight();
+            float f2 = f * 2.0f;
+            int w0 = lvb.w0(null, lvb.Zh, false);
+            int w02 = lvb.w0(null, lvb.bi, false);
+            int i2 = lvb.ai;
+            this.O0 = new LinearGradient(0.0f, textHeight, f2, 0.0f, new int[]{w0, w02, lvb.w0(null, i2, false), lvb.w0(null, i2, false)}, new float[]{0.0f, 0.38f, 0.76f, 1.0f}, Shader.TileMode.CLAMP);
+            getPaint().setShader(this.O0);
+            this.P0 = textWidth;
         }
     }
 
-    public final void a() {
-        boolean isEmpty = this.i.isEmpty();
-        boolean z = !isEmpty;
-        if (this.j != z) {
-            this.j = z;
-            em emVar = this.d;
-            xc2 xc2Var = this.k;
-            if (isEmpty) {
-                if (emVar != null) {
-                    emVar.n(xc2Var);
-                }
-            } else if (emVar != null) {
-                emVar.a(xc2Var);
-            }
-        }
-    }
-
-    public final boolean b(Canvas canvas, RectF rectF, float f) {
+    /* JADX WARN: Removed duplicated region for block: B:12:0x0060  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x00bc  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x008e  */
+    @Override // gta, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        float f;
         long j;
         float f2;
-        float M = pl.M(6.0f);
-        RectF rectF2 = this.m;
-        rectF2.set(rectF);
-        float f3 = -M;
-        rectF2.inset(f3, f3);
-        canvas.saveLayerAlpha(rectF2.left, rectF2.top, rectF2.right, rectF2.bottom, es7.d4, 31);
-        long currentTimeMillis = (this.a * 45) + System.currentTimeMillis();
-        long j2 = currentTimeMillis - this.g;
-        float f4 = j2 / 180.0f;
-        float min = Math.min(1.0f, f4);
-        boolean z = this.f;
-        Drawable[] drawableArr = this.b;
-        boolean z2 = false;
-        if (!z || this.d == null || this.c == null || !this.e) {
-            j = j2;
-            canvas.save();
-            rectF2.set(rectF);
-            rectF2.offset(0.0f, (rectF.height() + M) * (min - 1.0f));
-            canvas.translate(rectF2.left, rectF2.top);
-            drawableArr[1].setBounds(0, 0, (int) rectF2.width(), (int) rectF2.height());
-            drawableArr[1].setAlpha(es7.K1);
-            drawableArr[1].draw(canvas);
-            drawableArr[1].setAlpha(es7.d4);
-            canvas.restore();
-        } else {
-            rectF2.set(rectF);
-            rectF2.offset(0.0f, (min - 1.0f) * (rectF.height() + M));
-            if (f < 1.0f) {
-                canvas.save();
-                f2 = 0.0f;
-                j = j2;
-                this.c.setBounds(0, 0, (int) rectF2.width(), (int) rectF2.height());
-                canvas.translate(rectF2.left, rectF2.top);
-                this.c.setAlpha((int) ((1.0f - f) * 255.0f));
-                this.c.draw(canvas);
-                this.c.setAlpha(es7.d4);
-                canvas.restore();
-            } else {
-                j = j2;
-                f2 = 0.0f;
-            }
-            if (f > f2) {
-                canvas.save();
-                rectF2.inset(pl.M(-4.0f), pl.M(-4.0f));
-                this.d.setBounds(0, 0, (int) rectF2.width(), (int) rectF2.height());
-                canvas.translate(rectF2.left, rectF2.top);
-                this.d.setAlpha((int) (f * 255.0f));
-                this.d.draw(canvas);
-                this.d.setAlpha(es7.d4);
-                canvas.restore();
-            }
-        }
-        rectF2.set(rectF);
-        rectF2.offset(0.0f, (rectF.height() + M) * min);
-        canvas.save();
-        canvas.translate(rectF2.left, rectF2.top);
-        drawableArr[0].setBounds(0, 0, (int) rectF2.width(), (int) rectF2.height());
-        drawableArr[0].setAlpha(es7.K1);
-        drawableArr[0].draw(canvas);
-        drawableArr[0].setAlpha(es7.d4);
-        canvas.restore();
-        if (f4 >= 1.0f) {
-            if (this.f && this.e) {
-                z2 = true;
-            } else {
-                this.g = currentTimeMillis - (j % 180);
-                int i = 0;
-                while (i < drawableArr.length - 1) {
-                    int i2 = i + 1;
-                    drawableArr[i] = drawableArr[i2];
-                    i = i2;
+        float f3;
+        float h;
+        float f4;
+        if (this.O0 != null) {
+            nd5 nd5Var = this.X0;
+            le2 le2Var = nd5Var.P2;
+            if (le2Var != null && le2Var.k()) {
+                long currentTimeMillis = (nd5Var.P2.b.schedule_date * 1000) - ConnectionsManager.getInstance(nd5Var.j1.a).getCurrentTimeMillis();
+                if (currentTimeMillis < 0) {
+                    f = 1.0f;
+                } else if (currentTimeMillis < 5000) {
+                    f = 1.0f - (currentTimeMillis / 5000.0f);
                 }
-                drawableArr[drawableArr.length - 1] = tx3.g(fd5.W0());
-                if (this.f) {
-                    this.e = true;
+                Matrix matrix = this.Q0;
+                matrix.reset();
+                matrix.postTranslate((-this.P0) * 0.7f * f, 0.0f);
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                j = elapsedRealtime - this.W0;
+                if (j > 20) {
+                    j = 17;
                 }
-            }
-        }
-        rectF2.set(rectF);
-        float f5 = (int) f3;
-        rectF2.inset(f5, f5);
-        float f6 = rectF2.left;
-        float f7 = rectF2.top;
-        rectF2.set(f6, f7, rectF2.right, f7 + M);
-        oo3 oo3Var = this.h;
-        oo3Var.r(canvas, rectF2, 1, 1.0f);
-        rectF2.set(rectF);
-        rectF2.inset(f5, f5);
-        float f8 = rectF2.left;
-        float f9 = rectF2.bottom;
-        rectF2.set(f8, f9 - M, rectF2.right, f9);
-        oo3Var.r(canvas, rectF2, 3, 1.0f);
-        canvas.restore();
-        return !z2;
-    }
-
-    public final void c() {
-        TLRPC.Document document;
-        if (this.d == null || this.l == null) {
-            return;
-        }
-        int k = ygc.k();
-        TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
-        tL_inputStickerSetShortName.short_name = "StaticEmoji";
-        TLRPC.TL_messages_stickerSet m0 = iw6.d0(k).m0(tL_inputStickerSetShortName, 0, false, true, new xl3(this, (byte) 16));
-        if (m0 != null) {
-            String replace = this.l.replace("️", "");
-            ArrayList<TLRPC.Document> arrayList = m0.documents;
-            int size = arrayList.size();
-            int i = 0;
-            while (true) {
-                document = null;
-                if (i >= size) {
-                    break;
+                this.W0 = elapsedRealtime;
+                f2 = this.T0;
+                if (f2 != 0.0f || this.U0 >= f2) {
+                    SecureRandom secureRandom = Utilities.b;
+                    this.T0 = secureRandom.nextInt(rt7.d3) + 1500;
+                    this.U0 = 0.0f;
+                    f3 = this.R0;
+                    if (f3 == -1.0f) {
+                        f3 = ((secureRandom.nextInt(100) - 50) * 0.2f) / 50.0f;
+                        this.R0 = f3;
+                    }
+                    this.S0 = f3;
+                    this.R0 = ((secureRandom.nextInt(100) - 50) * 0.2f) / 50.0f;
                 }
-                TLRPC.Document document2 = arrayList.get(i);
-                i++;
-                TLRPC.Document document3 = document2;
-                if (TextUtils.equals(u87.V(document3, null, null).replace("️", ""), replace)) {
-                    document = document3;
-                    break;
+                float f5 = j;
+                h = zt2.h(f5 * 0.02f, nd5Var.E2, 1.0f * f5, this.U0);
+                this.U0 = h;
+                f4 = this.T0;
+                if (h > f4) {
+                    this.U0 = f4;
+                    h = f4;
                 }
+                float interpolation = j63.g.getInterpolation(h / f4);
+                float f6 = this.V0;
+                float f7 = this.S0;
+                matrix.postTranslate(((((this.R0 - f7) * interpolation) + f7) * f6) - (f6 / 2.0f), 0.0f);
+                this.O0.setLocalMatrix(matrix);
+                invalidate();
             }
-            if (document != null) {
-                em emVar = this.d;
-                emVar.e = document;
-                emVar.i(false);
-            } else {
-                ve4.d("emoji \"" + this.l + "\" not found in addemoji/" + tL_inputStickerSetShortName.short_name);
+            f = 0.0f;
+            Matrix matrix2 = this.Q0;
+            matrix2.reset();
+            matrix2.postTranslate((-this.P0) * 0.7f * f, 0.0f);
+            long elapsedRealtime2 = SystemClock.elapsedRealtime();
+            j = elapsedRealtime2 - this.W0;
+            if (j > 20) {
             }
+            this.W0 = elapsedRealtime2;
+            f2 = this.T0;
+            if (f2 != 0.0f) {
+            }
+            SecureRandom secureRandom2 = Utilities.b;
+            this.T0 = secureRandom2.nextInt(rt7.d3) + 1500;
+            this.U0 = 0.0f;
+            f3 = this.R0;
+            if (f3 == -1.0f) {
+            }
+            this.S0 = f3;
+            this.R0 = ((secureRandom2.nextInt(100) - 50) * 0.2f) / 50.0f;
+            float f52 = j;
+            h = zt2.h(f52 * 0.02f, nd5Var.E2, 1.0f * f52, this.U0);
+            this.U0 = h;
+            f4 = this.T0;
+            if (h > f4) {
+            }
+            float interpolation2 = j63.g.getInterpolation(h / f4);
+            float f62 = this.V0;
+            float f72 = this.S0;
+            matrix2.postTranslate(((((this.R0 - f72) * interpolation2) + f72) * f62) - (f62 / 2.0f), 0.0f);
+            this.O0.setLocalMatrix(matrix2);
+            invalidate();
         }
+        super.onDraw(canvas);
     }
 }

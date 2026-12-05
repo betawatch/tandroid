@@ -1,335 +1,266 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class jl7 {
-    public final float[] a;
-    public final float[] b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final boolean f;
-    public final float[] g;
-    public final float[] h;
-    public final float[] i;
-    public final float[] j = new float[3];
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.BitmapFactory;
+import android.os.Binder;
+import android.os.DeadObjectException;
+import android.os.Parcel;
+import android.os.PersistableBundle;
+import android.os.Process;
+import android.os.RemoteException;
+import android.text.TextUtils;
+import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.concurrent.Callable;
 
-    public jl7(float[] fArr, float[] fArr2, float f, float f2, float f3) {
-        this.a = fArr;
-        this.b = fArr2;
-        this.c = f;
-        this.d = f2;
-        this.e = f3;
-        this.f = f2 > f;
-        this.g = new float[fArr.length];
-        this.h = new float[fArr.length];
-        this.i = new float[fArr.length];
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class jl7 implements Callable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ jl7(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:75:0x01ab  */
+    /* JADX WARN: Code restructure failed: missing block: B:183:0x0329, code lost:
+    
+        zf6.i("Shortcut must have an intent");
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:184:?, code lost:
+    
+        return null;
+     */
+    @Override // java.util.concurrent.Callable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void a(int[] iArr, int[] iArr2, float f, kl7 kl7Var, boolean z) {
-        float[] fArr;
-        float[] fArr2;
-        float[] fArr3;
-        float[] fArr4;
+    public final Object call() {
+        eld eldVar;
         int i;
-        int i2;
-        float f2;
-        int i3;
-        int i4;
-        float[] fArr5;
-        float f3;
-        float min;
-        int i5;
-        float f4;
-        float f5;
-        int i6;
-        int i7;
-        jl7 jl7Var = this;
-        int length = iArr.length;
-        int length2 = iArr2.length;
-        int i8 = 0;
-        int i9 = 0;
-        float f6 = 0.0f;
-        while (true) {
-            fArr = jl7Var.h;
-            fArr2 = jl7Var.a;
-            fArr3 = jl7Var.g;
-            if (i8 >= length2) {
-                break;
-            }
-            int i10 = iArr2[i8];
-            int i11 = 0;
-            int i12 = 0;
-            double d = 0.0d;
-            while (i12 < i10) {
-                float[] fArr6 = fArr3;
-                float f7 = fArr2[iArr[i9 + i12]];
-                if (f7 > 0.0f) {
-                    i6 = i8;
-                    i7 = i9;
-                    i11++;
-                    d = Math.log(f7) + d;
-                } else {
-                    i6 = i8;
-                    i7 = i9;
-                }
-                i12++;
-                i8 = i6;
-                fArr3 = fArr6;
-                i9 = i7;
-            }
-            float[] fArr7 = fArr3;
-            int i13 = i8;
-            int i14 = i9;
-            float exp = i11 > 0 ? (float) Math.exp(d / i11) : 1.0f;
-            float f8 = 0.0f;
-            int i15 = 0;
-            while (i15 < i10) {
-                int i16 = i14 + i15;
-                float f9 = fArr2[iArr[i16]];
-                if (f9 > 0.0f) {
-                    i5 = i15;
-                    f4 = f8;
-                    f5 = x07.d(f9, exp, 1.22f, 0.8196721f);
-                } else {
-                    i5 = i15;
-                    f4 = f8;
-                    f5 = 1.0f;
-                }
-                fArr7[i16] = f5;
-                f8 = f4 + f5;
-                i15 = i5 + 1;
-            }
-            float f10 = f8;
-            for (int i17 = 0; i17 < i10; i17++) {
-                int i18 = i14 + i17;
-                fArr7[i18] = fArr7[i18] / f10;
-            }
-            float f11 = 1.0f / (exp * f10);
-            fArr[i13] = f11;
-            f6 += f11;
-            i9 = i14 + iArr2[i13];
-            i8 = i13 + 1;
-        }
-        float f12 = 1.0f;
-        int i19 = 0;
-        while (i19 <= 8) {
-            float f13 = 8.0f;
-            float f14 = i19 / 8.0f;
-            float f15 = 0.0f;
-            int i20 = 0;
-            while (true) {
-                fArr4 = jl7Var.i;
-                if (i20 >= length2) {
-                    break;
-                }
-                float f16 = f13;
-                int i21 = i20;
-                int i22 = length;
-                float pow = (float) (Math.pow(iArr2[i20] / length, f14) * Math.pow(fArr[i20] / f6, f12 - f14));
-                fArr4[i21] = pow;
-                f15 += pow;
-                i20 = i21 + 1;
-                i19 = i19;
-                f13 = f16;
-                length = i22;
-                f6 = f6;
-                fArr = fArr;
-            }
-            int i23 = length;
-            int i24 = i19;
-            float f17 = f13;
-            float f18 = f6;
-            float[] fArr8 = fArr;
-            for (int i25 = 0; i25 < length2; i25++) {
-                fArr4[i25] = fArr4[i25] / f15;
-            }
-            float f19 = jl7Var.e;
-            float[] fArr9 = jl7Var.b;
-            boolean z2 = jl7Var.f;
-            float f20 = jl7Var.c;
-            float[] fArr10 = jl7Var.j;
-            if (z2) {
-                int i26 = 0;
-                int i27 = 0;
-                double d2 = 0.0d;
-                double d3 = 0.0d;
-                i2 = 1;
-                while (i26 < iArr2.length) {
-                    int i28 = 0;
-                    while (i28 < iArr2[i26]) {
-                        int i29 = iArr[i27];
-                        float f21 = fArr2[i29];
-                        int i30 = i26;
-                        int i31 = length2;
-                        double d4 = f21 > 0.0f ? fArr9[i29] : 0.3f;
-                        if (f21 <= 0.0f) {
-                            f21 = f12;
-                        }
-                        d2 = (Math.log((f21 * fArr4[i30]) / fArr3[i27]) * d4) + d2;
-                        d3 += d4;
-                        i28++;
-                        i27++;
-                        length2 = i31;
-                        i26 = i30;
+        switch (this.a) {
+            case 0:
+                ay ayVar = (ay) this.b;
+                ayVar.d.set(true);
+                try {
+                    Process.setThreadPriority(10);
+                    ayVar.a();
+                    Binder.flushPendingCommands();
+                    return null;
+                } catch (Throwable th) {
+                    try {
+                        ayVar.c.set(true);
+                        throw th;
+                    } finally {
+                        ayVar.b(null);
                     }
-                    i26++;
                 }
-                i = length2;
-                f2 = 0.3f;
-                float exp2 = (float) Math.exp(d2 / d3);
-                float f22 = jl7Var.d;
-                fArr10[0] = Math.max(f20, Math.min(f22, exp2));
-                if (f19 >= f20 && f19 <= f22) {
-                    fArr10[1] = f19;
-                    i3 = 2;
-                    i4 = 0;
-                    while (i4 < i3) {
-                        float f23 = fArr10[i4];
-                        int i32 = i3;
-                        int i33 = i4;
-                        float log = (float) Math.log(f23);
-                        if (f19 > 0.0f) {
-                            fArr5 = fArr9;
-                            f3 = (Math.abs(log - ((float) Math.log(f19))) * 0.08f) + 0.0f;
+            case 1:
+                ArrayList arrayList = new ArrayList();
+                Iterator it = ((ws) ((ShortcutInfoCompatSaverImpl) this.b).b.values()).iterator();
+                while (true) {
+                    zs zsVar = (zs) it;
+                    if (!zsVar.hasNext()) {
+                        return arrayList;
+                    }
+                    era eraVar = ((kra) zsVar.next()).c;
+                    era eraVar2 = new era();
+                    eraVar2.a = eraVar.a;
+                    eraVar2.b = eraVar.b;
+                    Intent[] intentArr = eraVar.c;
+                    eraVar2.c = (Intent[]) Arrays.copyOf(intentArr, intentArr.length);
+                    eraVar2.d = eraVar.d;
+                    eraVar2.e = eraVar.e;
+                    eraVar2.f = eraVar.f;
+                    eraVar2.g = eraVar.g;
+                    eraVar2.h = eraVar.h;
+                    eraVar2.k = eraVar.k;
+                    eraVar2.l = eraVar.l;
+                    eraVar2.m = eraVar.m;
+                    jd8[] jd8VarArr = eraVar.i;
+                    if (jd8VarArr != null) {
+                        eraVar2.i = (jd8[]) Arrays.copyOf(jd8VarArr, jd8VarArr.length);
+                    }
+                    if (eraVar.j != null) {
+                        eraVar2.j = new HashSet(eraVar.j);
+                    }
+                    PersistableBundle persistableBundle = eraVar.n;
+                    if (persistableBundle != null) {
+                        eraVar2.n = persistableBundle;
+                    }
+                    if (TextUtils.isEmpty(eraVar2.e)) {
+                        zf6.i("Shortcut must have a non-empty label");
+                        return null;
+                    }
+                    Intent[] intentArr2 = eraVar2.c;
+                    if (intentArr2 != null && intentArr2.length != 0) {
+                        arrayList.add(eraVar2);
+                    }
+                }
+                break;
+            case 2:
+                return BitmapFactory.decodeFile(((kra) this.b).b);
+            case 3:
+                wpd wpdVar = (wpd) this.b;
+                ti0 ti0Var = wpdVar.e;
+                synchronized (ti0Var.a) {
+                    if (ti0Var.b != 3) {
+                        boolean z = ti0Var.b == 1;
+                        synchronized (ti0Var.a) {
+                            eldVar = ti0Var.i;
+                        }
+                        ti0 ti0Var2 = wpdVar.e;
+                        if (eldVar == null) {
+                            ti0Var2.k(0);
+                            int i2 = wpdVar.d;
+                            fj0 fj0Var = pwd.h;
+                            ti0Var2.j(rt7.r1, i2, fj0Var);
+                            wpdVar.c(fj0Var);
                         } else {
-                            fArr5 = fArr9;
-                            f3 = 0.0f;
-                        }
-                        if (z2) {
-                            f3 = a10.x(log, 0.4f, log, f3);
-                        }
-                        float f24 = f + f3;
-                        int length3 = iArr.length;
-                        float f25 = Float.MAX_VALUE;
-                        float[] fArr11 = fArr5;
-                        float f26 = 0.0f;
-                        float f27 = 0.0f;
-                        int i34 = 0;
-                        int i35 = 0;
-                        while (i34 < iArr2.length) {
-                            float f28 = fArr4[i34];
-                            int i36 = i35;
-                            int i37 = i34;
-                            float f29 = f26;
-                            int i38 = i36;
-                            float f30 = f19;
-                            int i39 = 0;
-                            while (i39 < iArr2[i37]) {
-                                float f31 = fArr3[i38] * f28;
-                                f25 = Math.min(f25, f31);
-                                float max = Math.max(f29, f31);
-                                float f32 = fArr2[iArr[i38]];
-                                int i40 = i39;
-                                float f33 = (fArr3[i38] * f23) / f28;
-                                if (f32 > 0.0f) {
-                                    float min2 = f12 - (Math.min(f32, f33) / Math.max(f32, f33));
-                                    min = (((min2 * 1.5f * min2) + min2) * fArr11[iArr[i38]]) + f27;
-                                } else {
-                                    float f34 = f12;
-                                    min = ((f34 - (Math.min(f34, f33) / Math.max(f34, f33))) * f2) + f27;
-                                }
-                                float f35 = min;
-                                float log2 = (float) Math.log(f31 * length3);
-                                f27 = a10.x(log2, f2, log2, f35);
-                                i39 = i40 + 1;
-                                i38++;
-                                f29 = max;
-                                f12 = 1.0f;
-                            }
-                            int i41 = i37 + 1;
-                            i35 = i38;
-                            f19 = f30;
-                            f12 = 1.0f;
-                            f26 = f29;
-                            i34 = i41;
-                        }
-                        float f36 = f19;
-                        float log3 = (float) Math.log((f26 / f25) / 1.5f);
-                        if (log3 > 0.0f) {
-                            f27 = (log3 * f17) + f27;
-                        }
-                        float f37 = f24 + f27;
-                        if (f37 < kl7Var.f - 1.0E-5f) {
-                            int length4 = iArr.length;
-                            kl7Var.f = f37;
-                            kl7Var.d = z;
-                            kl7Var.c = (int[]) iArr.clone();
-                            kl7Var.e = (int[]) iArr2.clone();
-                            f12 = 1.0f;
-                            kl7Var.a = z ? 1.0f / f23 : f23;
-                            kl7Var.b = new float[length4 << 2];
-                            float f38 = 0.0f;
-                            int i42 = 0;
-                            int i43 = 0;
-                            while (i42 < iArr2.length) {
-                                float f39 = i42 == iArr2.length + (-1) ? 1.0f : fArr4[i42] + f38;
-                                float f40 = 0.0f;
-                                int i44 = 0;
-                                while (true) {
-                                    int i45 = iArr2[i42];
-                                    if (i44 < i45) {
-                                        float f41 = i44 == i45 + (-1) ? 1.0f : f40 + fArr3[i43];
-                                        int i46 = iArr[i43];
-                                        int i47 = i42;
-                                        float[] fArr12 = kl7Var.b;
-                                        int i48 = i46 << 2;
-                                        if (z) {
-                                            fArr12[i48] = f38;
-                                            fArr12[i48 + 1] = f40;
-                                            fArr12[i48 + 2] = f39;
-                                            fArr12[i48 + 3] = f41;
+                            String packageName = ti0Var2.g.getPackageName();
+                            int i3 = 25;
+                            int i4 = 3;
+                            int i5 = 25;
+                            while (true) {
+                                if (i5 >= 3) {
+                                    try {
+                                        tkd tkdVar = (tkd) eldVar;
+                                        Parcel X = tkdVar.X();
+                                        X.writeInt(i5);
+                                        X.writeString(packageName);
+                                        X.writeString("subs");
+                                        Parcel Y = tkdVar.Y(X, 1);
+                                        int readInt = Y.readInt();
+                                        Y.recycle();
+                                        if (readInt == 0) {
+                                            wtd.g("BillingClient", "highestLevelSupportedForSubs: " + i5);
+                                            i4 = readInt;
                                         } else {
-                                            fArr12[i48] = f40;
-                                            fArr12[i48 + 1] = f38;
-                                            fArr12[i48 + 2] = f41;
-                                            fArr12[i48 + 3] = f39;
+                                            i5--;
+                                            i4 = readInt;
                                         }
-                                        i44++;
-                                        i43++;
-                                        f40 = f41;
-                                        i42 = i47;
+                                    } catch (Exception e) {
+                                        wtd.i("BillingClient", "Exception while checking if billing is supported; try to reconnect", e);
+                                        boolean z2 = e instanceof DeadObjectException;
+                                        int i6 = z2 ? 91 : e instanceof RemoteException ? 90 : e instanceof SecurityException ? 92 : 42;
+                                        String a = xq8.c(i6, 42) ? xvd.a(e) : null;
+                                        wpdVar.e.k(0);
+                                        wpdVar.b(z2 ? pwd.h : pwd.f, i6, a, z);
+                                        wpdVar.c(z2 ? pwd.h : pwd.f);
+                                    }
+                                } else {
+                                    i5 = 0;
+                                }
+                            }
+                            ti0Var2.k = i5 >= 3;
+                            if (i5 < 3) {
+                                wtd.g("BillingClient", "In-app billing API does not support subscription on this device.");
+                                i = 9;
+                            } else {
+                                i = 1;
+                            }
+                            while (true) {
+                                if (i3 >= 3) {
+                                    tkd tkdVar2 = (tkd) eldVar;
+                                    Parcel X2 = tkdVar2.X();
+                                    X2.writeInt(i3);
+                                    X2.writeString(packageName);
+                                    X2.writeString("inapp");
+                                    Parcel Y2 = tkdVar2.Y(X2, 1);
+                                    int readInt2 = Y2.readInt();
+                                    Y2.recycle();
+                                    if (readInt2 == 0) {
+                                        ti0Var2.l = i3;
+                                        wtd.g("BillingClient", "mHighestLevelSupportedForInApp: " + i3);
+                                        i4 = readInt2;
+                                    } else {
+                                        i3--;
+                                        i4 = readInt2;
                                     }
                                 }
-                                i42++;
-                                f38 = f39;
                             }
-                        } else {
-                            f12 = 1.0f;
+                            int i7 = ti0Var2.l;
+                            ti0Var2.l = i7;
+                            ti0Var2.w = i7 >= 26;
+                            ti0Var2.v = i7 >= 24;
+                            ti0Var2.u = i7 >= 21;
+                            ti0Var2.t = i7 >= 20;
+                            ti0Var2.s = i7 >= 19;
+                            ti0Var2.r = i7 >= 17;
+                            ti0Var2.q = i7 >= 16;
+                            ti0Var2.p = i7 >= 15;
+                            ti0Var2.o = i7 >= 14;
+                            ti0Var2.n = i7 >= 9;
+                            ti0Var2.m = i7 >= 6;
+                            if (i7 < 3) {
+                                wtd.h("BillingClient", "In-app billing API version 3 is not supported on this device.");
+                                i = 36;
+                            }
+                            ti0.p(ti0Var2, i4);
+                            if (i4 != 0) {
+                                fj0 fj0Var2 = pwd.a;
+                                wpdVar.b(fj0Var2, i, null, z);
+                                wpdVar.c(fj0Var2);
+                            } else {
+                                try {
+                                    Long a2 = wpdVar.a(z);
+                                    if (z) {
+                                        kue s = cve.s();
+                                        s.b();
+                                        cve.r((cve) s.b, 6);
+                                        t3f r = b4f.r();
+                                        int i8 = wpdVar.d;
+                                        r.c(i8 > 0);
+                                        r.d(i8);
+                                        if (a2 != null) {
+                                            long longValue = a2.longValue();
+                                            r.b();
+                                            b4f.p((b4f) r.b, longValue);
+                                        }
+                                        ti0 ti0Var3 = wpdVar.e;
+                                        s.b();
+                                        cve.q((cve) s.b, (b4f) r.a());
+                                        ti0Var3.i((cve) s.a());
+                                    } else {
+                                        m2f p = x2f.p();
+                                        jve s2 = cwe.s();
+                                        s2.b();
+                                        cwe.r((cwe) s2.b, 0);
+                                        p.b();
+                                        x2f.n((x2f) p.b, (cwe) s2.a());
+                                        if (a2 != null) {
+                                            long longValue2 = a2.longValue();
+                                            p.b();
+                                            x2f.o((x2f) p.b, longValue2);
+                                        }
+                                        wpdVar.e.h.I((x2f) p.a());
+                                    }
+                                } catch (Throwable th2) {
+                                    wtd.i("BillingClient", "Unable to log.", th2);
+                                }
+                                wpdVar.c(pwd.g);
+                            }
                         }
-                        i4 = i33 + 1;
-                        f2 = 0.3f;
-                        i3 = i32;
-                        fArr9 = fArr11;
-                        f19 = f36;
                     }
-                    i19 = i24 + 1;
-                    jl7Var = this;
-                    length = i23;
-                    f6 = f18;
-                    fArr = fArr8;
-                    length2 = i;
                 }
-            } else {
-                i = length2;
-                i2 = 1;
-                f2 = 0.3f;
-                fArr10[0] = f20;
-            }
-            i3 = i2;
-            i4 = 0;
-            while (i4 < i3) {
-            }
-            i19 = i24 + 1;
-            jl7Var = this;
-            length = i23;
-            f6 = f18;
-            fArr = fArr8;
-            length2 = i;
+                return null;
+            case 4:
+                return ((Context) this.b).getSharedPreferences("google_sdk_flags", 0);
+            case 5:
+                return c76.c.a(((qaf) this.b).g);
+            case 6:
+                return c76.c.a(((cef) this.b).g);
+            case 7:
+                return c76.c.a(((xgf) this.b).g);
+            case 8:
+                return c76.c.a(((dqf) this.b).a);
+            default:
+                return c76.c.a(((orf) this.b).g);
         }
     }
 }

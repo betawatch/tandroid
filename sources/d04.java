@@ -3,7 +3,7 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class d04 extends lp {
     public final /* synthetic */ p04 c;
@@ -16,11 +16,11 @@ public final class d04 extends lp {
     public final int i(int i) {
         TLRPC.StickerSet stickerSet;
         p04 p04Var = this.c;
-        n95 n95Var = p04Var.t1;
+        v95 v95Var = p04Var.t1;
         b04 b04Var = p04Var.k1;
         uw uwVar = p04Var.m1;
         if (uwVar.getAdapter() == null || uwVar.getAdapter().d(i) != 1) {
-            return n95Var.J;
+            return v95Var.J;
         }
         int i2 = 0;
         int i3 = 0;
@@ -31,7 +31,7 @@ public final class d04 extends lp {
             }
             int size = arrayListArr[i2].size();
             if (b04Var.c.length > 1) {
-                size = Math.min(n95Var.J << 1, size);
+                size = Math.min(v95Var.J << 1, size);
             }
             i3 += size + 2;
             if (i < i3) {

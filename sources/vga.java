@@ -1,30 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vga implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gha b;
+import android.content.Context;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
 
-    public /* synthetic */ vga(gha ghaVar, byte b) {
-        this.a = b;
-        this.b = ghaVar;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class vga {
+    public static final ui6 c = new ui6("SessionManager", null);
+    public final ond a;
+    public final Context b;
+
+    public vga(ond ondVar, Context context) {
+        this.a = ondVar;
+        this.b = context;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        gha ghaVar = this.b;
-        switch (b) {
-            case 0:
-                ghaVar.c0();
-                break;
-            case 1:
-                l11.u(ghaVar.getParentActivity(), qf6.M0(2131752111, null));
-                break;
-            default:
-                ghaVar.c.g3.O(true);
-                break;
+    public final void a(wga wgaVar) {
+        n4f.e("Must be called from the main thread.");
+        try {
+            ond ondVar = this.a;
+            jqd jqdVar = new jqd(wgaVar);
+            Parcel R = ondVar.R();
+            itd.d(R, jqdVar);
+            ondVar.V(R, 2);
+        } catch (RemoteException e) {
+            c.a(e, "Unable to call %s on %s.", "addSessionManagerListener", ond.class.getSimpleName());
+        }
+    }
+
+    public final void b(boolean z) {
+        ui6 ui6Var = c;
+        n4f.e("Must be called from the main thread.");
+        try {
+            Log.i(ui6Var.a, ui6Var.d("End session for %s", this.b.getPackageName()));
+            ond ondVar = this.a;
+            Parcel R = ondVar.R();
+            int i = itd.a;
+            R.writeInt(1);
+            R.writeInt(z ? 1 : 0);
+            ondVar.V(R, 6);
+        } catch (RemoteException e) {
+            ui6Var.a(e, "Unable to call %s on %s.", "endCurrentSession", ond.class.getSimpleName());
+        }
+    }
+
+    public final ne1 c() {
+        n4f.e("Must be called from the main thread.");
+        pfa d = d();
+        if (d == null || !(d instanceof ne1)) {
+            return null;
+        }
+        return (ne1) d;
+    }
+
+    public final pfa d() {
+        n4f.e("Must be called from the main thread.");
+        try {
+            ond ondVar = this.a;
+            Parcel T = ondVar.T(ondVar.R(), 1);
+            dp5 T2 = ix7.T(T.readStrongBinder());
+            T.recycle();
+            return (pfa) ix7.U(T2);
+        } catch (RemoteException e) {
+            c.a(e, "Unable to call %s on %s.", "getWrappedCurrentSession", ond.class.getSimpleName());
+            return null;
         }
     }
 }

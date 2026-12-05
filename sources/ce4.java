@@ -1,47 +1,33 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ce4 implements Runnable {
-    public final /* synthetic */ qe4 a;
-    public final /* synthetic */ ae4[] b;
-    public final /* synthetic */ TLRPC.Document c;
-    public final /* synthetic */ er5 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ be4 h;
-    public final /* synthetic */ long n;
-    public final /* synthetic */ boolean r;
-    public final /* synthetic */ int s;
-    public final /* synthetic */ CountDownLatch w;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ je4 b;
+    public final /* synthetic */ ie4 c;
 
-    public /* synthetic */ ce4(qe4 qe4Var, ae4[] ae4VarArr, TLRPC.Document document, er5 er5Var, Object obj, int i, be4 be4Var, long j, boolean z, int i2, CountDownLatch countDownLatch) {
-        this.a = qe4Var;
-        this.b = ae4VarArr;
-        this.c = document;
-        this.d = er5Var;
-        this.e = obj;
-        this.f = i;
-        this.h = be4Var;
-        this.n = j;
-        this.r = z;
-        this.s = i2;
-        this.w = countDownLatch;
+    public /* synthetic */ ce4(je4 je4Var, ie4 ie4Var, byte b) {
+        this.a = b;
+        this.b = je4Var;
+        this.c = ie4Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        TLRPC.Document document = this.c;
-        er5 er5Var = this.d;
-        String str = null;
-        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = (document != null || er5Var == null) ? null : er5Var.f;
-        if (document == null && er5Var != null) {
-            str = "mp4";
+        byte b = this.a;
+        ie4 ie4Var = this.c;
+        je4 je4Var = this.b;
+        switch (b) {
+            case 0:
+                je4Var.k(ie4Var, null);
+                ie4Var.f.freeResources();
+                break;
+            default:
+                ie4Var.l = null;
+                je4Var.H0.remove(ie4Var);
+                ie4Var.k = true;
+                break;
         }
-        this.b[0] = this.a.a0(document, null, null, tL_fileLocationToBeDeprecated, er5Var, this.e, str, (document != null || er5Var == null) ? 0L : er5Var.r, this.f, this.h, this.n, this.r, this.s);
-        this.w.countDown();
     }
 }

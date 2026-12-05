@@ -7,9 +7,9 @@ import java.io.File;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class k30 implements xpf {
+public final class k30 implements mrf {
     public long a;
     public Object b;
     public Object c;
@@ -52,30 +52,30 @@ public final class k30 implements xpf {
 
     public final l30 a() {
         Object obj;
-        if (!((wxb) this.b).p() && (obj = this.c) != null) {
-            v2f.f(((wxb) this.b).b(obj) != -1);
+        if (!((nzb) this.b).p() && (obj = this.c) != null) {
+            q4f.f(((nzb) this.b).b(obj) != -1);
         }
         return new l30(this);
     }
 
-    @Override // xpf
+    @Override // mrf
     public final ey zza() {
-        cye cyeVar = (cye) this.b;
-        ugf ugfVar = (ugf) this.c;
+        tze tzeVar = (tze) this.b;
+        jif jifVar = (jif) this.c;
         long j = this.a;
-        ag4 ag4Var = new ag4();
-        ag4Var.c = dgf.b;
-        myd mydVar = new myd((byte) 11);
-        mydVar.d = cyeVar.e.a();
-        mydVar.b = ugfVar;
-        mydVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
-        ag4Var.e = new tmf(mydVar);
-        return new ey(ag4Var, 0);
+        jg4 jg4Var = new jg4();
+        jg4Var.c = shf.b;
+        c0e c0eVar = new c0e((byte) 11);
+        c0eVar.d = tzeVar.e.a();
+        c0eVar.b = jifVar;
+        c0eVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
+        jg4Var.e = new iof(c0eVar);
+        return new ey(jg4Var, 0);
     }
 
     public k30() {
         this.a = 0L;
-        this.b = wxb.a;
+        this.b = nzb.a;
         this.c = null;
     }
 

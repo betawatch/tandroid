@@ -1,65 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.app.Activity;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class th9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yi9 b;
-    public final /* synthetic */ qfc[] c;
-    public final /* synthetic */ dy5 d;
+    public final /* synthetic */ bw1 b;
+    public final /* synthetic */ Activity c;
+    public final /* synthetic */ hvb d;
+    public final /* synthetic */ e97 e;
 
-    public /* synthetic */ th9(yi9 yi9Var, qfc[] qfcVarArr, dy5 dy5Var, byte b) {
+    public /* synthetic */ th9(bw1 bw1Var, Activity activity, hvb hvbVar, e97 e97Var, byte b) {
         this.a = b;
-        this.b = yi9Var;
-        this.c = qfcVarArr;
-        this.d = dy5Var;
+        this.b = bw1Var;
+        this.c = activity;
+        this.d = hvbVar;
+        this.e = e97Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        dy5 dy5Var = this.d;
-        qfc[] qfcVarArr = this.c;
-        yi9 yi9Var = this.b;
+        e97 e97Var = this.e;
+        hvb hvbVar = this.d;
+        Activity activity = this.c;
+        bw1 bw1Var = this.b;
+        byte b2 = 2;
         switch (b) {
             case 0:
-                pi9 pi9Var = yi9Var.e;
-                if (!pi9Var.l.isEmpty()) {
-                    pi9Var.l.clear();
-                    pi9Var.p();
-                    qfc qfcVar = qfcVarArr[0];
-                    if (qfcVar != null) {
-                        qfcVar.g3.O(true);
-                    }
-                    dy5Var.y0 = true;
-                    break;
-                }
+                c41.b0(bw1Var).c(pl.P2(ag6.M0(2131754480, null), -1, 2, new n9(activity, (byte) 3), hvbVar)).j();
+                bw1Var.ab(e97Var);
+                bw1Var.cb(e97Var);
                 break;
             case 1:
-                pi9 pi9Var2 = yi9Var.e;
-                if (!pi9Var2.k.isEmpty()) {
-                    pi9Var2.k.clear();
-                    pi9Var2.p();
-                    qfc qfcVar2 = qfcVarArr[0];
-                    if (qfcVar2 != null) {
-                        qfcVar2.g3.O(true);
-                    }
-                    dy5Var.y0 = true;
-                    break;
-                }
+                c41.b0(bw1Var).c(pl.P2(ag6.M0(2131754480, null), -1, 2, new n9(activity, b2), hvbVar)).j();
+                bw1Var.ab(e97Var);
+                bw1Var.cb(e97Var);
                 break;
             default:
-                pi9 pi9Var3 = yi9Var.e;
-                if (!pi9Var3.m.isEmpty()) {
-                    pi9Var3.m.clear();
-                    pi9Var3.p();
-                    qfc qfcVar3 = qfcVarArr[0];
-                    if (qfcVar3 != null) {
-                        qfcVar3.g3.O(true);
-                    }
-                    dy5Var.y0 = true;
-                    break;
-                }
+                c41.b0(bw1Var).c(pl.P2(ag6.M0(2131754480, null), -1, 2, new n9(activity, (byte) 4), hvbVar)).j();
+                bw1Var.ab(e97Var);
+                bw1Var.cb(e97Var);
                 break;
         }
     }

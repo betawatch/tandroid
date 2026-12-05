@@ -1,98 +1,186 @@
 // default package
 
+import android.accounts.Account;
+import android.content.ContentResolver;
+import android.content.SharedPreferences;
+import android.database.Cursor;
+import android.provider.ContactsContract;
 import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ww2 implements RequestDelegate {
+public final /* synthetic */ class ww2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ ix2 b;
+    public final /* synthetic */ ArrayList c;
 
-    public /* synthetic */ ww2(Object obj, long j, byte b) {
+    public /* synthetic */ ww2(ix2 ix2Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = j;
+        this.b = ix2Var;
+        this.c = arrayList;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        long j = this.b;
-        Object obj = this.c;
-        switch (b) {
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x01a3, code lost:
+    
+        if (r12 != null) goto L83;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:53:0x01a5, code lost:
+    
+        r12.close();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:54:0x01a8, code lost:
+    
+        ef4.b("performWriteContactsToPhoneBookInternal " + (java.lang.System.currentTimeMillis() - r17));
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:55:0x01bf, code lost:
+    
+        return;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:92:0x018e, code lost:
+    
+        if (r12 != null) goto L83;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x01c3  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        Cursor cursor;
+        long j;
+        int i = 0;
+        switch (this.a) {
             case 0:
-                jx2 jx2Var = (jx2) obj;
-                ArrayList arrayList = jx2Var.x;
-                if (tL_error == null) {
-                    TLRPC.contacts_Contacts contacts_contacts = (TLRPC.contacts_Contacts) tLObject;
-                    int i = 0;
-                    if (j != 0 && (contacts_contacts instanceof TLRPC.TL_contacts_contactsNotModified)) {
-                        jx2Var.h = true;
-                        if (!arrayList.isEmpty() && jx2Var.r) {
-                            jx2Var.c(arrayList, null, null, null);
-                            arrayList.clear();
+                ix2 ix2Var = this.b;
+                ArrayList arrayList = this.c;
+                long currentTimeMillis = System.currentTimeMillis();
+                try {
+                    try {
+                        Account account = ix2Var.a;
+                        if (!ix2.w() || account == null) {
+                            return;
                         }
-                        jx2Var.getUserConfig().r = (int) (System.currentTimeMillis() / 1000);
-                        jx2Var.getUserConfig().u(false);
-                        pl.e3(new nw2(jx2Var, (byte) 7));
-                        if (e21.a) {
-                            ve4.b("load contacts don't change");
-                            break;
+                        if (!(a.b.checkSelfPermission("android.permission.WRITE_CONTACTS") == 0)) {
+                            return;
                         }
-                    } else {
-                        jx2Var.getUserConfig().h = contacts_contacts.saved_count;
-                        jx2Var.getUserConfig().u(false);
-                        pl.e3(new yw2(jx2Var, contacts_contacts.users, i, contacts_contacts.contacts, (byte) 0));
-                        break;
+                        SharedPreferences sharedPreferences = kh7.s1(ix2Var.currentAccount).a4;
+                        boolean z = sharedPreferences.getBoolean("contacts_updated_v7", false);
+                        boolean z2 = !z;
+                        if (!z) {
+                            sharedPreferences.edit().putBoolean("contacts_updated_v7", true).commit();
+                        }
+                        ContentResolver contentResolver = a.b.getContentResolver();
+                        Cursor query = contentResolver.query(ContactsContract.RawContacts.CONTENT_URI, new String[]{"_id", "sync2", "account_name"}, "account_type=?", new String[]{account.type}, "deleted ASC");
+                        try {
+                            try {
+                                lm6 lm6Var = new lm6();
+                                if (query == null) {
+                                    j = currentTimeMillis;
+                                    cursor = query;
+                                    break;
+                                } else {
+                                    lm6 lm6Var2 = new lm6();
+                                    ArrayList arrayList2 = new ArrayList();
+                                    while (query.moveToNext()) {
+                                        long j2 = query.getLong(i);
+                                        j = currentTimeMillis;
+                                        try {
+                                            long j3 = query.getLong(1);
+                                            if (j3 != 0) {
+                                                if (account.name.equals(query.getString(2))) {
+                                                    if (!z || lm6Var2.h(j3) >= 0) {
+                                                        arrayList2.add(Long.valueOf(j2));
+                                                    } else {
+                                                        lm6Var2.k(j3, Long.valueOf(j2));
+                                                    }
+                                                }
+                                                lm6Var.k(j3, Long.valueOf(j2));
+                                            }
+                                            currentTimeMillis = j;
+                                            i = 0;
+                                        } catch (Exception e) {
+                                            e = e;
+                                            cursor = query;
+                                            try {
+                                                ef4.g(e, true);
+                                                break;
+                                            } catch (Throwable th) {
+                                                th = th;
+                                                if (cursor != null) {
+                                                    cursor.close();
+                                                }
+                                                throw th;
+                                            }
+                                        }
+                                    }
+                                    j = currentTimeMillis;
+                                    query.close();
+                                    try {
+                                        ef4.b("performWriteContactsToPhoneBookInternal contacts array " + arrayList.size() + " " + z2 + " bookContactsSize=" + lm6Var.m() + " toDelete=" + arrayList2.size() + " currentAccount=" + ix2Var.currentAccount);
+                                        if (!arrayList2.isEmpty()) {
+                                            ix2Var.k(contentResolver, account, arrayList2, lm6Var2, lm6Var);
+                                        }
+                                        ArrayList arrayList3 = null;
+                                        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                                            TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) arrayList.get(i2);
+                                            if (!z || lm6Var.h(tL_contact.user_id) < 0) {
+                                                if (arrayList3 == null) {
+                                                    arrayList3 = new ArrayList();
+                                                }
+                                                ix2Var.b(arrayList3, ix2Var.getMessagesController().X1(Long.valueOf(tL_contact.user_id)));
+                                                if (arrayList3.size() > 450) {
+                                                    contentResolver.applyBatch("com.android.contacts", arrayList3);
+                                                    arrayList3.clear();
+                                                }
+                                            }
+                                        }
+                                        if (arrayList3 != null && !arrayList3.isEmpty()) {
+                                            contentResolver.applyBatch("com.android.contacts", arrayList3);
+                                            arrayList3.clear();
+                                        }
+                                        cursor = null;
+                                        break;
+                                    } catch (Exception e2) {
+                                        e = e2;
+                                        cursor = null;
+                                        ef4.g(e, true);
+                                    }
+                                }
+                            } catch (Throwable th2) {
+                                th = th2;
+                                cursor = query;
+                                if (cursor != null) {
+                                }
+                                throw th;
+                            }
+                        } catch (Exception e3) {
+                            e = e3;
+                            j = currentTimeMillis;
+                        }
+                    } catch (Exception e4) {
+                        e = e4;
+                        j = currentTimeMillis;
                     }
+                } catch (Throwable th3) {
+                    th = th3;
+                    cursor = null;
                 }
                 break;
             case 1:
-                wg6 wg6Var = (wg6) obj;
-                if (tLObject != null) {
-                    pl.e3(new lg2(wg6Var, tLObject, this.b, (byte) 28));
-                    break;
+                ix2 ix2Var2 = this.b;
+                ArrayList arrayList4 = this.c;
+                int size = arrayList4.size();
+                while (i < size) {
+                    Object obj = arrayList4.get(i);
+                    i++;
+                    ix2Var2.j(((TLRPC.User) obj).id);
                 }
-                break;
-            case 2:
-                kh6 kh6Var = (kh6) obj;
-                if (tL_error == null) {
-                    pl.e3(new lg2(kh6Var, this.b, tLObject, (byte) 1));
-                    break;
-                }
-                break;
-            case 3:
-                pl.e3(new au6(obj, (Object) tLObject, this.b, (byte) 24));
-                break;
-            case 4:
-                h3a h3aVar = (h3a) obj;
-                if (j != 0) {
-                    h3aVar.getMessagesStorage().s1(j);
-                    break;
-                }
-                break;
-            case 5:
-                dda ddaVar = (dda) obj;
-                if (tL_error == null) {
-                    ddaVar.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
-                }
-                if (j != 0) {
-                    ddaVar.getMessagesStorage().s1(j);
-                    break;
-                }
-                break;
-            case 6:
-                pl.e3(new ebb((xbb) obj, this.b, tLObject, (byte) 0));
-                break;
+                return;
             default:
-                q4c q4cVar = (q4c) obj;
-                q4cVar.getClass();
-                pl.e3(new ebb(q4cVar, this.b, tLObject, (byte) 7));
-                break;
+                this.b.i(this.c, false);
+                return;
         }
     }
 }

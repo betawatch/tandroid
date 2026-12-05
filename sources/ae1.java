@@ -9,7 +9,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class ae1 {
     public static final String[] o = {"34", "37"};
@@ -34,36 +34,36 @@ public final class ae1 {
     public final Object n;
 
     public ae1(String str, Integer num, Integer num2, String str2, String str3, String str4, String str5, String str6, String str7, String str8, String str9, String str10, String str11, String str12, String str13, String str14, String str15) {
-        this.a = g6f.e(str == null ? null : str.trim().replaceAll("\\s+|-", ""));
+        this.a = y7f.e(str == null ? null : str.trim().replaceAll("\\s+|-", ""));
         this.m = num;
         this.n = num2;
-        this.b = g6f.e(str2);
-        this.c = g6f.e(str3);
-        this.d = g6f.e(str4);
-        this.e = g6f.e(str5);
-        this.f = g6f.e(str6);
-        this.g = g6f.e(str7);
-        this.h = g6f.e(str8);
-        this.i = g6f.e(str9);
-        this.k = g6f.a(str10) == null ? c() : str10;
-        this.j = g6f.e(str11) == null ? d() : str11;
-        g6f.e(str12);
-        g6f.b(str13);
-        g6f.e(str14);
-        this.l = g6f.e(str15);
+        this.b = y7f.e(str2);
+        this.c = y7f.e(str3);
+        this.d = y7f.e(str4);
+        this.e = y7f.e(str5);
+        this.f = y7f.e(str6);
+        this.g = y7f.e(str7);
+        this.h = y7f.e(str8);
+        this.i = y7f.e(str9);
+        this.k = y7f.a(str10) == null ? c() : str10;
+        this.j = y7f.e(str11) == null ? d() : str11;
+        y7f.e(str12);
+        y7f.b(str13);
+        y7f.e(str14);
+        this.l = y7f.e(str15);
     }
 
     public final void a(hd1 hd1Var) {
-        p17.y();
-        p17.y();
-        ((o17) this.d).A();
+        z17.y();
+        z17.y();
+        ((y17) this.d).A();
         if (Log.isLoggable("FirebaseCrashlytics", 2)) {
             Log.v("FirebaseCrashlytics", "Initialization marker file was created.", null);
         }
         try {
             try {
-                ((ak) this.i).a(new ew2((byte) 3));
-                ((v03) this.f).i();
+                ((ak) this.i).a(new dw2((byte) 3));
+                ((u03) this.f).i();
             } catch (Exception e) {
                 Log.e("FirebaseCrashlytics", "Crashlytics encountered a problem during asynchronous initialization.", e);
             }
@@ -73,17 +73,17 @@ public final class ae1 {
                 }
                 throw new RuntimeException("Collection of crash reports disabled in Crashlytics settings.");
             }
-            if (!((v03) this.f).d(hd1Var)) {
+            if (!((u03) this.f).d(hd1Var)) {
                 Log.w("FirebaseCrashlytics", "Previous sessions could not be finalized.", null);
             }
-            ((v03) this.f).j(((TaskCompletionSource) ((AtomicReference) hd1Var.h).get()).getTask());
+            ((u03) this.f).j(((TaskCompletionSource) ((AtomicReference) hd1Var.h).get()).getTask());
         } finally {
             e();
         }
     }
 
     public final void b(hd1 hd1Var) {
-        Future<?> submit = ((f23) ((p17) this.n).b).a.submit(new w03(this, hd1Var, (byte) 1));
+        Future<?> submit = ((e23) ((z17) this.n).b).a.submit(new v03(this, hd1Var, (byte) 1));
         if (Log.isLoggable("FirebaseCrashlytics", 3)) {
             Log.d("FirebaseCrashlytics", "Crashlytics detected incomplete initialization on previous app launch. Will initialize synchronously.", null);
         }
@@ -101,15 +101,15 @@ public final class ae1 {
 
     public final String c() {
         String str = (String) this.a;
-        if (g6f.d((String) this.k) && !g6f.d(str)) {
-            this.k = g6f.c(str, o) ? "American Express" : g6f.c(str, p) ? "Discover" : g6f.c(str, q) ? "JCB" : g6f.c(str, r) ? "Diners Club" : g6f.c(str, s) ? "Visa" : g6f.c(str, t) ? "MasterCard" : "Unknown";
+        if (y7f.d((String) this.k) && !y7f.d(str)) {
+            this.k = y7f.c(str, o) ? "American Express" : y7f.c(str, p) ? "Discover" : y7f.c(str, q) ? "JCB" : y7f.c(str, r) ? "Diners Club" : y7f.c(str, s) ? "Visa" : y7f.c(str, t) ? "MasterCard" : "Unknown";
         }
         return (String) this.k;
     }
 
     public final String d() {
         String str = (String) this.a;
-        if (!g6f.d((String) this.j)) {
+        if (!y7f.d((String) this.j)) {
             return (String) this.j;
         }
         if (str == null || str.length() <= 4) {
@@ -121,11 +121,11 @@ public final class ae1 {
     }
 
     public final void e() {
-        p17.y();
+        z17.y();
         try {
-            o17 o17Var = (o17) this.d;
-            ag4 ag4Var = (ag4) o17Var.c;
-            if (new File((File) ag4Var.c, (String) o17Var.b).delete()) {
+            y17 y17Var = (y17) this.d;
+            jg4 jg4Var = (jg4) y17Var.c;
+            if (new File((File) jg4Var.c, (String) y17Var.b).delete()) {
                 return;
             }
             Log.w("FirebaseCrashlytics", "Initialization marker file was not properly removed.", null);
@@ -134,19 +134,19 @@ public final class ae1 {
         }
     }
 
-    public ae1(cl4 cl4Var, up5 up5Var, x03 x03Var, p83 p83Var, ak akVar, ak akVar2, ag4 ag4Var, r03 r03Var, yc9 yc9Var, p17 p17Var) {
-        this.b = p83Var;
-        cl4Var.a();
-        this.a = cl4Var.a;
-        this.g = up5Var;
-        this.l = x03Var;
+    public ae1(ml4 ml4Var, bq5 bq5Var, w03 w03Var, o83 o83Var, ak akVar, ak akVar2, jg4 jg4Var, q03 q03Var, mc9 mc9Var, z17 z17Var) {
+        this.b = o83Var;
+        ml4Var.a();
+        this.a = ml4Var.a;
+        this.g = bq5Var;
+        this.l = w03Var;
         this.i = akVar;
         this.j = akVar2;
-        this.h = ag4Var;
-        this.k = r03Var;
-        this.m = yc9Var;
-        this.n = p17Var;
+        this.h = jg4Var;
+        this.k = q03Var;
+        this.m = mc9Var;
+        this.n = z17Var;
         System.currentTimeMillis();
-        this.c = new em4((byte) 13);
+        this.c = new nm4((byte) 13);
     }
 }

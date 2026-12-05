@@ -1,40 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class i40 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bj2 b;
-    public final /* synthetic */ pb3 c;
+    public final /* synthetic */ aj2 b;
+    public final /* synthetic */ ob3 c;
 
-    public /* synthetic */ i40(bj2 bj2Var, pb3 pb3Var, byte b) {
+    public /* synthetic */ i40(aj2 aj2Var, ob3 ob3Var, byte b) {
         this.a = b;
-        this.b = bj2Var;
-        this.c = pb3Var;
+        this.b = aj2Var;
+        this.c = ob3Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         switch (this.a) {
             case 0:
-                bj2 bj2Var = this.b;
-                pb3 pb3Var = this.c;
-                synchronized (pb3Var) {
+                aj2 aj2Var = this.b;
+                ob3 ob3Var = this.c;
+                synchronized (ob3Var) {
                 }
-                m40 m40Var = (m40) bj2Var.c;
-                String str = hic.a;
-                ec3 ec3Var = ((p84) m40Var).a.s;
-                ck R = ec3Var.R((t37) ec3Var.d.e);
-                ec3Var.V(R, 1013, new ac3(R, pb3Var, (byte) 15));
+                m40 m40Var = (m40) aj2Var.c;
+                String str = wjc.a;
+                dc3 dc3Var = ((o84) m40Var).a.s;
+                ck R = dc3Var.R((d47) dc3Var.d.e);
+                dc3Var.V(R, 1013, new zb3(R, ob3Var, (byte) 15));
                 break;
             default:
-                bj2 bj2Var2 = this.b;
-                pb3 pb3Var2 = this.c;
-                m40 m40Var2 = (m40) bj2Var2.c;
-                String str2 = hic.a;
-                ec3 ec3Var2 = ((p84) m40Var2).a.s;
-                ck U = ec3Var2.U();
-                ec3Var2.V(U, 1007, new ac3(U, pb3Var2, (byte) 10));
+                aj2 aj2Var2 = this.b;
+                ob3 ob3Var2 = this.c;
+                m40 m40Var2 = (m40) aj2Var2.c;
+                String str2 = wjc.a;
+                dc3 dc3Var2 = ((o84) m40Var2).a.s;
+                ck U = dc3Var2.U();
+                dc3Var2.V(U, 1007, new zb3(U, ob3Var2, (byte) 10));
                 break;
         }
     }

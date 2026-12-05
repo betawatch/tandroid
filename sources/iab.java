@@ -1,23 +1,71 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.ContextThemeWrapper;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class iab extends r8b {
-    public final /* synthetic */ jab P;
+public abstract class iab extends View {
+    public final Paint a;
+    private final Path b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iab(jab jabVar, Context context, stb stbVar) {
-        super(stbVar, context, false);
-        this.P = jabVar;
+    public iab(ContextThemeWrapper contextThemeWrapper) {
+        super(contextThemeWrapper);
+        Paint paint = new Paint();
+        this.a = paint;
+        this.b = new Path();
+        paint.setColor(-1);
+        paint.setAlpha(40);
+        setLayerType(2, null);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        nab nabVar = this.P.r;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(nabVar.E1, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nabVar.E1, TLObject.FLAG_30));
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float M = pl.M(10.0f);
+        float f = M * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        canvas.save();
+        RectF rectF = pl.P;
+        float f2 = M + measuredWidth;
+        rectF.set(M, M, f2, f2);
+        rectF.offset(0.0f, (measuredHeight - rectF.height()) / 2.0f);
+        float f3 = measuredWidth / 7.0f;
+        this.b.rewind();
+        this.b.addRoundRect(rectF, f3, f3, Path.Direction.CW);
+        canvas.clipPath(this.b);
+        int M2 = pl.M(10.0f);
+        canvas.save();
+        canvas.translate(rectF.left, rectF.top);
+        float f4 = M2;
+        int width = ((int) (rectF.width() / f4)) + 1;
+        int height = ((int) (rectF.height() / f4)) + 1;
+        for (int i = 0; i < height; i++) {
+            canvas.save();
+            int i2 = 0;
+            while (i2 < width) {
+                int i3 = i2 % 2;
+                if (!(i3 == 0 && i % 2 == 0) && (i3 == 0 || i % 2 == 0)) {
+                    canvas2 = canvas;
+                } else {
+                    canvas2 = canvas;
+                    canvas2.drawRect(0.0f, 0.0f, f4, f4, this.a);
+                }
+                canvas2.translate(f4, 0.0f);
+                i2++;
+                canvas = canvas2;
+            }
+            Canvas canvas3 = canvas;
+            canvas3.restore();
+            canvas3.translate(0.0f, f4);
+        }
+        Canvas canvas4 = canvas;
+        canvas4.restore();
+        canvas4.restore();
     }
 }

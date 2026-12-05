@@ -1,21 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class lef {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
-
-    public /* synthetic */ lef(o0f o0fVar) {
-        this.a = o0fVar.a;
-        this.b = o0fVar.b;
-        this.c = o0fVar.c;
-        this.d = o0fVar.d;
-        this.e = o0fVar.e;
-        this.f = o0fVar.f;
+public abstract class lef {
+    public static boolean a(Object obj, Object obj2) {
+        if (obj != obj2) {
+            return obj != null && obj.equals(obj2);
+        }
+        return true;
     }
 }

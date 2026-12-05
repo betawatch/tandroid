@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_payments;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class hu0 {
     public final int a;
@@ -44,7 +44,7 @@ public final class hu0 {
         this.h = true;
         TL_payments.getSuggestedStarRefBots getsuggestedstarrefbots = new TL_payments.getSuggestedStarRefBots();
         int i = this.a;
-        getsuggestedstarrefbots.peer = ah7.s1(i).j1(this.b);
+        getsuggestedstarrefbots.peer = kh7.s1(i).j1(this.b);
         getsuggestedstarrefbots.limit = 20;
         int i2 = this.g;
         getsuggestedstarrefbots.order_by_date = i2 == 3;

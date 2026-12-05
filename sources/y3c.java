@@ -1,43 +1,29 @@
 // default package
 
-import android.util.Log;
-import j$.util.Objects;
-import java.util.regex.Pattern;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class y3c {
-    public static final Pattern d = Pattern.compile("[a-zA-Z0-9-_.~%]{1,900}");
-    public final String a;
-    public final String b;
-    public final String c;
+public enum y3c extends f4c {
+    public y3c() {
+        super("AfterDoctypeSystemIdentifier", 64);
+    }
 
-    public y3c(String str, String str2) {
-        String str3;
-        if (str2 == null || !str2.startsWith("/topics/")) {
-            str3 = str2;
+    @Override // f4c
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        char d = jl1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            return;
+        }
+        a2c a2cVar = f4c.a;
+        if (d == '>') {
+            p1cVar.j();
+            p1cVar.c = a2cVar;
+        } else if (d != 65535) {
+            p1cVar.m(this);
+            p1cVar.c = f4c.D0;
         } else {
-            Log.w("FirebaseMessaging", "Format /topics/topic-name is deprecated. Only 'topic-name' should be used in " + str + ".");
-            str3 = str2.substring(8);
+            p1cVar.l(this);
+            p1cVar.j();
+            p1cVar.c = a2cVar;
         }
-        if (str3 == null || !d.matcher(str3).matches()) {
-            pf6.i(en4.x("Invalid topic name: ", str3, " does not match the allowed format [a-zA-Z0-9-_.~%]{1,900}."));
-            throw null;
-        }
-        this.a = str3;
-        this.b = str;
-        this.c = en4.p(str, "!", str2);
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof y3c)) {
-            return false;
-        }
-        y3c y3cVar = (y3c) obj;
-        return this.a.equals(y3cVar.a) && this.b.equals(y3cVar.b);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.b, this.a);
     }
 }

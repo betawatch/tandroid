@@ -7,7 +7,7 @@ import java.util.List;
 import org.webrtc.CameraEnumerationAndroid;
 import org.webrtc.CameraVideoCapturer;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
 public class Camera1Enumerator implements CameraEnumerator {
     private static final String TAG = "Camera1Enumerator";
@@ -63,7 +63,7 @@ public class Camera1Enumerator implements CameraEnumerator {
                     Logging.e(TAG, "getSupportedFormats() failed on camera index " + i, e);
                 }
                 long elapsedRealtime2 = SystemClock.elapsedRealtime();
-                StringBuilder l = ep9.l(i, "Get supported formats for camera index ", " done. Time spent: ");
+                StringBuilder l = io9.l(i, "Get supported formats for camera index ", " done. Time spent: ");
                 l.append(elapsedRealtime2 - elapsedRealtime);
                 l.append(" ms.");
                 Logging.d(TAG, l.toString());
@@ -91,7 +91,7 @@ public class Camera1Enumerator implements CameraEnumerator {
                 return i;
             }
         }
-        pf6.i(a10.i("No such camera: ", str));
+        zf6.i(a10.i("No such camera: ", str));
         return 0;
     }
 

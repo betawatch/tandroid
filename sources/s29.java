@@ -1,81 +1,28 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class s29 {
+    public final int a;
+    public final boolean b;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class s29 implements as7 {
-    public static final s29 c;
-    public static final List d;
-    public boolean a;
-    public rj8 b;
-
-    static {
-        s29 s29Var = new s29();
-        s29Var.b = new rj8(s29Var, (byte) 24);
-        c = s29Var;
-        d = Arrays.asList(5, 10, 15, 30, 60);
+    public s29(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
-    public final void a() {
-        this.a = false;
-        if (mka.V0) {
-            ArrayList arrayList = new ArrayList(mka.u1);
-            Collections.sort(arrayList, new pq7((byte) 12));
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                lka lkaVar = (lka) obj;
-                if (lkaVar != mka.w1 && !lkaVar.c && lkaVar.d) {
-                    SharedPreferences.Editor edit = ah7.e1().edit();
-                    edit.putBoolean("proxy_enabled", true);
-                    lkaVar.a.i(edit);
-                    edit.apply();
-                    mka.w1 = lkaVar;
-                    es7.e().k(es7.D4, new Object[0]);
-                    es7.e().k(es7.F4, new Object[0]);
-                    ConnectionsManager.setProxySettings(true, mka.w1.a);
-                    return;
-                }
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || s29.class != obj.getClass()) {
+            return false;
+        }
+        s29 s29Var = (s29) obj;
+        return this.a == s29Var.a && this.b == s29Var.b;
     }
 
-    @Override // as7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        rj8 rj8Var = this.b;
-        if (i == es7.E4) {
-            boolean z = mka.a;
-            if (ah7.e1().getBoolean("proxy_enabled", false) && mka.w1 != null && mka.V0 && mka.u1.size() > 1 && this.a) {
-                a();
-                return;
-            }
-            return;
-        }
-        if (i == es7.D4) {
-            pl.r(rj8Var);
-            return;
-        }
-        if (i == es7.T1 && i2 == ygc.t0) {
-            boolean z2 = mka.a;
-            if (((!ah7.e1().getBoolean("proxy_enabled", false) || mka.w1 == null) && !mka.V0) || mka.u1.size() <= 1) {
-                return;
-            }
-            if (ConnectionsManager.getInstance(i2).getConnectionState() != 4) {
-                pl.r(rj8Var);
-            } else {
-                if (this.a) {
-                    return;
-                }
-                pl.f3(rj8Var, ((Integer) d.get(mka.W0)).intValue() * 1000);
-            }
-        }
+    public final int hashCode() {
+        return (this.a * 31) + (this.b ? 1 : 0);
     }
 }

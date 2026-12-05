@@ -10,9 +10,9 @@ import java.util.Collections;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class zk implements iic {
+public final /* synthetic */ class zk implements xjc {
     public final /* synthetic */ SpannableStringBuilder a;
     public final /* synthetic */ byte b;
     public final /* synthetic */ boolean c;
@@ -27,7 +27,7 @@ public final /* synthetic */ class zk implements iic {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // iic
+    @Override // xjc
     public final Object run() {
         int i;
         boolean z;
@@ -52,7 +52,7 @@ public final /* synthetic */ class zk implements iic {
                         break;
                     }
                     URLSpan uRLSpan = uRLSpanArr[length];
-                    if (!(uRLSpan instanceof iec) || z2) {
+                    if (!(uRLSpan instanceof xfc) || z2) {
                         spannableStringBuilder.removeSpan(uRLSpan);
                     }
                     length--;
@@ -63,7 +63,7 @@ public final /* synthetic */ class zk implements iic {
                 if (!z5 && (this.b & 4) != 0) {
                     Linkify.addLinks(spannableStringBuilder, 4);
                 }
-                Pattern pattern = ua6.a;
+                Pattern pattern = eb6.a;
                 String[] strArr = {"http://", "https://", "tg://", "tonsite://"};
                 qk qkVar = pl.d0;
                 SpannableStringBuilder spannableStringBuilder2 = TextUtils.indexOf((CharSequence) spannableStringBuilder, (char) 9472) >= 0 ? new SpannableStringBuilder(spannableStringBuilder.toString().replace((char) 9472, ' ')) : spannableStringBuilder;
@@ -147,7 +147,7 @@ public final /* synthetic */ class zk implements iic {
                             for (int i16 = i; i16 < uRLSpanArr2.length; i16++) {
                                 URLSpan uRLSpan2 = uRLSpanArr2[i16];
                                 spannableStringBuilder.removeSpan(uRLSpan2);
-                                if (!(uRLSpan2 instanceof iec) || z2) {
+                                if (!(uRLSpan2 instanceof xfc) || z2) {
                                     spannableStringBuilder.removeSpan(uRLSpan2);
                                 }
                             }

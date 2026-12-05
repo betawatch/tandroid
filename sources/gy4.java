@@ -1,23 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
+import j$.util.Objects;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class gy4 extends p43 {
-    public final Context e;
-    public f43 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final o33 i;
+public final class gy4 extends zp5 {
+    public final String b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
 
-    public gy4(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new o33(this, new Handler(Looper.getMainLooper()), (byte) 4);
+    public gy4(String str, byte[] bArr, String str2, String str3) {
+        super("GEOB");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
+        this.e = bArr;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || gy4.class != obj.getClass()) {
+            return false;
+        }
+        gy4 gy4Var = (gy4) obj;
+        return Objects.equals(this.b, gy4Var.b) && this.c.equals(gy4Var.c) && this.d.equals(gy4Var.d) && Arrays.equals(this.e, gy4Var.e);
+    }
+
+    public final int hashCode() {
+        String str = this.b;
+        return Arrays.hashCode(this.e) + zt2.j(zt2.j((527 + (str != null ? str.hashCode() : 0)) * 31, 31, this.c), 31, this.d);
+    }
+
+    @Override // zp5
+    public final String toString() {
+        return this.a + ": mimeType=" + this.b + ", filename=" + this.c + ", description=" + this.d;
     }
 }

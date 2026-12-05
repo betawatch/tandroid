@@ -1,53 +1,17 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kh5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mh5 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ int d;
+public final class kh5 {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ TLRPC.TL_messages_stickerSet b;
+    public final /* synthetic */ qh5 c;
 
-    public /* synthetic */ kh5(mh5 mh5Var, String str, int i, byte b) {
-        this.a = b;
-        this.b = mh5Var;
-        this.c = str;
-        this.d = i;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        ArrayList arrayList = null;
-        switch (this.a) {
-            case 0:
-                mh5 mh5Var = this.b;
-                String str = this.c;
-                int i = this.d;
-                if (mh5Var.e != null) {
-                    mh5Var.e = null;
-                    pl.e3(new kh5(mh5Var, str, i, (byte) 1));
-                    break;
-                }
-                break;
-            default:
-                mh5 mh5Var2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                mh5Var2.e = null;
-                if (!oe2.T(mh5Var2.x.L1) && mh5Var2.x.M1 != null) {
-                    arrayList = new ArrayList(mh5Var2.x.M1.participants.participants);
-                }
-                ArrayList arrayList2 = arrayList;
-                if (arrayList2 != null) {
-                    Utilities.g.b(new ft6((Object) mh5Var2, (Object) str2, i2, (Object) arrayList2, (byte) 27));
-                } else {
-                    mh5Var2.h = false;
-                }
-                mh5Var2.d.g(str2, oe2.w(3, mh5Var2.x.L1), false, true, false, oe2.T(mh5Var2.x.L1) ? mh5Var2.x.L1.id : 0L, false, 2, i2);
-                break;
-        }
+    public kh5(qh5 qh5Var, boolean z, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        this.c = qh5Var;
+        this.a = z;
+        this.b = tL_messages_stickerSet;
     }
 }

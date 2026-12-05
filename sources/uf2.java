@@ -1,34 +1,21 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uf2 implements lwb {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x22 b;
-    public final /* synthetic */ ci1 c;
+public final class uf2 extends cyb {
+    public final /* synthetic */ byte m2;
 
-    public /* synthetic */ uf2(x22 x22Var, ci1 ci1Var, byte b) {
-        this.a = b;
-        this.b = x22Var;
-        this.c = ci1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ uf2(Object obj, Bitmap bitmap, boolean z, byte b) {
+        super(obj, bitmap, z);
+        this.m2 = b;
     }
 
-    @Override // lwb
-    public final void a(TLRPC.WallPaper wallPaper) {
-        byte b = this.a;
-        ci1 ci1Var = this.c;
-        x22 x22Var = this.b;
-        switch (b) {
-            case 0:
-                x22Var.d();
-                ci1Var.a(wallPaper);
-                break;
-            default:
-                x22Var.d();
-                ci1Var.a(wallPaper);
-                break;
-        }
+    @Override // cyb
+    public final boolean W0() {
+        byte b = this.m2;
+        return true;
     }
 }

@@ -1,18 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public abstract class b5f {
-    public static final p4f a;
-    public static final p4f b;
+import java.util.Arrays;
 
-    static {
-        p4f p4fVar = null;
-        try {
-            p4fVar = (p4f) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        a = p4fVar;
-        b = new p4f();
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class b5f extends uze {
+    public final byte[] c;
+
+    public b5f(byte[] bArr) {
+        super(Arrays.copyOfRange(bArr, 0, 25));
+        this.c = bArr;
+    }
+
+    @Override // uze
+    public final byte[] T() {
+        return this.c;
     }
 }

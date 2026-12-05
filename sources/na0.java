@@ -1,26 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class na0 {
     public final Integer a;
     public final Object b;
-    public final wr8 c;
+    public final gt8 c;
     public final hb0 d;
 
-    public na0(Integer num, Object obj, wr8 wr8Var, hb0 hb0Var) {
+    public na0(Integer num, Object obj, gt8 gt8Var, hb0 hb0Var) {
         this.a = num;
         if (obj == null) {
-            h7d.j("Null payload");
+            b8d.i("Null payload");
             throw null;
         }
         this.b = obj;
-        this.c = wr8Var;
+        this.c = gt8Var;
         this.d = hb0Var;
     }
 
     public static na0 a(Object obj) {
-        return new na0(null, obj, wr8.a, null);
+        return new na0(null, obj, gt8.a, null);
     }
 
     public final boolean equals(Object obj) {

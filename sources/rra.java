@@ -1,24 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class rra extends on4 {
-    public final pra a;
-    public final qra b;
-    public float c = 1.0f;
+public interface rra {
+    float b(RecyclerView recyclerView);
 
-    public rra(pra praVar, qra qraVar) {
-        this.a = praVar;
-        this.b = qraVar;
-    }
+    RecyclerView h(View view);
 
-    @Override // on4
-    public final float a(Object obj) {
-        return this.a.get(obj) * this.c;
-    }
-
-    @Override // on4
-    public final void b(Object obj, float f) {
-        this.b.d(obj, f / this.c);
-    }
+    void q(RecyclerView recyclerView);
 }

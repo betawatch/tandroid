@@ -4,9 +4,9 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class LongMessageTemplate implements iqb {
+public final class LongMessageTemplate implements vrb {
     private final List<Action> mActionList;
     private final ActionStrip mActionStrip;
     private final Action mHeaderAction;
@@ -63,7 +63,7 @@ public final class LongMessageTemplate implements iqb {
         return "LongMessageTemplate";
     }
 
-    public LongMessageTemplate(zl6 zl6Var) {
+    public LongMessageTemplate(jm6 jm6Var) {
         throw null;
     }
 }

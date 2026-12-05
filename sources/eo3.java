@@ -8,7 +8,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class eo3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -34,8 +34,8 @@ public final /* synthetic */ class eo3 implements Runnable {
                 mo3 mo3Var = this.c;
                 mo3[] mo3VarArr = DictationAsr.a;
                 if (z3 == (mo3Var.f != 0)) {
-                    ArrayList arrayList = new ArrayList(mo3Var.l);
-                    mo3Var.l.clear();
+                    ArrayList arrayList = new ArrayList(mo3Var.o);
+                    mo3Var.o.clear();
                     int size = arrayList.size();
                     while (i2 < size) {
                         Object obj = arrayList.get(i2);
@@ -48,7 +48,7 @@ public final /* synthetic */ class eo3 implements Runnable {
             default:
                 final boolean z4 = this.b;
                 mo3 mo3Var2 = this.c;
-                DictationAsr.s().mkdirs();
+                DictationAsr.t().mkdirs();
                 if (rp3.d() && (e = rp3.e()) != null) {
                     try {
                         e.await(20000L, TimeUnit.MILLISECONDS);
@@ -56,22 +56,22 @@ public final /* synthetic */ class eo3 implements Runnable {
                     }
                 }
                 final ArrayList a = rp3.a();
-                Future submit = DictationAsr.g.submit(new Callable() { // from class: jo3
+                Future submit = DictationAsr.g.submit(new Callable() { // from class: ko3
                     @Override // java.util.concurrent.Callable
                     public final Object call() {
                         ArrayList arrayList2 = a;
                         boolean z5 = z4;
                         mo3[] mo3VarArr2 = DictationAsr.a;
-                        return Integer.valueOf(DictationAsr.v("silero_vad.onnx", rp3.f(arrayList2, "silero-vad"), null, z5));
+                        return Integer.valueOf(DictationAsr.w("silero_vad.onnx", rp3.f(arrayList2, "silero-vad"), null, z5));
                     }
                 });
-                int v = DictationAsr.v(mo3Var2.b(), rp3.f(a, mo3Var2.c), mo3Var2, z4);
+                int w = DictationAsr.w(mo3Var2.b(), rp3.f(a, mo3Var2.c), mo3Var2, z4);
                 try {
                     i = ((Integer) submit.get()).intValue();
                 } catch (Exception unused2) {
                     i = -1;
                 }
-                int[] iArr = {i, v};
+                int[] iArr = {i, w};
                 int i3 = 0;
                 boolean z5 = false;
                 boolean z6 = true;
@@ -88,27 +88,27 @@ public final /* synthetic */ class eo3 implements Runnable {
                     z6 = z7;
                     z5 = z5;
                 }
-                mo3Var2.j = false;
+                mo3Var2.m = false;
                 if (z6) {
-                    ah7.e1().edit().putLong("tinyasr_checked_" + mo3Var2.a, System.currentTimeMillis()).apply();
+                    kh7.e1().edit().putLong("tinyasr_checked_" + mo3Var2.a, System.currentTimeMillis()).apply();
                 }
-                boolean z8 = DictationAsr.z(mo3Var2);
-                synchronized (mo3Var2.m) {
-                    if (z8) {
-                        Iterator it = mo3Var2.m.iterator();
+                boolean B = DictationAsr.B(mo3Var2);
+                synchronized (mo3Var2.p) {
+                    if (B) {
+                        Iterator it = mo3Var2.p.iterator();
                         while (it.hasNext()) {
-                            DictationAsr.O((String) it.next());
+                            DictationAsr.R((String) it.next());
                         }
                     }
-                    mo3Var2.m.clear();
+                    mo3Var2.p.clear();
                 }
-                if (!z8) {
+                if (!B) {
                     pl.e3(new eo3(z2 ? 1 : 0, mo3Var2, z ? 1 : 0));
                 } else if (z5 || mo3Var2.f == 0) {
-                    mo3Var2.i = true;
+                    mo3Var2.l = true;
                     DictationAsr.e.execute(new io3(mo3Var2, (byte) 1));
                 }
-                DictationAsr.o();
+                DictationAsr.p();
                 return;
         }
     }

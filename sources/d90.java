@@ -2,9 +2,9 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class d90 extends z03 {
+public final class d90 extends y03 {
     public final int a;
     public final String b;
     public final int c;
@@ -31,8 +31,8 @@ public final class d90 extends z03 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof z03) {
-            d90 d90Var = (d90) ((z03) obj);
+        if (obj instanceof y03) {
+            d90 d90Var = (d90) ((y03) obj);
             if (this.a == d90Var.a && this.b.equals(d90Var.b) && this.c == d90Var.c && this.d == d90Var.d && this.e == d90Var.e && this.f == d90Var.f && this.g == d90Var.g) {
                 String str = d90Var.h;
                 String str2 = this.h;

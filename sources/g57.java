@@ -1,99 +1,149 @@
 // default package
 
-import java.io.Serializable;
+import android.util.LongSparseArray;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.util.List;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g57 implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ as7 c;
-    public final /* synthetic */ Serializable d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Serializable f;
-    public final /* synthetic */ Object g;
-    public final /* synthetic */ Object h;
+public final class g57 extends sd9 {
+    public final /* synthetic */ n57 c;
 
-    public /* synthetic */ g57(q57 q57Var, String str, boolean z, TLRPC.User user, String str2, pj7 pj7Var, String str3) {
-        this.c = q57Var;
-        this.d = str;
-        this.b = z;
-        this.g = user;
-        this.e = str2;
-        this.h = pj7Var;
-        this.f = str3;
+    public g57(n57 n57Var) {
+        this.c = n57Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        boolean[] zArr;
-        byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.g;
-        Serializable serializable = this.f;
-        Object obj3 = this.e;
-        Serializable serializable2 = this.d;
-        as7 as7Var = this.c;
-        switch (b) {
-            case 0:
-                pl.e3(new mu6((q57) as7Var, (String) serializable2, this.b, tLObject, (TLRPC.User) obj2, (String) obj3, (pj7) obj, (String) serializable, (byte) 4));
-                break;
-            default:
-                dda ddaVar = (dda) as7Var;
-                ArrayList arrayList = (ArrayList) serializable2;
-                TLObject tLObject2 = (TLObject) obj3;
-                ArrayList arrayList2 = (ArrayList) serializable;
-                ArrayList arrayList3 = (ArrayList) obj2;
-                pca pcaVar = (pca) obj;
-                boolean z = this.b;
-                if (tL_error != null && rf4.r(tL_error.text)) {
-                    int c = rf4.c(tL_error.text);
-                    if (arrayList == null) {
-                        if (pcaVar != null) {
-                            if (!((c < 0 || (zArr = pcaVar.s) == null || c >= zArr.length) ? pcaVar.r : zArr[c])) {
-                                if (c < 0) {
-                                    pcaVar.r = true;
-                                } else {
-                                    boolean[] zArr2 = pcaVar.s;
-                                    if (zArr2 == null) {
-                                        zArr2 = new boolean[pcaVar.x.size()];
-                                        pcaVar.s = zArr2;
-                                    }
-                                    zArr2[c] = true;
-                                }
-                                pl.e3(new b65((Object) ddaVar, tLObject2, c, (Object) pcaVar, (Object) arrayList2, z, (byte) 4));
-                                break;
-                            }
-                        }
-                    } else {
-                        ArrayList arrayList4 = new ArrayList(arrayList);
-                        if (c >= 0) {
-                            int i = 0;
-                            while (i < arrayList4.size()) {
-                                arrayList4.set(i, c == i ? arrayList4.get(i) : null);
-                                i++;
-                            }
-                        }
-                        ddaVar.getFileRefController().u(new Object[]{tLObject2, arrayList2, arrayList3, arrayList4, pcaVar, Boolean.valueOf(z)}, arrayList4);
-                        break;
-                    }
+    @Override // sd9
+    public final boolean D(ue9 ue9Var) {
+        return ue9Var.f == 0;
+    }
+
+    public final void E(List list) {
+        n57 n57Var = this.c;
+        ArrayList arrayList = n57Var.c;
+        boolean isEmpty = arrayList.isEmpty();
+        int i = 0;
+        while (i < list.size()) {
+            long j = ((TLRPC.TL_chatInviteImporter) list.get(i)).user_id;
+            int i2 = i + 1;
+            while (true) {
+                if (i2 >= list.size()) {
+                    break;
                 }
-                pl.e3(new oba(ddaVar, tL_error, tLObject, z, arrayList2, arrayList3, tLObject2));
-                break;
+                if (((TLRPC.TL_chatInviteImporter) list.get(i2)).user_id == j) {
+                    list.remove(i);
+                    i--;
+                    break;
+                }
+                i2++;
+            }
+            i++;
+        }
+        arrayList.clear();
+        arrayList.addAll(list);
+        if (isEmpty) {
+            p(!n57Var.B ? 1 : 0, arrayList.size());
+        } else {
+            f();
         }
     }
 
-    public /* synthetic */ g57(dda ddaVar, ArrayList arrayList, TLObject tLObject, ArrayList arrayList2, ArrayList arrayList3, pca pcaVar, boolean z) {
-        this.c = ddaVar;
-        this.d = arrayList;
-        this.e = tLObject;
-        this.f = arrayList2;
-        this.g = arrayList3;
-        this.h = pcaVar;
-        this.b = z;
+    @Override // yd9
+    public final int b() {
+        n57 n57Var = this.c;
+        return ((n57Var.c.isEmpty() || !n57Var.x) ? 0 : 1) + n57Var.c.size() + (!n57Var.B ? 1 : 0);
+    }
+
+    @Override // yd9
+    public final int d(int i) {
+        n57 n57Var = this.c;
+        if (i != 0 || n57Var.B) {
+            return (i == b() + (-1) && !n57Var.c.isEmpty() && n57Var.x) ? 4 : 0;
+        }
+        return 2;
+    }
+
+    @Override // yd9
+    public final void t(ue9 ue9Var, int i) {
+        n57 n57Var = this.c;
+        ArrayList arrayList = n57Var.c;
+        int i2 = ue9Var.f;
+        View view = ue9Var.a;
+        if (i2 != 0) {
+            if (i2 == 2) {
+                view.requestLayout();
+                return;
+            }
+            return;
+        }
+        b57 b57Var = (b57) view;
+        int i3 = i - (!n57Var.B ? 1 : 0);
+        LongSparseArray longSparseArray = n57Var.d;
+        TLRPC.TL_chatInviteImporter tL_chatInviteImporter = (TLRPC.TL_chatInviteImporter) arrayList.get(i3);
+        boolean z = i3 != arrayList.size() - 1 || n57Var.x;
+        gta gtaVar = b57Var.d;
+        b57Var.e = tL_chatInviteImporter;
+        b57Var.f = z;
+        b57Var.setWillNotDraw(!z);
+        TLRPC.User user = (TLRPC.User) longSparseArray.get(tL_chatInviteImporter.user_id);
+        pc0 pc0Var = b57Var.a;
+        pc0Var.q(user);
+        b57Var.b.g(user, pc0Var);
+        b57Var.c.l(bjc.r(user), false);
+        String s = ag6.s(tL_chatInviteImporter.date, false);
+        if (tL_chatInviteImporter.via_chatlist) {
+            gtaVar.l(ag6.M0(2131748815, null), false);
+            return;
+        }
+        long j = tL_chatInviteImporter.approved_by;
+        if (j == 0) {
+            gtaVar.l(ag6.a0("RequestedToJoinAt", null, 2131745832, s), false);
+            return;
+        }
+        TLRPC.User user2 = (TLRPC.User) longSparseArray.get(j);
+        if (user2 != null) {
+            gtaVar.l(ag6.a0("AddedBy", null, 2131754354, bjc.k(user2, true), s), false);
+        } else {
+            gtaVar.l("", false);
+        }
+    }
+
+    @Override // yd9
+    public final ue9 x(ViewGroup viewGroup, int i) {
+        View view;
+        n57 n57Var = this.c;
+        boolean z = n57Var.a;
+        if (i != 1) {
+            byte b = 2;
+            if (i == 2) {
+                h82 h82Var = new h82(viewGroup.getContext(), (byte) 12);
+                h82Var.setTag(-33024);
+                view = h82Var;
+            } else if (i == 3) {
+                view = new View(viewGroup.getContext());
+            } else if (i != 4) {
+                view = new b57(viewGroup.getContext(), n57Var, z);
+            } else {
+                e eVar = n57Var.g;
+                in2 in2Var = new in2(eVar.getParentActivity(), eVar.getResourceProvider(), b);
+                if (n57Var.B) {
+                    jwb.h(lvb.d6, eVar.getResourceProvider(), in2Var);
+                }
+                in2Var.e(lvb.d6, lvb.a7, -1);
+                in2Var.setViewType(15);
+                in2Var.setMemberRequestButton(z);
+                in2Var.setIsSingleCell(true);
+                in2Var.setItemsCount(1);
+                in2Var.setTag(-33024);
+                view = in2Var;
+            }
+        } else {
+            view = new View(viewGroup.getContext());
+        }
+        return new dd9(view);
     }
 }

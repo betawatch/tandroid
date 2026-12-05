@@ -1,265 +1,44 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.TwoStepVerificationActivity;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tcc implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TwoStepVerificationActivity b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class tcc {
+    public final rb0 a;
+    public final String b;
+    public final r54 c;
+    public final kac d;
+    public final vcc e;
 
-    public /* synthetic */ tcc(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
-        this.a = b;
-        this.b = twoStepVerificationActivity;
+    public tcc(rb0 rb0Var, String str, r54 r54Var, kac kacVar, vcc vccVar) {
+        this.a = rb0Var;
+        this.b = str;
+        this.c = r54Var;
+        this.d = kacVar;
+        this.e = vccVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final byte b2 = 0;
-        final byte b3 = 1;
-        final TwoStepVerificationActivity twoStepVerificationActivity = this.b;
-        switch (b) {
-            case 0:
-                pl.e3(new Runnable() { // from class: vcc
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b4 = b2;
-                        TLObject tLObject2 = tLObject;
-                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
-                        switch (b4) {
-                            case 0:
-                                twoStepVerificationActivity2.t0();
-                                if (!(tLObject2 instanceof TL_account.resetPasswordOk)) {
-                                    if (!(tLObject2 instanceof TL_account.resetPasswordRequestedWait)) {
-                                        if (tLObject2 instanceof TL_account.resetPasswordFailedWait) {
-                                            int currentTime = ((TL_account.resetPasswordFailedWait) tLObject2).retry_date - twoStepVerificationActivity2.getConnectionsManager().getCurrentTime();
-                                            twoStepVerificationActivity2.B0(qf6.M0(2131745804, null), qf6.a0("ResetPasswordWait", null, 2131745803, currentTime > 86400 ? qf6.G(currentTime / 86400, "Days", new Object[0]) : currentTime > 3600 ? qf6.G(currentTime / 86400, "Hours", new Object[0]) : currentTime > 60 ? qf6.G(currentTime / 60, "Minutes", new Object[0]) : qf6.G(Math.max(1, currentTime), "Seconds", new Object[0])));
-                                            break;
-                                        }
-                                    } else {
-                                        twoStepVerificationActivity2.J.pending_reset_date = ((TL_account.resetPasswordRequestedWait) tLObject2).until_date;
-                                        twoStepVerificationActivity2.D0();
-                                        break;
-                                    }
-                                } else {
-                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(twoStepVerificationActivity2.getParentActivity());
-                                    alertDialog$Builder.g(qf6.M0(2131747545, null), null);
-                                    String M0 = qf6.M0(2131745804, null);
-                                    qd qdVar = alertDialog$Builder.a;
-                                    qdVar.S = M0;
-                                    qdVar.U = qf6.M0(2131745778, null);
-                                    twoStepVerificationActivity2.showDialog(qdVar, new jf8(twoStepVerificationActivity2, (byte) 14));
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
-                                    twoStepVerificationActivity2.J.pending_reset_date = 0;
-                                    twoStepVerificationActivity2.D0();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                pl.e3(new Runnable() { // from class: wcc
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b4 = b2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
-                        switch (b4) {
-                            case 0:
-                                twoStepVerificationActivity2.m0(tLObject2, tL_error2);
-                                break;
-                            case 1:
-                                twoStepVerificationActivity2.g0(tLObject2, tL_error2);
-                                break;
-                            case 2:
-                                twoStepVerificationActivity2.p0(tLObject2, tL_error2);
-                                break;
-                            case 3:
-                                twoStepVerificationActivity2.i0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                twoStepVerificationActivity2.h0(tLObject2, tL_error2);
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 2:
-                pl.e3(new Runnable() { // from class: vcc
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b4 = b3;
-                        TLObject tLObject2 = tLObject;
-                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
-                        switch (b4) {
-                            case 0:
-                                twoStepVerificationActivity2.t0();
-                                if (!(tLObject2 instanceof TL_account.resetPasswordOk)) {
-                                    if (!(tLObject2 instanceof TL_account.resetPasswordRequestedWait)) {
-                                        if (tLObject2 instanceof TL_account.resetPasswordFailedWait) {
-                                            int currentTime = ((TL_account.resetPasswordFailedWait) tLObject2).retry_date - twoStepVerificationActivity2.getConnectionsManager().getCurrentTime();
-                                            twoStepVerificationActivity2.B0(qf6.M0(2131745804, null), qf6.a0("ResetPasswordWait", null, 2131745803, currentTime > 86400 ? qf6.G(currentTime / 86400, "Days", new Object[0]) : currentTime > 3600 ? qf6.G(currentTime / 86400, "Hours", new Object[0]) : currentTime > 60 ? qf6.G(currentTime / 60, "Minutes", new Object[0]) : qf6.G(Math.max(1, currentTime), "Seconds", new Object[0])));
-                                            break;
-                                        }
-                                    } else {
-                                        twoStepVerificationActivity2.J.pending_reset_date = ((TL_account.resetPasswordRequestedWait) tLObject2).until_date;
-                                        twoStepVerificationActivity2.D0();
-                                        break;
-                                    }
-                                } else {
-                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(twoStepVerificationActivity2.getParentActivity());
-                                    alertDialog$Builder.g(qf6.M0(2131747545, null), null);
-                                    String M0 = qf6.M0(2131745804, null);
-                                    qd qdVar = alertDialog$Builder.a;
-                                    qdVar.S = M0;
-                                    qdVar.U = qf6.M0(2131745778, null);
-                                    twoStepVerificationActivity2.showDialog(qdVar, new jf8(twoStepVerificationActivity2, (byte) 14));
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
-                                    twoStepVerificationActivity2.J.pending_reset_date = 0;
-                                    twoStepVerificationActivity2.D0();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 3:
-                twoStepVerificationActivity.getClass();
-                pl.e3(new Runnable() { // from class: wcc
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b4 = b3;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
-                        switch (b4) {
-                            case 0:
-                                twoStepVerificationActivity2.m0(tLObject2, tL_error2);
-                                break;
-                            case 1:
-                                twoStepVerificationActivity2.g0(tLObject2, tL_error2);
-                                break;
-                            case 2:
-                                twoStepVerificationActivity2.p0(tLObject2, tL_error2);
-                                break;
-                            case 3:
-                                twoStepVerificationActivity2.i0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                twoStepVerificationActivity2.h0(tLObject2, tL_error2);
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 4:
-                twoStepVerificationActivity.getClass();
-                final byte b4 = 3;
-                pl.e3(new Runnable() { // from class: wcc
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b42 = b4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
-                        switch (b42) {
-                            case 0:
-                                twoStepVerificationActivity2.m0(tLObject2, tL_error2);
-                                break;
-                            case 1:
-                                twoStepVerificationActivity2.g0(tLObject2, tL_error2);
-                                break;
-                            case 2:
-                                twoStepVerificationActivity2.p0(tLObject2, tL_error2);
-                                break;
-                            case 3:
-                                twoStepVerificationActivity2.i0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                twoStepVerificationActivity2.h0(tLObject2, tL_error2);
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 5:
-                twoStepVerificationActivity.getClass();
-                final byte b5 = 2;
-                pl.e3(new Runnable() { // from class: wcc
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b42 = b5;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
-                        switch (b42) {
-                            case 0:
-                                twoStepVerificationActivity2.m0(tLObject2, tL_error2);
-                                break;
-                            case 1:
-                                twoStepVerificationActivity2.g0(tLObject2, tL_error2);
-                                break;
-                            case 2:
-                                twoStepVerificationActivity2.p0(tLObject2, tL_error2);
-                                break;
-                            case 3:
-                                twoStepVerificationActivity2.i0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                twoStepVerificationActivity2.h0(tLObject2, tL_error2);
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                twoStepVerificationActivity.getClass();
-                final byte b6 = 4;
-                pl.e3(new Runnable() { // from class: wcc
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b42 = b6;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
-                        switch (b42) {
-                            case 0:
-                                twoStepVerificationActivity2.m0(tLObject2, tL_error2);
-                                break;
-                            case 1:
-                                twoStepVerificationActivity2.g0(tLObject2, tL_error2);
-                                break;
-                            case 2:
-                                twoStepVerificationActivity2.p0(tLObject2, tL_error2);
-                                break;
-                            case 3:
-                                twoStepVerificationActivity2.i0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                twoStepVerificationActivity2.h0(tLObject2, tL_error2);
-                                break;
-                        }
-                    }
-                });
-                break;
+    public final void a(na0 na0Var, wcc wccVar) {
+        kac kacVar = this.d;
+        if (kacVar == null) {
+            b8d.i("Null transformer");
+            return;
         }
+        vcc vccVar = this.e;
+        qe3 qe3Var = vccVar.c;
+        rb0 b = this.a.b(na0Var.c);
+        oa0 oa0Var = new oa0();
+        oa0Var.h = new HashMap();
+        oa0Var.f = Long.valueOf(vccVar.a.e());
+        oa0Var.g = Long.valueOf(vccVar.b.e());
+        oa0Var.a = this.b;
+        oa0Var.e = new n54(this.c, (byte[]) kacVar.apply(na0Var.b));
+        oa0Var.c = na0Var.a;
+        hb0 hb0Var = na0Var.d;
+        if (hb0Var != null) {
+            oa0Var.d = hb0Var.a;
+        }
+        qe3Var.b.execute(new dp1(qe3Var, b, wccVar, oa0Var.b(), (byte) 12));
     }
 }

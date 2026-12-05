@@ -1,48 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public enum g1c extends q2c {
+public final class g1c extends qy5 {
+    public final StringBuilder e;
+    public final StringBuilder f;
+    public final StringBuilder g;
+
     public g1c() {
-        super("AttributeValue_singleQuoted", 38);
+        super(1, (byte) 2);
+        this.e = new StringBuilder();
+        this.f = new StringBuilder();
+        this.g = new StringBuilder();
     }
 
-    @Override // q2c
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        String g = kl1Var.g(q2c.F0);
-        int length = g.length();
-        uzb uzbVar = a0cVar.i;
-        if (length > 0) {
-            uzbVar.w(g);
-        } else {
-            uzbVar.j = true;
-        }
-        char d = kl1Var.d();
-        if (d == 0) {
-            a0cVar.m(this);
-            a0cVar.i.v((char) 65533);
-            return;
-        }
-        if (d == 65535) {
-            a0cVar.l(this);
-            a0cVar.c = q2c.a;
-            return;
-        }
-        if (d != '&') {
-            if (d != '\'') {
-                a0cVar.i.v(d);
-                return;
-            } else {
-                a0cVar.c = q2c.e0;
-                return;
-            }
-        }
-        int[] c = a0cVar.c('\'', true);
-        uzb uzbVar2 = a0cVar.i;
-        if (c != null) {
-            uzbVar2.x(c);
-        } else {
-            uzbVar2.v('&');
-        }
+    @Override // qy5
+    public final qy5 s() {
+        qy5.t(this.e);
+        qy5.t(this.f);
+        qy5.t(this.g);
+        return this;
     }
 }

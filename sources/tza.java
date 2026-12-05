@@ -1,43 +1,39 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class tza {
-    public final xj a;
-    public final TLRPC.TL_payments_paymentFormStarGift b;
-    public final wj c;
+public final /* synthetic */ class tza implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d2b b;
+    public final /* synthetic */ bw1 c;
+    public final /* synthetic */ long d;
 
-    public tza(xj xjVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift) {
-        long j;
-        this.a = xjVar;
-        this.b = tL_payments_paymentFormStarGift;
-        c3b[][] c3bVarArr = c3b.S;
-        if (tL_payments_paymentFormStarGift != null) {
-            ArrayList<TLRPC.TL_labeledPrice> arrayList = tL_payments_paymentFormStarGift.invoice.prices;
-            int size = arrayList.size();
-            int i = 0;
-            j = 0;
-            while (i < size) {
-                TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
-                i++;
-                j += tL_labeledPrice.amount;
-            }
-        } else {
-            j = 0;
-        }
-        xj xjVar2 = xj.a;
-        if (xjVar == xjVar2) {
-            this.c = wj.h(j, xjVar2);
-            return;
-        }
-        xj xjVar3 = xj.b;
-        if (xjVar == xjVar3) {
-            this.c = wj.j(j, xjVar3);
-        } else {
-            this.c = wj.j(0L, xjVar2);
+    public /* synthetic */ tza(d2b d2bVar, bw1 bw1Var, long j, byte b) {
+        this.a = b;
+        this.b = d2bVar;
+        this.c = bw1Var;
+        this.d = j;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        bw1 bw1Var = this.c;
+        d2b d2bVar = this.b;
+        switch (b) {
+            case 0:
+                u31 I = c41.b0(bw1Var).I(R.raw.forward, ag6.M0(2131749835, null), pl.U2(ag6.a0(null, null, 2131749836, d2bVar.n1(), uh3.s(j))));
+                I.u = true;
+                I.j();
+                break;
+            default:
+                u31 I2 = c41.b0(bw1Var).I(R.raw.forward, ag6.M0(2131749835, null), pl.U2(ag6.a0(null, null, 2131749836, d2bVar.n1(), uh3.s(j))));
+                I2.u = true;
+                I2.j();
+                break;
         }
     }
 }

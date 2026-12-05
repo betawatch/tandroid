@@ -1,45 +1,39 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.animation.ValueAnimator;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public enum aj9 implements Parcelable {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0("discouraged"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1("preferred"),
-    b("required");
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class aj9 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ek9 b;
 
-    public static final Parcelable.Creator<aj9> CREATOR = new ukd((byte) 5);
-    public final String a;
-
-    aj9(String str) {
-        this.a = str;
+    public /* synthetic */ aj9(ek9 ek9Var, byte b) {
+        this.a = b;
+        this.b = ek9Var;
     }
 
-    public static aj9 a(String str) {
-        for (aj9 aj9Var : values()) {
-            if (str.equals(aj9Var.a)) {
-                return aj9Var;
-            }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ek9 ek9Var = this.b;
+        switch (b) {
+            case 0:
+                ek9Var.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ek9Var.u0();
+                break;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ek9Var.U = floatValue;
+                ek9Var.S.setAlpha(floatValue);
+                ek9Var.S.setScaleX(pl.T1(0.6f, 1.0f, floatValue));
+                ek9Var.S.setScaleY(pl.T1(0.6f, 1.0f, floatValue));
+                ek9Var.S.setVisibility(floatValue > 0.0f ? 0 : 4);
+                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) ek9Var.S.getLayoutParams();
+                layoutParams.rightMargin = pl.W1(floatValue, -ek9Var.S.getMeasuredWidth(), pl.M(-4.0f));
+                ek9Var.S.setLayoutParams(layoutParams);
+                break;
         }
-        throw new zi9(en4.x("Resident key requirement ", str, " not supported"));
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
     }
 }

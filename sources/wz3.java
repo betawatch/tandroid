@@ -14,7 +14,7 @@ import java.util.zip.Inflater;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class wz3 {
     public final MappedByteBuffer a;
@@ -68,7 +68,7 @@ public final class wz3 {
                 map.order(ByteOrder.LITTLE_ENDIAN);
                 Throwable th2 = null;
                 if (map.getInt(0) != 860573765 || ((o(4) != 2 && o(4) != 3) || o(6) != 20 || map.getInt(8) != 64 || map.getInt(12) != 64 || map.getInt(24) != map.capacity() || map.getInt(28) != 0)) {
-                    yt3.e("Unsupported or damaged EPK3 header");
+                    zt3.d("Unsupported or damaged EPK3 header");
                     throw null;
                 }
                 int i4 = map.getInt(16);
@@ -83,13 +83,13 @@ public final class wz3 {
                         while (i8 < i4) {
                             int f = f(i8);
                             if (i8 != 0 && i8 != i5 && o(f) <= o(f - 20)) {
-                                yt3.e("Unsorted EPK3 IDs");
+                                zt3.d("Unsorted EPK3 IDs");
                                 throw th2;
                             }
                             int o4 = o(f + 2);
                             if (i8 < i5) {
                                 if (o4 != i6 && g(o4, i5, i4) < 0) {
-                                    yt3.e(ep9.j(i8, "Invalid mask reference at record "));
+                                    zt3.d(io9.j(i8, "Invalid mask reference at record "));
                                     throw th2;
                                 }
                                 i = map.getInt(f + 4);
@@ -101,7 +101,7 @@ public final class wz3 {
                                 p = p(f + 16);
                                 int p2 = p(f + 17);
                                 int i9 = f + 18;
-                                int p3 = p(i9) & es7.K1;
+                                int p3 = p(i9) & rt7.K1;
                                 if (i >= i7) {
                                     mappedByteBuffer = map;
                                     i2 = i7;
@@ -118,15 +118,15 @@ public final class wz3 {
                                                 map = mappedByteBuffer;
                                             }
                                         }
-                                        yt3.e(ep9.j(i8, "Invalid full image record "));
+                                        zt3.d(io9.j(i8, "Invalid full image record "));
                                         throw th;
                                     }
                                 }
-                                yt3.e(ep9.j(i8, "Invalid EPK3 record "));
+                                zt3.d(io9.j(i8, "Invalid EPK3 record "));
                                 throw th;
                             }
                             if (o4 != i6) {
-                                yt3.e(ep9.j(i8, "Invalid mask reference at record "));
+                                zt3.d(io9.j(i8, "Invalid mask reference at record "));
                                 throw th2;
                             }
                             i = map.getInt(f + 4);
@@ -138,18 +138,18 @@ public final class wz3 {
                             p = p(f + 16);
                             int p22 = p(f + 17);
                             int i92 = f + 18;
-                            int p32 = p(i92) & es7.K1;
+                            int p32 = p(i92) & rt7.K1;
                             if (i >= i7 && o != 0) {
                                 mappedByteBuffer = map;
                                 i2 = i7;
                                 if (i + o <= mappedByteBuffer.capacity() && p <= 4 && p22 <= 6) {
                                     if (p != 2 || p == 3) {
-                                        if (o3 == 0 && p(i92) == 0 && p22 == 0 && (p(f + 19) & es7.K1) == 0) {
+                                        if (o3 == 0 && p(i92) == 0 && p22 == 0 && (p(f + 19) & rt7.K1) == 0) {
                                             i3 = 65535;
                                             if (o2 == 65535 && o52 == 65535) {
                                             }
                                         }
-                                        yt3.e(ep9.j(i8, "Invalid full image record "));
+                                        zt3.d(io9.j(i8, "Invalid full image record "));
                                         throw th;
                                     }
                                     if (o3 >= 1 && o3 <= 256 && p32 != 2 && p32 <= 4 && (p32 != 0 || o3 == 256)) {
@@ -158,11 +158,11 @@ public final class wz3 {
                                             }
                                             if (p32 == 0 || ((p(f + 19) & 1) == 0 && (p(i92) & 128) == 0)) {
                                                 if ((p != 4) == (p22 != 4)) {
-                                                    yt3.e("Invalid map reference encoding");
+                                                    zt3.d("Invalid map reference encoding");
                                                     throw th;
                                                 }
                                                 if (p == 4 && (o2 >= i4 || o3 != o(f(o2) + 14))) {
-                                                    yt3.e("Map reference palette size mismatch");
+                                                    zt3.d("Map reference palette size mismatch");
                                                     throw th;
                                                 }
                                                 if (p22 != 0) {
@@ -173,13 +173,13 @@ public final class wz3 {
                                                     } else {
                                                         i3 = 65535;
                                                         if (o52 != 65535) {
-                                                            yt3.e("Unexpected second root");
+                                                            zt3.d("Unexpected second root");
                                                             throw th;
                                                         }
                                                     }
                                                 } else {
                                                     if (o2 != 65535 || o52 != 65535) {
-                                                        yt3.e("Unexpected root reference");
+                                                        zt3.d("Unexpected root reference");
                                                         throw th;
                                                     }
                                                     i3 = 65535;
@@ -194,7 +194,7 @@ public final class wz3 {
                                             }
                                         }
                                     }
-                                    yt3.e(ep9.j(i8, "Invalid palette at record "));
+                                    zt3.d(io9.j(i8, "Invalid palette at record "));
                                     throw th;
                                     i8++;
                                     i6 = i3;
@@ -203,7 +203,7 @@ public final class wz3 {
                                     map = mappedByteBuffer;
                                 }
                             }
-                            yt3.e(ep9.j(i8, "Invalid EPK3 record "));
+                            zt3.d(io9.j(i8, "Invalid EPK3 record "));
                             throw th;
                         }
                         Arrays.fill(this.m, -1);
@@ -214,7 +214,7 @@ public final class wz3 {
                         return;
                     }
                 }
-                yt3.e("Invalid EPK3 record count");
+                zt3.d("Invalid EPK3 record count");
                 throw null;
             } finally {
             }
@@ -391,7 +391,7 @@ public final class wz3 {
                 c(i, bArr);
                 int o2 = o(f + 14);
                 int i5 = f + 18;
-                int p2 = p(i5) & es7.K1;
+                int p2 = p(i5) & rt7.K1;
                 int i6 = o2 * p2;
                 boolean z = (p(i5) & 128) != 0;
                 if (z) {
@@ -412,7 +412,7 @@ public final class wz3 {
                         if (i9 > 1) {
                             p4 |= (z ? bArr2[i10 + 1] & 255 : p((i10 + i3) + 1)) << (8 - i9);
                         }
-                        int i11 = p4 & es7.K1;
+                        int i11 = p4 & rt7.K1;
                         bArr3[i7] = (byte) ((i11 << 1) | (i11 >>> 6));
                         i7++;
                         i4 = 3;
@@ -553,7 +553,7 @@ public final class wz3 {
                 return Bitmap.createBitmap(iArr2, 64, 64, Bitmap.Config.ARGB_8888);
             }
             int i6 = iArr2[i4];
-            iArr2[i4] = (i6 & 16777215) | (((((i6 >>> 24) * (this.i[i4] & es7.d4)) + es7.K1) / es7.d4) << 24);
+            iArr2[i4] = (i6 & 16777215) | (((((i6 >>> 24) * (this.i[i4] & rt7.d4)) + rt7.K1) / rt7.d4) << 24);
             i4++;
         }
     }
@@ -571,7 +571,7 @@ public final class wz3 {
                 }
                 i3 += inflate;
             } catch (DataFormatException e) {
-                yt3.f("Damaged EPK3 DEFLATE stream", e);
+                zt3.f("Damaged EPK3 DEFLATE stream", e);
                 return;
             }
         }
@@ -587,7 +587,7 @@ public final class wz3 {
         int i2;
         int i3 = i + 18;
         if ((p(i3) & 128) == 0) {
-            int o = o(i + 14) * (p(i3) & es7.K1);
+            int o = o(i + 14) * (p(i3) & rt7.K1);
             return (p(i + 19) & 1) != 0 ? ((o * 7) + 7) / 8 : o;
         }
         int i4 = i + 8;
@@ -666,13 +666,13 @@ public final class wz3 {
 
     public final void q(int i, int i2) {
         if (i >= this.b || i == i2) {
-            yt3.e("Invalid root reference");
+            zt3.d("Invalid root reference");
             return;
         }
         int f = f(i);
         if (p(f + 16) <= 1 && p(f + 17) == 0 && o(f + 10) == 65535 && o(f + 12) == 65535) {
             return;
         }
-        yt3.e("EPK3 dependency chains are forbidden");
+        zt3.d("EPK3 dependency chains are forbidden");
     }
 }

@@ -6,7 +6,7 @@ import android.view.View;
 import androidx.appcompat.widget.SearchView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class hx0 implements View.OnLayoutChangeListener {
     public final /* synthetic */ byte a;
@@ -42,13 +42,13 @@ public final class hx0 implements View.OnLayoutChangeListener {
                 if (vx0Var.H0 || vx0Var.p()) {
                     mx0Var.e(mx0Var.getTopActionBarOffsetY() + (-mx0Var.getOffsetY()), false, new ts0(coVar, (byte) 5));
                 } else {
-                    nva nvaVar = new nva((Object) mx0Var, (on4) r32.c0, 0.0f);
-                    ova ovaVar = new ova(0.0f);
-                    ovaVar.a(0.75f);
-                    ovaVar.b(500.0f);
-                    nvaVar.m = ovaVar;
-                    nvaVar.a(new gx0(coVar, objArr == true ? 1 : 0));
-                    nvaVar.h();
+                    axa axaVar = new axa((Object) mx0Var, (xn4) q32.c0, 0.0f);
+                    bxa bxaVar = new bxa(0.0f);
+                    bxaVar.a(0.75f);
+                    bxaVar.b(500.0f);
+                    axaVar.m = bxaVar;
+                    axaVar.a(new gx0(coVar, objArr == true ? 1 : 0));
+                    axaVar.h();
                 }
                 mx0Var.L = true;
                 if (vx0Var.f0 && wq0Var != null) {
@@ -68,7 +68,7 @@ public final class hx0 implements View.OnLayoutChangeListener {
                     Resources resources = searchView.getContext().getResources();
                     int paddingLeft = searchView.I.getPaddingLeft();
                     Rect rect = new Rect();
-                    boolean a = hpc.a(searchView);
+                    boolean a = wqc.a(searchView);
                     int dimensionPixelSize = searchView.g0 ? resources.getDimensionPixelSize(R.dimen.abc_dropdownitem_icon_width) + resources.getDimensionPixelSize(R.dimen.abc_dropdownitem_text_padding_left) : 0;
                     searchAutoComplete.getDropDownBackground().getPadding(rect);
                     int i9 = rect.left;

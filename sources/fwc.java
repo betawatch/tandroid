@@ -1,53 +1,39 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.util.Base64;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class fwc implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ xj5 a;
-    public final /* synthetic */ TL_wallet.walletTransaction[] b;
-    public final /* synthetic */ ewc c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ jic e;
-    public final /* synthetic */ mp7[] f;
-    public final /* synthetic */ String[] h;
-    public final /* synthetic */ boolean[] n;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public abstract class fwc {
+    public static final ns5 a = new ns5(new int[]{0, 2, 1}, 3);
+    public static final ns5 b = new ns5(new int[]{0, 2, 1, 3, 4}, 5);
+    public static final ns5 c = new ns5(new int[]{0, 2, 1, 5, 3, 4}, 6);
+    public static final ns5 d = ns5.c(2, 1, 6, 5, 3, 4);
+    public static final ns5 e = ns5.c(2, 1, 7, 5, 6, 3, 4);
 
-    public fwc(xj5 xj5Var, TL_wallet.walletTransaction[] wallettransactionArr, ewc ewcVar, int i, jic jicVar, mp7[] mp7VarArr, String[] strArr, boolean[] zArr) {
-        this.a = xj5Var;
-        this.b = wallettransactionArr;
-        this.c = ewcVar;
-        this.d = i;
-        this.e = jicVar;
-        this.f = mp7VarArr;
-        this.h = strArr;
-        this.n = zArr;
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        this.a.a(this.b[0]);
-        ewc ewcVar = this.c;
-        if (ewcVar != null) {
-            int i = this.d;
-            es7.f(i).b(ewcVar, es7.c4);
-            es7.f(i).b(ewcVar, es7.d4);
+    public static lk7 a(List list) {
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < list.size(); i++) {
+            String str = (String) list.get(i);
+            String str2 = wjc.a;
+            String[] split = str.split("=", 2);
+            if (split.length != 2) {
+                qnd.f("VorbisUtil", "Failed to parse Vorbis comment: ".concat(str));
+            } else if (split[0].equals("METADATA_BLOCK_PICTURE")) {
+                try {
+                    arrayList.add(ck8.d(new l48(Base64.decode(split[1], 0))));
+                } catch (RuntimeException e2) {
+                    qnd.g("VorbisUtil", "Failed to parse vorbis picture", e2);
+                }
+            } else {
+                arrayList.add(new cwc(split[0], split[1]));
+            }
         }
-        jic jicVar = this.e;
-        if (jicVar != null) {
-            this.f[0].n(new tyb((Object) jicVar, (Object) this.h, (Object) this.n, (byte) 27));
+        if (arrayList.isEmpty()) {
+            return null;
         }
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        ewc ewcVar = this.c;
-        if (ewcVar != null) {
-            int i = this.d;
-            es7.f(i).n(ewcVar, es7.c4);
-            es7.f(i).n(ewcVar, es7.d4);
-        }
+        return new lk7(arrayList);
     }
 }

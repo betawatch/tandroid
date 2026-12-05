@@ -1,39 +1,29 @@
 // default package
 
-import android.text.TextPaint;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class dec extends gec {
-    public static boolean h = true;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class dec {
+    public final String a;
+    public final float b;
+    public final float c;
+    public final int d;
     public final int e;
-    public final psb f;
+    public final float f;
+    public final float g;
+    public final int h;
+    public final float i;
+    public final int j;
 
-    public dec(String str, int i, psb psbVar) {
-        super(str, (psb) null);
-        this.e = i;
-        this.f = psbVar;
-    }
-
-    @Override // gec, android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        int i = this.e;
-        if (i == 2) {
-            textPaint.setColor(-1);
-        } else {
-            boolean z = h;
-            if (i == 1) {
-                textPaint.setColor(wtb.w0(null, z ? wtb.Yc : wtb.Wc, false));
-            } else {
-                textPaint.setColor(wtb.w0(null, z ? wtb.Xc : wtb.Vc, false));
-            }
-        }
-        psb psbVar = this.f;
-        if (psbVar != null) {
-            psbVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
-        }
+    public dec(String str, float f, float f2, int i, int i2, float f3, float f4, int i3, float f5, int i4) {
+        this.a = str;
+        this.b = f;
+        this.c = f2;
+        this.d = i;
+        this.e = i2;
+        this.f = f3;
+        this.g = f4;
+        this.h = i3;
+        this.i = f5;
+        this.j = i4;
     }
 }

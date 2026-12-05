@@ -7,7 +7,7 @@ import android.os.SystemClock;
 import android.text.Spanned;
 import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class hq3 extends ReplacementSpan {
     public final long a;
@@ -38,14 +38,14 @@ public final class hq3 extends ReplacementSpan {
                 charCount++;
             }
             float f5 = f4;
-            float d = x07.d((uptimeMillis - hq3Var.a) - ((i7 - i) * 22), 320.0f, 1.0f, 0.0f);
-            if (d > 0.0f) {
+            float x = wx6.x((uptimeMillis - hq3Var.a) - ((i7 - i) * 22), 320.0f, 1.0f, 0.0f);
+            if (x > 0.0f) {
                 float measureText = paint.measureText(charSequence2, i, i7) + f;
                 float measureText2 = paint.measureText(charSequence2, i7, charCount);
-                float f6 = d - 1.0f;
+                float f6 = x - 1.0f;
                 float f7 = (((1.4f * f6 * f6) + (2.4f * f6 * f6 * f6) + 1.0f) * 0.39999998f) + 0.6f;
                 float alpha = Color.alpha(i6);
-                float min = 1.0f - Math.min(1.0f, d * 1.6f);
+                float min = 1.0f - Math.min(1.0f, x * 1.6f);
                 float f8 = (1.0f - ((min * min) * min)) * alpha;
                 if (charSequence2 instanceof Spanned) {
                     f2 = f8;

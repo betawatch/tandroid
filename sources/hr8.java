@@ -1,45 +1,21 @@
 // default package
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.widget.Scroller;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class hr8 extends lc9 {
-    public final /* synthetic */ xp8 c;
+public final class hr8 extends Scroller {
+    public final /* synthetic */ ir8 a;
 
-    public hr8(xp8 xp8Var) {
-        this.c = xp8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hr8(ir8 ir8Var, Context context) {
+        super(context);
+        this.a = ir8Var;
     }
 
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
-        return false;
-    }
-
-    @Override // sc9
-    public final int b() {
-        return ConnectionsManager.DEFAULT_DATACENTER_ID;
-    }
-
-    @Override // sc9
-    public final void t(pd9 pd9Var, int i) {
-        ArrayList arrayList = this.c.f3;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        jr8 jr8Var = (jr8) pd9Var.a;
-        jr8Var.r = (TLRPC.Document) arrayList.get(i % arrayList.size());
-        jr8Var.s = true;
-        jr8Var.a(!r2.k3, false, false);
-    }
-
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        jr8 jr8Var = new jr8(this.c, viewGroup.getContext());
-        jr8Var.setLayoutParams(new bd9(-1, -2));
-        return new wb9(jr8Var);
+    @Override // android.widget.Scroller
+    public final void startScroll(int i, int i2, int i3, int i4, int i5) {
+        super.startScroll(i, i2, i3, i4, i5 * (this.a.y0 ? 3 : 1));
     }
 }

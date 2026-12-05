@@ -1,20 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public enum z0c extends q2c {
-    public z0c() {
-        super("ScriptDataDoubleEscapedLessthanSign", 31);
-    }
-
-    @Override // q2c
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        if (!kl1Var.m('/')) {
-            a0cVar.c = q2c.S;
-            return;
-        }
-        a0cVar.f('/');
-        a0cVar.e();
-        a0cVar.a(q2c.W);
-    }
+public abstract class z0c {
 }

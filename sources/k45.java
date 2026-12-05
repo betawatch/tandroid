@@ -1,13 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class k45 {
-    public final /* synthetic */ sn2 a;
-    public final /* synthetic */ mv2 b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class k45 {
+    public final /* synthetic */ sn5 a;
 
-    public /* synthetic */ k45(sn2 sn2Var, mv2 mv2Var) {
-        this.a = sn2Var;
-        this.b = mv2Var;
+    public k45(sn5 sn5Var) {
+        this.a = sn5Var;
     }
 }

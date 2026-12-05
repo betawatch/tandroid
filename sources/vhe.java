@@ -1,36 +1,19 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class vhe extends yfe {
-    public final transient hie s;
-    public final transient bie w;
+public final class vhe implements gx7 {
+    public static final vhe a = new vhe();
 
-    public vhe(hie hieVar, bie bieVar) {
-        super((byte) 5);
-        this.s = hieVar;
-        this.w = bieVar;
+    static {
+        wub.z(wub.o(fkd.class, new cjd(1)));
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.s.get(obj) != null;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.w.listIterator(0);
-    }
-
-    @Override // sad
-    public final int p(Object[] objArr) {
-        return this.w.p(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.s.h;
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

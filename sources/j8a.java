@@ -1,38 +1,31 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.os.Build;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class j8a implements View.OnKeyListener {
-    public boolean a;
-    public final /* synthetic */ HashSet b;
-    public final /* synthetic */ Runnable c;
-    public final /* synthetic */ m8a d;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class j8a implements k25, j25 {
+    public final /* synthetic */ k8a a;
 
-    public j8a(m8a m8aVar, HashSet hashSet, Runnable runnable) {
-        this.d = m8aVar;
-        this.b = hashSet;
-        this.c = runnable;
+    public /* synthetic */ j8a(k8a k8aVar) {
+        this.a = k8aVar;
     }
 
-    @Override // android.view.View.OnKeyListener
-    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
-        m8a m8aVar = this.d;
-        ArrayList arrayList = m8aVar.e;
-        if (i == 67) {
-            if (keyEvent.getAction() == 0) {
-                this.a = m8aVar.b.length() == 0;
-                return false;
-            }
-            if (keyEvent.getAction() == 1 && this.a && !arrayList.isEmpty()) {
-                m8aVar.a((vg5) a10.g(1, arrayList), this.b, this.c);
-                return true;
-            }
+    @Override // k25
+    public final int g() {
+        return lvb.v0(lvb.d6, this.a.H0);
+    }
+
+    @Override // j25
+    public final void o(int i) {
+        k8a k8aVar = this.a;
+        ws3 ws3Var = k8aVar.c2;
+        if (Build.VERSION.SDK_INT < 31 || ws3Var == null) {
+            return;
         }
-        return false;
+        if (q1e.a(i, 4)) {
+            ws3Var.h(k8aVar.V0.e());
+        }
+        ws3Var.e(k8aVar.e2, k8aVar.b.getWidth(), k8aVar.b.getHeight());
     }
 }

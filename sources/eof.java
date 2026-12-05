@@ -1,55 +1,42 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class eof extends c4 {
-    public static final Parcelable.Creator<eof> CREATOR = new kbf((byte) 24);
-    public final boolean a;
-    public final ArrayList b;
+public final class eof extends rrf {
+    private static final vrf zzb = new xid();
+    private static final eof zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzi;
+    private long zzk;
+    private urf zzh = srf.d;
+    private zrf zzj = ntf.d;
 
-    public eof(ArrayList arrayList, boolean z) {
-        this.a = z;
-        this.b = arrayList;
+    static {
+        eof eofVar = new eof();
+        zzd = eofVar;
+        rrf.e(eof.class, eofVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // rrf
+    public final Object h(int i, rrf rrfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (obj == null || eof.class != obj.getClass()) {
-            return false;
+        if (i2 == 2) {
+            return new otf(zzd, "\u0001\u0006\u0000\u0001\u0001\u0007\u0006\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003ࠞ\u0005᠌\u0002\u0006\u001b\u0007ဂ\u0003", new Object[]{"zze", "zzf", aje.x, "zzg", gl2.r, "zzh", il7.y, "zzi", il7.n, "zzj", tnf.class, "zzk"});
         }
-        eof eofVar = (eof) obj;
-        if (this.a != eofVar.a) {
-            return false;
+        if (i2 == 3) {
+            return new eof();
         }
-        Object obj2 = eofVar.b;
-        ArrayList arrayList = this.b;
-        if (arrayList != obj2) {
-            return arrayList != null && arrayList.equals(obj2);
+        if (i2 == 4) {
+            return new slf(zzd);
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
-    }
-
-    public final String toString() {
-        return "AppWearDetailsParcelable{isWatchface=" + this.a + ", watchfaceCategories=" + String.valueOf(this.b) + "}";
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        v4f.n(parcel, 2, this.b);
-        v4f.s(parcel, r);
+        if (i2 != 5) {
+            return null;
+        }
+        return zzd;
     }
 }

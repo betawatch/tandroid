@@ -1,54 +1,89 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class q2f extends g2f {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // g2f
-    public final void a(uye uyeVar, uye uyeVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) rbf.l(uyeVar2, j);
-        int size = list.size();
-        List list2 = (List) rbf.l(uyeVar, j);
-        if (list2.isEmpty()) {
-            list2 = list2 instanceof l2f ? new w1f(size) : ((list2 instanceof f7f) && (list2 instanceof r0f)) ? ((r0f) list2).zza(size) : new ArrayList(size);
-            rbf.d(j, uyeVar, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                rbf.d(j, uyeVar, arrayList2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof cbf) {
-                cbf cbfVar = (cbf) list2;
-                w1f w1fVar = new w1f(cbfVar.a.size() + size);
-                w1fVar.addAll(cbfVar);
-                rbf.d(j, uyeVar, w1fVar);
-                arrayList = w1fVar;
-            } else if ((list2 instanceof f7f) && (list2 instanceof r0f)) {
-                r0f r0fVar = (r0f) list2;
-                if (!r0fVar.zza()) {
-                    list2 = r0fVar.zza(list2.size() + size);
-                    rbf.d(j, uyeVar, list2);
-                }
+public abstract class q2f {
+    public static int a(af1 af1Var, int i, int i2, int i3) {
+        q4f.f(Math.max(Math.max(i, i2), i3) <= 31);
+        int i4 = (1 << i) - 1;
+        int i5 = (1 << i2) - 1;
+        gye.a(gye.a(i4, i5), 1 << i3);
+        if (af1Var.b() < i) {
+            return -1;
+        }
+        int f = af1Var.f(i);
+        if (f == i4) {
+            if (af1Var.b() < i2) {
+                return -1;
             }
-            list2 = arrayList;
+            int f2 = af1Var.f(i2);
+            f += f2;
+            if (f2 == i5) {
+                if (af1Var.b() < i3) {
+                    return -1;
+                }
+                return af1Var.f(i3) + f;
+            }
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
+        return f;
+    }
+
+    public static void b(af1 af1Var) {
+        af1Var.n(3);
+        af1Var.n(8);
+        boolean e = af1Var.e();
+        boolean e2 = af1Var.e();
+        if (e) {
+            af1Var.n(5);
         }
-        if (size2 > 0) {
-            list = list2;
+        if (e2) {
+            af1Var.n(6);
         }
-        rbf.d(j, uyeVar, list);
+    }
+
+    public static void c(af1 af1Var) {
+        int i;
+        int f;
+        int f2 = af1Var.f(2);
+        int i2 = 6;
+        if (f2 == 0) {
+            af1Var.n(6);
+            return;
+        }
+        int i3 = 5;
+        int a = a(af1Var, 5, 8, 16) + 1;
+        if (f2 == 1) {
+            af1Var.n(a * 7);
+            return;
+        }
+        if (f2 == 2) {
+            if (af1Var.e()) {
+                i2 = 8;
+                i = 1;
+                i3 = 7;
+            } else {
+                i = 5;
+            }
+            int i4 = 0;
+            while (i4 < a) {
+                if (af1Var.e()) {
+                    af1Var.n(7);
+                    f = 0;
+                } else {
+                    if (af1Var.f(2) == 3 && af1Var.f(i3) * i != 0) {
+                        af1Var.m();
+                    }
+                    f = af1Var.f(i2) * i;
+                    if (f != 0 && f != 180) {
+                        af1Var.m();
+                    }
+                    af1Var.m();
+                }
+                if (f != 0 && f != 180 && af1Var.e()) {
+                    i4++;
+                }
+                i4++;
+            }
+        }
     }
 }

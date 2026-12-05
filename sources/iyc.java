@@ -1,41 +1,60 @@
 // default package
 
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class iyc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ byte[] c;
-    public final /* synthetic */ s85 d;
-    public final /* synthetic */ String e;
-    public final /* synthetic */ jic f;
+public final class iyc extends FrameLayout implements evb {
+    public final hvb a;
+    public final ImageView b;
+    public final TextView c;
+    public final TextView d;
 
-    public /* synthetic */ iyc(WalletEngine2 walletEngine2, byte[] bArr, s85 s85Var, String str, jic jicVar, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = bArr;
-        this.d = s85Var;
-        this.e = str;
-        this.f = jicVar;
+    public iyc(Context context, hvb hvbVar) {
+        super(context);
+        this.a = hvbVar;
+        setPadding(pl.M(36.0f), pl.M(8.0f), pl.M(36.0f), pl.M(8.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, j0f.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, j0f.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        zt2.s(textView, 1, 14.0f);
+        TextView m = xq8.m(linearLayout, textView, j0f.t(-1, -2, 55, 0, 0, 0, 2), context);
+        this.d = m;
+        m.setTextSize(1, 14.0f);
+        linearLayout.addView(m, j0f.t(-1, -2, 55, 0, 0, 0, 2));
+        updateColors();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jic jicVar = this.f;
-        String str = this.e;
-        s85 s85Var = this.d;
-        byte[] bArr = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$signMessage$14(bArr, s85Var, str, jicVar);
-                break;
-            default:
-                walletEngine2.lambda$prepareTonConnectTransfer$5(bArr, s85Var, str, jicVar);
-                break;
-        }
+    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
+        this.b.setImageResource(i);
+        this.c.setText(charSequence);
+        this.d.setText(charSequence2);
+    }
+
+    @Override // evb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(lvb.G6));
+        hashSet.add(Integer.valueOf(lvb.z6));
+    }
+
+    @Override // evb
+    public final void updateColors() {
+        int i = lvb.G6;
+        hvb hvbVar = this.a;
+        this.b.setColorFilter(new PorterDuffColorFilter(lvb.v0(i, hvbVar), PorterDuff.Mode.SRC_IN));
+        this.c.setTextColor(lvb.v0(i, hvbVar));
+        this.d.setTextColor(lvb.v0(lvb.z6, hvbVar));
     }
 }

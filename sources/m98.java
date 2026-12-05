@@ -1,37 +1,38 @@
 // default package
 
-import org.webrtc.MediaConstraints;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.SdpObserver;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class m98 implements NativeLifecycleLock.NativeRunnable {
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class m98 implements fkc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ PeerConnection b;
-    public final /* synthetic */ SdpObserver c;
-    public final /* synthetic */ MediaConstraints d;
+    public final /* synthetic */ pa8 b;
 
-    public /* synthetic */ m98(PeerConnection peerConnection, SdpObserver sdpObserver, MediaConstraints mediaConstraints, byte b) {
+    public /* synthetic */ m98(pa8 pa8Var, byte b) {
         this.a = b;
-        this.b = peerConnection;
-        this.c = sdpObserver;
-        this.d = mediaConstraints;
+        this.b = pa8Var;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
+    @Override // fkc
+    public final void a(Object obj) {
         byte b = this.a;
-        MediaConstraints mediaConstraints = this.d;
-        SdpObserver sdpObserver = this.c;
-        PeerConnection peerConnection = this.b;
+        pa8 pa8Var = this.b;
         switch (b) {
             case 0:
-                peerConnection.lambda$createOffer$4(sdpObserver, mediaConstraints);
+                Integer num = (Integer) obj;
+                is1 is1Var = pa8Var.J;
+                if (is1Var != null) {
+                    is1Var.D(num.intValue());
+                    break;
+                }
                 break;
             default:
-                peerConnection.lambda$createAnswer$5(sdpObserver, mediaConstraints);
+                pa8Var.r = false;
+                pa8Var.R.setLoading(false);
+                if (((Boolean) obj).booleanValue()) {
+                    pa8Var.A0();
+                    pa8Var.finishFragment();
+                    pa8Var.I0();
+                    break;
+                }
                 break;
         }
     }

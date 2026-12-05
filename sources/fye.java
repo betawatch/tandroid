@@ -1,16 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.os.Build;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class fye {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-
-    public /* synthetic */ fye(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    private final void a(int i) {
+public abstract class fye {
+    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, iu5 iu5Var) {
+        if (editorInfo != null) {
+            return Build.VERSION.SDK_INT >= 25 ? new gu5(inputConnection, iu5Var) : yw3.a(editorInfo).length == 0 ? inputConnection : new hu5(inputConnection, iu5Var);
+        }
+        b8d.i("editorInfo must be non-null");
+        return null;
     }
 }

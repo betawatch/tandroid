@@ -1,76 +1,47 @@
 // default package
 
-import android.hardware.fingerprint.FingerprintManager;
-import java.lang.ref.WeakReference;
-import java.security.Signature;
-import javax.crypto.Cipher;
-import javax.crypto.Mac;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class vk4 extends FingerprintManager.AuthenticationCallback {
-    public final /* synthetic */ rfd a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class vk4 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public final byte d;
+    public final TLRPC.MessagesFilter e;
+    public TLObject f;
+    public tk4 g;
+    public boolean h;
 
-    public vk4(rfd rfdVar) {
-        this.a = rfdVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public vk4(int i, int i2, String str) {
+        this.h = true;
+        this.a = i;
+        this.c = str;
+        this.e = null;
+        this.d = i2;
     }
 
-    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
-    public final void onAuthenticationError(int i, CharSequence charSequence) {
-        ((t50) this.a.a).c.a(i, charSequence);
+    public final boolean a() {
+        byte b = this.d;
+        return b == 0 || b == 1 || b == 2 || b == 3 || b == 5;
     }
 
-    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
-    public final void onAuthenticationFailed() {
-        WeakReference weakReference = ((t50) this.a.a).c.a;
-        if (weakReference.get() == null || !((lk0) weakReference.get()).l) {
-            return;
+    public final boolean b(vk4 vk4Var) {
+        if (this.d != vk4Var.d) {
+            return a() && vk4Var.a();
         }
-        lk0 lk0Var = (lk0) weakReference.get();
-        sn7 sn7Var = lk0Var.s;
-        if (sn7Var == null) {
-            sn7Var = new sn7();
-            lk0Var.s = sn7Var;
-        }
-        lk0.f(sn7Var, Boolean.TRUE);
+        return true;
     }
 
-    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
-    public final void onAuthenticationHelp(int i, CharSequence charSequence) {
-        WeakReference weakReference = ((t50) this.a.a).c.a;
-        if (weakReference.get() != null) {
-            lk0 lk0Var = (lk0) weakReference.get();
-            sn7 sn7Var = lk0Var.r;
-            if (sn7Var == null) {
-                sn7Var = new sn7();
-                lk0Var.r = sn7Var;
-            }
-            lk0.f(sn7Var, charSequence);
-        }
-    }
-
-    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
-    public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
-        rfd rfdVar = this.a;
-        oo3 f = wk4.f(wk4.b(authenticationResult));
-        rfdVar.getClass();
-        gk0 gk0Var = null;
-        if (f != null) {
-            Cipher cipher = (Cipher) f.c;
-            if (cipher != null) {
-                gk0Var = new gk0(cipher);
-            } else {
-                Signature signature = (Signature) f.b;
-                if (signature != null) {
-                    gk0Var = new gk0(signature);
-                } else {
-                    Mac mac = (Mac) f.d;
-                    if (mac != null) {
-                        gk0Var = new gk0(mac);
-                    }
-                }
-            }
-        }
-        ((t50) rfdVar.a).c.b(new fk0(gk0Var, 2));
+    /* JADX WARN: Multi-variable type inference failed */
+    public vk4(int i, int i2, TLRPC.MessagesFilter messagesFilter, int i3) {
+        this.h = true;
+        this.a = i;
+        this.b = i2;
+        this.e = messagesFilter;
+        this.d = i3;
     }
 }

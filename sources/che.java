@@ -1,61 +1,19 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class che extends yfe {
-    public final transient pid s;
-    public final transient Object[] w;
-    public final transient int x;
+public final class che implements gx7 {
+    public static final che a = new che();
 
-    public che(pid pidVar, Object[] objArr, int i) {
-        super((byte) 5);
-        this.s = pidVar;
-        this.w = objArr;
-        this.x = i;
+    static {
+        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)), 3)));
     }
 
-    public final cfe A() {
-        return new wge(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.s.get(key))) {
-                return true;
-            }
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        cfe cfeVar = this.n;
-        if (cfeVar == null) {
-            cfeVar = A();
-            this.n = cfeVar;
-        }
-        return cfeVar.listIterator(0);
-    }
-
-    @Override // sad
-    public final int p(Object[] objArr) {
-        cfe cfeVar = this.n;
-        if (cfeVar == null) {
-            cfeVar = A();
-            this.n = cfeVar;
-        }
-        return cfeVar.p(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.x;
+        throw null;
     }
 }

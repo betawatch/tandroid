@@ -12,15 +12,15 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class m71 extends FrameLayout implements ptb {
+public final class m71 extends FrameLayout implements evb {
     public float[] E;
     public final /* synthetic */ y71 F;
     public final vn a;
     public final TextView[] b;
     public final RectF c;
-    public final we6 d;
+    public final gf6 d;
     public Float e;
     public Float f;
     public final um h;
@@ -37,23 +37,23 @@ public final class m71 extends FrameLayout implements ptb {
         this.F = y71Var;
         this.b = new TextView[3];
         this.c = new RectF();
-        this.d = new we6();
-        k63 k63Var = k63.h;
-        this.h = new um(450L, this, k63Var);
-        this.n = new um(450L, this, k63Var);
-        this.r = new um(450L, this, k63Var);
+        this.d = new gf6();
+        j63 j63Var = j63.h;
+        this.h = new um(450L, this, j63Var);
+        this.n = new um(450L, this, j63Var);
+        this.r = new um(450L, this, j63Var);
         this.s = new Paint(1);
         this.w = new Paint(1);
         this.x = new Paint(1);
         vn vnVar = new vn(context, false, false, false);
         this.a = vnVar;
-        vnVar.b(0.35f, 350L, k63Var);
+        vnVar.b(0.35f, 350L, j63Var);
         vnVar.setTypeface(pl.o());
         vnVar.setTextSize(pl.M(20.0f));
-        vnVar.setText(qf6.M0(2131744456, null));
+        vnVar.setText(ag6.M0(2131744414, null));
         vnVar.setGravity(17);
-        uub.U(vnVar, wtb.G6, null);
-        addView(vnVar, sye.e(-2, 26, 49));
+        jwb.U(vnVar, lvb.G6, null);
+        addView(vnVar, j0f.e(-2, 26, 49));
         int i = 0;
         while (i < 3) {
             this.b[i] = new TextView(context);
@@ -61,21 +61,21 @@ public final class m71 extends FrameLayout implements ptb {
             this.b[i].setGravity(17);
             this.b[i].setPadding(pl.M(24.0f), 0, pl.M(24.0f), 0);
             if (i == 0) {
-                this.b[i].setText(qf6.M0(2131744455, null));
+                this.b[i].setText(ag6.M0(2131744413, null));
             } else if (i == 1) {
                 this.b[i].setAlpha(0.0f);
-                this.b[i].setText(qf6.M0(2131744453, null));
+                this.b[i].setText(ag6.M0(2131744411, null));
                 this.b[i].setVisibility(4);
             } else if (i == 2) {
-                this.b[i].setText(qf6.M0(2131744461, null));
+                this.b[i].setText(ag6.M0(2131744419, null));
                 this.b[i].setAlpha(0.0f);
                 this.b[i].setVisibility(4);
             }
-            uub.X(this.b[i], wtb.B6, null);
-            addView(this.b[i], sye.d(-2, -2.0f, 17, 0.0f, i == 2 ? 12.0f : -6.0f, 0.0f, 0.0f));
+            jwb.X(this.b[i], lvb.B6, null);
+            addView(this.b[i], j0f.d(-2, -2.0f, 17, 0.0f, i == 2 ? 12.0f : -6.0f, 0.0f, 0.0f));
             i++;
         }
-        this.d.f(wtb.w0(null, wtb.z8, false), wtb.p1(0.2f, wtb.w0(null, wtb.B6, false)));
+        this.d.f(lvb.w0(null, lvb.z8, false), lvb.p1(0.2f, lvb.w0(null, lvb.B6, false)));
         this.d.j(4.0f);
         this.d.setCallback(this);
     }
@@ -104,19 +104,19 @@ public final class m71 extends FrameLayout implements ptb {
         canvas.drawPath(this.y, paint);
     }
 
-    @Override // ptb
+    @Override // evb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(wtb.z8));
+        hashSet.add(Integer.valueOf(lvb.z8));
     }
 
     public final void b(float f, float f2, boolean z) {
-        this.a.setText(z ? qf6.M0(2131744456, null) : qf6.M0(2131744462, null));
+        this.a.setText(z ? ag6.M0(2131744414, null) : ag6.M0(2131744420, null));
         if (z) {
             TextView[] textViewArr = this.b;
             if (f < 0.01f) {
-                textViewArr[1].setText(qf6.a0(null, null, 2131744452, y71.l0(f)));
+                textViewArr[1].setText(ag6.a0(null, null, 2131744410, y71.l0(f)));
             } else {
-                textViewArr[1].setText(qf6.a0(null, null, 2131744453, y71.l0(f)));
+                textViewArr[1].setText(ag6.a0(null, null, 2131744411, y71.l0(f)));
             }
             c(1);
         } else {
@@ -153,7 +153,7 @@ public final class m71 extends FrameLayout implements ptb {
             return;
         }
         if (!z) {
-            textView.animate().alpha(0.0f).translationY(pl.M(8.0f)).setListener(new ai4(textView)).setInterpolator(k63.h).setDuration(340L).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: l71
+            textView.animate().alpha(0.0f).translationY(pl.M(8.0f)).setListener(new ki4(textView)).setInterpolator(j63.h).setDuration(340L).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: l71
                 public final /* synthetic */ m71 b;
 
                 {
@@ -181,7 +181,7 @@ public final class m71 extends FrameLayout implements ptb {
             textView.setAlpha(0.0f);
             textView.setTranslationY(pl.M(8.0f));
         }
-        textView.animate().alpha(1.0f).translationY(0.0f).setInterpolator(k63.h).setDuration(340L).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: l71
+        textView.animate().alpha(1.0f).translationY(0.0f).setInterpolator(j63.h).setDuration(340L).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: l71
             public final /* synthetic */ m71 b;
 
             {
@@ -216,8 +216,8 @@ public final class m71 extends FrameLayout implements ptb {
         float e2 = umVar.e(false, floatValue);
         Float f2 = this.f;
         float e3 = this.n.e(false, f2 == null ? 0.0f : f2.floatValue());
-        int i2 = wtb.z8;
-        int w0 = wtb.w0(null, i2, false);
+        int i2 = lvb.z8;
+        int w0 = lvb.w0(null, i2, false);
         Paint paint = this.s;
         paint.setColor(w0);
         paint.setAlpha((int) (paint.getAlpha() * alpha));
@@ -231,12 +231,12 @@ public final class m71 extends FrameLayout implements ptb {
             rectF = rectF3;
             a(pl.M(pl.W1(e, 1, 2)), pl.M(2.0f), canvas, paint, rectF2);
         }
-        we6 we6Var = this.d;
-        we6Var.e(rectF);
-        we6Var.setAlpha((int) (255.0f * alpha * e));
-        we6Var.draw(canvas);
-        int i3 = wtb.h7;
-        int f4 = mo2.f(0.75f, wtb.w0(null, i3, false), wtb.w0(null, i2, false));
+        gf6 gf6Var = this.d;
+        gf6Var.e(rectF);
+        gf6Var.setAlpha((int) (255.0f * alpha * e));
+        gf6Var.draw(canvas);
+        int i3 = lvb.h7;
+        int f4 = mo2.f(0.75f, lvb.w0(null, i3, false), lvb.w0(null, i2, false));
         Paint paint2 = this.x;
         paint2.setColor(f4);
         paint2.setAlpha((int) (paint2.getAlpha() * alpha));
@@ -247,7 +247,7 @@ public final class m71 extends FrameLayout implements ptb {
         } else {
             i = i3;
         }
-        int w02 = wtb.w0(null, i, false);
+        int w02 = lvb.w0(null, i, false);
         Paint paint3 = this.w;
         paint3.setColor(w02);
         paint3.setAlpha((int) (paint3.getAlpha() * alpha));
@@ -280,16 +280,16 @@ public final class m71 extends FrameLayout implements ptb {
         }
     }
 
-    @Override // ptb
+    @Override // evb
     public final void updateColors() {
         try {
-            we6 we6Var = this.d;
-            if (we6Var != null) {
-                we6Var.f(wtb.w0(null, wtb.z8, false), wtb.p1(0.2f, wtb.w0(null, wtb.B6, false)));
+            gf6 gf6Var = this.d;
+            if (gf6Var != null) {
+                gf6Var.f(lvb.w0(null, lvb.z8, false), lvb.p1(0.2f, lvb.w0(null, lvb.B6, false)));
                 invalidate();
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
         }
     }
 }

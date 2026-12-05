@@ -4,16 +4,16 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class ba1 extends AnimatorListenerAdapter {
     public final /* synthetic */ AtomicBoolean a;
-    public final /* synthetic */ oa6 b;
+    public final /* synthetic */ ya6 b;
     public final /* synthetic */ String c;
 
-    public ba1(AtomicBoolean atomicBoolean, oa6 oa6Var, String str) {
+    public ba1(AtomicBoolean atomicBoolean, ya6 ya6Var, String str) {
         this.a = atomicBoolean;
-        this.b = oa6Var;
+        this.b = ya6Var;
         this.c = str;
     }
 

@@ -1,31 +1,27 @@
 // default package
 
-import java.util.Iterator;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public abstract class pnc {
-    public final qnc a = new qnc();
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class pnc extends qo2 {
+    public final /* synthetic */ qnc E;
 
-    public final void a() {
-        qnc qncVar = this.a;
-        if (!qncVar.d) {
-            qncVar.d = true;
-            synchronized (qncVar.a) {
-                Iterator it = qncVar.b.values().iterator();
-                while (it.hasNext()) {
-                    qnc.a((AutoCloseable) it.next());
-                }
-                Iterator it2 = qncVar.c.iterator();
-                while (it2.hasNext()) {
-                    qnc.a((AutoCloseable) it2.next());
-                }
-                qncVar.c.clear();
-            }
-        }
-        b();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pnc(qnc qncVar, Drawable drawable, Drawable drawable2) {
+        super(drawable, drawable2);
+        this.E = qncVar;
     }
 
-    public void b() {
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        qnc qncVar = this.E;
+        boolean z = qncVar.d;
+        float f = qncVar.N;
+        if (z) {
+            super.setBounds(i, (int) (i2 - f), i3, i4);
+        } else {
+            super.setBounds(i, i2, i3, (int) (i4 + f));
+        }
     }
 }

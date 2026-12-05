@@ -1,48 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class nwe {
-    public static void a(oqb oqbVar, oqb oqbVar2, int i) {
-        if (oqbVar == null || oqbVar2 == null || oqbVar == oqbVar2) {
-            return;
-        }
-        StringBuilder sb = new StringBuilder(i);
-        sb.append(oqbVar.g);
-        zm6 zm6Var = (zm6) oqbVar.f;
-        zm6 zm6Var2 = (zm6) oqbVar2.f;
-        while (zm6Var != zm6Var2) {
-            sb.append(((oqb) zm6Var).g);
-            zm6 zm6Var3 = (zm6) zm6Var.f;
-            zm6Var.g();
-            zm6Var = zm6Var3;
-        }
-        oqbVar.g = sb.toString();
+public final class nwe implements gx7 {
+    public static final nwe a = new nwe();
+
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)));
     }
 
-    public static void b(zm6 zm6Var, zm6 zm6Var2) {
-        oqb oqbVar = null;
-        oqb oqbVar2 = null;
-        int i = 0;
-        while (zm6Var != null) {
-            if (zm6Var instanceof oqb) {
-                oqbVar2 = (oqb) zm6Var;
-                if (oqbVar == null) {
-                    oqbVar = oqbVar2;
-                }
-                i = oqbVar2.g.length() + i;
-            } else {
-                a(oqbVar, oqbVar2, i);
-                oqbVar = null;
-                oqbVar2 = null;
-                i = 0;
-            }
-            if (zm6Var == zm6Var2) {
-                break;
-            } else {
-                zm6Var = (zm6) zm6Var.f;
-            }
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        a(oqbVar, oqbVar2, i);
+        throw null;
     }
 }

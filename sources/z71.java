@@ -3,9 +3,9 @@
 import android.util.Pair;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class z71 implements nic {
+public final /* synthetic */ class z71 implements ckc {
     public final /* synthetic */ a81 a;
     public final /* synthetic */ Pair b;
     public final /* synthetic */ Object c;
@@ -20,7 +20,7 @@ public final /* synthetic */ class z71 implements nic {
         this.e = obj2;
     }
 
-    @Override // nic
+    @Override // ckc
     public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         Boolean bool = (Boolean) obj;
         Long l = (Long) obj3;
@@ -34,7 +34,7 @@ public final /* synthetic */ class z71 implements nic {
             }
             long currentTimeMillis = System.currentTimeMillis();
             a81Var.d.put(pair, Long.valueOf(currentTimeMillis));
-            if (a81Var instanceof ag7) {
+            if (a81Var instanceof kg7) {
                 a81Var.h(pair.hashCode(), currentTimeMillis);
             }
         }

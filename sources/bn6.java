@@ -1,77 +1,163 @@
 // default package
 
-import android.os.Build;
+import java.io.BufferedInputStream;
+import java.io.FilterInputStream;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bn6 implements Runnable {
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class bn6 extends FilterInputStream {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gn6 b;
 
-    public /* synthetic */ bn6(gn6 gn6Var, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ bn6(BufferedInputStream bufferedInputStream, byte b) {
+        super(bufferedInputStream);
         this.a = b;
-        this.b = gn6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        c35 c35Var;
-        f35[] f35VarArr;
-        byte b = this.a;
-        gn6 gn6Var = this.b;
-        switch (b) {
+    public static int a(int i) {
+        if (i >= 48 && i <= 57) {
+            return i - 48;
+        }
+        if (i >= 65 && i <= 70) {
+            return i - 55;
+        }
+        if (i < 97 || i > 102) {
+            return 0;
+        }
+        return i - 87;
+    }
+
+    public final void b(int i, byte[] bArr) {
+        int i2 = 0;
+        while (i2 < i) {
+            int read = read(bArr, i2, i - i2);
+            if (read <= 0) {
+                throw new iv5(i2);
+            }
+            i2 += read;
+        }
+    }
+
+    public final b7d c() {
+        byte[] bArr;
+        byte[] bArr2 = new byte[8];
+        try {
+            b(2, bArr2);
+            byte b = bArr2[0];
+            boolean z = (b & 128) != 0;
+            boolean z2 = (b & 64) != 0;
+            boolean z3 = (b & 32) != 0;
+            boolean z4 = (b & 16) != 0;
+            int i = b & 15;
+            byte b2 = bArr2[1];
+            boolean z5 = (b2 & 128) != 0;
+            long j = b2 & Byte.MAX_VALUE;
+            if (j == 126) {
+                b(2, bArr2);
+                j = ((bArr2[0] & 255) << 8) | (bArr2[1] & 255);
+            } else if (j == 127) {
+                b(8, bArr2);
+                byte b3 = bArr2[0];
+                if ((b3 & 128) != 0) {
+                    throw new y6d(21, "The payload length of a frame is invalid.");
+                }
+                j = ((b3 & 255) << 56) | ((bArr2[1] & 255) << 48) | ((bArr2[2] & 255) << 40) | ((bArr2[3] & 255) << 32) | ((bArr2[4] & 255) << 24) | ((bArr2[5] & 255) << 16) | ((bArr2[6] & 255) << 8) | (bArr2[7] & 255);
+            }
+            byte[] bArr3 = null;
+            if (z5) {
+                bArr = new byte[4];
+                b(4, bArr);
+            } else {
+                bArr = null;
+            }
+            if (2147483647L < j) {
+                try {
+                    skip(j);
+                } catch (IOException unused) {
+                }
+                throw new y6d(22, "The payload length of a frame exceeds the maximum array size in Java.");
+            }
+            if (j != 0) {
+                int i2 = (int) j;
+                try {
+                    byte[] bArr4 = new byte[i2];
+                    b(i2, bArr4);
+                    if (z5 && bArr != null && bArr.length >= 4) {
+                        for (int i3 = 0; i3 < i2; i3++) {
+                            bArr4[i3] = (byte) (bArr4[i3] ^ bArr[i3 % 4]);
+                        }
+                    }
+                    bArr3 = bArr4;
+                } catch (OutOfMemoryError e) {
+                    try {
+                        skip(j);
+                    } catch (IOException unused2) {
+                    }
+                    throw new y6d(23, "OutOfMemoryError occurred during a trial to allocate a memory area for a frame's payload: " + e.getMessage(), e);
+                }
+            }
+            b7d b7dVar = new b7d();
+            b7dVar.a = z;
+            b7dVar.b = z2;
+            b7dVar.c = z3;
+            b7dVar.d = z4;
+            b7dVar.e = i;
+            b7dVar.f = z5;
+            b7dVar.c(bArr3);
+            return b7dVar;
+        } catch (iv5 e2) {
+            if (e2.b == 0) {
+                throw new xs7(48, "No more WebSocket frame from the server.");
+            }
+            throw e2;
+        }
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final int read() {
+        switch (this.a) {
             case 0:
-                if (Build.VERSION.SDK_INT >= 31 && (c35Var = gn6Var.X) != null) {
-                    c35Var.c.d = 0L;
-                    gn6Var.Y.c.d = 0L;
-                    gn6Var.d0();
-                    break;
+                int read = ((FilterInputStream) this).in.read();
+                if (read != 61) {
+                    return read;
                 }
-                break;
-            case 1:
-                gn6Var.p0();
-                break;
-            case 2:
-                ja1.k0(gn6Var);
-                break;
-            case 3:
-                gn6Var.q0();
-                break;
-            case 4:
-                new up7(gn6Var, gn6Var.getParentActivity()).show();
-                break;
-            case 5:
-                gn6Var.presentFragment(new ja1(zt2.k("needFinishFragment", false)));
-                break;
-            case 6:
-                gn6Var.h0();
-                break;
-            case 7:
-                gn6Var.i0(false);
-                break;
-            case 8:
-                if (gn6Var.getParentActivity() != null && (f35VarArr = gn6Var.O) != null) {
-                    float width = ((r0.getWidth() / 2.0f) + (gn6Var.b.getWidth() - ((f35VarArr[5].getX() + gn6Var.J.getX()) + r0.getWidth()))) / pl.p;
-                    gk5 gk5Var = new gk5(gn6Var.getParentActivity(), 3);
-                    gn6Var.U = gk5Var;
-                    gk5Var.setTranslationY(pl.M(4.0f) + (-gn6Var.P));
-                    gn6Var.U.setPadding(pl.M(7.33f), 0, pl.M(7.33f), 0);
-                    gn6Var.U.q(false);
-                    gn6Var.U.j(true);
-                    gn6Var.U.u(qf6.M0(2131743937, null));
-                    gn6Var.U.o(1.0f, (-width) + 7.33f);
-                    gn6Var.b.addView(gn6Var.U, sye.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 72.0f));
-                    gk5 gk5Var2 = gn6Var.U;
-                    gk5Var2.r0 = new bn6(gn6Var, (byte) 9);
-                    gk5Var2.d = 8000L;
-                    gk5Var2.w();
-                    ik5.r.b();
-                    break;
+                int read2 = ((FilterInputStream) this).in.read();
+                int read3 = ((FilterInputStream) this).in.read();
+                if (read2 == -1 || read3 == -1) {
+                    return -1;
                 }
-                break;
+                if (read2 == 13 && read3 == 10) {
+                    return read();
+                }
+                if (read2 == 10 || read3 == 10) {
+                    return read3;
+                }
+                return a(read3) | (a(read2) << 4);
             default:
-                pl.D2(gn6Var.U);
-                break;
+                return super.read();
+        }
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        switch (this.a) {
+            case 0:
+                int i3 = 0;
+                for (int i4 = 0; i4 < i2; i4++) {
+                    int read = read();
+                    if (read == -1) {
+                        if (i3 == 0) {
+                            return -1;
+                        }
+                        return i3;
+                    }
+                    bArr[i + i4] = (byte) read;
+                    i3++;
+                }
+                return i3;
+            default:
+                return super.read(bArr, i, i2);
         }
     }
 }

@@ -1,24 +1,63 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class nga extends yy2 {
-    public /* synthetic */ Object a;
-    public final /* synthetic */ oga b;
-    public int c;
+public final class nga {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final String b;
+    public final Bundle c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nga(oga ogaVar, yy2 yy2Var) {
-        super(yy2Var);
-        this.b = ogaVar;
+    static {
+        String str = wjc.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    @Override // og0
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= TLObject.FLAG_31;
-        return this.b.b(this);
+    public nga(String str, int i, Bundle bundle) {
+        boolean z = true;
+        if (i >= 0 && i != 1) {
+            z = false;
+        }
+        q4f.f(z);
+        this.a = i;
+        this.b = str;
+        this.c = bundle;
+    }
+
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(d, this.a);
+        bundle.putString(e, this.b);
+        Bundle bundle2 = this.c;
+        if (!bundle2.isEmpty()) {
+            bundle.putBundle(f, bundle2);
+        }
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof nga)) {
+            return false;
+        }
+        nga ngaVar = (nga) obj;
+        return this.a == ngaVar.a && Objects.equals(this.b, ngaVar.b);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), this.b);
+    }
+
+    public nga(int i) {
+        this("no error message provided", i, Bundle.EMPTY);
     }
 }

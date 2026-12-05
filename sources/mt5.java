@@ -1,50 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class mt5 extends hj2 {
-    public final n41 s;
-    public bj2 w;
-    public long x;
-    public volatile boolean y;
+public final class mt5 extends fl0 {
+    public String g;
 
-    public mt5(h93 h93Var, n93 n93Var, er4 er4Var, int i, Object obj, n41 n41Var) {
-        super(h93Var, n93Var, 2, er4Var, i, obj, -9223372036854775807L, -9223372036854775807L, null);
-        this.s = n41Var;
-    }
-
-    @Override // pe6
-    public final void a() {
-        if (this.x == 0) {
-            this.s.b(this.w, -9223372036854775807L, -9223372036854775807L);
-        }
-        try {
-            n93 b = this.b.b(this.x);
-            u7b u7bVar = this.r;
-            cd3 cd3Var = new cd3(u7bVar, b.e, u7bVar.open(b));
-            while (!this.y) {
-                try {
-                    int b2 = this.s.a.b(cd3Var, n41.s);
-                    boolean z = false;
-                    v2f.p(b2 != 1);
-                    if (b2 == 0) {
-                        z = true;
-                    }
-                    if (!z) {
-                        break;
-                    }
-                } finally {
-                    this.x = cd3Var.d - this.b.e;
-                    this.s.a();
-                }
-            }
-        } finally {
-            boe.a(this.r);
-        }
-    }
-
-    @Override // pe6
-    public final void e() {
-        this.y = true;
+    @Override // jn6
+    public final void a(qyd qydVar) {
+        qydVar.j(this);
     }
 }

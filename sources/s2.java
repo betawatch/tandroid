@@ -4,9 +4,9 @@ import java.security.AccessController;
 import java.security.PrivilegedActionException;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class s2 extends iwd {
+public final class s2 extends yxd {
     public static final Unsafe a;
     public static final long b;
     public static final long c;
@@ -30,14 +30,14 @@ public final class s2 extends iwd {
                 f = unsafe.objectFieldOffset(t2.class.getDeclaredField("b"));
                 a = unsafe;
             } catch (NoSuchFieldException e2) {
-                knb.h(e2);
+                xob.d(e2);
             }
         } catch (PrivilegedActionException e3) {
-            rkc.f("Could not initialize intrinsics", e3.getCause());
+            ucc.g("Could not initialize intrinsics", e3.getCause());
         }
     }
 
-    @Override // iwd
+    @Override // yxd
     public final boolean a(u2 u2Var, l2 l2Var, l2 l2Var2) {
         while (true) {
             Unsafe unsafe = a;
@@ -57,7 +57,7 @@ public final class s2 extends iwd {
         }
     }
 
-    @Override // iwd
+    @Override // yxd
     public final boolean b(u2 u2Var, Object obj, Object obj2) {
         while (true) {
             Unsafe unsafe = a;
@@ -77,7 +77,7 @@ public final class s2 extends iwd {
         }
     }
 
-    @Override // iwd
+    @Override // yxd
     public final boolean c(u2 u2Var, t2 t2Var, t2 t2Var2) {
         while (true) {
             Unsafe unsafe = a;
@@ -97,7 +97,7 @@ public final class s2 extends iwd {
         }
     }
 
-    @Override // iwd
+    @Override // yxd
     public final l2 d(u2 u2Var) {
         l2 l2Var;
         l2 l2Var2 = l2.d;
@@ -110,7 +110,7 @@ public final class s2 extends iwd {
         return l2Var;
     }
 
-    @Override // iwd
+    @Override // yxd
     public final t2 e(u2 u2Var) {
         t2 t2Var;
         t2 t2Var2 = t2.c;
@@ -123,12 +123,12 @@ public final class s2 extends iwd {
         return t2Var;
     }
 
-    @Override // iwd
+    @Override // yxd
     public final void f(t2 t2Var, t2 t2Var2) {
         a.putObject(t2Var, f, t2Var2);
     }
 
-    @Override // iwd
+    @Override // yxd
     public final void g(t2 t2Var, Thread thread) {
         a.putObject(t2Var, e, thread);
     }

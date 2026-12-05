@@ -4,7 +4,7 @@ import android.animation.ValueAnimator;
 import android.view.ViewGroup;
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class i54 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -12,11 +12,11 @@ public final /* synthetic */ class i54 implements ValueAnimator.AnimatorUpdateLi
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
 
-    public /* synthetic */ i54(wma wmaVar, int i, zla zlaVar) {
+    public /* synthetic */ i54(eoa eoaVar, int i, hna hnaVar) {
         this.a = (byte) 3;
-        this.c = wmaVar;
+        this.c = eoaVar;
         this.b = i;
-        this.d = zlaVar;
+        this.d = hnaVar;
     }
 
     @Override // android.animation.ValueAnimator.AnimatorUpdateListener
@@ -38,26 +38,26 @@ public final /* synthetic */ class i54 implements ValueAnimator.AnimatorUpdateLi
                 k54Var.a();
                 break;
             case 1:
-                u26 u26Var = (u26) obj2;
-                u26Var.E1.a = mo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i);
-                q26 q26Var = u26Var.W0;
-                if (q26Var != null) {
-                    q26Var.invalidate();
+                d36 d36Var = (d36) obj2;
+                d36Var.E1.a = mo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i);
+                z26 z26Var = d36Var.W0;
+                if (z26Var != null) {
+                    z26Var.invalidate();
                     break;
                 }
                 break;
             case 2:
-                c28 c28Var = (c28) obj2;
-                c28Var.u1.a = mo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i);
-                y18 y18Var = c28Var.N0;
-                if (y18Var != null) {
-                    y18Var.invalidate();
+                j38 j38Var = (j38) obj2;
+                j38Var.u1.a = mo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i);
+                f38 f38Var = j38Var.N0;
+                if (f38Var != null) {
+                    f38Var.invalidate();
                     break;
                 }
                 break;
             default:
-                ((wma) obj2).e.U1.put(i, (Float) valueAnimator.getAnimatedValue());
-                ((zla) obj).invalidate();
+                ((eoa) obj2).e.U1.put(i, (Float) valueAnimator.getAnimatedValue());
+                ((hna) obj).invalidate();
                 break;
         }
     }

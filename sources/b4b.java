@@ -1,43 +1,64 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b4b implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u4b b;
+public final /* synthetic */ class b4b implements fkc {
+    public final /* synthetic */ o4b a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean[] d;
+    public final /* synthetic */ yjc e;
+    public final /* synthetic */ Context f;
+    public final /* synthetic */ hvb g;
+    public final /* synthetic */ TLRPC.ChatInvite h;
+    public final /* synthetic */ String i;
 
-    public /* synthetic */ b4b(u4b u4bVar, byte b) {
-        this.a = b;
-        this.b = u4bVar;
+    public /* synthetic */ b4b(o4b o4bVar, long j, int i, boolean[] zArr, yjc yjcVar, Context context, hvb hvbVar, TLRPC.ChatInvite chatInvite, String str) {
+        this.a = o4bVar;
+        this.b = j;
+        this.c = i;
+        this.d = zArr;
+        this.e = yjcVar;
+        this.f = context;
+        this.g = hvbVar;
+        this.h = chatInvite;
+        this.i = str;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        e Q;
-        e Q2;
-        byte b = this.a;
-        u4b u4bVar = this.b;
-        switch (b) {
-            case 0:
-                if (u4bVar.e > 0 && (Q = LaunchActivity.Q()) != null) {
-                    zg0 zg0Var = new zg0();
-                    zg0Var.a = true;
-                    Q.showAsSheet(new f5b(), zg0Var);
-                    break;
-                }
-                break;
-            default:
-                if (u4bVar.e > 0 && (Q2 = LaunchActivity.Q()) != null) {
-                    zg0 zg0Var2 = new zg0();
-                    zg0Var2.a = true;
-                    Q2.showAsSheet(new f5b(), zg0Var2);
-                    break;
-                }
-                break;
+    @Override // fkc
+    public final void a(Object obj) {
+        fkc fkcVar = (fkc) obj;
+        o4b o4bVar = this.a;
+        long j = o4bVar.f.amount;
+        long j2 = this.b;
+        boolean[] zArr = this.d;
+        yjc yjcVar = this.e;
+        TLRPC.ChatInvite chatInvite = this.h;
+        String str = this.i;
+        if (j >= j2) {
+            o4bVar.Z(str, chatInvite, new t2b(fkcVar, zArr, yjcVar));
+            return;
         }
+        boolean j5 = kh7.s1(this.c).j5();
+        Context context = this.f;
+        hvb hvbVar = this.g;
+        if (j5) {
+            boolean[] zArr2 = {false};
+            h6b h6bVar = new h6b(context, hvbVar, j2, 1, chatInvite.title, new gf7((Object) o4bVar, (Object) zArr2, (Object) str, (Object) chatInvite, (Object) zArr, (Object) yjcVar, (Object) fkcVar, (byte) 18), 0L);
+            h6bVar.setOnDismissListener(new lv0(o4bVar, fkcVar, zArr2, zArr, yjcVar, (byte) 2));
+            h6bVar.show();
+            return;
+        }
+        if (fkcVar != null) {
+            fkcVar.a(Boolean.FALSE);
+        }
+        if (!zArr[0]) {
+            yjcVar.a("cancelled", 0L);
+            zArr[0] = true;
+        }
+        o4b.d0(context, hvbVar);
     }
 }

@@ -1,178 +1,336 @@
 // default package
 
-import android.graphics.PointF;
-import android.graphics.RectF;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.os.Build;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.SparseArray;
+import android.view.KeyEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
+import android.view.ViewParent;
+import android.view.WindowInsets;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityManager;
+import java.lang.ref.WeakReference;
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class zoc implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
-    public static final int[] f = new int[2];
-    public static final RectF h = new RectF();
-    public static final float[] n = new float[2];
-    public final View a;
-    public ViewTreeObserver b;
-    public boolean c;
-    public final WeakHashMap d = new WeakHashMap();
-    public final RectF e = new RectF();
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public abstract class zoc {
+    public static WeakHashMap a = null;
+    public static Field b = null;
+    public static boolean c = false;
+    public static final int[] d = {R.id.accessibility_custom_action_0, R.id.accessibility_custom_action_1, R.id.accessibility_custom_action_2, R.id.accessibility_custom_action_3, R.id.accessibility_custom_action_4, R.id.accessibility_custom_action_5, R.id.accessibility_custom_action_6, R.id.accessibility_custom_action_7, R.id.accessibility_custom_action_8, R.id.accessibility_custom_action_9, R.id.accessibility_custom_action_10, R.id.accessibility_custom_action_11, R.id.accessibility_custom_action_12, R.id.accessibility_custom_action_13, R.id.accessibility_custom_action_14, R.id.accessibility_custom_action_15, R.id.accessibility_custom_action_16, R.id.accessibility_custom_action_17, R.id.accessibility_custom_action_18, R.id.accessibility_custom_action_19, R.id.accessibility_custom_action_20, R.id.accessibility_custom_action_21, R.id.accessibility_custom_action_22, R.id.accessibility_custom_action_23, R.id.accessibility_custom_action_24, R.id.accessibility_custom_action_25, R.id.accessibility_custom_action_26, R.id.accessibility_custom_action_27, R.id.accessibility_custom_action_28, R.id.accessibility_custom_action_29, R.id.accessibility_custom_action_30, R.id.accessibility_custom_action_31};
+    public static final moc e = new moc();
+    public static final ooc f = new ooc();
 
-    public zoc(View view) {
-        this.a = view;
-        view.addOnAttachStateChangeListener(this);
-        a();
+    public static qqc a(View view) {
+        WeakHashMap weakHashMap = a;
+        if (weakHashMap == null) {
+            weakHashMap = new WeakHashMap();
+            a = weakHashMap;
+        }
+        qqc qqcVar = (qqc) weakHashMap.get(view);
+        if (qqcVar != null) {
+            return qqcVar;
+        }
+        qqc qqcVar2 = new qqc(view);
+        a.put(view, qqcVar2);
+        return qqcVar2;
     }
 
-    public static boolean b(View view, ViewGroup viewGroup, PointF pointF) {
-        RectF rectF = h;
-        boolean c = c(view, viewGroup, rectF);
-        if (c) {
-            pointF.x = rectF.left;
-            pointF.y = rectF.top;
+    public static tad b(View view, tad tadVar) {
+        WindowInsets g = tadVar.g();
+        if (g != null) {
+            WindowInsets a2 = Build.VERSION.SDK_INT >= 30 ? woc.a(view, g) : poc.a(view, g);
+            if (!a2.equals(g)) {
+                return tad.h(view, a2);
+            }
         }
-        return c;
+        return tadVar;
     }
 
-    public static boolean c(View view, View view2, RectF rectF) {
-        float f2 = 0.0f;
-        View view3 = view;
-        float f3 = 0.0f;
-        float f4 = 0.0f;
-        while (view3 != null && view3 != view2) {
-            f3 += view3.getX();
-            f4 += view3.getY();
-            Object parent = view3.getParent();
-            if (!(parent instanceof View)) {
-                break;
-            }
-            view3 = (View) parent;
-            f3 -= view3.getScrollX();
-            f4 -= view3.getScrollY();
-        }
-        if (view3 != view2) {
-            if (view3 != null) {
-                float f5 = 0.0f;
-                while (view2 != view3) {
-                    float x = view2.getX() + f2;
-                    float y = view2.getY() + f5;
-                    Object parent2 = view2.getParent();
-                    if (parent2 instanceof View) {
-                        view2 = (View) parent2;
-                        f5 = y - view2.getScrollY();
-                        f2 = x - view2.getScrollX();
-                    }
-                }
-                float[] fArr = n;
-                fArr[0] = f2;
-                fArr[1] = f5;
-                f3 -= fArr[0];
-                f4 -= fArr[1];
-            }
+    public static boolean c(View view, KeyEvent keyEvent) {
+        if (Build.VERSION.SDK_INT >= 28) {
             return false;
         }
-        rectF.set(f3, f4, view.getWidth() + f3, view.getHeight() + f4);
-        return true;
-    }
-
-    public final void a() {
-        ViewTreeObserver viewTreeObserver;
-        View view = this.a;
-        if (view.isAttachedToWindow() && (viewTreeObserver = view.getViewTreeObserver()) != null && viewTreeObserver.isAlive()) {
-            this.b = viewTreeObserver;
-            if (this.c) {
-                return;
+        ArrayList arrayList = yoc.d;
+        yoc yocVar = (yoc) view.getTag(R.id.tag_unhandled_key_event_manager);
+        if (yocVar == null) {
+            yocVar = new yoc();
+            yocVar.a = null;
+            yocVar.b = null;
+            yocVar.c = null;
+            view.setTag(R.id.tag_unhandled_key_event_manager, yocVar);
+        }
+        if (keyEvent.getAction() == 0) {
+            WeakHashMap weakHashMap = yocVar.a;
+            if (weakHashMap != null) {
+                weakHashMap.clear();
             }
-            viewTreeObserver.addOnPreDrawListener(this);
-            this.c = true;
-        }
-    }
-
-    public final void d(View view, ViewGroup viewGroup, xoc xocVar, boolean z) {
-        yoc yocVar = new yoc(viewGroup, xocVar);
-        yocVar.d = z;
-        WeakHashMap weakHashMap = this.d;
-        List list = (List) weakHashMap.get(view);
-        if (list == null) {
-            list = new ArrayList(1);
-            weakHashMap.put(view, list);
-        }
-        list.add(yocVar);
-        RectF rectF = this.e;
-        c(view, viewGroup, rectF);
-        yocVar.c.set(rectF);
-        if (!this.c) {
-            a();
-        }
-        if (z) {
-            new ys9(view, this);
-        }
-    }
-
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        ViewTreeObserver viewTreeObserver = this.a.getViewTreeObserver();
-        ViewTreeObserver viewTreeObserver2 = this.b;
-        if (viewTreeObserver != viewTreeObserver2) {
-            if (this.c && viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
-                this.b.removeOnPreDrawListener(this);
-            }
-            this.c = false;
-            this.b = null;
-            a();
-        }
-        WeakHashMap weakHashMap = this.d;
-        if (!weakHashMap.isEmpty()) {
-            for (Map.Entry entry : weakHashMap.entrySet()) {
-                View view = (View) entry.getKey();
-                List<yoc> list = (List) entry.getValue();
-                if (view != null && list != null) {
-                    for (yoc yocVar : list) {
-                        boolean z = yocVar.d;
-                        RectF rectF = yocVar.c;
-                        ViewGroup viewGroup = yocVar.a;
-                        RectF rectF2 = this.e;
-                        if (z) {
-                            int[] iArr = f;
-                            view.getLocationOnScreen(iArr);
-                            rectF2.set(iArr[0], iArr[1], view.getWidth() + r10, view.getHeight() + iArr[1]);
-                            viewGroup.getLocationOnScreen(iArr);
-                            rectF2.offset(-iArr[0], -iArr[1]);
-                        } else if (c(view, viewGroup, rectF2)) {
-                        }
-                        if (!yocVar.e || !rectF2.equals(rectF)) {
-                            rectF.set(rectF2);
-                            yocVar.e = true;
-                            try {
-                                yocVar.b.a(view, new RectF(rectF2));
-                            } catch (Throwable unused) {
+            ArrayList arrayList2 = yoc.d;
+            if (!arrayList2.isEmpty()) {
+                synchronized (arrayList2) {
+                    if (yocVar.a == null) {
+                        yocVar.a = new WeakHashMap();
+                    }
+                    for (int size = arrayList2.size() - 1; size >= 0; size--) {
+                        ArrayList arrayList3 = yoc.d;
+                        View view2 = (View) ((WeakReference) arrayList3.get(size)).get();
+                        if (view2 == null) {
+                            arrayList3.remove(size);
+                        } else {
+                            yocVar.a.put(view2, Boolean.TRUE);
+                            for (ViewParent parent = view2.getParent(); parent instanceof View; parent = parent.getParent()) {
+                                yocVar.a.put((View) parent, Boolean.TRUE);
                             }
                         }
                     }
                 }
             }
         }
-        return true;
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        a();
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        ViewTreeObserver viewTreeObserver;
-        if (view == this.a) {
-            if (this.c && (viewTreeObserver = this.b) != null && viewTreeObserver.isAlive()) {
-                this.b.removeOnPreDrawListener(this);
+        View a2 = yocVar.a(view);
+        if (keyEvent.getAction() == 0) {
+            int keyCode = keyEvent.getKeyCode();
+            if (a2 != null && !KeyEvent.isModifierKey(keyCode)) {
+                SparseArray sparseArray = yocVar.b;
+                if (sparseArray == null) {
+                    sparseArray = new SparseArray();
+                    yocVar.b = sparseArray;
+                }
+                sparseArray.put(keyCode, new WeakReference(a2));
             }
-            this.c = false;
-            this.b = null;
+        }
+        return a2 != null;
+    }
+
+    public static boolean d(View view, KeyEvent keyEvent) {
+        ArrayList arrayList;
+        int size;
+        int indexOfKey;
+        if (Build.VERSION.SDK_INT < 28) {
+            ArrayList arrayList2 = yoc.d;
+            yoc yocVar = (yoc) view.getTag(R.id.tag_unhandled_key_event_manager);
+            WeakReference weakReference = null;
+            if (yocVar == null) {
+                yocVar = new yoc();
+                yocVar.a = null;
+                yocVar.b = null;
+                yocVar.c = null;
+                view.setTag(R.id.tag_unhandled_key_event_manager, yocVar);
+            }
+            WeakReference weakReference2 = yocVar.c;
+            if (weakReference2 == null || weakReference2.get() != keyEvent) {
+                yocVar.c = new WeakReference(keyEvent);
+                SparseArray sparseArray = yocVar.b;
+                if (sparseArray == null) {
+                    sparseArray = new SparseArray();
+                    yocVar.b = sparseArray;
+                }
+                if (keyEvent.getAction() == 1 && (indexOfKey = sparseArray.indexOfKey(keyEvent.getKeyCode())) >= 0) {
+                    weakReference = (WeakReference) sparseArray.valueAt(indexOfKey);
+                    sparseArray.removeAt(indexOfKey);
+                }
+                if (weakReference == null) {
+                    weakReference = (WeakReference) sparseArray.get(keyEvent.getKeyCode());
+                }
+                if (weakReference != null) {
+                    View view2 = (View) weakReference.get();
+                    if (view2 == null || !view2.isAttachedToWindow() || (arrayList = (ArrayList) view2.getTag(R.id.tag_unhandled_key_listeners)) == null || (size = arrayList.size() - 1) < 0) {
+                        return true;
+                    }
+                    arrayList.get(size).getClass();
+                    ucc.d();
+                    return false;
+                }
+            }
+        }
+        return false;
+    }
+
+    public static View.AccessibilityDelegate e(View view) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            return voc.a(view);
+        }
+        if (c) {
+            return null;
+        }
+        if (b == null) {
+            try {
+                Field declaredField = View.class.getDeclaredField("mAccessibilityDelegate");
+                b = declaredField;
+                declaredField.setAccessible(true);
+            } catch (Throwable unused) {
+                c = true;
+                return null;
+            }
+        }
+        try {
+            Object obj = b.get(view);
+            if (obj instanceof View.AccessibilityDelegate) {
+                return (View.AccessibilityDelegate) obj;
+            }
+            return null;
+        } catch (Throwable unused2) {
+            c = true;
+            return null;
+        }
+    }
+
+    public static ArrayList f(gr7 gr7Var) {
+        ArrayList arrayList = (ArrayList) gr7Var.getTag(R.id.tag_accessibility_actions);
+        if (arrayList != null) {
+            return arrayList;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        gr7Var.setTag(R.id.tag_accessibility_actions, arrayList2);
+        return arrayList2;
+    }
+
+    public static String[] g(up upVar) {
+        return Build.VERSION.SDK_INT >= 31 ? xoc.a(upVar) : (String[]) upVar.getTag(R.id.tag_on_receive_content_mime_types);
+    }
+
+    public static void h(int i, View view) {
+        Object tag;
+        AccessibilityManager accessibilityManager = (AccessibilityManager) view.getContext().getSystemService("accessibility");
+        if (accessibilityManager.isEnabled()) {
+            int i2 = Build.VERSION.SDK_INT;
+            CharSequence charSequence = null;
+            if (i2 >= 28) {
+                tag = uoc.a(view);
+            } else {
+                tag = view.getTag(R.id.tag_accessibility_pane_title);
+                if (!CharSequence.class.isInstance(tag)) {
+                    tag = null;
+                }
+            }
+            boolean z = ((CharSequence) tag) != null && view.isShown() && view.getWindowVisibility() == 0;
+            if (view.getAccessibilityLiveRegion() != 0 || z) {
+                AccessibilityEvent obtain = AccessibilityEvent.obtain();
+                obtain.setEventType(z ? 32 : 2048);
+                obtain.setContentChangeTypes(i);
+                if (z) {
+                    List<CharSequence> text = obtain.getText();
+                    if (i2 >= 28) {
+                        charSequence = uoc.a(view);
+                    } else {
+                        Object tag2 = view.getTag(R.id.tag_accessibility_pane_title);
+                        if (CharSequence.class.isInstance(tag2)) {
+                            charSequence = tag2;
+                        }
+                    }
+                    text.add(charSequence);
+                    if (view.getImportantForAccessibility() == 0) {
+                        view.setImportantForAccessibility(1);
+                    }
+                }
+                view.sendAccessibilityEventUnchecked(obtain);
+                return;
+            }
+            if (i != 32) {
+                if (view.getParent() != null) {
+                    try {
+                        view.getParent().notifySubtreeAccessibilityStateChanged(view, view, i);
+                        return;
+                    } catch (AbstractMethodError e2) {
+                        Log.e("ViewCompat", view.getParent().getClass().getSimpleName().concat(" does not fully implement ViewParent"), e2);
+                        return;
+                    }
+                }
+                return;
+            }
+            AccessibilityEvent obtain2 = AccessibilityEvent.obtain();
+            view.onInitializeAccessibilityEvent(obtain2);
+            obtain2.setEventType(32);
+            obtain2.setContentChangeTypes(i);
+            obtain2.setSource(view);
+            view.onPopulateAccessibilityEvent(obtain2);
+            List<CharSequence> text2 = obtain2.getText();
+            if (i2 >= 28) {
+                charSequence = uoc.a(view);
+            } else {
+                Object tag3 = view.getTag(R.id.tag_accessibility_pane_title);
+                if (CharSequence.class.isInstance(tag3)) {
+                    charSequence = tag3;
+                }
+            }
+            text2.add(charSequence);
+            accessibilityManager.sendAccessibilityEvent(obtain2);
+        }
+    }
+
+    public static tad i(View view, tad tadVar) {
+        WindowInsets g = tadVar.g();
+        if (g != null) {
+            WindowInsets b2 = poc.b(view, g);
+            if (!b2.equals(g)) {
+                return tad.h(view, b2);
+            }
+        }
+        return tadVar;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static yx2 j(View view, yx2 yx2Var) {
+        if (Log.isLoggable("ViewCompat", 3)) {
+            Log.d("ViewCompat", "performReceiveContent: " + yx2Var + ", view=" + view.getClass().getSimpleName() + "[" + view.getId() + "]");
+        }
+        if (Build.VERSION.SDK_INT >= 31) {
+            return xoc.b(view, yx2Var);
+        }
+        gub gubVar = (gub) view.getTag(R.id.tag_on_receive_content_listener);
+        my7 my7Var = e;
+        if (gubVar == null) {
+            if (view instanceof my7) {
+                my7Var = (my7) view;
+            }
+            return my7Var.a(yx2Var);
+        }
+        yx2 a2 = gub.a(view, yx2Var);
+        if (a2 == null) {
+            return null;
+        }
+        if (view instanceof my7) {
+            my7Var = (my7) view;
+        }
+        return my7Var.a(a2);
+    }
+
+    public static void k(View view, Context context, int[] iArr, AttributeSet attributeSet, TypedArray typedArray, int i) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            voc.b(view, context, iArr, attributeSet, typedArray, i, 0);
+        }
+    }
+
+    public static void l(View view, r4 r4Var) {
+        if (r4Var == null && (e(view) instanceof q4)) {
+            r4Var = new r4();
+        }
+        if (view.getImportantForAccessibility() == 0) {
+            view.setImportantForAccessibility(1);
+        }
+        view.setAccessibilityDelegate(r4Var == null ? null : r4Var.b);
+    }
+
+    public static void m(View view, CharSequence charSequence) {
+        new noc(R.id.tag_accessibility_pane_title, CharSequence.class, 8, 28, (byte) 1).a(view, charSequence);
+        ooc oocVar = f;
+        if (charSequence == null) {
+            oocVar.a.remove(view);
+            view.removeOnAttachStateChangeListener(oocVar);
+            view.getViewTreeObserver().removeOnGlobalLayoutListener(oocVar);
+        } else {
+            oocVar.a.put(view, Boolean.valueOf(view.isShown() && view.getWindowVisibility() == 0));
+            view.addOnAttachStateChangeListener(oocVar);
+            if (view.isAttachedToWindow()) {
+                view.getViewTreeObserver().addOnGlobalLayoutListener(oocVar);
+            }
         }
     }
 }

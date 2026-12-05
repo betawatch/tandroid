@@ -1,37 +1,63 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.messenger.Utilities;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class sua {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public long e;
-    public float f;
-    public final /* synthetic */ tua g;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class sua implements jk7 {
+    public final ArrayList a;
 
-    public sua(tua tuaVar) {
-        this.g = tuaVar;
+    public sua(ArrayList arrayList) {
+        this.a = arrayList;
+        boolean z = false;
+        if (!arrayList.isEmpty()) {
+            long j = ((rua) arrayList.get(0)).b;
+            int i = 1;
+            while (true) {
+                if (i >= arrayList.size()) {
+                    break;
+                }
+                if (((rua) arrayList.get(i)).a < j) {
+                    z = true;
+                    break;
+                } else {
+                    j = ((rua) arrayList.get(i)).b;
+                    i++;
+                }
+            }
+        }
+        q4f.f(!z);
     }
 
-    public final void a(long j, boolean z) {
-        tua tuaVar = this.g;
-        RectF rectF = tuaVar.a;
-        gad gadVar = Utilities.c;
-        this.e = j + 2000 + gadVar.nextInt(1000);
-        RectF rectF2 = z ? tuaVar.b : rectF;
-        float abs = Math.abs(((int) gadVar.nextLong()) % rectF2.width()) + rectF2.left;
-        float abs2 = Math.abs(((int) gadVar.nextLong()) % rectF2.height()) + rectF2.top;
-        this.a = abs;
-        this.b = abs2;
-        double atan2 = Math.atan2(abs - rectF.centerX(), this.b - rectF.centerY());
-        this.c = (float) Math.sin(atan2);
-        this.d = (float) Math.cos(atan2);
-        gadVar.nextInt(50);
-        this.f = 0.0f;
+    @Override // jk7
+    public final mr4 a() {
+        return null;
+    }
+
+    @Override // jk7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || sua.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((sua) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "SlowMotion: segments=" + this.a;
+    }
+
+    @Override // jk7
+    public final void b(tx6 tx6Var) {
     }
 }

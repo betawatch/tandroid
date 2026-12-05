@@ -1,39 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class uhf extends cqf {
-    private static final uhf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
+public final class uhf extends ckf {
+    public final transient int h;
+    public final transient int n;
+    public final /* synthetic */ ckf r;
 
-    static {
-        uhf uhfVar = new uhf();
-        zzb = uhfVar;
-        cqf.e(uhf.class, uhfVar);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uhf(ckf ckfVar, int i, int i2) {
+        super((byte) 2);
+        this.r = ckfVar;
+        this.h = i;
+        this.n = i2;
     }
 
-    @Override // cqf
-    public final Object h(int i, cqf cqfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new zrf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh"});
-        }
-        if (i2 == 3) {
-            return new uhf();
-        }
-        if (i2 == 4) {
-            return new cke(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // java.util.List
+    public final Object get(int i) {
+        uef.a(i, this.n);
+        return this.r.get(i + this.h);
+    }
+
+    @Override // yld
+    public final int i() {
+        return this.r.j() + this.h + this.n;
+    }
+
+    @Override // yld
+    public final int j() {
+        return this.r.j() + this.h;
+    }
+
+    @Override // yld
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override // ckf, java.util.List
+    /* renamed from: l */
+    public final ckf subList(int i, int i2) {
+        uef.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
     }
 }

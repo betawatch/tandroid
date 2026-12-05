@@ -1,53 +1,33 @@
 // default package
 
-import java.util.Arrays;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class op5 implements yj7 {
-    public final byte[] a;
-    public final String b;
-    public final String c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public interface op5 extends IInterface {
+    void B(int i, byte[] bArr);
 
-    public op5(byte[] bArr, String str, String str2) {
-        this.a = bArr;
-        this.b = str;
-        this.c = str2;
-    }
+    void E(int i, int i2, byte[] bArr);
 
-    @Override // yj7
-    public final er4 a() {
-        return null;
-    }
+    void I(byte[] bArr);
 
-    @Override // yj7
-    public final void b(jx6 jx6Var) {
-        String str = this.b;
-        if (str != null) {
-            jx6Var.a = str;
-        }
-    }
+    void J(int i, float f);
 
-    @Override // yj7
-    public final byte[] c() {
-        return null;
-    }
+    void O(int i);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || op5.class != obj.getClass()) {
-            return false;
-        }
-        return Arrays.equals(this.a, ((op5) obj).a);
-    }
+    void m(int i, int i2, int i3, byte[] bArr);
 
-    public final int hashCode() {
-        return Arrays.hashCode(this.a);
-    }
+    byte[] n(int i, int i2, int i3, int i4, int i5);
 
-    public final String toString() {
-        return ep9.k(zzb.l("ICY: title=\"", this.b, "\", url=\"", this.c, "\", rawMetadata.length=\""), this.a.length, "\"");
-    }
+    void o(int i);
+
+    void p(byte[] bArr, byte[] bArr2, double d, int i, int i2, float f, float f2, int i3, int i4);
+
+    float[] q(int i, byte[] bArr, float f, int i2, boolean z, byte[] bArr2);
+
+    void w(byte[] bArr);
+
+    float y(int i, byte[] bArr);
+
+    void z(int i, int i2, int i3, int[] iArr);
 }

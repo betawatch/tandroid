@@ -1,17 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class fr4 extends la9 {
-    public static final fr4 c;
+public final class fr4 {
+    public final String a;
+    public final int b;
+    public final boolean c;
+    public final String d;
+    public final int e;
+    public final int f;
 
-    static {
-        fr4 fr4Var = new fr4();
-        c = fr4Var;
-        fr4Var.setStackTrace(la9.b);
-    }
-
-    public static fr4 a() {
-        return la9.a ? new fr4() : c;
+    public fr4(String str, int i, boolean z, String str2, int i2, int i3) {
+        this.a = str;
+        this.b = i;
+        this.c = z;
+        this.d = str2;
+        this.e = i2;
+        this.f = i3;
     }
 }

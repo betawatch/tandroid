@@ -1,37 +1,26 @@
 // default package
 
-import android.app.Dialog;
-import android.view.ViewTreeObserver;
-import org.telegram.ui.Components.ChatActivityEnterView;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ny1 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Dialog b;
-    public final /* synthetic */ ChatActivityEnterView c;
+public final class ny1 implements uu3 {
+    public boolean a = false;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ ysa c;
 
-    public /* synthetic */ ny1(ChatActivityEnterView chatActivityEnterView, Dialog dialog, byte b) {
-        this.a = b;
-        this.c = chatActivityEnterView;
-        this.b = dialog;
+    public ny1(float f, ysa ysaVar) {
+        this.b = f;
+        this.c = ysaVar;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        Dialog dialog = this.b;
-        ChatActivityEnterView chatActivityEnterView = this.c;
-        switch (b) {
-            case 0:
-                chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
-                chatActivityEnterView.q0.postDelayed(new cp1(dialog, (byte) 14), 100L);
-                break;
-            default:
-                chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
-                chatActivityEnterView.q0.postDelayed(new cp1(dialog, (byte) 14), 100L);
-                break;
+    @Override // uu3
+    public final void a(axa axaVar, float f, float f2) {
+        if (this.a || f < this.b) {
+            return;
         }
-        return true;
+        this.a = true;
+        try {
+            this.c.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
+        }
     }
 }

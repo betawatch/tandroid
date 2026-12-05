@@ -1,16 +1,16 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class mcf {
-    public static /* synthetic */ boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, jvd jvdVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(jvdVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(jvdVar) != obj && atomicReferenceFieldUpdater.get(jvdVar) != obj) {
-                return false;
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                StringBuilder sb = new StringBuilder(String.valueOf(i2).length() + 9);
+                sb.append("at index ");
+                sb.append(i2);
+                throw new NullPointerException(sb.toString());
             }
         }
-        return true;
     }
 }

@@ -4,19 +4,19 @@ import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class pr0 implements LocationListener {
     public final /* synthetic */ LocationManager a;
     public final /* synthetic */ LocationListener[] b;
-    public final /* synthetic */ qic c;
+    public final /* synthetic */ fkc c;
     public final /* synthetic */ rr0 d;
 
-    public pr0(rr0 rr0Var, LocationManager locationManager, LocationListener[] locationListenerArr, qic qicVar) {
+    public pr0(rr0 rr0Var, LocationManager locationManager, LocationListener[] locationListenerArr, fkc fkcVar) {
         this.d = rr0Var;
         this.a = locationManager;
         this.b = locationListenerArr;
-        this.c = qicVar;
+        this.c = fkcVar;
     }
 
     @Override // android.location.LocationListener

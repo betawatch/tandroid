@@ -2,49 +2,49 @@
 
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class db1 extends th0 {
-    public final sb3 K;
-    public final d38 L;
-    public q84 M;
+    public final rb3 K;
+    public final l48 L;
+    public p84 M;
     public long N;
 
     public db1() {
         super(6);
-        this.K = new sb3(1, 0);
-        this.L = new d38();
+        this.K = new rb3(1, 0);
+        this.L = new l48();
     }
 
     @Override // th0
     public final void B(long j, long j2) {
         float[] fArr;
         while (!m() && this.N < 100000 + j) {
-            sb3 sb3Var = this.K;
-            sb3Var.clear();
-            em4 em4Var = this.c;
-            em4Var.i();
-            if (A(em4Var, sb3Var, 0) != -4 || sb3Var.isEndOfStream()) {
+            rb3 rb3Var = this.K;
+            rb3Var.clear();
+            nm4 nm4Var = this.c;
+            nm4Var.i();
+            if (A(nm4Var, rb3Var, 0) != -4 || rb3Var.isEndOfStream()) {
                 return;
             }
-            long j3 = sb3Var.e;
+            long j3 = rb3Var.e;
             this.N = j3;
             boolean z = j3 < this.x;
             if (this.M != null && !z) {
-                sb3Var.e();
-                ByteBuffer byteBuffer = sb3Var.c;
-                String str = hic.a;
+                rb3Var.c();
+                ByteBuffer byteBuffer = rb3Var.c;
+                String str = wjc.a;
                 if (byteBuffer.remaining() != 16) {
                     fArr = null;
                 } else {
                     byte[] array = byteBuffer.array();
                     int limit = byteBuffer.limit();
-                    d38 d38Var = this.L;
-                    d38Var.L(limit, array);
-                    d38Var.N(byteBuffer.arrayOffset() + 4);
+                    l48 l48Var = this.L;
+                    l48Var.L(limit, array);
+                    l48Var.N(byteBuffer.arrayOffset() + 4);
                     float[] fArr2 = new float[3];
                     for (int i = 0; i < 3; i++) {
-                        fArr2[i] = Float.intBitsToFloat(d38Var.o());
+                        fArr2[i] = Float.intBitsToFloat(l48Var.o());
                     }
                     fArr = fArr2;
                 }
@@ -55,27 +55,27 @@ public final class db1 extends th0 {
         }
     }
 
-    @Override // th0, rl8
+    @Override // th0, ym8
     public final void d(int i, Object obj) {
         if (i == 8) {
-            this.M = (q84) obj;
+            this.M = (p84) obj;
         }
     }
 
     @Override // th0
     public final void q() {
-        q84 q84Var = this.M;
-        if (q84Var != null) {
-            q84Var.c();
+        p84 p84Var = this.M;
+        if (p84Var != null) {
+            p84Var.c();
         }
     }
 
     @Override // th0
     public final void s(long j, boolean z, boolean z2) {
         this.N = Long.MIN_VALUE;
-        q84 q84Var = this.M;
-        if (q84Var != null) {
-            q84Var.c();
+        p84 p84Var = this.M;
+        if (p84Var != null) {
+            p84Var.c();
         }
     }
 }

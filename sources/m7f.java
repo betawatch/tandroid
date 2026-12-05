@@ -1,62 +1,18 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.charset.Charset;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class m7f {
-    public static final m7f c = new m7f();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final if9 a = new if9((byte) 2);
-
-    public final e8f a(Class cls) {
-        e8f l;
-        Class cls2;
-        Charset charset = nze.a;
-        if (cls == null) {
-            h7d.j("messageType");
-            return null;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public abstract class m7f {
+    public static ArrayList a(kwb kwbVar, int... iArr) {
+        ArrayList arrayList = new ArrayList(iArr.length);
+        for (int i : iArr) {
+            arrayList.add(new lwb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, kwbVar, i));
         }
-        ConcurrentHashMap concurrentHashMap = this.b;
-        e8f e8fVar = (e8f) concurrentHashMap.get(cls);
-        if (e8fVar != null) {
-            return e8fVar;
-        }
-        Class cls3 = n8f.a;
-        if (!uye.class.isAssignableFrom(cls) && (cls2 = n8f.a) != null && !cls2.isAssignableFrom(cls)) {
-            pf6.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
-            return null;
-        }
-        z7f zzb = ((c4f) this.a.b).zzb(cls);
-        if ((zzb.d & 2) == 2) {
-            if (uye.class.isAssignableFrom(cls)) {
-                l = new f6f(n8f.d, mwe.a, zzb.a);
-            } else {
-                uaf uafVar = n8f.b;
-                dwe dweVar = mwe.b;
-                if (dweVar == null) {
-                    knb.g("Protobuf runtime is not correctly loaded.");
-                    return null;
-                }
-                l = new f6f(uafVar, dweVar, zzb.a);
-            }
-        } else if (uye.class.isAssignableFrom(cls)) {
-            l = (zzb.d & 1) == 1 ? y5f.l(zzb, w6f.b, g2f.b, n8f.d, mwe.a, b5f.b) : y5f.l(zzb, w6f.b, g2f.b, n8f.d, null, b5f.b);
-        } else if ((zzb.d & 1) == 1) {
-            a7f a7fVar = w6f.a;
-            q2f q2fVar = g2f.a;
-            uaf uafVar2 = n8f.b;
-            dwe dweVar2 = mwe.b;
-            if (dweVar2 == null) {
-                knb.g("Protobuf runtime is not correctly loaded.");
-                return null;
-            }
-            l = y5f.l(zzb, a7fVar, q2fVar, uafVar2, dweVar2, b5f.a);
-        } else {
-            l = y5f.l(zzb, w6f.a, g2f.a, n8f.c, null, b5f.a);
-        }
-        e8f e8fVar2 = (e8f) concurrentHashMap.putIfAbsent(cls, l);
-        return e8fVar2 != null ? e8fVar2 : l;
+        return arrayList;
     }
 }

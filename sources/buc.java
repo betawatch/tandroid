@@ -1,35 +1,32 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import java.util.ArrayList;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class buc extends AnimatorListenerAdapter {
-    public final /* synthetic */ md2 a;
-    public final /* synthetic */ v77 b;
-    public final /* synthetic */ cuc c;
+public final /* synthetic */ class buc implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cuc b;
 
-    public buc(cuc cucVar, md2 md2Var, v77 v77Var) {
-        this.c = cucVar;
-        this.a = md2Var;
-        this.b = v77Var;
+    public /* synthetic */ buc(cuc cucVar, byte b) {
+        this.a = b;
+        this.b = cucVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        this.a.setEnterTransitionInProgress(false);
-        v77 v77Var = this.b;
-        ArrayList arrayList = v77Var.a;
-        cuc cucVar = this.c;
-        arrayList.remove(cucVar);
-        v77Var.a();
-        v77Var.c.invalidate();
-        ChatActivityEnterView.RecordCircle recordCircle = cucVar.g;
-        if (recordCircle != null) {
-            recordCircle.O = false;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        cuc cucVar = this.b;
+        switch (b) {
+            case 0:
+                cucVar.getClass();
+                cucVar.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cucVar.a(cucVar.S, cucVar.T);
+                break;
+            default:
+                cucVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cucVar.invalidate();
+                break;
         }
     }
 }

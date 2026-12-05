@@ -1,35 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class ctc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ htc b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ TLRPC.GroupCallParticipant c;
 
-    public /* synthetic */ ctc(htc htcVar, int i, byte b) {
+    public /* synthetic */ ctc(VoIPService voIPService, TLRPC.GroupCallParticipant groupCallParticipant, byte b) {
         this.a = b;
-        this.b = htcVar;
-        this.c = i;
+        this.b = voIPService;
+        this.c = groupCallParticipant;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        htc htcVar = this.b;
+        TLRPC.GroupCallParticipant groupCallParticipant = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                pl.e3(new ctc(htcVar, i, (byte) 2));
-                break;
-            case 1:
-                pl.e3(new ctc(htcVar, i, (byte) 3));
-                break;
-            case 2:
-                htcVar.c(i);
+                voIPService.lambda$startGroupCall$29(groupCallParticipant);
                 break;
             default:
-                htcVar.a(i);
+                voIPService.lambda$startConferenceGroupCall$40(groupCallParticipant);
                 break;
         }
     }

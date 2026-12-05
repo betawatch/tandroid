@@ -1,40 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class vjf extends cqf {
+public final class vjf extends rrf {
     private static final vjf zzb;
     private int zzd;
-    private long zze;
-    private iqf zzf;
-    private iqf zzg;
+    private int zze;
+    private int zzf;
+    private urf zzg;
+    private urf zzh;
+    private zrf zzi;
+    private zrf zzj;
+    private int zzk;
 
     static {
         vjf vjfVar = new vjf();
         zzb = vjfVar;
-        cqf.e(vjf.class, vjfVar);
+        rrf.e(vjf.class, vjfVar);
     }
 
     public vjf() {
-        grf grfVar = grf.d;
-        this.zzf = grfVar;
-        this.zzg = grfVar;
+        srf srfVar = srf.d;
+        this.zzg = srfVar;
+        this.zzh = srfVar;
+        ntf ntfVar = ntf.d;
+        this.zzi = ntfVar;
+        this.zzj = ntfVar;
     }
 
-    @Override // cqf
-    public final Object h(int i, cqf cqfVar) {
+    @Override // rrf
+    public final Object h(int i, rrf rrfVar) {
         int i2 = i - 1;
         if (i2 == 0) {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new zrf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001စ\u0000\u0002\u0017\u0003\u0017", new Object[]{"zzd", "zze", "zzf", "zzg"});
+            return new otf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001င\u0000\u0002᠌\u0001\u0003\u0016\u0004\u0016\u0005\u001a\u0006\u001a\u0007᠌\u0002", new Object[]{"zzd", "zze", "zzf", fff.s, "zzg", "zzh", "zzi", "zzj", "zzk", gl2.r});
         }
         if (i2 == 3) {
             return new vjf();
         }
         if (i2 == 4) {
-            return new cke(zzb);
+            return new rle(zzb);
         }
         if (i2 != 5) {
             return null;

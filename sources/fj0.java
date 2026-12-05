@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class fj0 {
     public int a;
@@ -16,9 +16,9 @@ public final class fj0 {
 
     public final String toString() {
         int i = this.a;
-        int i2 = gsd.a;
-        ztd ztdVar = qmd.c;
+        int i2 = wtd.a;
+        pvd pvdVar = god.c;
         Integer valueOf = Integer.valueOf(i);
-        return en4.q("Response Code: ", (!ztdVar.containsKey(valueOf) ? qmd.b : (qmd) ztdVar.get(valueOf)).toString(), ", Debug Message: ", this.c);
+        return tg4.r("Response Code: ", (!pvdVar.containsKey(valueOf) ? god.b : (god) pvdVar.get(valueOf)).toString(), ", Debug Message: ", this.c);
     }
 }

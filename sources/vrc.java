@@ -1,45 +1,22 @@
 // default package
 
-import org.telegram.messenger.voip.Instance;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.messenger.voip.VoIPService;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class vrc implements NativeInstance.AudioLevelsCallback, Instance.OnStateUpdatedListener, Instance.OnSignalBarsUpdatedListener, Instance.OnSignalingDataListener, Instance.OnRemoteMediaStateUpdatedListener, NativeInstance.BroadcastStateCallback {
-    public final /* synthetic */ VoIPService a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class vrc implements RendererCommon.RendererEvents {
+    public final /* synthetic */ esc a;
 
-    public /* synthetic */ vrc(VoIPService voIPService) {
-        this.a = voIPService;
+    public vrc(esc escVar) {
+        this.a = escVar;
     }
 
-    @Override // org.telegram.messenger.voip.NativeInstance.BroadcastStateCallback
-    public final void onBroadcastStateChanged(boolean z, boolean z2) {
-        this.a.lambda$createGroupInstance$77(z, z2);
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        pl.e3(new nnc(this, (byte) 4));
     }
 
-    @Override // org.telegram.messenger.voip.Instance.OnRemoteMediaStateUpdatedListener
-    public final void onMediaStateUpdated(int i, int i2) {
-        this.a.lambda$initiateActualEncryptedCall$84(i, i2);
-    }
-
-    @Override // org.telegram.messenger.voip.Instance.OnSignalBarsUpdatedListener
-    public final void onSignalBarsUpdated(int i) {
-        this.a.onSignalBarCountChanged(i);
-    }
-
-    @Override // org.telegram.messenger.voip.Instance.OnSignalingDataListener
-    public final void onSignalingData(byte[] bArr) {
-        this.a.onSignalingData(bArr);
-    }
-
-    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
-    public final void onStateUpdated(int i, boolean z) {
-        this.a.onConnectionStateChanged(i, z);
-    }
-
-    @Override // org.telegram.messenger.voip.NativeInstance.AudioLevelsCallback
-    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
-        this.a.lambda$initiateActualEncryptedCall$82(iArr, fArr, zArr);
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

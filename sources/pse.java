@@ -1,19 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class pse implements xv7 {
-    public static final pse a = new pse();
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.util.Arrays;
 
-    static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public abstract class pse implements Comparable {
+    public static int c(byte b) {
+        return (b >> 5) & 7;
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static pse d(byte... bArr) {
+        bArr.getClass();
+        ete eteVar = new ete(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
+        try {
+            return pff.a(eteVar);
+        } finally {
+            try {
+                eteVar.close();
+            } catch (IOException unused) {
+            }
         }
-        throw null;
+    }
+
+    public int a() {
+        return 0;
+    }
+
+    public final pse b(Class cls) {
+        if (cls.isInstance(this)) {
+            return (pse) cls.cast(this);
+        }
+        throw new fse(tg4.r("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
+    }
+
+    public int zza() {
+        return c(Byte.MIN_VALUE);
     }
 }

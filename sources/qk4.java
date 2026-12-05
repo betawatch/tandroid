@@ -1,1081 +1,325 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.net.Uri;
-import android.os.Bundle;
-import android.text.Editable;
-import android.text.SpannableString;
-import android.text.TextUtils;
-import android.util.SparseArray;
-import android.view.View;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.os.CancellationSignal;
+import android.os.SystemClock;
+import android.os.Trace;
 import android.view.ViewGroup;
-import android.view.WindowManager;
-import com.google.firebase.messaging.FirebaseMessaging;
-import j$.util.Objects;
-import java.lang.reflect.Array;
-import java.nio.charset.Charset;
-import java.nio.charset.CharsetEncoder;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayDeque;
+import androidx.recyclerview.widget.RecyclerView;
+import java.nio.MappedByteBuffer;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
-import java.util.WeakHashMap;
-import java.util.concurrent.Executor;
-import java.util.concurrent.RejectedExecutionException;
-import java.util.concurrent.atomic.AtomicMarkableReference;
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.tgnet.TLObject;
+import java.util.Iterator;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.FiltersSetupActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class qk4 implements f93, ie8, ha4 {
-    public static final pk4 e = new pk4();
-    public static qk4 f;
-    public boolean a;
-    public Object b;
-    public Object c;
-    public Object d;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qk4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public qk4(View view) {
-        al[] alVarArr = {new al(), new al(), new al()};
-        this.b = alVarArr;
-        this.c = new ArrayList();
-        AnimatorSet animatorSet = new AnimatorSet();
-        this.d = animatorSet;
-        animatorSet.playTogether(m(alVarArr[0], 0, es7.d4, 0, es7.W4), m(alVarArr[1], 0, es7.d4, es7.f2, es7.W4), m(alVarArr[2], 0, es7.d4, es7.W4, es7.W4), m(alVarArr[0], es7.d4, 0, 1000, 400), m(alVarArr[1], es7.d4, 0, 1000, 400), m(alVarArr[2], es7.d4, 0, 1000, 400));
-        animatorSet.addListener(new i8(this, view));
+    public /* synthetic */ qk4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static double K(ok4 ok4Var, ok4 ok4Var2) {
-        double d = ok4Var.a - ok4Var2.a;
-        double d2 = ok4Var.b - ok4Var2.b;
-        return (d2 * d2) + (d * d);
-    }
-
-    public static void a(lk7[][][] lk7VarArr, int i, lk7 lk7Var) {
-        lk7[] lk7VarArr2 = lk7VarArr[i + lk7Var.d][lk7Var.c];
-        vk7 vk7Var = lk7Var.a;
-        int ordinal = vk7Var.ordinal();
-        char c = 2;
-        if (ordinal != 1) {
-            if (ordinal == 2) {
-                c = 1;
-            } else if (ordinal == 4) {
-                c = 3;
-            } else {
-                if (ordinal != 6) {
-                    el4.h(vk7Var, "Illegal mode ");
-                    return;
-                }
-                c = 0;
-            }
-        }
-        lk7 lk7Var2 = lk7VarArr2[c];
-        if (lk7Var2 == null || lk7Var2.f > lk7Var.f) {
-            lk7VarArr2[c] = lk7Var;
-        }
-    }
-
-    public static boolean h(vk7 vk7Var, char c) {
-        int ordinal = vk7Var.ordinal();
-        if (ordinal != 1) {
-            if (ordinal == 2) {
-                if ((c < '`' ? o54.a[c] : -1) == -1) {
-                    return false;
-                }
-            } else if (ordinal != 4) {
-                if (ordinal == 6) {
-                    return o54.c(String.valueOf(c));
-                }
-                return false;
-            }
-        } else if (c < '0' || c > '9') {
-            return false;
-        }
-        return true;
-    }
-
-    public static boolean i(wc0 wc0Var) {
-        return (wc0Var.a == null && wc0Var.b == null) ? false : true;
-    }
-
-    public static float k(int[] iArr, int i) {
-        return ((i - iArr[4]) - iArr[3]) - (iArr[2] / 2.0f);
-    }
-
-    public static boolean r(int[] iArr) {
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            if (i < 5) {
-                int i3 = iArr[i];
-                if (i3 == 0) {
-                    break;
-                }
-                i2 += i3;
-                i++;
-            } else if (i2 >= 7) {
-                float f2 = i2 / 7.0f;
-                float f3 = f2 / 2.0f;
-                if (Math.abs(f2 - iArr[0]) >= f3 || Math.abs(f2 - iArr[1]) >= f3 || Math.abs((f2 * 3.0f) - iArr[2]) >= 3.0f * f3 || Math.abs(f2 - iArr[3]) >= f3 || Math.abs(f2 - iArr[4]) >= f3) {
-                    break;
-                }
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public static qk4 t() {
-        qk4 qk4Var = f;
-        if (qk4Var != null) {
-            return qk4Var;
-        }
-        qk4 qk4Var2 = new qk4();
-        f = qk4Var2;
-        return qk4Var2;
-    }
-
-    public static yjc v(int i) {
-        int F = op8.F(i);
-        return F != 0 ? F != 1 ? yjc.c(40) : yjc.c(26) : yjc.c(9);
-    }
-
-    public final Boolean A() {
-        ApplicationInfo applicationInfo;
-        Bundle bundle;
-        cl4 cl4Var = ((FirebaseMessaging) this.d).a;
-        cl4Var.a();
-        Context context = cl4Var.a;
-        SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.messaging", 0);
-        if (sharedPreferences.contains("auto_init")) {
-            return Boolean.valueOf(sharedPreferences.getBoolean("auto_init", false));
-        }
-        try {
-            PackageManager packageManager = context.getPackageManager();
-            if (packageManager == null || (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) == null || (bundle = applicationInfo.metaData) == null || !bundle.containsKey("firebase_messaging_auto_init_enabled")) {
-                return null;
-            }
-            return Boolean.valueOf(applicationInfo.metaData.getBoolean("firebase_messaging_auto_init_enabled"));
-        } catch (PackageManager.NameNotFoundException unused) {
-            return null;
-        }
-    }
-
-    @Override // ha4
-    public final void B() {
-        SparseArray sparseArray = (SparseArray) this.d;
-        ((ha4) this.b).B();
-        if (this.a) {
-            for (int i = 0; i < sparseArray.size(); i++) {
-                ((pkb) sparseArray.valueAt(i)).i = true;
-            }
-        }
-    }
-
-    public final gr4 C() {
-        gr4 gr4Var = (gr4) this.d;
-        if (gr4Var != null) {
-            return gr4Var;
-        }
-        int i = 0;
-        int i2 = 0;
-        for (int i3 = 0; i3 < 6; i3++) {
-            i2 = l(i3, 8, i2);
-        }
-        int l = l(8, 7, l(8, 8, l(7, 8, i2)));
-        for (int i4 = 5; i4 >= 0; i4--) {
-            l = l(8, i4, l);
-        }
-        int i5 = ((qk0) this.b).b;
-        int i6 = i5 - 7;
-        for (int i7 = i5 - 1; i7 >= i6; i7--) {
-            i = l(8, i7, i);
-        }
-        for (int i8 = i5 - 8; i8 < i5; i8++) {
-            i = l(i8, 8, i);
-        }
-        gr4 a = gr4.a(l, i);
-        if (a == null) {
-            a = gr4.a(l ^ 21522, i ^ 21522);
-        }
-        this.d = a;
-        if (a != null) {
-            return a;
-        }
-        throw fr4.a();
-    }
-
-    public final yjc D() {
-        yjc yjcVar = (yjc) this.c;
-        if (yjcVar != null) {
-            return yjcVar;
-        }
-        int i = ((qk0) this.b).b;
-        int i2 = (i - 17) / 4;
-        if (i2 <= 6) {
-            return yjc.c(i2);
-        }
-        int i3 = i - 11;
-        int i4 = 0;
-        int i5 = 0;
-        for (int i6 = 5; i6 >= 0; i6--) {
-            for (int i7 = i - 9; i7 >= i3; i7--) {
-                i5 = l(i7, i6, i5);
-            }
-        }
-        yjc b = yjc.b(i5);
-        if (b != null && (b.a << 2) + 17 == i) {
-            this.c = b;
-            return b;
-        }
-        for (int i8 = 5; i8 >= 0; i8--) {
-            for (int i9 = i - 9; i9 >= i3; i9--) {
-                i4 = l(i8, i9, i4);
-            }
-        }
-        yjc b2 = yjc.b(i4);
-        if (b2 == null || (b2.a << 2) + 17 != i) {
-            throw fr4.a();
-        }
-        this.c = b2;
-        return b2;
-    }
-
-    public final void E() {
-        if (((gr4) this.d) != null) {
-            int i = op8.G(8)[((gr4) this.d).b];
-            qk0 qk0Var = (qk0) this.b;
-            int i2 = qk0Var.b;
-            for (int i3 = 0; i3 < i2; i3++) {
-                for (int i4 = 0; i4 < i2; i4++) {
-                    if (zt2.a(i, i3, i4)) {
-                        qk0Var.a(i4, i3);
-                    }
-                }
-            }
-        }
-    }
-
-    public final void F(View view) {
-        ArrayList arrayList = (ArrayList) this.c;
-        arrayList.remove(view);
-        if (arrayList.isEmpty()) {
-            ((AnimatorSet) this.d).cancel();
-        }
-    }
-
-    public final void G() {
-        if (this.a) {
-            ((tmb) this.d).e(new f00(this, (byte) 1));
-            this.a = false;
-        }
-    }
-
-    public final boolean H(String str, String str2) {
-        synchronized (this) {
-            if (!((s16) ((AtomicMarkableReference) this.b).getReference()).c(str, str2)) {
-                return false;
-            }
-            AtomicMarkableReference atomicMarkableReference = (AtomicMarkableReference) this.b;
-            atomicMarkableReference.set((s16) atomicMarkableReference.getReference(), true);
-            byb bybVar = new byb(this, (byte) 17);
-            AtomicReference atomicReference = (AtomicReference) this.c;
-            while (!atomicReference.compareAndSet(null, bybVar)) {
-                if (atomicReference.get() != null) {
-                    return true;
-                }
-            }
-            ((f23) ((p17) ((os2) this.d).b).c).a(bybVar);
-            return true;
-        }
-    }
-
-    public final void I(boolean z) {
-        if (((boolean[]) this.c)[0]) {
-            return;
-        }
-        otc otcVar = (otc) ((ey) this.d).d;
-        otcVar.G3 = z;
-        otcVar.invalidate();
-    }
-
-    public final void J(ViewGroup viewGroup, stb stbVar, wc0 wc0Var, uc0 uc0Var) {
-        Objects.requireNonNull(viewGroup);
-        Context context = viewGroup.getContext();
-        if (((ViewGroup) this.b) != viewGroup) {
-            if (this.a) {
-                rc0 rc0Var = (rc0) this.d;
-                int i = bd0.G;
-                rc0Var.b(false);
-            }
-            this.b = viewGroup;
-            this.c = (WindowManager) context.getSystemService(WindowManager.class);
-            rc0 rc0Var2 = new rc0(this, context, stbVar, uc0Var);
-            this.d = rc0Var2;
-            m0 m0Var = new m0(this, (byte) 27);
-            WeakHashMap weakHashMap = knc.a;
-            cnc.i(rc0Var2, m0Var);
-        }
-        ((rc0) this.d).a(wc0Var);
-        if (this.a) {
-            return;
-        }
-        if (((rc0) this.d).getParent() != null) {
-            ((WindowManager) this.c).removeView((rc0) this.d);
-        }
-        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams(-1, -1, 1000, 0, -3);
-        layoutParams.softInputMode = 16;
-        layoutParams.flags |= -1945959040;
-        pl.m(layoutParams);
-        pl.u3((WindowManager) this.c, (rc0) this.d, layoutParams);
-        ((WindowManager) this.c).addView((rc0) this.d, layoutParams);
-        viewGroup.requestDisallowInterceptTouchEvent(true);
-        this.a = true;
-    }
-
-    public final void L(Runnable runnable, Executor executor) {
-        synchronized (this.b) {
-            if (this.a) {
-                ((ArrayDeque) this.c).add(new nrf(runnable, executor));
-            } else {
-                this.a = true;
-                O(runnable, executor);
-            }
-        }
-    }
-
-    public final void M(SpannableString spannableString, int i) {
-        al[] alVarArr = (al[]) this.b;
-        int i2 = i + 1;
-        spannableString.setSpan(alVarArr[0], i, i2, 0);
-        int i3 = i + 2;
-        spannableString.setSpan(alVarArr[1], i2, i3, 0);
-        spannableString.setSpan(alVarArr[2], i3, i + 3, 0);
-    }
-
-    public final void N() {
-        synchronized (this.b) {
-            if (((ArrayDeque) this.c).isEmpty()) {
-                this.a = false;
+    private final void a() {
+        l65 l65Var = (l65) this.b;
+        synchronized (l65Var) {
+            if (l65Var.a) {
                 return;
             }
-            nrf nrfVar = (nrf) ((ArrayDeque) this.c).remove();
-            O(nrfVar.b, nrfVar.a);
+            l65Var.a = true;
+            Runnable runnable = l65Var.b;
+            if (runnable != null) {
+                runnable.run();
+                l65Var.b = null;
+            }
         }
     }
 
-    public final void O(Runnable runnable, Executor executor) {
-        try {
-            executor.execute(new qv4((Object) this, (Object) runnable, (byte) 24));
-        } catch (RejectedExecutionException unused) {
-            N();
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0058  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0078  */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00a2  */
-    /* JADX WARN: Removed duplicated region for block: B:44:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x002a  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(yjc yjcVar, lk7[][][] lk7VarArr, int i, lk7 lk7Var) {
-        int i2;
-        int i3;
-        char charAt;
-        vk7 vk7Var;
-        char charAt2;
-        vk7 vk7Var2;
-        char charAt3;
-        vk7 vk7Var3;
-        int i4;
-        String str = (String) this.b;
-        av3 av3Var = (av3) this.c;
-        CharsetEncoder[] charsetEncoderArr = av3Var.a;
-        int length = charsetEncoderArr.length;
-        int i5 = av3Var.b;
-        if (i5 >= 0) {
-            if (charsetEncoderArr[i5].canEncode(String.valueOf(str.charAt(i)))) {
-                length = i5 + 1;
-                i2 = length;
-                for (i3 = i5; i3 < i2; i3++) {
-                    if (charsetEncoderArr[i3].canEncode(String.valueOf(str.charAt(i)))) {
-                        a(lk7VarArr, i, new lk7(this, vk7.h, i, i3, 1, lk7Var, yjcVar));
-                    }
-                }
-                charAt = str.charAt(i);
-                vk7Var = vk7.r;
-                if (h(vk7Var, charAt)) {
-                    a(lk7VarArr, i, new lk7(this, vk7Var, i, 0, 1, lk7Var, yjcVar));
-                }
-                int length2 = str.length();
-                charAt2 = str.charAt(i);
-                vk7Var2 = vk7.e;
-                int i6 = 2;
-                if (h(vk7Var2, charAt2)) {
-                    int i7 = i + 1;
-                    a(lk7VarArr, i, new lk7(this, vk7Var2, i, 0, (i7 >= length2 || !h(vk7Var2, str.charAt(i7))) ? 1 : 2, lk7Var, yjcVar));
-                }
-                charAt3 = str.charAt(i);
-                vk7Var3 = vk7.d;
-                if (h(vk7Var3, charAt3)) {
-                    return;
-                }
-                int i8 = i + 1;
-                if (i8 >= length2 || !h(vk7Var3, str.charAt(i8))) {
-                    i4 = 1;
-                } else {
-                    int i9 = i + 2;
-                    if (i9 < length2 && h(vk7Var3, str.charAt(i9))) {
-                        i6 = 3;
-                    }
-                    i4 = i6;
-                }
-                a(lk7VarArr, i, new lk7(this, vk7Var3, i, 0, i4, lk7Var, yjcVar));
+    private final void b() {
+        n65 n65Var = (n65) this.b;
+        synchronized (n65Var) {
+            if (n65Var.a) {
                 return;
             }
-        }
-        i5 = 0;
-        i2 = length;
-        while (i3 < i2) {
-        }
-        charAt = str.charAt(i);
-        vk7Var = vk7.r;
-        if (h(vk7Var, charAt)) {
-        }
-        int length22 = str.length();
-        charAt2 = str.charAt(i);
-        vk7Var2 = vk7.e;
-        int i62 = 2;
-        if (h(vk7Var2, charAt2)) {
-        }
-        charAt3 = str.charAt(i);
-        vk7Var3 = vk7.d;
-        if (h(vk7Var3, charAt3)) {
-        }
-    }
-
-    @Override // f93
-    public final h93 createDataSource() {
-        pd3 pd3Var = new pd3((String) this.d, 8000, 8000, this.a, (up4) this.b);
-        t8c t8cVar = (t8c) this.c;
-        if (t8cVar != null) {
-            pd3Var.addTransferListener(t8cVar);
-        }
-        return pd3Var;
-    }
-
-    @Override // ie8
-    public final boolean d() {
-        return ((ur5) this.d).b.d();
-    }
-
-    public final void e(View view) {
-        ArrayList arrayList = (ArrayList) this.c;
-        if (arrayList.isEmpty()) {
-            ((AnimatorSet) this.d).start();
-        }
-        if (arrayList.contains(view)) {
-            return;
-        }
-        arrayList.add(view);
-    }
-
-    @Override // ha4
-    public final v7c e0(int i, int i2) {
-        SparseArray sparseArray = (SparseArray) this.d;
-        ha4 ha4Var = (ha4) this.b;
-        if (i2 != 3 && i2 != 5) {
-            this.a = true;
-        }
-        if (i2 != 3) {
-            return ha4Var.e0(i, i2);
-        }
-        pkb pkbVar = (pkb) sparseArray.get(i);
-        if (pkbVar != null) {
-            return pkbVar;
-        }
-        pkb pkbVar2 = new pkb(ha4Var.e0(i, i2), (mkb) this.c);
-        sparseArray.put(i, pkbVar2);
-        return pkbVar2;
-    }
-
-    public final void f(j5d j5dVar) {
-        ArrayList arrayList = (ArrayList) u();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            m75 m75Var = (m75) obj;
-            try {
-                try {
-                    pl.e3(new ft6((Object) m75Var.c, this.b, m75Var.a, (Object) "websocket error: ".concat(n75.b(j5dVar)), (byte) 25));
-                } catch (Throwable unused) {
-                    m75Var.getClass();
-                }
-            } catch (Throwable unused2) {
+            n65Var.a = true;
+            Runnable runnable = n65Var.b;
+            if (runnable != null) {
+                runnable.run();
+                n65Var.b = null;
             }
         }
     }
 
-    public final void g() {
-        ArrayList arrayList = (ArrayList) u();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            m75 m75Var = (m75) obj;
-            try {
-                try {
-                    m75Var.getClass();
-                } catch (Throwable unused) {
-                    m75Var.getClass();
-                }
-            } catch (Throwable unused2) {
-            }
-        }
-    }
-
-    public final int l(int i, int i2, int i3) {
-        boolean z = this.a;
-        qk0 qk0Var = (qk0) this.b;
-        int i4 = i3 << 1;
-        return z ? qk0Var.b(i2, i) : qk0Var.b(i, i2) ? i4 | 1 : i4;
-    }
-
-    public final ValueAnimator m(al alVar, int i, int i2, int i3, int i4) {
-        ValueAnimator ofInt = ValueAnimator.ofInt(i, i2);
-        ofInt.addUpdateListener(new tk(this, alVar, (byte) 15));
-        ofInt.setDuration(i4);
-        ofInt.setStartDelay(i3);
-        ofInt.setInterpolator(k63.f);
-        return ofInt;
-    }
-
-    @Override // ha4
-    public final void m0(k4a k4aVar) {
-        ((ha4) this.b).m0(k4aVar);
-    }
-
-    public final oo3 n(yjc yjcVar) {
-        int i;
-        String str = (String) this.b;
-        int length = str.length();
-        CharsetEncoder[] charsetEncoderArr = ((av3) this.c).a;
-        lk7[][][] lk7VarArr = (lk7[][][]) Array.newInstance((Class<?>) lk7.class, length + 1, charsetEncoderArr.length, 4);
-        c(yjcVar, lk7VarArr, 0, null);
-        for (int i2 = 1; i2 <= length; i2++) {
-            for (int i3 = 0; i3 < charsetEncoderArr.length; i3++) {
-                for (int i4 = 0; i4 < 4; i4++) {
-                    lk7 lk7Var = lk7VarArr[i2][i3][i4];
-                    if (lk7Var != null && i2 < length) {
-                        c(yjcVar, lk7VarArr, i2, lk7Var);
-                    }
-                }
-            }
-        }
-        int i5 = -1;
-        int i6 = Integer.MAX_VALUE;
-        int i7 = -1;
-        for (int i8 = 0; i8 < charsetEncoderArr.length; i8++) {
-            for (int i9 = 0; i9 < 4; i9++) {
-                lk7 lk7Var2 = lk7VarArr[length][i8][i9];
-                if (lk7Var2 != null && (i = lk7Var2.f) < i6) {
-                    i5 = i8;
-                    i7 = i9;
-                    i6 = i;
-                }
-            }
-        }
-        if (i5 >= 0) {
-            return new oo3(this, yjcVar, lk7VarArr[length][i5][i7]);
-        }
-        throw new t40(en4.x("Internal error: failed to encode \"", str, "\""));
-    }
-
-    public final mw6 o(UUID uuid, d84 d84Var) {
-        String str = d84Var.b;
-        if (this.a || TextUtils.isEmpty(str)) {
-            str = (String) this.c;
-        }
-        if (TextUtils.isEmpty(str)) {
-            Map map = Collections.EMPTY_MAP;
-            Uri uri = Uri.EMPTY;
-            v2f.l(uri, "The uri must be set.");
-            throw new nw6(new n93(uri, 1, null, map, 0L, -1L, null, 0), uri, ye9.h, 0L, new IllegalStateException("No license URL"));
-        }
-        HashMap hashMap = new HashMap();
-        UUID uuid2 = n61.f;
-        hashMap.put("Content-Type", uuid2.equals(uuid) ? "text/xml" : n61.d.equals(uuid) ? "application/json" : "application/octet-stream");
-        if (uuid2.equals(uuid)) {
-            hashMap.put("SOAPAction", "http://schemas.microsoft.com/DRM/2007/03/protocols/AcquireLicense");
-        }
-        synchronized (((HashMap) this.d)) {
-            hashMap.putAll((HashMap) this.d);
-        }
-        return hqe.a(((qk4) this.b).createDataSource(), str, d84Var.a, hashMap);
-    }
-
-    public final mw6 p(e84 e84Var) {
-        Charset charset = StandardCharsets.UTF_8;
-        byte[][] bArr = {"{\"signedRequest\":\"".getBytes(charset), e84Var.a, "\"}".getBytes(charset)};
-        long j = 0;
-        for (int i = 0; i < 3; i++) {
-            j += bArr[i].length;
-        }
-        int i2 = (int) j;
-        v2f.d(j, "the total number of elements (%s) in the arrays must fit in an int", j == ((long) i2));
-        byte[] bArr2 = new byte[i2];
-        int i3 = 0;
-        for (int i4 = 0; i4 < 3; i4++) {
-            byte[] bArr3 = bArr[i4];
-            System.arraycopy(bArr3, 0, bArr2, i3, bArr3.length);
-            i3 += bArr3.length;
-        }
-        h93 createDataSource = ((qk4) this.b).createDataSource();
-        String str = e84Var.b;
-        String n47Var = n47.i.toString();
-        String valueOf = String.valueOf(i2);
-        e3e.a("Content-Length", valueOf);
-        return hqe.a(createDataSource, str, bArr2, ye9.g(2, new Object[]{"Content-Type", n47Var, "Content-Length", valueOf}, null));
-    }
-
-    @Override // ie8
-    public final void s(int i, boolean z, boolean z2) {
-        ArrayList arrayList = (ArrayList) this.c;
-        ur5 ur5Var = (ur5) this.d;
-        HashMap hashMap = (HashMap) this.b;
-        if (hashMap.isEmpty() || ur5Var.b == null || this.a || z) {
-            return;
-        }
-        this.a = true;
-        ArrayList arrayList2 = new ArrayList();
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            Object obj = hashMap.get(arrayList.get(i2));
-            cda cdaVar = new cda();
-            arrayList2.add(cdaVar);
-            if (obj instanceof qs6) {
-                qs6 qs6Var = (qs6) obj;
-                String str = qs6Var.h;
-                if (str != null) {
-                    cdaVar.c = str;
-                } else {
-                    cdaVar.l = qs6Var;
-                }
-                cdaVar.k = qs6Var.s;
-                cdaVar.e = qs6Var.c;
-                CharSequence charSequence = qs6Var.I;
-                cdaVar.d = charSequence != null ? charSequence.toString() : null;
-                cdaVar.i = qs6Var.n;
-                cdaVar.j = qs6Var.r;
-                cdaVar.h = qs6Var.x;
-            }
-        }
-        ur5Var.e(arrayList2, false);
-    }
-
-    public final List u() {
-        synchronized (((ArrayList) this.c)) {
-            if (!this.a) {
-                return (ArrayList) this.d;
-            }
-            ArrayList arrayList = new ArrayList(((ArrayList) this.c).size());
-            ArrayList arrayList2 = (ArrayList) this.c;
-            int size = arrayList2.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList2.get(i);
-                i++;
-                arrayList.add((m75) obj);
-            }
-            this.d = arrayList;
-            this.a = false;
-            return arrayList;
-        }
-    }
-
-    /* JADX WARN: Type inference failed for: r16v3 */
-    /* JADX WARN: Type inference failed for: r16v4, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r16v5 */
-    public final boolean w(int i, int i2, int[] iArr) {
-        float f2;
-        char c;
-        float f3;
-        ?? r16;
-        char c2;
-        int i3;
-        int i4;
-        int i5;
-        ArrayList arrayList = (ArrayList) this.c;
-        boolean z = false;
-        char c3 = 2;
-        char c4 = 3;
-        int i6 = iArr[0] + iArr[1] + iArr[2] + iArr[3] + iArr[4];
-        int k = (int) k(iArr, i2);
-        int i7 = iArr[2];
-        qk0 qk0Var = (qk0) this.b;
-        int i8 = qk0Var.b;
-        int i9 = qk0Var.a;
-        int[] iArr2 = (int[]) this.d;
-        Arrays.fill(iArr2, 0);
-        int i10 = i;
-        while (true) {
-            f2 = Float.NaN;
-            if (i10 < 0) {
-                c = 2;
-                break;
-            }
-            if (qk0Var.b(k, i10)) {
-                iArr2[2] = iArr2[2] + 1;
-                i10--;
-            } else {
-                while (i10 >= 0 && !qk0Var.b(k, i10)) {
-                    c = c3;
-                    int i11 = iArr2[1];
-                    if (i11 > i7) {
-                        break;
-                    }
-                    iArr2[1] = i11 + 1;
-                    i10--;
-                    c3 = c;
-                }
-                c = c3;
-                if (i10 >= 0 && iArr2[1] <= i7) {
-                    while (i10 >= 0 && qk0Var.b(k, i10)) {
-                        int i12 = iArr2[0];
-                        if (i12 > i7) {
-                            break;
-                        }
-                        iArr2[0] = i12 + 1;
-                        i10--;
-                    }
-                    if (iArr2[0] <= i7) {
-                        int i13 = i + 1;
-                        while (i13 < i8 && qk0Var.b(k, i13)) {
-                            iArr2[c] = iArr2[c] + 1;
-                            i13++;
-                        }
-                        if (i13 != i8) {
-                            while (i13 < i8 && !qk0Var.b(k, i13)) {
-                                int i14 = iArr2[3];
-                                if (i14 >= i7) {
-                                    break;
-                                }
-                                iArr2[3] = i14 + 1;
-                                i13++;
-                            }
-                            if (i13 != i8 && iArr2[3] < i7) {
-                                while (i13 < i8 && qk0Var.b(k, i13)) {
-                                    int i15 = iArr2[4];
-                                    if (i15 >= i7) {
-                                        break;
+    @Override // java.lang.Runnable
+    public final void run() {
+        long j;
+        byte b = 2;
+        switch (this.a) {
+            case 0:
+                FiltersSetupActivity filtersSetupActivity = (FiltersSetupActivity) ((jj4) this.b).g;
+                if (!nic.h(nic.t0).p()) {
+                    ArrayList T0 = filtersSetupActivity.getMessagesController().T0();
+                    int i = 0;
+                    while (true) {
+                        if (i < T0.size()) {
+                            if (!((qg7) T0.get(i)).d() || i == 0) {
+                                i++;
+                            } else {
+                                FiltersSetupActivity filtersSetupActivity2 = filtersSetupActivity.b.e;
+                                ArrayList arrayList = filtersSetupActivity2.getMessagesController().I0;
+                                if (i >= 0 && i < arrayList.size()) {
+                                    arrayList.add(0, (qg7) arrayList.remove(i));
+                                    for (int i2 = 0; i2 <= i; i2++) {
+                                        ((qg7) arrayList.get(i2)).f = i2;
                                     }
-                                    iArr2[4] = i15 + 1;
-                                    i13++;
+                                    filtersSetupActivity2.e = true;
+                                    filtersSetupActivity2.g0(true);
                                 }
-                                int i16 = iArr2[4];
-                                if (i16 < i7 && Math.abs(((((iArr2[0] + iArr2[1]) + iArr2[c]) + iArr2[3]) + i16) - i6) * 5 < (i6 << 1) && r(iArr2)) {
-                                    f3 = k(iArr2, i13);
+                                filtersSetupActivity.a.z0(0);
+                                try {
+                                    filtersSetupActivity.fragmentView.performHapticFeedback(3, 1);
+                                } catch (Exception unused) {
                                 }
+                                c41.b0(filtersSetupActivity).J(R.raw.filter_reorder, pl.U2(ag6.a0("LimitReachedReorderFolder", null, 2131748687, ag6.M0(2131750764, null))), ag6.M0(2131746709, null), 5000, false, new hk4(filtersSetupActivity, b)).j();
                             }
                         }
                     }
                 }
-            }
-        }
-        f3 = Float.NaN;
-        if (!Float.isNaN(f3)) {
-            int i17 = (int) f3;
-            int i18 = iArr[c];
-            Arrays.fill(iArr2, 0);
-            int i19 = k;
-            while (true) {
-                if (i19 < 0) {
-                    break;
+                filtersSetupActivity.f0(null);
+                return;
+            case 1:
+                ((CancellationSignal) this.b).cancel();
+                return;
+            case 2:
+                vm4 vm4Var = (vm4) this.b;
+                if (vm4Var.c) {
+                    return;
                 }
-                if (qk0Var.b(i19, i17)) {
-                    iArr2[c] = iArr2[c] + 1;
-                    i19--;
-                } else {
-                    while (i19 >= 0 && !qk0Var.b(i19, i17)) {
-                        int i20 = iArr2[1];
-                        if (i20 > i18) {
-                            break;
-                        }
-                        iArr2[1] = i20 + 1;
-                        i19--;
-                    }
-                    if (i19 >= 0 && iArr2[1] <= i18) {
-                        while (i19 >= 0 && qk0Var.b(i19, i17)) {
-                            int i21 = iArr2[0];
-                            if (i21 > i18) {
-                                break;
-                            }
-                            iArr2[0] = i21 + 1;
-                            i19--;
-                        }
-                        if (iArr2[0] <= i18) {
-                            int i22 = k + 1;
-                            while (i22 < i9 && qk0Var.b(i22, i17)) {
-                                iArr2[c] = iArr2[c] + 1;
-                                i22++;
-                            }
-                            if (i22 != i9) {
-                                while (i22 < i9 && !qk0Var.b(i22, i17)) {
-                                    int i23 = iArr2[3];
-                                    if (i23 >= i18) {
-                                        break;
-                                    }
-                                    iArr2[3] = i23 + 1;
-                                    i22++;
-                                }
-                                if (i22 != i9 && iArr2[3] < i18) {
-                                    while (i22 < i9 && qk0Var.b(i22, i17)) {
-                                        int i24 = iArr2[4];
-                                        if (i24 >= i18) {
-                                            break;
-                                        }
-                                        iArr2[4] = i24 + 1;
-                                        i22++;
-                                    }
-                                    int i25 = iArr2[4];
-                                    if (i25 < i18 && Math.abs(((((iArr2[0] + iArr2[1]) + iArr2[c]) + iArr2[3]) + i25) - i6) * 5 < i6 && r(iArr2)) {
-                                        f2 = k(iArr2, i22);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            float f4 = f2;
-            if (!Float.isNaN(f4)) {
-                int i26 = (int) f4;
-                Arrays.fill(iArr2, 0);
-                int i27 = 0;
-                while (i17 >= i27 && i26 >= i27) {
-                    r16 = z;
-                    if (!qk0Var.b(i26 - i27, i17 - i27)) {
-                        break;
-                    }
-                    iArr2[c] = iArr2[c] + 1;
-                    i27++;
-                    z = r16 == true ? 1 : 0;
-                }
-                r16 = z;
-                if (iArr2[c] == 0) {
-                    return r16;
-                }
-                while (i17 >= i27 && i26 >= i27 && !qk0Var.b(i26 - i27, i17 - i27)) {
-                    iArr2[1] = iArr2[1] + 1;
-                    i27++;
-                }
-                if (iArr2[1] == 0) {
-                    return r16;
-                }
-                while (i17 >= i27 && i26 >= i27 && qk0Var.b(i26 - i27, i17 - i27)) {
-                    iArr2[r16] = iArr2[r16] + 1;
-                    i27++;
-                }
-                if (iArr2[r16] == 0) {
-                    return r16;
-                }
-                int i28 = qk0Var.b;
-                int i29 = 1;
-                while (true) {
-                    int i30 = i17 + i29;
-                    c2 = c4;
-                    if (i30 >= i28 || (i5 = i26 + i29) >= i9 || !qk0Var.b(i5, i30)) {
-                        break;
-                    }
-                    iArr2[c] = iArr2[c] + 1;
-                    i29++;
-                    c4 = c2;
-                }
-                while (true) {
-                    int i31 = i17 + i29;
-                    if (i31 >= i28 || (i4 = i26 + i29) >= i9 || qk0Var.b(i4, i31)) {
-                        break;
-                    }
-                    iArr2[c2] = iArr2[c2] + 1;
-                    i29++;
-                }
-                if (iArr2[c2] == 0) {
-                    return r16;
-                }
-                while (true) {
-                    int i32 = i17 + i29;
-                    if (i32 >= i28 || (i3 = i26 + i29) >= i9 || !qk0Var.b(i3, i32)) {
-                        break;
-                    }
-                    iArr2[4] = iArr2[4] + 1;
-                    i29++;
-                }
-                if (iArr2[4] == 0) {
-                    return r16;
-                }
-                int i33 = r16;
-                int i34 = i33;
-                while (i33 < 5) {
-                    int i35 = iArr2[i33];
-                    if (i35 == 0) {
-                        return r16;
-                    }
-                    i34 += i35;
-                    i33++;
-                }
-                if (i34 < 7) {
-                    return r16;
-                }
-                float f5 = i34 / 7.0f;
-                float f6 = f5 / 1.333f;
-                if (Math.abs(f5 - iArr2[r16]) >= f6 || Math.abs(f5 - iArr2[1]) >= f6 || Math.abs((f5 * 3.0f) - iArr2[c]) >= 3.0f * f6 || Math.abs(f5 - iArr2[c2]) >= f6 || Math.abs(f5 - iArr2[4]) >= f6) {
-                    return r16;
-                }
-                float f7 = i6 / 7.0f;
-                for (int i36 = r16; i36 < arrayList.size(); i36++) {
-                    ok4 ok4Var = (ok4) arrayList.get(i36);
-                    float f8 = ok4Var.c;
-                    float f9 = ok4Var.a;
-                    float f10 = ok4Var.b;
-                    if (Math.abs(f3 - f10) <= f7 && Math.abs(f4 - f9) <= f7) {
-                        float abs = Math.abs(f7 - f8);
-                        if (abs <= 1.0f || abs <= f8) {
-                            int i37 = ok4Var.d;
-                            int i38 = i37 + 1;
-                            float f11 = i37;
-                            float f12 = (f9 * f11) + f4;
-                            float f13 = i38;
-                            arrayList.set(i36, new ok4(f12 / f13, a10.z(f11, f10, f3, f13), a10.z(f11, ok4Var.c, f7, f13), i38));
-                            return true;
-                        }
-                    }
-                }
-                arrayList.add(new ok4(f4, f3, f7, 1));
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final boolean x() {
-        ArrayList arrayList = (ArrayList) this.c;
-        int size = arrayList.size();
-        int size2 = arrayList.size();
-        float f2 = 0.0f;
-        int i = 0;
-        int i2 = 0;
-        float f3 = 0.0f;
-        while (i2 < size2) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            ok4 ok4Var = (ok4) obj;
-            if (ok4Var.d >= 2) {
-                i++;
-                f3 += ok4Var.c;
-            }
-        }
-        if (i >= 3) {
-            float f4 = f3 / size;
-            int size3 = arrayList.size();
-            int i3 = 0;
-            while (i3 < size3) {
-                Object obj2 = arrayList.get(i3);
-                i3++;
-                f2 += Math.abs(((ok4) obj2).c - f4);
-            }
-            if (f2 <= f3 * 0.05f) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final synchronized void y() {
-        if (this.a) {
-            return;
-        }
-        Boolean A = A();
-        this.c = A;
-        if (A == null) {
-            ((z64) ((ckb) this.b)).a(new el4((byte) 2));
-        }
-        this.a = true;
-    }
-
-    public final synchronized boolean z() {
-        Boolean bool;
-        y();
-        bool = (Boolean) this.c;
-        return bool != null ? bool.booleanValue() : ((FirebaseMessaging) this.d).a.h();
-    }
-
-    @Override // ie8
-    public final void b() {
-    }
-
-    @Override // ie8
-    public final void q() {
-    }
-
-    @Override // ie8
-    public final void j(Editable editable) {
-    }
-
-    public qk4(ha4 ha4Var, mkb mkbVar) {
-        this.b = ha4Var;
-        this.c = mkbVar;
-        this.d = new SparseArray();
-    }
-
-    public qk4(qk0 qk0Var, byte b) {
-        switch (b) {
+                vm4Var.setLayerType(0, null);
+                return;
             case 3:
-                int i = qk0Var.b;
-                if (i >= 21 && (i & 3) == 1) {
-                    this.b = qk0Var;
+                ((ro4) this.b).invalidate();
+                return;
+            case 4:
+                zo4 zo4Var = (zo4) ((l53) this.b).b;
+                zo4Var.j.invalidate();
+                zo4Var.k.requestLayout();
+                return;
+            case 5:
+                ((wo4) this.b).invalidate();
+                return;
+            case 6:
+                lp4 lp4Var = (lp4) ((ud) this.b).b;
+                lp4Var.k();
+                lp4Var.j();
+                return;
+            case 7:
+                lp4 lp4Var2 = ((hp4) this.b).b;
+                lp4Var2.c.dismiss();
+                lp4Var2.f.removeAllViews();
+                return;
+            case 8:
+                ((hp4) this.b).b.c.dismiss();
+                return;
+            case 9:
+                xq4 xq4Var = (xq4) this.b;
+                synchronized (xq4Var.c) {
+                    if (xq4Var.h == null) {
+                        return;
+                    }
+                    try {
+                        ir4 d = xq4Var.d();
+                        int i3 = d.e;
+                        if (i3 == 2) {
+                            synchronized (xq4Var.c) {
+                            }
+                        }
+                        if (i3 != 0) {
+                            throw new RuntimeException("fetchFonts result is not OK. (" + i3 + ")");
+                        }
+                        try {
+                            int i4 = z8c.a;
+                            Trace.beginSection("EmojiCompat.FontRequestEmojiCompatConfig.buildTypeface");
+                            Context context = xq4Var.a;
+                            ir4[] ir4VarArr = {d};
+                            jaf jafVar = hfc.a;
+                            x9f.a("TypefaceCompat.createFromFontInfo");
+                            try {
+                                Typeface b2 = hfc.a.b(context, ir4VarArr, 0);
+                                Trace.endSection();
+                                MappedByteBuffer d2 = kaf.d(xq4Var.a, d.a);
+                                if (d2 == null || b2 == null) {
+                                    throw new RuntimeException("Unable to open file.");
+                                }
+                                try {
+                                    Trace.beginSection("EmojiCompat.MetadataRepo.create");
+                                    ofa ofaVar = new ofa(b2, e2f.a(d2));
+                                    Trace.endSection();
+                                    synchronized (xq4Var.c) {
+                                        lse lseVar = xq4Var.h;
+                                        if (lseVar != null) {
+                                            lseVar.b(ofaVar);
+                                        }
+                                    }
+                                    xq4Var.a();
+                                    return;
+                                } finally {
+                                    int i5 = z8c.a;
+                                }
+                            } finally {
+                                Trace.endSection();
+                            }
+                        } catch (Throwable th) {
+                            throw th;
+                        }
+                    } catch (Throwable th2) {
+                        synchronized (xq4Var.c) {
+                            lse lseVar2 = xq4Var.h;
+                            if (lseVar2 != null) {
+                                lseVar2.a(th2);
+                            }
+                            xq4Var.a();
+                            return;
+                        }
+                    }
+                }
+            case 10:
+                Iterator it = ((lt4) this.b).n.iterator();
+                if (it.hasNext()) {
+                    throw wx6.l(it);
+                }
+                return;
+            case 11:
+                ((yw4) this.b).b(null);
+                return;
+            case 12:
+                ((bx4) this.b).E();
+                return;
+            case 13:
+                rx4 rx4Var = (rx4) this.b;
+                qz0 qz0Var = rx4Var.l;
+                long uptimeMillis = SystemClock.uptimeMillis();
+                qz0Var.a = -1L;
+                qz0Var.b = uptimeMillis;
+                if (a.x) {
+                    rx4Var.i = true;
+                    return;
+                } else {
+                    rx4Var.d(1, 0);
                     return;
                 }
-                throw fr4.a();
+            case 14:
+                s63 s63Var = (s63) this.b;
+                long uptimeMillis2 = SystemClock.uptimeMillis();
+                rx4 rx4Var2 = (rx4) s63Var.b;
+                qz0 qz0Var2 = rx4Var2.l;
+                if (rx4Var2.m) {
+                    j = qz0Var2.a;
+                    if (j < 0) {
+                        j = Math.max(300 + uptimeMillis2, qz0Var2.b + 1000);
+                        qz0Var2.a = j;
+                    }
+                } else {
+                    qz0Var2.getClass();
+                    j = 2000 + uptimeMillis2;
+                    qz0Var2.a = j;
+                }
+                pl.r(((rx4) s63Var.b).k);
+                pl.f3(((rx4) s63Var.b).k, Math.max(0L, j - uptimeMillis2));
+                return;
+            case 15:
+                RecyclerView recyclerView = (RecyclerView) this.b;
+                if (recyclerView.getAdapter() != null) {
+                    recyclerView.getAdapter().f();
+                    return;
+                }
+                return;
+            case 16:
+                lz4 lz4Var = ((kz4) this.b).r;
+                zr8 zr8Var = new zr8(lz4Var.n1, lz4Var.a, null, null, null, lz4Var.H0);
+                zr8Var.A2 = true;
+                zr8Var.T1 = true;
+                lz4Var.n1.showDialog(zr8Var);
+                return;
+            case 17:
+                rz4 rz4Var = (rz4) this.b;
+                Drawable drawable = rz4Var.Q;
+                if (drawable != null && !rz4Var.b0) {
+                    drawable.setAlpha(rt7.d4);
+                }
+                rz4Var.a.setAlpha(1.0f);
+                if (rz4Var.getParent() instanceof ViewGroup) {
+                    ((ViewGroup) rz4Var.getParent()).removeView(rz4Var);
+                }
+                Runnable runnable = rz4Var.R;
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 18:
+                EditTextBoldCursor editTextBoldCursor = ((g05) this.b).n1;
+                editTextBoldCursor.requestFocus();
+                pl.G3(editTextBoldCursor);
+                return;
+            case 19:
+                ahc ahcVar = ((q15) this.b).P1;
+                if (ahcVar != null) {
+                    ahcVar.O(false);
+                    return;
+                }
+                return;
+            case 20:
+                ((h15) this.b).c();
+                return;
+            case 21:
+                ((n15) this.b).invalidateSelf();
+                return;
+            case 22:
+                p15 p15Var = (p15) this.b;
+                e7b e7bVar = p15Var.e;
+                if (e7bVar != null) {
+                    e7bVar.d();
+                    p15Var.invalidateSelf();
+                    return;
+                }
+                return;
+            case 23:
+                ((t35) this.b).k();
+                return;
+            case 24:
+                a();
+                return;
+            case 25:
+                ((v65) this.b).close();
+                return;
+            case 26:
+                b();
+                return;
+            case 27:
+                r75 r75Var = (r75) this.b;
+                r75Var.c("AUTH_CANCELED");
+                r75Var.e();
+                if (owe.b == r75Var) {
+                    owe.b = null;
+                    return;
+                }
+                return;
+            case 28:
+                ((gp7) this.b).dismiss();
+                return;
             default:
-                this.b = qk0Var;
-                this.c = new ArrayList();
-                this.d = new int[5];
+                s95 s95Var = (s95) this.b;
+                s95Var.b.g3.O(true);
+                s95Var.Z(true);
                 return;
         }
-    }
-
-    public qk4(byte b) {
-        switch (b) {
-            case 13:
-                this.b = new Object();
-                this.c = new ArrayDeque();
-                this.d = new AtomicReference();
-                break;
-            default:
-                this.b = new up4();
-                break;
-        }
-    }
-
-    public qk4(os2 os2Var, boolean z) {
-        this.d = os2Var;
-        this.c = new AtomicReference(null);
-        this.a = z;
-        this.b = new AtomicMarkableReference(new s16(z ? TLObject.FLAG_13 : 1024), false);
     }
 }

@@ -1,47 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.os.Looper;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class wod {
-    public static final ju5 a = new ju5("NO_THREAD_ELEMENTS");
-    public static final oo2 b = new oo2(6);
-    public static final oo2 c = new oo2(7);
-    public static final oo2 d = new oo2(8);
+public final class wod {
+    public static final ui6 c = new ui6("MediaRouterOPTListener", null);
+    public final yqd a;
+    public final qf9 b;
 
-    public static final void a(kz2 kz2Var, Object obj) {
-        if (obj != a) {
-            if (!(obj instanceof bxb)) {
-                kz2Var.fold(null, c).getClass();
-                rkc.c();
-                return;
-            }
-            gz2[] gz2VarArr = ((bxb) obj).b;
-            int length = gz2VarArr.length - 1;
-            if (length < 0) {
-                return;
-            }
-            gz2 gz2Var = gz2VarArr[length];
-            throw null;
-        }
-    }
-
-    public static final Object b(kz2 kz2Var) {
-        Object fold = kz2Var.fold(0, b);
-        fold.getClass();
-        return fold;
-    }
-
-    public static final Object c(kz2 kz2Var, Object obj) {
-        if (obj == null) {
-            obj = b(kz2Var);
-        }
-        if (obj == 0) {
-            return a;
-        }
-        if (obj instanceof Integer) {
-            return kz2Var.fold(new bxb(((Number) obj).intValue(), kz2Var), d);
-        }
-        rkc.c();
-        return null;
+    public wod(yqd yqdVar) {
+        n4f.h(yqdVar);
+        this.a = yqdVar;
+        this.b = new qf9(Looper.getMainLooper(), (byte) 3);
     }
 }

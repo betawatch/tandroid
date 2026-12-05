@@ -1,116 +1,48 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class rmc extends View {
-    public ShapeDrawable a;
-    public Drawable b;
-    public StaticLayout c;
-    public TextPaint d;
-    public long e;
-    public float f;
-    public float h;
-    public boolean n;
-    public int r;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class rmc extends c4 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public static final ui6 d = new ui6("VideoInfo", null);
+    public static final Parcelable.Creator<rmc> CREATOR = new p2e((byte) 9);
 
-    public final void a(boolean z) {
-        this.n = z;
-        invalidate();
+    public rmc(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 
-    public final void b() {
-        int i;
-        Drawable drawable = this.b;
-        this.d.setColor(wtb.w0(null, wtb.gg, false));
-        ShapeDrawable shapeDrawable = this.a;
-        if (shapeDrawable != null) {
-            i = wtb.hg;
-            wtb.A1(wtb.w0(null, i, false), shapeDrawable);
-        } else {
-            int M = pl.M(5.0f);
-            i = wtb.hg;
-            this.a = wtb.b0(M, wtb.w0(null, i, false));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        int w0 = wtb.w0(null, i, false);
-        if (w0 != this.r || drawable.getColorFilter() == null) {
-            this.r = w0;
-            drawable.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.MULTIPLY));
+        if (!(obj instanceof rmc)) {
+            return false;
         }
+        rmc rmcVar = (rmc) obj;
+        return this.b == rmcVar.b && this.a == rmcVar.a && this.c == rmcVar.c;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Drawable drawable = this.b;
-        if (this.c != null) {
-            boolean z = this.n;
-            float f = this.h;
-            if (!z) {
-                if (f != 0.0f) {
-                    float f2 = f - 0.12f;
-                    this.h = f2;
-                    if (f2 < 0.0f) {
-                        this.h = 0.0f;
-                    }
-                    invalidate();
-                }
-                if (this.h == 0.0f) {
-                    return;
-                }
-            } else if (f != 1.0f) {
-                float f3 = f + 0.12f;
-                this.h = f3;
-                if (f3 > 1.0f) {
-                    this.h = 1.0f;
-                }
-                invalidate();
-            }
-            float f4 = this.h;
-            int i = (int) ((f4 > 0.5f ? 1.0f : f4 / 0.5f) * 255.0f);
-            canvas.save();
-            float f5 = this.h;
-            canvas.scale(f5, f5, this.f, getMeasuredHeight());
-            canvas.translate(this.f - (this.c.getWidth() / 2.0f), 0.0f);
-            this.a.setBounds(-pl.M(8.0f), 0, pl.M(8.0f) + this.c.getWidth(), (int) (pl.O(4.0f) + this.c.getHeight()));
-            drawable.setBounds(dq1.A(2, this.c.getWidth() / 2, drawable), (int) (pl.O(4.0f) + this.c.getHeight()), dq1.w(2, this.c.getWidth() / 2, drawable), drawable.getIntrinsicHeight() + ((int) (pl.O(4.0f) + this.c.getHeight())));
-            drawable.setAlpha(i);
-            this.a.setAlpha(i);
-            this.d.setAlpha(i);
-            drawable.draw(canvas);
-            this.a.draw(canvas);
-            canvas.translate(0.0f, pl.O(1.0f));
-            this.c.draw(canvas);
-            canvas.restore();
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Integer.valueOf(this.c)});
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.getIntrinsicHeight() + pl.M(4.0f) + this.c.getHeight(), TLObject.FLAG_30));
-    }
-
-    public void setCx(float f) {
-        this.f = f;
-        invalidate();
-    }
-
-    public void setTime(int i) {
-        long j = i;
-        if (j != this.e) {
-            this.e = j;
-            String h0 = pl.h0(i, false, false);
-            TextPaint textPaint = this.d;
-            this.c = new StaticLayout(h0, textPaint, (int) textPaint.measureText(h0), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        q6f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        q6f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        q6f.s(parcel, r);
     }
 }

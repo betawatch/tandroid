@@ -34,9 +34,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public class qd extends Dialog implements Drawable.Callback, as7 {
+public class qd extends Dialog implements Drawable.Callback, nt7 {
     public static final /* synthetic */ int k1 = 0;
     public final Drawable A0;
     public final Rect B0;
@@ -64,14 +64,14 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
     public final cd N0;
     public DialogInterface.OnDismissListener O;
     public final ArrayList O0;
-    public qic P;
+    public fkc P;
     public float P0;
     public CharSequence[] Q;
     public boolean Q0;
     public int[] R;
     public float R0;
     public CharSequence S;
-    public final stb S0;
+    public final hvb S0;
     public String T;
     public boolean T0;
     public CharSequence U;
@@ -95,14 +95,14 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
     public TextView c;
     public Drawable c0;
     public int c1;
-    public yw3 d;
+    public zw3 d;
     public int d0;
     public int d1;
     public int e;
     public int e0;
     public int e1;
-    public lva f;
-    public stb f0;
+    public ywa f;
+    public hvb f0;
     public int f1;
     public final byte g0;
     public int g1;
@@ -114,30 +114,30 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
     public boolean j0;
     public final od j1;
     public boolean k0;
-    public o79 l0;
+    public x89 l0;
     public CharSequence m0;
-    public yw3 n;
+    public zw3 n;
     public nd n0;
     public String o0;
     public nd p0;
     public String q0;
     public FrameLayout r;
-    public fo9 r0;
+    public lp9 r0;
     public FrameLayout s;
     public String s0;
     public nd t0;
     public ViewGroup u0;
-    public m86 v0;
+    public w86 v0;
     public gd w;
     public TextView w0;
     public LinearLayout x;
-    public e56 x0;
+    public n56 x0;
     public kd y;
     public final int[] y0;
     public boolean z0;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public qd(int i, stb stbVar, Context context) {
+    public qd(int i, hvb hvbVar, Context context) {
         super(context, R.style.TransparentDialog);
         this.a = -1;
         this.e = -2;
@@ -145,7 +145,7 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
         this.F = new boolean[2];
         this.G = new AnimatorSet[2];
         this.H = (byte) 12;
-        this.J = wtb.H5;
+        this.J = lvb.H5;
         this.b0 = (short) 132;
         this.e0 = -1;
         this.i0 = true;
@@ -162,14 +162,14 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
         this.T0 = true;
         this.c1 = -1;
         this.j1 = new od(this, b);
-        this.S0 = stbVar;
+        this.S0 = hvbVar;
         this.g0 = i;
-        int i2 = wtb.h5;
+        int i2 = lvb.h5;
         this.c1 = i2;
         int e = e(i2);
         this.V0 = e;
         Object[] objArr = pl.B(e) < 0.721f;
-        this.U0 = mka.o() >= 2 && hc6.e(256) && objArr == true;
+        this.U0 = tla.o() >= 2 && rc6.e(256) && objArr == true;
         Rect rect = new Rect();
         this.B0 = rect;
         if (i != 3 || this.U0) {
@@ -223,29 +223,29 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
         return min + rect.left + rect.right;
     }
 
-    @Override // as7
+    @Override // nt7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        yw3 yw3Var;
-        if (i != es7.l4 || (yw3Var = this.n) == null) {
+        zw3 zw3Var;
+        if (i != rt7.n4 || (zw3Var = this.n) == null) {
             return;
         }
-        yw3Var.invalidate();
+        zw3Var.invalidate();
     }
 
     @Override // android.app.Dialog, android.content.DialogInterface
     public void dismiss() {
         Bitmap bitmap;
-        qic qicVar = this.P;
-        if (qicVar != null) {
+        fkc fkcVar = this.P;
+        if (fkcVar != null) {
             this.P = null;
-            qicVar.a(new cd(this, (byte) 0));
+            fkcVar.a(new cd(this, (byte) 0));
             return;
         }
         if (this.i1) {
             return;
         }
         this.i1 = true;
-        es7.e().n(this, es7.l4);
+        rt7.e().n(this, rt7.n4);
         DialogInterface.OnDismissListener onDismissListener = this.O;
         if (onDismissListener != null) {
             onDismissListener.onDismiss(this);
@@ -269,7 +269,7 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
     }
 
     public int e(int i) {
-        return wtb.v0(i, this.S0);
+        return lvb.v0(i, this.S0);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -301,13 +301,13 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
             ld ldVar2 = this.b1;
             int M = pl.M(8.0f);
             float M2 = pl.M(20.0f);
-            gj gjVar = aoc.a;
-            ldVar2.setOutlineProvider(new ync(M, M2));
+            gj gjVar = ppc.a;
+            ldVar2.setOutlineProvider(new npc(M, M2));
             this.b1.setClipToOutline(true);
         }
         ViewGroup viewGroup = this.b1;
         boolean z3 = this.Y0;
-        stb stbVar = this.S0;
+        hvb hvbVar = this.S0;
         if (z3) {
             if (this.Z0 == null) {
                 FrameLayout frameLayout = new FrameLayout(getContext());
@@ -328,7 +328,7 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
                                 qdVar.dismiss();
                                 break;
                             case 1:
-                                new w4b(qdVar.getContext(), qdVar.S0).show();
+                                new i6b(qdVar.getContext(), qdVar.S0).show();
                                 break;
                             default:
                                 DialogInterface.OnClickListener onClickListener = qdVar.N;
@@ -342,9 +342,9 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
                 });
             }
             if (this.a1 == null) {
-                gf0 gf0Var = new gf0(ygc.t0, stbVar, getContext());
+                gf0 gf0Var = new gf0(nic.t0, hvbVar, getContext());
                 this.a1 = gf0Var;
-                d5f.a(gf0Var);
+                x6f.a(gf0Var);
                 gf0 gf0Var2 = this.a1;
                 final char c = 1 == true ? 1 : 0;
                 gf0Var2.setOnClickListener(new View.OnClickListener(this) { // from class: ed
@@ -363,7 +363,7 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
                                 qdVar.dismiss();
                                 break;
                             case 1:
-                                new w4b(qdVar.getContext(), qdVar.S0).show();
+                                new i6b(qdVar.getContext(), qdVar.S0).show();
                                 break;
                             default:
                                 DialogInterface.OnClickListener onClickListener = qdVar.N;
@@ -378,14 +378,14 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
             }
             pl.D2(this.b1);
             pl.D2(this.a1);
-            this.Z0.addView(this.b1, sye.e(-2, -2, 17));
-            this.Z0.addView(this.a1, sye.d(-2, -2.0f, 49, 0.0f, 48.0f, 0.0f, 0.0f));
+            this.Z0.addView(this.b1, j0f.e(-2, -2, 17));
+            this.Z0.addView(this.a1, j0f.d(-2, -2.0f, 49, 0.0f, 48.0f, 0.0f, 0.0f));
             viewGroup = this.Z0;
         }
         if (z) {
             if (this.Y0) {
                 FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, -1);
-                layoutParams.gravity = es7.D1;
+                layoutParams.gravity = rt7.D1;
                 setContentView(viewGroup, layoutParams);
             } else if (this.a > 0) {
                 FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams(-2, -2);
@@ -401,17 +401,17 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
             if (view != null) {
                 view.setPadding(0, 0, 0, 0);
                 f = 16.0f;
-                this.b1.addView(this.W, sye.t(-1, this.b0, 51, 0, 0, 0, 0));
+                this.b1.addView(this.W, j0f.t(-1, this.b0, 51, 0, 0, 0, 0));
             } else {
                 f = 16.0f;
             }
         } else {
             f = 16.0f;
-            o79 o79Var = new o79(getContext());
-            this.l0 = o79Var;
+            x89 x89Var = new x89(getContext());
+            this.l0 = x89Var;
             Drawable drawable = this.c0;
             if (drawable != null) {
-                o79Var.setImageDrawable(drawable);
+                x89Var.setImageDrawable(drawable);
                 Drawable drawable2 = this.c0;
                 if (drawable2 instanceof zy) {
                     zy zyVar = (zy) drawable2;
@@ -421,15 +421,15 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
             } else {
                 int i = this.V;
                 if (i != 0) {
-                    o79Var.setImageResource(i);
+                    x89Var.setImageResource(i);
                 } else {
-                    o79Var.setAutoRepeat(this.T0);
-                    o79 o79Var2 = this.l0;
+                    x89Var.setAutoRepeat(this.T0);
+                    x89 x89Var2 = this.l0;
                     int i2 = this.Y;
                     byte b4 = this.Z;
-                    o79Var2.f(i2, b4, b4, null);
+                    x89Var2.f(i2, b4, b4, null);
                     if (this.a0 != null) {
-                        l79 animatedDrawable = this.l0.getAnimatedDrawable();
+                        u89 animatedDrawable = this.l0.getAnimatedDrawable();
                         for (Map.Entry entry : this.a0.entrySet()) {
                             String str = (String) entry.getKey();
                             Integer num = (Integer) entry.getValue();
@@ -448,46 +448,46 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
                 this.b0 = (short) 92;
             } else {
                 int i3 = this.e0;
-                o79 o79Var3 = this.l0;
+                x89 x89Var3 = this.l0;
                 if (i3 >= 0) {
-                    uub.B(o79Var3, wtb.c0(pl.M(10.0f), 0, this.d0), uub.M(this.e0), this.f0);
+                    jwb.B(x89Var3, lvb.c0(pl.M(10.0f), 0, this.d0), jwb.M(this.e0), this.f0);
                 } else {
-                    o79Var3.setBackground(wtb.c0(pl.M(10.0f), 0, this.d0));
+                    x89Var3.setBackground(lvb.c0(pl.M(10.0f), 0, this.d0));
                 }
             }
             boolean z4 = this.X;
-            o79 o79Var4 = this.l0;
+            x89 x89Var4 = this.l0;
             if (z4) {
-                o79Var4.setTranslationY(pl.M(16.0f));
+                x89Var4.setTranslationY(pl.M(16.0f));
             } else {
-                o79Var4.setTranslationY(0.0f);
+                x89Var4.setTranslationY(0.0f);
             }
             this.l0.setPadding(0, 0, 0, 0);
-            this.b1.addView(this.l0, sye.t(-1, this.b0, 51, 0, 0, 0, 0));
+            this.b1.addView(this.l0, j0f.t(-1, this.b0, 51, 0, 0, 0, 0));
         }
         byte b5 = 10;
         if (this.S != null) {
             FrameLayout frameLayout2 = new FrameLayout(getContext());
             this.s = frameLayout2;
             f2 = 4.0f;
-            this.b1.addView(frameLayout2, sye.t(-2, -2, this.X ? 1 : 0, 24, 0, 24, 0));
-            lva lvaVar = new lva(null, getContext(), false);
-            this.f = lvaVar;
-            es7.i(lvaVar);
-            lva lvaVar2 = this.f;
-            lvaVar2.s = (byte) 3;
-            lvaVar2.setText(this.S);
-            lva lvaVar3 = this.f;
-            int e = e(wtb.j5);
+            this.b1.addView(frameLayout2, j0f.t(-2, -2, this.X ? 1 : 0, 24, 0, 24, 0));
+            ywa ywaVar = new ywa(null, getContext(), false);
+            this.f = ywaVar;
+            rt7.i(ywaVar);
+            ywa ywaVar2 = this.f;
+            ywaVar2.s = (byte) 3;
+            ywaVar2.setText(this.S);
+            ywa ywaVar3 = this.f;
+            int e = e(lvb.j5);
             this.f1 = e;
-            lvaVar3.setTextColor(e);
+            ywaVar3.setTextColor(e);
             this.f.setTextSize(1, 20.0f);
             this.f.setTypeface(pl.o());
-            this.f.setGravity((this.X ? 1 : qf6.a0 ? 5 : 3) | 48);
+            this.f.setGravity((this.X ? 1 : ag6.a0 ? 5 : 3) | 48);
             FrameLayout frameLayout3 = this.s;
-            lva lvaVar4 = this.f;
+            ywa ywaVar4 = this.f;
             boolean z5 = this.X;
-            frameLayout3.addView(lvaVar4, sye.d(-2, -2.0f, (z5 ? 1 : qf6.a0 ? 5 : 3) | 48, 0.0f, 19.0f, 0.0f, z5 ? 4.0f : this.T != null ? 2 : this.Q != null ? 14 : 10));
+            frameLayout3.addView(ywaVar4, j0f.d(-2, -2.0f, (z5 ? 1 : ag6.a0 ? 5 : 3) | 48, 0.0f, 19.0f, 0.0f, z5 ? 4.0f : this.T != null ? 2 : this.Q != null ? 14 : 10));
         } else {
             f2 = 4.0f;
         }
@@ -497,11 +497,11 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
             TextView textView = new TextView(getContext());
             this.h = textView;
             textView.setText(this.T);
-            uub.X(this.h, wtb.J5, odVar);
+            jwb.X(this.h, lvb.J5, odVar);
             this.h.setTextSize(1, 14.0f);
-            this.h.setGravity((qf6.a0 ? 5 : 3) | 48);
+            this.h.setGravity((ag6.a0 ? 5 : 3) | 48);
             f3 = 20.0f;
-            this.b1.addView(this.h, sye.t(-2, -2, (qf6.a0 ? 5 : 3) | 48, 24, 0, 24, this.Q != null ? 14 : 10));
+            this.b1.addView(this.h, j0f.t(-2, -2, (ag6.a0 ? 5 : 3) | 48, 24, 0, 24, this.Q != null ? 14 : 10));
         } else {
             f3 = 20.0f;
         }
@@ -517,8 +517,8 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
             gd gdVar = new gd(this, getContext(), b3);
             this.w = gdVar;
             gdVar.setVerticalScrollBarEnabled(false);
-            pl.w3(this.w, e(wtb.A5));
-            this.b1.addView(this.w, sye.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+            pl.w3(this.w, e(lvb.A5));
+            this.b1.addView(this.w, j0f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
             LinearLayout linearLayout = new LinearLayout(getContext());
             this.x = linearLayout;
             linearLayout.setOrientation(1);
@@ -527,70 +527,70 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
         } else {
             f4 = 0.0f;
         }
-        yw3 yw3Var = new yw3(getContext());
-        this.n = yw3Var;
-        es7.i(yw3Var);
-        yw3 yw3Var2 = this.n;
-        int e2 = e(this.X ? wtb.y6 : wtb.j5);
+        zw3 zw3Var = new zw3(getContext());
+        this.n = zw3Var;
+        rt7.i(zw3Var);
+        zw3 zw3Var2 = this.n;
+        int e2 = e(this.X ? lvb.y6 : lvb.j5);
         this.g1 = e2;
-        yw3Var2.setTextColor(e2);
+        zw3Var2.setTextColor(e2);
         this.n.setTextSize(1, f);
         this.n.setMovementMethod(new ll(b3));
-        uub.G(this.n, wtb.k5, odVar);
+        jwb.G(this.n, lvb.k5, odVar);
         if (!this.i0) {
             this.n.setClickable(false);
             this.n.setEnabled(false);
         }
-        this.n.setGravity((this.X ? 1 : qf6.a0 ? 5 : 3) | 48);
+        this.n.setGravity((this.X ? 1 : ag6.a0 ? 5 : 3) | 48);
         if (b == 2) {
-            this.b1.addView(this.n, sye.t(-2, -2, (qf6.a0 ? 5 : 3) | 48, 24, this.S == null ? 19 : 0, 24, 20));
-            m86 m86Var = new m86(getContext());
-            this.v0 = m86Var;
-            m86Var.a(false, this.h0 / 100.0f);
-            this.v0.setProgressColor(e(wtb.F5));
-            this.v0.setBackColor(e(wtb.G5));
-            this.b1.addView(this.v0, sye.t(-1, 4, 19, 24, 0, 24, 0));
+            this.b1.addView(this.n, j0f.t(-2, -2, (ag6.a0 ? 5 : 3) | 48, 24, this.S == null ? 19 : 0, 24, 20));
+            w86 w86Var = new w86(getContext());
+            this.v0 = w86Var;
+            w86Var.a(false, this.h0 / 100.0f);
+            this.v0.setProgressColor(e(lvb.F5));
+            this.v0.setBackColor(e(lvb.G5));
+            this.b1.addView(this.v0, j0f.t(-1, 4, 19, 24, 0, 24, 0));
             TextView textView2 = new TextView(getContext());
             this.w0 = textView2;
             textView2.setTypeface(pl.o());
-            this.w0.setGravity((qf6.a0 ? 5 : 3) | 48);
-            uub.X(this.w0, wtb.q5, odVar);
+            this.w0.setGravity((ag6.a0 ? 5 : 3) | 48);
+            jwb.X(this.w0, lvb.q5, odVar);
             this.w0.setTextSize(1, 14.0f);
-            this.b1.addView(this.w0, sye.t(-2, -2, (qf6.a0 ? 5 : 3) | 48, 23, 4, 23, 24));
+            this.b1.addView(this.w0, j0f.t(-2, -2, (ag6.a0 ? 5 : 3) | 48, 23, 4, 23, 24));
             this.w0.setText(String.format("%d%%", Integer.valueOf(this.h0)));
         } else if (b == 3) {
             super.setCanceledOnTouchOutside(false);
             setCancelable(false);
             this.r = new FrameLayout(getContext());
-            int i4 = wtb.M5;
+            int i4 = lvb.M5;
             this.c1 = i4;
             this.V0 = e(i4);
             if (!this.U0) {
-                this.r.setBackgroundDrawable(wtb.b0(pl.M(18.0f), this.V0));
+                this.r.setBackgroundDrawable(lvb.b0(pl.M(18.0f), this.V0));
             }
-            this.b1.addView(this.r, sye.r(86, 86, 17));
-            RadialProgressView radialProgressView = new RadialProgressView(getContext(), stbVar);
+            this.b1.addView(this.r, j0f.r(86, 86, 17));
+            RadialProgressView radialProgressView = new RadialProgressView(getContext(), hvbVar);
             radialProgressView.setSize(pl.M(32.0f));
-            radialProgressView.setProgressColor(e(wtb.N5));
-            this.r.addView(radialProgressView, sye.e(86, 86, 17));
+            radialProgressView.setProgressColor(e(lvb.N5));
+            this.r.addView(radialProgressView, j0f.e(86, 86, 17));
         } else {
-            yw3 yw3Var3 = this.d;
-            if (yw3Var3 != null) {
-                this.x.addView(yw3Var3, sye.k(22.0f, 4.0f, 22.0f, 12.0f, -1, -2));
+            zw3 zw3Var3 = this.d;
+            if (zw3Var3 != null) {
+                this.x.addView(zw3Var3, j0f.k(22.0f, 4.0f, 22.0f, 12.0f, -1, -2));
             }
-            this.x.addView(this.n, sye.t(-2, -2, (this.X ? 1 : qf6.a0 ? 5 : 3) | 48, 24, 0, 24, (this.b == null && this.Q == null) ? (byte) 0 : this.H));
+            this.x.addView(this.n, j0f.t(-2, -2, (this.X ? 1 : ag6.a0 ? 5 : 3) | 48, 24, 0, 24, (this.b == null && this.Q == null) ? (byte) 0 : this.H));
             TextView textView3 = this.c;
             if (textView3 != null) {
-                this.x.addView(textView3, sye.k(22.0f, 12.0f, 22.0f, 0.0f, -1, -2));
+                this.x.addView(textView3, j0f.k(22.0f, 12.0f, 22.0f, 0.0f, -1, -2));
             }
         }
         boolean isEmpty = TextUtils.isEmpty(this.U);
-        yw3 yw3Var4 = this.n;
+        zw3 zw3Var4 = this.n;
         byte b6 = 8;
         if (isEmpty) {
-            yw3Var4.setVisibility(8);
+            zw3Var4.setVisibility(8);
         } else {
-            yw3Var4.setText(this.U);
+            zw3Var4.setText(this.U);
             this.n.setVisibility(0);
         }
         if (this.Q != null) {
@@ -601,13 +601,13 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
                     break;
                 }
                 if (charSequenceArr[i5] != null) {
-                    jd jdVar = new jd(getContext(), stbVar);
+                    jd jdVar = new jd(getContext(), hvbVar);
                     CharSequence charSequence = this.Q[i5];
                     int[] iArr = this.R;
                     jdVar.a(iArr != null ? iArr[i5] : 0, charSequence);
                     jdVar.setTag(Integer.valueOf(i5));
                     this.O0.add(jdVar);
-                    this.x.addView(jdVar, sye.o(-1, 50));
+                    this.x.addView(jdVar, j0f.o(-1, 50));
                     final byte b7 = 2;
                     jdVar.setOnClickListener(new View.OnClickListener(this) { // from class: ed
                         public final /* synthetic */ qd b;
@@ -625,7 +625,7 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
                                     qdVar.dismiss();
                                     break;
                                 case 1:
-                                    new w4b(qdVar.getContext(), qdVar.S0).show();
+                                    new i6b(qdVar.getContext(), qdVar.S0).show();
                                     break;
                                 default:
                                     DialogInterface.OnClickListener onClickListener = qdVar.N;
@@ -646,12 +646,12 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
             if (view2.getParent() != null) {
                 ((ViewGroup) this.b.getParent()).removeView(this.b);
             }
-            this.x.addView(this.b, sye.o(-1, this.e));
+            this.x.addView(this.b, j0f.o(-1, this.e));
         }
         if (objArr != false) {
             if (!this.J0) {
                 TextPaint textPaint = new TextPaint();
-                ep9.o(textPaint, pl.M(16.0f));
+                io9.o(textPaint, pl.M(16.0f));
                 CharSequence charSequence2 = this.m0;
                 int measureText = charSequence2 != null ? (int) (textPaint.measureText(charSequence2, 0, charSequence2.length()) + pl.M(24.0f) + f4) : 0;
                 if (this.o0 != null) {
@@ -698,7 +698,7 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
             } else {
                 viewGroup2.setPadding(pl.M(8.0f), pl.M(8.0f), pl.M(8.0f), pl.M(8.0f));
             }
-            this.b1.addView(this.u0, sye.o(-1, this.L0 ? 96 : 52));
+            this.b1.addView(this.u0, j0f.o(-1, this.L0 ? 96 : 52));
             if (this.X) {
                 this.u0.setTranslationY(-pl.M(8.0f));
             }
@@ -708,20 +708,20 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
                 idVar.setMinWidth(pl.M(64.0f));
                 idVar.setTag(-1);
                 idVar.setTextSize(1, 16.0f);
-                uub.X(idVar, this.J, odVar);
+                jwb.X(idVar, this.J, odVar);
                 idVar.setGravity(17);
                 idVar.setTypeface(pl.o());
                 idVar.setText(this.m0);
                 f6 = 6.0f;
-                idVar.setBackground(wtb.H0(pl.M(f3), e(this.J)));
+                idVar.setBackground(lvb.H0(pl.M(f3), e(this.J)));
                 idVar.setPadding(pl.M(12.0f), 0, pl.M(12.0f), 0);
                 boolean z6 = this.J0;
                 ViewGroup viewGroup3 = this.u0;
                 f7 = 12.0f;
                 if (z6) {
-                    viewGroup3.addView(idVar, sye.r(-1, 40, 7));
+                    viewGroup3.addView(idVar, j0f.r(-1, 40, 7));
                 } else {
-                    viewGroup3.addView(idVar, sye.e(-2, 40, 53));
+                    viewGroup3.addView(idVar, j0f.e(-2, 40, 53));
                 }
                 idVar.setOnClickListener(new t(this, idVar, b6));
             } else {
@@ -734,20 +734,20 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
                 idVar2.setMinWidth(pl.M(f5));
                 idVar2.setTag(-2);
                 idVar2.setTextSize(1, 16.0f);
-                uub.X(idVar2, this.J, odVar);
+                jwb.X(idVar2, this.J, odVar);
                 idVar2.setGravity(17);
                 idVar2.setTypeface(pl.o());
                 idVar2.setEllipsize(TextUtils.TruncateAt.END);
                 idVar2.setSingleLine(true);
                 idVar2.setText(this.o0.toString());
-                idVar2.setBackground(wtb.H0(pl.M(f3), e(this.J)));
+                idVar2.setBackground(lvb.H0(pl.M(f3), e(this.J)));
                 idVar2.setPadding(pl.M(f7), 0, pl.M(f7), 0);
                 boolean z7 = this.J0;
                 ViewGroup viewGroup4 = this.u0;
                 if (z7) {
-                    viewGroup4.addView(idVar2, 0, sye.r(-1, 40, 7));
+                    viewGroup4.addView(idVar2, 0, j0f.r(-1, 40, 7));
                 } else {
-                    viewGroup4.addView(idVar2, sye.e(-2, 40, 53));
+                    viewGroup4.addView(idVar2, j0f.e(-2, 40, 53));
                 }
                 idVar2.setOnClickListener(new t(this, idVar2, (byte) 9));
             }
@@ -756,20 +756,20 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
                 idVar3.setMinWidth(pl.M(f5));
                 idVar3.setTag(-3);
                 idVar3.setTextSize(1, 16.0f);
-                uub.X(idVar3, this.J, odVar);
+                jwb.X(idVar3, this.J, odVar);
                 idVar3.setGravity(17);
                 idVar3.setTypeface(pl.o());
                 idVar3.setEllipsize(TextUtils.TruncateAt.END);
                 idVar3.setSingleLine(true);
                 idVar3.setText(this.s0.toString());
-                idVar3.setBackground(wtb.H0(pl.M(f3), e(this.J)));
+                idVar3.setBackground(lvb.H0(pl.M(f3), e(this.J)));
                 idVar3.setPadding(pl.M(f7), 0, pl.M(f7), 0);
                 boolean z8 = this.J0;
                 ViewGroup viewGroup5 = this.u0;
                 if (z8) {
-                    viewGroup5.addView(idVar3, 1, sye.r(-1, 40, 7));
+                    viewGroup5.addView(idVar3, 1, j0f.r(-1, 40, 7));
                 } else {
-                    viewGroup5.addView(idVar3, sye.e(-2, 40, 51));
+                    viewGroup5.addView(idVar3, j0f.e(-2, 40, 51));
                 }
                 idVar3.setOnClickListener(new t(this, idVar3, b5));
             }
@@ -778,20 +778,20 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
                 idVar4.setMinWidth(pl.M(f5));
                 idVar4.setTag(-4);
                 idVar4.setTextSize(1, 16.0f);
-                uub.X(idVar4, this.J, odVar);
+                jwb.X(idVar4, this.J, odVar);
                 idVar4.setGravity(17);
                 idVar4.setTypeface(pl.o());
                 idVar4.setEllipsize(TextUtils.TruncateAt.END);
                 idVar4.setSingleLine(true);
                 idVar4.setText(this.q0.toString());
-                idVar4.setBackground(wtb.H0(pl.M(f3), e(this.J)));
+                idVar4.setBackground(lvb.H0(pl.M(f3), e(this.J)));
                 idVar4.setPadding(pl.M(f7), 0, pl.M(f7), 0);
                 boolean z9 = this.J0;
                 ViewGroup viewGroup6 = this.u0;
                 if (z9) {
-                    viewGroup6.addView(idVar4, 0, sye.r(-1, 40, 7));
+                    viewGroup6.addView(idVar4, 0, j0f.r(-1, 40, 7));
                 } else {
-                    viewGroup6.addView(idVar4, sye.e(-2, 40, 53));
+                    viewGroup6.addView(idVar4, j0f.e(-2, 40, 53));
                 }
                 idVar4.setOnClickListener(new t(this, idVar4, (byte) 11));
             }
@@ -835,7 +835,7 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
             layoutParams3.layoutInDisplayCutoutMode = 0;
         }
         if (this.U0) {
-            pl.l2(new kg2(this, (byte) 2), 8.0f);
+            pl.l2(new jg2(this, (byte) 2), 8.0f);
         }
         window.setAttributes(layoutParams3);
         return viewGroup;
@@ -847,17 +847,17 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
             this.k0 = false;
         }
         dd ddVar = new dd(c, (byte) 0);
-        ie7 ie7Var = new ie7((Object) this, (Object) c, z, (byte) 4);
+        re7 re7Var = new re7((Object) this, (Object) c, z, (byte) 4);
         k11 k11Var = new k11();
         k11Var.a = ddVar;
-        k11Var.c = ie7Var;
+        k11Var.c = re7Var;
         return k11Var;
     }
 
     public final void h() {
         TextView textView = (TextView) c(-1);
         if (textView != null) {
-            uub.X(textView, wtb.q7, this.j1);
+            jwb.X(textView, lvb.q7, this.j1);
         }
     }
 
@@ -881,14 +881,14 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
         BitmapDrawable bitmapDrawable = this.E[i];
         byte b = 1;
         if (bitmapDrawable != null) {
-            animatorSet2.playTogether(ObjectAnimator.ofInt(bitmapDrawable, "alpha", z ? es7.d4 : 0));
+            animatorSet2.playTogether(ObjectAnimator.ofInt(bitmapDrawable, "alpha", z ? rt7.d4 : 0));
         }
         animatorSetArr[i].setDuration(150L);
-        animatorSetArr[i].addListener(new y7(this, i, b));
+        animatorSetArr[i].addListener(new z7(this, i, b));
         try {
             animatorSetArr[i].start();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
         }
     }
 
@@ -939,11 +939,11 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
         this.U = str;
         if (this.n != null) {
             boolean isEmpty = TextUtils.isEmpty(str);
-            yw3 yw3Var = this.n;
+            zw3 zw3Var = this.n;
             if (isEmpty) {
-                yw3Var.setVisibility(8);
+                zw3Var.setVisibility(8);
             } else {
-                yw3Var.setText(this.U);
+                zw3Var.setText(this.U);
                 this.n.setVisibility(0);
             }
         }
@@ -951,31 +951,31 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
 
     public final void n(int i) {
         this.h0 = i;
-        m86 m86Var = this.v0;
-        if (m86Var != null) {
-            m86Var.a(true, i / 100.0f);
+        w86 w86Var = this.v0;
+        if (w86Var != null) {
+            w86Var.a(true, i / 100.0f);
             this.w0.setText(String.format("%d%%", Integer.valueOf(this.h0)));
         }
     }
 
     public final void o(int i) {
         this.h1 = true;
-        lva lvaVar = this.f;
-        if (lvaVar != null) {
-            lvaVar.setTextColor(i);
+        ywa ywaVar = this.f;
+        if (ywaVar != null) {
+            ywaVar.setTextColor(i);
         }
-        yw3 yw3Var = this.n;
-        if (yw3Var != null) {
-            yw3Var.setTextColor(i);
+        zw3 zw3Var = this.n;
+        if (zw3Var != null) {
+            zw3Var.setTextColor(i);
         }
     }
 
     @Override // android.app.Dialog
     public final void onBackPressed() {
         super.onBackPressed();
-        e56 e56Var = this.x0;
-        if (e56Var != null) {
-            e56Var.n(this, -2);
+        n56 n56Var = this.x0;
+        if (n56Var != null) {
+            n56Var.n(this, -2);
         }
     }
 
@@ -983,18 +983,18 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
     public final void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         f(true);
-        es7.e().b(this, es7.l4);
+        rt7.e().b(this, rt7.n4);
     }
 
     public final void p() {
         if (this.j0 && this.L == null) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.S0, getContext());
-            String M0 = qf6.M0(2131744472, null);
+            String M0 = ag6.M0(2131744430, null);
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = M0;
-            qdVar.U = qf6.M0(2131744473, null);
-            alertDialog$Builder.j(qf6.M0(2131742848, null), null);
-            alertDialog$Builder.g(qf6.M0(2131744481, null), new m0(this, (byte) 8));
+            qdVar.U = ag6.M0(2131744431, null);
+            alertDialog$Builder.j(ag6.M0(2131742806, null), null);
+            alertDialog$Builder.g(ag6.M0(2131744439, null), new m0(this, (byte) 8));
             alertDialog$Builder.i(new o1(this, (byte) 1));
             try {
                 this.L = alertDialog$Builder.o();
@@ -1010,12 +1010,12 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
     }
 
     public final void r() {
-        o79 o79Var;
+        x89 x89Var;
         int v0;
-        if (this.e0 < 0 || this.a0 == null || (o79Var = this.l0) == null || o79Var.getAnimatedDrawable() == null || (v0 = wtb.v0(this.e0, this.f0)) == this.d1) {
+        if (this.e0 < 0 || this.a0 == null || (x89Var = this.l0) == null || x89Var.getAnimatedDrawable() == null || (v0 = lvb.v0(this.e0, this.f0)) == this.d1) {
             return;
         }
-        l79 animatedDrawable = this.l0.getAnimatedDrawable();
+        u89 animatedDrawable = this.l0.getAnimatedDrawable();
         for (Map.Entry entry : this.a0.entrySet()) {
             if (entry.getValue() != null && ((Integer) entry.getValue()).intValue() == this.d1) {
                 entry.setValue(Integer.valueOf(v0));
@@ -1042,9 +1042,9 @@ public class qd extends Dialog implements Drawable.Callback, as7 {
     @Override // android.app.Dialog
     public final void setTitle(CharSequence charSequence) {
         this.S = charSequence;
-        lva lvaVar = this.f;
-        if (lvaVar != null) {
-            lvaVar.setText(charSequence);
+        ywa ywaVar = this.f;
+        if (ywaVar != null) {
+            ywaVar.setText(charSequence);
         }
     }
 

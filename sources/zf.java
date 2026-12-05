@@ -1,35 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zf implements dv7 {
+public final /* synthetic */ class zf implements nw7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fv7 b;
-    public final /* synthetic */ fv7 c;
-    public final /* synthetic */ fv7 d;
+    public final /* synthetic */ pw7 b;
+    public final /* synthetic */ pw7 c;
+    public final /* synthetic */ pw7 d;
 
-    public /* synthetic */ zf(fv7 fv7Var, fv7 fv7Var2, fv7 fv7Var3, byte b) {
+    public /* synthetic */ zf(pw7 pw7Var, pw7 pw7Var2, pw7 pw7Var3, byte b) {
         this.a = b;
-        this.b = fv7Var;
-        this.c = fv7Var2;
-        this.d = fv7Var3;
+        this.b = pw7Var;
+        this.c = pw7Var2;
+        this.d = pw7Var3;
     }
 
-    @Override // dv7
-    public final void e(fv7 fv7Var, int i) {
+    @Override // nw7
+    public final void i(pw7 pw7Var, int i) {
         byte b = this.a;
-        fv7 fv7Var2 = this.d;
-        fv7 fv7Var3 = this.c;
-        fv7 fv7Var4 = this.b;
+        pw7 pw7Var2 = this.d;
+        pw7 pw7Var3 = this.c;
+        pw7 pw7Var4 = this.b;
         switch (b) {
             case 0:
-                rj.v0(fv7Var4, fv7Var3, fv7Var2);
+                rj.v0(pw7Var4, pw7Var3, pw7Var2);
                 break;
             case 1:
-                rj.v0(fv7Var4, fv7Var3, fv7Var2);
+                rj.v0(pw7Var4, pw7Var3, pw7Var2);
                 break;
             default:
-                rj.b(fv7Var4, fv7Var3, fv7Var2);
+                rj.b(pw7Var4, pw7Var3, pw7Var2);
                 break;
         }
     }

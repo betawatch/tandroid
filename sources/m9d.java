@@ -1,51 +1,13 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
-import java.util.WeakHashMap;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class m9d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ n9d b;
-
-    public /* synthetic */ m9d(n9d n9dVar, byte b) {
-        this.a = b;
-        this.b = n9dVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        d9d a;
-        byte b = this.a;
-        n9d n9dVar = this.b;
-        switch (b) {
-            case 0:
-                if (n9dVar.w != 0) {
-                    n9dVar.i(false);
-                    break;
-                }
-                break;
-            default:
-                int i = n9dVar.H;
-                if (i != 0) {
-                    int i2 = i - 1;
-                    n9dVar.H = i2;
-                    if (i2 == 0) {
-                        if (n9dVar.I) {
-                            a = n9dVar.r;
-                        } else {
-                            View view = n9dVar.F;
-                            RectF rectF = b8d.e;
-                            WeakHashMap weakHashMap = knc.a;
-                            a = b8d.a(dnc.a(view), view, view.getRootView());
-                        }
-                        n9dVar.k(a, false);
-                        break;
-                    }
-                }
-                break;
-        }
-    }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class m9d {
+    public float c;
+    public float a = Float.MAX_VALUE;
+    public float b = -3.4028235E38f;
+    public final StringBuilder d = new StringBuilder();
+    public final ArrayList e = new ArrayList();
 }

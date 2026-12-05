@@ -15,19 +15,19 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class n43 extends p43 {
     public final Context e;
     public f43 f;
     public Executor g;
     public CancellationSignal h;
-    public final o33 i;
+    public final n33 i;
 
     public n43(Context context) {
         context.getClass();
         this.e = context;
-        this.i = new o33(this, new Handler(Looper.getMainLooper()), (byte) 1);
+        this.i = new n33(this, new Handler(Looper.getMainLooper()), (byte) 1);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -37,43 +37,43 @@ public final class n43 extends p43 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final ly4 d(pqa pqaVar) {
-        x63 x63Var;
+    public final ty4 d(vra vraVar) {
+        w63 w63Var;
         a60 a60Var;
         w50 w50Var;
         String jSONObject;
-        e39 e39Var = pqaVar.r;
-        String str = pqaVar.h;
-        String str2 = pqaVar.a;
-        String str3 = pqaVar.f;
+        m49 m49Var = vraVar.r;
+        String str = vraVar.h;
+        String str2 = vraVar.a;
+        String str3 = vraVar.f;
         if (str3 != null) {
             str2.getClass();
             Bundle bundle = new Bundle();
             bundle.putString("androidx.credentials.BUNDLE_KEY_ID", str2);
             bundle.putString("androidx.credentials.BUNDLE_KEY_PASSWORD", str3);
-            x63Var = new x63(str3, bundle, (byte) 2);
+            w63Var = new w63(str3, bundle, (byte) 2);
         } else {
             boolean z = false;
             JSONObject jSONObject2 = null;
             if (str != null) {
                 str2.getClass();
-                String str4 = pqaVar.b;
+                String str4 = vraVar.b;
                 if (str4 == null) {
                     str4 = null;
                 }
-                String str5 = pqaVar.c;
+                String str5 = vraVar.c;
                 if (str5 == null) {
                     str5 = null;
                 }
-                String str6 = pqaVar.d;
+                String str6 = vraVar.d;
                 if (str6 == null) {
                     str6 = null;
                 }
-                String str7 = pqaVar.n;
+                String str7 = vraVar.n;
                 if (str7 == null) {
                     str7 = null;
                 }
-                Uri uri = pqaVar.e;
+                Uri uri = vraVar.e;
                 if (uri == null) {
                     uri = null;
                 }
@@ -87,21 +87,21 @@ public final class n43 extends p43 {
                 bundle2.putString("com.google.android.libraries.identity.googleid.BUNDLE_KEY_GIVEN_NAME", str5);
                 bundle2.putString("com.google.android.libraries.identity.googleid.BUNDLE_KEY_PHONE_NUMBER", str7);
                 bundle2.putParcelable("com.google.android.libraries.identity.googleid.BUNDLE_KEY_PROFILE_PICTURE_URI", uri);
-                z35 z35Var = new z35("com.google.android.libraries.identity.googleid.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL", bundle2, (byte) 0);
+                h45 h45Var = new h45("com.google.android.libraries.identity.googleid.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL", bundle2, (byte) 0);
                 if (str2.length() <= 0) {
-                    pf6.i("id should not be empty");
+                    zf6.i("id should not be empty");
                     throw null;
                 }
                 if (str.length() <= 0) {
-                    pf6.i("idToken should not be empty");
+                    zf6.i("idToken should not be empty");
                     throw null;
                 }
-                x63Var = z35Var;
-            } else if (e39Var != null) {
-                a60 a60Var2 = e39Var.f;
-                y50 y50Var = e39Var.e;
-                z50 z50Var = e39Var.d;
-                LinkedHashMap linkedHashMap = f39.a;
+                w63Var = h45Var;
+            } else if (m49Var != null) {
+                a60 a60Var2 = m49Var.f;
+                y50 y50Var = m49Var.e;
+                z50 z50Var = m49Var.d;
+                LinkedHashMap linkedHashMap = n49.a;
                 JSONObject jSONObject3 = new JSONObject();
                 if (z50Var != 0) {
                     a60Var = z50Var;
@@ -109,42 +109,42 @@ public final class n43 extends p43 {
                     a60Var = y50Var;
                 } else {
                     if (a60Var2 == null) {
-                        knb.g("No response set.");
+                        xob.c("No response set.");
                         return null;
                     }
                     a60Var = a60Var2;
                 }
                 if (a60Var instanceof a60) {
                     a60 a60Var3 = a60Var;
-                    t64 t64Var = a60Var3.a;
-                    t64Var.getClass();
+                    s64 s64Var = a60Var3.a;
+                    s64Var.getClass();
                     String str8 = a60Var3.b;
-                    i1 i1Var = (i1) f39.a.get(t64Var);
+                    i1 i1Var = (i1) n49.a.get(s64Var);
                     if (i1Var == null) {
-                        throw new oy4(new i1((byte) 26), a10.i("unknown fido gms exception - ", str8));
+                        throw new wy4(new i1((byte) 26), a10.i("unknown fido gms exception - ", str8));
                     }
-                    if (t64Var != t64.x || str8 == null || ajb.f(0, 2, str8, "Unable to get sync account") < 0) {
-                        throw new oy4(i1Var, str8);
+                    if (s64Var != s64.x || str8 == null || nkb.f(0, 2, str8, "Unable to get sync account") < 0) {
+                        throw new wy4(i1Var, str8);
                     }
-                    throw new fy4("Passkey retrieval was cancelled by the user.");
+                    throw new ny4("Passkey retrieval was cancelled by the user.");
                 }
                 if (a60Var instanceof y50) {
                     try {
-                        xle xleVar = e39Var.c;
+                        mne mneVar = m49Var.c;
                         try {
                             JSONObject jSONObject4 = new JSONObject();
-                            if (xleVar != null && xleVar.p().length > 0) {
-                                jSONObject4.put("rawId", kzd.b(xleVar.p()));
+                            if (mneVar != null && mneVar.p().length > 0) {
+                                jSONObject4.put("rawId", a1e.b(mneVar.p()));
                             }
-                            String str9 = e39Var.n;
+                            String str9 = m49Var.n;
                             if (str9 != null) {
                                 jSONObject4.put("authenticatorAttachment", str9);
                             }
-                            String str10 = e39Var.b;
+                            String str10 = m49Var.b;
                             if (str10 != null && a60Var2 == null) {
                                 jSONObject4.put(TeXSymbolParser.TYPE_ATTR, str10);
                             }
-                            String str11 = e39Var.a;
+                            String str11 = m49Var.a;
                             if (str11 != null) {
                                 jSONObject4.put("id", str11);
                             }
@@ -170,7 +170,7 @@ public final class n43 extends p43 {
                                 if (jSONObject2 != null) {
                                     jSONObject4.put(str12, jSONObject2);
                                 }
-                                w50Var = e39Var.h;
+                                w50Var = m49Var.h;
                                 if (w50Var == null) {
                                     jSONObject4.put("clientExtensionResults", w50Var.b());
                                 } else if (z) {
@@ -182,7 +182,7 @@ public final class n43 extends p43 {
                             z = true;
                             if (jSONObject2 != null) {
                             }
-                            w50Var = e39Var.h;
+                            w50Var = m49Var.h;
                             if (w50Var == null) {
                             }
                             jSONObject = jSONObject4.toString();
@@ -191,7 +191,7 @@ public final class n43 extends p43 {
                             throw new RuntimeException("Error encoding PublicKeyCredential to JSON object", e2);
                         }
                     } catch (Throwable th) {
-                        throw new hy4("The PublicKeyCredential response json had an unexpected exception when parsing: " + th.getMessage(), (byte) 2);
+                        throw new py4("The PublicKeyCredential response json had an unexpected exception when parsing: " + th.getMessage(), (byte) 2);
                     }
                 } else {
                     Log.e("PublicKeyUtility", "AuthenticatorResponse expected assertion response but got: ".concat(a60Var.getClass().getName()));
@@ -200,16 +200,16 @@ public final class n43 extends p43 {
                 }
                 Bundle bundle3 = new Bundle();
                 bundle3.putString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON", jSONObject);
-                x63Var = new x63(jSONObject, bundle3, (byte) 3);
+                w63Var = new w63(jSONObject, bundle3, (byte) 3);
             } else {
                 Log.w("BeginSignIn", "Credential returned but no google Id or password or passkey found");
-                x63Var = null;
+                w63Var = null;
             }
         }
-        if (x63Var != null) {
-            return new ly4(x63Var);
+        if (w63Var != null) {
+            return new ty4(w63Var);
         }
-        throw new hy4("When attempting to convert get response, null credential found", (byte) 2);
+        throw new py4("When attempting to convert get response, null credential found", (byte) 2);
     }
 
     public final f43 e() {
@@ -217,7 +217,7 @@ public final class n43 extends p43 {
         if (f43Var != null) {
             return f43Var;
         }
-        qv5.e("callback");
+        yv5.e("callback");
         throw null;
     }
 
@@ -226,19 +226,19 @@ public final class n43 extends p43 {
         if (executor != null) {
             return executor;
         }
-        qv5.e("executor");
+        yv5.e("executor");
         throw null;
     }
 
-    public final void g(ky4 ky4Var, CancellationSignal cancellationSignal, Executor executor, f43 f43Var) {
-        ky4Var.getClass();
+    public final void g(sy4 sy4Var, CancellationSignal cancellationSignal, Executor executor, f43 f43Var) {
+        sy4Var.getClass();
         f43Var.getClass();
         executor.getClass();
         this.h = cancellationSignal;
         this.f = f43Var;
         this.g = executor;
         CredentialProviderPlayServicesImpl.Companion.getClass();
-        if (d53.a(cancellationSignal)) {
+        if (c53.a(cancellationSignal)) {
             return;
         }
         Context context = this.e;
@@ -254,33 +254,33 @@ public final class n43 extends p43 {
         ei0 ei0Var2 = ei0Var;
         di0 di0Var2 = di0Var;
         boolean z = false;
-        for (i43 i43Var : ky4Var.a) {
-            if ((i43Var instanceof py4) && !z) {
+        for (i43 i43Var : sy4Var.a) {
+            if ((i43Var instanceof xy4) && !z) {
                 if (j >= 231815000) {
-                    LinkedHashMap linkedHashMap = f39.a;
-                    di0Var2 = new di0(((py4) i43Var).e, true);
+                    LinkedHashMap linkedHashMap = n49.a;
+                    di0Var2 = new di0(((xy4) i43Var).e, true);
                 } else {
-                    LinkedHashMap linkedHashMap2 = f39.a;
-                    JSONObject jSONObject = new JSONObject(((py4) i43Var).e);
+                    LinkedHashMap linkedHashMap2 = n49.a;
+                    JSONObject jSONObject = new JSONObject(((xy4) i43Var).e);
                     String optString = jSONObject.optString("rpId", "");
                     optString.getClass();
                     if (optString.length() == 0) {
                         throw new JSONException("GetPublicKeyCredentialOption - rpId not specified in the request or is unexpectedly empty");
                     }
-                    ei0Var2 = new ei0(true, r3f.a(jSONObject), optString);
+                    ei0Var2 = new ei0(true, k5f.a(jSONObject), optString);
                 }
                 z = true;
             }
         }
-        boolean z2 = j > 241217000 ? ky4Var.b : false;
-        zed a = jwe.a(context);
+        boolean z2 = j > 241217000 ? sy4Var.b : false;
+        ogd a = aye.a(context);
         new ci0(false, null, null, true, null, null, false);
         gi0 gi0Var = new gi0(fi0Var, ci0Var, a.l, false, 0, ei0Var2, di0Var2, z2);
-        tpb b2 = upb.b();
-        b2.c = new bb4[]{new bb4("auth_api_credentials_begin_sign_in", 8L)};
-        b2.a = new gw8(a, gi0Var);
+        grb b2 = hrb.b();
+        b2.c = new ab4[]{new ab4("auth_api_credentials_begin_sign_in", 8L)};
+        b2.a = new e59(a, gi0Var);
         b2.b = false;
         b2.d = (char) 1553;
-        a.e(0, b2.a()).addOnSuccessListener(new ev2(new l43(cancellationSignal, this, b), (byte) 8)).addOnFailureListener(new f92((Object) this, (Object) cancellationSignal, (byte) 13));
+        a.e(0, b2.a()).addOnSuccessListener(new dv2(new l43(cancellationSignal, this, b), (byte) 8)).addOnFailureListener(new e92((Object) this, (Object) cancellationSignal, (byte) 13));
     }
 }

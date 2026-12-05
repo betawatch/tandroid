@@ -1,35 +1,10 @@
 // default package
 
-import android.database.ContentObserver;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class hx2 extends ContentObserver {
-    public final sc a;
-    public final /* synthetic */ jx2 b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hx2(jx2 jx2Var) {
-        super(null);
-        this.b = jx2Var;
-        this.a = new sc((byte) 26);
-    }
-
-    @Override // android.database.ContentObserver
-    public final boolean deliverSelfNotifications() {
-        return false;
-    }
-
-    @Override // android.database.ContentObserver
-    public final void onChange(boolean z) {
-        super.onChange(z);
-        synchronized (this.b.f) {
-            if (this.b.d) {
-                return;
-            }
-            Utilities.e.a(this.a);
-            Utilities.e.c(this.a, 500L);
-        }
-    }
+public final class hx2 {
+    public String a;
+    public String b;
+    public String c;
+    public String d;
 }

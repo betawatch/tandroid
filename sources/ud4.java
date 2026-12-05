@@ -1,35 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ud4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zd4 b;
+import java.lang.annotation.Annotation;
+import java.util.Collections;
+import java.util.Map;
 
-    public /* synthetic */ ud4(zd4 zd4Var, byte b) {
-        this.a = b;
-        this.b = zd4Var;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class ud4 {
+    public final String a;
+    public final Map b;
+
+    public ud4(String str, Map map) {
+        this.a = str;
+        this.b = map;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        zd4 zd4Var = this.b;
-        switch (b) {
-            case 0:
-                Runnable runnable = zd4Var.l;
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            default:
-                Runnable runnable2 = zd4Var.l;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    break;
-                }
-                break;
+    public static y17 a(String str) {
+        return new y17(str);
+    }
+
+    public static ud4 c(String str) {
+        return new ud4(str, Collections.EMPTY_MAP);
+    }
+
+    public final Annotation b(Class cls) {
+        return (Annotation) this.b.get(cls);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof ud4)) {
+            return false;
+        }
+        ud4 ud4Var = (ud4) obj;
+        return this.a.equals(ud4Var.a) && this.b.equals(ud4Var.b);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
+    }
+
+    public final String toString() {
+        return "FieldDescriptor{name=" + this.a + ", properties=" + this.b.values() + "}";
     }
 }

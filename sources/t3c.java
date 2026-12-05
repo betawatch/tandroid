@@ -1,21 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class t3c extends psa {
-    public boolean q0;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public enum t3c extends f4c {
+    public t3c() {
+        super("BetweenDoctypePublicAndSystemIdentifiers", 59);
+    }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        R();
-        if (getKeyboardHeight() != 0 || this.q0) {
-            this.q0 = true;
-            setPadding(0, 0, 0, 0);
-        } else {
-            int i3 = ah7.d1().getInt("kbd_height", pl.M(200.0f));
-            this.f = i3;
-            setPadding(0, 0, 0, i3);
+    @Override // f4c
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        char d = jl1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            return;
         }
-        super.onMeasure(i, i2);
+        if (d == '\"') {
+            p1cVar.m(this);
+            p1cVar.c = f4c.A0;
+            return;
+        }
+        if (d == '\'') {
+            p1cVar.m(this);
+            p1cVar.c = f4c.B0;
+            return;
+        }
+        a2c a2cVar = f4c.a;
+        if (d == '>') {
+            p1cVar.j();
+            p1cVar.c = a2cVar;
+        } else if (d != 65535) {
+            p1cVar.m(this);
+            p1cVar.c = f4c.D0;
+        } else {
+            p1cVar.l(this);
+            p1cVar.j();
+            p1cVar.c = a2cVar;
+        }
     }
 }

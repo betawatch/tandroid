@@ -1,6 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class v0f extends mbe {
+public abstract class v0f {
+    public static wr2 a(String str, String str2) {
+        ya0 ya0Var = new ya0(str, str2);
+        vr2 b = wr2.b(ya0.class);
+        b.e = true;
+        b.f = new ur2(ya0Var, (byte) 1);
+        return b.b();
+    }
+
+    public static wr2 b(String str, zt3 zt3Var) {
+        vr2 b = wr2.b(ya0.class);
+        b.e = true;
+        b.a(pg3.b(Context.class));
+        b.f = new y54(str, zt3Var, (byte) 16);
+        return b.b();
+    }
 }

@@ -1,304 +1,347 @@
 // default package
 
-import android.util.Pair;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.media.MediaRouter;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.Display;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.Locale;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class xl8 extends wxb {
-    public static final /* synthetic */ int n = 0;
-    public final int e;
-    public final gqa f;
-    public final int g;
-    public final int h;
-    public final int[] i;
-    public final int[] j;
-    public final wxb[] k;
-    public final Object[] l;
-    public final HashMap m;
+public class xl8 extends j07 implements x07 {
+    public static final ArrayList J;
+    public static final ArrayList K;
+    public int E;
+    public boolean F;
+    public boolean G;
+    public final ArrayList H;
+    public final ArrayList I;
+    public final t35 r;
+    public final MediaRouter s;
+    public final w07 w;
+    public final MediaRouter.VolumeCallback x;
+    public final MediaRouter.RouteCategory y;
 
-    public xl8(wxb[] wxbVarArr, Object[] objArr, gqa gqaVar) {
-        this.f = gqaVar;
-        this.e = gqaVar.c();
-        int length = wxbVarArr.length;
-        this.k = wxbVarArr;
-        this.i = new int[length];
-        this.j = new int[length];
-        this.l = objArr;
-        this.m = new HashMap();
-        int length2 = wxbVarArr.length;
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 0;
-        while (i < length2) {
-            wxb wxbVar = wxbVarArr[i];
-            this.k[i4] = wxbVar;
-            this.j[i4] = i2;
-            this.i[i4] = i3;
-            i2 += wxbVar.o();
-            i3 += this.k[i4].h();
-            this.m.put(objArr[i4], Integer.valueOf(i4));
-            i++;
-            i4++;
-        }
-        this.g = i2;
-        this.h = i3;
+    static {
+        IntentFilter intentFilter = new IntentFilter();
+        intentFilter.addCategory("android.media.intent.category.LIVE_AUDIO");
+        ArrayList arrayList = new ArrayList();
+        J = arrayList;
+        arrayList.add(intentFilter);
+        IntentFilter intentFilter2 = new IntentFilter();
+        intentFilter2.addCategory("android.media.intent.category.LIVE_VIDEO");
+        ArrayList arrayList2 = new ArrayList();
+        K = arrayList2;
+        arrayList2.add(intentFilter2);
     }
 
-    @Override // wxb
-    public final int a(boolean z) {
-        if (this.e != 0) {
-            int i = 0;
-            if (z) {
-                int[] iArr = this.f.b;
-                i = iArr.length > 0 ? iArr[0] : -1;
-            }
-            while (x(i).p()) {
-                i = w(i, z);
-                if (i == -1) {
-                }
-            }
-            return x(i).a(z) + v(i);
-        }
-        return -1;
+    public xl8(Context context, t35 t35Var) {
+        super(context, new qj4((Object) new ComponentName("android", xl8.class.getName()), (byte) 17));
+        this.H = new ArrayList();
+        this.I = new ArrayList();
+        this.r = t35Var;
+        MediaRouter mediaRouter = (MediaRouter) context.getSystemService("media_router");
+        this.s = mediaRouter;
+        this.w = new w07(this);
+        this.x = z07.a(this);
+        this.y = mediaRouter.createRouteCategory((CharSequence) context.getResources().getString(R.string.mr_user_route_category_name), false);
+        B();
     }
 
-    @Override // wxb
-    public final int b(Object obj) {
-        int b;
-        if (!(obj instanceof Pair)) {
-            return -1;
+    public static wl8 s(MediaRouter.RouteInfo routeInfo) {
+        Object tag = routeInfo.getTag();
+        if (tag instanceof wl8) {
+            return (wl8) tag;
         }
-        Pair pair = (Pair) obj;
-        Object obj2 = pair.first;
-        Object obj3 = pair.second;
-        int q = q(obj2);
-        if (q == -1 || (b = x(q).b(obj3)) == -1) {
-            return -1;
-        }
-        return u(q) + b;
+        return null;
     }
 
-    @Override // wxb
-    public final int c(boolean z) {
-        int i;
-        int i2 = this.e;
-        if (i2 != 0) {
-            gqa gqaVar = this.f;
-            if (z) {
-                int[] iArr = gqaVar.b;
-                i = iArr.length > 0 ? iArr[iArr.length - 1] : -1;
-            } else {
-                i = i2 - 1;
-            }
-            while (x(i).p()) {
-                i = z ? gqaVar.d(i) : i > 0 ? i - 1 : -1;
-                if (i == -1) {
-                }
-            }
-            return x(i).c(z) + v(i);
-        }
-        return -1;
-    }
-
-    @Override // wxb
-    public final int e(int i, int i2, boolean z) {
-        int s = s(i);
-        int v = v(s);
-        int e = x(s).e(i - v, i2 == 2 ? 0 : i2, z);
-        if (e != -1) {
-            return v + e;
-        }
-        int w = w(s, z);
-        while (w != -1) {
-            if (!x(w).p()) {
-                return x(w).a(z) + v(w);
-            }
-            w = w(w, z);
-        }
-        if (i2 == 2) {
-            return a(z);
-        }
-        return -1;
-    }
-
-    @Override // wxb
-    public final txb f(int i, txb txbVar, boolean z) {
-        int r = r(i);
-        int v = v(r);
-        x(r).f(i - u(r), txbVar, z);
-        txbVar.c += v;
+    public void A() {
+        boolean z = this.G;
+        w07 w07Var = this.w;
+        MediaRouter mediaRouter = this.s;
         if (z) {
-            Object t = t(r);
-            Object obj = txbVar.b;
-            obj.getClass();
-            txbVar.b = Pair.create(t, obj);
+            mediaRouter.removeCallback(w07Var);
         }
-        return txbVar;
+        this.G = true;
+        mediaRouter.addCallback(this.E, w07Var, (this.F ? 1 : 0) | 2);
     }
 
-    @Override // wxb
-    public final txb g(Object obj, txb txbVar) {
-        Pair pair = (Pair) obj;
-        Object obj2 = pair.first;
-        Object obj3 = pair.second;
-        int q = q(obj2);
-        int v = v(q);
-        x(q).g(obj3, txbVar);
-        txbVar.c += v;
-        txbVar.b = obj;
-        return txbVar;
-    }
-
-    @Override // wxb
-    public final int h() {
-        return this.h;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x0025, code lost:
-    
-        if (r0 > 0) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x0028, code lost:
-    
-        r0 = r0 - 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x0028, code lost:
-    
-        r0 = -1;
-     */
-    @Override // wxb
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int k(int i, int i2, boolean z) {
-        int i3;
-        int s = s(i);
-        int v = v(s);
-        int k = x(s).k(i - v, i2 == 2 ? 0 : i2, z);
-        if (k != -1) {
-            return v + k;
+    public final void B() {
+        A();
+        MediaRouter mediaRouter = this.s;
+        int routeCount = mediaRouter.getRouteCount();
+        ArrayList arrayList = new ArrayList(routeCount);
+        boolean z = false;
+        for (int i = 0; i < routeCount; i++) {
+            arrayList.add(mediaRouter.getRouteAt(i));
         }
-        gqa gqaVar = this.f;
-        if (z) {
-            i3 = gqaVar.d(s);
-        }
-        while (i3 != -1) {
-            if (!x(i3).p()) {
-                return x(i3).c(z) + v(i3);
-            }
-            i3 = z ? gqaVar.d(i3) : i3 > 0 ? i3 - 1 : -1;
-        }
-        if (i2 == 2) {
-            return c(z);
-        }
-        return -1;
-    }
-
-    @Override // wxb
-    public final Object l(int i) {
-        int r = r(i);
-        return Pair.create(t(r), x(r).l(i - u(r)));
-    }
-
-    @Override // wxb
-    public final vxb m(int i, vxb vxbVar, long j) {
-        int s = s(i);
-        int v = v(s);
-        int u = u(s);
-        x(s).m(i - v, vxbVar, j);
-        Object t = t(s);
-        Object obj = vxb.p;
-        Object obj2 = vxbVar.a;
-        if (obj != obj2) {
-            t = Pair.create(t, obj2);
-        }
-        vxbVar.a = t;
-        vxbVar.m += u;
-        vxbVar.n += u;
-        return vxbVar;
-    }
-
-    @Override // wxb
-    public final int o() {
-        return this.g;
-    }
-
-    public final int q(Object obj) {
-        Integer num = (Integer) this.m.get(obj);
-        if (num == null) {
-            return -1;
-        }
-        return num.intValue();
-    }
-
-    public final int r(int i) {
-        return hic.e(this.i, i + 1, false, false);
-    }
-
-    public final int s(int i) {
-        return hic.e(this.j, i + 1, false, false);
-    }
-
-    public final Object t(int i) {
-        return this.l[i];
-    }
-
-    public final int u(int i) {
-        return this.i[i];
-    }
-
-    public final int v(int i) {
-        return this.j[i];
-    }
-
-    public final int w(int i, boolean z) {
-        if (!z) {
-            if (i < this.e - 1) {
-                return i + 1;
-            }
-            return -1;
-        }
-        gqa gqaVar = this.f;
-        int i2 = gqaVar.c[i] + 1;
-        int[] iArr = gqaVar.b;
-        if (i2 < iArr.length) {
-            return iArr[i2];
-        }
-        return -1;
-    }
-
-    public final wxb x(int i) {
-        return this.k[i];
-    }
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public xl8(ArrayList arrayList, gqa gqaVar) {
-        this(r0, r1, gqaVar);
-        wxb[] wxbVarArr = new wxb[arrayList.size()];
         int size = arrayList.size();
-        int i = 0;
         int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            wxbVarArr[i2] = ((y37) obj).b();
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
             i2++;
+            z |= n((MediaRouter.RouteInfo) obj);
         }
-        Object[] objArr = new Object[arrayList.size()];
-        int size2 = arrayList.size();
-        int i4 = 0;
-        while (i4 < size2) {
-            Object obj2 = arrayList.get(i4);
-            i4++;
-            objArr[i] = ((y37) obj2).a();
-            i++;
+        if (z) {
+            y();
         }
+    }
+
+    public void C(wl8 wl8Var) {
+        MediaRouter.UserRouteInfo userRouteInfo = wl8Var.b;
+        r07 r07Var = wl8Var.a;
+        userRouteInfo.setName(r07Var.d);
+        userRouteInfo.setPlaybackType(r07Var.l);
+        userRouteInfo.setPlaybackStream(r07Var.m);
+        userRouteInfo.setVolume(r07Var.p);
+        userRouteInfo.setVolumeMax(r07Var.q);
+        userRouteInfo.setVolumeHandling((!r07Var.e() || t07.g()) ? r07Var.o : 0);
+        userRouteInfo.setDescription(r07Var.e);
+    }
+
+    @Override // x07
+    public final void a(MediaRouter.RouteInfo routeInfo, int i) {
+        wl8 s = s(routeInfo);
+        if (s != null) {
+            s.a.j(i);
+        }
+    }
+
+    @Override // x07
+    public final void b(MediaRouter.RouteInfo routeInfo, int i) {
+        wl8 s = s(routeInfo);
+        if (s != null) {
+            s.a.k(i);
+        }
+    }
+
+    @Override // j07
+    public final i07 d(String str) {
+        int p = p(str);
+        if (p >= 0) {
+            return new ul8(((vl8) this.H.get(p)).a);
+        }
+        return null;
+    }
+
+    @Override // j07
+    public final void f(oz6 oz6Var) {
+        boolean z;
+        int i = 0;
+        if (oz6Var != null) {
+            oz6Var.a();
+            ArrayList c = oz6Var.b.c();
+            int size = c.size();
+            int i2 = 0;
+            while (i < size) {
+                String str = (String) c.get(i);
+                i2 = str.equals("android.media.intent.category.LIVE_AUDIO") ? i2 | 1 : str.equals("android.media.intent.category.LIVE_VIDEO") ? i2 | 2 : i2 | TLObject.FLAG_23;
+                i++;
+            }
+            z = oz6Var.b();
+            i = i2;
+        } else {
+            z = false;
+        }
+        if (this.E == i && this.F == z) {
+            return;
+        }
+        this.E = i;
+        this.F = z;
+        B();
+    }
+
+    public final boolean n(MediaRouter.RouteInfo routeInfo) {
+        String format;
+        String str;
+        if (s(routeInfo) != null || o(routeInfo) >= 0) {
+            return false;
+        }
+        MediaRouter.RouteInfo r = r();
+        Context context = this.a;
+        if (r == routeInfo) {
+            format = "DEFAULT_ROUTE";
+        } else {
+            Locale locale = Locale.US;
+            CharSequence name = routeInfo.getName(context);
+            format = String.format(locale, "ROUTE_%08x", Integer.valueOf((name != null ? name.toString() : "").hashCode()));
+        }
+        if (p(format) >= 0) {
+            int i = 2;
+            while (true) {
+                Locale locale2 = Locale.US;
+                str = format + "_" + i;
+                if (p(str) < 0) {
+                    break;
+                }
+                i++;
+            }
+            format = str;
+        }
+        vl8 vl8Var = new vl8(routeInfo, format);
+        CharSequence name2 = routeInfo.getName(context);
+        lz6 lz6Var = new lz6(format, name2 != null ? name2.toString() : "");
+        u(vl8Var, lz6Var);
+        vl8Var.c = lz6Var.b();
+        this.H.add(vl8Var);
+        return true;
+    }
+
+    public final int o(MediaRouter.RouteInfo routeInfo) {
+        ArrayList arrayList = this.H;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            if (((vl8) arrayList.get(i)).a == routeInfo) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public final int p(String str) {
+        ArrayList arrayList = this.H;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            if (((vl8) arrayList.get(i)).b.equals(str)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public final int q(r07 r07Var) {
+        ArrayList arrayList = this.I;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            if (((wl8) arrayList.get(i)).a == r07Var) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public MediaRouter.RouteInfo r() {
+        return this.s.getDefaultRoute();
+    }
+
+    public boolean t(vl8 vl8Var) {
+        return vl8Var.a.isConnecting();
+    }
+
+    public void u(vl8 vl8Var, lz6 lz6Var) {
+        MediaRouter.RouteInfo routeInfo = vl8Var.a;
+        int supportedTypes = routeInfo.getSupportedTypes();
+        if ((supportedTypes & 1) != 0) {
+            lz6Var.a(J);
+        }
+        if ((supportedTypes & 2) != 0) {
+            lz6Var.a(K);
+        }
+        int playbackType = routeInfo.getPlaybackType();
+        Bundle bundle = lz6Var.a;
+        Bundle bundle2 = lz6Var.a;
+        bundle.putInt("playbackType", playbackType);
+        bundle2.putInt("playbackStream", routeInfo.getPlaybackStream());
+        bundle2.putInt("volume", routeInfo.getVolume());
+        bundle2.putInt("volumeMax", routeInfo.getVolumeMax());
+        bundle2.putInt("volumeHandling", routeInfo.getVolumeHandling());
+        bundle2.putBoolean("isSystemRoute", (supportedTypes & TLObject.FLAG_23) == 0);
+        if (!routeInfo.isEnabled()) {
+            bundle2.putBoolean("enabled", false);
+        }
+        if (t(vl8Var)) {
+            bundle2.putInt("connectionState", 1);
+        }
+        Display presentationDisplay = routeInfo.getPresentationDisplay();
+        if (presentationDisplay != null) {
+            bundle2.putInt("presentationDisplayId", presentationDisplay.getDisplayId());
+        }
+        CharSequence description = routeInfo.getDescription();
+        if (description != null) {
+            bundle2.putString("status", description.toString());
+        }
+    }
+
+    public final void v(r07 r07Var) {
+        j07 c = r07Var.c();
+        MediaRouter mediaRouter = this.s;
+        if (c == this) {
+            int o = o(mediaRouter.getSelectedRoute(8388611));
+            if (o < 0 || !((vl8) this.H.get(o)).b.equals(r07Var.b)) {
+                return;
+            }
+            r07Var.l();
+            return;
+        }
+        MediaRouter.UserRouteInfo createUserRoute = mediaRouter.createUserRoute(this.y);
+        wl8 wl8Var = new wl8(r07Var, createUserRoute);
+        createUserRoute.setTag(wl8Var);
+        createUserRoute.setVolumeCallback(this.x);
+        C(wl8Var);
+        this.I.add(wl8Var);
+        mediaRouter.addUserRoute(createUserRoute);
+    }
+
+    public final void w(r07 r07Var) {
+        int q;
+        if (r07Var.c() == this || (q = q(r07Var)) < 0) {
+            return;
+        }
+        MediaRouter.UserRouteInfo userRouteInfo = ((wl8) this.I.remove(q)).b;
+        userRouteInfo.setTag(null);
+        userRouteInfo.setVolumeCallback(null);
+        try {
+            this.s.removeUserRoute(userRouteInfo);
+        } catch (IllegalArgumentException e) {
+            Log.w("AxSysMediaRouteProvider", "Failed to remove user route", e);
+        }
+    }
+
+    public final void x(r07 r07Var) {
+        if (r07Var.g()) {
+            if (r07Var.c() != this) {
+                int q = q(r07Var);
+                if (q >= 0) {
+                    z(((wl8) this.I.get(q)).b);
+                    return;
+                }
+                return;
+            }
+            int p = p(r07Var.b);
+            if (p >= 0) {
+                z(((vl8) this.H.get(p)).a);
+            }
+        }
+    }
+
+    public final void y() {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = this.H;
+        int size = arrayList2.size();
+        for (int i = 0; i < size; i++) {
+            mz6 mz6Var = ((vl8) arrayList2.get(i)).c;
+            if (mz6Var == null) {
+                zf6.i("route must not be null");
+                return;
+            } else {
+                if (arrayList.contains(mz6Var)) {
+                    zf6.i("route descriptor already added");
+                    return;
+                }
+                arrayList.add(mz6Var);
+            }
+        }
+        g(new hr4(arrayList, false));
+    }
+
+    public void z(MediaRouter.RouteInfo routeInfo) {
+        this.s.selectRoute(8388611, routeInfo);
     }
 }

@@ -1,34 +1,39 @@
 // default package
 
-import android.net.Uri;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.os.SystemClock;
+import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class uk5 {
-    public final String a;
-    public Uri c;
-    public Uri d;
-    public boolean j;
-    public Boolean o;
-    public String p;
-    public String q;
-    public String t;
-    public final HashMap b = new HashMap();
-    public long e = -9223372036854775807L;
-    public long f = -9223372036854775807L;
-    public long g = -9223372036854775807L;
-    public long h = -9223372036854775807L;
-    public ArrayList i = new ArrayList();
-    public long k = -9223372036854775807L;
-    public long l = -9223372036854775807L;
-    public ArrayList m = new ArrayList();
-    public ArrayList n = new ArrayList();
-    public long r = -9223372036854775807L;
-    public long s = -9223372036854775807L;
+public final class uk5 extends uh0 {
+    public int h;
 
-    public uk5(String str) {
-        this.a = str;
+    @Override // f94
+    public final void b(long j, long j2, long j3, List list, rq6[] rq6VarArr) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (a(this.h, elapsedRealtime)) {
+            for (int i = this.b - 1; i >= 0; i--) {
+                if (!a(i, elapsedRealtime)) {
+                    this.h = i;
+                    return;
+                }
+            }
+            xob.b();
+        }
+    }
+
+    @Override // f94
+    public final int d() {
+        return this.h;
+    }
+
+    @Override // f94
+    public final int o() {
+        return 0;
+    }
+
+    @Override // f94
+    public final Object r() {
+        return null;
     }
 }

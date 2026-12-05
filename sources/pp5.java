@@ -1,7 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.os.Build;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public interface pp5 {
-    boolean a(int i, int i2, int i3, int i4, int i5);
+public abstract class pp5 {
+    public static final dt5 a;
+
+    static {
+        Integer valueOf = Integer.valueOf(rt7.a4);
+        a = Build.VERSION.SDK_INT < 32 ? dt5.p(4, 12, valueOf, 6396, 4) : dt5.s(12, valueOf, 6396, 4, 3145980, 82172, 737532, 9126140, 33904892, 202070268, 744444, 67108860, 743676, 3152124, 88316, 81980, 205215996, 3890172);
+    }
 }

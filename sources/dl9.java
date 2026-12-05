@@ -1,46 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class dl9 extends View implements ptb {
-    public final stb a;
-    public final Paint b;
-    public kl0 c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public class dl9 implements Parcelable {
+    public static final Parcelable.Creator<dl9> CREATOR = new u17(18);
+    public fp5 a;
 
-    public dl9(Context context, stb stbVar) {
-        super(context);
-        this.b = new Paint();
-        this.a = stbVar;
-        updateColors();
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // ptb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(wtb.wl));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        synchronized (this) {
+            fp5 fp5Var = this.a;
+            if (fp5Var == null) {
+                fp5Var = new cl9(this);
+                this.a = fp5Var;
+            }
+            parcel.writeStrongBinder(fp5Var.asBinder());
+        }
     }
 
-    public kl0 getRow() {
-        return this.c;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, pl.M(6.0f), getMeasuredWidth(), pl.M(6.0f) + 1, this.b);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), pl.M(6.0f) + 1);
-    }
-
-    @Override // ptb
-    public final void updateColors() {
-        this.b.setColor(wtb.v0(wtb.wl, this.a));
+    public void a(int i, Bundle bundle) {
     }
 }

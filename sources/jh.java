@@ -27,9 +27,9 @@ import org.webrtc.MediaStreamTrack;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.RtpSender;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jh implements nd, nf9, bc9, Continuation, jw2, NativeLifecycleLock.NativePointerCallable, bdc {
+public final /* synthetic */ class jh implements nd, sg9, id9, Continuation, iw2, NativeLifecycleLock.NativePointerCallable, qec {
     public final /* synthetic */ byte a;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ Object c;
@@ -42,20 +42,20 @@ public final /* synthetic */ class jh implements nd, nf9, bc9, Continuation, jw2
         this.c = eVar;
     }
 
-    @Override // nf9
+    @Override // sg9
     public final Object a() {
         Object lambda$onCarHardwareResult$0;
         lambda$onCarHardwareResult$0 = ((CarResultStub) this.c).lambda$onCarHardwareResult$0(this.b, (g41) this.d);
         return lambda$onCarHardwareResult$0;
     }
 
-    @Override // jw2
+    @Override // iw2
     public final void b(TLRPC.User user) {
         LaunchActivity launchActivity = (LaunchActivity) this.c;
         int[] iArr = (int[]) this.d;
         String str = LaunchActivity.C1;
-        TLRPC.UserFull Y1 = ah7.s1(launchActivity.P).Y1(user.id);
-        brc.m(user, this.b, Y1 != null && Y1.video_calls_available, launchActivity, Y1, k5.a(iArr[0]));
+        TLRPC.UserFull Y1 = kh7.s1(launchActivity.P).Y1(user.id);
+        psc.m(user, this.b, Y1 != null && Y1.video_calls_available, launchActivity, Y1, k5.a(iArr[0]));
     }
 
     @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
@@ -65,42 +65,32 @@ public final /* synthetic */ class jh implements nd, nf9, bc9, Continuation, jw2
         return lambda$setTrack$1;
     }
 
-    @Override // bc9
-    public final boolean f0(View view) {
+    @Override // id9
+    public final boolean e0(View view) {
         return false;
     }
 
-    @Override // bdc
-    public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        q0b q0bVar = (q0b) this.c;
-        TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) this.d;
-        TL_account.getTmpPassword gettmppassword = new TL_account.getTmpPassword();
-        gettmppassword.password = tL_inputCheckPasswordSRP;
-        gettmppassword.period = 600;
-        ConnectionsManager.getInstance(q0bVar.a).sendRequest(gettmppassword, new kya(q0bVar, twoStepVerificationActivity, this.b, (byte) 0));
-    }
-
-    @Override // bc9
-    public final void h(final float f, final float f2, final int i, final View view) {
+    @Override // id9
+    public final void f(final float f, final float f2, final int i, final View view) {
         int i2;
         final ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.c;
-        stb stbVar = (stb) this.d;
+        hvb hvbVar = (hvb) this.d;
         ArrayList arrayList = ChatAttachAlertPhotoLayout.M1;
         HashMap hashMap = ChatAttachAlertPhotoLayout.L1;
-        x22 x22Var = chatAttachAlertPhotoLayout.d;
+        w22 w22Var = chatAttachAlertPhotoLayout.d;
         if (chatAttachAlertPhotoLayout.H0) {
-            boolean z = x22Var.W0;
-            e eVar = x22Var.k1;
+            boolean z = w22Var.W0;
+            e eVar = w22Var.k1;
             if (z) {
                 return;
             }
             e Q = eVar == null ? LaunchActivity.Q() : eVar;
-            if (Q == null || (view instanceof ew4)) {
+            if (Q == null || (view instanceof mw4)) {
                 return;
             }
-            i72 i72Var = chatAttachAlertPhotoLayout.S;
+            h72 h72Var = chatAttachAlertPhotoLayout.S;
             try {
-                if (i72Var.d && chatAttachAlertPhotoLayout.f1 == chatAttachAlertPhotoLayout.g1 && i == 0 && chatAttachAlertPhotoLayout.a1) {
+                if (h72Var.d && chatAttachAlertPhotoLayout.f1 == chatAttachAlertPhotoLayout.g1 && i == 0 && chatAttachAlertPhotoLayout.a1) {
                     Q.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 18);
                     return;
                 }
@@ -113,7 +103,7 @@ public final /* synthetic */ class jh implements nd, nf9, bc9, Continuation, jw2
                         return;
                     }
                 }
-                boolean z2 = i72Var.f;
+                boolean z2 = h72Var.f;
                 if (z2 && i == chatAttachAlertPhotoLayout.Y0) {
                     chatAttachAlertPhotoLayout.B0();
                     return;
@@ -127,14 +117,14 @@ public final /* synthetic */ class jh implements nd, nf9, bc9, Continuation, jw2
                 if (chatAttachAlertPhotoLayout.f1 == chatAttachAlertPhotoLayout.g1 && z3) {
                     i3--;
                 }
-                cw1 cw1Var = null;
+                bw1 bw1Var = null;
                 if (chatAttachAlertPhotoLayout.v1) {
                     if (i3 == 0) {
                         if (!(view instanceof oc0)) {
                             return;
                         }
                         chatAttachAlertPhotoLayout.K0((oc0) view, null, 0L);
-                        x22Var.dismiss();
+                        w22Var.dismiss();
                     }
                     i3--;
                 }
@@ -142,102 +132,112 @@ public final /* synthetic */ class jh implements nd, nf9, bc9, Continuation, jw2
                 if (i3 < 0 || i3 >= allPhotosArray.size()) {
                     return;
                 }
-                if (allPhotosArray.get(i3) instanceof ms6) {
-                    final ms6 ms6Var = (ms6) allPhotosArray.get(i3);
-                    if (!ms6Var.h()) {
-                        chatAttachAlertPhotoLayout.y1 = ms6Var;
+                if (allPhotosArray.get(i3) instanceof ws6) {
+                    final ws6 ws6Var = (ws6) allPhotosArray.get(i3);
+                    if (!ws6Var.h()) {
+                        chatAttachAlertPhotoLayout.y1 = ws6Var;
                         final int i4 = i3;
-                        ms6Var.j(new Runnable() { // from class: l62
+                        ws6Var.j(new Runnable() { // from class: k62
                             @Override // java.lang.Runnable
                             public final void run() {
                                 boolean z4 = ChatAttachAlertPhotoLayout.J1;
                                 ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout2 = ChatAttachAlertPhotoLayout.this;
-                                x22 x22Var2 = chatAttachAlertPhotoLayout2.d;
-                                ms6 ms6Var2 = chatAttachAlertPhotoLayout2.y1;
-                                ms6 ms6Var3 = ms6Var;
-                                if (ms6Var2 == ms6Var3) {
+                                w22 w22Var2 = chatAttachAlertPhotoLayout2.d;
+                                ws6 ws6Var2 = chatAttachAlertPhotoLayout2.y1;
+                                ws6 ws6Var3 = ws6Var;
+                                if (ws6Var2 == ws6Var3) {
                                     chatAttachAlertPhotoLayout2.y1 = null;
-                                    if (x22Var2.W0 || !x22Var2.isShowing() || x22Var2.H1 != chatAttachAlertPhotoLayout2 || PhotoViewer.r0().V0()) {
+                                    if (w22Var2.W0 || !w22Var2.isShowing() || w22Var2.H1 != chatAttachAlertPhotoLayout2 || PhotoViewer.r0().V0()) {
                                         return;
                                     }
                                     List<Object> allPhotosArray2 = chatAttachAlertPhotoLayout2.getAllPhotosArray();
                                     int size = allPhotosArray2.size();
                                     int i5 = i4;
-                                    if (i5 >= size || allPhotosArray2.get(i5) != ms6Var3) {
+                                    if (i5 >= size || allPhotosArray2.get(i5) != ws6Var3) {
                                         return;
                                     }
-                                    chatAttachAlertPhotoLayout2.x1.h(f, f2, i, view);
+                                    chatAttachAlertPhotoLayout2.x1.f(f, f2, i, view);
                                 }
                             }
                         }, true);
                         return;
                     }
                 }
-                r22 r22Var = x22Var.d3;
-                if (r22Var != null && r22Var.z0() && (allPhotosArray.get(i3) instanceof ms6)) {
-                    ms6 ms6Var2 = (ms6) allPhotosArray.get(i3);
+                q22 q22Var = w22Var.d3;
+                if (q22Var != null && q22Var.z0() && (allPhotosArray.get(i3) instanceof ws6)) {
+                    ws6 ws6Var2 = (ws6) allPhotosArray.get(i3);
                     hashMap.clear();
-                    if (ms6Var2 != null) {
-                        chatAttachAlertPhotoLayout.e0(ms6Var2, -1);
+                    if (ws6Var2 != null) {
+                        chatAttachAlertPhotoLayout.e0(ws6Var2, -1);
                     }
-                    x22Var.B();
-                    x22Var.d3.t0(7, true, true, 0, 0, 0L, x22Var.w0(), false, 0L);
+                    w22Var.C();
+                    w22Var.d3.u0(7, true, true, 0, 0, 0L, w22Var.w0(), false, 0L);
                     hashMap.clear();
                     ChatAttachAlertPhotoLayout.K1.clear();
                     arrayList.clear();
                     hashMap.clear();
                     return;
                 }
-                PhotoViewer.r0().T1(null, Q, stbVar);
-                PhotoViewer.r0().U1(x22Var);
+                PhotoViewer.r0().T1(null, Q, hvbVar);
+                PhotoViewer.r0().U1(w22Var);
                 PhotoViewer r0 = PhotoViewer.r0();
-                int i5 = x22Var.W2;
-                boolean z4 = x22Var.X2;
+                int i5 = w22Var.W2;
+                boolean z4 = w22Var.X2;
                 r0.h = i5;
                 r0.n = z4;
-                if (x22Var.G0 && x22Var.H0) {
+                if (w22Var.G0 && w22Var.H0) {
                     i2 = 11;
-                    if (eVar instanceof cw1) {
-                        cw1Var = (cw1) eVar;
+                    if (eVar instanceof bw1) {
+                        bw1Var = (bw1) eVar;
                     }
-                } else if (x22Var.Z1 != 0) {
+                } else if (w22Var.Z1 != 0) {
                     i2 = 1;
                 } else {
-                    if (eVar instanceof cw1) {
-                        cw1Var = (cw1) eVar;
-                    } else if (!x22Var.X0) {
+                    if (eVar instanceof bw1) {
+                        bw1Var = (bw1) eVar;
+                    } else if (!w22Var.X0) {
                         i2 = 4;
                     }
                     i2 = 0;
                 }
-                if (!x22Var.d3.x()) {
+                if (!w22Var.d3.x()) {
                     pl.v1(Q.getFragmentView().findFocus());
-                    x22Var.j(x22Var.b.findFocus());
+                    w22Var.j(w22Var.b.findFocus());
                 }
                 if (hashMap.size() > 0 && arrayList.size() > 0) {
                     Object obj = hashMap.get(arrayList.get(0));
-                    if (obj instanceof ms6) {
-                        ((ms6) obj).a = x22Var.j0().getText();
+                    if (obj instanceof ws6) {
+                        ((ws6) obj).a = w22Var.j0().getText();
                     }
-                    if (obj instanceof qs6) {
-                        ((qs6) obj).I = x22Var.j0().getText();
+                    if (obj instanceof at6) {
+                        ((at6) obj).I = w22Var.j0().getText();
                     }
                 }
-                if (x22Var.R0 != null) {
-                    x22Var.R0.e = allPhotosArray.get(i3) instanceof ms6 ? ((ms6) allPhotosArray.get(i3)).b : false;
+                if (w22Var.R0 != null) {
+                    w22Var.R0.e = allPhotosArray.get(i3) instanceof ws6 ? ((ws6) allPhotosArray.get(i3)).b : false;
                 }
-                boolean z5 = (allPhotosArray.get(i3) instanceof ms6) && ((ms6) allPhotosArray.get(i3)).M;
+                boolean z5 = (allPhotosArray.get(i3) instanceof ws6) && ((ws6) allPhotosArray.get(i3)).M;
                 Object obj2 = allPhotosArray.get(i3);
-                if ((obj2 instanceof ms6) && chatAttachAlertPhotoLayout.m0((ms6) obj2)) {
+                if ((obj2 instanceof ws6) && chatAttachAlertPhotoLayout.m0((ws6) obj2)) {
                     return;
                 }
                 if (z5) {
                     chatAttachAlertPhotoLayout.I0(i3, false);
                 }
-                pl.f3(new m62(chatAttachAlertPhotoLayout, i2, Q, allPhotosArray, i3, cw1Var), z5 ? 250L : 0L);
+                pl.f3(new l62(chatAttachAlertPhotoLayout, i2, Q, allPhotosArray, i3, bw1Var), z5 ? 250L : 0L);
             } catch (Exception unused) {
             }
         }
+    }
+
+    @Override // qec
+    public final void j(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+        d2b d2bVar = (d2b) this.c;
+        TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) this.d;
+        TL_account.getTmpPassword gettmppassword = new TL_account.getTmpPassword();
+        gettmppassword.password = tL_inputCheckPasswordSRP;
+        gettmppassword.period = 600;
+        ConnectionsManager.getInstance(d2bVar.a).sendRequest(gettmppassword, new xza(d2bVar, twoStepVerificationActivity, this.b, (byte) 0));
     }
 
     @Override // nd
@@ -249,11 +249,11 @@ public final /* synthetic */ class jh implements nd, nf9, bc9, Continuation, jw2
                 TLRPC.User user = (TLRPC.User) this.d;
                 boolean z = this.b;
                 TLRPC.UserFull Y1 = eVar.getMessagesController().Y1(user.id);
-                brc.m(user, z, Y1 != null && Y1.video_calls_available, eVar.getParentActivity(), Y1, eVar.getAccountInstance());
+                psc.m(user, z, Y1 != null && Y1.video_calls_available, eVar.getParentActivity(), Y1, eVar.getAccountInstance());
                 break;
             case 1:
                 t51 t51Var = (t51) this.c;
-                (!this.b ? t51Var.k : t51Var.j).remove(Long.valueOf(((cec) this.d).y));
+                (!this.b ? t51Var.k : t51Var.j).remove(Long.valueOf(((rfc) this.d).y));
                 t51Var.e.run();
                 break;
             case 2:
@@ -281,38 +281,38 @@ public final /* synthetic */ class jh implements nd, nf9, bc9, Continuation, jw2
             case 7:
             case 9:
             default:
-                b68 b68Var = (b68) this.c;
+                k78 k78Var = (k78) this.c;
                 TLRPC.TL_secureRequiredType tL_secureRequiredType = (TLRPC.TL_secureRequiredType) this.d;
                 boolean z4 = this.b;
-                b68Var.B1();
-                b68Var.c1(tL_secureRequiredType, null, null, true, new r48(b68Var, (byte) 4), new u48(b68Var, (byte) 6), z4);
+                k78Var.B1();
+                k78Var.c1(tL_secureRequiredType, null, null, true, new b68(k78Var, (byte) 4), new e68(k78Var, (byte) 6), z4);
                 break;
             case 4:
-                ((of1) this.c).a.o0((TLRPC.TL_username) this.d, this.b, true);
+                ((nf1) this.c).a.o0((TLRPC.TL_username) this.d, this.b, true);
                 break;
             case 6:
-                hb2 hb2Var = (hb2) this.c;
+                gb2 gb2Var = (gb2) this.c;
                 TLRPC.TL_username tL_username = (TLRPC.TL_username) this.d;
                 boolean z5 = this.b;
-                jb2 jb2Var = hb2Var.a;
-                jb2Var.G1(tL_username, z5, true);
-                jb2Var.i3.b0();
+                ib2 ib2Var = gb2Var.a;
+                ib2Var.F1(tL_username, z5, true);
+                ib2Var.i3.b0();
                 break;
             case 8:
-                hi4 hi4Var = (hi4) this.c;
-                xh4 xh4Var = (xh4) this.d;
+                ri4 ri4Var = (ri4) this.c;
+                ii4 ii4Var = (ii4) this.d;
                 boolean z6 = this.b;
-                short s = xh4Var.j;
+                short s = ii4Var.j;
                 if (s > 0) {
-                    hi4Var.E &= ~s;
+                    ri4Var.E &= ~s;
                 } else {
-                    (z6 ? hi4Var.G : hi4Var.H).remove(Long.valueOf(xh4Var.h));
+                    (z6 ? ri4Var.G : ri4Var.H).remove(Long.valueOf(ii4Var.h));
                 }
-                hi4Var.m0();
-                hi4Var.C0();
-                hi4Var.l0(true);
+                ri4Var.m0();
+                ri4Var.C0();
+                ri4Var.l0(true);
                 if (z6) {
-                    hi4Var.t0(1, false);
+                    ri4Var.t0(1, false);
                     break;
                 }
                 break;
@@ -338,9 +338,9 @@ public final /* synthetic */ class jh implements nd, nf9, bc9, Continuation, jw2
                     break;
                 } catch (Exception unused) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar2.getParentActivity());
-                    alertDialog$Builder.a.S = qf6.M0(2131745782, null);
-                    alertDialog$Builder.a.U = qf6.M0(2131747917, "NoMailInstalled");
-                    alertDialog$Builder.j(qf6.M0(2131747545, "OK"), null);
+                    alertDialog$Builder.a.S = ag6.M0(2131745742, null);
+                    alertDialog$Builder.a.U = ag6.M0(2131747877, "NoMailInstalled");
+                    alertDialog$Builder.j(ag6.M0(2131747505, "OK"), null);
                     eVar2.showDialog(alertDialog$Builder.a);
                     return;
                 }
@@ -349,7 +349,7 @@ public final /* synthetic */ class jh implements nd, nf9, bc9, Continuation, jw2
 
     @Override // com.google.android.gms.tasks.Continuation
     public final Object then(Task task) {
-        return (n2f.a() && ((Integer) task.getResult()).intValue() == 402) ? o17.r((Context) this.c, (Intent) this.d, this.b).continueWith(new qc((byte) 1), new yt3((byte) 21)) : task;
+        return (i4f.a() && ((Integer) task.getResult()).intValue() == 402) ? y17.s((Context) this.c, (Intent) this.d, this.b).continueWith(new qc((byte) 1), new zt3((byte) 21)) : task;
     }
 
     public /* synthetic */ jh(Object obj, boolean z, Object obj2, byte b) {
@@ -366,7 +366,7 @@ public final /* synthetic */ class jh implements nd, nf9, bc9, Continuation, jw2
         this.b = z;
     }
 
-    @Override // bc9
-    public final void J(View view, float f, float f2) {
+    @Override // id9
+    public final void H(View view, float f, float f2) {
     }
 }

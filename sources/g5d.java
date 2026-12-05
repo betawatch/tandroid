@@ -1,18 +1,16 @@
 // default package
 
-import java.net.Socket;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class g5d {
-    public final int a;
-    public final Socket b;
-    public long c = 4194304;
-    public long d = 4194304;
-    public boolean e;
+public final class g5d extends j5d {
+    public final /* synthetic */ ju d;
 
-    public g5d(int i, Socket socket) {
-        this.a = i;
-        this.b = socket;
+    public g5d(ju juVar) {
+        this.d = juVar;
+    }
+
+    public final void a() {
+        invalidateSelf();
+        this.d.P.setContentDescription(ag6.M0(2131750539, null));
     }
 }

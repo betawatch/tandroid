@@ -1,35 +1,60 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class n4d extends TLObject {
-    public final ArrayList a = new ArrayList();
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class n4d implements s5a {
+    public final xu9 a;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final long e;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        for (int i = 0; i < readInt32; i++) {
-            o4d o4dVar = new o4d();
-            o4dVar.readParams(inputSerializedData, z);
-            if (TextUtils.isEmpty(o4dVar.b)) {
-                return;
-            }
-            this.a.add(o4dVar);
-        }
+    public n4d(xu9 xu9Var, int i, long j, long j2) {
+        this.a = xu9Var;
+        this.b = i;
+        this.c = j;
+        long j3 = (j2 - j) / xu9Var.c;
+        this.d = j3;
+        this.e = i(j3);
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        ArrayList arrayList = this.a;
-        outputSerializedData.writeInt32(arrayList.size());
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((o4d) arrayList.get(i)).serializeToStream(outputSerializedData);
+    @Override // s5a
+    public final boolean c() {
+        return true;
+    }
+
+    @Override // s5a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // s5a
+    public final r5a e(long j) {
+        xu9 xu9Var = this.a;
+        long j2 = this.d - 1;
+        long j3 = wjc.j((xu9Var.b * j) / (this.b * 1000000), 0L, j2);
+        int i = xu9Var.c;
+        long j4 = this.c;
+        long i2 = i(j3);
+        u5a u5aVar = new u5a(i2, (i * j3) + j4);
+        if (i2 >= j || j3 == j2) {
+            return new r5a(u5aVar, u5aVar);
         }
+        long j5 = j3 + 1;
+        return new r5a(u5aVar, new u5a(i(j5), (i * j5) + j4));
+    }
+
+    @Override // s5a
+    public final long h() {
+        return this.e;
+    }
+
+    public final long i(long j) {
+        long j2 = j * this.b;
+        long j3 = this.a.b;
+        String str = wjc.a;
+        return wjc.b0(j2, 1000000L, j3, RoundingMode.DOWN);
     }
 }

@@ -1,32 +1,93 @@
 // default package
 
 import java.lang.reflect.Method;
+import java.util.HashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class ck2 {
-    public final byte a;
-    public final Method b;
+    public static final ck2 c = new ck2();
+    public final HashMap a = new HashMap();
+    public final HashMap b = new HashMap();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ck2(int i, Method method) {
-        this.a = i;
-        this.b = method;
-        method.setAccessible(true);
+    public static void b(HashMap hashMap, bk2 bk2Var, f76 f76Var, Class cls) {
+        f76 f76Var2 = (f76) hashMap.get(bk2Var);
+        if (f76Var2 == null) {
+            hashMap.put(bk2Var, f76Var);
+            return;
+        }
+        if (f76Var == f76Var2) {
+            return;
+        }
+        throw new IllegalArgumentException("Method " + bk2Var.b.getName() + " in " + cls.getName() + " already declared with different @OnLifecycleEvent value: previous value " + f76Var2 + ", new value " + f76Var);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final ak2 a(Class cls, Method[] methodArr) {
+        int i;
+        Class superclass = cls.getSuperclass();
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = this.a;
+        if (superclass != null) {
+            ak2 ak2Var = (ak2) hashMap2.get(superclass);
+            if (ak2Var == null) {
+                ak2Var = a(superclass, null);
+            }
+            hashMap.putAll(ak2Var.b);
         }
-        if (!(obj instanceof ck2)) {
-            return false;
+        for (Class<?> cls2 : cls.getInterfaces()) {
+            ak2 ak2Var2 = (ak2) hashMap2.get(cls2);
+            if (ak2Var2 == null) {
+                ak2Var2 = a(cls2, null);
+            }
+            for (Map.Entry entry : ak2Var2.b.entrySet()) {
+                b(hashMap, (bk2) entry.getKey(), (f76) entry.getValue(), cls);
+            }
         }
-        ck2 ck2Var = (ck2) obj;
-        return this.a == ck2Var.a && this.b.getName().equals(ck2Var.b.getName());
-    }
-
-    public final int hashCode() {
-        return this.b.getName().hashCode() + (this.a * 31);
+        if (methodArr == null) {
+            try {
+                methodArr = cls.getDeclaredMethods();
+            } catch (NoClassDefFoundError e) {
+                throw new IllegalArgumentException("The observer class has some methods that use newer APIs which are not available in the current OS version. Lifecycles cannot access even other methods so you should make sure that your observer classes only access framework classes that are available in your min API level OR use lifecycle:compiler annotation processor.", e);
+            }
+        }
+        boolean z = false;
+        for (Method method : methodArr) {
+            ly7 ly7Var = (ly7) method.getAnnotation(ly7.class);
+            if (ly7Var != null) {
+                Class<?>[] parameterTypes = method.getParameterTypes();
+                if (parameterTypes.length <= 0) {
+                    i = 0;
+                } else {
+                    if (!p76.class.isAssignableFrom(parameterTypes[0])) {
+                        zf6.i("invalid parameter type. Must be one and instanceof LifecycleOwner");
+                        return null;
+                    }
+                    i = 1;
+                }
+                f76 value = ly7Var.value();
+                if (parameterTypes.length > 1) {
+                    if (!f76.class.isAssignableFrom(parameterTypes[1])) {
+                        zf6.i("invalid parameter type. second arg must be an event");
+                        return null;
+                    }
+                    if (value != f76.ON_ANY) {
+                        zf6.i("Second arg is supported only for ON_ANY value");
+                        return null;
+                    }
+                    i = 2;
+                }
+                if (parameterTypes.length > 2) {
+                    zf6.i("cannot have more than 2 params");
+                    return null;
+                }
+                b(hashMap, new bk2(i, method), value, cls);
+                z = true;
+            }
+        }
+        ak2 ak2Var3 = new ak2(hashMap);
+        hashMap2.put(cls, ak2Var3);
+        this.b.put(cls, Boolean.valueOf(z));
+        return ak2Var3;
     }
 }

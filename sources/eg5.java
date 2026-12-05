@@ -1,40 +1,28 @@
 // default package
 
-import android.content.Context;
+import android.view.ViewTreeObserver;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class eg5 extends ot4 {
-    public final /* synthetic */ ng5 r;
+public final class eg5 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final /* synthetic */ FrameLayout a;
+    public final /* synthetic */ gg5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public eg5(ng5 ng5Var, Context context, int i) {
-        super(context, i);
-        this.r = ng5Var;
+    public eg5(gg5 gg5Var, FrameLayout frameLayout) {
+        this.b = gg5Var;
+        this.a = frameLayout;
     }
 
-    @Override // ot4
-    public final void a(vg5 vg5Var) {
-        super.a(vg5Var);
-        this.r.v0();
-    }
-
-    @Override // ot4
-    public final void b() {
-        super.b();
-        this.r.v0();
-    }
-
-    @Override // ot4
-    public final void c(vg5 vg5Var) {
-        ng5 ng5Var = this.r;
-        if (vg5Var == ng5Var.Y) {
-            ng5Var.Y = null;
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    public final void onGlobalLayout() {
+        this.a.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+        gg5 gg5Var = this.b;
+        qi1 qi1Var = gg5Var.A0;
+        if (qi1Var == null) {
+            qi1Var = (qi1) gg5Var.C0(gg5Var.a0);
+            gg5Var.A0 = qi1Var;
         }
-        if (vg5Var == ng5Var.Z) {
-            ng5Var.Z = null;
-        }
-        super.c(vg5Var);
-        ng5Var.v0();
+        qi1Var.f.setOnClickListener(new ve5(this, (byte) 4));
     }
 }

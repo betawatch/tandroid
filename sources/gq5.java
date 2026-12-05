@@ -1,34 +1,40 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class gq5 {
-    public static final gq5 b;
-    public final float a;
+public final class gq5 extends jn6 {
+    public final /* synthetic */ byte g;
+    public final String h;
+    public final String i;
 
-    static {
-        qn4 qn4Var = new qn4();
-        qn4Var.a = 0.5f;
-        b = new gq5(qn4Var);
+    public /* synthetic */ gq5(String str, String str2, byte b) {
+        this.g = b;
+        this.h = str;
+        this.i = str2;
     }
 
-    public gq5(qn4 qn4Var) {
-        this.a = qn4Var.a;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // jn6
+    public final void a(qyd qydVar) {
+        switch (this.g) {
+            case 0:
+                qydVar.i(this);
+                break;
+            default:
+                qydVar.s(this);
+                break;
         }
-        if (obj instanceof gq5) {
-            return gq5.class.equals(gq5.class) && Float.compare(this.a, ((gq5) obj).a) == 0 && p1f.a(null, null);
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{gq5.class, Float.valueOf(this.a), null});
+    @Override // jn6
+    public final String f() {
+        byte b = this.g;
+        String str = this.i;
+        String str2 = this.h;
+        switch (b) {
+            case 0:
+                return "destination=" + str2 + ", title=" + str;
+            default:
+                return "destination=" + str2 + ", title=" + str;
+        }
     }
 }

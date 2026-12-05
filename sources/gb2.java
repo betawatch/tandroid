@@ -1,91 +1,42 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
+import android.widget.ScrollView;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class gb2 extends l06 {
-    public final /* synthetic */ Context x;
-    public final /* synthetic */ kb2 y;
+public final class gb2 implements hd9 {
+    public final /* synthetic */ ib2 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gb2(kb2 kb2Var, Context context, TLRPC.Chat chat, Context context2) {
-        super(context, chat);
-        this.y = kb2Var;
-        this.x = context2;
+    public gb2(ib2 ib2Var) {
+        this.a = ib2Var;
     }
 
-    @Override // l06
-    public final boolean a(final boolean z, j06 j06Var) {
-        TLRPC.ChatFull chatFull;
-        int i;
-        stb stbVar;
-        kb2 kb2Var = this.y;
-        final byte b = 1;
-        if (!kb2Var.W || (chatFull = kb2Var.Z) == null || (i = chatFull.invitesCount) == 0) {
-            return true;
+    @Override // hd9
+    public final void c(int i, View view) {
+        TLRPC.TL_username tL_username;
+        ib2 ib2Var = this.a;
+        jb2 jb2Var = ib2Var.i3;
+        if (!(view instanceof sf1) || (tL_username = ((sf1) view).w) == null) {
+            return;
         }
-        String str = kb2Var.b0 ? z ? "ApproveNewMembersEnableForLinksChannel" : "ApproveNewMembersDisableForLinksChannel" : z ? "ApproveNewMembersEnableForLinks" : "ApproveNewMembersDisableForLinks";
-        Context context = this.x;
-        stbVar = ((e) kb2Var).resourceProvider;
-        final byte b2 = 0;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar, context);
-        String M0 = qf6.M0(2131754189, null);
+        if (tL_username.editable) {
+            if (jb2Var.fragmentView instanceof ScrollView) {
+                jb2Var.a.smoothScrollTo(0, jb2Var.E.getTop() - pl.M(128.0f));
+            }
+            jb2Var.b.requestFocus();
+            pl.G3(jb2Var.b);
+            return;
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, jb2Var.getResourceProvider(), ib2Var.getContext());
+        String M0 = ag6.M0(tL_username.active ? 2131743260 : 2131743267, null);
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = M0;
-        qdVar.U = pl.U2(qf6.G(i, str, new Object[0]));
-        alertDialog$Builder.j(qf6.M0(2131754191, null), new nd(this) { // from class: fb2
-            public final /* synthetic */ gb2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // nd
-            public final void n(qd qdVar2, int i2) {
-                byte b3 = b2;
-                boolean z2 = z;
-                gb2 gb2Var = this.b;
-                switch (b3) {
-                    case 0:
-                        gb2Var.setJoinRequest(z2);
-                        gb2Var.y.X = true;
-                        break;
-                    default:
-                        gb2Var.setJoinRequest(z2);
-                        gb2Var.y.X = false;
-                        break;
-                }
-            }
-        });
-        alertDialog$Builder.g(qf6.M0(2131754190, null), new nd(this) { // from class: fb2
-            public final /* synthetic */ gb2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // nd
-            public final void n(qd qdVar2, int i2) {
-                byte b3 = b;
-                boolean z2 = z;
-                gb2 gb2Var = this.b;
-                switch (b3) {
-                    case 0:
-                        gb2Var.setJoinRequest(z2);
-                        gb2Var.y.X = true;
-                        break;
-                    default:
-                        gb2Var.setJoinRequest(z2);
-                        gb2Var.y.X = false;
-                        break;
-                }
-            }
-        });
-        kb2Var.showDialog(qdVar);
-        return false;
+        qdVar.U = ag6.M0(tL_username.active ? 2131743259 : 2131743266, null);
+        alertDialog$Builder.j(ag6.M0(tL_username.active ? 2131749071 : 2131745025, null), new qe((Object) this, (Object) tL_username, (Object) view, (byte) 27));
+        alertDialog$Builder.g(ag6.M0(2131752562, null), new k32((byte) 9));
+        alertDialog$Builder.o();
     }
 }

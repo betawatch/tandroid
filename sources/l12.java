@@ -1,126 +1,77 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l12 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a = 1;
+public final class l12 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
     public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
+    public final /* synthetic */ v12 c;
 
-    public /* synthetic */ l12(w12 w12Var, int i, int i2, s32 s32Var, boolean z, qw0 qw0Var) {
-        this.e = w12Var;
-        this.c = i;
-        this.d = i2;
-        this.f = s32Var;
+    public /* synthetic */ l12(v12 v12Var, boolean z, byte b) {
+        this.a = b;
+        this.c = v12Var;
         this.b = z;
-        this.g = qw0Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int M;
         byte b = this.a;
-        Object obj = this.g;
-        int i = this.d;
-        int i2 = this.c;
         boolean z = this.b;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
+        v12 v12Var = this.c;
         switch (b) {
             case 0:
-                s32 s32Var = (s32) obj2;
-                qw0 qw0Var = (qw0) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int f = mo2.f(floatValue, i2, i);
-                x22 x22Var = ((w12) obj3).e;
-                l22 l22Var = x22Var.H1;
-                a aVar = x22Var.g2;
-                bra braVar = x22Var.h2;
-                if (l22Var != s32Var && x22Var.I1 != s32Var) {
-                    s32Var.setCustomActionBarBackground(i);
-                    s32Var.setCustomActionBarColorsOverride(z);
-                    valueAnimator.cancel();
-                    break;
+                w22 w22Var = v12Var.e;
+                if (z) {
+                    w22Var.B2.setVisibility(8);
+                    M = pl.M(36.0f);
                 } else {
-                    x22Var.m3 = f;
-                    x22Var.l3 = true;
-                    if (aVar != null) {
-                        aVar.updateColors();
-                        aVar.invalidate();
-                    }
-                    x22Var.J4.a(f);
-                    x22Var.o1();
-                    p12 p12Var = x22Var.e1;
-                    if (p12Var != null) {
-                        p12Var.invalidate();
-                    }
-                    s32Var.setCustomActionBarBackground(f);
-                    s32Var.setCustomActionBarColorsOverride(x22Var.b1);
-                    x22Var.H1.invalidate();
-                    x22Var.y2.invalidate();
-                    qw0Var.b(aVar, floatValue);
-                    if (braVar != null) {
-                        int a = qw0Var.a(wtb.G6);
-                        braVar.setTitleColor(a);
-                        braVar.c0(a, false);
-                        braVar.b0(qw0Var.a(wtb.u8), false);
-                        braVar.g0();
-                        break;
-                    }
+                    w22Var.I2.setVisibility(8);
+                    M = 0;
+                }
+                for (int i = 0; i < w22Var.G1.size(); i++) {
+                    ((r32) w22Var.G1.valueAt(i)).setMeasureOffsetY(M);
+                }
+                if (v12Var.a == animator) {
+                    v12Var.a = null;
+                    break;
                 }
                 break;
             default:
-                ArrayList arrayList = (ArrayList) obj2;
-                ArrayList arrayList2 = (ArrayList) obj;
-                e07 e07Var = ((nb9) obj3).e;
-                mc9 mc9Var = (mc9) e07Var.e;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int size = arrayList.size();
-                for (int i3 = 0; i3 < size; i3++) {
-                    View view = (View) arrayList.get(i3);
-                    float y = view.getY();
-                    if (view.getY() + view.getMeasuredHeight() >= 0.0f && y <= mc9Var.getMeasuredHeight()) {
-                        if (z) {
-                            view.setTranslationY((-i2) * floatValue2);
-                        } else {
-                            view.setTranslationY(i2 * floatValue2);
-                        }
-                    }
-                }
-                int paddingBottom = i - mc9Var.getPaddingBottom();
-                int size2 = arrayList2.size();
-                for (int i4 = 0; i4 < size2; i4++) {
-                    View view2 = (View) arrayList2.get(i4);
-                    if (z) {
-                        view2.setTranslationY(((1.0f - floatValue2) * i2) + paddingBottom);
-                    } else {
-                        view2.setTranslationY((1.0f - floatValue2) * (-i2));
-                    }
-                }
-                mc9Var.invalidate();
-                pb9 pb9Var = (pb9) e07Var.n;
-                if (pb9Var != null) {
-                    pb9Var.e();
+                w22 w22Var2 = v12Var.e;
+                w22Var2.F2 = z;
+                if (!z) {
+                    w22Var2.G2.setVisibility(8);
                     break;
                 }
                 break;
         }
     }
 
-    public /* synthetic */ l12(nb9 nb9Var, ArrayList arrayList, boolean z, int i, int i2, ArrayList arrayList2) {
-        this.e = nb9Var;
-        this.f = arrayList;
-        this.b = z;
-        this.c = i;
-        this.d = i2;
-        this.g = arrayList2;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                w22 w22Var = this.c.e;
+                if (this.b) {
+                    w22Var.I2.setAlpha(0.0f);
+                    w22Var.I2.setVisibility(0);
+                    int M = pl.M(36.0f);
+                    for (int i = 0; i < w22Var.G1.size(); i++) {
+                        ((r32) w22Var.G1.valueAt(i)).setMeasureOffsetY(M);
+                    }
+                    break;
+                } else {
+                    w22Var.B2.setAlpha(0.0f);
+                    w22Var.B2.setVisibility(0);
+                    break;
+                }
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
     }
 }

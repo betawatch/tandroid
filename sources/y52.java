@@ -1,28 +1,66 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class y52 extends x86 {
-    public final /* synthetic */ z32 r;
+public final class y52 extends ke9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c62 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y52(z32 z32Var, Context context) {
-        super(context);
-        this.r = z32Var;
+    public /* synthetic */ y52(c62 c62Var, byte b) {
+        this.a = b;
+        this.b = c62Var;
     }
 
-    @Override // x86
-    public final int k(int i, View view) {
-        int k = super.k(i, view);
-        d62 d62Var = (d62) this.r.V;
-        return k - (d62Var.g0.getPaddingTop() - (d62Var.I0 - d62Var.H0));
+    @Override // ke9
+    public final void a(RecyclerView recyclerView, int i) {
+        dd9 dd9Var;
+        byte b = this.a;
+        c62 c62Var = this.b;
+        switch (b) {
+            case 0:
+                su suVar = c62Var.g0;
+                w22 w22Var = c62Var.d;
+                boolean z = i != 0;
+                c62Var.c0 = z;
+                if (!z && c62Var.a0 != null) {
+                    c62Var.a0 = null;
+                }
+                if (i == 0) {
+                    int q0 = w22Var.q0();
+                    int i2 = w22Var.s;
+                    if (((w22Var.f3.b[0] - i2) - q0) + i2 < w22Var.N0() && (dd9Var = (dd9) suVar.L(0)) != null) {
+                        View view = dd9Var.a;
+                        if (view.getTop() > 0) {
+                            suVar.A0(0, view.getTop(), null);
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                if (i == 1 && c62Var.u0 && c62Var.v0) {
+                    w22 w22Var2 = c62Var.d;
+                    w22Var2.j(w22Var2.getCurrentFocus());
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // x86
-    public final int m(int i) {
-        return super.m(i) << 2;
+    @Override // ke9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 0:
+                c62 c62Var = this.b;
+                c62Var.w0();
+                if (c62Var.a0 != null) {
+                    c62Var.b0 += i2;
+                }
+                c62Var.d.q1(c62Var, i2);
+                break;
+        }
     }
 }

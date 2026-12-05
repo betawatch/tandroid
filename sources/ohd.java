@@ -1,32 +1,29 @@
 // default package
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.SuccessContinuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.Arrays;
+import android.content.Context;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ohd implements SuccessContinuation, vse, OnFailureListener {
-    public static final /* synthetic */ ohd a = new ohd();
-
-    @Override // vse
-    public final byte[] a(int i, int i2, byte[] bArr) {
-        return Arrays.copyOfRange(bArr, i, i2 + i);
+public final class ohd implements rpd, xu3, ks2, vrf {
+    @Override // ks2
+    public final Object X(rn2 rn2Var) {
+        return new mg9(rn2Var.c(aje.class));
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        Log.e("OptionalModuleUtils", "Failed to check feature availability", exc);
+    @Override // xu3
+    public final int a(Context context, String str, boolean z) {
+        return zu3.d(context, str, z);
     }
 
-    @Override // com.google.android.gms.tasks.SuccessContinuation
-    public final Task then(Object obj) {
-        Bundle bundle = (Bundle) obj;
-        int i = ev9.h;
-        return (bundle == null || !bundle.containsKey("google.messenger")) ? Tasks.forResult(bundle) : Tasks.forResult(null);
+    @Override // xu3
+    public final int b(Context context, String str) {
+        return zu3.a(context, str);
+    }
+
+    @Override // rpd
+    public final byte[] c(int i, int i2, byte[] bArr) {
+        byte[] bArr2 = new byte[i2];
+        System.arraycopy(bArr, i, bArr2, 0, i2);
+        return bArr2;
     }
 }

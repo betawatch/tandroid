@@ -1,80 +1,266 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.Typeface;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.style.LeadingMarginSpan;
-import android.text.style.LineHeightSpan;
-import android.text.style.MetricAffectingSpan;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class jc4 extends MetricAffectingSpan implements LeadingMarginSpan, LineHeightSpan {
-    public final am2 a;
-    public final boolean b;
-    public final boolean c;
-    public final r87 d;
+public final class jc4 extends View {
+    public boolean a;
+    public boolean b;
+    public long c;
+    public long d;
+    public final hvb e;
+    public final Paint f;
+    public final Paint h;
+    public final RectF n;
+    private final Path r;
+    public long s;
+    public float w;
+    public static final j63 x = new j63(0.4d, 0.0d, 0.2d, 1.0d);
+    public static final float[] y = {69.1f, 53.9f, 89.5f, 41.6f};
+    public static final float[] E = {35.0f, 74.4f, 123.7f, 21.1f};
 
-    public jc4(am2 am2Var, boolean z, boolean z2, boolean z3, TextPaint textPaint) {
-        r87 r87Var = new r87();
-        this.d = r87Var;
-        this.a = am2Var;
-        this.b = z;
-        this.c = z2;
-        r87Var.p(am2Var.a, z3);
-        TextPaint textPaint2 = new TextPaint(textPaint);
-        a(textPaint2);
-        r87Var.e = StaticLayout.Builder.obtain("M", 0, 1, textPaint2, pl.M(100.0f)).setIncludePad(false).build();
+    public jc4(hvb hvbVar, Context context, boolean z) {
+        super(context);
+        this.d = -1L;
+        this.f = new Paint(1);
+        this.h = new Paint(1);
+        this.n = new RectF();
+        this.r = new Path();
+        this.s = SystemClock.uptimeMillis();
+        this.w = 1.0f;
+        this.a = z;
+        this.e = hvbVar;
+        setLayoutParams(new ViewGroup.LayoutParams(pl.M(143.0f), pl.M(86.0f)));
+        setImportantForAccessibility(2);
     }
 
-    public final void a(TextPaint textPaint) {
-        textPaint.setTextSize(pl.M(mka.R0 - this.a.c));
-        textPaint.setTypeface(Typeface.MONOSPACE);
+    public static float c(float f, float f2, float f3) {
+        return tg4.A(f2, f, f3, f);
     }
 
-    public final int b() {
-        return pl.M(12.0f) + (this.c ? 0 : pl.M(8.0f));
+    public static float d(float f) {
+        return pl.O(f * 0.9f);
     }
 
-    public final int c() {
-        return this.d.i() + (this.b ? 0 : pl.M(8.0f));
+    public static float e(float f, float f2, float f3) {
+        return zt2.i(f, f2, f3, 1.0f, 0.0f);
     }
 
-    @Override // android.text.style.LineHeightSpan
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        if (charSequence instanceof Spanned) {
-            Spanned spanned = (Spanned) charSequence;
-            if (i <= spanned.getSpanStart(this)) {
-                fontMetricsInt.ascent -= c();
-                fontMetricsInt.top -= c();
+    public final void a(Canvas canvas, int i, float f, float f2, float f3, float f4, float f5, float f6) {
+        if (f <= 0.0f || f4 <= 0.0f || f5 <= 0.0f) {
+            return;
+        }
+        int p1 = lvb.p1(f, i);
+        Paint paint = this.f;
+        paint.setColor(p1);
+        float d = d(f2);
+        float d2 = d(f3);
+        float d3 = d(f2 + f4);
+        float d4 = d(f3 + f5);
+        RectF rectF = this.n;
+        rectF.set(d, d2, d3, d4);
+        canvas.drawRoundRect(rectF, d(f6), d(f6), paint);
+    }
+
+    public final void b(Canvas canvas, boolean z, long j, long j2) {
+        float f;
+        boolean z2;
+        float f2;
+        float f3;
+        int i;
+        float f4;
+        float f5;
+        float[] fArr;
+        float f6;
+        int i2;
+        float f7;
+        jc4 jc4Var = this;
+        Canvas canvas2 = canvas;
+        float f8 = (j2 - j) % 3200;
+        boolean z3 = f8 < 1500.0f;
+        boolean z4 = z3 == z;
+        float f9 = (z3 ? f8 : f8 - 1500.0f) + 567.0f;
+        float f10 = f8 - 1500.0f;
+        int v0 = lvb.v0(lvb.Fi, jc4Var.e);
+        float width = jc4Var.getWidth();
+        float height = jc4Var.getHeight();
+        RectF rectF = jc4Var.n;
+        rectF.set(0.0f, 0.0f, width, height);
+        float f11 = jc4Var.w;
+        float interpolation = x.getInterpolation(z3 ? e(f9, 1033.0f, 633.0f) : e(f10, 440.0f, 250.0f));
+        float f12 = z4 ? interpolation : 1.0f - interpolation;
+        canvas2.save();
+        jc4Var.r.rewind();
+        jc4Var.r.addRoundRect(rectF, d(18.0f), d(18.0f), Path.Direction.CW);
+        canvas2.clipPath(jc4Var.r);
+        if (f11 > 0.0f) {
+            float f13 = f12 * 60.0f;
+            float f14 = (1.0f - f12) * f11;
+            i = v0;
+            float f15 = f14 * 0.47f;
+            float f16 = f12;
+            f2 = 0.0f;
+            f3 = interpolation;
+            jc4Var.a(canvas2, i, f15, 9.7f, 10.3f - f13, 7.3f, 7.3f, 3.65f);
+            float f17 = f14 * 0.35f;
+            a(canvas, i, f17, 19.7f, 12.0f - f13, 34.3f, 4.3f, 2.15f);
+            float f18 = f14 * 0.2f;
+            a(canvas, i, f18, 10.0f, 20.0f - f13, 107.3f, 3.3f, 1.65f);
+            a(canvas, i, f18, 10.0f, 26.0f - f13, 83.7f, 3.3f, 1.65f);
+            f = 1.0f;
+            a(canvas, i, f14 * 0.275f, 127.3f, 10.0f - f13, 22.0f, 22.0f, 5.3f);
+            float f19 = f14 * 0.153f;
+            a(canvas, i, f19, 10.0f, 35.0f - f13, 139.0f, 0.5f, 0.0f);
+            a(canvas, i, f19, 10.0f, f13 + 62.7f, 139.0f, 0.5f, 0.0f);
+            a(canvas, i, f15, 9.7f, f13 + 66.0f, 7.3f, 7.3f, 3.65f);
+            a(canvas, i, f17, 19.7f, f13 + 67.7f, 40.3f, 4.3f, 2.15f);
+            a(canvas, i, f18, 10.0f, f13 + 75.7f, 129.3f, 3.7f, 1.85f);
+            a(canvas, i, f18, 10.0f, f13 + 81.7f, 99.7f, 3.3f, 1.65f);
+            float c = c(7.3f, 14.3f, f16);
+            a(canvas, i, f11 * 0.47f, 9.7f, c(38.0f, 7.7f, f16), c, c, c / 2.0f);
+            float c2 = c(4.3f, 5.3f, f16);
+            a(canvas, i, f11 * 0.35f, c(19.7f, 29.7f, f16), c(39.7f, 10.7f, f16), c(34.3f, 46.0f, f16), c2, c2 / 2.0f);
+            float c3 = c(3.7f, 4.7f, f16);
+            float f20 = f11 * 0.2f;
+            float f21 = c3 / 2.0f;
+            z2 = z3;
+            a(canvas, i, f20, c(10.0f, 30.0f, f16), c(47.7f, 21.0f, f16), c(107.7f, 117.3f, f16), c3, f21);
+            a(canvas, i, f20, c(10.0f, 30.0f, f16), c(53.7f, 28.7f, f16), c(83.7f, 111.3f, f16), c3, f21);
+            a(canvas, i, f20 * f16, c(10.0f, 30.0f, f16), c(53.7f, 36.7f, f16), c(83.7f, 79.7f, f16), c3, f21);
+            jc4Var = this;
+            canvas2 = canvas;
+            jc4Var.a(canvas2, i, f11 * 0.275f, c(127.3f, 29.7f, f16), c(37.7f, 46.7f, f16), c(22.0f, 100.0f, f16), c(22.0f, 41.0f, f16), c(5.3f, 7.3f, f16));
+        } else {
+            f = 1.0f;
+            z2 = z3;
+            f2 = 0.0f;
+            f3 = interpolation;
+            i = v0;
+        }
+        canvas2.restore();
+        float interpolation2 = j63.g.getInterpolation(e(f9, 567.0f, 200.0f));
+        float e = e(f9, 600.0f, 400.0f);
+        float e2 = e(f9, 1733.0f, 150.0f);
+        float e3 = f - e(f9, 1733.0f, 233.0f);
+        if (!z2 || interpolation2 <= f2 || e2 >= f) {
+            return;
+        }
+        float[] fArr2 = E;
+        float[] fArr3 = y;
+        if (!z4) {
+            fArr3 = fArr2;
+            fArr2 = fArr3;
+        }
+        int i3 = 0;
+        while (i3 < 2) {
+            int i4 = i3 << 1;
+            float f22 = fArr3[i4];
+            int i5 = i4 + 1;
+            float f23 = fArr3[i5];
+            float c4 = c(f22, fArr2[i4], f3);
+            float c5 = c(f23, fArr2[i5], f3);
+            float f24 = e3;
+            float[] fArr4 = fArr2;
+            float f25 = interpolation2;
+            float A = wub.A(e2, 0.15f, f, c(6.7f, 9.6f, interpolation2));
+            Paint paint = jc4Var.f;
+            if (e <= f2 || e >= f) {
+                f4 = e2;
+                f5 = A;
+                fArr = fArr3;
+            } else {
+                paint.setColor(lvb.p1(jc4Var.w * (f - e) * 0.22f, i));
+                f4 = e2;
+                f5 = A;
+                fArr = fArr3;
+                canvas2.drawCircle(d(c4), d(c5), d(c(1.2f, 1.65f, e) * 9.6f), paint);
             }
-            if (i2 >= spanned.getSpanEnd(this)) {
-                fontMetricsInt.descent = b() + fontMetricsInt.descent;
-                fontMetricsInt.bottom = b() + fontMetricsInt.bottom;
+            float f26 = (1.0f - f4) * f25 * jc4Var.w;
+            if (f26 <= f2) {
+                f6 = e;
+                i2 = i3;
+                f = 1.0f;
+            } else {
+                float f27 = c4 - f22;
+                f6 = e;
+                float f28 = c5 - f23;
+                float hypot = (float) Math.hypot(f27, f28);
+                f = 1.0f;
+                rectF.set(d((Math.min(f22, c4) - f5) - 1.0f), d((Math.min(f23, c5) - f5) - 1.0f), d(Math.max(f22, c4) + f5 + 1.0f), d(Math.max(f23, c5) + f5 + 1.0f));
+                int saveLayerAlpha = canvas2.saveLayerAlpha(rectF, Math.round(f26 * 255.0f));
+                if (hypot <= 0.5f || f24 <= f2) {
+                    i2 = i3;
+                    f7 = c4;
+                } else {
+                    float f29 = f27 / hypot;
+                    float f30 = f28 / hypot;
+                    float f31 = hypot + f22;
+                    LinearGradient linearGradient = new LinearGradient(d(f22), d(f23), d(f31), d(f23), lvb.p1(f2, i), lvb.p1(f24 * 0.45f, i), Shader.TileMode.CLAMP);
+                    Paint paint2 = jc4Var.h;
+                    paint2.setShader(linearGradient);
+                    canvas2.save();
+                    i2 = i3;
+                    f7 = c4;
+                    canvas2.rotate((float) Math.toDegrees(Math.atan2(f30, f29)), d(f22), d(f23));
+                    rectF.set(d(f22), d(f23 - f5), d(f31), d(f23 + f5));
+                    canvas2.drawRoundRect(rectF, d(f5), d(f5), paint2);
+                    canvas2.restore();
+                }
+                paint.setColor(i);
+                canvas2.drawCircle(d(f7), d(c5), d(f5), paint);
+                canvas2.restoreToCount(saveLayerAlpha);
             }
+            i3 = i2 + 1;
+            e3 = f24;
+            fArr2 = fArr4;
+            e = f6;
+            interpolation2 = f25;
+            e2 = f4;
+            fArr3 = fArr;
+            f2 = 0.0f;
         }
     }
 
-    @Override // android.text.style.LeadingMarginSpan
-    public final int getLeadingMargin(boolean z) {
-        return pl.M(14.0f);
-    }
-
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        a(textPaint);
-    }
-
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        a(textPaint);
-    }
-
-    @Override // android.text.style.LeadingMarginSpan
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        jc4 jc4Var;
+        Canvas canvas2;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        float min = this.d < 0 ? 1.0f : Math.min(1.0f, (uptimeMillis - r0) / 250.0f);
+        if (min >= 1.0f) {
+            this.d = -1L;
+        }
+        int v0 = lvb.v0(lvb.Fi, this.e);
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.n;
+        rectF.set(0.0f, 0.0f, width, height);
+        int p1 = lvb.p1(0.106f, v0);
+        Paint paint = this.f;
+        paint.setColor(p1);
+        canvas.drawRoundRect(rectF, d(18.0f), d(18.0f), paint);
+        if (min < 1.0f) {
+            this.w = 1.0f - min;
+            jc4Var = this;
+            canvas2 = canvas;
+            jc4Var.b(canvas2, this.b, this.c, uptimeMillis);
+        } else {
+            jc4Var = this;
+            canvas2 = canvas;
+        }
+        jc4Var.w = min;
+        jc4Var.b(canvas2, jc4Var.a, jc4Var.s, uptimeMillis);
+        jc4Var.w = 1.0f;
+        jc4Var.invalidate();
     }
 }

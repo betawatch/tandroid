@@ -1,20 +1,49 @@
 // default package
 
-import android.util.FloatProperty;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class wf8 extends FloatProperty {
-    public wf8() {
-        super("progress");
+public final class wf8 extends FrameLayout {
+    private Path a;
+    public final float[] b;
+    public final RectF c;
+    public final Paint d;
+
+    public wf8(Context context) {
+        super(context);
+        this.a = new Path();
+        this.b = new float[8];
+        this.c = new RectF();
+        this.d = new Paint(1);
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        return Float.valueOf(((ni8) obj).a);
-    }
-
-    public final void setValue(Object obj, float f) {
-        ((ni8) obj).b(f);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        RectF rectF = this.c;
+        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
+        float[] fArr = this.b;
+        fArr[3] = 0.0f;
+        fArr[2] = 0.0f;
+        fArr[1] = 0.0f;
+        fArr[0] = 0.0f;
+        float M = pl.M(4.0f);
+        fArr[7] = M;
+        fArr[6] = M;
+        fArr[5] = M;
+        fArr[4] = M;
+        this.a.reset();
+        this.a.addRoundRect(rectF, fArr, Path.Direction.CW);
+        this.a.close();
+        Paint paint = this.d;
+        paint.setColor(2130706432);
+        canvas.drawPath(this.a, paint);
     }
 }

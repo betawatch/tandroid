@@ -1,0 +1,157 @@
+// default package
+
+import android.opengl.GLES20;
+import android.opengl.GLSurfaceView;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.opengles.GL10;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class un3 implements GLSurfaceView.Renderer {
+    public long a;
+    public boolean b;
+    public int c;
+    public final /* synthetic */ wn3 d;
+
+    public un3(wn3 wn3Var) {
+        this.d = wn3Var;
+    }
+
+    @Override // android.opengl.GLSurfaceView.Renderer
+    public final void onDrawFrame(GL10 gl10) {
+        if (this.d.r) {
+            GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+            GLES20.glClear(TLObject.FLAG_14);
+            return;
+        }
+        final byte b = 1;
+        if (!this.d.y) {
+            final byte b2 = 0;
+            GLES20.glBindFramebuffer(36160, 0);
+            GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+            GLES20.glClear(TLObject.FLAG_14);
+            if (this.d.E) {
+                return;
+            }
+            this.d.E = true;
+            final int i = this.d.F;
+            this.d.post(new Runnable(this) { // from class: tn3
+                public final /* synthetic */ un3 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    switch (b2) {
+                        case 0:
+                            un3 un3Var = this.b;
+                            un3Var.d.d(i);
+                            break;
+                        default:
+                            un3 un3Var2 = this.b;
+                            int i2 = i;
+                            wn3 wn3Var = un3Var2.d;
+                            if (wn3Var.e && !wn3Var.r && i2 == un3Var2.d.H) {
+                                wn3 wn3Var2 = un3Var2.d;
+                                wn3Var2.s = true;
+                                Runnable runnable = wn3Var2.w;
+                                wn3Var2.w = null;
+                                if (runnable != null) {
+                                    runnable.run();
+                                    break;
+                                }
+                            }
+                            break;
+                    }
+                }
+            });
+            return;
+        }
+        try {
+            long nanoTime = System.nanoTime();
+            this.d.a.G = this.a == 0 ? 0.016666668f : Math.min(0.1f, (nanoTime - r5) / 1.0E9f);
+            this.a = nanoTime;
+            wn3 wn3Var = this.d;
+            wn3Var.a.c.A = wn3Var.x;
+            this.d.a.onDrawFrame(gl10);
+            int glGetError = GLES20.glGetError();
+            if (glGetError != 0) {
+                throw new IllegalStateException("Diamond GL error: " + glGetError);
+            }
+            if (this.b) {
+                return;
+            }
+            this.b = true;
+            final int i2 = this.c;
+            this.d.post(new Runnable(this) { // from class: tn3
+                public final /* synthetic */ un3 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    switch (b) {
+                        case 0:
+                            un3 un3Var = this.b;
+                            un3Var.d.d(i2);
+                            break;
+                        default:
+                            un3 un3Var2 = this.b;
+                            int i22 = i2;
+                            wn3 wn3Var2 = un3Var2.d;
+                            if (wn3Var2.e && !wn3Var2.r && i22 == un3Var2.d.H) {
+                                wn3 wn3Var22 = un3Var2.d;
+                                wn3Var22.s = true;
+                                Runnable runnable = wn3Var22.w;
+                                wn3Var22.w = null;
+                                if (runnable != null) {
+                                    runnable.run();
+                                    break;
+                                }
+                            }
+                            break;
+                    }
+                }
+            });
+        } catch (RuntimeException e) {
+            ef4.g(e, true);
+            this.d.r = true;
+            this.d.post(new bf3(this, (byte) 15));
+        }
+    }
+
+    @Override // android.opengl.GLSurfaceView.Renderer
+    public final void onSurfaceChanged(GL10 gl10, int i, int i2) {
+        this.b = false;
+        this.c = this.d.H;
+        if (this.d.r) {
+            return;
+        }
+        this.d.a.onSurfaceChanged(gl10, i, i2);
+    }
+
+    @Override // android.opengl.GLSurfaceView.Renderer
+    public final void onSurfaceCreated(GL10 gl10, EGLConfig eGLConfig) {
+        wn3 wn3Var = this.d;
+        int i = wn3Var.H + 1;
+        wn3Var.H = i;
+        this.c = i;
+        this.b = false;
+        this.a = 0L;
+        this.d.r = false;
+        zv4 zv4Var = this.d.a;
+        zv4Var.c = null;
+        try {
+            zv4Var.onSurfaceCreated(gl10, eGLConfig);
+        } catch (RuntimeException e) {
+            ef4.g(e, true);
+            this.d.r = true;
+            this.d.post(new bf3(this, (byte) 15));
+        }
+    }
+}

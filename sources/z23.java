@@ -1,20 +1,29 @@
 // default package
 
 import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class z23 {
-    public final Bundle a;
+public final class z23 extends c4 {
+    public static final Parcelable.Creator<z23> CREATOR = new f41((byte) 12);
+    public final String a;
     public final Bundle b;
-    public final x23 c;
 
-    public z23(Bundle bundle, Bundle bundle2, x23 x23Var) {
-        this.a = bundle;
-        this.b = bundle2;
-        this.c = x23Var;
-        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", false);
-        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", false);
-        bundle2.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", false);
+    public z23(String str, Bundle bundle) {
+        str.getClass();
+        bundle.getClass();
+        this.a = str;
+        this.b = bundle;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = q6f.r(parcel, 20293);
+        q6f.l(parcel, 1, this.a);
+        q6f.b(parcel, 2, this.b);
+        q6f.s(parcel, r);
     }
 }

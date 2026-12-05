@@ -2,25 +2,25 @@
 
 import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class qu2 {
     public final Object a;
     public final uz0 b;
-    public vea d;
-    public fl8 e;
+    public cga d;
+    public mm8 e;
     public boolean f;
-    public wxb h;
-    public d8c i;
+    public nzb h;
+    public r9c i;
     public final ArrayDeque c = new ArrayDeque();
-    public fl8 g = fl8.b;
+    public mm8 g = mm8.b;
 
-    public qu2(Object obj, uz0 uz0Var, vea veaVar, fl8 fl8Var, wxb wxbVar, d8c d8cVar) {
+    public qu2(Object obj, uz0 uz0Var, cga cgaVar, mm8 mm8Var, nzb nzbVar, r9c r9cVar) {
         this.a = obj;
         this.b = uz0Var;
-        this.d = veaVar;
-        this.e = fl8Var;
-        this.h = wxbVar;
-        this.i = d8cVar;
+        this.d = cgaVar;
+        this.e = mm8Var;
+        this.h = nzbVar;
+        this.i = r9cVar;
     }
 }

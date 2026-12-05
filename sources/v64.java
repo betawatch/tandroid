@@ -1,42 +1,51 @@
 // default package
 
-import android.app.Activity;
-import android.app.AlertDialog;
-import android.app.Dialog;
-import android.app.DialogFragment;
-import android.content.DialogInterface;
-import android.os.Bundle;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public class v64 extends DialogFragment {
-    public AlertDialog a;
-    public DialogInterface.OnCancelListener b;
-    public AlertDialog c;
+public final class v64 implements mt3 {
+    public final lt3 a;
 
-    @Override // android.app.DialogFragment, android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        DialogInterface.OnCancelListener onCancelListener = this.b;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(dialogInterface);
-        }
+    public v64(lt3 lt3Var) {
+        this.a = lt3Var;
     }
 
-    @Override // android.app.DialogFragment
-    public final Dialog onCreateDialog(Bundle bundle) {
-        AlertDialog alertDialog = this.a;
-        if (alertDialog != null) {
-            return alertDialog;
-        }
-        setShowsDialog(false);
-        AlertDialog alertDialog2 = this.c;
-        if (alertDialog2 != null) {
-            return alertDialog2;
-        }
-        Activity activity = getActivity();
-        u2f.h(activity);
-        AlertDialog create = new AlertDialog.Builder(activity).create();
-        this.c = create;
-        return create;
+    @Override // mt3
+    public final UUID a() {
+        return n61.b;
+    }
+
+    @Override // mt3
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // mt3
+    public final int e() {
+        return 1;
+    }
+
+    @Override // mt3
+    public final boolean f(String str) {
+        return false;
+    }
+
+    @Override // mt3
+    public final lt3 g() {
+        return this.a;
+    }
+
+    @Override // mt3
+    public final pu4 h() {
+        return null;
+    }
+
+    @Override // mt3
+    public final void c(pt3 pt3Var) {
+    }
+
+    @Override // mt3
+    public final void d(pt3 pt3Var) {
     }
 }

@@ -1,89 +1,83 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class mb8 {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final Drawable d;
-    public final Drawable e;
-    public final ColorDrawable f;
-    public final rp g = new rp((byte) 1);
-    public final RectF h = new RectF();
-    public final RectF i = new RectF();
-    public final RectF j = new RectF();
-    public final RectF k = new RectF();
-    public final Paint l = new Paint();
-    public final Drawable m;
-    public final Drawable n;
-    public final Drawable o;
-    public final Drawable p;
-    public final Drawable q;
-    public final Drawable r;
-    public final Drawable s;
-    public final l79 t;
-    public final l79 u;
+public final class mb8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ wc8 c;
 
-    public mb8(Context context) {
-        this.m = context.getDrawable(R.drawable.media_share);
-        this.o = context.getDrawable(R.drawable.media_like);
-        this.n = context.getDrawable(R.drawable.media_repost);
-        Drawable drawable = context.getDrawable(R.drawable.media_like_active);
-        this.p = drawable;
-        drawable.setColorFilter(new PorterDuffColorFilter(-53704, PorterDuff.Mode.MULTIPLY));
-        this.q = context.getDrawable(R.drawable.media_more);
-        this.r = context.getDrawable(R.drawable.menu_stream_pip);
-        this.s = context.getDrawable(R.drawable.msg_delete);
-        this.u = new l79(R.raw.media_mute_unmute, pl.M(28.0f), pl.M(28.0f), true, null);
-        l79 l79Var = new l79(R.raw.media_mute_unmute, pl.M(28.0f), pl.M(28.0f), true, null);
-        this.t = l79Var;
-        l79Var.J(20, false, true);
-        l79Var.stop();
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(1442840575);
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        paint2.setColor(-1);
-        int o = mo2.o(-16777216, es7.m1);
-        this.d = context.getDrawable(R.drawable.shadow_story_top);
-        this.e = context.getDrawable(R.drawable.shadow_story_bottom);
-        Paint paint3 = new Paint();
-        this.c = paint3;
-        paint3.setColor(o);
-        this.f = new ColorDrawable(mo2.f(0.1f, -16777216, -1));
+    public /* synthetic */ mb8(wc8 wc8Var, boolean z, byte b) {
+        this.a = b;
+        this.c = wc8Var;
+        this.b = z;
     }
 
-    public final void a(boolean z, boolean z2) {
-        l79 l79Var = this.u;
-        if (!z2) {
-            l79Var.J(z ? 20 : 0, false, false);
-            l79Var.L(z ? 20 : 0);
-            return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        float hideInterfaceAlpha;
+        byte b = this.a;
+        boolean z = this.b;
+        wc8 wc8Var = this.c;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    wc8Var.l3.setVisibility(8);
+                    wc8Var.l3.k();
+                    break;
+                }
+                break;
+            default:
+                ghb ghbVar = wc8Var.w0;
+                b6 b6Var = wc8Var.s0;
+                ImageView imageView = wc8Var.r0;
+                ImageView imageView2 = wc8Var.q0;
+                tc8 tc8Var = wc8Var.i1;
+                wc8Var.X3 = z ? 1.0f : 0.0f;
+                tc8Var.setTranslationY((-pl.M(8.0f)) * wc8Var.X3);
+                tc8Var.setAlpha(1.0f - wc8Var.X3);
+                imageView2.setTranslationY((-pl.M(8.0f)) * wc8Var.X3);
+                imageView2.setAlpha(1.0f - wc8Var.X3);
+                imageView.setTranslationY((-pl.M(8.0f)) * wc8Var.X3);
+                imageView.setAlpha(1.0f - wc8Var.X3);
+                b6Var.setTranslationY((-pl.M(8.0f)) * wc8Var.X3);
+                b6Var.setAlpha((1.0f - wc8Var.X3) * wc8Var.Y2);
+                xb8 xb8Var = wc8Var.Q1;
+                if (xb8Var != null) {
+                    xb8Var.setTranslationY(pl.M(8.0f) * wc8Var.X3);
+                    wc8Var.Q1.setAlpha(1.0f - wc8Var.X3);
+                }
+                if (ghbVar != null) {
+                    ghbVar.setTranslationY((-pl.M(8.0f)) * wc8Var.X3);
+                    ghbVar.setAlpha(1.0f - wc8Var.X3);
+                }
+                wc8Var.E0.setAlpha(1.0f - wc8Var.X3);
+                sc8 sc8Var = wc8Var.K1;
+                float f = sc8Var != null ? ((ljb) sc8Var).d.W : 0.0f;
+                hideInterfaceAlpha = wc8Var.getHideInterfaceAlpha();
+                xb8 xb8Var2 = wc8Var.x0;
+                if (xb8Var2 != null) {
+                    xb8Var2.setAlpha((1.0f - wc8Var.X3) * (1.0f - f) * hideInterfaceAlpha);
+                }
+                ImageView imageView3 = wc8Var.H0;
+                if (imageView3 != null) {
+                    imageView3.setAlpha((1.0f - wc8Var.X3) * (1.0f - f) * hideInterfaceAlpha);
+                }
+                xb8 xb8Var3 = wc8Var.J0;
+                if (xb8Var3 != null) {
+                    xb8Var3.setAlpha((1.0f - wc8Var.X3) * (1.0f - f) * hideInterfaceAlpha);
+                }
+                pb8 pb8Var = wc8Var.V1;
+                if (pb8Var != null) {
+                    pb8Var.setAlpha(1.0f - wc8Var.X3);
+                    wc8Var.invalidate();
+                }
+                wc8Var.W0.invalidate();
+                break;
         }
-        if (z) {
-            if (l79Var.b0 > 20) {
-                l79Var.J(0, false, false);
-            }
-            l79Var.L(20);
-            l79Var.start();
-            return;
-        }
-        int i = l79Var.b0;
-        if (i == 0 || i >= 43) {
-            return;
-        }
-        l79Var.L(43);
-        l79Var.start();
     }
 }

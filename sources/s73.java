@@ -1,27 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class s73 {
-    public final t59 a;
-    public final boolean b;
-
-    public s73(t59 t59Var, boolean z) {
-        this.a = t59Var;
-        this.b = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof s73) {
-            s73 s73Var = (s73) obj;
-            if (s73Var.a.equals(this.a) && s73Var.b == this.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Boolean.valueOf(this.b).hashCode();
-    }
+public final class s73 implements mm4 {
+    public ru5 a;
+    public ru5 b;
+    public k39 c;
+    public k39 d;
+    public ru5 e;
+    public k39 f;
+    public ru5 g;
+    public k39 h;
+    public ru5 i;
+    public k39 j;
+    public k39 k;
+    public k39 l;
+    public k39 m;
+    public k39 n;
+    public k39 o;
+    public k39 p;
 }

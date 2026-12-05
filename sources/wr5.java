@@ -1,135 +1,136 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.util.Property;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
+import android.widget.TextView;
+import androidx.core.content.FileProvider;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.f0;
+import org.telegram.ui.g0;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class wr5 extends FrameLayout {
-    public final vr5 a;
-    public final bf0 b;
-    public AnimatorSet c;
-    public boolean d;
-    public boolean e;
-    public final boolean f;
+public final /* synthetic */ class wr5 implements DialogInterface.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public wr5(Activity activity) {
-        super(activity);
-        vr5 vr5Var = new vr5(pl.M(104.0f), pl.M(111.0f), pl.M(12.0f), 8);
-        this.a = vr5Var;
-        vr5Var.b(3.0d);
-        if (!vr5Var.e) {
-            invalidate();
-        }
-        vr5Var.e = true;
-        bf0 bf0Var = new bf0(activity);
-        this.b = bf0Var;
-        addView(bf0Var, sye.e(135, 135, 17));
-        setWillNotDraw(false);
-        AnimatorSet animatorSet = new AnimatorSet();
-        this.c = animatorSet;
-        animatorSet.playTogether(ObjectAnimator.ofFloat(this, (Property<wr5, Float>) View.SCALE_X, 1.0f, 1.05f, 1.0f, 1.05f, 1.0f), ObjectAnimator.ofFloat(this, (Property<wr5, Float>) View.SCALE_Y, 1.0f, 1.05f, 1.0f, 1.05f, 1.0f));
-        this.c.setInterpolator(k63.g);
-        this.c.setDuration(3000L);
-        boolean e = hc6.e(512);
-        this.f = e;
-        if (e) {
-            this.c.start();
-        }
-        setClipChildren(false);
+    public /* synthetic */ wr5(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
-    public final void a() {
-        if (this.d) {
-            return;
-        }
-        AnimatorSet animatorSet = this.c;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-        }
-        this.d = true;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.c = animatorSet2;
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(this, (Property<wr5, Float>) View.SCALE_X, getScaleX(), 1.05f, 1.0f), ObjectAnimator.ofFloat(this, (Property<wr5, Float>) View.SCALE_Y, getScaleY(), 1.05f, 1.0f));
-        this.c.setInterpolator(k63.g);
-        this.c.setDuration(400L);
-        this.c.start();
-    }
-
-    public final void b(boolean z, boolean z2) {
-        ValueAnimator ofFloat;
-        if (this.e != z) {
-            this.e = z;
-            vr5 vr5Var = this.a;
-            if (z) {
-                vr5Var.b(3.0d);
-            }
-            if (vr5Var.h != z) {
-                vr5Var.h = z;
-                ValueAnimator valueAnimator = vr5Var.j;
-                if (valueAnimator != null) {
-                    valueAnimator.removeAllUpdateListeners();
-                    vr5Var.j.cancel();
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        e eVar;
+        byte b = this.a;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
+        switch (b) {
+            case 0:
+                bs5 bs5Var = (bs5) obj3;
+                Runnable runnable = (Runnable) obj;
+                int intValue = ((Integer) ((ArrayList) obj2).get(i)).intValue();
+                if (intValue == 0) {
+                    bs5Var.l();
+                    break;
+                } else if (intValue == 1) {
+                    bs5Var.m();
+                    break;
+                } else if (intValue == 2) {
+                    bs5Var.q();
+                    break;
+                } else if (intValue == 3) {
+                    runnable.run();
+                    break;
+                } else if (intValue == 4 && (eVar = bs5Var.a) != null && eVar.getParentActivity() != null) {
+                    try {
+                        if (bs5Var.a.getParentActivity().checkSelfPermission("android.permission.CAMERA") == 0) {
+                            Intent intent = new Intent("android.media.action.VIDEO_CAPTURE");
+                            File t0 = pl.t0(false);
+                            if (t0 != null) {
+                                if (Build.VERSION.SDK_INT >= 24) {
+                                    Activity parentActivity = bs5Var.a.getParentActivity();
+                                    a.d();
+                                    intent.putExtra("output", FileProvider.c(parentActivity, "org.telegram.messenger.beta.provider", t0));
+                                    intent.addFlags(2);
+                                    intent.addFlags(1);
+                                } else {
+                                    intent.putExtra("output", Uri.fromFile(t0));
+                                }
+                                intent.putExtra("android.intent.extras.CAMERA_FACING", 1);
+                                intent.putExtra("android.intent.extras.LENS_FACING_FRONT", 1);
+                                intent.putExtra("android.intent.extra.USE_FRONT_CAMERA", true);
+                                intent.putExtra("android.intent.extra.durationLimit", 10);
+                                bs5Var.f = t0.getAbsolutePath();
+                            }
+                            bs5Var.a.startActivityForResult(intent, 15);
+                            break;
+                        } else {
+                            bs5Var.a.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 19);
+                            break;
+                        }
+                    } catch (Exception e) {
+                        ef4.g(e, true);
+                        return;
+                    }
                 }
-                if (z) {
-                    ofFloat = ValueAnimator.ofFloat(vr5Var.i, 0.0f);
-                    vr5Var.j = ofFloat;
-                    vr5Var.k = (int) (2000.0f / pl.t);
-                } else {
-                    vr5Var.k = 0;
-                    ofFloat = ValueAnimator.ofFloat(vr5Var.i, 1.0f);
-                    vr5Var.j = ofFloat;
+                break;
+            default:
+                f0 f0Var = (f0) obj3;
+                jvb jvbVar = (jvb) obj2;
+                g0 g0Var = (g0) obj;
+                ThemeActivity themeActivity = f0Var.e;
+                if (themeActivity.getParentActivity() != null) {
+                    if (i != 0) {
+                        if (i != 1) {
+                            if (i != 2) {
+                                if (i == 3 && themeActivity.getParentActivity() != null) {
+                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(themeActivity.getParentActivity());
+                                    String M0 = ag6.M0(2131751441, "DeleteThemeTitle");
+                                    qd qdVar = alertDialog$Builder.a;
+                                    qdVar.S = M0;
+                                    qdVar.U = ag6.M0(2131751442, "DeleteThemeAlert");
+                                    alertDialog$Builder.j(ag6.M0(2131751555, "Delete"), new wa8((Object) f0Var, (Object) g0Var, (Object) jvbVar, (byte) 17));
+                                    alertDialog$Builder.g(ag6.M0(2131752562, "Cancel"), null);
+                                    themeActivity.showDialog(qdVar);
+                                    TextView textView = (TextView) qdVar.c(-1);
+                                    if (textView != null) {
+                                        jwb.X(textView, lvb.q7, null);
+                                        break;
+                                    }
+                                }
+                            } else {
+                                themeActivity.presentFragment(new lyb(jvbVar.b, jvbVar, false));
+                                break;
+                            }
+                        } else if (jvbVar.r != null) {
+                            String str = "https://" + themeActivity.getMessagesController().P2 + "/addtheme/" + jvbVar.r.slug;
+                            themeActivity.showDialog(new fla(themeActivity.getParentActivity(), null, str, false, str, false, null));
+                            break;
+                        } else {
+                            themeActivity.getMessagesController().K4(jvbVar.b, jvbVar);
+                            rt7.e().k(rt7.x4, jvbVar.b, jvbVar);
+                            break;
+                        }
+                    } else {
+                        rj.T(themeActivity, i == 1 ? 2 : 1, jvbVar.b, jvbVar);
+                        break;
+                    }
                 }
-                ofFloat.addUpdateListener(new yh4((Object) vr5Var, (byte) 15));
-                ValueAnimator valueAnimator2 = vr5Var.j;
-                if (z2) {
-                    valueAnimator2.setDuration(150L);
-                } else {
-                    valueAnimator2.setDuration(1000L);
-                }
-                vr5Var.j.start();
-                invalidate();
-            }
+                break;
         }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.f) {
-            vr5 vr5Var = this.a;
-            vr5Var.c();
-            vr5Var.a(canvas, getWidth() / 2, getHeight() / 2, this);
-        }
-        super.onDraw(canvas);
-    }
-
-    public void setAmplitude(double d) {
-        if (this.e) {
-            return;
-        }
-        vr5 vr5Var = this.a;
-        if (d > 1.5d) {
-            vr5Var.b(d);
-        } else {
-            vr5Var.b(0.0d);
-        }
-    }
-
-    public void setRoundRadius(int i) {
-        this.b.setRoundRadius(i);
-    }
-
-    public void setShowWaves(boolean z) {
-        vr5 vr5Var = this.a;
-        if (vr5Var.e != z) {
-            invalidate();
-        }
-        vr5Var.e = z;
     }
 }

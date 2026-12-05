@@ -1,64 +1,26 @@
 // default package
 
-import android.content.Context;
+import android.text.style.ClickableSpan;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class rc2 extends FrameLayout implements ptb {
-    public final fu a;
-    public final RadialProgressView b;
-    public final stb c;
-    public float d;
-    public int e;
+public final class rc2 extends ClickableSpan {
+    public final TLRPC.User a;
+    public final /* synthetic */ sc2 b;
 
-    public rc2(Context context, stb stbVar) {
-        super(context);
-        this.c = stbVar;
-        fu fuVar = new fu(this, context);
-        this.a = fuVar;
-        fuVar.setWillNotDraw(false);
-        addView(fuVar, sye.e(36, 36, 17));
-        RadialProgressView radialProgressView = new RadialProgressView(context, stbVar);
-        this.b = radialProgressView;
-        radialProgressView.setSize(pl.M(28.0f));
-        radialProgressView.setProgressColor(wtb.v0(wtb.g1(stbVar) ? wtb.Ka : wtb.Zc, stbVar));
-        fuVar.addView(radialProgressView, sye.e(32, 32, 17));
+    public rc2(sc2 sc2Var, TLRPC.User user) {
+        this.b = sc2Var;
+        this.a = user;
     }
 
-    public final void a(float f, int i) {
-        if (this.d != f) {
-            invalidate();
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        ld2 ld2Var = this.b.a;
+        fd2 fd2Var = ld2Var.ib;
+        if (fd2Var != null) {
+            fd2Var.W(ld2Var, this.a, 0.0f, 0.0f);
         }
-        this.d = f;
-        this.e = i;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(44.0f), TLObject.FLAG_30));
-    }
-
-    public void setProgressVisible(boolean z) {
-        this.a.setVisibility(z ? 0 : 4);
-    }
-
-    @Override // ptb
-    public final void updateColors() {
-        stb stbVar = this.c;
-        try {
-            this.b.setProgressColor(wtb.v0(wtb.g1(stbVar) ? wtb.Ka : wtb.Zc, stbVar));
-            invalidate();
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
-    }
-
-    @Override // ptb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,44 +1,46 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class cj7 implements Runnable {
-    public final /* synthetic */ pj7 a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ TLRPC.Reaction d;
-    public final /* synthetic */ short e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ nic n;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ Object f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ cj7(pj7 pj7Var, String str, long j, TLRPC.Reaction reaction, int i, int i2, boolean z, nic nicVar) {
-        this.a = pj7Var;
-        this.b = str;
-        this.c = j;
-        this.d = reaction;
-        this.e = i;
-        this.f = i2;
-        this.h = z;
-        this.n = nicVar;
+    public /* synthetic */ cj7(Object obj, int i, int i2, int i3, int i4, byte b) {
+        this.a = b;
+        this.f = obj;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 
-    /*  JADX ERROR: Type inference failed
-        jadx.core.utils.exceptions.JadxOverflowException: Type inference error: updates count limit reached
-        	at jadx.core.utils.ErrorsCounter.addError(ErrorsCounter.java:59)
-        	at jadx.core.utils.ErrorsCounter.error(ErrorsCounter.java:31)
-        	at jadx.core.dex.attributes.nodes.NotificationAttrNode.addError(NotificationAttrNode.java:19)
-        	at jadx.core.dex.visitors.typeinference.TypeInferenceVisitor.visit(TypeInferenceVisitor.java:77)
-        */
     @Override // java.lang.Runnable
     public final void run() {
-        /*
-            Method dump skipped, instructions count: 665
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: cj7.run():void");
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = this.b;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                ((ak7) obj).D1(i4, i3, i2, i);
+                break;
+            default:
+                mub mubVar = (mub) obj;
+                mubVar.J = null;
+                mubVar.h = i4;
+                mubVar.n = i3;
+                mubVar.e = i2;
+                mubVar.f = i;
+                mubVar.g();
+                mubVar.requestLayout();
+                break;
+        }
     }
 }

@@ -1,345 +1,347 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class qfb {
-    public final int a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final HashMap d;
-    public final ArrayList e;
-    public final ArrayList f;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class qfb extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final Object b;
 
-    public qfb(int i, ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList();
-        this.b = arrayList2;
-        this.c = new ArrayList();
-        this.d = new HashMap();
-        this.e = new ArrayList();
-        this.f = new ArrayList();
-        int i2 = 0;
-        if (a(arrayList, TLRPC.TL_privacyValueAllowAll.class) != null) {
-            this.a = 4;
-            arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowAll());
-            TLRPC.TL_privacyValueDisallowUsers tL_privacyValueDisallowUsers = (TLRPC.TL_privacyValueDisallowUsers) a(arrayList, TLRPC.TL_privacyValueDisallowUsers.class);
-            if (tL_privacyValueDisallowUsers != null) {
-                TLRPC.TL_inputPrivacyValueDisallowUsers tL_inputPrivacyValueDisallowUsers = new TLRPC.TL_inputPrivacyValueDisallowUsers();
-                ah7 s1 = ah7.s1(i);
-                while (i2 < tL_privacyValueDisallowUsers.users.size()) {
-                    Long l = tL_privacyValueDisallowUsers.users.get(i2);
-                    l.getClass();
-                    TLRPC.InputUser q1 = s1.q1(s1.X1(l));
-                    if (!(q1 instanceof TLRPC.TL_inputUserEmpty)) {
-                        tL_inputPrivacyValueDisallowUsers.users.add(q1);
-                        this.c.add(l);
-                        this.e.add(q1);
-                    }
-                    i2++;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qfb(Activity activity) {
+        super(activity);
+        this.a = (byte) 5;
+        this.b = new u51(this);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ufb ufbVar = (ufb) obj;
+                if (ufbVar.E <= 0.0f || ufbVar.s == null) {
+                    canvas2 = canvas;
+                } else {
+                    ufbVar.w.reset();
+                    float width = getWidth() / ufbVar.n.getWidth();
+                    ufbVar.w.postScale(width, width);
+                    ufbVar.r.setLocalMatrix(ufbVar.w);
+                    ufbVar.s.setAlpha((int) (ufbVar.E * 255.0f));
+                    canvas2 = canvas;
+                    canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), ufbVar.s);
                 }
-                this.b.add(tL_inputPrivacyValueDisallowUsers);
-                return;
-            }
-            return;
-        }
-        if (a(arrayList, TLRPC.TL_privacyValueAllowCloseFriends.class) != null) {
-            this.a = 1;
-            arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowCloseFriends());
-            return;
-        }
-        TLRPC.TL_privacyValueAllowUsers tL_privacyValueAllowUsers = (TLRPC.TL_privacyValueAllowUsers) a(arrayList, TLRPC.TL_privacyValueAllowUsers.class);
-        if (tL_privacyValueAllowUsers != null) {
-            this.a = 3;
-            TLRPC.TL_inputPrivacyValueAllowUsers tL_inputPrivacyValueAllowUsers = new TLRPC.TL_inputPrivacyValueAllowUsers();
-            ah7 s12 = ah7.s1(i);
-            while (i2 < tL_privacyValueAllowUsers.users.size()) {
-                Long l2 = tL_privacyValueAllowUsers.users.get(i2);
-                l2.getClass();
-                TLRPC.InputUser q12 = s12.q1(s12.X1(l2));
-                if (!(q12 instanceof TLRPC.TL_inputUserEmpty)) {
-                    tL_inputPrivacyValueAllowUsers.users.add(q12);
-                    this.c.add(l2);
-                    this.e.add(q12);
+                super.dispatchDraw(canvas2);
+                break;
+            case 1:
+            default:
+                super.dispatchDraw(canvas);
+                break;
+            case 2:
+                jmb jmbVar = (jmb) obj;
+                jmbVar.c(canvas);
+                super.dispatchDraw(canvas);
+                float f = jmbVar.g0.c;
+                float f2 = jmbVar.f0.c;
+                float f3 = f / 2.0f;
+                float translationX = jmbVar.e.getTranslationX() + (f2 - f3) + jmbVar.e.getPaddingLeft();
+                float paddingTop = jmbVar.e.getPaddingTop() + jmbVar.e.getTop();
+                float min = Math.min(jmbVar.e.getTranslationX() + f2 + f3 + jmbVar.e.getPaddingLeft(), jmbVar.getWidth() - jmbVar.d.getPaddingRight());
+                float bottom = jmbVar.e.getBottom();
+                float e = jmbVar.U.e(false, jmbVar.e.canScrollHorizontally(-1) ? 1.0f : 0.0f);
+                if (e > 0.0f) {
+                    int i = (int) translationX;
+                    lvb.F4.setBounds(i, (int) paddingTop, pl.M(32.0f) + i, (int) bottom);
+                    lvb.F4.setAlpha((int) (e * 255.0f));
+                    lvb.F4.draw(canvas);
                 }
-                i2++;
-            }
-            this.b.add(tL_inputPrivacyValueAllowUsers);
-            return;
-        }
-        if (a(arrayList, TLRPC.TL_privacyValueAllowContacts.class) == null) {
-            this.a = 4;
-            return;
-        }
-        this.a = 2;
-        arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowContacts());
-        TLRPC.TL_privacyValueDisallowUsers tL_privacyValueDisallowUsers2 = (TLRPC.TL_privacyValueDisallowUsers) a(arrayList, TLRPC.TL_privacyValueDisallowUsers.class);
-        if (tL_privacyValueDisallowUsers2 != null) {
-            TLRPC.TL_inputPrivacyValueDisallowUsers tL_inputPrivacyValueDisallowUsers2 = new TLRPC.TL_inputPrivacyValueDisallowUsers();
-            ah7 s13 = ah7.s1(i);
-            while (i2 < tL_privacyValueDisallowUsers2.users.size()) {
-                Long l3 = tL_privacyValueDisallowUsers2.users.get(i2);
-                l3.getClass();
-                TLRPC.InputUser q13 = s13.q1(s13.X1(l3));
-                if (!(q13 instanceof TLRPC.TL_inputUserEmpty)) {
-                    tL_inputPrivacyValueDisallowUsers2.users.add(q13);
-                    this.c.add(l3);
-                    this.e.add(q13);
+                float e2 = jmbVar.V.e(false, jmbVar.e.canScrollHorizontally(1) ? 1.0f : 0.0f);
+                if (e2 > 0.0f) {
+                    int i2 = (int) min;
+                    lvb.E4.setBounds(i2 - pl.M(32.0f), (int) paddingTop, i2, (int) bottom);
+                    lvb.E4.setAlpha((int) (e2 * 255.0f));
+                    lvb.E4.draw(canvas);
                 }
-                i2++;
-            }
-            this.b.add(tL_inputPrivacyValueDisallowUsers2);
+                canvas.restore();
+                if (jmbVar.S.c < 1.0f) {
+                    canvas.restore();
+                    canvas.restore();
+                    break;
+                }
+                break;
         }
     }
 
-    public static TLRPC.PrivacyRule a(ArrayList arrayList, Class cls) {
-        for (int i = 0; i < arrayList.size(); i++) {
-            TLRPC.PrivacyRule privacyRule = (TLRPC.PrivacyRule) arrayList.get(i);
-            if (cls.isInstance(privacyRule)) {
-                return privacyRule;
-            }
-        }
-        return null;
-    }
-
-    public final boolean b(TLRPC.User user) {
-        if (user == null) {
-            return false;
-        }
-        ArrayList arrayList = this.c;
-        int i = this.a;
-        if (i == 4) {
-            return !arrayList.contains(Long.valueOf(user.id));
-        }
-        if (i == 2) {
-            return !arrayList.contains(Long.valueOf(user.id)) && user.contact;
-        }
-        if (i == 1) {
-            return user.close_friend;
-        }
-        if (i == 3) {
-            if (arrayList.contains(Long.valueOf(user.id))) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchKeyEventPreIme(KeyEvent keyEvent) {
+        switch (this.a) {
+            case 0:
+                if (keyEvent == null || keyEvent.getKeyCode() != 4 || keyEvent.getAction() != 1) {
+                    return super.dispatchKeyEventPreIme(keyEvent);
+                }
+                ((ufb) this.b).onBackPressed();
                 return true;
-            }
-            Iterator it = this.d.values().iterator();
-            while (it.hasNext()) {
-                if (((ArrayList) it.next()).contains(Long.valueOf(user.id))) {
-                    return true;
-                }
-            }
+            default:
+                return super.dispatchKeyEventPreIme(keyEvent);
         }
-        return false;
     }
 
-    public final String toString() {
-        int size;
-        ArrayList arrayList = this.f;
-        if (!arrayList.isEmpty()) {
-            return qf6.G(arrayList.size(), "StoryPrivacyRecipients", new Object[0]);
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 5:
+                float a = ((u51) this.b).a(0.03f);
+                canvas.save();
+                canvas.scale(a, a, getWidth() / 2.0f, getHeight() / 2.0f);
+                super.draw(canvas);
+                canvas.restore();
+                break;
+            default:
+                super.draw(canvas);
+                break;
         }
-        ArrayList arrayList2 = this.b;
-        if (arrayList2.isEmpty()) {
-            return qf6.M0(2131744170, null);
-        }
-        TLRPC.InputPrivacyRule inputPrivacyRule = (TLRPC.InputPrivacyRule) arrayList2.get(0);
-        int i = this.a;
-        if (i == 4) {
-            TLRPC.InputPrivacyRule inputPrivacyRule2 = arrayList2.size() >= 2 ? (TLRPC.InputPrivacyRule) arrayList2.get(1) : null;
-            return (!(inputPrivacyRule2 instanceof TLRPC.TL_inputPrivacyValueDisallowUsers) || (size = ((TLRPC.TL_inputPrivacyValueDisallowUsers) inputPrivacyRule2).users.size()) <= 0) ? qf6.M0(2131744182, null) : qf6.G(size, "StoryPrivacyEveryoneExclude", new Object[0]);
-        }
-        if (i == 1) {
-            return qf6.M0(2131744189, null);
-        }
-        if (i == 3 && (inputPrivacyRule instanceof TLRPC.TL_inputPrivacyValueAllowUsers)) {
-            return qf6.G(((TLRPC.TL_inputPrivacyValueAllowUsers) inputPrivacyRule).users.size(), "StoryPrivacyContacts", new Object[0]);
-        }
-        if (i == 2) {
-            TLRPC.InputPrivacyRule inputPrivacyRule3 = arrayList2.size() >= 2 ? (TLRPC.InputPrivacyRule) arrayList2.get(1) : null;
-            if (!(inputPrivacyRule3 instanceof TLRPC.TL_inputPrivacyValueDisallowUsers)) {
-                return qf6.M0(2131744197, null);
-            }
-            int size2 = ((TLRPC.TL_inputPrivacyValueDisallowUsers) inputPrivacyRule3).users.size();
-            return size2 > 0 ? qf6.G(size2, "StoryPrivacyContactsExclude", new Object[0]) : qf6.M0(2131744197, null);
-        }
-        if (i != 0) {
-            return qf6.M0(2131744170, null);
-        }
-        if (!(inputPrivacyRule instanceof TLRPC.TL_inputPrivacyValueAllowUsers)) {
-            return qf6.M0(2131744170, null);
-        }
-        int size3 = ((TLRPC.TL_inputPrivacyValueAllowUsers) inputPrivacyRule).users.size();
-        return size3 <= 0 ? qf6.M0(2131744170, null) : qf6.G(size3, "StoryPrivacyContacts", new Object[0]);
     }
 
-    public qfb() {
-        ArrayList arrayList = new ArrayList();
-        this.b = arrayList;
-        this.c = new ArrayList();
-        this.d = new HashMap();
-        this.e = new ArrayList();
-        this.f = new ArrayList();
-        this.a = 4;
-        arrayList.add(new TLRPC.TL_inputPrivacyValueAllowAll());
-    }
-
-    public qfb(int i, int i2, ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList();
-        this.b = arrayList2;
-        this.c = new ArrayList();
-        this.d = new HashMap();
-        this.e = new ArrayList();
-        ArrayList arrayList3 = new ArrayList();
-        this.f = arrayList3;
-        this.a = i;
-        int i3 = 0;
-        if (i == 4) {
-            arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowAll());
-            if (i2 < 0 || arrayList == null || arrayList.isEmpty()) {
-                return;
-            }
-            TLRPC.TL_inputPrivacyValueDisallowUsers tL_inputPrivacyValueDisallowUsers = new TLRPC.TL_inputPrivacyValueDisallowUsers();
-            while (i3 < arrayList.size()) {
-                Long l = (Long) arrayList.get(i3);
-                l.longValue();
-                this.c.add(l);
-                ah7 s1 = ah7.s1(i2);
-                TLRPC.InputUser q1 = s1.q1(s1.X1(l));
-                if (!(q1 instanceof TLRPC.TL_inputUserEmpty)) {
-                    tL_inputPrivacyValueDisallowUsers.users.add(q1);
-                    this.e.add(q1);
-                }
-                i3++;
-            }
-            this.b.add(tL_inputPrivacyValueDisallowUsers);
-            return;
-        }
-        if (i == 1) {
-            arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowCloseFriends());
-            return;
-        }
-        if (i == 2) {
-            arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowContacts());
-            if (i2 < 0 || arrayList == null || arrayList.isEmpty()) {
-                return;
-            }
-            TLRPC.TL_inputPrivacyValueDisallowUsers tL_inputPrivacyValueDisallowUsers2 = new TLRPC.TL_inputPrivacyValueDisallowUsers();
-            while (i3 < arrayList.size()) {
-                Long l2 = (Long) arrayList.get(i3);
-                l2.longValue();
-                this.c.add(l2);
-                ah7 s12 = ah7.s1(i2);
-                TLRPC.InputUser q12 = s12.q1(s12.X1(l2));
-                if (!(q12 instanceof TLRPC.TL_inputUserEmpty)) {
-                    tL_inputPrivacyValueDisallowUsers2.users.add(q12);
-                    this.e.add(q12);
-                }
-                i3++;
-            }
-            this.b.add(tL_inputPrivacyValueDisallowUsers2);
-            return;
-        }
-        if (i != 3) {
-            if (i != 5 || arrayList == null) {
-                return;
-            }
-            arrayList3.addAll(arrayList);
-            return;
-        }
-        TLRPC.TL_inputPrivacyValueAllowUsers tL_inputPrivacyValueAllowUsers = new TLRPC.TL_inputPrivacyValueAllowUsers();
-        if (i2 >= 0 && arrayList != null && !arrayList.isEmpty()) {
-            while (i3 < arrayList.size()) {
-                Long l3 = (Long) arrayList.get(i3);
-                l3.longValue();
-                this.c.add(l3);
-                ah7 s13 = ah7.s1(i2);
-                TLRPC.InputUser q13 = s13.q1(s13.X1(l3));
-                if (!(q13 instanceof TLRPC.TL_inputUserEmpty)) {
-                    tL_inputPrivacyValueAllowUsers.users.add(q13);
-                    this.e.add(q13);
-                }
-                i3++;
-            }
-        }
-        this.b.add(tL_inputPrivacyValueAllowUsers);
-    }
-
-    public qfb(int i, ArrayList arrayList, int i2) {
-        ArrayList arrayList2 = new ArrayList();
-        this.b = arrayList2;
-        this.c = new ArrayList();
-        this.d = new HashMap();
-        this.e = new ArrayList();
-        this.f = new ArrayList();
-        this.a = i;
-        int i3 = 0;
-        if (i == 4) {
-            arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowAll());
-            if (arrayList.isEmpty()) {
-                return;
-            }
-            TLRPC.TL_inputPrivacyValueDisallowUsers tL_inputPrivacyValueDisallowUsers = new TLRPC.TL_inputPrivacyValueDisallowUsers();
-            while (i3 < arrayList.size()) {
-                TLRPC.InputUser inputUser = (TLRPC.InputUser) arrayList.get(i3);
-                if (inputUser != null) {
-                    tL_inputPrivacyValueDisallowUsers.users.add(inputUser);
-                    this.c.add(Long.valueOf(inputUser.user_id));
-                    this.e.add(inputUser);
-                }
-                i3++;
-            }
-            this.b.add(tL_inputPrivacyValueDisallowUsers);
-            return;
-        }
-        if (i == 1) {
-            arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowCloseFriends());
-            return;
-        }
-        if (i == 2) {
-            arrayList2.add(new TLRPC.TL_inputPrivacyValueAllowContacts());
-            if (arrayList.isEmpty()) {
-                return;
-            }
-            TLRPC.TL_inputPrivacyValueDisallowUsers tL_inputPrivacyValueDisallowUsers2 = new TLRPC.TL_inputPrivacyValueDisallowUsers();
-            while (i3 < arrayList.size()) {
-                TLRPC.InputUser inputUser2 = (TLRPC.InputUser) arrayList.get(i3);
-                if (inputUser2 != null) {
-                    tL_inputPrivacyValueDisallowUsers2.users.add(inputUser2);
-                    this.c.add(Long.valueOf(inputUser2.user_id));
-                    this.e.add(inputUser2);
-                }
-                i3++;
-            }
-            this.b.add(tL_inputPrivacyValueDisallowUsers2);
-            return;
-        }
-        if (i != 3) {
-            if (i == 5) {
-                while (i3 < arrayList.size()) {
-                    TLRPC.InputUser inputUser3 = (TLRPC.InputUser) arrayList.get(i3);
-                    if (inputUser3 != null) {
-                        this.f.add(Long.valueOf(inputUser3.user_id));
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        a aVar;
+        zo5 zo5Var;
+        zo5 zo5Var2;
+        a aVar2;
+        a aVar3;
+        byte b = this.a;
+        int i = 0;
+        Object obj = this.b;
+        switch (b) {
+            case 3:
+                boolean drawChild = super.drawChild(canvas, view, j);
+                cyb cybVar = (cyb) obj;
+                aVar = ((e) cybVar).actionBar;
+                if (view == aVar) {
+                    zo5Var = ((e) cybVar).parentLayout;
+                    if (zo5Var != null) {
+                        zo5Var2 = ((e) cybVar).parentLayout;
+                        aVar2 = ((e) cybVar).actionBar;
+                        if (aVar2.getVisibility() == 0) {
+                            aVar3 = ((e) cybVar).actionBar;
+                            i = aVar3.getMeasuredHeight();
+                        }
+                        ((ActionBarLayout) zo5Var2).o(canvas, i);
                     }
-                    i3++;
                 }
-                return;
-            }
-            return;
-        }
-        TLRPC.TL_inputPrivacyValueAllowUsers tL_inputPrivacyValueAllowUsers = new TLRPC.TL_inputPrivacyValueAllowUsers();
-        if (!arrayList.isEmpty()) {
-            while (i3 < arrayList.size()) {
-                TLRPC.InputUser inputUser4 = (TLRPC.InputUser) arrayList.get(i3);
-                if (inputUser4 != null) {
-                    tL_inputPrivacyValueAllowUsers.users.add(inputUser4);
-                    this.c.add(Long.valueOf(inputUser4.user_id));
-                    this.e.add(inputUser4);
+                return drawChild;
+            case 4:
+                f7c f7cVar = (f7c) obj;
+                if (view == f7cVar.b1 && f7cVar.isInPreviewMode()) {
+                    ((ActionBarLayout) f7cVar.getParentLayout()).n(canvas, (int) (f7cVar.X * 255.0f), (int) (f7cVar.b1.getY() + f7cVar.b1.getMeasuredHeight()));
                 }
-                i3++;
-            }
+                return super.drawChild(canvas, view, j);
+            case 8:
+                if (!((wyc) obj).a || view.getTag() == wyc.o0) {
+                    return super.drawChild(canvas, view, j);
+                }
+                return false;
+            default:
+                return super.drawChild(canvas, view, j);
         }
-        this.b.add(tL_inputPrivacyValueAllowUsers);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 7:
+                yhc yhcVar = (yhc) this.b;
+                int translationY = (int) ((yhcVar.m1 - yhcVar.r0) - getTranslationY());
+                Drawable drawable = yhcVar.h1;
+                drawable.setBounds(0, translationY, getMeasuredWidth(), getMeasuredHeight());
+                drawable.draw(canvas);
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 7:
+                yhc yhcVar = (yhc) obj;
+                if (motionEvent.getAction() != 0 || yhcVar.m1 == 0 || motionEvent.getY() >= yhcVar.m1) {
+                    return super.onInterceptTouchEvent(motionEvent);
+                }
+                yhcVar.dismiss();
+                return true;
+            case 8:
+                return ((wyc) obj).a || super.onInterceptTouchEvent(motionEvent);
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 2:
+                jmb jmbVar = (jmb) obj;
+                setPadding(jmbVar.n, jmbVar.h == 0 ? pl.M(8.0f) : pl.M(6.66f), jmbVar.n, jmbVar.h == 0 ? pl.M(6.66f) : pl.M(8.0f));
+                super.onMeasure(i, i2);
+                break;
+            case 3:
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                setMeasuredDimension(size, size2);
+                cyb cybVar = (cyb) obj;
+                aVar = ((e) cybVar).actionBar;
+                measureChildWithMargins(aVar, i, 0, i2, 0);
+                aVar2 = ((e) cybVar).actionBar;
+                int measuredHeight = aVar2.getMeasuredHeight();
+                aVar3 = ((e) cybVar).actionBar;
+                if (aVar3.getVisibility() == 0) {
+                    size2 -= measuredHeight;
+                }
+                ((FrameLayout.LayoutParams) cybVar.p0.getLayoutParams()).topMargin = measuredHeight;
+                cybVar.p0.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+                measureChildWithMargins(cybVar.r0, i, 0, i2, 0);
+                break;
+            case 4:
+            case 5:
+            default:
+                super.onMeasure(i, i2);
+                break;
+            case 6:
+                super.onMeasure(i, i2);
+                ((ViewGroup.MarginLayoutParams) ((efc) obj).M.getLayoutParams()).topMargin = pl.M(16.0f) + pl.m;
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 7:
+                return !((yhc) this.b).I && super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onWindowFocusChanged(boolean z) {
+        switch (this.a) {
+            case 9:
+                super.onWindowFocusChanged(z);
+                if (z) {
+                    ((f2d) this.b).k0(true);
+                    break;
+                }
+                break;
+            default:
+                super.onWindowFocusChanged(z);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setPressed(boolean z) {
+        switch (this.a) {
+            case 5:
+                super.setPressed(z);
+                ((u51) this.b).c(z);
+                break;
+            default:
+                super.setPressed(z);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 1:
+                bjb bjbVar = (bjb) obj;
+                if (getTranslationY() != f && bjbVar.d1 != null) {
+                    super.setTranslationY(f);
+                    bjbVar.d1.y();
+                    break;
+                }
+                break;
+            case 7:
+                super.setTranslationY(f);
+                ((yhc) obj).z0();
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 2:
+                jmb jmbVar = (jmb) this.b;
+                boolean z = getVisibility() == i;
+                super.setVisibility(i);
+                if (!z) {
+                    boolean z2 = i == 0;
+                    if (jmbVar.e != null) {
+                        for (int i2 = 0; i2 < jmbVar.e.getChildCount(); i2++) {
+                            gmb gmbVar = jmbVar.e;
+                            if (z2) {
+                                imb imbVar = (imb) gmbVar.getChildAt(i2);
+                                Drawable drawable = imbVar.b;
+                                if (drawable instanceof em) {
+                                    ((em) drawable).b(imbVar);
+                                }
+                                imbVar.c = true;
+                            } else {
+                                imb imbVar2 = (imb) gmbVar.getChildAt(i2);
+                                Drawable drawable2 = imbVar2.b;
+                                if (drawable2 instanceof em) {
+                                    ((em) drawable2).o(imbVar2);
+                                }
+                                imbVar2.c = false;
+                            }
+                        }
+                        break;
+                    }
+                }
+                break;
+            default:
+                super.setVisibility(i);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qfb(byte b, Context context, Object obj) {
+        super(context);
+        this.a = b;
+        this.b = obj;
     }
 }

@@ -1,36 +1,24 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class a7c extends Drawable {
-    public Paint a;
-    public RectF b;
+public final class a7c extends ke9 {
+    public final /* synthetic */ byte a;
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        RectF rectF = this.b;
-        rectF.set(getBounds());
-        rectF.inset(pl.M(1.0f), (rectF.height() - pl.M(28.0f)) / 2.0f);
-        canvas.drawRoundRect(rectF, pl.M(14.0f), pl.M(14.0f), this.a);
+    public /* synthetic */ a7c(byte b) {
+        this.a = b;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    @Override // ke9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
+    private final void c(RecyclerView recyclerView, int i, int i2) {
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    private final void d(RecyclerView recyclerView, int i, int i2) {
     }
 }

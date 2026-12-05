@@ -1,44 +1,191 @@
 // default package
 
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraView;
+import android.hardware.camera2.CameraDevice;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class yt9 implements CameraView.CameraViewDelegate, CameraController.VideoTakeCallback {
-    public final /* synthetic */ au9 a;
+public final class yt9 extends CameraDevice.StateCallback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fu9 b;
 
-    public /* synthetic */ yt9(au9 au9Var) {
-        this.a = au9Var;
+    public /* synthetic */ yt9(fu9 fu9Var, byte b) {
+        this.a = b;
+        this.b = fu9Var;
     }
 
-    @Override // org.telegram.messenger.camera.CameraView.CameraViewDelegate
-    public final void onCameraInit() {
-        au9 au9Var = this.a;
-        zt9 zt9Var = au9Var.a;
-        if (au9Var.c > 0) {
-            return;
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onClosed(CameraDevice cameraDevice) {
+        byte b = this.a;
+        fu9 fu9Var = this.b;
+        switch (b) {
+            case 0:
+                fu9Var.G(cameraDevice);
+                break;
+            default:
+                fu9Var.G(cameraDevice);
+                break;
         }
-        CameraController.getInstance().recordVideo(zt9Var.getCameraSessionObject(), au9Var.b, false, new yt9(au9Var), new xt9(au9Var, (byte) 1), zt9Var, true);
     }
 
-    @Override // org.telegram.messenger.camera.CameraController.VideoTakeCallback
-    public final void onFinishVideoRecording(String str, long j) {
-        long currentTimeMillis = System.currentTimeMillis();
-        au9 au9Var = this.a;
-        au9Var.d = currentTimeMillis;
-        pl.r(au9Var.h);
-        if (au9Var.y) {
-            return;
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onDisconnected(CameraDevice cameraDevice) {
+        switch (this.a) {
+            case 0:
+                this.b.j.b("camera disconnected: id=" + cameraDevice.getId() + ", closing=" + this.b.u0.contains(cameraDevice));
+                if (!this.b.u0.contains(cameraDevice)) {
+                    fu9 fu9Var = this.b;
+                    if (cameraDevice != fu9Var.q0) {
+                        boolean z = (!fu9Var.U || this.b.Y || this.b.V) ? false : true;
+                        fu9 fu9Var2 = this.b;
+                        if (fu9Var2.y == cameraDevice) {
+                            fu9Var2.l();
+                            fu9Var2 = this.b;
+                            fu9Var2.y = null;
+                        }
+                        fu9Var2.m(cameraDevice, 1);
+                        if (z) {
+                            this.b.M(new IllegalStateException("Camera device disconnected"));
+                            break;
+                        }
+                    } else {
+                        fu9Var.C(cameraDevice, "disconnected", null);
+                        break;
+                    }
+                } else {
+                    cameraDevice.close();
+                    break;
+                }
+                break;
+            default:
+                fu9 fu9Var3 = this.b;
+                ju9 ju9Var = fu9Var3.j;
+                StringBuilder sb = new StringBuilder("warm camera disconnected: id=");
+                sb.append(cameraDevice.getId());
+                sb.append(", closing=");
+                ArrayList arrayList = fu9Var3.u0;
+                sb.append(arrayList.contains(cameraDevice));
+                ju9Var.b(sb.toString());
+                if (!arrayList.contains(cameraDevice)) {
+                    fu9Var3.C(cameraDevice, "disconnected", null);
+                    break;
+                } else {
+                    cameraDevice.close();
+                    break;
+                }
         }
-        if (j <= 1000) {
-            au9Var.a(false);
-            return;
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onError(CameraDevice cameraDevice, int i) {
+        byte b = this.a;
+        fu9 fu9Var = this.b;
+        switch (b) {
+            case 0:
+                ju9 ju9Var = fu9Var.j;
+                StringBuilder sb = new StringBuilder("camera error: id=");
+                sb.append(cameraDevice.getId());
+                sb.append(", error=");
+                sb.append(fu9.e(i));
+                sb.append(" (");
+                sb.append(i);
+                sb.append("), closing=");
+                ArrayList arrayList = fu9Var.u0;
+                sb.append(arrayList.contains(cameraDevice));
+                ju9Var.b(sb.toString());
+                if (!arrayList.contains(cameraDevice)) {
+                    if (cameraDevice != fu9Var.q0) {
+                        if (fu9Var.y == cameraDevice) {
+                            fu9Var.l();
+                            fu9Var.y = null;
+                        }
+                        fu9Var.m(cameraDevice, 1);
+                        fu9Var.M(new IllegalStateException("Camera device error: " + fu9.e(i) + " (" + i + ")"));
+                        break;
+                    } else {
+                        fu9Var.C(cameraDevice, "error=" + fu9.e(i) + " (" + i + ")", null);
+                        break;
+                    }
+                } else {
+                    cameraDevice.close();
+                    break;
+                }
+            default:
+                ju9 ju9Var2 = fu9Var.j;
+                StringBuilder sb2 = new StringBuilder("warm camera error: id=");
+                sb2.append(cameraDevice.getId());
+                sb2.append(", error=");
+                sb2.append(fu9.e(i));
+                sb2.append(" (");
+                sb2.append(i);
+                sb2.append("), closing=");
+                ArrayList arrayList2 = fu9Var.u0;
+                sb2.append(arrayList2.contains(cameraDevice));
+                ju9Var2.b(sb2.toString());
+                if (!arrayList2.contains(cameraDevice)) {
+                    fu9Var.C(cameraDevice, "error=" + fu9.e(i) + " (" + i + ")", new IllegalStateException("Warm camera device error: " + fu9.e(i) + " (" + i + ")"));
+                    break;
+                } else {
+                    cameraDevice.close();
+                    break;
+                }
         }
-        au9Var.a.destroy(true, null);
-        op0 op0Var = au9Var.n;
-        if (op0Var != null) {
-            op0Var.a(au9Var.b, str, Long.valueOf(j));
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onOpened(CameraDevice cameraDevice) {
+        String str;
+        switch (this.a) {
+            case 0:
+                ju9 ju9Var = this.b.j;
+                StringBuilder sb = new StringBuilder("camera opened: id=");
+                sb.append(cameraDevice.getId());
+                sb.append(", elapsedMs=");
+                sb.append(fu9.y(this.b.F0));
+                if (this.b.W) {
+                    str = ", switchElapsedMs=" + fu9.y(this.b.H0);
+                } else {
+                    str = "";
+                }
+                sb.append(str);
+                ju9Var.b(sb.toString());
+                if (this.b.U) {
+                    fu9 fu9Var = this.b;
+                    if (!fu9Var.V) {
+                        fu9Var.y = cameraDevice;
+                        if (!fu9Var.m0) {
+                            fu9Var.r();
+                            break;
+                        } else if (fu9Var.x0 == null && fu9Var.q0 != null) {
+                            fu9Var.s();
+                            break;
+                        } else {
+                            fu9Var.j.b("active camera opened; waiting for dual peer before sessions");
+                            break;
+                        }
+                    }
+                }
+                fu9 fu9Var2 = this.b;
+                fu9Var2.m(cameraDevice, fu9Var2.V ? 2 : 1);
+                break;
+            default:
+                if (this.b.U && !this.b.Y) {
+                    fu9 fu9Var3 = this.b;
+                    if (fu9Var3.m0 && fu9Var3.r0 != null && cameraDevice.getId().equals(this.b.r0.a)) {
+                        fu9 fu9Var4 = this.b;
+                        fu9Var4.q0 = cameraDevice;
+                        fu9Var4.j.b("warm camera opened: id=" + cameraDevice.getId() + ", facing=" + this.b.r0.b + ", elapsedMs=" + fu9.y(this.b.A0));
+                        fu9 fu9Var5 = this.b;
+                        if (fu9Var5.y != null && fu9Var5.z == null && !fu9Var5.V) {
+                            fu9Var5.j.b("both camera devices opened; configuring dual sessions");
+                            this.b.s();
+                            break;
+                        }
+                    }
+                }
+                this.b.j.b("stale warm camera open ignored: id=" + cameraDevice.getId());
+                this.b.m(cameraDevice, 1);
+                break;
         }
     }
 }

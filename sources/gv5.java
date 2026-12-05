@@ -1,20 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class gv5 {
-    public volatile boolean a;
-    public volatile int b;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.TextureView;
+import android.view.View;
+import android.widget.FrameLayout;
 
-    public final int a() {
-        if (!this.a) {
-            synchronized (this) {
-                if (!this.a) {
-                    this.b = mha.a.getInt("round_video_video_bitrate", 1200000);
-                    this.a = true;
-                }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public abstract class gv5 extends FrameLayout {
+    public static final /* synthetic */ int e = 0;
+    public bv5 a;
+    public fv5 b;
+    public ev5 c;
+    public boolean d;
+
+    public abstract View getButtonsLayout();
+
+    public abstract dv5 getCameraContainer();
+
+    public abstract RectF getCameraRect();
+
+    public abstract View getMuteImageView();
+
+    public abstract Paint getPaint();
+
+    public abstract TextureView getTextureView();
+
+    public final void setAnimationCallback(bv5 bv5Var) {
+        this.a = bv5Var;
+    }
+
+    public abstract void setInternalPadding(int i);
+
+    public abstract void setIsMessageTransition(boolean z);
+
+    public final void setRecordingUiFrameCallback(ev5 ev5Var) {
+        this.c = ev5Var;
+        if (ev5Var != null) {
+            boolean z = this.d;
+            ns1 ns1Var = ((bw1) ((ng9) ev5Var).b).a0;
+            if (ns1Var != null) {
+                ns1Var.setRoundVideoUiFrameClockActive(z);
             }
         }
-        return this.b;
+    }
+
+    public final void setTrimCallback(fv5 fv5Var) {
+        this.b = fv5Var;
     }
 }

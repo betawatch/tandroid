@@ -8,7 +8,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class lz implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -31,11 +31,11 @@ public final /* synthetic */ class lz implements View.OnClickListener {
                 tz tzVar = (tz) obj;
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    if (!mhc.C(j)) {
+                    if (!bjc.C(j)) {
                         Bundle bundle = new Bundle();
                         if (j > 0) {
                             bundle.putLong("user_id", j);
-                            if (j == ygc.h(tzVar.a).e()) {
+                            if (j == nic.h(tzVar.a).e()) {
                                 bundle.putBoolean("my_profile", true);
                             }
                         } else {
@@ -52,46 +52,46 @@ public final /* synthetic */ class lz implements View.OnClickListener {
                 tzVar.dismiss();
                 break;
             case 1:
-                sl3 sl3Var = (sl3) obj;
-                ah7 messagesController = sl3Var.getMessagesController();
+                rl3 rl3Var = (rl3) obj;
+                kh7 messagesController = rl3Var.getMessagesController();
                 long j2 = this.b;
                 boolean p2 = messagesController.p2(j2, 0L, null);
                 if (p2) {
-                    sl3Var.getNotificationsController().T(j2, 4, 0L);
+                    rl3Var.getNotificationsController().T(j2, 4, 0L);
                 } else {
-                    sl3Var.getNotificationsController().T(j2, 3, 0L);
+                    rl3Var.getNotificationsController().T(j2, 3, 0L);
                 }
-                c41.A(sl3Var, !p2, null).j();
-                sl3Var.finishPreviewFragment();
+                c41.A(rl3Var, !p2, null).j();
+                rl3Var.finishPreviewFragment();
                 break;
             case 2:
-                i15 i15Var = (i15) obj;
+                q15 q15Var = (q15) obj;
                 e S2 = LaunchActivity.S();
                 if (S2 != null) {
-                    i15Var.dismiss();
+                    q15Var.dismiss();
                     S2.presentFragment(ProfileActivity.Q2(j));
                     break;
                 }
                 break;
             case 3:
-                h06 h06Var = (h06) obj;
-                h06Var.dismiss();
+                q06 q06Var = (q06) obj;
+                q06Var.dismiss();
                 TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite = new TLRPC.TL_messages_importChatInvite();
-                tL_messages_importChatInvite.hash = h06Var.i1;
-                ConnectionsManager.getInstance(h06Var.a).sendRequestTyped(tL_messages_importChatInvite, null, new sy4((Object) h06Var, this.b, (Object) tL_messages_importChatInvite, (byte) 1), 2);
+                tL_messages_importChatInvite.hash = q06Var.i1;
+                ConnectionsManager.getInstance(q06Var.a).sendRequestTyped(tL_messages_importChatInvite, null, new az4((Object) q06Var, this.b, (Object) tL_messages_importChatInvite, (byte) 1), 2);
                 break;
             case 4:
-                ob8 ob8Var = (ob8) obj;
+                wc8 wc8Var = (wc8) obj;
                 Bundle bundle2 = new Bundle();
                 if (j >= 0) {
                     bundle2.putLong("user_id", j);
                 } else {
                     bundle2.putLong("chat_id", -j);
                 }
-                ob8Var.D0.L(new ProfileActivity(bundle2, null));
+                wc8Var.D0.L(new ProfileActivity(bundle2, null));
                 break;
             default:
-                ((ab9) obj).f.a(Long.valueOf(j));
+                ((hc9) obj).f.a(Long.valueOf(j));
                 break;
         }
     }

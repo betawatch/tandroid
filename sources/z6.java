@@ -1,28 +1,35 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class z6 implements View.OnClickListener {
+public final /* synthetic */ class z6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ a8 b;
+    public final /* synthetic */ s7 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ z6(a8 a8Var, byte b) {
+    public /* synthetic */ z6(s7 s7Var, int i, byte b) {
         this.a = b;
-        this.b = a8Var;
+        this.b = s7Var;
+        this.c = i;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        a8 a8Var = this.b;
+        int i = this.c;
+        s7 s7Var = this.b;
         switch (b) {
             case 0:
-                a8Var.b();
+                if (s7Var.b.getSwipeBack() != null) {
+                    s7Var.b.getSwipeBack().e(i);
+                    break;
+                }
                 break;
             default:
-                a8Var.b();
+                if (s7Var.b.getSwipeBack() != null) {
+                    s7Var.b.getSwipeBack().e(i);
+                    break;
+                }
                 break;
         }
     }

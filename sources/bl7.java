@@ -1,23 +1,22 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class bl7 extends c4 {
-    public static final Parcelable.Creator<bl7> CREATOR = new jcd((byte) 1);
-    public final PendingIntent a;
+public final class bl7 extends Exception {
+    public final byte a;
 
-    public bl7(PendingIntent pendingIntent) {
-        this.a = pendingIntent;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bl7(String str, Throwable th) {
+        super(str, th);
+        n4f.g(str, "Provided message must not be empty.");
+        this.a = (byte) 13;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.k(parcel, 1, this.a, i);
-        v4f.s(parcel, r);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public bl7(String str, int i) {
+        super(str);
+        n4f.g(str, "Provided message must not be empty.");
+        this.a = i;
     }
 }

@@ -4,7 +4,7 @@ import android.view.GestureDetector;
 import android.view.MotionEvent;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class j31 extends GestureDetector.SimpleOnGestureListener {
     public final /* synthetic */ y21 a;
@@ -21,7 +21,7 @@ public final class j31 extends GestureDetector.SimpleOnGestureListener {
         if (k21Var.s) {
             return false;
         }
-        on4 on4Var = y21.IN_OUT_OFFSET_Y;
+        xn4 xn4Var = y21.IN_OUT_OFFSET_Y;
         y21 y21Var = this.a;
         k21Var.w = y21Var.c(true);
         k21Var.x = y21Var.c(false);
@@ -39,17 +39,17 @@ public final class j31 extends GestureDetector.SimpleOnGestureListener {
         boolean z = (f < 0.0f && k21Var.w) || (f > 0.0f && k21Var.x);
         float signum = Math.signum(f);
         y21 y21Var = this.a;
-        nva nvaVar = new nva(y21Var, nva.o, signum * y21Var.getWidth() * 2.0f);
+        axa axaVar = new axa(y21Var, axa.o, signum * y21Var.getWidth() * 2.0f);
         if (!z) {
-            nvaVar.a(new su3(this) { // from class: h31
+            axaVar.a(new tu3(this) { // from class: h31
                 public final /* synthetic */ j31 b;
 
                 {
                     this.b = this;
                 }
 
-                @Override // su3
-                public final void a(nva nvaVar2, boolean z2, float f3, float f4) {
+                @Override // tu3
+                public final void a(axa axaVar2, boolean z2, float f3, float f4) {
                     byte b3 = b;
                     j31 j31Var = this.b;
                     switch (b3) {
@@ -62,23 +62,23 @@ public final class j31 extends GestureDetector.SimpleOnGestureListener {
                     }
                 }
             });
-            nvaVar.b(new g20(y21Var, (byte) 2));
+            axaVar.b(new g20(y21Var, (byte) 2));
         }
-        nvaVar.m.a(1.0f);
-        nvaVar.m.b(100.0f);
-        nvaVar.a = f;
-        nvaVar.h();
+        axaVar.m.a(1.0f);
+        axaVar.m.b(100.0f);
+        axaVar.a = f;
+        axaVar.h();
         if (z) {
-            nva nvaVar2 = new nva((Object) y21Var, (on4) nva.v, 0.0f);
-            nvaVar2.a(new su3(this) { // from class: h31
+            axa axaVar2 = new axa((Object) y21Var, (xn4) axa.v, 0.0f);
+            axaVar2.a(new tu3(this) { // from class: h31
                 public final /* synthetic */ j31 b;
 
                 {
                     this.b = this;
                 }
 
-                @Override // su3
-                public final void a(nva nvaVar22, boolean z2, float f3, float f4) {
+                @Override // tu3
+                public final void a(axa axaVar22, boolean z2, float f3, float f4) {
                     byte b3 = b2;
                     j31 j31Var = this.b;
                     switch (b3) {
@@ -91,11 +91,11 @@ public final class j31 extends GestureDetector.SimpleOnGestureListener {
                     }
                 }
             });
-            nvaVar2.b(new i31());
-            nvaVar.m.a(1.0f);
-            nvaVar.m.b(10.0f);
-            nvaVar.a = f;
-            nvaVar2.h();
+            axaVar2.b(new i31());
+            axaVar.m.a(1.0f);
+            axaVar.m.b(10.0f);
+            axaVar.a = f;
+            axaVar2.h();
         }
         k21Var.s = true;
         return true;

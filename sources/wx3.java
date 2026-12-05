@@ -1,35 +1,43 @@
 // default package
 
+import android.graphics.drawable.Drawable;
 import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class wx3 {
-    public float a;
-    public float b;
-    public boolean c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public boolean h;
-    public boolean i;
-    public gm j;
-    public long k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public float o;
-    public int p;
-    public TLRPC.Document q;
-    public final ImageReceiver r;
-    public String s;
+public final class wx3 implements qr5 {
+    public final /* synthetic */ xx3 a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ e97 c;
+    public final /* synthetic */ yx3 d;
 
-    public wx3() {
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.r = imageReceiver;
-        imageReceiver.A1 = true;
-        imageReceiver.b = true;
+    public wx3(yx3 yx3Var, xx3 xx3Var, boolean z, e97 e97Var) {
+        this.d = yx3Var;
+        this.a = xx3Var;
+        this.b = z;
+        this.c = e97Var;
+    }
+
+    @Override // qr5
+    public final void L(ImageReceiver imageReceiver) {
+        e97 e97Var;
+        if (this.b && (e97Var = this.c) != null && e97Var.G2() && imageReceiver.y() != null && imageReceiver.y().y == null) {
+            try {
+                this.d.H.performHapticFeedback(3, 1);
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+    @Override // qr5
+    public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        ImageReceiver imageReceiver2 = this.a.r;
+        if (imageReceiver2.y() != null) {
+            imageReceiver2.y().J(0, false, true);
+        }
+    }
+
+    @Override // qr5
+    public final void z0(int i, Drawable drawable) {
     }
 }

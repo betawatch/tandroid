@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class aa0 extends l13 {
+public final class aa0 extends k13 {
     public final long a;
     public final String b;
     public final String c;
@@ -21,8 +21,8 @@ public final class aa0 extends l13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof l13) {
-            aa0 aa0Var = (aa0) ((l13) obj);
+        if (obj instanceof k13) {
+            aa0 aa0Var = (aa0) ((k13) obj);
             if (this.a == aa0Var.a && this.b.equals(aa0Var.b)) {
                 String str = aa0Var.c;
                 String str2 = this.c;
@@ -55,6 +55,6 @@ public final class aa0 extends l13 {
         sb.append(", offset=");
         sb.append(this.d);
         sb.append(", importance=");
-        return ep9.k(sb, this.e, "}");
+        return io9.k(sb, this.e, "}");
     }
 }

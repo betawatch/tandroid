@@ -1,157 +1,107 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hg7 implements Runnable {
+public final /* synthetic */ class hg7 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jg7 b;
+    public final /* synthetic */ z71 b;
 
-    public /* synthetic */ hg7(jg7 jg7Var, byte b) {
+    public /* synthetic */ hg7(z71 z71Var, byte b) {
         this.a = b;
-        this.b = jg7Var;
+        this.b = z71Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:62:0x015e  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         int i;
-        int readInt32;
+        int i2;
         byte b = this.a;
-        SQLiteCursor sQLiteCursor = null;
-        r1 = null;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        r1 = null;
-        SQLiteCursor sQLiteCursor2 = null;
-        int i2 = 0;
-        jg7 jg7Var = this.b;
+        boolean z = true;
+        String str = "";
+        z71 z71Var = this.b;
         switch (b) {
             case 0:
-                long j = jg7Var.a;
-                SQLiteDatabase sQLiteDatabase = jg7Var.h.getMessagesStorage().b;
-                HashMap hashMap = new HashMap();
-                try {
-                    try {
-                        Locale locale = Locale.US;
-                        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT count FROM dialog_photos_count WHERE uid = " + j, new Object[0]);
-                        try {
-                            try {
-                                i = queryFinalized.next() ? queryFinalized.intValue(0) : 0;
-                                try {
-                                    queryFinalized.dispose();
-                                    try {
-                                        SQLiteCursor queryFinalized2 = sQLiteDatabase.queryFinalized("SELECT num, data FROM dialog_photos WHERE uid = " + j, new Object[0]);
-                                        while (queryFinalized2.next()) {
-                                            try {
-                                                try {
-                                                    int intValue = queryFinalized2.intValue(0);
-                                                    NativeByteBuffer byteBufferValue = queryFinalized2.byteBufferValue(1);
-                                                    TLRPC.Photo TLdeserialize = (byteBufferValue == null || (readInt32 = byteBufferValue.readInt32(false)) == 1450380236) ? null : TLRPC.Photo.TLdeserialize(byteBufferValue, readInt32, false);
-                                                    if (TLdeserialize != null) {
-                                                        int max = Math.max(intValue + 1, i);
-                                                        try {
-                                                            hashMap.put(Integer.valueOf(intValue), TLdeserialize);
-                                                            i = max;
-                                                        } catch (Exception unused) {
-                                                            sQLiteCursor2 = queryFinalized2;
-                                                            i2 = max;
-                                                            if (sQLiteCursor2 != null) {
-                                                            }
-                                                            i = i2;
-                                                            pl.e3(new fa5((Object) jg7Var, Math.max(i, hashMap.size()), (Object) hashMap, (byte) 13));
-                                                            return;
-                                                        }
-                                                    }
-                                                } catch (Exception unused2) {
-                                                    sQLiteCursor2 = queryFinalized2;
-                                                    i2 = i;
-                                                    if (sQLiteCursor2 != null) {
-                                                        sQLiteCursor2.dispose();
-                                                    }
-                                                    i = i2;
-                                                    pl.e3(new fa5((Object) jg7Var, Math.max(i, hashMap.size()), (Object) hashMap, (byte) 13));
-                                                    return;
-                                                }
-                                            } catch (Throwable th) {
-                                                th = th;
-                                                sQLiteCursor = queryFinalized2;
-                                                if (sQLiteCursor != null) {
-                                                    sQLiteCursor.dispose();
-                                                }
-                                                throw th;
-                                            }
-                                        }
-                                        queryFinalized2.dispose();
-                                    } catch (Exception unused3) {
-                                    }
-                                } catch (Exception unused4) {
-                                    sQLiteCursor2 = queryFinalized;
-                                }
-                            } catch (Throwable th2) {
-                                th = th2;
-                                sQLiteCursor = queryFinalized;
-                            }
-                        } catch (Exception unused5) {
-                            sQLiteCursor2 = queryFinalized;
+                if (!(tLObject instanceof TLRPC.TL_help_appConfigNotModified)) {
+                    if (!(tLObject instanceof TLRPC.TL_help_appConfig)) {
+                        if (tL_error != null) {
+                            str = tL_error.code + " " + tL_error.text;
                         }
-                    } catch (Exception unused6) {
+                        ef4.d("getting appconfig error ".concat(str));
+                        Boolean bool = Boolean.FALSE;
+                        if (tL_error != null && ((i = tL_error.code) == -2000 || i == -2001)) {
+                            z = false;
+                        }
+                        z71Var.a(bool, null, 0L, Boolean.valueOf(z));
+                        break;
+                    } else {
+                        z71Var.a(Boolean.FALSE, (TLRPC.TL_help_appConfig) tLObject, Long.valueOf(r11.hash), Boolean.TRUE);
+                        break;
                     }
-                    pl.e3(new fa5((Object) jg7Var, Math.max(i, hashMap.size()), (Object) hashMap, (byte) 13));
-                    return;
-                } catch (Throwable th3) {
-                    th = th3;
+                } else {
+                    Boolean bool2 = Boolean.TRUE;
+                    z71Var.a(bool2, null, 0L, bool2);
+                    break;
                 }
                 break;
-            default:
-                ArrayList arrayList = jg7Var.b;
-                long j2 = jg7Var.a;
-                SQLiteDatabase sQLiteDatabase2 = jg7Var.h.getMessagesStorage().b;
-                try {
-                    sQLiteDatabase2.executeFast("DELETE FROM dialog_photos WHERE uid = " + j2).stepThis().dispose();
-                    sQLiteDatabase2.executeFast("DELETE FROM dialog_photos_count WHERE uid = " + j2).stepThis().dispose();
-                    sQLiteDatabase2.executeFast("REPLACE INTO dialog_photos_count VALUES(" + j2 + ", " + arrayList.size() + ")").stepThis().dispose();
-                    sQLitePreparedStatement = sQLiteDatabase2.executeFast("REPLACE INTO dialog_photos VALUES(?, ?, ?, ?)");
-                    for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                        TLRPC.Photo photo = (TLRPC.Photo) arrayList.get(i3);
-                        if (photo != null) {
-                            if (photo.file_reference == null) {
-                                photo.file_reference = new byte[0];
-                            }
-                            sQLitePreparedStatement.requery();
-                            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(photo.getObjectSize());
-                            photo.serializeToStream(nativeByteBuffer);
-                            sQLitePreparedStatement.bindLong(1, j2);
-                            sQLitePreparedStatement.bindLong(2, photo.id);
-                            sQLitePreparedStatement.bindInteger(3, i3);
-                            sQLitePreparedStatement.bindByteBuffer(4, nativeByteBuffer);
-                            sQLitePreparedStatement.step();
-                            nativeByteBuffer.reuse();
+            case 1:
+                if (!(tLObject instanceof TLRPC.TL_messages_availableEffectsNotModified)) {
+                    if (!(tLObject instanceof TLRPC.TL_messages_availableEffects)) {
+                        if (tL_error != null) {
+                            str = tL_error.code + " " + tL_error.text;
                         }
+                        ef4.d("getting available effects error ".concat(str));
+                        Boolean bool3 = Boolean.FALSE;
+                        if (tL_error != null && ((i2 = tL_error.code) == -2000 || i2 == -2001)) {
+                            z = false;
+                        }
+                        z71Var.a(bool3, null, 0L, Boolean.valueOf(z));
+                        break;
+                    } else {
+                        z71Var.a(Boolean.FALSE, (TLRPC.TL_messages_availableEffects) tLObject, Long.valueOf(r11.hash), Boolean.TRUE);
+                        break;
                     }
-                    sQLitePreparedStatement.dispose();
-                    return;
-                } catch (Exception unused7) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                        return;
+                } else {
+                    Boolean bool4 = Boolean.TRUE;
+                    z71Var.a(bool4, null, 0L, bool4);
+                    break;
+                }
+                break;
+            case 2:
+                if (!(tLObject instanceof TLRPC.TL_messages_emojiGroupsNotModified)) {
+                    boolean z2 = tLObject instanceof TLRPC.TL_messages_emojiGroups;
+                    Boolean bool5 = Boolean.FALSE;
+                    if (!z2) {
+                        z71Var.a(bool5, null, 0L, Boolean.TRUE);
+                        break;
+                    } else {
+                        z71Var.a(bool5, (TLRPC.TL_messages_emojiGroups) tLObject, Long.valueOf(r11.hash), Boolean.TRUE);
+                        break;
                     }
-                    return;
-                } catch (Throwable th4) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
+                } else {
+                    Boolean bool6 = Boolean.TRUE;
+                    z71Var.a(bool6, null, 0L, bool6);
+                    break;
+                }
+            default:
+                if (!(tLObject instanceof TLRPC.TL_emojiListNotModified)) {
+                    boolean z3 = tLObject instanceof TLRPC.TL_emojiList;
+                    Boolean bool7 = Boolean.FALSE;
+                    if (!z3) {
+                        z71Var.a(bool7, null, 0L, Boolean.TRUE);
+                        break;
+                    } else {
+                        TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) tLObject;
+                        z71Var.a(bool7, tL_emojiList, Long.valueOf(tL_emojiList.hash), Boolean.TRUE);
+                        break;
                     }
-                    throw th4;
+                } else {
+                    Boolean bool8 = Boolean.TRUE;
+                    z71Var.a(bool8, null, 0L, bool8);
+                    break;
                 }
         }
     }

@@ -2,7 +2,7 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class c01 {
     public final /* synthetic */ byte a;
@@ -43,17 +43,17 @@ public final /* synthetic */ class c01 {
                                             w01Var2.c = (byte) 2;
                                             long j3 = w01Var2.f;
                                             if (j3 < 0) {
-                                                StringBuilder o = op8.o(j2, "edge ", ", starting at ");
+                                                StringBuilder o = xq8.o(j2, "edge ", ", starting at ");
                                                 o.append(min);
-                                                l01Var2.c(o.toString());
+                                                l01Var2.a(o.toString());
                                                 w01Var2.g = min;
                                                 w01Var2.e = w01.m(min);
                                             } else if (!w01Var2.F && j2 < j3 - 30000) {
-                                                StringBuilder o2 = op8.o(j2, "edge ", " behind the buffer at ");
+                                                StringBuilder o2 = xq8.o(j2, "edge ", " behind the buffer at ");
                                                 o2.append(w01Var2.f);
                                                 o2.append(": a new timeline, starting at ");
                                                 o2.append(min);
-                                                l01Var2.c(o2.toString());
+                                                l01Var2.a(o2.toString());
                                                 w01Var2.e(true);
                                                 int size = arrayList.size();
                                                 int i3 = 0;
@@ -68,15 +68,15 @@ public final /* synthetic */ class c01 {
                                                 w01Var2.e = w01.m(min);
                                             } else if (min <= j3) {
                                                 w01Var2.e = Math.max(w01Var2.e, w01Var2.b());
-                                                StringBuilder o3 = op8.o(j2, "edge ", ", anchor ");
+                                                StringBuilder o3 = xq8.o(j2, "edge ", ", anchor ");
                                                 o3.append(min);
                                                 o3.append(" inside the buffer, continuing at ");
                                                 o3.append(w01Var2.e);
-                                                l01Var2.c(o3.toString());
+                                                l01Var2.a(o3.toString());
                                             } else {
-                                                StringBuilder o4 = op8.o(j2, "edge ", ", jumping to ");
+                                                StringBuilder o4 = xq8.o(j2, "edge ", ", jumping to ");
                                                 o4.append(min);
-                                                l01Var2.c(o4.toString());
+                                                l01Var2.a(o4.toString());
                                                 w01Var2.e(true);
                                                 int size2 = arrayList.size();
                                                 int i4 = 0;
@@ -145,17 +145,17 @@ public final /* synthetic */ class c01 {
                                             w01Var22.c = (byte) 2;
                                             long j3 = w01Var22.f;
                                             if (j3 < 0) {
-                                                StringBuilder o = op8.o(j2, "edge ", ", starting at ");
+                                                StringBuilder o = xq8.o(j2, "edge ", ", starting at ");
                                                 o.append(min);
-                                                l01Var22.c(o.toString());
+                                                l01Var22.a(o.toString());
                                                 w01Var22.g = min;
                                                 w01Var22.e = w01.m(min);
                                             } else if (!w01Var22.F && j2 < j3 - 30000) {
-                                                StringBuilder o2 = op8.o(j2, "edge ", " behind the buffer at ");
+                                                StringBuilder o2 = xq8.o(j2, "edge ", " behind the buffer at ");
                                                 o2.append(w01Var22.f);
                                                 o2.append(": a new timeline, starting at ");
                                                 o2.append(min);
-                                                l01Var22.c(o2.toString());
+                                                l01Var22.a(o2.toString());
                                                 w01Var22.e(true);
                                                 int size = arrayList.size();
                                                 int i3 = 0;
@@ -170,15 +170,15 @@ public final /* synthetic */ class c01 {
                                                 w01Var22.e = w01.m(min);
                                             } else if (min <= j3) {
                                                 w01Var22.e = Math.max(w01Var22.e, w01Var22.b());
-                                                StringBuilder o3 = op8.o(j2, "edge ", ", anchor ");
+                                                StringBuilder o3 = xq8.o(j2, "edge ", ", anchor ");
                                                 o3.append(min);
                                                 o3.append(" inside the buffer, continuing at ");
                                                 o3.append(w01Var22.e);
-                                                l01Var22.c(o3.toString());
+                                                l01Var22.a(o3.toString());
                                             } else {
-                                                StringBuilder o4 = op8.o(j2, "edge ", ", jumping to ");
+                                                StringBuilder o4 = xq8.o(j2, "edge ", ", jumping to ");
                                                 o4.append(min);
-                                                l01Var22.c(o4.toString());
+                                                l01Var22.a(o4.toString());
                                                 w01Var22.e(true);
                                                 int size2 = arrayList.size();
                                                 int i4 = 0;

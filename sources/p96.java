@@ -1,34 +1,22 @@
 // default package
 
 import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.EditText;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class p96 extends EditText {
-    public final /* synthetic */ byte a;
+public final class p96 extends hd0 {
+    public final /* synthetic */ b91 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ p96(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public p96(b91 b91Var, Context context) {
+        super(context, false);
+        this.e = b91Var;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
-                }
-                break;
-            default:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
-                }
-                break;
-        }
-        return super.onTouchEvent(motionEvent);
+    @Override // hd0, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(pl.M(Math.min(3, ((r96) this.e.d).x) == 0 ? 0 : cq1.i(r4, 1, 20, 32)), TLObject.FLAG_30), i2);
     }
 }

@@ -1,13 +1,14 @@
 // default package
 
-import android.app.Notification;
-import android.app.PendingIntent;
-import android.graphics.drawable.Icon;
+import android.graphics.Path;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public abstract class ct7 {
-    public static Notification.Action.Builder a(Icon icon, CharSequence charSequence, PendingIntent pendingIntent) {
-        return new Notification.Action.Builder(icon, charSequence, pendingIntent);
-    }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class ct7 {
+    public byte a;
+    public boolean b;
+    public boolean c;
+    public Path d;
+    public RectF e;
 }

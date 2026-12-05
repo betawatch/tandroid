@@ -1,158 +1,343 @@
 // default package
 
-import android.hardware.Sensor;
-import android.hardware.SensorManager;
-import android.media.AudioRecord;
-import android.os.PowerManager;
-import android.telephony.TelephonyManager;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
+import android.content.Context;
+import android.view.Surface;
+import android.view.View;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+import org.telegram.ui.p;
+import org.webrtc.AudioSource;
+import org.webrtc.AudioTrack;
+import org.webrtc.IceCandidate;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.PeerConnectionFactory;
+import org.webrtc.RtpSender;
+import org.webrtc.RtpTransceiver;
+import org.webrtc.SdpObserver;
+import org.webrtc.StatsObserver;
+import org.webrtc.VideoSource;
+import org.webrtc.VideoTrack;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class cr6 implements Runnable {
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cr6 implements gr6, zx, kv2, x37, nd, wg7, id9, qf3, g03, NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeRunnable, ogb {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ MediaController b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ cr6(MediaController mediaController, byte b) {
-        this.a = b;
-        this.b = mediaController;
+    public /* synthetic */ cr6(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, Context context) {
+        this.a = (byte) 10;
+        this.c = notificationsCustomSettingsActivity;
+        this.b = context;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // g03
+    public final void F(d03 d03Var) {
+        k78 k78Var = (k78) this.b;
+        int intValue = ((Integer) ((View) this.c).getTag()).intValue();
+        EditTextBoldCursor editTextBoldCursor = k78Var.Z[intValue];
+        String str = d03Var.d;
+        if (intValue == 5) {
+            k78Var.s = str;
+        } else {
+            k78Var.w = str;
+        }
+        editTextBoldCursor.setText(d03Var.a);
+    }
+
+    @Override // gr6
+    public final int a(Object obj) {
+        Context context = (Context) this.b;
+        mr4 mr4Var = (mr4) this.c;
+        yq6 yq6Var = (yq6) obj;
+        String str = yq6Var.b;
+        return ((str.equals(mr4Var.t) || str.equals(hr6.c(mr4Var))) && yq6Var.c(context, mr4Var, false) && yq6Var.d(mr4Var)) ? 1 : 0;
+    }
+
+    @Override // kv2
+    public final void accept(Object obj) {
         byte b = this.a;
-        int i = 0;
-        MediaController mediaController = this.b;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
         switch (b) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                try {
-                    mediaController.B1 = (char) 48000;
-                    int minBufferSize = AudioRecord.getMinBufferSize(48000, 16, 2);
-                    if (minBufferSize <= 0) {
-                        minBufferSize = 1280;
-                    }
-                    mediaController.A1 = minBufferSize;
-                    while (i < 5) {
-                        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(mediaController.A1);
-                        allocateDirect.order(ByteOrder.nativeOrder());
-                        mediaController.y1.add(allocateDirect);
-                        i++;
-                    }
-                    break;
-                } catch (Exception e) {
-                    ve4.g(e, true);
-                    return;
-                }
-            case 1:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
-                try {
-                    mediaController.q0 = ah7.e1().getFloat("playbackSpeed", 1.0f);
-                    mediaController.r0 = ah7.e1().getFloat("musicPlaybackSpeed", 1.0f);
-                    mediaController.s0 = ah7.e1().getFloat("fastPlaybackSpeed", 1.8f);
-                    mediaController.t0 = ah7.e1().getFloat("fastMusicPlaybackSpeed", 1.8f);
-                    SensorManager sensorManager = (SensorManager) a.b.getSystemService("sensor");
-                    mediaController.c = sensorManager;
-                    mediaController.h = sensorManager.getDefaultSensor(10);
-                    Sensor defaultSensor = mediaController.c.getDefaultSensor(9);
-                    mediaController.n = defaultSensor;
-                    if (mediaController.h == null || defaultSensor == null) {
-                        if (e21.a) {
-                            ve4.b("gravity or linear sensor not found");
-                        }
-                        mediaController.f = mediaController.c.getDefaultSensor(1);
-                        mediaController.h = null;
-                        mediaController.n = null;
-                    }
-                    mediaController.e = mediaController.c.getDefaultSensor(8);
-                    mediaController.d = ((PowerManager) a.b.getSystemService("power")).newWakeLock(32, "telegram:proximity_lock");
-                } catch (Exception e2) {
-                    ve4.g(e2, true);
-                }
-                try {
-                    zr6 zr6Var = new zr6(mediaController);
-                    TelephonyManager telephonyManager = (TelephonyManager) a.b.getSystemService("phone");
-                    if (telephonyManager != null) {
-                        telephonyManager.listen(zr6Var, 32);
-                        break;
-                    }
-                } catch (Exception e3) {
-                    ve4.g(e3, true);
-                    return;
-                }
-                break;
             case 2:
-                ConcurrentHashMap concurrentHashMap3 = MediaController.W1;
-                while (i < 4) {
-                    es7.f(i).a(mediaController, es7.Y1);
-                    es7.f(i).a(mediaController, es7.R1);
-                    es7.f(i).a(mediaController, 1);
-                    es7.f(i).a(mediaController, 7);
-                    es7.f(i).a(mediaController, 42);
-                    es7.f(i).a(mediaController, 74);
-                    es7.f(i).a(mediaController, 33);
-                    es7.f(i).a(mediaController, es7.V3);
-                    es7.e().a(mediaController, es7.K4);
-                    i++;
+                a47 a47Var = (a47) obj3;
+                o9c o9cVar = (o9c) obj2;
+                bn8 bn8Var = (bn8) obj;
+                vs5 vs5Var = o9cVar.H;
+                if (!vs5Var.isEmpty()) {
+                    n9c c = o9cVar.a().c();
+                    khc it = vs5Var.values().iterator();
+                    while (it.hasNext()) {
+                        l9c l9cVar = (l9c) it.next();
+                        f9c f9cVar = (f9c) a47Var.d.n.get(l9cVar.a.b);
+                        if (f9cVar == null || l9cVar.a.a != f9cVar.a) {
+                            c.a(l9cVar);
+                        } else {
+                            c.a(new l9c(f9cVar, l9cVar.b));
+                        }
+                    }
+                    o9cVar = c.b();
                 }
+                bn8Var.M(o9cVar);
                 break;
             case 3:
-                ConcurrentHashMap concurrentHashMap4 = MediaController.W1;
-                Sensor sensor = mediaController.h;
-                if (sensor != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor);
+                a47 a47Var2 = (a47) obj3;
+                Surface surface = (Surface) obj2;
+                bn8 bn8Var2 = (bn8) obj;
+                ((g27) a47Var2.a.get()).getClass();
+                if (surface != null) {
+                    y37 y37Var = new y37(surface);
+                    a47Var2.n = y37Var;
+                    bn8Var2.Q(y37Var);
+                    break;
+                } else {
+                    bn8Var2.Q(null);
+                    a47Var2.n = null;
+                    break;
                 }
-                Sensor sensor2 = mediaController.n;
-                if (sensor2 != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor2);
-                }
-                Sensor sensor3 = mediaController.f;
-                if (sensor3 != null) {
-                    mediaController.c.unregisterListener(mediaController, sensor3);
-                }
-                mediaController.c.unregisterListener(mediaController, mediaController.e);
-                break;
             case 4:
-                ConcurrentHashMap concurrentHashMap5 = MediaController.W1;
-                Sensor sensor4 = mediaController.n;
-                if (sensor4 != null) {
-                    mediaController.c.registerListener(mediaController, sensor4, 30000);
-                }
-                Sensor sensor5 = mediaController.h;
-                if (sensor5 != null) {
-                    mediaController.c.registerListener(mediaController, sensor5, 30000);
-                }
-                Sensor sensor6 = mediaController.f;
-                if (sensor6 != null) {
-                    mediaController.c.registerListener(mediaController, sensor6, 30000);
-                }
-                mediaController.c.registerListener(mediaController, mediaController.e, 3);
-                break;
             case 5:
-                ConcurrentHashMap concurrentHashMap6 = MediaController.W1;
-                mediaController.Q();
+            default:
+                xp xpVar = (xp) obj3;
+                ((h47) obj).j(xpVar.b, (d47) xpVar.c, (rx6) obj2);
                 break;
             case 6:
-                ConcurrentHashMap concurrentHashMap7 = MediaController.W1;
-                mediaController.M1 = null;
-                es7.f(mediaController.i1).k(es7.m2, Integer.valueOf(mediaController.h1));
-                break;
-            default:
-                ConcurrentHashMap concurrentHashMap8 = MediaController.W1;
-                mediaController.b0(true);
-                mediaController.f1 = new AudioRecord(0, mediaController.B1, 16, 2, mediaController.A1);
-                System.currentTimeMillis();
-                mediaController.m1 = 0;
-                mediaController.w1 = 0L;
-                mediaController.z1.rewind();
-                mediaController.f1.startRecording();
-                mediaController.N1.b(mediaController.P1);
-                es7.f(mediaController.i1).k(es7.p2, new Object[0]);
+                f17 f17Var = (f17) obj2;
+                g27 g27Var = (g27) ((a47) obj3).a.get();
+                if (g27Var != null && !g27Var.i()) {
+                    fs5 c2 = tve.c(Boolean.TRUE);
+                    c27 c27Var = new c27(g27Var, f17Var, false);
+                    c2.b(new yv4((Object) c2, (Object) c27Var, (byte) 0), new fg2(g27Var, (byte) 3));
+                    break;
+                }
                 break;
         }
+    }
+
+    @Override // zx
+    public final gc6 apply(Object obj) {
+        d17 d17Var = (d17) obj;
+        ((g27) this.b).s((f17) this.c, d17Var);
+        return tve.c(d17Var);
+    }
+
+    @Override // wg7
+    public final boolean b(TLRPC.TL_error tL_error) {
+        lv2 lv2Var = (lv2) this.b;
+        TLRPC.User user = (TLRPC.User) this.c;
+        if (lv2Var != null) {
+            lv2Var.accept(user);
+        }
+        return tL_error == null || !"USER_PRIVACY_RESTRICTED".equals(tL_error.text);
+    }
+
+    @Override // ogb
+    public final void c(dhb dhbVar, boolean z, boolean z2, boolean z3, boolean z4, TLRPC.InputPeer inputPeer, int i, xdb xdbVar, icb icbVar) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 27:
+                wc8 wc8Var = (wc8) obj2;
+                TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj;
+                TL_stories.TL_stories_editStory tL_stories_editStory = new TL_stories.TL_stories_editStory();
+                tL_stories_editStory.peer = kh7.s1(wc8Var.w2).j1(storyItem.dialogId);
+                tL_stories_editStory.id = storyItem.id;
+                tL_stories_editStory.flags |= 4;
+                tL_stories_editStory.privacy_rules = dhbVar.b;
+                ConnectionsManager.getInstance(wc8Var.w2).sendRequest(tL_stories_editStory, new zu0((Object) wc8Var, (Object) xdbVar, (Object) storyItem, (Object) dhbVar, (byte) 15));
+                break;
+            default:
+                rc8 rc8Var = (rc8) obj2;
+                fhb fhbVar = (fhb) obj;
+                wc8 wc8Var2 = rc8Var.x;
+                vc8 vc8Var = wc8Var2.I1;
+                TL_stories.StoryItem storyItem2 = vc8Var.a;
+                if ((storyItem2 != null && storyItem2.pinned) != z3) {
+                    kh7.s1(wc8Var2.w2).O1().r0(wc8Var2.v1, wc8Var2.p1, z3, null);
+                }
+                TL_stories.StoryItem storyItem3 = vc8Var.a;
+                if (storyItem3 != null) {
+                    TLRPC.MessageMedia messageMedia = storyItem3.media;
+                    if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
+                        TLRPC.InputGroupCall inputGroupCall = ((TLRPC.TL_messageMediaVideoStream) messageMedia).call;
+                        TL_phone.toggleGroupCallSettings togglegroupcallsettings = new TL_phone.toggleGroupCallSettings();
+                        togglegroupcallsettings.call = inputGroupCall;
+                        togglegroupcallsettings.messages_enabled = Boolean.valueOf(z);
+                        togglegroupcallsettings.send_paid_messages_stars = Long.valueOf(i);
+                        ConnectionsManager.getInstance(wc8Var2.w2).sendRequest(togglegroupcallsettings, new cq7(rc8Var, fhbVar, (byte) 7));
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$getStats$31;
+        RtpSender lambda$addTrack$24;
+        RtpTransceiver lambda$addTransceiver$28;
+        AudioTrack lambda$createAudioTrack$7;
+        VideoTrack lambda$createVideoTrack$4;
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 18:
+                lambda$getStats$31 = ((PeerConnection) obj2).lambda$getStats$31((StatsObserver) obj, j);
+                return lambda$getStats$31;
+            case 20:
+                lambda$addTrack$24 = ((PeerConnection) obj2).lambda$addTrack$24((List) obj, j);
+                return lambda$addTrack$24;
+            case 23:
+                lambda$addTransceiver$28 = ((PeerConnection) obj2).lambda$addTransceiver$28((RtpTransceiver.RtpTransceiverInit) obj, j);
+                return lambda$addTransceiver$28;
+            case 25:
+                lambda$createAudioTrack$7 = PeerConnectionFactory.lambda$createAudioTrack$7((AudioSource) obj2, (String) obj, j);
+                return lambda$createAudioTrack$7;
+            default:
+                lambda$createVideoTrack$4 = PeerConnectionFactory.lambda$createVideoTrack$4((VideoSource) obj2, (String) obj, j);
+                return lambda$createVideoTrack$4;
+        }
+    }
+
+    @Override // id9
+    public final boolean e0(View view) {
+        return false;
+    }
+
+    @Override // id9
+    public final void f(float f, float f2, int i, View view) {
+        ((NotificationsCustomSettingsActivity) this.c).k0((Context) this.b, view, i, f, f2);
+    }
+
+    @Override // qf3
+    public final void h(m39 m39Var) {
+        qf3 qf3Var = (qf3) this.b;
+        qf3 qf3Var2 = (qf3) this.c;
+        qf3Var.h(m39Var);
+        qf3Var2.h(m39Var);
+    }
+
+    @Override // x37
+    public final Object l(g27 g27Var, f17 f17Var, int i) {
+        byte b = this.a;
+        Object obj = this.c;
+        x37 x37Var = (x37) this.b;
+        switch (b) {
+            case 4:
+                return g27Var.i() ? tve.c(new aha(-100)) : wjc.h0((gc6) x37Var.l(g27Var, f17Var, i), new bw2((Object) g27Var, (Object) f17Var, obj, (byte) 16));
+            default:
+                return g27Var.i() ? tve.c(new aha(-100)) : wjc.h0((gc6) x37Var.l(g27Var, f17Var, i), new bw2((Object) g27Var, (Object) f17Var, obj, (byte) 17));
+        }
+    }
+
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        byte b = this.a;
+        byte b2 = 2;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 8:
+                ((boolean[]) obj)[0] = true;
+                ((a67) obj2).Q();
+                break;
+            case 9:
+            case 10:
+            case 11:
+            case 14:
+            default:
+                rc8 rc8Var = (rc8) obj2;
+                ie6 ie6Var = ((ujb) obj).B0;
+                if (ie6Var == null) {
+                    rc8Var.x.w0();
+                    break;
+                } else if (!ie6Var.w) {
+                    TL_phone.discardGroupCall discardgroupcall = new TL_phone.discardGroupCall();
+                    discardgroupcall.call = ie6Var.f;
+                    ConnectionsManager.getInstance(ie6Var.e).sendRequest(discardgroupcall, new fe6(ie6Var, b2));
+                    ie6Var.h();
+                    break;
+                }
+                break;
+            case 12:
+                k78 k78Var = (k78) obj2;
+                boolean[] zArr = (boolean[]) obj;
+                if (!k78Var.w0) {
+                    k78Var.t1.clear();
+                }
+                k78Var.u1.clear();
+                s68 s68Var = k78Var.C1;
+                s68Var.d.c1(k78Var.F, k78Var.G, k78Var.H, zArr[0], null, null, s68Var.b);
+                k78Var.finishFragment();
+                break;
+            case 13:
+                int[] iArr = ((k78) obj2).y;
+                iArr[2] = 0;
+                iArr[1] = 0;
+                iArr[0] = 0;
+                ((EditTextBoldCursor) obj).setText(ag6.M0(2131747168, null));
+                break;
+            case 15:
+                ((k78) obj2).u1((TLRPC.TL_auth_passwordRecovery) obj);
+                break;
+            case 16:
+                p pVar = (p) obj2;
+                pVar.c0 = true;
+                pVar.b0.email_unconfirmed_pattern = (String) obj;
+                pVar.P0();
+                break;
+        }
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    public final void run() {
+        ((PeerConnection) this.b).lambda$setLocalDescription$6((SdpObserver) this.c);
+    }
+
+    public /* synthetic */ cr6(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
+    public final Object call() {
+        Boolean lambda$removeTrack$27;
+        Boolean lambda$setConfiguration$12;
+        Boolean lambda$removeIceCandidates$15;
+        Boolean lambda$addIceCandidate$13;
+        byte b = this.a;
+        Object obj = this.c;
+        PeerConnection peerConnection = (PeerConnection) this.b;
+        switch (b) {
+            case 17:
+                lambda$removeTrack$27 = peerConnection.lambda$removeTrack$27((RtpSender) obj);
+                return lambda$removeTrack$27;
+            case 18:
+            case 20:
+            default:
+                lambda$addIceCandidate$13 = peerConnection.lambda$addIceCandidate$13((IceCandidate) obj);
+                return lambda$addIceCandidate$13;
+            case 19:
+                lambda$setConfiguration$12 = peerConnection.lambda$setConfiguration$12((PeerConnection.RTCConfiguration) obj);
+                return lambda$setConfiguration$12;
+            case 21:
+                lambda$removeIceCandidates$15 = peerConnection.lambda$removeIceCandidates$15((IceCandidate[]) obj);
+                return lambda$removeIceCandidates$15;
+        }
+    }
+
+    @Override // id9
+    public final void H(View view, float f, float f2) {
     }
 }

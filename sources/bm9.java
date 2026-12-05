@@ -1,130 +1,91 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.List;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class bm9 extends psa {
-    public boolean q0;
-    public final Paint r0;
-    private final Path s0;
-    public final RectF t0;
-    public final /* synthetic */ hm9 u0;
+public final class bm9 {
+    public static ArrayList d;
+    public final int a;
+    public final String b;
+    public final List c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bm9(hm9 hm9Var, Context context) {
-        super(context, null);
-        this.u0 = hm9Var;
-        this.r0 = new Paint(1);
-        this.s0 = new Path();
-        this.t0 = new RectF();
+    public bm9(int i, String str, String... strArr) {
+        this.a = i;
+        this.b = str;
+        this.c = Arrays.asList(strArr);
     }
 
-    @Override // psa, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        hm9 hm9Var = this.u0;
-        Rect rect = hm9Var.x;
-        int p1 = wtb.p1(hm9Var.J, hm9Var.getThemedColor(wtb.d6));
-        Paint paint = this.r0;
-        paint.setColor(p1);
-        if (!hm9Var.F || hm9Var.y == null) {
-            canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
-            super.dispatchDraw(canvas);
-            return;
+    public static ArrayList a(String str) {
+        String trim = str == null ? "" : str.trim();
+        if (trim.startsWith("/")) {
+            trim = trim.substring(1);
         }
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.t0;
-        rectF.set(0.0f, 0.0f, width, height);
-        rectF.inset(-pl.M(7.0f), -pl.M(7.0f));
-        float T1 = pl.T1(pl.O(22.0f), 0.0f, hm9Var.J);
-        pl.X1(hm9Var.J, hm9Var.E, rectF, rectF);
-        rect.set(hm9Var.y.getBounds());
-        hm9Var.y.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        hm9Var.y.s(T1);
-        hm9Var.y.setAlpha((int) ((1.0f - hm9Var.J) * 255.0f));
-        hm9Var.y.draw(canvas);
-        hm9Var.y.setBounds(rect);
-        rectF.inset(pl.M(7.0f), pl.M(7.0f));
-        canvas.drawRoundRect(rectF, T1, T1, paint);
-        if (hm9Var.w != null) {
-            canvas.save();
-            canvas.translate(pl.W1(hm9Var.J, hm9Var.H[0], hm9Var.I[0]), pl.W1(hm9Var.J, hm9Var.H[1], hm9Var.I[1]));
-            canvas.saveLayerAlpha(0.0f, 0.0f, hm9Var.w.getWidth(), hm9Var.w.getHeight(), (int) ((1.0f - hm9Var.J) * 255.0f), 31);
-            hm9Var.w.draw(canvas);
-            canvas.restore();
-            canvas.restore();
-            canvas.save();
-            canvas.translate(pl.T1(rectF.right, (hm9Var.z0.getX() + (hm9Var.b0.getX() + (hm9Var.a0.getX() + hm9Var.Z.getX()))) + hm9Var.z0.getWidth(), hm9Var.J) - hm9Var.w.p2.getWidth(), pl.T1(rectF.bottom, (hm9Var.z0.getY() + (hm9Var.b0.getY() + (hm9Var.a0.getY() + hm9Var.Z.getY()))) + hm9Var.z0.getHeight(), hm9Var.J) - hm9Var.w.p2.getHeight());
-            canvas.saveLayerAlpha(-pl.M(6.0f), -pl.M(6.0f), hm9Var.w.p2.getWidth(), hm9Var.w.p2.getHeight(), (int) ((1.0f - hm9Var.J) * 255.0f), 31);
-            hm9Var.w.p2.draw(canvas);
-            canvas.restore();
-            canvas.restore();
+        String lowerCase = trim.toLowerCase();
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = d;
+        if (arrayList2 == null) {
+            ArrayList arrayList3 = new ArrayList();
+            d = arrayList3;
+            arrayList3.add(new bm9(R.drawable.iv_h1, ag6.M0(2131754015, null), "#", "/h1", "/header", "/title", "/heading"));
+            d.add(new bm9(R.drawable.iv_h2, ag6.M0(2131754014, null), "##", "/h2"));
+            d.add(new bm9(R.drawable.iv_h3, ag6.M0(2131754013, null), "###", "/h3"));
+            d.add(new bm9(R.drawable.iv_h4, ag6.M0(2131754012, null), "####", "/h4"));
+            d.add(new bm9(R.drawable.iv_h5, ag6.M0(2131754011, null), "#####", "/h5"));
+            d.add(new bm9(R.drawable.iv_h6, ag6.M0(2131754010, null), "######", "/h6"));
+            d.add(new bm9(R.drawable.iv_quote, ag6.M0(2131753981, null), "|", "/quote"));
+            d.add(new bm9(R.drawable.iv_pullquote, ag6.M0(2131753982, null), "/pullquote"));
+            d.add(new bm9(R.drawable.iv_code, ag6.M0(2131754040, null), "```", "/code", "/pre", "/preformatted"));
+            d.add(new bm9(R.drawable.iv_footer, ag6.M0(2131754017, null), "/footer"));
+            d.add(new bm9(R.drawable.iv_list, ag6.M0(2131754036, null), "-", "/list"));
+            d.add(new bm9(R.drawable.iv_ordered_list, ag6.M0(2131754033, null), "1."));
+            d.add(new bm9(R.drawable.iv_todo, ag6.M0(2131753989, null), "[]", "/todo", "/checklist"));
+            d.add(new bm9(R.drawable.iv_details, ag6.M0(2131754031, null), ">", "/toggle", "/details"));
+            d.add(new bm9(R.drawable.iv_button, ag6.M0(2131745682, null), "/button"));
+            d.add(new bm9(R.drawable.iv_table, ag6.M0(2131754032, null), "/table"));
+            d.add(new bm9(R.drawable.iv_math, ag6.M0(2131754034, null), "/math", "/latex", "/expression"));
+            d.add(new bm9(R.drawable.iv_divider, ag6.M0(2131754038, null), "---"));
+            d.add(new bm9(R.drawable.iv_media, ag6.M0(2131754037, null), "/image", "/pic", "/picture", "/photo", "/img", "/media"));
+            d.add(new bm9(R.drawable.iv_media, ag6.M0(2131754030, null), "/video", "/vid", "/media"));
+            d.add(new bm9(R.drawable.iv_audio, ag6.M0(2131754039, null), "/audio", "/music", "/media"));
+            d.add(new bm9(R.drawable.iv_location, ag6.M0(2131754035, null), "/map", "/location", "/venue"));
+            arrayList2 = d;
         }
-        canvas.save();
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        int action = keyEvent.getAction();
-        hm9 hm9Var = this.u0;
-        if (action == 0 && keyEvent.getKeyCode() == 47 && keyEvent.isCtrlPressed()) {
-            if (hm9Var.s0()) {
-                zt2.v(null, 2131745714, new c41(hm9Var.Y, hm9Var.getResourceProvider()), R.raw.contact_check, 36);
-                return true;
-            }
-        } else if (!hm9Var.Q.k3(keyEvent)) {
-            return super.dispatchKeyEvent(keyEvent);
-        }
-        return true;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x0074, code lost:
-    
-        if (r8.getY() < r1) goto L25;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x008a  */
-    @Override // android.view.ViewGroup, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        s44 s44Var;
-        hm9 hm9Var = this.u0;
-        if (!hm9Var.Q.v3.w() || !hm9Var.Q.w3.onTouchEvent(motionEvent)) {
-            int height = (!hm9Var.D0 || (s44Var = hm9Var.B0) == null) ? (getHeight() - pl.M(60.0f)) - Math.max(Math.max(hm9Var.E0, hm9Var.U0), hm9Var.V0) : (int) s44Var.getY();
-            if (motionEvent.getAction() == 0 && hm9Var.C0 && motionEvent.getY() < height) {
-                hm9Var.h0(true);
-            }
-            if (motionEvent.getAction() == 0) {
-                if (motionEvent.getY() > pl.M(60.0f) + getPaddingTop()) {
-                }
-                if (motionEvent.getAction() == 0) {
-                    this.q0 = hm9Var.b0.getVisibility() == 0 && motionEvent.getY() >= ((float) ((getHeight() - pl.M(60.0f)) - Math.max(Math.max(hm9Var.E0, hm9Var.U0), hm9Var.V0)));
-                }
-                if (!this.q0 || !hm9Var.Q.l3(motionEvent)) {
-                    return super.dispatchTouchEvent(motionEvent);
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            bm9 bm9Var = (bm9) obj;
+            if (!lowerCase.isEmpty()) {
+                String[] split = bm9Var.b.toLowerCase().split(" ");
+                int length = split.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= length) {
+                        Iterator it = bm9Var.c.iterator();
+                        while (it.hasNext()) {
+                            String lowerCase2 = ((String) it.next()).toLowerCase();
+                            if (lowerCase2.startsWith("/")) {
+                                lowerCase2 = lowerCase2.substring(1);
+                            }
+                            if (lowerCase2.startsWith(lowerCase)) {
+                            }
+                        }
+                    } else {
+                        if (split[i2].startsWith(lowerCase)) {
+                            break;
+                        }
+                        i2++;
+                    }
                 }
             }
-            if (hm9Var.Q.w3.b(motionEvent)) {
-                motionEvent.setAction(3);
-            }
-            if (motionEvent.getAction() == 0) {
-            }
-            if (!this.q0) {
-            }
-            return super.dispatchTouchEvent(motionEvent);
+            arrayList.add(bm9Var);
         }
-        return true;
+        return arrayList;
     }
 }

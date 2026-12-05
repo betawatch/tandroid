@@ -1,38 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public enum i2c extends q2c {
+public enum i2c extends f4c {
     public i2c() {
-        super("DoctypeSystemIdentifier_singleQuoted", 63);
+        super("ScriptDataEscapedEndTagName", 26);
     }
 
-    @Override // q2c
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        qzb qzbVar = a0cVar.m;
-        char d = kl1Var.d();
-        if (d == 0) {
-            a0cVar.m(this);
-            qzbVar.g.append((char) 65533);
-            return;
-        }
-        if (d == '\'') {
-            a0cVar.c = q2c.C0;
-            return;
-        }
-        l0c l0cVar = q2c.a;
-        if (d == '>') {
-            a0cVar.m(this);
-            a0cVar.j();
-            a0cVar.c = l0cVar;
-        } else {
-            if (d != 65535) {
-                qzbVar.g.append(d);
-                return;
-            }
-            a0cVar.l(this);
-            a0cVar.j();
-            a0cVar.c = l0cVar;
-        }
+    @Override // f4c
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        f4c.b(p1cVar, jl1Var, f4c.L);
     }
 }

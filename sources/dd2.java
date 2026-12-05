@@ -1,128 +1,87 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import org.telegram.messenger.video.OldVideoPlayerRewinder;
-import org.telegram.ui.PhotoViewer;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class dd2 extends OldVideoPlayerRewinder {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class dd2 extends jd2 {
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ ld2 e;
 
-    public /* synthetic */ dd2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: Multi-variable type inference failed */
+    public dd2(ld2 ld2Var, int i) {
+        this.e = ld2Var;
+        this.d = i;
     }
 
-    @Override // org.telegram.messenger.video.OldVideoPlayerRewinder
-    public final void onRewindCanceled() {
-        ro4 ro4Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                md2 md2Var = (md2) obj;
-                md2Var.onTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
-                md2Var.ec.d(false);
-                break;
-            default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                Drawable[] drawableArr = PhotoViewer.e9;
-                photoViewer.h1(obtain);
-                photoViewer.A1.d(false);
-                sj8 sj8Var = photoViewer.V8;
-                if (sj8Var != null && (ro4Var = sj8Var.e) != null) {
-                    ro4Var.I.d(false);
-                    break;
-                }
-                break;
+    @Override // jd2
+    public final void a() {
+        w87 w87Var;
+        rd2 rd2Var;
+        Rect bounds = getBounds();
+        float f = bounds.left;
+        float f2 = bounds.top;
+        float f3 = bounds.right;
+        float f4 = bounds.bottom;
+        RectF rectF = this.b;
+        rectF.set(f, f2, f3, f4);
+        this.c.rewind();
+        ld2 ld2Var = this.e;
+        int[] iArr = ld2Var.L2;
+        boolean z = this.d;
+        int i = iArr[z ? 1 : 0];
+        if (i == 3 || i == 4) {
+            this.c.addCircle(rectF.centerX(), rectF.centerY(), pl.M(iArr[z ? 1 : 0] == 3 ? 16.0f : 20.0f), Path.Direction.CW);
+            return;
         }
-    }
-
-    @Override // org.telegram.messenger.video.OldVideoPlayerRewinder
-    public final void onRewindStart(boolean z) {
-        ro4 ro4Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                md2 md2Var = (md2) obj;
-                tkc tkcVar = md2Var.ec;
-                tkcVar.n = new rfd(this);
-                tkcVar.c(false);
-                md2Var.ec.b(!z);
-                md2Var.ec.d(true);
-                md2Var.invalidate();
-                break;
-            default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                photoViewer.A1.c(false);
-                boolean z2 = !z;
-                photoViewer.A1.b(z2);
-                photoViewer.A1.d(true);
-                photoViewer.f0.invalidate();
-                sj8 sj8Var = photoViewer.V8;
-                if (sj8Var != null && (ro4Var = sj8Var.e) != null) {
-                    tkc tkcVar2 = ro4Var.I;
-                    tkcVar2.c(false);
-                    tkcVar2.b(z2);
-                    tkcVar2.d(true);
-                    po4 po4Var = ro4Var.q;
-                    if (po4Var != null) {
-                        po4Var.invalidate();
-                    }
-                    jo4 jo4Var = ro4Var.o;
-                    if (jo4Var != null) {
-                        jo4Var.invalidate();
-                        break;
-                    }
-                }
-                break;
+        if (i != 2) {
+            float M = i == 0 ? pl.M(6.0f) : 0.0f;
+            this.c.addRoundRect(rectF, M, M, Path.Direction.CW);
+            return;
         }
-    }
-
-    @Override // org.telegram.messenger.video.OldVideoPlayerRewinder
-    public final void updateRewindProgressUi(long j, float f, boolean z) {
-        ro4 ro4Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                md2 md2Var = (md2) obj;
-                md2Var.ec.e(Math.abs(j));
-                if (z) {
-                    md2Var.T5.b0 = f;
-                    md2Var.X3();
-                    break;
+        e97 e97Var = ld2Var.T5;
+        boolean z2 = e97Var != null && e97Var.P3();
+        for (int i2 = 0; i2 < 4; i2++) {
+            if (!ld2Var.E2) {
+                if (i2 == (z2 ? 3 : 2)) {
+                    float[] fArr = ld2.Md;
+                    int i3 = i2 << 1;
+                    float M2 = pl.M(tla.T0);
+                    fArr[i3 + 1] = M2;
+                    fArr[i3] = M2;
+                } else if (((ld2Var.F6 && ld2Var.M == null) || ld2Var.G) && (i2 == 2 || i2 == 3)) {
+                    float[] fArr2 = ld2.Md;
+                    int i4 = i2 << 1;
+                    int i5 = i4 + 1;
+                    float M3 = pl.M(ld2Var.G ? Math.min(5, tla.T0) : tla.T0);
+                    fArr2[i5] = M3;
+                    fArr2[i4] = M3;
                 }
-                break;
-            default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                photoViewer.A1.e(Math.abs(j));
-                if (z) {
-                    photoViewer.q3.h(false, f);
-                    photoViewer.r3.invalidate();
-                }
-                sj8 sj8Var = photoViewer.V8;
-                if (sj8Var != null && (ro4Var = sj8Var.e) != null) {
-                    ro4Var.I.e(0L);
-                    if (z) {
-                        ro4Var.L = f;
-                        po4 po4Var = ro4Var.q;
-                        if (po4Var != null) {
-                            po4Var.invalidate();
-                        }
-                        jo4 jo4Var = ro4Var.o;
-                        if (jo4Var != null) {
-                            jo4Var.invalidate();
-                            break;
-                        }
-                    }
-                }
-                break;
+            }
+            float[] fArr3 = ld2.Md;
+            int i6 = i2 << 1;
+            fArr3[i6 + 1] = 0.0f;
+            fArr3[i6] = 0.0f;
         }
+        if (z2 || ld2Var.K || (w87Var = ld2Var.M) != null || (w87Var != null && ((rd2Var = ld2Var.x2) == null || !rd2Var.b))) {
+            this.c.addRoundRect(rectF, ld2.Md, Path.Direction.CW);
+        } else {
+            this.c.moveTo(rectF.left + pl.M(6.0f), rectF.top);
+            this.c.lineTo(rectF.left + pl.M(6.0f), (rectF.bottom - pl.M(6.0f)) - pl.M(5.0f));
+            RectF rectF2 = pl.P;
+            rectF2.set(rectF.left + pl.M(-7.0f), rectF.bottom - pl.M(23.0f), rectF.left + pl.M(6.0f), rectF.bottom);
+            this.c.arcTo(rectF2, 0.0f, 83.0f, false);
+            float f5 = rectF.right;
+            float[] fArr4 = ld2.Md;
+            float f6 = f5 - (fArr4[4] * 2.0f);
+            float f7 = rectF.bottom;
+            rectF2.set(f6, f7 - (fArr4[5] * 2.0f), f5, f7);
+            this.c.arcTo(rectF2, 90.0f, -90.0f, false);
+            this.c.lineTo(rectF.right, rectF.top);
+            this.c.close();
+        }
+        this.c.close();
     }
 }

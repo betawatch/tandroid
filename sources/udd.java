@@ -1,20 +1,16 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class udd extends BasePendingResult {
-    public final Status o;
+public final class udd extends acd {
+    public final /* synthetic */ TaskCompletionSource b;
 
-    public udd(Status status) {
-        super(null);
-        this.o = status;
-    }
-
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final tj9 d(Status status) {
-        return this.o;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public udd(TaskCompletionSource taskCompletionSource) {
+        super((byte) 0, false);
+        this.b = taskCompletionSource;
+        attachInterface(this, "com.google.firebase.pnv.internal.IFpnvCallbacks");
     }
 }

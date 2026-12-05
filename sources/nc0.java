@@ -2,48 +2,48 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class nc0 implements Runnable {
-    public final /* synthetic */ h72 a;
+    public final /* synthetic */ g72 a;
 
-    public nc0(h72 h72Var) {
-        this.a = h72Var;
+    public nc0(g72 g72Var) {
+        this.a = g72Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         vl vlVar;
-        h72 h72Var = this.a;
-        pl.f3(h72Var.E, 1000L);
-        TLRPC.TL_emojiList tL_emojiList = h72Var.n;
-        if (tL_emojiList == null || tL_emojiList.document_id.isEmpty() || h72Var.x != 1.0f) {
+        g72 g72Var = this.a;
+        pl.f3(g72Var.E, 1000L);
+        TLRPC.TL_emojiList tL_emojiList = g72Var.n;
+        if (tL_emojiList == null || tL_emojiList.document_id.isEmpty() || g72Var.x != 1.0f) {
             return;
         }
-        if (h72Var.y || ((vlVar = h72Var.b.k) != null && vlVar.C())) {
-            int i = h72Var.w + 1;
-            h72Var.w = i;
-            h72Var.s++;
+        if (g72Var.y || ((vlVar = g72Var.b.k) != null && vlVar.C())) {
+            int i = g72Var.w + 1;
+            g72Var.w = i;
+            g72Var.s++;
             if (i > tL_emojiList.document_id.size() - 1) {
-                h72Var.w = 0;
+                g72Var.w = 0;
             }
-            if (h72Var.s > 6) {
-                h72Var.s = 0;
+            if (g72Var.s > 6) {
+                g72Var.s = 0;
             }
-            em emVar = new em(4, h72Var.r, tL_emojiList.document_id.get(h72Var.w).longValue());
-            h72Var.a = emVar;
-            h72Var.d.setAnimatedEmojiDrawable(emVar);
-            int[] iArr = mc0.d0[h72Var.s];
+            em emVar = new em(4, g72Var.r, tL_emojiList.document_id.get(g72Var.w).longValue());
+            g72Var.a = emVar;
+            g72Var.d.setAnimatedEmojiDrawable(emVar);
+            int[] iArr = mc0.d0[g72Var.s];
             int i2 = iArr[0];
             int i3 = iArr[1];
             int i4 = iArr[2];
             int i5 = iArr[3];
-            z45 z45Var = new z45();
-            h72Var.f = z45Var;
-            z45Var.d(i2, i3, i4, i5);
-            h72Var.x = 0.0f;
-            h72Var.b();
-            h72Var.invalidate();
+            h55 h55Var = new h55();
+            g72Var.f = h55Var;
+            h55Var.d(i2, i3, i4, i5);
+            g72Var.x = 0.0f;
+            g72Var.b();
+            g72Var.invalidate();
         }
     }
 }

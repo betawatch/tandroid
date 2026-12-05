@@ -1,13 +1,29 @@
 // default package
 
-import org.chromium.support_lib_boundary.JsReplyProxyBoundaryInterface;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class az5 {
-    public final JsReplyProxyBoundaryInterface a;
+public abstract class az5 {
+    public static final Integer a;
 
-    public az5(JsReplyProxyBoundaryInterface jsReplyProxyBoundaryInterface) {
-        this.a = jsReplyProxyBoundaryInterface;
+    static {
+        Integer num;
+        Object obj;
+        Integer num2 = null;
+        try {
+            obj = Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
+        } catch (Throwable unused) {
+        }
+        if (obj instanceof Integer) {
+            num = (Integer) obj;
+            if (num != null && num.intValue() > 0) {
+                num2 = num;
+            }
+            a = num2;
+        }
+        num = null;
+        if (num != null) {
+            num2 = num;
+        }
+        a = num2;
     }
 }

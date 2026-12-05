@@ -1,348 +1,184 @@
 // default package
 
-import j$.util.Map;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.Arrays;
+import j$.util.List;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.Iterator;
-import java.util.Map;
-import java.util.NavigableMap;
-import java.util.NavigableSet;
-import java.util.Set;
-import java.util.SortedMap;
-import java.util.TreeMap;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+import java.util.function.UnaryOperator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class wud extends mtd implements NavigableMap, Map {
-    public static final wud f;
-    public final transient hxd c;
-    public final transient gtd d;
-    public final transient wud e;
+public abstract class wud extends hcd implements List, RandomAccess, j$.util.List {
+    public static final ctd n = new ctd(nyd.w, 0);
 
-    static {
-        hxd E = evd.E(lwd.b);
-        mrd mrdVar = gtd.n;
-        f = new wud(E, xwd.w, null);
+    public static nyd A(int i, Object[] objArr) {
+        return i == 0 ? nyd.w : new nyd(i, objArr);
     }
 
-    public wud(hxd hxdVar, gtd gtdVar, wud wudVar) {
-        this.c = hxdVar;
-        this.d = gtdVar;
-        this.e = wudVar;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static wud c(TreeMap treeMap) {
-        lwd lwdVar = lwd.b;
-        Comparator comparator = treeMap.comparator();
-        int i = 1;
-        int i2 = 0;
-        boolean z = comparator == null || lwdVar == comparator;
-        Set entrySet = treeMap.entrySet();
-        if (entrySet == null) {
-            Iterator it = entrySet.iterator();
-            ArrayList arrayList = new ArrayList();
-            it.getClass();
-            while (it.hasNext()) {
-                arrayList.add(it.next());
-            }
-            entrySet = arrayList;
+    public static nyd B(Object[] objArr) {
+        if (objArr.length == 0) {
+            return nyd.w;
         }
-        Map.Entry[] entryArr = (Map.Entry[]) entrySet.toArray(mtd.b);
-        int length = entryArr.length;
-        if (length == 0) {
-            return d(lwdVar);
-        }
-        if (length == 1) {
-            Map.Entry entry = entryArr[0];
-            Objects.requireNonNull(entry);
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            Object[] objArr = {key};
-            for (int i3 = 0; i3 < 1; i3++) {
-                if (objArr[i3] == null) {
-                    h7d.j(ep9.j(i3, "at index "));
-                    return null;
-                }
-            }
-            hxd hxdVar = new hxd(gtd.A(1, objArr), lwdVar);
-            Object[] objArr2 = {value};
-            while (i2 < 1) {
-                if (objArr2[i2] == null) {
-                    h7d.j(ep9.j(i2, "at index "));
-                    return null;
-                }
-                i2++;
-            }
-            return new wud(hxdVar, gtd.A(1, objArr2), null);
-        }
-        Object[] objArr3 = new Object[length];
-        Object[] objArr4 = new Object[length];
-        if (z) {
-            while (i2 < length) {
-                Map.Entry entry2 = entryArr[i2];
-                Objects.requireNonNull(entry2);
-                Object key2 = entry2.getKey();
-                Object value2 = entry2.getValue();
-                dcf.a(key2, value2);
-                objArr3[i2] = key2;
-                objArr4[i2] = value2;
-                i2++;
-            }
-        } else {
-            Arrays.sort(entryArr, 0, length, new ly6((byte) 15));
-            Map.Entry entry3 = entryArr[0];
-            Objects.requireNonNull(entry3);
-            Object key3 = entry3.getKey();
-            objArr3[0] = key3;
-            Object value3 = entry3.getValue();
-            objArr4[0] = value3;
-            dcf.a(objArr3[0], value3);
-            while (i < length) {
-                Map.Entry entry4 = entryArr[i - 1];
-                Objects.requireNonNull(entry4);
-                Map.Entry entry5 = entryArr[i];
-                Objects.requireNonNull(entry5);
-                Object key4 = entry5.getKey();
-                Object value4 = entry5.getValue();
-                dcf.a(key4, value4);
-                objArr3[i] = key4;
-                objArr4[i] = value4;
-                if (lwdVar.compare(key3, key4) == 0) {
-                    pf6.i(en4.q("Multiple entries with same key: ", String.valueOf(entry4), " and ", String.valueOf(entry5)));
-                    return null;
-                }
-                i++;
-                key3 = key4;
+        Object[] objArr2 = (Object[]) objArr.clone();
+        int length = objArr2.length;
+        for (int i = 0; i < length; i++) {
+            if (objArr2[i] == null) {
+                b8d.i(io9.j(i, "at index "));
+                return null;
             }
         }
-        return new wud(new hxd(gtd.A(length, objArr3), lwdVar), gtd.A(length, objArr4), null);
+        return A(length, objArr2);
     }
 
-    public static wud d(Comparator comparator) {
-        if (lwd.b == comparator) {
-            return f;
+    @Override // java.util.List
+    /* renamed from: C, reason: merged with bridge method [inline-methods] */
+    public final ctd listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            return isEmpty() ? n : new ctd(this, i);
         }
-        hxd E = evd.E(comparator);
-        mrd mrdVar = gtd.n;
-        return new wud(E, xwd.w, null);
-    }
-
-    @Override // java.util.NavigableMap
-    public final Map.Entry ceilingEntry(Object obj) {
-        return tailMap(obj, true).firstEntry();
-    }
-
-    @Override // java.util.NavigableMap
-    public final Object ceilingKey(Object obj) {
-        Map.Entry ceilingEntry = ceilingEntry(obj);
-        if (ceilingEntry == null) {
-            return null;
-        }
-        return ceilingEntry.getKey();
-    }
-
-    @Override // java.util.SortedMap
-    public final Comparator comparator() {
-        return this.c.s;
-    }
-
-    @Override // java.util.NavigableMap
-    public final /* synthetic */ NavigableSet descendingKeySet() {
-        return this.c.descendingSet();
-    }
-
-    @Override // java.util.NavigableMap
-    public final /* bridge */ /* synthetic */ NavigableMap descendingMap() {
-        wud wudVar = this.e;
-        if (wudVar != null) {
-            return wudVar;
-        }
-        boolean isEmpty = isEmpty();
-        hxd hxdVar = this.c;
-        if (!isEmpty) {
-            return new wud((hxd) hxdVar.descendingSet(), this.d.y(), this);
-        }
-        Comparator comparator = hxdVar.s;
-        return d((comparator instanceof twd ? (twd) comparator : new xqd(comparator)).a());
-    }
-
-    @Override // java.util.NavigableMap
-    /* renamed from: e, reason: merged with bridge method [inline-methods] */
-    public final wud headMap(Object obj, boolean z) {
-        obj.getClass();
-        return h(0, this.c.F(obj, z));
-    }
-
-    @Override // java.util.NavigableMap
-    /* renamed from: f, reason: merged with bridge method [inline-methods] */
-    public final wud subMap(Object obj, boolean z, Object obj2, boolean z2) {
-        obj.getClass();
-        obj2.getClass();
-        if (this.c.s.compare(obj, obj2) <= 0) {
-            return headMap(obj2, z2).tailMap(obj, z);
-        }
-        pf6.i(zbf.a("expected fromKey <= toKey but %s > %s", obj, obj2));
+        zt3.g(pdf.c(i, size, "index"));
         return null;
     }
 
-    @Override // java.util.NavigableMap
-    public final Map.Entry firstEntry() {
-        if (isEmpty()) {
-            return null;
-        }
-        return (Map.Entry) entrySet().A().get(0);
-    }
-
-    @Override // java.util.SortedMap
-    public final Object firstKey() {
-        return this.c.first();
-    }
-
-    @Override // java.util.NavigableMap
-    public final Map.Entry floorEntry(Object obj) {
-        return headMap(obj, true).lastEntry();
-    }
-
-    @Override // java.util.NavigableMap
-    public final Object floorKey(Object obj) {
-        Map.Entry floorEntry = floorEntry(obj);
-        if (floorEntry == null) {
-            return null;
-        }
-        return floorEntry.getKey();
-    }
-
-    @Override // java.util.NavigableMap
-    /* renamed from: g, reason: merged with bridge method [inline-methods] */
-    public final wud tailMap(Object obj, boolean z) {
-        obj.getClass();
-        return h(this.c.G(obj, z), this.d.size());
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x000d, code lost:
-    
-        if (r4 < 0) goto L6;
-     */
-    @Override // mtd, java.util.Map
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object get(Object obj) {
-        int binarySearch;
-        hxd hxdVar = this.c;
-        if (obj != null) {
-            try {
-                binarySearch = Collections.binarySearch(hxdVar.x, obj, hxdVar.s);
-            } catch (ClassCastException unused) {
-            }
-        }
-        binarySearch = -1;
-        if (binarySearch == -1) {
-            return null;
-        }
-        return this.d.get(binarySearch);
-    }
-
-    public final wud h(int i, int i2) {
-        gtd gtdVar = this.d;
-        if (i == 0) {
-            if (i2 == gtdVar.size()) {
-                return this;
-            }
-            i = 0;
-        }
-        hxd hxdVar = this.c;
-        return i == i2 ? d(hxdVar.s) : new wud(hxdVar.H(i, i2), gtdVar.subList(i, i2), null);
-    }
-
-    @Override // java.util.NavigableMap, java.util.SortedMap
-    public final /* synthetic */ SortedMap headMap(Object obj) {
-        return headMap(obj, false);
-    }
-
-    @Override // java.util.NavigableMap
-    public final Map.Entry higherEntry(Object obj) {
-        return tailMap(obj, false).firstEntry();
-    }
-
-    @Override // java.util.NavigableMap
-    public final Object higherKey(Object obj) {
-        Map.Entry higherEntry = higherEntry(obj);
-        if (higherEntry == null) {
-            return null;
-        }
-        return higherEntry.getKey();
-    }
-
-    @Override // java.util.Map, java.util.SortedMap
-    public final /* synthetic */ Set keySet() {
-        return this.c;
-    }
-
-    @Override // java.util.NavigableMap
-    public final Map.Entry lastEntry() {
-        if (isEmpty()) {
-            return null;
-        }
-        return (Map.Entry) entrySet().A().get(this.d.size() - 1);
-    }
-
-    @Override // java.util.SortedMap
-    public final Object lastKey() {
-        return this.c.last();
-    }
-
-    @Override // java.util.NavigableMap
-    public final Map.Entry lowerEntry(Object obj) {
-        return headMap(obj, false).lastEntry();
-    }
-
-    @Override // java.util.NavigableMap
-    public final Object lowerKey(Object obj) {
-        Map.Entry lowerEntry = lowerEntry(obj);
-        if (lowerEntry == null) {
-            return null;
-        }
-        return lowerEntry.getKey();
-    }
-
-    @Override // java.util.NavigableMap
-    public final /* synthetic */ NavigableSet navigableKeySet() {
-        return this.c;
-    }
-
-    @Override // java.util.NavigableMap
-    public final Map.Entry pollFirstEntry() {
+    @Override // java.util.List
+    public final void add(int i, Object obj) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.NavigableMap
-    public final Map.Entry pollLastEntry() {
+    @Override // java.util.List
+    public final boolean addAll(int i, Collection collection) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.Map
-    public final int size() {
-        return this.d.size();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean contains(Object obj) {
+        return indexOf(obj) >= 0;
     }
 
-    @Override // java.util.NavigableMap, java.util.SortedMap
-    public final /* bridge */ /* synthetic */ SortedMap subMap(Object obj, Object obj2) {
-        return subMap(obj, true, obj2, false);
+    @Override // java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof List) {
+            List list = (List) obj;
+            int size = size();
+            if (size == list.size()) {
+                if (list instanceof RandomAccess) {
+                    for (int i = 0; i < size; i++) {
+                        if (ldf.a(get(i), list.get(i))) {
+                        }
+                    }
+                    return true;
+                }
+                ctd listIterator = listIterator(0);
+                Iterator it = list.iterator();
+                while (true) {
+                    if (listIterator.hasNext()) {
+                        if (!it.hasNext() || !ldf.a(listIterator.next(), it.next())) {
+                            break;
+                        }
+                    } else if (!it.hasNext()) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
-    @Override // java.util.NavigableMap, java.util.SortedMap
-    public final /* synthetic */ SortedMap tailMap(Object obj) {
-        return tailMap(obj, true);
+    @Override // java.util.Collection, java.util.List
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
     }
 
-    @Override // java.util.Map, java.util.SortedMap
-    public final /* synthetic */ Collection values() {
-        return this.d;
+    public int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final /* synthetic */ Iterator iterator() {
+        return listIterator(0);
+    }
+
+    public int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.List
+    public final /* synthetic */ ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override // hcd
+    public int p(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
+        }
+        return size;
+    }
+
+    @Override // java.util.List
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List, j$.util.List
+    public final /* synthetic */ void replaceAll(UnaryOperator unaryOperator) {
+        List.-CC.$default$replaceAll(this, unaryOperator);
+    }
+
+    @Override // java.util.List
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List, j$.util.List
+    public final /* synthetic */ void sort(Comparator comparator) {
+        List.-CC.$default$sort(this, comparator);
+    }
+
+    @Override // hcd
+    public final khc u() {
+        return listIterator(0);
+    }
+
+    public wud y() {
+        return size() <= 1 ? this : new jud(this);
+    }
+
+    @Override // java.util.List
+    /* renamed from: z, reason: merged with bridge method [inline-methods] */
+    public wud subList(int i, int i2) {
+        pdf.b(i, i2, size());
+        int i3 = i2 - i;
+        return i3 == size() ? this : i3 == 0 ? nyd.w : new pud(this, i, i3);
     }
 }

@@ -1,25 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class fh0 implements eh0 {
-    public final /* synthetic */ oqa a;
+    public final /* synthetic */ ura a;
 
-    public fh0(oqa oqaVar) {
-        this.a = oqaVar;
+    public fh0(ura uraVar) {
+        this.a = uraVar;
     }
 
     @Override // eh0
     public final void a(su2 su2Var) {
         boolean c = su2Var.c();
-        oqa oqaVar = this.a;
+        ura uraVar = this.a;
         if (c) {
-            oqaVar.j(null, oqaVar.E);
+            uraVar.j(null, uraVar.E);
             return;
         }
-        v59 v59Var = oqaVar.u;
-        if (v59Var != null) {
-            ((w35) v59Var.b).onConnectionFailed(su2Var);
+        ct8 ct8Var = uraVar.u;
+        if (ct8Var != null) {
+            ((e45) ct8Var.b).onConnectionFailed(su2Var);
         }
     }
 }

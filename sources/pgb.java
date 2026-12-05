@@ -1,24 +1,28 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class pgb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ ohb c;
+public final class pgb extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public pgb(ohb ohbVar, int i, int i2) {
-        this.c = ohbVar;
-        this.a = i;
-        this.b = i2;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        this.c.M(this.a, this.b);
+    public pgb(hvb hvbVar, Context context, boolean z) {
+        super(context);
+        setOrientation(1);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        tg4.x(textView, lvb.j5, hvbVar, 1, 20.0f);
+        addView(textView, j0f.t(-1, -2, 55, 27, 16, 27, z ? 4 : 13));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        jwb.X(textView2, lvb.q5, hvbVar);
+        textView2.setTextSize(1, 14.0f);
+        if (z) {
+            addView(textView2, j0f.t(-1, -2, 55, 27, 0, 27, 13));
+        }
     }
 }

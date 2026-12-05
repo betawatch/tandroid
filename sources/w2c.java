@@ -1,34 +1,31 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class w2c extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a3c b;
-
-    public /* synthetic */ w2c(a3c a3cVar, byte b) {
-        this.a = b;
-        this.b = a3cVar;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public enum w2c extends f4c {
+    public w2c() {
+        super("Rcdata", 2);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        a3c a3cVar = this.b;
-        switch (b) {
-            case 0:
-                a3cVar.w = 0;
-                a3cVar.n.setVisibility(8);
-                break;
-            case 1:
-                a3cVar.w = 0;
-                break;
-            default:
-                a3cVar.G.setVisibility(8);
-                break;
+    @Override // f4c
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        char i = jl1Var.i();
+        if (i == 0) {
+            p1cVar.m(this);
+            jl1Var.a();
+            p1cVar.f((char) 65533);
+        } else {
+            if (i == '&') {
+                p1cVar.a(f4c.d);
+                return;
+            }
+            if (i == '<') {
+                p1cVar.a(f4c.s);
+            } else if (i != 65535) {
+                p1cVar.h(jl1Var.g('&', '<', 0));
+            } else {
+                p1cVar.g(new h1c());
+            }
         }
     }
 }

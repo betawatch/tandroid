@@ -1,17 +1,19 @@
 // default package
 
-import java.math.RoundingMode;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class y0f {
-    public static int a(long j, long j2) {
-        if (j > 0 && j2 > 0) {
-            long b0 = hic.b0(j, 8000000L, j2, RoundingMode.HALF_UP);
-            if (b0 > 0 && b0 <= 2147483647L) {
-                return (int) b0;
-            }
+public final class y0f implements gx7 {
+    public static final y0f a = new y0f();
+
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)));
+    }
+
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return -2147483647;
+        throw null;
     }
 }

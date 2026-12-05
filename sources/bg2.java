@@ -5,23 +5,24 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class bg2 implements ResultCallback {
-    public final /* synthetic */ rg2 a;
-    public final /* synthetic */ fg2 b;
+    public final /* synthetic */ qg2 a;
+    public final /* synthetic */ eg2 b;
 
-    public bg2(fg2 fg2Var, rg2 rg2Var) {
-        this.b = fg2Var;
-        this.a = rg2Var;
+    public bg2(eg2 eg2Var, qg2 qg2Var) {
+        this.b = eg2Var;
+        this.a = qg2Var;
     }
 
     @Override // org.telegram.tgnet.ResultCallback
     public final void onComplete(Object obj) {
-        ArrayList d = this.a.d(7);
-        fg2 fg2Var = this.b;
-        es7.f(fg2Var.a).d(new yb2(this, d, (byte) 8));
-        fg2Var.Q1 = false;
+        qg2 qg2Var = this.a;
+        ArrayList d = qg2Var.d((qg2Var.f.c ? 2 : 0) | 5);
+        eg2 eg2Var = this.b;
+        rt7.f(eg2Var.a).d(new xb2(this, d, (byte) 9));
+        eg2Var.Q1 = false;
     }
 
     @Override // org.telegram.tgnet.ResultCallback

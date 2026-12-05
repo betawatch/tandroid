@@ -1,39 +1,123 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v48 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b68 b;
+public final class v48 extends bua {
+    public final /* synthetic */ byte q0;
+    public final /* synthetic */ FrameLayout r0;
+    public final /* synthetic */ e s0;
 
-    public /* synthetic */ v48(b68 b68Var, byte b) {
-        this.a = b;
-        this.b = b68Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ v48(e eVar, Context context, FrameLayout frameLayout, byte b) {
+        super(context, null);
+        this.q0 = b;
+        this.s0 = eVar;
+        this.r0 = frameLayout;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        b68 b68Var = this.b;
+    @Override // bua, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int measuredHeight;
+        nsa nsaVar;
+        int measuredHeight2;
+        byte b = this.q0;
+        e eVar = this.s0;
+        FrameLayout frameLayout = this.r0;
         switch (b) {
             case 0:
-                b68Var.getClass();
-                pl.e3(new vh7(b68Var, tL_error, tLObject, (byte) 22));
-                break;
-            case 1:
-                b68Var.getClass();
-                pl.e3(new sp7(b68Var, tL_error, (byte) 27));
-                break;
-            case 2:
-                b68Var.getClass();
-                pl.e3(new r48(b68Var, (byte) 5));
+                PasscodeActivity passcodeActivity = (PasscodeActivity) eVar;
+                if (passcodeActivity.w.getVisibility() == 8 || R() < pl.M(20.0f)) {
+                    if (passcodeActivity.w.getVisibility() != 8) {
+                        int measuredWidth = getMeasuredWidth();
+                        measuredHeight = getMeasuredHeight() - pl.M(230.0f);
+                        frameLayout.layout(0, 0, measuredWidth, measuredHeight);
+                    } else {
+                        int measuredWidth2 = getMeasuredWidth();
+                        measuredHeight = getMeasuredHeight();
+                        frameLayout.layout(0, 0, measuredWidth2, measuredHeight);
+                    }
+                } else if (passcodeActivity.o0()) {
+                    int measuredWidth3 = getMeasuredWidth();
+                    measuredHeight = R() + (getMeasuredHeight() - pl.M(230.0f));
+                    frameLayout.layout(0, 0, measuredWidth3, measuredHeight);
+                } else {
+                    int measuredWidth4 = getMeasuredWidth();
+                    measuredHeight = getMeasuredHeight();
+                    frameLayout.layout(0, 0, measuredWidth4, measuredHeight);
+                }
+                nsaVar = ((e) passcodeActivity).simpleActionBar;
+                View view = nsaVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
+                if (view != null && view.getParent() == this) {
+                    view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+                }
+                passcodeActivity.w.layout(0, measuredHeight, getMeasuredWidth(), pl.M(230.0f) + measuredHeight);
+                S();
                 break;
             default:
-                pl.e3(new sp7(b68Var, tLObject, (byte) 26));
+                qfb qfbVar = (qfb) frameLayout;
+                efc efcVar = (efc) eVar;
+                if (efcVar.f0.getVisibility() == 8 || R() < pl.M(20.0f)) {
+                    if (efcVar.f0.getVisibility() != 8) {
+                        int measuredWidth5 = getMeasuredWidth();
+                        measuredHeight2 = getMeasuredHeight() - pl.M(230.0f);
+                        qfbVar.layout(0, 0, measuredWidth5, measuredHeight2);
+                    } else {
+                        int measuredWidth6 = getMeasuredWidth();
+                        measuredHeight2 = getMeasuredHeight();
+                        qfbVar.layout(0, 0, measuredWidth6, measuredHeight2);
+                    }
+                } else if (efcVar.m0()) {
+                    int measuredWidth7 = getMeasuredWidth();
+                    measuredHeight2 = R() + (getMeasuredHeight() - pl.M(230.0f));
+                    qfbVar.layout(0, 0, measuredWidth7, measuredHeight2);
+                } else {
+                    int measuredWidth8 = getMeasuredWidth();
+                    measuredHeight2 = getMeasuredHeight();
+                    qfbVar.layout(0, 0, measuredWidth8, measuredHeight2);
+                }
+                efcVar.f0.layout(0, measuredHeight2, getMeasuredWidth(), pl.M(230.0f) + measuredHeight2);
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        nsa nsaVar;
+        byte b = this.q0;
+        FrameLayout frameLayout = this.r0;
+        e eVar = this.s0;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                int size2 = View.MeasureSpec.getSize(i2);
+                setMeasuredDimension(size, size2);
+                PasscodeActivity passcodeActivity = (PasscodeActivity) eVar;
+                frameLayout.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((passcodeActivity.w.getVisibility() == 8 || R() >= pl.M(20.0f)) ? size2 : size2 - pl.M(230.0f), TLObject.FLAG_30));
+                passcodeActivity.w.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(230.0f), TLObject.FLAG_30));
+                nsaVar = ((e) passcodeActivity).simpleActionBar;
+                View view = nsaVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
+                if (view != null && view.getParent() == this) {
+                    view.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
+                    break;
+                }
+                break;
+            default:
+                int size3 = View.MeasureSpec.getSize(i);
+                int size4 = View.MeasureSpec.getSize(i2);
+                setMeasuredDimension(size3, size4);
+                efc efcVar = (efc) eVar;
+                if (efcVar.f0.getVisibility() != 8 && R() < pl.M(20.0f)) {
+                    size4 -= pl.M(230.0f);
+                }
+                ((qfb) frameLayout).measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size4, TLObject.FLAG_30));
+                efcVar.f0.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(230.0f), TLObject.FLAG_30));
                 break;
         }
     }

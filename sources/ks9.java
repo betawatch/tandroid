@@ -1,30 +1,42 @@
 // default package
 
-import org.json.JSONObject;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public abstract class ks9 {
-    public static final do4 a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class ks9 extends ViewGroup {
+    public final int a;
+    public final /* synthetic */ ls9 b;
 
-    static {
-        s06 s06Var = new s06();
-        m80 m80Var = m80.a;
-        s06Var.a(ks9.class, m80Var);
-        s06Var.a(ib0.class, m80Var);
-        a = new do4((Object) s06Var, (byte) 10);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ks9(ls9 ls9Var, Context context) {
+        super(context);
+        this.b = ls9Var;
+        this.a = pl.M(16.0f);
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
-    public static ib0 a(String str) {
-        JSONObject jSONObject = new JSONObject(str);
-        String string = jSONObject.getString("rolloutId");
-        String string2 = jSONObject.getString("parameterKey");
-        String string3 = jSONObject.getString("parameterValue");
-        String string4 = jSONObject.getString("variantId");
-        long j = jSONObject.getLong("templateVersion");
-        if (string3.length() > 256) {
-            string3 = string3.substring(0, 256);
-        }
-        return new ib0(string, string2, string3, string4, j);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        ns9 ns9Var = this.b.w;
+        int measuredWidth = ns9Var.getMeasuredWidth();
+        int measuredHeight = ns9Var.getMeasuredHeight();
+        int i5 = this.a;
+        ns9Var.layout(-i5, 0, measuredWidth - i5, measuredHeight);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int i3 = this.a;
+        int max = Math.max(0, size + i3);
+        ns9 ns9Var = this.b.w;
+        ns9Var.measure(View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_31), i2);
+        int measuredWidth = ns9Var.getMeasuredWidth();
+        setMeasuredDimension(Math.max(0, measuredWidth - i3), ns9Var.getMeasuredHeight());
     }
 }

@@ -1,32 +1,8 @@
 // default package
 
-import java.lang.reflect.InvocationTargetException;
-import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
+import android.webkit.WebChromeClient;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public abstract class u5d {
-    public static final w5d a;
-
-    static {
-        w5d hl2Var;
-        try {
-            hl2Var = new v59((WebViewProviderFactoryBoundaryInterface) oz0.a(WebViewProviderFactoryBoundaryInterface.class, t9f.a()), (byte) 20);
-        } catch (ClassNotFoundException unused) {
-            hl2Var = new hl2((byte) 2);
-        } catch (IllegalAccessException e) {
-            e = e;
-            knb.h(e);
-            return;
-        } catch (NoSuchMethodException e2) {
-            e = e2;
-            knb.h(e);
-            return;
-        } catch (InvocationTargetException e3) {
-            e = e3;
-            knb.h(e);
-            return;
-        }
-        a = hl2Var;
-    }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class u5d extends WebChromeClient {
 }

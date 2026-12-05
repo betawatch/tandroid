@@ -1,34 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class tt7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fu7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
+import android.app.PendingIntent;
+import android.os.Bundle;
+import androidx.core.graphics.drawable.IconCompat;
 
-    public /* synthetic */ tt7(fu7 fu7Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = fu7Var;
-        this.c = j;
-        this.d = j2;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class tt7 {
+    public final Bundle a;
+    public IconCompat b;
+    public final ig9[] c;
+    public final boolean d;
+    public final boolean e;
+    public final byte f;
+    public final int g;
+    public final CharSequence h;
+    public final PendingIntent i;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public tt7(IconCompat iconCompat, CharSequence charSequence, PendingIntent pendingIntent, Bundle bundle, ig9[] ig9VarArr, boolean z, int i, boolean z2) {
+        this.e = true;
+        this.b = iconCompat;
+        if (iconCompat != null && iconCompat.i() == 2) {
+            this.g = iconCompat.g();
+        }
+        this.h = eu7.c(charSequence);
+        this.i = pendingIntent;
+        this.a = bundle;
+        this.c = ig9VarArr;
+        this.d = z;
+        this.f = i;
+        this.e = z2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        long j2 = this.c;
-        fu7 fu7Var = this.b;
-        switch (b) {
-            case 0:
-                fu7Var.G = j2;
-                fu7Var.H = j;
-                break;
-            default:
-                fu7Var.i(j2, j);
-                break;
+    public final IconCompat a() {
+        int i;
+        IconCompat iconCompat = this.b;
+        if (iconCompat != null || (i = this.g) == 0) {
+            return iconCompat;
         }
+        IconCompat e = IconCompat.e(null, "", i);
+        this.b = e;
+        return e;
     }
 }

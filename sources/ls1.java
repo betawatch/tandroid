@@ -1,34 +1,23 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ls1 extends kf2 {
-    public final /* synthetic */ cw1 f;
+public final class ls1 implements Runnable {
+    public final /* synthetic */ bw1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ls1(cw1 cw1Var, Context context) {
-        super(context);
-        this.f = cw1Var;
+    public ls1(bw1 bw1Var) {
+        this.a = bw1Var;
     }
 
-    @Override // kf2
-    public final void a(boolean z) {
-        cw1 cw1Var = this.f;
-        cw1Var.F5();
-        cw1Var.D5();
-        cw1Var.G5();
-        cw1Var.H5();
-        it1 it1Var = cw1Var.Qb;
-        if (it1Var != null) {
-            it1Var.setTranslationY(cw1Var.V9 + getCurrentHeight());
+    @Override // java.lang.Runnable
+    public final void run() {
+        bw1 bw1Var = this.a;
+        e97 e97Var = bw1Var.v5;
+        if (e97Var == null || bw1Var.n9 == null) {
+            return;
         }
-        if (!z) {
-            cw1Var.N7();
-        } else {
-            cw1Var.ca = true;
-            cw1Var.Qc();
-        }
+        int max = Math.max(0, e97Var.k.ttl_period - (bw1Var.getConnectionsManager().getCurrentTime() - bw1Var.v5.k.date));
+        bw1Var.n9.setSubtext(ag6.a0(null, null, 2131753838, max < 86400 ? pl.h0(max, false, true) : ag6.G(Math.round(max / 86400.0f), "Days", new Object[0])));
+        pl.f3(bw1Var.o9, 1000L);
     }
 }

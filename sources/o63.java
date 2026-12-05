@@ -1,17 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import java.util.List;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public interface o63 {
-    long a(long j);
+public final class o63 {
+    public final rs5 a;
+    public final long b;
+    public final long c;
+    public final long d;
 
-    boolean b(p63 p63Var, long j);
-
-    ks5 c(long j);
-
-    void clear();
-
-    long d(long j);
-
-    void e(long j);
+    public o63(long j, long j2, List list) {
+        this.a = rs5.q(list);
+        this.b = j;
+        this.c = j2;
+        long j3 = -9223372036854775807L;
+        if (j != -9223372036854775807L && j2 != -9223372036854775807L) {
+            j3 = j + j2;
+        }
+        this.d = j3;
+    }
 }

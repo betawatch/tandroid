@@ -1,44 +1,19 @@
 // default package
 
-import java.util.Arrays;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class jpe extends zqe {
-    public final boolean a;
+public final class jpe implements IInterface {
+    public final IBinder a;
 
-    public jpe(boolean z) {
-        this.a = z;
+    public jpe(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
-        zqe zqeVar = (zqe) obj;
-        int zza = zqeVar.zza();
-        int c = zqe.c((byte) -32);
-        if (c != zza) {
-            return c - zqeVar.zza();
-        }
-        return (true != this.a ? 20 : 21) - (true != ((jpe) zqeVar).a ? 20 : 21);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return obj != null && jpe.class == obj.getClass() && this.a == ((jpe) obj).a;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(zqe.c((byte) -32)), Boolean.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Boolean.toString(this.a);
-    }
-
-    @Override // zqe
-    public final int zza() {
-        return zqe.c((byte) -32);
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

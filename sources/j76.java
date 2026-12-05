@@ -1,137 +1,104 @@
 // default package
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
+import android.app.Activity;
+import android.content.ContextWrapper;
+import android.content.Intent;
+import android.os.Bundle;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.lang.ref.WeakReference;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class j76 {
-    public static final HashMap a = new HashMap();
-    public static final HashMap b = new HashMap();
+    protected final n76 mLifecycleFragment;
 
-    public static void a(Constructor constructor, Object obj) {
+    public j76(n76 n76Var) {
+        this.mLifecycleFragment = n76Var;
+    }
+
+    public static n76 getFragment(i76 i76Var) {
+        khd khdVar;
+        m0e m0eVar;
+        Activity activity = i76Var.a;
+        if (!(activity instanceof ls4)) {
+            WeakHashMap weakHashMap = khd.b;
+            WeakReference weakReference = (WeakReference) weakHashMap.get(activity);
+            if (weakReference != null && (khdVar = (khd) weakReference.get()) != null) {
+                return khdVar;
+            }
+            try {
+                khd khdVar2 = (khd) activity.getFragmentManager().findFragmentByTag("LifecycleFragmentImpl");
+                if (khdVar2 == null || khdVar2.isRemoving()) {
+                    khdVar2 = new khd();
+                    activity.getFragmentManager().beginTransaction().add(khdVar2, "LifecycleFragmentImpl").commitAllowingStateLoss();
+                }
+                weakHashMap.put(activity, new WeakReference(khdVar2));
+                return khdVar2;
+            } catch (ClassCastException e) {
+                zt3.f("Fragment with tag LifecycleFragmentImpl is not a LifecycleFragmentImpl", e);
+                return null;
+            }
+        }
+        ls4 ls4Var = (ls4) activity;
+        WeakHashMap weakHashMap2 = m0e.m0;
+        mt4 u = ls4Var.u();
+        WeakHashMap weakHashMap3 = m0e.m0;
+        WeakReference weakReference2 = (WeakReference) weakHashMap3.get(ls4Var);
+        if (weakReference2 != null && (m0eVar = (m0e) weakReference2.get()) != null) {
+            return m0eVar;
+        }
         try {
-            constructor.newInstance(obj).getClass();
-            throw new ClassCastException();
-        } catch (IllegalAccessException e) {
-            throw new RuntimeException(e);
-        } catch (InstantiationException e2) {
-            throw new RuntimeException(e2);
-        } catch (InvocationTargetException e3) {
-            throw new RuntimeException(e3);
+            m0e m0eVar2 = (m0e) u.D("SLifecycleFragmentImpl");
+            if (m0eVar2 == null || m0eVar2.x) {
+                m0eVar2 = new m0e();
+                ie0 ie0Var = new ie0(u);
+                ie0Var.f(0, m0eVar2, "SLifecycleFragmentImpl");
+                ie0Var.e(true, true);
+            }
+            weakHashMap3.put(ls4Var, new WeakReference(m0eVar2));
+            return m0eVar2;
+        } catch (ClassCastException e2) {
+            zt3.f("Fragment with tag SLifecycleFragmentImpl is not a SupportLifecycleFragmentImpl", e2);
+            return null;
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static int b(Class cls) {
-        Constructor constructor;
-        boolean z;
-        HashMap hashMap = a;
-        Integer num = (Integer) hashMap.get(cls);
-        if (num != null) {
-            return num.intValue();
-        }
-        int i = 1;
-        if (cls.getCanonicalName() != null) {
-            int i2 = 0;
-            ArrayList arrayList = null;
-            try {
-                Package r4 = cls.getPackage();
-                String canonicalName = cls.getCanonicalName();
-                String name = r4 != null ? r4.getName() : "";
-                name.getClass();
-                if (name.length() != 0) {
-                    canonicalName.getClass();
-                    canonicalName = canonicalName.substring(name.length() + 1);
-                }
-                canonicalName.getClass();
-                String concat = ijb.c(canonicalName, ".", "_").concat("_LifecycleAdapter");
-                if (name.length() != 0) {
-                    concat = name + '.' + concat;
-                }
-                constructor = Class.forName(concat).getDeclaredConstructor(cls);
-                if (!constructor.isAccessible()) {
-                    constructor.setAccessible(true);
-                }
-            } catch (ClassNotFoundException unused) {
-                constructor = null;
-            } catch (NoSuchMethodException e) {
-                knb.h(e);
-                return 0;
-            }
-            HashMap hashMap2 = b;
-            if (constructor != null) {
-                hashMap2.put(cls, ln2.a(constructor));
-            } else {
-                dk2 dk2Var = dk2.c;
-                HashMap hashMap3 = dk2Var.b;
-                Boolean bool = (Boolean) hashMap3.get(cls);
-                if (bool != null) {
-                    z = bool.booleanValue();
-                } else {
-                    try {
-                        Method[] declaredMethods = cls.getDeclaredMethods();
-                        int length = declaredMethods.length;
-                        int i3 = 0;
-                        while (true) {
-                            if (i3 >= length) {
-                                hashMap3.put(cls, Boolean.FALSE);
-                                z = false;
-                                break;
-                            }
-                            if (((cx7) declaredMethods[i3].getAnnotation(cx7.class)) != null) {
-                                dk2Var.a(cls, declaredMethods);
-                                z = true;
-                                break;
-                            }
-                            i3++;
-                        }
-                    } catch (NoClassDefFoundError e2) {
-                        throw new IllegalArgumentException("The observer class has some methods that use newer APIs which are not available in the current OS version. Lifecycles cannot access even other methods so you should make sure that your observer classes only access framework classes that are available in your min API level OR use lifecycle:compiler annotation processor.", e2);
-                    }
-                }
-                if (!z) {
-                    Class superclass = cls.getSuperclass();
-                    if (superclass != null && f76.class.isAssignableFrom(superclass)) {
-                        superclass.getClass();
-                        if (b(superclass) != 1) {
-                            Object obj = hashMap2.get(superclass);
-                            obj.getClass();
-                            arrayList = new ArrayList((Collection) obj);
-                        }
-                    }
-                    Class<?>[] interfaces = cls.getInterfaces();
-                    interfaces.getClass();
-                    int length2 = interfaces.length;
-                    while (true) {
-                        if (i2 < length2) {
-                            Class<?> cls2 = interfaces[i2];
-                            if (cls2 != null && f76.class.isAssignableFrom(cls2)) {
-                                cls2.getClass();
-                                if (b(cls2) == 1) {
-                                    break;
-                                }
-                                if (arrayList == null) {
-                                    arrayList = new ArrayList();
-                                }
-                                Object obj2 = hashMap2.get(cls2);
-                                obj2.getClass();
-                                arrayList.addAll((Collection) obj2);
-                            }
-                            i2++;
-                        } else if (arrayList != null) {
-                            hashMap2.put(cls, arrayList);
-                        }
-                    }
-                }
-            }
-            i = 2;
-        }
-        hashMap.put(cls, Integer.valueOf(i));
-        return i;
+    public Activity getActivity() {
+        Activity e = this.mLifecycleFragment.e();
+        n4f.h(e);
+        return e;
+    }
+
+    public abstract void onStop();
+
+    public void onDestroy() {
+    }
+
+    public void onResume() {
+    }
+
+    public void onStart() {
+    }
+
+    public void onCreate(Bundle bundle) {
+    }
+
+    public void onSaveInstanceState(Bundle bundle) {
+    }
+
+    public void onActivityResult(int i, int i2, Intent intent) {
+    }
+
+    public static n76 getFragment(Activity activity) {
+        return getFragment(new i76(activity));
+    }
+
+    public static n76 getFragment(ContextWrapper contextWrapper) {
+        throw new UnsupportedOperationException();
+    }
+
+    public void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
     }
 }

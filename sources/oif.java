@@ -1,42 +1,23 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class oif implements Iterator {
-    public Map.Entry a;
-    public final /* synthetic */ Iterator b;
+public final class oif {
+    public final xpf a;
+    public final mif b;
+    public final shf c;
+    public final unf d;
+    public final iof e;
+    public final fof f;
+    public final q5e g;
 
-    public oif(fbf fbfVar, Iterator it) {
-        this.b = it;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b.hasNext();
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        Map.Entry entry = (Map.Entry) this.b.next();
-        this.a = entry;
-        return entry.getKey();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        Map.Entry entry = this.a;
-        if (!(entry != null)) {
-            knb.g("no calls to next() since the last call to remove()");
-            return;
-        }
-        Collection collection = (Collection) entry.getValue();
-        this.b.remove();
-        collection.size();
-        collection.clear();
-        this.a = null;
+    public /* synthetic */ oif(jg4 jg4Var) {
+        this.a = (xpf) jg4Var.a;
+        this.b = (mif) jg4Var.b;
+        this.c = (shf) jg4Var.c;
+        this.d = (unf) jg4Var.d;
+        this.e = (iof) jg4Var.e;
+        this.f = (fof) jg4Var.f;
+        this.g = (q5e) jg4Var.h;
     }
 }

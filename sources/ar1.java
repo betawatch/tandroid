@@ -1,46 +1,90 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class ar1 implements Runnable {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ s99 e;
-    public final /* synthetic */ float f;
-    public final /* synthetic */ float h;
-    public final /* synthetic */ ga9 n;
-    public final /* synthetic */ u87 r;
-    public final /* synthetic */ cw1 s;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.r;
 
-    public ar1(cw1 cw1Var, boolean z, boolean z2, int i, boolean z3, s99 s99Var, float f, float f2, ga9 ga9Var, u87 u87Var) {
-        this.s = cw1Var;
-        this.a = z;
-        this.b = z2;
-        this.c = i;
-        this.d = z3;
-        this.e = s99Var;
-        this.f = f;
-        this.h = f2;
-        this.n = ga9Var;
-        this.r = u87Var;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class ar1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bw1 b;
+
+    public /* synthetic */ ar1(bw1 bw1Var, byte b) {
+        this.a = b;
+        this.b = bw1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        if (this.a) {
-            return;
-        }
-        cw1 cw1Var = this.s;
-        if (cw1Var.bd != null) {
-            cw1Var.bd = null;
-            if (this.b) {
-                cw1Var.z6(new zq1(this, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
-            } else {
-                cw1Var.z6(new lk1(this, this.r, (byte) 20));
-            }
-            cw1Var.M5(true);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        wr1 wr1Var;
+        byte b = this.a;
+        bw1 bw1Var = this.b;
+        switch (b) {
+            case 0:
+                r rVar = bw1Var.q3;
+                if (rVar != null) {
+                    rVar.setIsMessageTransition(false);
+                    bw1Var.q3.m();
+                    bw1Var.q3.setVisibility(4);
+                    break;
+                }
+                break;
+            case 1:
+                bw1Var.Z9 = pl.M(30.0f);
+                bw1Var.N7();
+                break;
+            case 2:
+                if (bw1Var.fragmentView != null && (wr1Var = bw1Var.A0) != null) {
+                    wr1Var.invalidate();
+                    bw1Var.fragmentView.invalidate();
+                    break;
+                }
+                break;
+            case 3:
+                bw1Var.R.setVisibility(4);
+                break;
+            case 4:
+                if (animator.equals(bw1Var.v3)) {
+                    bw1Var.v3 = null;
+                    break;
+                }
+                break;
+            case 5:
+                if (animator.equals(bw1Var.v3)) {
+                    bw1Var.v3 = null;
+                    break;
+                }
+                break;
+            case 6:
+                if (animator.equals(bw1Var.w3)) {
+                    bw1Var.x3 = 1.0f;
+                    bw1Var.Uc();
+                    bw1Var.w3 = null;
+                    break;
+                }
+                break;
+            case 7:
+                if (animator.equals(bw1Var.w3)) {
+                    bw1Var.x3 = 0.0f;
+                    bw1Var.Uc();
+                    bw1Var.w3 = null;
+                    break;
+                }
+                break;
+            case 8:
+                bw1Var.h5 = null;
+                break;
+            case 9:
+                bw1Var.db = 1.0f;
+                bw1Var.a0.setVisibility(4);
+                bw1Var.d1.setVisibility(4);
+                bw1Var.N7();
+                break;
+            default:
+                bw1Var.db = 0.0f;
+                bw1Var.N7();
+                break;
         }
     }
 }

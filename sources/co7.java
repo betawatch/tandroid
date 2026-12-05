@@ -1,21 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class co7 {
-    public final int a;
-    public final boolean b;
-    public final int c;
-    public final int d;
-    public final int[] e;
-    public final int f;
+    public int[] a;
+    public int b;
 
-    public co7(int i, int i2, int i3, int i4, boolean z, int[] iArr) {
-        this.a = i;
-        this.b = z;
-        this.c = i2;
-        this.d = i3;
-        this.e = iArr;
-        this.f = i4;
+    public final boolean equals(Object obj) {
+        if (obj instanceof co7) {
+            co7 co7Var = (co7) obj;
+            int i = co7Var.b;
+            int i2 = this.b;
+            if (i == i2) {
+                int[] iArr = this.a;
+                int[] iArr2 = co7Var.a;
+                mv5 a = p5f.a(0, i2);
+                int i3 = a.a;
+                int i4 = a.b;
+                if (i3 > i4) {
+                    return true;
+                }
+                while (iArr[i3] == iArr2[i3]) {
+                    if (i3 == i4) {
+                        return true;
+                    }
+                    i3++;
+                }
+                return false;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int[] iArr = this.a;
+        int i = this.b;
+        int i2 = 0;
+        for (int i3 = 0; i3 < i; i3++) {
+            i2 += iArr[i3] * 31;
+        }
+        return i2;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[");
+        int[] iArr = this.a;
+        int i = this.b;
+        int i2 = 0;
+        while (true) {
+            if (i2 >= i) {
+                sb.append((CharSequence) "]");
+                break;
+            }
+            int i3 = iArr[i2];
+            if (i2 == -1) {
+                sb.append((CharSequence) "...");
+                break;
+            }
+            if (i2 != 0) {
+                sb.append((CharSequence) ", ");
+            }
+            sb.append(i3);
+            i2++;
+        }
+        return sb.toString();
     }
 }

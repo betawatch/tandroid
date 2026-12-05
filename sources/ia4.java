@@ -1,10 +1,18 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public interface ia4 {
-    fa4[] f(Uri uri, Map map);
+public final class ia4 {
+    public final int a;
+    public final List b;
+    public final List c;
+
+    public ia4(int i, i36[] i36VarArr, arf[] arfVarArr) {
+        this.a = i;
+        this.b = Arrays.asList(i36VarArr);
+        this.c = Arrays.asList(arfVarArr);
+    }
 }

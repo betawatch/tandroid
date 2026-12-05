@@ -1,38 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class my9 {
-    public final long a;
-    public final long b;
-    public final long c;
+import java.util.List;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtcError;
+import org.webrtc.RtpSender;
+import org.webrtc.RtpTransceiver;
 
-    public my9(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class my9 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ List a;
+
+    public /* synthetic */ my9(List list) {
+        this.a = list;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || my9.class != obj.getClass()) {
-            return false;
-        }
-        my9 my9Var = (my9) obj;
-        return this.a == my9Var.a && this.c == my9Var.c && this.b == my9Var.b;
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        RtcError lambda$setCodecPreferences$7;
+        lambda$setCodecPreferences$7 = RtpTransceiver.lambda$setCodecPreferences$7(this.a, j);
+        return lambda$setCodecPreferences$7;
     }
 
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        int i = ((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31;
-        long j3 = this.c;
-        return i + ((int) (j3 ^ (j3 >>> 32)));
-    }
-
-    public final String toString() {
-        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        RtpSender.lambda$setStreams$2(this.a, j);
     }
 }

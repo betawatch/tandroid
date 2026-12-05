@@ -1,9 +1,25 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class xz5 extends vv4 implements lv4 {
+    public static final xz5 a = new xz5(3, a06.class, "onAwaitInternalRegFunc", "onAwaitInternalRegFunc(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public interface xz5 {
-    void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3);
+    @Override // lv4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        Object v;
+        a06 a06Var = (a06) obj;
+        if (obj2 != null) {
+            throw new ClassCastException();
+        }
+        int i = a06.c;
+        do {
+            v = a06Var.v();
+            if (!(v instanceof jt5)) {
+                throw null;
+            }
+        } while (a06Var.K(v) < 0);
+        tye.c(a06Var, true, new uz5(a06Var));
+        throw null;
+    }
 }

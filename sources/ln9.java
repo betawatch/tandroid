@@ -1,93 +1,98 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class ln9 extends zrb {
-    public final /* synthetic */ vn9 F0;
-    public final /* synthetic */ xn9 G0;
+public final class ln9 extends Drawable {
+    public final Context a;
+    public final Drawable b;
+    public Drawable c;
+    public int d;
+    public int e;
+    public Drawable f;
+    public boolean g;
 
-    public ln9(xn9 xn9Var, vn9 vn9Var) {
-        this.G0 = xn9Var;
-        this.F0 = vn9Var;
+    public ln9(Context context, int i) {
+        Drawable e = a10.e(context, i);
+        this.d = lvb.d6;
+        this.g = true;
+        this.a = context;
+        this.b = e;
     }
 
-    @Override // lsb
-    public final boolean B() {
-        xn9 xn9Var = this.G0;
-        CharSequence q = xn9Var.v3.q();
-        if (q == null || q.length() == 0) {
-            return true;
+    public final void a(boolean z) {
+        if (this.g == z) {
+            return;
         }
-        xn9Var.m5(q);
-        return true;
+        this.g = z;
+        invalidateSelf();
     }
 
-    @Override // lsb
-    public final void C() {
-        xn9 xn9Var = this.G0;
-        CharSequence q = xn9Var.v3.q();
-        if (q != null && q.length() > 0) {
-            xn9Var.m5(q);
-        }
-        xn9Var.H2();
-    }
-
-    @Override // zrb, lsb
-    public final void E() {
-        super.E();
-        this.F0.d();
-    }
-
-    @Override // lsb
-    public final void G() {
-        this.G0.j4();
-    }
-
-    @Override // lsb
-    public final boolean I() {
-        if (Z()) {
-            return true;
-        }
-        return this.G0.c5();
-    }
-
-    @Override // lsb
-    public final void J(float f, float f2) {
-        xn9 xn9Var = this.G0;
-        xn9Var.A3 = true;
-        xn9Var.B3 = f;
-        xn9Var.C3 = f2;
-    }
-
-    @Override // lsb
-    public final boolean i() {
-        int size;
-        xn9 xn9Var = this.G0;
-        ln9 ln9Var = xn9Var.v3;
-        ArrayList arrayList = xn9Var.t3;
-        boolean z = false;
-        if (!arrayList.isEmpty() && ln9Var.w() && ln9Var.p0 == 0 && ln9Var.q0 == 0 && ln9Var.r0 <= 0 && ln9Var.s0 == (size = arrayList.size() - 1)) {
-            kl0 kl0Var = (kl0) arrayList.get(size);
-            String l = ur9.n(kl0Var.b) ? wr9.l(ur9.h(kl0Var.b)) : "";
-            boolean z2 = !l.isEmpty();
-            if (ln9Var.t0 == z2) {
-                if (ln9Var.u0 >= (z2 ? l.length() : ur9.y(kl0Var.b).length())) {
-                    z = true;
-                }
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        int centerX = bounds.centerX();
+        int centerY = bounds.centerY();
+        Drawable drawable = this.b;
+        drawable.setBounds(cq1.A(2, centerX, drawable), cq1.z(2, centerY, drawable), cq1.x(2, centerX, drawable), cq1.j(2, centerY, drawable));
+        drawable.draw(canvas);
+        if (this.g) {
+            int M = pl.M(9.0f) + centerX;
+            int M2 = pl.M(9.0f) + centerY;
+            int w0 = lvb.w0(null, this.d, false);
+            Drawable drawable2 = this.c;
+            Context context = this.a;
+            if (drawable2 == null) {
+                Drawable e = a10.e(context, R.drawable.star_premium_cutout);
+                this.c = e;
+                this.e = w0;
+                e.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
             }
+            if (w0 != this.e) {
+                Drawable drawable3 = this.c;
+                this.e = w0;
+                drawable3.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
+            }
+            if (this.f == null) {
+                this.f = a10.e(context, R.drawable.star_premium);
+            }
+            this.c.setBounds(M - pl.M(9.0f), M2 - pl.M(9.0f), pl.M(9.0f) + M, pl.M(9.0f) + M2);
+            this.c.draw(canvas);
+            this.f.setBounds(M - pl.M(9.0f), M2 - pl.M(9.0f), pl.M(9.0f) + M, pl.M(9.0f) + M2);
+            this.f.draw(canvas);
         }
-        return !z;
     }
 
-    @Override // lsb
-    public final int n() {
-        return this.G0.getPaddingBottom();
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return Math.max(pl.M(38.0f), this.b.getIntrinsicHeight());
     }
 
-    @Override // lsb
-    public final int o() {
-        return this.G0.getPaddingTop();
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return Math.max(pl.M(38.0f), this.b.getIntrinsicWidth());
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return this.b.getOpacity();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
     }
 }

@@ -3,36 +3,36 @@ package com.google.android.recaptcha.internal;
 import java.util.LinkedHashMap;
 import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-final class zzfe extends ulb implements bv4 {
+final class zzfe extends hnb implements jv4 {
     final /* synthetic */ zzyg zza;
     final /* synthetic */ zzfp zzb;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzfe(zzyg zzygVar, zzfp zzfpVar, xy2 xy2Var) {
-        super(2, xy2Var);
+    public zzfe(zzyg zzygVar, zzfp zzfpVar, wy2 wy2Var) {
+        super(2, wy2Var);
         this.zza = zzygVar;
         this.zzb = zzfpVar;
     }
 
     @Override // og0
-    public final xy2 create(Object obj, xy2 xy2Var) {
-        return new zzfe(this.zza, this.zzb, xy2Var);
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        return new zzfe(this.zza, this.zzb, wy2Var);
     }
 
-    @Override // bv4
+    @Override // jv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfe) create((zzgr) obj, (xy2) obj2)).invokeSuspend(gfc.a);
+        return ((zzfe) create((zzgr) obj, (wy2) obj2)).invokeSuspend(vgc.a);
     }
 
     @Override // og0
     public final Object invokeSuspend(Object obj) {
-        j4f.b(obj);
+        e6f.b(obj);
         try {
             zzyg zzygVar = this.zza;
             List<zzyi> zzk = zzygVar.zzk();
-            int b = vo6.b(mn2.c(zzk, 10));
+            int b = fp6.b(ln2.c(zzk, 10));
             if (b < 16) {
                 b = 16;
             }
@@ -43,7 +43,7 @@ final class zzfe extends ulb implements bv4 {
             zzfp zzfpVar = this.zzb;
             zzfp.zze(zzfpVar).zzb(linkedHashMap);
             zzfp.zzb(zzfpVar).zze(zzygVar);
-            return gfc.a;
+            return vgc.a;
         } catch (zzcg e) {
             throw e;
         } catch (Exception e2) {

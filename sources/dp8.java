@@ -1,21 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class dp8 implements o93 {
-    public final o93 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.os.SystemClock;
 
-    public dp8(o93 o93Var) {
-        this.a = o93Var;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class dp8 extends td9 {
+    public final g55 f3;
+    public long g3;
+    public final /* synthetic */ jp8 h3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dp8(jp8 jp8Var, Context context) {
+        super(context, null);
+        this.h3 = jp8Var;
+        this.f3 = new g55(8);
     }
 
-    @Override // o93
-    public final Object a(bv4 bv4Var, yy2 yy2Var) {
-        return this.a.a(new cp8(bv4Var, null, (byte) 0), yy2Var);
+    @Override // td9
+    public final boolean I0(float f) {
+        return f >= ((float) (this.h3.u1 + pl.m));
     }
 
-    @Override // o93
-    public final gp4 getData() {
-        return this.a.getData();
+    @Override // td9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        jp8 jp8Var = this.h3;
+        if (jp8Var.B1) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long abs = Math.abs(this.g3 - elapsedRealtime);
+            if (abs > 17) {
+                abs = 16;
+            }
+            this.g3 = elapsedRealtime;
+            jp8Var.z1 = wx6.d(abs, jp8Var.A1, 1800.0f, jp8Var.z1);
+            while (true) {
+                f = jp8Var.z1;
+                float f2 = jp8Var.A1 * 2.0f;
+                if (f < f2) {
+                    break;
+                } else {
+                    jp8Var.z1 = f - f2;
+                }
+            }
+            jp8Var.y1.setTranslate(f, 0.0f);
+            jp8Var.x1.setLocalMatrix(jp8Var.y1);
+            l1();
+            invalidate();
+        }
+        super.dispatchDraw(canvas);
+        int measuredHeight = getMeasuredHeight() - pl.n;
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight2 = getMeasuredHeight();
+        g55 g55Var = this.f3;
+        g55Var.setBounds(0, measuredHeight, measuredWidth, measuredHeight2);
+        g55Var.b(lvb.v0(lvb.i5, this.o2));
+        g55Var.draw(canvas);
     }
 }

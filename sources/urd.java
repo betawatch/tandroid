@@ -1,11 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public abstract class urd {
-    public static final /* synthetic */ int a = 0;
+    public static final Class a;
 
     static {
-        urd.class.getClassLoader();
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.ExtensionRegistry");
+        } catch (ClassNotFoundException unused) {
+            cls = null;
+        }
+        a = cls;
     }
 }

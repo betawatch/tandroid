@@ -1,211 +1,190 @@
 // default package
 
-import java.util.AbstractCollection;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.RandomAccess;
-import java.util.Set;
+import android.util.Log;
+import java.util.Map;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public class qga extends AbstractCollection implements Set {
-    public final Set a;
-    public final vo8 b;
+public final class qga extends hnb implements jv4 {
+    public pu5 a;
+    public sga b;
+    public pga c;
+    public ml4 d;
+    public mga e;
+    public vha f;
+    public byte h;
+    public final /* synthetic */ sga n;
+    public final /* synthetic */ mga r;
 
-    public qga(Set set, vo8 vo8Var) {
-        this.a = set;
-        this.b = vo8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qga(sga sgaVar, mga mgaVar, wy2 wy2Var) {
+        super(2, wy2Var);
+        this.n = sgaVar;
+        this.r = mgaVar;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean add(Object obj) {
-        v2f.f(this.b.apply(obj));
-        return this.a.add(obj);
+    @Override // og0
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        return new qga(this.n, this.r, wy2Var);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean addAll(Collection collection) {
-        Iterator it = collection.iterator();
-        while (it.hasNext()) {
-            v2f.f(this.b.apply(it.next()));
-        }
-        return this.a.addAll(collection);
+    @Override // jv4
+    public final Object invoke(Object obj, Object obj2) {
+        return ((qga) create((rz2) obj, (wy2) obj2)).invokeSuspend(vgc.a);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        Set set = this.a;
-        boolean z = set instanceof RandomAccess;
-        vo8 vo8Var = this.b;
-        if (!z || !(set instanceof List)) {
-            Iterator it = set.iterator();
-            vo8Var.getClass();
-            while (it.hasNext()) {
-                if (vo8Var.apply(it.next())) {
-                    it.remove();
-                }
-            }
-            return;
-        }
-        List list = (List) set;
-        vo8Var.getClass();
-        int i = 0;
-        for (int i2 = 0; i2 < list.size(); i2++) {
-            Object obj = list.get(i2);
-            if (!vo8Var.apply(obj)) {
-                if (i2 > i) {
-                    try {
-                        list.set(i, obj);
-                    } catch (IllegalArgumentException unused) {
-                        xwe.c(list, vo8Var, i, i2);
-                        return;
-                    } catch (UnsupportedOperationException unused2) {
-                        xwe.c(list, vo8Var, i, i2);
-                        return;
+    /* JADX WARN: Code restructure failed: missing block: B:40:0x0059, code lost:
+    
+        if (r1 != r6) goto L18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:42:0x0045, code lost:
+    
+        if (r1 != r6) goto L14;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:12:0x00d0  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x00d3  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00b8  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x00b3  */
+    @Override // og0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object invokeSuspend(Object obj) {
+        Object a;
+        Object z;
+        pu5 pu5Var;
+        pga pgaVar;
+        ml4 ml4Var;
+        vha vhaVar;
+        Object b;
+        mga mgaVar;
+        q03 q03Var;
+        String str;
+        r83 r83Var;
+        q03 q03Var2;
+        byte b2 = this.h;
+        sga sgaVar = this.n;
+        sz2 sz2Var = sz2.a;
+        if (b2 == 0) {
+            e6f.b(obj);
+            this.h = (byte) 1;
+            int i = sga.g;
+            a = sgaVar.a(this);
+        } else {
+            if (b2 != 1) {
+                if (b2 == 2) {
+                    e6f.b(obj);
+                    z = obj;
+                    pu5Var = (pu5) z;
+                    pgaVar = pga.a;
+                    ml4Var = sgaVar.a;
+                    vhaVar = sgaVar.c;
+                    qm4 qm4Var = qm4.a;
+                    this.a = pu5Var;
+                    this.b = sgaVar;
+                    this.c = pgaVar;
+                    this.d = ml4Var;
+                    mga mgaVar2 = this.r;
+                    this.e = mgaVar2;
+                    this.f = vhaVar;
+                    this.h = (byte) 3;
+                    b = qm4Var.b(this);
+                    if (b != sz2Var) {
+                        mgaVar = mgaVar2;
+                        Map map = (Map) b;
+                        String str2 = pu5Var.a;
+                        String str3 = pu5Var.b;
+                        pgaVar.getClass();
+                        ml4Var.getClass();
+                        mgaVar.getClass();
+                        vhaVar.getClass();
+                        map.getClass();
+                        str3.getClass();
+                        String str4 = mgaVar.a;
+                        String str5 = mgaVar.b;
+                        int i2 = mgaVar.c;
+                        long j = mgaVar.d;
+                        q03Var = (q03) map.get(cha.b);
+                        r83 r83Var2 = r83.d;
+                        r83 r83Var3 = r83.c;
+                        r83 r83Var4 = r83.b;
+                        if (q03Var != null) {
+                        }
+                        q03Var2 = (q03) map.get(cha.a);
+                        if (q03Var2 != null) {
+                        }
+                        oga ogaVar = new oga(new uga(str4, str5, i2, j, new s83(r83Var, r83Var2, vhaVar.a()), str2, str), pga.a(ml4Var));
+                        int i3 = sga.g;
+                        sgaVar.getClass();
+                        sgaVar.d.a(ogaVar);
+                        Log.d("FirebaseSessions", "Successfully logged Session Start event.");
+                        return vgc.a;
                     }
+                    return sz2Var;
                 }
-                i++;
+                if (b2 != 3) {
+                    xob.c("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                vha vhaVar2 = this.f;
+                mgaVar = this.e;
+                ml4Var = this.d;
+                pgaVar = this.c;
+                sgaVar = this.b;
+                pu5 pu5Var2 = this.a;
+                e6f.b(obj);
+                vhaVar = vhaVar2;
+                pu5Var = pu5Var2;
+                b = obj;
+                Map map2 = (Map) b;
+                String str22 = pu5Var.a;
+                String str32 = pu5Var.b;
+                pgaVar.getClass();
+                ml4Var.getClass();
+                mgaVar.getClass();
+                vhaVar.getClass();
+                map2.getClass();
+                str32.getClass();
+                String str42 = mgaVar.a;
+                String str52 = mgaVar.b;
+                int i22 = mgaVar.c;
+                long j2 = mgaVar.d;
+                q03Var = (q03) map2.get(cha.b);
+                r83 r83Var22 = r83.d;
+                r83 r83Var32 = r83.c;
+                r83 r83Var42 = r83.b;
+                if (q03Var != null) {
+                    str = str32;
+                    r83Var = r83Var42;
+                } else {
+                    str = str32;
+                    r83Var = q03Var.a.a() ? r83Var32 : r83Var22;
+                }
+                q03Var2 = (q03) map2.get(cha.a);
+                if (q03Var2 != null) {
+                    r83Var22 = r83Var42;
+                } else if (q03Var2.a.a()) {
+                    r83Var22 = r83Var32;
+                }
+                oga ogaVar2 = new oga(new uga(str42, str52, i22, j2, new s83(r83Var, r83Var22, vhaVar.a()), str22, str), pga.a(ml4Var));
+                int i32 = sga.g;
+                sgaVar.getClass();
+                try {
+                    sgaVar.d.a(ogaVar2);
+                    Log.d("FirebaseSessions", "Successfully logged Session Start event.");
+                } catch (RuntimeException e) {
+                    Log.e("FirebaseSessions", "Error logging Session Start event to DataTransport: ", e);
+                }
+                return vgc.a;
             }
+            e6f.b(obj);
+            a = obj;
         }
-        list.subList(i, list.size()).clear();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        boolean z;
-        Set set = this.a;
-        set.getClass();
-        try {
-            z = set.contains(obj);
-        } catch (ClassCastException | NullPointerException unused) {
-            z = false;
+        if (((Boolean) a).booleanValue()) {
+            vl4 vl4Var = sgaVar.b;
+            this.h = (byte) 2;
+            z = pu5.c.z(vl4Var, this);
         }
-        if (z) {
-            return this.b.apply(obj);
-        }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean containsAll(Collection collection) {
-        Iterator it = collection.iterator();
-        while (it.hasNext()) {
-            if (!contains(it.next())) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        return l5f.a(this, obj);
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return l5f.c(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean isEmpty() {
-        Iterator it = this.a.iterator();
-        vo8 vo8Var = this.b;
-        v2f.l(vo8Var, "predicate");
-        int i = 0;
-        while (true) {
-            if (!it.hasNext()) {
-                i = -1;
-                break;
-            }
-            if (vo8Var.apply(it.next())) {
-                break;
-            }
-            i++;
-        }
-        return !(i != -1);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        vo8 vo8Var = this.b;
-        vo8Var.getClass();
-        return new ky5(it, vo8Var);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        return contains(obj) && this.a.remove(obj);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean removeAll(Collection collection) {
-        Iterator it = this.a.iterator();
-        boolean z = false;
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (this.b.apply(next) && collection.contains(next)) {
-                it.remove();
-                z = true;
-            }
-        }
-        return z;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean retainAll(Collection collection) {
-        Iterator it = this.a.iterator();
-        boolean z = false;
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (this.b.apply(next) && !collection.contains(next)) {
-                it.remove();
-                z = true;
-            }
-        }
-        return z;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        Iterator it = this.a.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            if (this.b.apply(it.next())) {
-                i++;
-            }
-        }
-        return i;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final Object[] toArray() {
-        Iterator it = iterator();
-        ArrayList arrayList = new ArrayList();
-        while (true) {
-            ky5 ky5Var = (ky5) it;
-            if (!ky5Var.hasNext()) {
-                return arrayList.toArray();
-            }
-            arrayList.add(ky5Var.next());
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final Object[] toArray(Object[] objArr) {
-        Iterator it = iterator();
-        ArrayList arrayList = new ArrayList();
-        while (true) {
-            ky5 ky5Var = (ky5) it;
-            if (ky5Var.hasNext()) {
-                arrayList.add(ky5Var.next());
-            } else {
-                return arrayList.toArray(objArr);
-            }
-        }
+        return vgc.a;
     }
 }

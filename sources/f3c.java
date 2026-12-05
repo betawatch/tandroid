@@ -1,21 +1,38 @@
 // default package
 
-import android.view.ViewGroup;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class f3c extends ViewGroup.MarginLayoutParams {
-    public int a;
-    public byte b;
-
-    public f3c(f3c f3cVar) {
-        super((ViewGroup.MarginLayoutParams) f3cVar);
-        this.a = 0;
-        this.a = f3cVar.a;
+public enum f3c extends f4c {
+    public f3c() {
+        super("CommentEndDash", 47);
     }
 
-    public f3c(ViewGroup.LayoutParams layoutParams) {
-        super(layoutParams);
-        this.a = 0;
+    @Override // f4c
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        f1c f1cVar = p1cVar.n;
+        char d = jl1Var.d();
+        e3c e3cVar = f4c.k0;
+        if (d == 0) {
+            p1cVar.m(this);
+            StringBuilder sb = f1cVar.e;
+            sb.append('-');
+            sb.append((char) 65533);
+            p1cVar.c = e3cVar;
+            return;
+        }
+        if (d == '-') {
+            p1cVar.c = f4c.m0;
+            return;
+        }
+        if (d == 65535) {
+            p1cVar.l(this);
+            p1cVar.i();
+            p1cVar.c = f4c.a;
+        } else {
+            StringBuilder sb2 = f1cVar.e;
+            sb2.append('-');
+            sb2.append(d);
+            p1cVar.c = e3cVar;
+        }
     }
 }

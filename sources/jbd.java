@@ -1,32 +1,32 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Intent;
+import android.os.Binder;
+import android.os.Process;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.firebase.messaging.FirebaseMessagingService;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class jbd extends c4 {
-    public static final Parcelable.Creator<jbd> CREATOR = new k17((byte) 22);
-    public final int a;
-    public final String b;
-    public final int c;
+public final class jbd extends Binder {
+    public final ng9 a;
 
-    public jbd(int i, int i2, String str) {
-        str.getClass();
-        this.a = i;
-        this.b = str;
-        this.c = i2;
+    public jbd(ng9 ng9Var) {
+        this.a = ng9Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        v4f.l(parcel, 2, this.b);
-        v4f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        v4f.s(parcel, r);
+    public final void a(kbd kbdVar) {
+        if (Binder.getCallingUid() != Process.myUid()) {
+            throw new SecurityException("Binding only allowed within app");
+        }
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            Log.d("FirebaseMessaging", "service received new intent via bind strategy");
+        }
+        Intent intent = kbdVar.a;
+        FirebaseMessagingService firebaseMessagingService = (FirebaseMessagingService) this.a.b;
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        firebaseMessagingService.a.execute(new dx2(firebaseMessagingService, intent, taskCompletionSource, (byte) 21));
+        taskCompletionSource.getTask().addOnCompleteListener(new qc((byte) 1), new t0c(kbdVar, (byte) 25));
     }
 }

@@ -1,146 +1,80 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.RectF;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class xv8 extends fo {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ ProfileActivity c;
+public final /* synthetic */ class xv8 implements fkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xv8(ProfileActivity profileActivity, byte b) {
-        super("headerShadow", (byte) 0);
-        this.b = b;
+    public /* synthetic */ xv8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
+    }
+
+    @Override // fkc
+    public final void a(Object obj) {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
         switch (b) {
+            case 0:
+                View view = (View) obj;
+                RectF rectF = ProfileActivity.a7;
+                if (view instanceof nsb) {
+                    nsb nsbVar = (nsb) view;
+                    nsbVar.a.setLoading(profileActivity.o5);
+                    nsbVar.b.setLoading(profileActivity.o5);
+                    break;
+                }
+                break;
             case 1:
-                this.c = profileActivity;
-                super("avatarAnimationProgress", (byte) 0);
+                RectF rectF2 = ProfileActivity.a7;
+                profileActivity.w2((Boolean) obj);
+                break;
+            case 2:
+                View view2 = (View) obj;
+                RectF rectF3 = ProfileActivity.a7;
+                if (view2 instanceof pj5) {
+                    ((pj5) view2).setTextColor(lvb.v0(lvb.L6, profileActivity.A0));
+                } else if (view2 instanceof nsb) {
+                    ((nsb) view2).updateColors();
+                } else if (view2 instanceof dsb) {
+                    ((dsb) view2).updateColors();
+                } else if (view2 instanceof t1) {
+                    ((t1) view2).updateColors();
+                } else if (view2 instanceof cv7) {
+                    ((cv7) view2).getCheckBox().invalidate();
+                } else if (view2 instanceof d19) {
+                    d19 d19Var = (d19) view2;
+                    tk2 tk2Var = d19Var.r;
+                    int M = pl.M(8.0f);
+                    int i = lvb.o6;
+                    hvb hvbVar = d19Var.a;
+                    int p1 = lvb.p1(0.1f, lvb.v0(i, hvbVar));
+                    int p12 = lvb.p1(0.22f, lvb.v0(i, hvbVar));
+                    tk2Var.setBackground(lvb.i0(M, M, M, M, p1, p12, p12));
+                    tk2Var.setTextColor(lvb.v0(i, hvbVar));
+                } else if (view2 instanceof mz8) {
+                    ((mz8) view2).updateColors();
+                }
+                my8 my8Var = profileActivity.d;
+                profileActivity.a.getClass();
+                my8Var.d(RecyclerView.S(view2));
+                profileActivity.d.getClass();
                 break;
             default:
-                this.c = profileActivity;
+                RectF rectF4 = ProfileActivity.a7;
+                profileActivity.getClass();
+                ArrayList arrayList = new ArrayList(1);
+                arrayList.add((TLRPC.InputStickerSet) obj);
+                profileActivity.showDialog(new p04(profileActivity, profileActivity.getParentActivity(), profileActivity.A0, arrayList));
                 break;
-        }
-    }
-
-    @Override // fo
-    public final void c(Object obj, float f) {
-        f25 f25Var;
-        a aVar;
-        a aVar2;
-        ira iraVar;
-        int v0;
-        byte b = this.b;
-        ProfileActivity profileActivity = this.c;
-        switch (b) {
-            case 0:
-                profileActivity.b1 = f;
-                break;
-            default:
-                boolean z = ((profileActivity.W5 > 0.0f ? 1 : (profileActivity.W5 == 0.0f ? 0 : -1)) > 0) != ((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) > 0);
-                profileActivity.W5 = f;
-                f25Var = ((e) profileActivity).glassEngine;
-                f25Var.g();
-                if (z) {
-                    profileActivity.H1();
-                }
-                profileActivity.S3();
-                profileActivity.T3();
-                tv8 tv8Var = profileActivity.r;
-                if (tv8Var != null && !profileActivity.q2) {
-                    Object tag = tv8Var.getTag();
-                    tv8Var.setTextColor(mo2.f(f, tag instanceof Integer ? profileActivity.A1(wtb.v0(((Integer) tag).intValue(), profileActivity.A0), Boolean.valueOf(profileActivity.K0[0])) : profileActivity.A1(wtb.v0(wtb.B8, profileActivity.A0), Boolean.TRUE), wtb.v0(wtb.Gj, profileActivity.A0)));
-                }
-                profileActivity.V3();
-                uv8 uv8Var = profileActivity.v0;
-                if (uv8Var != null) {
-                    uv8Var.setActionBarActionMode(f);
-                }
-                rz8 rz8Var = profileActivity.w0;
-                if (rz8Var != null) {
-                    rz8Var.setActionBarActionMode(f);
-                }
-                profileActivity.d1.invalidate();
-                int v02 = profileActivity.n6 != null ? -1 : wtb.v0(wtb.mi, profileActivity.A0);
-                int i = wtb.Fj;
-                int v03 = wtb.v0(i, profileActivity.A0);
-                int S0 = pl.S0(f, 1.0f, v02, v03);
-                profileActivity.f.setTextColor(S0);
-                Drawable drawable = profileActivity.x;
-                if (drawable != null) {
-                    if (profileActivity.n6 != null) {
-                        S0 = -1;
-                    }
-                    drawable.setColorFilter(S0, PorterDuff.Mode.MULTIPLY);
-                }
-                if (profileActivity.L != null) {
-                    profileActivity.L.b(pl.S0(f, 1.0f, wtb.v0(wtb.h8, profileActivity.A0), v03));
-                }
-                int v04 = profileActivity.n6 != null ? -1 : wtb.v0(wtb.v8, profileActivity.A0);
-                int v05 = wtb.v0(wtb.y8, profileActivity.A0);
-                aVar = ((e) profileActivity).actionBar;
-                aVar.L(pl.S0(f, 1.0f, v04, v05), false);
-                qg7 qg7Var = profileActivity.n6;
-                int v06 = qg7Var != null ? 1090519039 : qg7Var != null ? 553648127 : wtb.v0(wtb.f8, profileActivity.A0);
-                int v07 = wtb.v0(wtb.z8, profileActivity.A0);
-                aVar2 = ((e) profileActivity).actionBar;
-                aVar2.K(pl.S0(f, 1.0f, v06, v07), false);
-                profileActivity.d1.invalidate();
-                if (profileActivity.y != null) {
-                    qg7 qg7Var2 = profileActivity.n6;
-                    if (qg7Var2 != null) {
-                        int g = qg7Var2.g();
-                        boolean o = profileActivity.n6.o(wtb.I.o());
-                        qg7 qg7Var3 = profileActivity.n6;
-                        v0 = wtb.a(0.1f, wtb.I.o() ? -0.1f : -0.08f, mo2.f(0.4f, g, o ? qg7Var3.k() : qg7Var3.i()));
-                    } else {
-                        v0 = wtb.v0(wtb.qi, profileActivity.A0);
-                    }
-                    profileActivity.y.setColorFilter(pl.S0(f, 1.0f, v0, wtb.v0(i, profileActivity.A0)), PorterDuff.Mode.MULTIPLY);
-                }
-                if (profileActivity.I != null) {
-                    profileActivity.I.setColorFilter(pl.S0(f, 1.0f, profileActivity.n6 == null ? wtb.v0(wtb.ri, profileActivity.A0) : -1, wtb.v0(wtb.d6, profileActivity.A0)), PorterDuff.Mode.MULTIPLY);
-                }
-                if (profileActivity.E != null) {
-                    profileActivity.E.setColorFilter(pl.S0(f, 1.0f, wtb.v0(wtb.qi, profileActivity.A0), wtb.v0(i, profileActivity.A0)), PorterDuff.Mode.MULTIPLY);
-                }
-                profileActivity.M3();
-                ix8 ix8Var = profileActivity.p0;
-                int i2 = ix8.r;
-                ProfileActivity profileActivity2 = ix8Var.n;
-                if (profileActivity2.M0) {
-                    iraVar = profileActivity2.Q0;
-                } else if (profileActivity2.O0) {
-                    iraVar = profileActivity2.S0;
-                } else {
-                    iraVar = profileActivity2.U0;
-                    if (iraVar == null) {
-                        iraVar = null;
-                    }
-                }
-                if (iraVar != null) {
-                    if (profileActivity.N0 || profileActivity.O0 || profileActivity.M0) {
-                        profileActivity.P2(0, profileActivity.D1(), true);
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        byte b = this.b;
-        ProfileActivity profileActivity = this.c;
-        switch (b) {
-            case 0:
-                return Float.valueOf(profileActivity.b1);
-            default:
-                return Float.valueOf(profileActivity.W5);
         }
     }
 }

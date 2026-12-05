@@ -1,20 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class xp5 extends o35 {
-    @Override // gh0
-    public final bb4[] f() {
-        return aqd.c;
-    }
+public final class xp5 {
+    public final short a;
+    public final boolean b;
+    public final int c;
 
-    @Override // gh0
-    public final boolean p() {
-        return true;
-    }
-
-    @Override // gh0
-    public final boolean x() {
-        return true;
+    /* JADX WARN: Multi-variable type inference failed */
+    public xp5(int i, int i2, boolean z) {
+        this.a = i;
+        this.b = z;
+        this.c = i2;
     }
 }

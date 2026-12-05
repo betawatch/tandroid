@@ -24,7 +24,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.d;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class sp3 extends FrameLayout {
     public static TextPaint K0;
@@ -40,7 +40,7 @@ public final class sp3 extends FrameLayout {
     public final Paint G;
     public final um G0;
     private final Path H;
-    public jz4 H0;
+    public rz4 H0;
     public hm0 I;
     public final um I0;
     public hm0 J;
@@ -59,7 +59,7 @@ public final class sp3 extends FrameLayout {
     public final um W;
     public final dp3 a;
     public final um a0;
-    public final stb b;
+    public final hvb b;
     public final um b0;
     public final View c;
     public final um c0;
@@ -96,12 +96,12 @@ public final class sp3 extends FrameLayout {
     public final Paint y;
     public boolean y0;
     public boolean z0;
-    public static final k63 J0 = new k63(0.34d, 1.32d, 0.5d, 1.0d);
+    public static final j63 J0 = new j63(0.34d, 1.32d, 0.5d, 1.0d);
     public static final RectF M0 = new RectF();
     public static final float N0 = pl.M(36.0f);
     public static final float O0 = pl.M(8.0f);
 
-    public sp3(Context context, stb stbVar, dp3 dp3Var) {
+    public sp3(Context context, hvb hvbVar, dp3 dp3Var) {
         super(context);
         this.w = new Paint(1);
         Paint paint = new Paint(1);
@@ -121,33 +121,33 @@ public final class sp3 extends FrameLayout {
         this.Q = new RectF();
         this.R = new RectF();
         this.S = new int[2];
-        this.W = new um(this, 0L, 280L, new k63(0.0f, 0.0f, 1.0f, 1.0f));
-        k63 k63Var = k63.h;
-        this.a0 = new um(this, 0L, 240L, k63Var);
-        k63 k63Var2 = J0;
-        this.b0 = new um(this, 0L, 460L, k63Var2);
-        k63 k63Var3 = k63.g;
-        this.c0 = new um(this, 0L, 260L, k63Var3);
-        this.d0 = new um(this, 0L, 160L, k63Var);
-        this.e0 = new um(this, 0L, 160L, k63Var);
-        this.f0 = new um(this, 0L, 160L, k63Var);
+        this.W = new um(this, 0L, 280L, new j63(0.0f, 0.0f, 1.0f, 1.0f));
+        j63 j63Var = j63.h;
+        this.a0 = new um(this, 0L, 240L, j63Var);
+        j63 j63Var2 = J0;
+        this.b0 = new um(this, 0L, 460L, j63Var2);
+        j63 j63Var3 = j63.g;
+        this.c0 = new um(this, 0L, 260L, j63Var3);
+        this.d0 = new um(this, 0L, 160L, j63Var);
+        this.e0 = new um(this, 0L, 160L, j63Var);
+        this.f0 = new um(this, 0L, 160L, j63Var);
         this.g0 = -1;
         this.o0 = new RectF();
         this.p0 = -1.0f;
         this.q0 = new Path();
-        this.s0 = new um(this, 0L, 300L, k63Var);
+        this.s0 = new um(this, 0L, 300L, j63Var);
         this.t0 = new Paint(1);
-        this.v0 = new um(this, 0L, 260L, k63Var3);
-        String M02 = qf6.M0(2131744970, null);
+        this.v0 = new um(this, 0L, 260L, j63Var3);
+        String M02 = ag6.M0(2131744930, null);
         this.w0 = M02;
         this.z0 = true;
-        this.C0 = new um(this, 0L, 380L, k63Var2);
-        this.D0 = new um(this, 0L, 260L, k63Var3);
-        this.E0 = new um(this, 0L, 260L, k63Var3);
-        this.G0 = new um(this, 0L, 160L, k63Var);
-        this.I0 = new um(this, 0L, 300L, k63Var);
+        this.C0 = new um(this, 0L, 380L, j63Var2);
+        this.D0 = new um(this, 0L, 260L, j63Var3);
+        this.E0 = new um(this, 0L, 260L, j63Var3);
+        this.G0 = new um(this, 0L, 160L, j63Var);
+        this.I0 = new um(this, 0L, 300L, j63Var);
         this.a = dp3Var;
-        this.b = stbVar;
+        this.b = hvbVar;
         setWillNotDraw(false);
         setClipChildren(false);
         View view = new View(context);
@@ -165,15 +165,15 @@ public final class sp3 extends FrameLayout {
         this.r = a10.e(context, R.drawable.msg_language);
         un unVar = new un(false, false, false);
         this.s = unVar;
-        unVar.n(0.33f, 260L, k63Var3);
+        unVar.n(0.33f, 260L, j63Var3);
         unVar.A = true;
         unVar.w(pl.M(15.0f));
         unVar.x(pl.o());
         unVar.setCallback(this);
-        unVar.t(qf6.M0(2131744963, null), false, true);
+        unVar.t(ag6.M0(2131744923, null), false, true);
         un unVar2 = new un(false, false, false);
         this.x0 = unVar2;
-        unVar2.n(0.33f, 260L, k63Var3);
+        unVar2.n(0.33f, 260L, j63Var3);
         unVar2.w(pl.M(15.0f));
         unVar2.x(pl.o());
         unVar2.setCallback(this);
@@ -232,11 +232,11 @@ public final class sp3 extends FrameLayout {
     }
 
     public final void a() {
-        jz4 jz4Var = this.H0;
-        if (jz4Var == null || jz4Var.O) {
+        rz4 rz4Var = this.H0;
+        if (rz4Var == null || rz4Var.O) {
             return;
         }
-        jz4Var.c(null);
+        rz4Var.c(null);
         invalidate();
     }
 
@@ -422,8 +422,8 @@ public final class sp3 extends FrameLayout {
             } else {
                 f6 = M4;
             }
-            jz4 jz4Var = this.H0;
-            float d6 = this.I0.d((jz4Var == null || jz4Var.O) ? false : true);
+            rz4 rz4Var = this.H0;
+            float d6 = this.I0.d((rz4Var == null || rz4Var.O) ? false : true);
             int i = this.g0;
             float d7 = this.d0.d(i == 0 || i == 1);
             RectF rectF8 = this.o0;
@@ -470,7 +470,7 @@ public final class sp3 extends FrameLayout {
                 paint = paint2;
                 c(canvas2, this.I, rectF3, f24);
                 canvas2 = canvas;
-                n25.a(canvas2, rectF3.left, rectF3.top, rectF3.right, rectF3.bottom, rectF3.height() / 2.0f, this.i0, this.m0 * f24, this.l0);
+                v25.a(canvas2, rectF3.left, rectF3.top, rectF3.right, rectF3.bottom, rectF3.height() / 2.0f, this.i0, this.m0 * f24, this.l0);
             } else {
                 c(canvas2, this.I, rectF2, min);
                 RectF rectF9 = rectF2;
@@ -484,7 +484,7 @@ public final class sp3 extends FrameLayout {
                 paint = paint2;
                 f11 = f;
                 rectF4 = rectF7;
-                n25.a(canvas, rectF2.left, rectF2.top, rectF2.right, rectF2.bottom, rectF2.height() / 2.0f, this.i0, min * this.m0, this.l0);
+                v25.a(canvas, rectF2.left, rectF2.top, rectF2.right, rectF2.bottom, rectF2.height() / 2.0f, this.i0, min * this.m0, this.l0);
                 this.q0.rewind();
                 this.q0.addRoundRect(rectF9, rectF9.height() / 2.0f, rectF9.height() / 2.0f, Path.Direction.CW);
                 canvas.clipPath(this.q0);
@@ -558,7 +558,7 @@ public final class sp3 extends FrameLayout {
                 }
                 canvas2.restore();
                 float M12 = (((rectF3.right - pl.M(10.0f)) - pl.M(14.0f)) - pl.M(8.0f)) - pl.M(1.0f);
-                int p1 = (wtb.p1(0.14f, this.j0) >>> 24) & es7.d4;
+                int p1 = (lvb.p1(0.14f, this.j0) >>> 24) & rt7.d4;
                 Paint paint5 = this.E;
                 paint5.setAlpha(p1);
                 int alpha = paint5.getAlpha();
@@ -593,7 +593,7 @@ public final class sp3 extends FrameLayout {
                 canvas2.scale(T14, T14, rectF4.centerX(), rectF4.centerY());
                 float min3 = Math.min(1.0f, d8 * 1.5f) * 1.0f;
                 c(canvas2, this.J, rectF4, min3);
-                n25.a(canvas2, rectF4.left, rectF4.top, rectF4.right, rectF4.bottom, rectF4.height() / 2.0f, this.i0, this.m0 * min3, this.l0);
+                v25.a(canvas2, rectF4.left, rectF4.top, rectF4.right, rectF4.bottom, rectF4.height() / 2.0f, this.i0, this.m0 * min3, this.l0);
                 int centerX = (int) rectF4.centerX();
                 int centerY2 = (int) rectF4.centerY();
                 int M14 = centerX - pl.M(12.0f);
@@ -629,19 +629,19 @@ public final class sp3 extends FrameLayout {
             }
             float f31 = f2;
             float max3 = Math.max(0.0f, Math.min(1.0f, f31));
-            float z10 = zzb.z(max3, f3, 3.0f, max3 * max3);
+            float B = wub.B(max3, f3, 3.0f, max3 * max3);
             float f32 = f31 * 1.5f;
             float max4 = Math.max(0.0f, Math.min(1.0f, f32));
             float d10 = this.f0.d(this.g0 == 3 ? z3 : z2);
             canvas2.save();
-            float f33 = 1.0f - z10;
+            float f33 = 1.0f - B;
             canvas2.translate(0.0f, pl.M(6.0f) * f33);
-            float f34 = (z10 * 0.1f) + 0.9f;
-            float z11 = zzb.z(d10, 0.06f, 1.0f, f34);
-            canvas2.scale(z11, z11, rectF14.centerX(), rectF14.centerY());
+            float f34 = (B * 0.1f) + 0.9f;
+            float B2 = wub.B(d10, 0.06f, 1.0f, f34);
+            canvas2.scale(B2, B2, rectF14.centerX(), rectF14.centerY());
             c(canvas2, this.L, rectF14, max4);
             float f35 = M18 / 2.0f;
-            n25.a(canvas2, rectF14.left, rectF14.top, rectF14.right, rectF14.bottom, f35, this.i0, this.m0 * max4, this.l0);
+            v25.a(canvas2, rectF14.left, rectF14.top, rectF14.right, rectF14.bottom, f35, this.i0, this.m0 * max4, this.l0);
             int centerX2 = (int) rectF14.centerX();
             int centerY3 = (int) rectF14.centerY();
             int M22 = pl.M(18.5f);
@@ -665,7 +665,7 @@ public final class sp3 extends FrameLayout {
             float f40 = (1.0f - (d11 * 0.04f)) * f34;
             canvas2.scale(f40, f40, rectF12.left + pl.M(18.0f), rectF12.bottom);
             c(canvas2, this.K, rectF12, max4);
-            n25.a(canvas2, rectF12.left, rectF12.top, rectF12.right, rectF12.bottom, f35, this.i0, this.m0 * max4, this.l0);
+            v25.a(canvas2, rectF12.left, rectF12.top, rectF12.right, rectF12.bottom, f35, this.i0, this.m0 * max4, this.l0);
             float centerY4 = rectF12.centerY();
             int M23 = (int) (rectF12.left + pl.M(12.0f));
             int M24 = (int) (centerY4 - pl.M(9.0f));
@@ -757,36 +757,36 @@ public final class sp3 extends FrameLayout {
                                     dp3Var.c(dp3Var.K);
                                 }
                             } else {
-                                ao3 ao3Var = bo3.c;
+                                zn3 zn3Var = ao3.c;
                                 byte b4 = 4;
                                 Runnable runnable2 = null;
                                 if (i == 1) {
                                     d dVar = dp3Var.f;
                                     Context context = dp3Var.h;
-                                    stb stbVar = dp3Var.n;
+                                    hvb hvbVar = dp3Var.n;
                                     byte b5 = dp3Var.r;
                                     if (b5 == 3 || b5 == 4) {
-                                        jz4 jz4Var = new jz4(context, this.c, stbVar, new vo3(dp3Var, b4));
-                                        jz4Var.c0 = true;
-                                        jz4Var.n = pl.M(316.0f);
-                                        jz4Var.M = pl.M(220.0f);
-                                        jz4Var.b0 = true;
-                                        jz4Var.L = 0;
-                                        int v0 = wtb.v0(wtb.G6, stbVar);
-                                        jz4Var.a(new fu(context, v0, wtb.v0(wtb.F8, stbVar)), 44, new wo3(dp3Var, b2));
+                                        rz4 rz4Var = new rz4(context, this.c, hvbVar, new vo3(dp3Var, b4));
+                                        rz4Var.c0 = true;
+                                        rz4Var.n = pl.M(316.0f);
+                                        rz4Var.M = pl.M(220.0f);
+                                        rz4Var.b0 = true;
+                                        rz4Var.L = 0;
+                                        int v0 = lvb.v0(lvb.G6, hvbVar);
+                                        rz4Var.a(new fu(context, v0, lvb.v0(lvb.F8, hvbVar)), 44, new wo3(dp3Var, b2));
                                         String str = dp3Var.L;
                                         if (str == null) {
-                                            str = p9c.B0();
+                                            str = dbc.C0();
                                         }
                                         if (str == null) {
-                                            str = zac.i();
+                                            str = ncc.j();
                                         }
-                                        ao3 ao3Var2 = new ao3(p9c.z0(p9c.E0(str, null, null)), 0L, null, false);
-                                        ao3Var2.e = str;
-                                        ao3Var2.f = R.drawable.outline_ai_translate2;
-                                        cp3 cp3Var = new cp3(dp3Var.h, ao3Var2, v0, dVar.a.R, false);
-                                        String M02 = qf6.M0(2131754959, null);
-                                        String a = ao3Var2.a();
+                                        zn3 zn3Var2 = new zn3(dbc.A0(dbc.F0(str, null, null)), 0L, null, false);
+                                        zn3Var2.e = str;
+                                        zn3Var2.f = R.drawable.outline_ai_translate2;
+                                        cp3 cp3Var = new cp3(dp3Var.h, zn3Var2, v0, dVar.a.R, false);
+                                        String M02 = ag6.M0(2131754959, null);
+                                        String a = zn3Var2.a();
                                         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M02);
                                         boolean isEmpty = TextUtils.isEmpty(a);
                                         TextView textView = cp3Var.a;
@@ -794,30 +794,30 @@ public final class sp3 extends FrameLayout {
                                             spannableStringBuilder.append((CharSequence) "  ");
                                             int length = spannableStringBuilder.length();
                                             spannableStringBuilder.append((CharSequence) a);
-                                            spannableStringBuilder.setSpan(new ForegroundColorSpan(wtb.p1(0.5f, textView.getCurrentTextColor())), length, spannableStringBuilder.length(), 33);
+                                            spannableStringBuilder.setSpan(new ForegroundColorSpan(lvb.p1(0.5f, textView.getCurrentTextColor())), length, spannableStringBuilder.length(), 33);
                                         }
                                         textView.setText(spannableStringBuilder);
-                                        jz4Var.a(cp3Var, 44, null);
-                                        cp3Var.setOnClickListener(new be2(dp3Var, str, ao3Var2, v0, jz4Var, (byte) 1));
+                                        rz4Var.a(cp3Var, 44, null);
+                                        cp3Var.setOnClickListener(new ae2(dp3Var, str, zn3Var2, v0, rz4Var, (byte) 1));
                                         ArrayList c = dp3Var.H.c();
-                                        c.add(ao3Var);
+                                        c.add(zn3Var);
                                         int size = c.size();
                                         int i2 = 0;
                                         while (i2 < size) {
                                             Object obj = c.get(i2);
                                             i2++;
-                                            ao3 ao3Var3 = (ao3) obj;
-                                            jz4Var.a(new cp3(dp3Var.h, ao3Var3, v0, dVar.a.R, ao3Var3 == dp3Var.K && dp3Var.J != null), 44, new vi3(dp3Var, ao3Var3, (byte) 16));
+                                            zn3 zn3Var3 = (zn3) obj;
+                                            rz4Var.a(new cp3(dp3Var.h, zn3Var3, v0, dVar.a.R, zn3Var3 == dp3Var.K && dp3Var.J != null), 44, new ui3(dp3Var, zn3Var3, (byte) 16));
                                         }
                                         sp3 sp3Var = dp3Var.w;
-                                        sp3Var.H0 = jz4Var;
-                                        sp3Var.addView(jz4Var, new FrameLayout.LayoutParams(-1, -1));
+                                        sp3Var.H0 = rz4Var;
+                                        sp3Var.addView(rz4Var, new FrameLayout.LayoutParams(-1, -1));
                                         sp3Var.invalidate();
-                                        jz4Var.setFocusableInTouchMode(true);
-                                        jz4Var.setOnKeyListener(new ez1(jz4Var, (byte) 2));
-                                        jz4Var.requestFocus();
-                                        jz4Var.R = new wo3(dp3Var, (byte) 4);
-                                        jz4Var.g();
+                                        rz4Var.setFocusableInTouchMode(true);
+                                        rz4Var.setOnKeyListener(new dz1(rz4Var, (byte) 2));
+                                        rz4Var.requestFocus();
+                                        rz4Var.R = new wo3(dp3Var, (byte) 4);
+                                        rz4Var.g();
                                     }
                                 } else {
                                     int i3 = 44;
@@ -826,33 +826,33 @@ public final class sp3 extends FrameLayout {
                                             dp3Var.w();
                                         }
                                         d dVar2 = dp3Var.f;
-                                        oua ouaVar = new oua();
-                                        cw1 cw1Var = dVar2.a.E3;
-                                        if (cw1Var != null) {
-                                            cw1Var.presentFragment(ouaVar);
+                                        bwa bwaVar = new bwa();
+                                        bw1 bw1Var = dVar2.a.E3;
+                                        if (bw1Var != null) {
+                                            bw1Var.presentFragment(bwaVar);
                                         }
                                     } else if (i == 4) {
                                         dp3Var.w.a();
                                         Context context2 = dp3Var.h;
-                                        stb stbVar2 = dp3Var.n;
-                                        jz4 jz4Var2 = new jz4(context2, this.d, stbVar2, new vo3(dp3Var, b2));
-                                        jz4Var2.c0 = true;
-                                        jz4Var2.n = pl.M(316.0f);
-                                        jz4Var2.M = pl.M(200.0f);
-                                        jz4Var2.b0 = true;
-                                        jz4Var2.L = 0;
-                                        int v02 = wtb.v0(wtb.G6, stbVar2);
-                                        boolean y = DictationAsr.y();
-                                        jz4Var2.a(new k7(dp3Var.h, qf6.M0(2131744974, null), null, v02, y), 44, new ho3((byte) 1));
-                                        String[] M = DictationAsr.M();
-                                        int length2 = M.length;
+                                        hvb hvbVar2 = dp3Var.n;
+                                        rz4 rz4Var2 = new rz4(context2, this.d, hvbVar2, new vo3(dp3Var, b2));
+                                        rz4Var2.c0 = true;
+                                        rz4Var2.n = pl.M(316.0f);
+                                        rz4Var2.M = pl.M(200.0f);
+                                        rz4Var2.b0 = true;
+                                        rz4Var2.L = 0;
+                                        int v02 = lvb.v0(lvb.G6, hvbVar2);
+                                        boolean A = DictationAsr.A();
+                                        rz4Var2.a(new l7(dp3Var.h, ag6.M0(2131744934, null), null, v02, A), 44, new ho3((byte) 1));
+                                        String[] P = DictationAsr.P();
+                                        int length2 = P.length;
                                         int i4 = 0;
                                         while (i4 < length2) {
-                                            String str2 = M[i4];
-                                            boolean z2 = (y || !DictationAsr.C(str2)) ? false : z;
-                                            mo3 S = DictationAsr.S(str2);
-                                            if (S != null) {
-                                                strArr = S.d(str2);
+                                            String str2 = P[i4];
+                                            boolean z2 = (A || !DictationAsr.E(str2)) ? false : z;
+                                            mo3 V = DictationAsr.V(str2);
+                                            if (V != null) {
+                                                strArr = V.d(str2);
                                                 b = 0;
                                             } else {
                                                 b = 0;
@@ -861,13 +861,13 @@ public final class sp3 extends FrameLayout {
                                             int length3 = strArr.length;
                                             Context context3 = dp3Var.h;
                                             if (length3 < 2) {
-                                                jz4Var2.a(new k7(context3, dp3.t(str2), null, v02, z2), i3, new xo3(dp3Var, str2, b));
+                                                rz4Var2.a(new l7(context3, dp3.t(str2), null, v02, z2), i3, new xo3(dp3Var, str2, b));
                                                 runnable = runnable2;
                                             } else {
-                                                k7 k7Var = new k7(context3, dp3.t(str2), dp3.S(DictationAsr.r0(S, str2)), v02, z2);
-                                                jz4Var2.a(k7Var, 54, runnable2);
+                                                l7 l7Var = new l7(context3, dp3.t(str2), dp3.S(DictationAsr.v0(V, str2)), v02, z2);
+                                                rz4Var2.a(l7Var, 54, runnable2);
                                                 runnable = runnable2;
-                                                k7Var.setOnClickListener(new yo3(dp3Var, S, str2, strArr, v02, z2, jz4Var2));
+                                                l7Var.setOnClickListener(new yo3(dp3Var, V, str2, strArr, v02, z2, rz4Var2));
                                             }
                                             i4++;
                                             runnable2 = runnable;
@@ -875,22 +875,22 @@ public final class sp3 extends FrameLayout {
                                             z = true;
                                         }
                                         sp3 sp3Var2 = dp3Var.w;
-                                        sp3Var2.H0 = jz4Var2;
-                                        sp3Var2.addView(jz4Var2, new FrameLayout.LayoutParams(-1, -1));
+                                        sp3Var2.H0 = rz4Var2;
+                                        sp3Var2.addView(rz4Var2, new FrameLayout.LayoutParams(-1, -1));
                                         sp3Var2.invalidate();
-                                        jz4Var2.setFocusableInTouchMode(true);
-                                        jz4Var2.setOnKeyListener(new ez1(jz4Var2, (byte) 1));
-                                        jz4Var2.requestFocus();
-                                        jz4Var2.R = new wo3(dp3Var, (byte) 1);
-                                        jz4Var2.g();
+                                        rz4Var2.setFocusableInTouchMode(true);
+                                        rz4Var2.setOnKeyListener(new dz1(rz4Var2, (byte) 1));
+                                        rz4Var2.requestFocus();
+                                        rz4Var2.R = new wo3(dp3Var, (byte) 1);
+                                        rz4Var2.g();
                                     } else {
                                         String str3 = dp3Var.J;
                                         if (str3 != null && dp3Var.r == 3) {
                                             dp3Var.J = null;
                                             dp3Var.y(str3);
-                                            dp3Var.K = ao3Var;
+                                            dp3Var.K = zn3Var;
                                             dp3Var.w.setRevert(false);
-                                            dp3Var.w.e(ao3Var.a(), false);
+                                            dp3Var.w.e(zn3Var.a(), false);
                                         }
                                     }
                                 }
@@ -927,10 +927,10 @@ public final class sp3 extends FrameLayout {
     }
 
     public final void f() {
-        int i = wtb.d6;
-        stb stbVar = this.b;
-        this.i0 = pl.B(wtb.v0(i, stbVar)) < 0.5f;
-        int v0 = wtb.v0(wtb.G6, stbVar);
+        int i = lvb.d6;
+        hvb hvbVar = this.b;
+        this.i0 = pl.B(lvb.v0(i, hvbVar)) < 0.5f;
+        int v0 = lvb.v0(lvb.G6, hvbVar);
         this.j0 = v0;
         this.k0 = v0;
         this.s.u(v0);
@@ -945,7 +945,7 @@ public final class sp3 extends FrameLayout {
         this.r.setColorFilter(new PorterDuffColorFilter(this.k0, mode));
         this.w.setColor(this.i0 ? -651810255 : -335544321);
         this.x.setColor(this.i0 ? 654311423 : 335544320);
-        this.E.setColor(wtb.p1(0.14f, this.j0));
+        this.E.setColor(lvb.p1(0.14f, this.j0));
         Paint paint = this.y;
         paint.setColor(16777216);
         paint.setShadowLayer(pl.M(8.0f), 0.0f, pl.M(2.0f), this.i0 ? 1426063360 : 570425344);

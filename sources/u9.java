@@ -3,32 +3,32 @@
 import android.os.Bundle;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class u9 implements d76 {
+public final class u9 implements m76 {
     public final /* synthetic */ String a;
-    public final /* synthetic */ r9 b;
+    public final /* synthetic */ s9 b;
     public final /* synthetic */ t9 c;
     public final /* synthetic */ as2 d;
 
-    public u9(as2 as2Var, String str, r9 r9Var, t9 t9Var) {
+    public u9(as2 as2Var, String str, s9 s9Var, t9 t9Var) {
         this.d = as2Var;
         this.a = str;
-        this.b = r9Var;
+        this.b = s9Var;
         this.c = t9Var;
     }
 
-    @Override // d76
-    public final void b(g76 g76Var, w66 w66Var) {
-        boolean equals = w66.ON_START.equals(w66Var);
+    @Override // m76
+    public final void b(p76 p76Var, f76 f76Var) {
+        boolean equals = f76.ON_START.equals(f76Var);
         String str = this.a;
         as2 as2Var = this.d;
         if (!equals) {
-            if (w66.ON_STOP.equals(w66Var)) {
+            if (f76.ON_STOP.equals(f76Var)) {
                 as2Var.e.remove(str);
                 return;
             } else {
-                if (w66.ON_DESTROY.equals(w66Var)) {
+                if (f76.ON_DESTROY.equals(f76Var)) {
                     as2Var.e(str);
                     return;
                 }
@@ -38,18 +38,18 @@ public final class u9 implements d76 {
         HashMap hashMap = as2Var.e;
         Bundle bundle = as2Var.g;
         HashMap hashMap2 = as2Var.f;
-        r9 r9Var = this.b;
+        s9 s9Var = this.b;
         t9 t9Var = this.c;
-        hashMap.put(str, new w9(r9Var, t9Var));
+        hashMap.put(str, new w9(s9Var, t9Var));
         if (hashMap2.containsKey(str)) {
             Object obj = hashMap2.get(str);
             hashMap2.remove(str);
-            r9Var.h(obj);
+            s9Var.k(obj);
         }
-        q9 q9Var = (q9) bundle.getParcelable(str);
-        if (q9Var != null) {
+        r9 r9Var = (r9) bundle.getParcelable(str);
+        if (r9Var != null) {
             bundle.remove(str);
-            r9Var.h(t9Var.a(q9Var.b, q9Var.a));
+            s9Var.k(t9Var.a(r9Var.b, r9Var.a));
         }
     }
 }

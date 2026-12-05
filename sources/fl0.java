@@ -1,14 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class fl0 extends zm6 {
-    @Override // zm6
-    public final void e(zm6 zm6Var) {
-        if (zm6Var instanceof fl0) {
-            this.b = zm6Var;
+public abstract class fl0 extends jn6 {
+    @Override // jn6
+    public final void e(jn6 jn6Var) {
+        if (jn6Var instanceof fl0) {
+            this.b = jn6Var;
         } else {
-            pf6.i("Parent of block must also be block (can not be inline)");
+            zf6.i("Parent of block must also be block (can not be inline)");
         }
     }
 }

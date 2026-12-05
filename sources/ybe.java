@@ -1,123 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.text.TextUtils;
-import com.google.android.gms.common.api.Status;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ybe extends ih0 {
-    public final /* synthetic */ byte q = 0;
-    public final /* synthetic */ byte[] r;
-    public final /* synthetic */ String s;
-    public final Object t;
+public final class ybe implements gx7 {
+    public static final ybe a = new ybe();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ybe(fdd fddVar, byte[] bArr, String str) {
-        super(cy9.a, fddVar);
-        this.r = bArr;
-        this.s = str;
-        this.t = new mkf(this);
+    static {
+        wub.z(wub.o(fkd.class, new cjd(1)));
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult, jh0
-    public final /* bridge */ /* synthetic */ void a(tj9 tj9Var) {
-        switch (this.q) {
-            case 0:
-                a(tj9Var);
-                break;
-            default:
-                a(tj9Var);
-                break;
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final /* bridge */ /* synthetic */ tj9 d(Status status) {
-        switch (this.q) {
-            case 0:
-                return new ude(status, -1);
-            default:
-                return new qif(status, null);
-        }
-    }
-
-    @Override // ih0
-    public final void n(o35 o35Var) {
-        Parcel obtain;
-        Parcel obtain2;
-        ApplicationInfo applicationInfo;
-        Bundle bundle;
-        byte b = this.q;
-        String str = this.s;
-        byte[] bArr = this.r;
-        Object obj = this.t;
-        switch (b) {
-            case 0:
-                tae taeVar = (tae) ((qve) o35Var).k();
-                nue nueVar = new nue();
-                nueVar.b = this;
-                obtain = Parcel.obtain();
-                obtain.writeInterfaceToken(taeVar.c);
-                int i = ksd.a;
-                obtain.writeStrongBinder(nueVar);
-                obtain.writeString(str);
-                obtain.writeString((String) obj);
-                obtain.writeByteArray(bArr);
-                obtain2 = Parcel.obtain();
-                try {
-                    taeVar.b.transact(12, obtain, obtain2, 0);
-                    obtain2.readException();
-                    return;
-                } finally {
-                }
-            default:
-                xhd xhdVar = (xhd) o35Var;
-                mkf mkfVar = (mkf) obj;
-                if (TextUtils.isEmpty(str)) {
-                    Context context = xhdVar.F;
-                    str = "";
-                    try {
-                        PackageManager packageManager = context.getPackageManager();
-                        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null) {
-                            String str2 = (String) bundle.get("com.google.android.safetynet.ATTEST_API_KEY");
-                            if (str2 != null) {
-                                str = str2;
-                            }
-                        }
-                    } catch (PackageManager.NameNotFoundException unused) {
-                    }
-                }
-                one oneVar = (one) xhdVar.k();
-                obtain = Parcel.obtain();
-                obtain.writeInterfaceToken("com.google.android.gms.safetynet.internal.ISafetyNetService");
-                int i2 = isd.a;
-                if (mkfVar == null) {
-                    obtain.writeStrongBinder(null);
-                } else {
-                    obtain.writeStrongBinder(mkfVar);
-                }
-                obtain.writeByteArray(bArr);
-                obtain.writeString(str);
-                obtain2 = Parcel.obtain();
-                try {
-                    oneVar.a.transact(7, obtain, obtain2, 0);
-                    obtain2.readException();
-                    return;
-                } finally {
-                }
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ybe(fdd fddVar, String str, String str2, byte[] bArr) {
-        super(e3d.a, fddVar);
-        this.s = str;
-        this.t = str2;
-        this.r = bArr;
+        throw null;
     }
 }

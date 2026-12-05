@@ -1,27 +1,16 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class qhf extends c4 {
-    public static final Parcelable.Creator<qhf> CREATOR = new kbf(11);
-    public final float a;
-    public final int b;
-
-    public qhf(float f, int i) {
-        this.a = f;
-        this.b = i;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 1, 4);
-        parcel.writeFloat(this.a);
-        v4f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        v4f.s(parcel, r);
+public abstract class qhf {
+    public static /* synthetic */ boolean a(Unsafe unsafe, rof rofVar, long j, Object obj, Object obj2) {
+        while (!unsafe.compareAndSwapObject(rofVar, j, obj, obj2)) {
+            if (unsafe.getObject(rofVar, j) != obj && unsafe.getObject(rofVar, j) != obj) {
+                return false;
+            }
+        }
+        return true;
     }
 }

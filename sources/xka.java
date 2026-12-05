@@ -1,80 +1,8 @@
 // default package
 
-import java.util.Collections;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xka implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uoa b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ TLObject f;
-
-    public /* synthetic */ xka(uoa uoaVar, TLRPC.TL_error tL_error, int i, int i2, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = uoaVar;
-        this.c = tL_error;
-        this.d = i;
-        this.e = i2;
-        this.f = tLObject;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                uoa uoaVar = this.b;
-                es7.f(uoaVar.y1.getCurrentAccount()).d(new xka(uoaVar, this.c, this.d, this.e, this.f, (byte) 1));
-                break;
-            default:
-                uoa uoaVar2 = this.b;
-                joa[] joaVarArr = uoaVar2.w1;
-                if (this.c == null) {
-                    int i = this.e;
-                    joa joaVar = joaVarArr[i];
-                    if (this.d == joaVar.p) {
-                        TLRPC.TL_messages_searchResultsPositions tL_messages_searchResultsPositions = (TLRPC.TL_messages_searchResultsPositions) this.f;
-                        joaVar.e.clear();
-                        int size = tL_messages_searchResultsPositions.positions.size();
-                        int i2 = 0;
-                        for (int i3 = 0; i3 < size; i3++) {
-                            TLRPC.TL_searchResultPosition tL_searchResultPosition = tL_messages_searchResultsPositions.positions.get(i3);
-                            int i4 = tL_searchResultPosition.date;
-                            if (i4 != 0) {
-                                tna tnaVar = new tna();
-                                tnaVar.c = i4;
-                                tnaVar.d = tL_searchResultPosition.msg_id;
-                                tnaVar.b = tL_searchResultPosition.offset;
-                                tnaVar.a = qf6.e0(i4, true);
-                                joaVarArr[i].e.add(tnaVar);
-                            }
-                        }
-                        Collections.sort(joaVarArr[i].e, new pq7((byte) 29));
-                        joa joaVar2 = joaVarArr[i];
-                        joaVar2.f[0] = tL_messages_searchResultsPositions.count;
-                        joaVar2.h = true;
-                        if (!joaVar2.e.isEmpty()) {
-                            while (true) {
-                                pna[] pnaVarArr = uoaVar2.n0;
-                                if (i2 < pnaVarArr.length) {
-                                    pna pnaVar = pnaVarArr[i2];
-                                    if (pnaVar.F == i) {
-                                        pnaVar.b = true;
-                                        uoaVar2.I1(pnaVar, true);
-                                    }
-                                    i2++;
-                                }
-                            }
-                        }
-                        uoaVar2.K.f();
-                        break;
-                    }
-                }
-                break;
-        }
-    }
+public final class xka extends TLRPC.Dialog {
 }

@@ -1,133 +1,19 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.Map;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class uye extends xoe {
-    private static Map<Object, uye> zzd = new ConcurrentHashMap();
-    protected yaf zzb;
-    private int zzc;
+public final class uye implements gx7 {
+    public static final uye a = new uye();
 
-    public uye() {
-        this.zza = 0;
-        this.zzb = yaf.f;
-        this.zzc = -1;
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
-    public static Object e(Method method, uye uyeVar, Object... objArr) {
-        try {
-            return method.invoke(uyeVar, objArr);
-        } catch (IllegalAccessException e) {
-            rkc.f("Couldn't use Java reflection to implement protocol message reflection.", e);
-            return null;
-        } catch (InvocationTargetException e2) {
-            Throwable cause = e2.getCause();
-            if (cause instanceof RuntimeException) {
-                throw ((RuntimeException) cause);
-            }
-            if (cause instanceof Error) {
-                throw ((Error) cause);
-            }
-            rkc.f("Unexpected exception thrown by generated accessor method.", cause);
-            return null;
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    public static uye f(Class cls) {
-        uye uyeVar = zzd.get(cls);
-        if (uyeVar == null) {
-            try {
-                Class.forName(cls.getName(), true, cls.getClassLoader());
-                uyeVar = zzd.get(cls);
-            } catch (ClassNotFoundException e) {
-                yt3.f("Class initialization cannot fail.", e);
-                return null;
-            }
-        }
-        if (uyeVar != null) {
-            return uyeVar;
-        }
-        try {
-            uye uyeVar2 = (uye) ((uye) rbf.a.allocateInstance(cls)).d(6);
-            if (uyeVar2 != null) {
-                zzd.put(cls, uyeVar2);
-                return uyeVar2;
-            }
-            knb.c();
-            return null;
-        } catch (InstantiationException e2) {
-            cqa.k(e2);
-            return null;
-        }
-    }
-
-    public static void g(Class cls, uye uyeVar) {
-        zzd.put(cls, uyeVar);
-    }
-
-    /* JADX WARN: Type inference failed for: r0v0, types: [dze, g0f] */
-    public static g0f i() {
-        return dze.d;
-    }
-
-    @Override // xoe
-    public final void b(int i) {
-        this.zzc = i;
-    }
-
-    @Override // xoe
-    public final int c() {
-        return this.zzc;
-    }
-
-    public abstract Object d(int i);
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        m7f m7fVar = m7f.c;
-        m7fVar.getClass();
-        return m7fVar.a(getClass()).f(this, (uye) obj);
-    }
-
-    public final int h() {
-        int i = this.zzc;
-        if (i != -1) {
-            return i;
-        }
-        m7f m7fVar = m7f.c;
-        m7fVar.getClass();
-        int zzb = m7fVar.a(getClass()).zzb(this);
-        this.zzc = zzb;
-        return zzb;
-    }
-
-    public final int hashCode() {
-        int i = this.zza;
-        if (i != 0) {
-            return i;
-        }
-        m7f m7fVar = m7f.c;
-        m7fVar.getClass();
-        int g = m7fVar.a(getClass()).g(this);
-        this.zza = g;
-        return g;
-    }
-
-    public final String toString() {
-        String obj = super.toString();
-        StringBuilder sb = new StringBuilder();
-        sb.append("# ");
-        sb.append(obj);
-        zvd.c(this, sb, 0);
-        return sb.toString();
+        throw null;
     }
 }

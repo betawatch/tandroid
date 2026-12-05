@@ -1,20 +1,30 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class w26 extends c4 {
-    public static final Parcelable.Creator<w26> CREATOR = new rrd(22);
-    public String a;
-    public String b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class w26 extends eh9 {
+    public final /* synthetic */ Bitmap F;
+    public final /* synthetic */ ri8 G;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.l(parcel, 2, this.a);
-        v4f.l(parcel, 3, this.b);
-        v4f.s(parcel, r);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w26(ri8 ri8Var, Context context, u38 u38Var, Bitmap bitmap, Bitmap bitmap2) {
+        super(context, u38Var, bitmap, null, null);
+        this.G = ri8Var;
+        this.F = bitmap2;
+    }
+
+    @Override // eh9
+    public final void g(u11 u11Var) {
+        int indexOf = u11.a.indexOf(u11Var);
+        int i = indexOf + 1;
+        if (i <= 1 || this.F != null) {
+            indexOf = i;
+        }
+        ri8 ri8Var = this.G;
+        ri8Var.n1.b(indexOf);
+        ri8Var.s(u11Var);
     }
 }

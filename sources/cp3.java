@@ -10,7 +10,7 @@ import android.os.SystemClock;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class cp3 extends FrameLayout {
     public final TextView a;
@@ -21,7 +21,7 @@ public final class cp3 extends FrameLayout {
     public final Paint f;
     public long h;
 
-    public cp3(Context context, ao3 ao3Var, int i, int i2, boolean z) {
+    public cp3(Context context, zn3 zn3Var, int i, int i2, boolean z) {
         super(context);
         Paint paint = new Paint(1);
         this.e = paint;
@@ -31,27 +31,27 @@ public final class cp3 extends FrameLayout {
         TextView textView = new TextView(context);
         textView.setTextSize(1, 19.0f);
         textView.setGravity(17);
-        addView(textView, sye.d(28, 28.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
-        long j = ao3Var.b;
+        addView(textView, j0f.d(28, 28.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
+        long j = zn3Var.b;
         if (j != 0) {
             this.b = em.m(i2, j, null, 2);
-        } else if (ao3Var.f != 0) {
-            Drawable mutate = context.getResources().getDrawable(ao3Var.f).mutate();
+        } else if (zn3Var.f != 0) {
+            Drawable mutate = context.getResources().getDrawable(zn3Var.f).mutate();
             this.c = mutate;
-            mutate.setColorFilter(new PorterDuffColorFilter(wtb.w0(null, wtb.F8, false), PorterDuff.Mode.SRC_IN));
-        } else if (ao3Var.d) {
+            mutate.setColorFilter(new PorterDuffColorFilter(lvb.w0(null, lvb.F8, false), PorterDuff.Mode.SRC_IN));
+        } else if (zn3Var.d) {
             pc pcVar = new pc(context);
             this.c = pcVar;
             pcVar.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
         }
         TextView textView2 = new TextView(context);
         this.a = textView2;
-        textView2.setText(ao3Var.a());
+        textView2.setText(zn3Var.a());
         textView2.setTextSize(1, 16.0f);
         textView2.setTextColor(i);
         textView2.setSingleLine(true);
         textView2.setGravity(16);
-        addView(textView2, sye.d(-2, -1.0f, 3, 54.0f, 0.0f, 40.0f, 0.0f));
+        addView(textView2, j0f.d(-2, -1.0f, 3, 54.0f, 0.0f, 40.0f, 0.0f));
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(pl.O(1.75f));
         paint.setStrokeCap(Paint.Cap.ROUND);
@@ -73,7 +73,7 @@ public final class cp3 extends FrameLayout {
             }
             float min = this.h == 0 ? 0.0f : Math.min(1.0f, (SystemClock.uptimeMillis() - this.h) / 260.0f);
             if (min < 1.0f) {
-                int p1 = wtb.p1((1.0f - min) * 0.08f, this.a.getCurrentTextColor());
+                int p1 = lvb.p1((1.0f - min) * 0.08f, this.a.getCurrentTextColor());
                 Paint paint = this.f;
                 paint.setColor(p1);
                 canvas.drawRoundRect(pl.M(1.0f) + M2, height - pl.M(11.0f), (M2 + M) - pl.M(1.0f), height + pl.M(11.0f), pl.M(7.0f), pl.M(7.0f), paint);

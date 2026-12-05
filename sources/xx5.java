@@ -1,31 +1,23 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
+import androidx.car.app.model.CarText;
+import androidx.car.app.model.ItemList;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class xx5 extends m8 {
-    public final /* synthetic */ ViewGroup o;
-    public final /* synthetic */ dy5 p;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class xx5 {
+    public final ArrayList a;
+    public final int b;
+    public final oy7 c;
+    public final ky7 d;
+    public final CarText e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xx5(dy5 dy5Var, View view, ViewGroup viewGroup) {
-        super(view, -2, -2);
-        this.p = dy5Var;
-        this.o = viewGroup;
-    }
-
-    @Override // m8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        ViewGroup viewGroup = this.o;
-        dy5 dy5Var = this.p;
-        dy5Var.w(viewGroup);
-        Runnable runnable = dy5Var.p;
-        if (runnable != null) {
-            runnable.run();
-            dy5Var.p = null;
-        }
+    public xx5(ItemList itemList) {
+        this.b = itemList.getSelectedIndex();
+        this.c = itemList.getOnSelectedDelegate();
+        this.d = itemList.getOnItemVisibilityChangedDelegate();
+        this.e = itemList.getNoItemsMessage();
+        this.a = new ArrayList(itemList.getItems());
     }
 }

@@ -10,20 +10,20 @@ import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class wv extends View implements yrb, qw {
-    public final tm5 a;
+public final class wv extends View implements ltb, qw {
+    public final an5 a;
     public final qx b;
     public ow c;
     public final int d;
     public int e;
     public TL_iv.pageBlockRelatedArticles f;
 
-    public wv(Activity activity, tm5 tm5Var, qx qxVar) {
+    public wv(Activity activity, an5 an5Var, qx qxVar) {
         super(activity);
         this.d = pl.M(18.0f);
-        this.a = tm5Var;
+        this.a = an5Var;
         this.b = qxVar;
     }
 
@@ -33,7 +33,7 @@ public final class wv extends View implements yrb, qw {
         if (owVar == null) {
             return -1;
         }
-        return op8.h(this.a, 18.0f, owVar.m() + owVar.s);
+        return xq8.h(this.a, 18.0f, owVar.m() + owVar.s);
     }
 
     @Override // qw
@@ -42,7 +42,7 @@ public final class wv extends View implements yrb, qw {
         if (owVar == null) {
             return -1;
         }
-        return op8.C(this.a, 18.0f, owVar.n() + owVar.s);
+        return xq8.C(this.a, 18.0f, owVar.n() + owVar.s);
     }
 
     @Override // qw
@@ -51,14 +51,14 @@ public final class wv extends View implements yrb, qw {
         if (owVar == null) {
             return -1;
         }
-        return op8.C(this.a, 18.0f, owVar.o() + owVar.s);
+        return xq8.C(this.a, 18.0f, owVar.o() + owVar.s);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return op8.a(this);
+        return xq8.a(this);
     }
 
-    @Override // yrb
+    @Override // ltb
     public final void k(ArrayList arrayList) {
         ow owVar = this.c;
         if (owVar != null) {

@@ -1,54 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class bde extends uye {
-    private static final bde zzf;
-    private static volatile k7f zzg;
-    private int zzc;
-    private long zzd;
-    private long zze;
+public final class bde implements gx7 {
+    public static final bde a = new bde();
 
     static {
-        bde bdeVar = new bde();
-        zzf = bdeVar;
-        uye.g(bde.class, bdeVar);
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)), 5)));
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, k7f] */
-    @Override // uye
-    public final Object d(int i) {
-        k7f k7fVar;
-        switch (tde.a[i - 1]) {
-            case 1:
-                return new bde();
-            case 2:
-                return new hce(zzf);
-            case 3:
-                return new z7f(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဂ\u0000\u0002ဂ\u0001", new Object[]{"zzc", "zzd", "zze"});
-            case 4:
-                return zzf;
-            case 5:
-                k7f k7fVar2 = zzg;
-                if (k7fVar2 != null) {
-                    return k7fVar2;
-                }
-                synchronized (bde.class) {
-                    k7f k7fVar3 = zzg;
-                    k7fVar = k7fVar3;
-                    if (k7fVar3 == null) {
-                        ?? pyeVar = new pye();
-                        zzg = pyeVar;
-                        k7fVar = pyeVar;
-                    }
-                }
-                return k7fVar;
-            case 6:
-                return (byte) 1;
-            default:
-                h7d.b();
-            case 7:
-                return null;
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

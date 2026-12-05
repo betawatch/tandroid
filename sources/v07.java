@@ -1,32 +1,22 @@
 // default package
 
-import java.util.List;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class v07 {
-    public final ks5 a;
-    public final int b;
-    public final long c;
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final Bundle e;
 
-    public v07(List list, int i, long j) {
-        this.a = ks5.q(list);
-        this.b = i;
-        this.c = j;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof v07)) {
-            return false;
-        }
-        v07 v07Var = (v07) obj;
-        return this.a.equals(v07Var.a) && this.b == v07Var.b && this.c == v07Var.c;
-    }
-
-    public final int hashCode() {
-        return qze.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
+    public v07(u07 u07Var) {
+        this.a = u07Var.a;
+        this.b = u07Var.b;
+        this.c = u07Var.c;
+        this.d = u07Var.d;
+        Bundle bundle = u07Var.e;
+        this.e = bundle == null ? Bundle.EMPTY : new Bundle(bundle);
     }
 }

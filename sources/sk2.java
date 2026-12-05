@@ -1,31 +1,109 @@
 // default package
 
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public interface sk2 {
-    void D1(View view, float f, float f2);
+public final class sk2 {
+    public int a;
+    public float b;
+    public float c;
+    public Object d;
+    public Object e;
 
-    void I(float f, float f2);
+    public sk2(rk2 rk2Var) {
+        this.d = rk2Var;
+    }
 
-    boolean V0(float f, float f2);
+    public final boolean a(View view, MotionEvent motionEvent) {
+        rk2 rk2Var = (rk2) this.d;
+        float x = motionEvent.getX();
+        float y = motionEvent.getY();
+        int action = motionEvent.getAction();
+        if (action == 0) {
+            b(view, x, y);
+            if (rk2Var.W0(x, y)) {
+                this.a |= 1;
+                this.b = x;
+                this.c = y;
+                rk2Var.p0();
+                if (rk2Var.Z1() && view != null) {
+                    if (((xb2) this.e) != null) {
+                        ea5.h();
+                        return false;
+                    }
+                    this.a |= 2;
+                    xb2 xb2Var = new xb2(this, view, (byte) 18);
+                    this.e = xb2Var;
+                    view.postDelayed(xb2Var, rk2Var.getLongPressDuration());
+                    return true;
+                }
+            }
+        }
+        if (action == 1) {
+            int i = this.a;
+            if ((i & 1) != 0) {
+                if ((i & 4) != 0) {
+                    rk2Var.j(view, x, y);
+                    this.a &= -5;
+                } else {
+                    rk2Var.I(x, y);
+                    if ((this.a & 256) == 0 && view != null) {
+                        view.playSoundEffect(0);
+                    }
+                }
+                b(view, x, y);
+                return true;
+            }
+        } else if (action != 2) {
+            if (action == 3 && (this.a & 1) != 0) {
+                b(view, x, y);
+                return true;
+            }
+        } else if ((this.a & 1) != 0) {
+            rk2Var.m(x, y);
+            if ((this.a & 4) != 0) {
+                rk2Var.E1(view, x, y);
+                return true;
+            }
+            if (rk2Var.e0() && Math.max(Math.abs(this.b - x), Math.abs(this.c - y)) > ViewConfiguration.get(view.getContext()).getScaledTouchSlop() * 1.89f) {
+                b(view, x, y);
+                return true;
+            }
+        }
+        return (this.a & 1) != 0;
+    }
 
-    boolean W0(View view, float f, float f2);
-
-    boolean Y1();
-
-    boolean e0();
-
-    long getLongPressDuration();
-
-    void i(View view, float f, float f2);
-
-    void m(float f, float f2);
-
-    void p0();
-
-    void s(View view, float f, float f2);
-
-    void x0();
+    public final void b(View view, float f, float f2) {
+        rk2 rk2Var = (rk2) this.d;
+        int i = this.a;
+        if ((i & 2) != 0) {
+            this.a = i & (-3);
+            xb2 xb2Var = (xb2) this.e;
+            if (xb2Var == null) {
+                ea5.h();
+                return;
+            } else {
+                view.removeCallbacks(xb2Var);
+                this.e = null;
+            }
+        }
+        int i2 = this.a;
+        if ((i2 & 8) != 0) {
+            this.a = i2 & (-9);
+            rk2Var.s(view, f, f2);
+        }
+        int i3 = this.a;
+        if ((i3 & 4) != 0) {
+            rk2Var.j(view, f, f2);
+            i3 = this.a & (-5);
+            this.a = i3;
+        }
+        if ((i3 & 1) != 0) {
+            rk2Var.w0();
+            this.a &= -2;
+        }
+    }
 }

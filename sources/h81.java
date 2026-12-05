@@ -2,7 +2,7 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public abstract class h81 extends la {
     public final byte d;
@@ -15,12 +15,12 @@ public abstract class h81 extends la {
 
     public abstract void F();
 
-    @Override // sc9
+    @Override // yd9
     public final int b() {
         return this.e.size();
     }
 
-    @Override // sc9
+    @Override // yd9
     public final int d(int i) {
         return ((o81) this.e.get(i)).a;
     }

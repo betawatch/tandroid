@@ -1,43 +1,42 @@
 // default package
 
+import android.view.View;
 import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class nrc implements Runnable {
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class nrc implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ esc b;
+    public final /* synthetic */ VoIPService c;
 
-    public /* synthetic */ nrc(VoIPService voIPService, int i, byte b) {
+    public /* synthetic */ nrc(esc escVar, VoIPService voIPService, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = i;
+        this.b = escVar;
+        this.c = voIPService;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        int i = this.c;
-        VoIPService voIPService = this.b;
+        VoIPService voIPService = this.c;
+        esc escVar = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startGroupCall$28(i);
-                break;
-            case 1:
-                voIPService.lambda$onSignalBarCountChanged$119(i);
-                break;
-            case 2:
-                voIPService.lambda$onConnectionStateChanged$116(i);
-                break;
-            case 3:
-                voIPService.lambda$startConferenceGroupCall$39(i);
-                break;
-            case 4:
-                voIPService.lambda$startScreenCapture$60(i);
+                pl.e3(new prc(escVar, (byte) 8));
+                int i = escVar.M;
+                if (i > 0) {
+                    voIPService.sendCallRating(i);
+                    break;
+                }
                 break;
             default:
-                voIPService.lambda$updateConnectionState$78(i);
+                pl.e3(new prc(escVar, (byte) 10));
+                int i2 = escVar.M;
+                if (i2 > 0) {
+                    voIPService.sendCallRating(i2);
+                    break;
+                }
                 break;
         }
     }

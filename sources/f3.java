@@ -5,16 +5,16 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public class f3 extends sga {
+public class f3 extends zha {
     public final Map b;
-    public final /* synthetic */ hn7 c;
+    public final /* synthetic */ sn7 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f3(hn7 hn7Var, Map map) {
+    public f3(sn7 sn7Var, Map map) {
         super((byte) 0);
-        this.c = hn7Var;
+        this.c = sn7Var;
         map.getClass();
         this.b = map;
     }

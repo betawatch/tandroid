@@ -1,64 +1,6 @@
 // default package
 
-import android.view.View;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.CountDownLatch;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public abstract class nm5 {
-    public static Runnable c;
-    public static Boolean h;
-    public static final HashSet a = new HashSet();
-    public static volatile boolean b = false;
-    public static boolean d = true;
-    public static boolean e = false;
-    public static boolean f = false;
-    public static boolean g = false;
-
-    public static void a() {
-        qy2 qy2Var = dr5.z().p;
-        CountDownLatch countDownLatch = (CountDownLatch) qy2Var.c;
-        if (countDownLatch != null) {
-            countDownLatch.countDown();
-            qy2Var.c = null;
-        }
-        b = false;
-        e = false;
-        g = false;
-        c = null;
-        Iterator it = a.iterator();
-        while (it.hasNext()) {
-            ((View) it.next()).invalidate();
-        }
-        a.clear();
-    }
-
-    public static boolean b(View view) {
-        if (b) {
-            a.add(view);
-        }
-        return b;
-    }
-
-    public static boolean c(View... viewArr) {
-        Boolean bool = h;
-        if (bool == null) {
-            bool = Boolean.valueOf(mka.o() != 2);
-            h = bool;
-        }
-        if (!bool.booleanValue()) {
-            return false;
-        }
-        if (b) {
-            a.addAll(Arrays.asList(viewArr));
-        }
-        return b;
-    }
-
-    public static boolean d() {
-        return b || e || g;
-    }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class nm5 extends om5 {
 }

@@ -4,14 +4,14 @@ import android.content.Context;
 import android.view.View;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class j44 extends r8b {
+public final class j44 extends eab {
     public final /* synthetic */ byte P;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ j44(Context context, boolean z, stb stbVar, byte b) {
-        super(stbVar, context, z);
+    public /* synthetic */ j44(Context context, boolean z, hvb hvbVar, byte b) {
+        super(hvbVar, context, z);
         this.P = b;
     }
 

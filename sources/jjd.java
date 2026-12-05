@@ -1,7 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import java.util.List;
+import java.util.ListIterator;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class jjd extends lad implements pjd {
-    public static final /* synthetic */ int b = 0;
+public final class jjd extends d3 implements ListIterator {
+    public final /* synthetic */ m3 e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jjd(m3 m3Var, int i) {
+        super(m3Var, ((List) m3Var.c).listIterator(i), (byte) 0);
+        this.e = m3Var;
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        m3 m3Var = this.e;
+        boolean isEmpty = m3Var.isEmpty();
+        b();
+        ((ListIterator) this.b).add(obj);
+        ((jkd) m3Var.h).d++;
+        if (isEmpty) {
+            m3Var.k();
+        }
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        b();
+        return ((ListIterator) this.b).hasPrevious();
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        b();
+        return ((ListIterator) this.b).nextIndex();
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        b();
+        return ((ListIterator) this.b).previous();
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        b();
+        return ((ListIterator) this.b).previousIndex();
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        b();
+        ((ListIterator) this.b).set(obj);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jjd(m3 m3Var) {
+        super(m3Var, (byte) 0);
+        this.e = m3Var;
+    }
 }

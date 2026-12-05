@@ -1,19 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class c7e implements xv7 {
-    public static final c7e a = new c7e();
+public final class c7e extends x7e {
+    public final int d;
 
-    static {
-        zzb.y(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, new nhd(1)), 2)), 3)));
+    public c7e(int i, byte[] bArr) {
+        super(bArr);
+        x7e.k(0, i, bArr.length);
+        this.d = i;
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // x7e
+    public final byte h(int i) {
+        int i2 = this.d;
+        if (((i2 - (i + 1)) | i) >= 0) {
+            return this.b[i];
         }
-        throw null;
+        if (i < 0) {
+            throw new ArrayIndexOutOfBoundsException(io9.j(i, "Index < 0: "));
+        }
+        throw new ArrayIndexOutOfBoundsException(a10.h(i, i2, "Index > length: ", ", "));
+    }
+
+    @Override // x7e
+    public final byte i(int i) {
+        return this.b[i];
+    }
+
+    @Override // x7e
+    public final int j() {
+        return this.d;
     }
 }

@@ -1,96 +1,50 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.ArrayList;
+import android.app.Notification;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.os.Build;
+import androidx.core.graphics.drawable.IconCompat;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yt7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fu7 b;
-    public final /* synthetic */ int c;
+public final class yt7 extends nu7 {
+    public IconCompat e;
+    public IconCompat f;
+    public boolean g;
 
-    public /* synthetic */ yt7(fu7 fu7Var, int i, byte b) {
-        this.a = b;
-        this.b = fu7Var;
-        this.c = i;
+    @Override // nu7
+    public final void b(p41 p41Var) {
+        Notification.Builder builder = (Notification.Builder) p41Var.c;
+        Context context = (Context) p41Var.b;
+        Notification.BigPictureStyle bigContentTitle = new Notification.BigPictureStyle(builder).setBigContentTitle(this.b);
+        IconCompat iconCompat = this.e;
+        if (iconCompat != null) {
+            if (Build.VERSION.SDK_INT >= 31) {
+                xt7.a(bigContentTitle, zxe.a(iconCompat, context));
+            } else if (iconCompat.i() == 1) {
+                bigContentTitle = bigContentTitle.bigPicture(this.e.f());
+            }
+        }
+        if (this.g) {
+            IconCompat iconCompat2 = this.f;
+            if (iconCompat2 == null) {
+                bigContentTitle.bigLargeIcon((Bitmap) null);
+            } else {
+                wt7.a(bigContentTitle, zxe.a(iconCompat2, context));
+            }
+        }
+        if (this.d) {
+            bigContentTitle.setSummaryText(this.c);
+        }
+        if (Build.VERSION.SDK_INT >= 31) {
+            xt7.c(bigContentTitle, false);
+            xt7.b(bigContentTitle, null);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        fu7 fu7Var = this.b;
-        switch (b) {
-            case 0:
-                fu7Var.getClass();
-                es7.e().k(es7.J4, Integer.valueOf(fu7Var.currentAccount));
-                fu7Var.getNotificationCenter().k(es7.d2, Integer.valueOf(i));
-                break;
-            case 1:
-                es7.e().k(es7.J4, Integer.valueOf(fu7Var.currentAccount));
-                fu7Var.getNotificationCenter().k(es7.d2, Integer.valueOf(i));
-                break;
-            case 2:
-                es7.e().k(es7.J4, Integer.valueOf(fu7Var.currentAccount));
-                fu7Var.getNotificationCenter().k(es7.d2, Integer.valueOf(i));
-                break;
-            case 3:
-                es7.e().k(es7.J4, Integer.valueOf(fu7Var.currentAccount));
-                fu7Var.getNotificationCenter().k(es7.d2, Integer.valueOf(i));
-                break;
-            case 4:
-                if (fu7Var.J == 0) {
-                    fu7Var.w.clear();
-                    es7.e().k(es7.g4, new Object[0]);
-                }
-                es7.e().k(es7.J4, Integer.valueOf(fu7Var.currentAccount));
-                fu7Var.getNotificationCenter().k(es7.d2, Integer.valueOf(i));
-                break;
-            case 5:
-                bm6 bm6Var = fu7Var.c;
-                ArrayList arrayList = fu7Var.a;
-                int i2 = 0;
-                boolean z = false;
-                while (i2 < arrayList.size()) {
-                    u87 u87Var = (u87) arrayList.get(i2);
-                    if (u87Var.J && Math.abs(u87Var.f1()) == i) {
-                        arrayList.remove(i2);
-                        SparseArray sparseArray = (SparseArray) bm6Var.f(u87.B0(u87Var.k));
-                        if (sparseArray != null) {
-                            sparseArray.remove(u87Var.f1());
-                            if (sparseArray.size() <= 0) {
-                                bm6Var.l(u87.B0(u87Var.k));
-                            }
-                        }
-                        ArrayList arrayList2 = new ArrayList();
-                        arrayList2.add(Integer.valueOf(u87Var.f1()));
-                        fu7Var.getMessagesStorage().F(arrayList2, u87.B0(u87Var.k));
-                        i2--;
-                        z = true;
-                    }
-                    i2++;
-                }
-                if (z) {
-                    fu7Var.Z(false);
-                    break;
-                }
-                break;
-            case 6:
-                fu7Var.getClass();
-                bm6 bm6Var2 = new bm6();
-                bm6Var2.k(0L, jze.a(Integer.valueOf(i)));
-                fu7Var.M(bm6Var2, false);
-                break;
-            case 7:
-                if (e21.a) {
-                    ve4.b("set last online from other device = " + i);
-                }
-                fu7Var.M = i;
-                break;
-            default:
-                fu7Var.h(i);
-                break;
-        }
+    @Override // nu7
+    public final String c() {
+        return "androidx.core.app.NotificationCompat$BigPictureStyle";
     }
 }

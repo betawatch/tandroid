@@ -1,45 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class vib {
-    public static final vib e;
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
+import android.graphics.Canvas;
+import org.telegram.ui.LaunchActivity;
 
-    static {
-        vib vibVar = new vib();
-        vibVar.a = true;
-        vibVar.b = true;
-        vibVar.c = false;
-        vibVar.d = false;
-        e = vibVar;
-        vibVar.a = true;
-        vibVar.b = true;
-        vibVar.c = false;
-        vibVar.d = false;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class vib extends wib {
+    public final /* synthetic */ mi3 g;
+    public final /* synthetic */ float h;
+
+    public vib(mi3 mi3Var, float f) {
+        this.g = mi3Var;
+        this.h = f;
     }
 
-    public static String a(String str, Class cls, boolean z) {
-        if (cls == null) {
-            return "ANONYMOUS";
+    @Override // wib
+    public final void a(Canvas canvas, float f) {
+        float pow = (float) Math.pow(f, 16.0d);
+        mi3 mi3Var = this.g;
+        float f2 = this.h;
+        mi3Var.c(canvas, f2, f2, pow);
+    }
+
+    @Override // wib
+    public final void e() {
+        mi3 mi3Var = this.g;
+        mi3Var.post(new li3(mi3Var, (byte) 1));
+    }
+
+    @Override // wib
+    public final void f(boolean z) {
+        mi3 mi3Var = this.g;
+        mi3Var.x = true;
+        mi3Var.invalidate();
+        if (z) {
+            mi3Var.getLocationInWindow(new int[2]);
+            LaunchActivity.a0((mi3Var.getWidth() / 2.0f) + r5[0], (mi3Var.getHeight() / 2.0f) + r5[1], 1.0f);
         }
-        if (cls.isArray()) {
-            Class<?> componentType = cls.getComponentType();
-            StringBuffer stringBuffer = new StringBuffer();
-            stringBuffer.append(a(componentType.getName(), componentType, z));
-            stringBuffer.append("[]");
-            return stringBuffer.toString();
-        }
-        if (!z) {
-            return str.replace('$', '.');
-        }
-        int lastIndexOf = str.lastIndexOf(46);
-        if (lastIndexOf != -1) {
-            str = str.substring(lastIndexOf + 1);
-        }
-        return str.replace('$', '.');
     }
 }

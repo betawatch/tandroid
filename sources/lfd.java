@@ -1,55 +1,66 @@
 // default package
 
-import android.os.IInterface;
-import android.os.Parcel;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import android.util.Log;
 import com.google.android.gms.common.api.Status;
+import java.util.Map;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class lfd extends lad implements IInterface {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ ofd c;
+public final class lfd extends ufd {
+    public final ih0 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lfd(ofd ofdVar, byte b) {
-        super("com.google.android.gms.auth.api.signin.internal.ISignInCallbacks", (byte) 2);
-        this.b = b;
-        this.c = ofdVar;
+    public lfd(int i, ih0 ih0Var) {
+        super(i);
+        this.b = ih0Var;
     }
 
-    @Override // lad
-    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
-        ofd ofdVar = this.c;
-        byte b = this.b;
-        switch (i) {
-            case 101:
-                ffd.b(parcel);
-                h7d.b();
-                return false;
-            case es7.m1 /* 102 */:
-                Status status = (Status) ffd.a(parcel, Status.CREATOR);
-                ffd.b(parcel);
-                switch (b) {
-                    case 0:
-                        ofdVar.a(status);
-                        break;
-                    default:
-                        throw new UnsupportedOperationException();
-                }
-            case es7.n1 /* 103 */:
-                Status status2 = (Status) ffd.a(parcel, Status.CREATOR);
-                ffd.b(parcel);
-                switch (b) {
-                    case 1:
-                        ofdVar.a(status2);
-                        break;
-                    default:
-                        throw new UnsupportedOperationException();
-                }
-            default:
-                return false;
+    @Override // ufd
+    public final void a(Status status) {
+        try {
+            this.b.o(status);
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
         }
-        parcel2.writeNoException();
-        return true;
+    }
+
+    @Override // ufd
+    public final void b(RuntimeException runtimeException) {
+        String simpleName = runtimeException.getClass().getSimpleName();
+        String localizedMessage = runtimeException.getLocalizedMessage();
+        try {
+            this.b.o(new Status(10, wx6.p(simpleName, ": ", localizedMessage, new StringBuilder(simpleName.length() + 2 + String.valueOf(localizedMessage).length())), null, null));
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
+        }
+    }
+
+    @Override // ufd
+    public final void c(dkb dkbVar, boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        Map map = (Map) dkbVar.b;
+        ih0 ih0Var = this.b;
+        map.put(ih0Var, valueOf);
+        ih0Var.b(new kgd(dkbVar, ih0Var));
+    }
+
+    @Override // ufd
+    public final void d(red redVar) {
+        try {
+            ih0 ih0Var = this.b;
+            try {
+                try {
+                    ih0Var.n(redVar.b);
+                } catch (DeadObjectException e) {
+                    ih0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                    throw e;
+                }
+            } catch (RemoteException e2) {
+                ih0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+            }
+        } catch (RuntimeException e3) {
+            b(e3);
+        }
     }
 }

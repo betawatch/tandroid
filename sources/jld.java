@@ -1,51 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class jld extends lld {
-    public final transient int h;
-    public final transient int n;
-    public final /* synthetic */ lld r;
+public final class jld extends ar2 {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ cr2 h;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jld(lld lldVar, int i, int i2) {
-        super((byte) 0);
-        this.r = lldVar;
-        this.h = i;
-        this.n = i2;
+    public /* synthetic */ jld(cr2 cr2Var, byte b) {
+        super(cr2Var, (char) 0);
+        this.f = b;
+        this.h = cr2Var;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        zdf.a(i, this.n);
-        return this.r.get(i + this.h);
-    }
-
-    @Override // ikd
-    public final int i() {
-        return this.r.j() + this.h + this.n;
-    }
-
-    @Override // ikd
-    public final int j() {
-        return this.r.j() + this.h;
-    }
-
-    @Override // ikd
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override // lld, java.util.List
-    /* renamed from: l */
-    public final lld subList(int i, int i2) {
-        zdf.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    @Override // ar2
+    public final Object b(int i) {
+        byte b = this.f;
+        cr2 cr2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = cr2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new jmd(cr2Var, i);
+            default:
+                Object[] objArr2 = cr2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
+        }
     }
 }

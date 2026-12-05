@@ -1,24 +1,28 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.view.View;
+import java.io.Serializable;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class ibb implements RequestDelegate {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ qic b;
-    public final /* synthetic */ xbb c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ibb implements dkc, ekc {
+    public final /* synthetic */ StickersActivity a;
 
-    public ibb(xbb xbbVar, long j, qic qicVar) {
-        this.c = xbbVar;
-        this.a = j;
-        this.b = qicVar;
+    @Override // ekc
+    public final Boolean e(rfc rfcVar, View view, Integer num, Float f, Float f2) {
+        StickersActivity stickersActivity = this.a;
+        boolean z = false;
+        if (stickersActivity.x.isEmpty() && (rfcVar.H instanceof TLRPC.TL_messages_stickerSet)) {
+            stickersActivity.r0((xab) view);
+            z = true;
+        }
+        return Boolean.valueOf(z);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        pl.e3(new j69((Object) this, (Object) tLObject, this.a, (Object) this.b, (byte) 12));
+    @Override // dkc
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.l0((rfc) obj, (View) obj2);
     }
 }

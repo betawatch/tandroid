@@ -1,57 +1,17 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ard extends mod {
-    public final transient pid h;
-    public final transient Object[] n;
-    public final transient boolean r;
+public abstract class ard {
+    public static final ab4 a;
+    public static final ab4 b;
+    public static final ab4[] c;
 
-    public ard(pid pidVar, Object[] objArr) {
-        super((byte) 1);
-        this.h = pidVar;
-        this.n = objArr;
-        this.r = true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // ikd
-    public final int h(Object[] objArr) {
-        ynd yndVar = this.f;
-        if (yndVar == null) {
-            yndVar = new wqd(this);
-            this.f = yndVar;
-        }
-        return yndVar.h(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        ynd yndVar = this.f;
-        if (yndVar == null) {
-            yndVar = new wqd(this);
-            this.f = yndVar;
-        }
-        return yndVar.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.r ? 1 : 0;
+    static {
+        ab4 ab4Var = new ab4("CLIENT_TELEMETRY", 1L);
+        a = ab4Var;
+        ab4 ab4Var2 = new ab4("CLIENT_NOTIFICATION_TELEMETRY", 1L);
+        b = ab4Var2;
+        c = new ab4[]{ab4Var, ab4Var2};
     }
 }

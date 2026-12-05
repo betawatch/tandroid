@@ -1,61 +1,39 @@
 // default package
 
-import android.view.View;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bi1 implements lic {
-    public final /* synthetic */ yi1 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ View c;
+public final /* synthetic */ class bi1 implements fkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xi1 b;
 
-    public /* synthetic */ bi1(yi1 yi1Var, int i, View view) {
-        this.a = yi1Var;
-        this.b = i;
-        this.c = view;
+    public /* synthetic */ bi1(xi1 xi1Var, byte b) {
+        this.a = b;
+        this.b = xi1Var;
     }
 
-    @Override // lic
-    public final void a(Object obj, Object obj2, Object obj3) {
-        Long l = (Long) obj;
-        Integer num = (Integer) obj2;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
-        yi1 yi1Var = this.a;
-        int i = yi1Var.V;
-        int i2 = this.b;
-        if (i2 == i) {
-            yi1Var.n = l.longValue();
-            yi1Var.h1(true);
-        } else if (i2 == yi1Var.d0) {
-            yi1Var.x = l.longValue();
-            yi1Var.i1();
-        } else if (i2 == yi1Var.g0) {
-            if (l.longValue() == 0) {
-                yi1Var.E = null;
-            } else if (tL_starGiftUnique != null) {
-                TLRPC.TL_emojiStatusCollectible p0 = ah7.p0(tL_starGiftUnique);
-                if (num != null) {
-                    p0.flags |= 1;
-                    p0.until = num.intValue();
-                }
-                yi1Var.E = p0;
-                yi1Var.s = -1;
-                yi1Var.x = 0L;
-            } else {
-                TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-                tL_emojiStatus.document_id = l.longValue();
-                if (num != null) {
-                    tL_emojiStatus.flags |= 1;
-                    tL_emojiStatus.until = num.intValue();
-                }
-                yi1Var.E = tL_emojiStatus;
-            }
-            yi1Var.i1();
+    @Override // fkc
+    public final void a(Object obj) {
+        byte b = this.a;
+        xi1 xi1Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) obj;
+                xi1Var.F = wallPaper;
+                xi1Var.G = wallPaper;
+                xi1Var.H = wallPaper;
+                xi1Var.e1(false);
+                xi1Var.h1(false);
+                pl.f3(new ci1(xi1Var, (byte) 0), 350L);
+                break;
+            case 1:
+                xi1Var.X0((xh1) obj);
+                break;
+            default:
+                xi1Var.d1((TL_stories.TL_premium_boostsStatus) obj);
+                break;
         }
-        yi1Var.e1(true);
-        ((mi1) this.c).c(l.longValue(), tL_starGiftUnique != null, true);
-        yi1Var.g1(true);
     }
 }

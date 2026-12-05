@@ -20,7 +20,7 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public abstract class rp3 {
     public static ArrayList a;
@@ -31,7 +31,7 @@ public abstract class rp3 {
     public static synchronized ArrayList a() {
         synchronized (rp3.class) {
             if (a == null) {
-                String string = ah7.e1().getString("speech_models", null);
+                String string = kh7.e1().getString("speech_models", null);
                 if (string == null) {
                     return null;
                 }
@@ -45,8 +45,8 @@ public abstract class rp3 {
                     serializedData.cleanup();
                     a = arrayList;
                 } catch (Throwable th) {
-                    ve4.e("Dictation: speech models: cached list unreadable", th);
-                    ah7.e1().edit().remove("speech_models").apply();
+                    ef4.e("Dictation: speech models: cached list unreadable", th);
+                    kh7.e1().edit().remove("speech_models").apply();
                 }
             }
             return a;
@@ -54,15 +54,15 @@ public abstract class rp3 {
     }
 
     public static boolean b() {
-        ns3 q = ns3.q(ygc.k());
+        os3 q = os3.q(nic.k());
         int e = a.e();
-        ms3 p = e == 1 ? q.p() : e == 2 ? q.o() : q.n();
+        ns3 p = e == 1 ? q.p() : e == 2 ? q.o() : q.n();
         return p != null && p.g;
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:101:0x00e2, code lost:
     
-        ve4.b("Dictation: speech models: " + r17 + " download stalled");
+        ef4.b("Dictation: speech models: " + r17 + " download stalled");
      */
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Removed duplicated region for block: B:23:0x012f  */
@@ -80,7 +80,7 @@ public abstract class rp3 {
     public static int c(TLRPC.TL_transcriptionModel tL_transcriptionModel, File file, boolean z, qp3 qp3Var) {
         int i;
         int i2;
-        fj7 fj7Var;
+        qj7 qj7Var;
         File file2;
         BufferedInputStream bufferedInputStream;
         int i3 = 0;
@@ -88,30 +88,30 @@ public abstract class rp3 {
             TLRPC.Document document = tL_transcriptionModel.document;
             String str = "speech_doc_" + file.getName();
             if (file.exists()) {
-                if (ah7.e1().getLong(str, 0L) != document.id) {
-                    if (!z && (!a.o() || !ns3.q(ygc.k()).p().g)) {
-                        ve4.b("Dictation: speech models: " + file.getName() + " has an update, not on Wi-Fi / auto-download");
+                if (kh7.e1().getLong(str, 0L) != document.id) {
+                    if (!z && (!a.o() || !os3.q(nic.k()).p().g)) {
+                        ef4.b("Dictation: speech models: " + file.getName() + " has an update, not on Wi-Fi / auto-download");
                         return 0;
                     }
                 }
             }
             long elapsedRealtime = SystemClock.elapsedRealtime();
-            int k = ygc.k();
-            qe4 H = qe4.H(k);
-            File L = qe4.L(document, null, true, true);
+            int k = nic.k();
+            ze4 H = ze4.H(k);
+            File L = ze4.L(document, null, true, true);
             if (L.exists()) {
                 i2 = 0;
                 file2 = L;
                 i = -1;
             } else {
-                String s = qe4.s(null, document);
+                String s = ze4.s(null, document);
                 CountDownLatch countDownLatch = new CountDownLatch(1);
                 File[] fileArr = new File[1];
                 long[] jArr = {SystemClock.elapsedRealtime()};
                 pp3 pp3Var = new pp3(s, jArr, qp3Var, fileArr, L, countDownLatch);
-                int[] iArr = {es7.X1, es7.Y1, es7.Z1};
+                int[] iArr = {rt7.Z1, rt7.a2, rt7.b2};
                 i = -1;
-                pl.e3(new ob7(k, (Object) iArr, (Object) pp3Var, (Object) H, (Object) document, (byte) 13));
+                pl.e3(new zb7(k, (Object) iArr, (Object) pp3Var, (Object) H, (Object) document, (byte) 13));
                 while (true) {
                     try {
                         try {
@@ -128,8 +128,8 @@ public abstract class rp3 {
                             }
                             i3 = i2;
                         } catch (InterruptedException unused2) {
-                            fj7Var = new fj7(k, (Object) iArr, (Object) pp3Var, (byte) 21);
-                            pl.e3(fj7Var);
+                            qj7Var = new qj7(k, (Object) iArr, (Object) pp3Var, (byte) 21);
+                            pl.e3(qj7Var);
                             File file3 = fileArr[i2];
                             if (file3 == null) {
                             }
@@ -137,12 +137,12 @@ public abstract class rp3 {
                             }
                         }
                     } catch (Throwable th) {
-                        pl.e3(new fj7(k, (Object) iArr, (Object) pp3Var, (byte) 21));
+                        pl.e3(new qj7(k, (Object) iArr, (Object) pp3Var, (byte) 21));
                         throw th;
                     }
                 }
-                fj7Var = new fj7(k, (Object) iArr, (Object) pp3Var, (byte) 21);
-                pl.e3(fj7Var);
+                qj7Var = new qj7(k, (Object) iArr, (Object) pp3Var, (byte) 21);
+                pl.e3(qj7Var);
                 File file32 = fileArr[i2];
                 file2 = (file32 == null && file32.exists()) ? fileArr[i2] : null;
             }
@@ -162,7 +162,7 @@ public abstract class rp3 {
                 } catch (Throwable th2) {
                     th = th2;
                     try {
-                        ve4.e("Dictation: speech models: " + r4.getName() + " unzip failed", th);
+                        ef4.e("Dictation: speech models: " + r4.getName() + " unzip failed", th);
                         return i;
                     } finally {
                         file4.delete();
@@ -172,7 +172,7 @@ public abstract class rp3 {
             } catch (Throwable th3) {
                 th = th3;
                 r4 = file;
-                ve4.e("Dictation: speech models: " + r4.getName() + " unzip failed", th);
+                ef4.e("Dictation: speech models: " + r4.getName() + " unzip failed", th);
                 return i;
             }
             try {
@@ -193,11 +193,11 @@ public abstract class rp3 {
                     fileOutputStream.close();
                     bufferedInputStream.close();
                     if (!file4.renameTo(file)) {
-                        ve4.b("Dictation: speech models: couldn't store " + file.getName());
+                        ef4.b("Dictation: speech models: couldn't store " + file.getName());
                         return i;
                     }
-                    ah7.e1().edit().putLong(str, document.id).apply();
-                    ve4.b("Dictation: speech models: " + file.getName() + " (" + TextUtils.join(",", tL_transcriptionModel.languages) + " v" + tL_transcriptionModel.version + "), " + file2.length() + " → " + file.length() + " bytes in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + " ms");
+                    kh7.e1().edit().putLong(str, document.id).apply();
+                    ef4.b("Dictation: speech models: " + file.getName() + " (" + TextUtils.join(",", tL_transcriptionModel.languages) + " v" + tL_transcriptionModel.version + "), " + file2.length() + " → " + file.length() + " bytes in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + " ms");
                     return 1;
                 } catch (Throwable th4) {
                     r4 = file;
@@ -233,7 +233,7 @@ public abstract class rp3 {
 
     public static boolean d() {
         ArrayList a2 = a();
-        long currentTimeMillis = System.currentTimeMillis() - ah7.e1().getLong("speech_models_checked", 0L);
+        long currentTimeMillis = System.currentTimeMillis() - kh7.e1().getLong("speech_models_checked", 0L);
         if (a2 == null) {
             return true;
         }
@@ -246,8 +246,8 @@ public abstract class rp3 {
         StringBuilder sb = new StringBuilder();
         sb.append(e21.c);
         sb.append("/");
-        sb.append(DictationAsr.s0());
-        return !sb.toString().equals(ah7.e1().getString("speech_models_build", null));
+        sb.append(DictationAsr.w0());
+        return !sb.toString().equals(kh7.e1().getString("speech_models_build", null));
     }
 
     public static synchronized CountDownLatch e() {
@@ -261,15 +261,15 @@ public abstract class rp3 {
             if (j != 0 && elapsedRealtime - j < 60000) {
                 return null;
             }
-            int k = ygc.k();
-            if (!ygc.q(k)) {
+            int k = nic.k();
+            if (!nic.q(k)) {
                 return null;
             }
             b = elapsedRealtime;
             CountDownLatch countDownLatch2 = new CountDownLatch(1);
             c = countDownLatch2;
             TLRPC.TL_messages_getTranscriptionModels tL_messages_getTranscriptionModels = new TLRPC.TL_messages_getTranscriptionModels();
-            tL_messages_getTranscriptionModels.version = DictationAsr.s0();
+            tL_messages_getTranscriptionModels.version = DictationAsr.w0();
             ConnectionsManager.getInstance(k).sendRequest(tL_messages_getTranscriptionModels, new gf(countDownLatch2, (byte) 20));
             return countDownLatch2;
         }
@@ -297,7 +297,7 @@ public abstract class rp3 {
     }
 
     public static void g(File file) {
-        ah7.e1().edit().remove("speech_doc_" + file.getName()).apply();
+        kh7.e1().edit().remove("speech_doc_" + file.getName()).apply();
     }
 
     public static boolean h() {
@@ -316,8 +316,7 @@ public abstract class rp3 {
             while (i < size) {
                 Object obj = a2.get(i);
                 i++;
-                TLRPC.TL_transcriptionModel tL_transcriptionModel = (TLRPC.TL_transcriptionModel) obj;
-                if (!tL_transcriptionModel.languages.isEmpty() && !tL_transcriptionModel.languages.contains("tinylid") && !tL_transcriptionModel.languages.contains("silero-vad")) {
+                if (j((TLRPC.TL_transcriptionModel) obj)) {
                     return true;
                 }
             }
@@ -329,20 +328,24 @@ public abstract class rp3 {
         if (tL_transcriptionModel == null || !file.exists()) {
             return false;
         }
-        SharedPreferences e1 = ah7.e1();
+        SharedPreferences e1 = kh7.e1();
         StringBuilder sb = new StringBuilder("speech_doc_");
         sb.append(file.getName());
         return e1.getLong(sb.toString(), 0L) != tL_transcriptionModel.document.id;
     }
 
-    public static void j() {
+    public static boolean j(TLRPC.TL_transcriptionModel tL_transcriptionModel) {
+        return (tL_transcriptionModel.languages.isEmpty() || tL_transcriptionModel.languages.contains("tinylid") || tL_transcriptionModel.languages.contains("silero-vad") || tL_transcriptionModel.languages.contains("tinypar")) ? false : true;
+    }
+
+    public static void k() {
         CountDownLatch e = e();
         if (e != null) {
             new Thread(new op3(e, (byte) 0), "DictationModels").start();
         }
     }
 
-    public static void k(ArrayList arrayList) {
+    public static void l(ArrayList arrayList) {
         SerializedData serializedData = new SerializedData();
         serializedData.writeInt32(arrayList.size());
         int size = arrayList.size();
@@ -352,7 +355,7 @@ public abstract class rp3 {
             i++;
             ((TLRPC.TL_transcriptionModel) obj).serializeToStream(serializedData);
         }
-        ah7.e1().edit().putString("speech_models", Base64.encodeToString(serializedData.toByteArray(), 2)).putLong("speech_models_checked", System.currentTimeMillis()).putString("speech_models_build", e21.c + "/" + DictationAsr.s0()).apply();
+        kh7.e1().edit().putString("speech_models", Base64.encodeToString(serializedData.toByteArray(), 2)).putLong("speech_models_checked", System.currentTimeMillis()).putString("speech_models_build", e21.c + "/" + DictationAsr.w0()).apply();
         serializedData.cleanup();
     }
 }

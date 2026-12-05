@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import java.nio.charset.Charset;
+
 /* loaded from: classes.dex */
-public final class h1e implements xv7 {
-    public static final h1e a = new h1e();
+public final class h1e {
+    public static final rvd b = new rvd((byte) 1);
+    public final v1e a;
 
-    static {
-        zzb.y(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, new lid(1)), 2)));
-    }
-
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public h1e() {
+        n3e n3eVar;
+        try {
+            n3eVar = (n3e) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+        } catch (Exception unused) {
+            n3eVar = b;
         }
-        throw null;
+        n3e[] n3eVarArr = {rvd.b, n3eVar};
+        v1e v1eVar = new v1e();
+        v1eVar.a = n3eVarArr;
+        Charset charset = dwd.a;
+        this.a = v1eVar;
     }
 }

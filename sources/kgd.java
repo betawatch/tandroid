@@ -1,37 +1,24 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import j$.util.Objects;
+import java.util.Map;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class kgd extends c4 {
-    public static final Parcelable.Creator<kgd> CREATOR = new ukd(16);
-    public final String a;
+public final class kgd implements zc8 {
+    public final /* synthetic */ BasePendingResult a;
+    public final /* synthetic */ dkb b;
 
-    public kgd(String str) {
-        this.a = str;
+    public kgd(dkb dkbVar, BasePendingResult basePendingResult) {
+        this.a = basePendingResult;
+        Objects.requireNonNull(dkbVar);
+        this.b = dkbVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof kgd) {
-            return re1.d(this.a, ((kgd) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.l(parcel, 2, this.a);
-        v4f.s(parcel, r);
+    @Override // zc8
+    public final void a(Status status) {
+        ((Map) this.b.b).remove(this.a);
     }
 }

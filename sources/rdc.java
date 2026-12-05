@@ -1,81 +1,104 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import java.nio.ByteBuffer;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class rdc {
-    public static final ju5 a = new ju5("UNDEFINED");
-    public static final ju5 b = new ju5("REUSABLE_CLAIMED");
+public final class rdc extends cg0 {
+    public int i;
+    public int j;
+    public boolean k;
+    public int l;
+    public byte[] m;
+    public int n;
+    public long o;
 
-    public static void a(int i, Object obj) {
-        if (obj == null || b(i, obj)) {
-            return;
-        }
-        ClassCastException classCastException = new ClassCastException(en4.x(obj.getClass().getName(), " cannot be cast to ", ep9.j(i, "kotlin.jvm.functions.Function")));
-        qv5.d(classCastException, rdc.class.getName());
-        throw classCastException;
+    @Override // cg0, n30
+    public final boolean a() {
+        return super.a() && this.n == 0;
     }
 
-    public static boolean b(int i, Object obj) {
-        if (obj instanceof cv4) {
-            if ((obj instanceof lv4 ? ((lv4) obj).getArity() : obj instanceof lu4 ? 0 : obj instanceof nu4 ? 1 : obj instanceof bv4 ? 2 : obj instanceof dv4 ? 3 : -1) == i) {
-                return true;
-            }
+    @Override // cg0, n30
+    public final ByteBuffer b() {
+        int i;
+        if (super.a() && (i = this.n) > 0) {
+            l(i).put(this.m, 0, this.n).flip();
+            this.n = 0;
         }
-        return false;
+        return super.b();
     }
 
-    public static final void c(xy2 xy2Var, Object obj) {
-        if (!(xy2Var instanceof ar3)) {
-            xy2Var.resumeWith(obj);
-            return;
-        }
-        ar3 ar3Var = (ar3) xy2Var;
-        nz2 nz2Var = ar3Var.d;
-        yy2 yy2Var = ar3Var.e;
-        Throwable a2 = sj9.a(obj);
-        Object pr2Var = a2 == null ? obj : new pr2(a2, false);
-        if (nz2Var.d(yy2Var.getContext())) {
-            ar3Var.f = pr2Var;
-            ar3Var.c = 1;
-            nz2Var.c(yy2Var.getContext(), ar3Var);
-            return;
-        }
-        b74 a3 = zwb.a();
-        if (a3.c >= 4294967296L) {
-            ar3Var.f = pr2Var;
-            ar3Var.c = 1;
-            xs xsVar = a3.e;
-            if (xsVar == null) {
-                xsVar = new xs();
-                a3.e = xsVar;
+    @Override // n30
+    public final void d(ByteBuffer byteBuffer) {
+        int position = byteBuffer.position();
+        int limit = byteBuffer.limit();
+        int i = limit - position;
+        if (i != 0) {
+            int min = Math.min(i, this.l);
+            this.o += min / this.b.d;
+            this.l -= min;
+            byteBuffer.position(position + min);
+            if (this.l > 0) {
+                return;
             }
-            xsVar.addLast(ar3Var);
-            return;
+            int i2 = i - min;
+            int length = (this.n + i2) - this.m.length;
+            ByteBuffer l = l(length);
+            int i3 = wjc.i(length, 0, this.n);
+            l.put(this.m, 0, i3);
+            int i4 = wjc.i(length - i3, 0, i2);
+            byteBuffer.limit(byteBuffer.position() + i4);
+            l.put(byteBuffer);
+            byteBuffer.limit(limit);
+            int i5 = i2 - i4;
+            int i6 = this.n - i3;
+            this.n = i6;
+            byte[] bArr = this.m;
+            System.arraycopy(bArr, i3, bArr, 0, i6);
+            byteBuffer.get(this.m, this.n, i5);
+            this.n += i5;
+            l.flip();
         }
-        a3.g(true);
-        try {
-            cz5 cz5Var = (cz5) yy2Var.getContext().get(lj5.c);
-            if (cz5Var == null || cz5Var.isActive()) {
-                Object obj2 = ar3Var.h;
-                kz2 context = yy2Var.getContext();
-                Object c = wod.c(context, obj2);
-                yec c2 = c != wod.a ? oke.c(yy2Var, context, c) : null;
-                try {
-                    yy2Var.resumeWith(obj);
-                } finally {
-                    if (c2 == null || c2.S()) {
-                        wod.a(context, c);
-                    }
-                }
-            } else {
-                ar3Var.resumeWith(j4f.a(cz5Var.getCancellationException()));
-            }
-            while (a3.i()) {
-            }
-        } finally {
-            try {
-            } finally {
-            }
+    }
+
+    @Override // cg0, n30
+    public final long g(long j) {
+        return Math.max(0L, j - wjc.Z(this.b.a, this.j + this.i));
+    }
+
+    @Override // cg0
+    public final j30 h(j30 j30Var) {
+        if (!wjc.N(j30Var.c)) {
+            throw new m30(j30Var);
         }
+        this.k = true;
+        return (this.i == 0 && this.j == 0) ? j30.e : j30Var;
+    }
+
+    @Override // cg0
+    public final void i() {
+        if (this.k) {
+            this.k = false;
+            int i = this.j;
+            int i2 = this.b.d;
+            this.m = new byte[i * i2];
+            this.l = this.i * i2;
+        }
+        this.n = 0;
+    }
+
+    @Override // cg0
+    public final void j() {
+        if (this.k) {
+            if (this.n > 0) {
+                this.o += r0 / this.b.d;
+            }
+            this.n = 0;
+        }
+    }
+
+    @Override // cg0
+    public final void k() {
+        this.m = wjc.b;
     }
 }

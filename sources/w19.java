@@ -1,24 +1,112 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class w19 {
-    public static final w19 a;
-    public static final /* synthetic */ w19[] b;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-    static {
-        w19 w19Var = new w19("DEFAULT", 0);
-        a = w19Var;
-        b = new w19[]{w19Var, new w19("SIGNED", 1), new w19("FIXED", 2)};
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class w19 extends dqc {
+    public boolean a;
+    public final /* synthetic */ dna b;
+
+    public w19(dna dnaVar) {
+        this.b = dnaVar;
     }
 
-    public static w19 valueOf(String str) {
-        return (w19) Enum.valueOf(w19.class, str);
+    @Override // dqc
+    public final void a(ArrayList arrayList) {
+        dna dnaVar = this.b;
+        lqc lqcVar = dnaVar.b;
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Integer num = (Integer) obj;
+            int intValue = num.intValue();
+            if (intValue != -1 && intValue != -2 && intValue != 0) {
+                arrayList2.add(num);
+            }
+        }
+        int f = f(lqcVar.getCurrentPosition());
+        dnaVar.c.e(arrayList2);
+        if (f >= 0) {
+            int i2 = i(f);
+            lqcVar.f(0.0f, i2, i2);
+        }
     }
 
-    public static w19[] values() {
-        return (w19[]) b.clone();
+    @Override // dqc
+    public final boolean c(int i) {
+        if (i == 0) {
+            return false;
+        }
+        return (this.a && i == e() - 1) ? false : true;
+    }
+
+    @Override // dqc
+    public final View d(int i) {
+        if (i == -1) {
+            return null;
+        }
+        return new View(this.b.getContext());
+    }
+
+    @Override // dqc
+    public final int e() {
+        return this.b.c.h.size() + 1 + (this.a ? 1 : 0);
+    }
+
+    @Override // dqc
+    public final int f(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        if (this.a && i == e() - 1) {
+            return -1;
+        }
+        return ((gdb) this.b.c.h.get(i - 1)).a;
+    }
+
+    @Override // dqc
+    public final CharSequence g(int i) {
+        if (i == 0) {
+            return ag6.M0(2131744384, null);
+        }
+        if (!this.a || i != e() - 1) {
+            return ((gdb) this.b.c.h.get(i - 1)).b;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
+        spannableStringBuilder.append((CharSequence) ag6.M0(2131744405, null));
+        no2 no2Var = new no2(R.drawable.poll_add_plus, 0);
+        no2Var.H = 0.8f;
+        spannableStringBuilder.setSpan(no2Var, 0, 1, 33);
+        return spannableStringBuilder;
+    }
+
+    @Override // dqc
+    public final int h(int i) {
+        if (this.a && i == e() - 1) {
+            return -1;
+        }
+        return i;
+    }
+
+    public final int i(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        int c = this.b.c.c(i);
+        if (c == -1) {
+            return -1;
+        }
+        return c + 1;
+    }
+
+    @Override // dqc
+    public final void b(View view, int i, int i2) {
     }
 }

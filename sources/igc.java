@@ -1,68 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.LinearLayout;
-import androidx.core.widget.NestedScrollView;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class igc extends NestedScrollView {
-    public boolean W;
-    public final /* synthetic */ jgc a0;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class igc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jgc b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ h71 d;
+    public final /* synthetic */ TLRPC.TL_error e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public igc(jgc jgcVar, Context context) {
-        super(context);
-        this.a0 = jgcVar;
+    public /* synthetic */ igc(jgc jgcVar, TLObject tLObject, h71 h71Var, TLRPC.TL_error tL_error) {
+        this.a = (byte) 1;
+        this.b = jgcVar;
+        this.c = tLObject;
+        this.d = h71Var;
+        this.e = tL_error;
     }
 
-    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a0.z0();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.e;
+        TLObject tLObject = this.c;
+        h71 h71Var = this.d;
+        jgc jgcVar = this.b;
+        switch (b) {
+            case 0:
+                kgc kgcVar = jgcVar.i;
+                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
+                    kgcVar.getClass();
+                    r1 = false;
+                }
+                h71Var.a(Boolean.valueOf(r1));
+                kgcVar.getClass();
+                break;
+            case 1:
+                kgc kgcVar2 = jgcVar.i;
+                boolean z = tLObject instanceof TLRPC.Updates;
+                if (z) {
+                    kh7.s1(kgcVar2.a).Z3((TLRPC.Updates) tLObject, false);
+                }
+                x41.a(kgcVar2.a).b();
+                h71Var.a(Boolean.valueOf(z && tL_error == null));
+                break;
+            default:
+                kgc kgcVar3 = jgcVar.i;
+                if (!(tLObject instanceof TLRPC.TL_boolTrue) || tL_error != null) {
+                    kgcVar3.getClass();
+                    r1 = false;
+                }
+                h71Var.a(Boolean.valueOf(r1));
+                kgcVar3.getClass();
+                break;
+        }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:4:0x002b, code lost:
-    
-        if (r8 < (pl.M(90.0f) + (r0 / 2))) goto L6;
-     */
-    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        LinearLayout linearLayout = this.a0.l1;
-        measureChildWithMargins(linearLayout, i, 0, i2, 0);
-        int measuredHeight = linearLayout.getMeasuredHeight();
-        int i3 = (size / 5) << 1;
-        if (measuredHeight - (size - i3) >= pl.M(90.0f)) {
-        }
-        i3 = size - measuredHeight;
-        if (i3 < 0) {
-            i3 = 0;
-        }
-        if (getPaddingTop() != i3) {
-            this.W = true;
-            setPadding(0, i3, 0, 0);
-            this.W = false;
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.View
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        this.a0.z0();
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.W) {
-            return;
-        }
-        super.requestLayout();
+    public /* synthetic */ igc(jgc jgcVar, h71 h71Var, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = jgcVar;
+        this.d = h71Var;
+        this.c = tLObject;
+        this.e = tL_error;
     }
 }

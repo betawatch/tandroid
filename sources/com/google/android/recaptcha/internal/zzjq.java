@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import java.lang.reflect.Array;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class zzjq implements zzjt {
     public static final zzjq zza = new zzjq();
@@ -13,7 +13,7 @@ public final class zzjq implements zzjt {
     @Override // com.google.android.recaptcha.internal.zzjt
     public final void zza(int i, zziz zzizVar, zzzt... zzztVarArr) {
         if (zzztVarArr.length != 2) {
-            h7d.e(4, 3, null);
+            b8d.e(4, 3, null);
             return;
         }
         Object zza2 = zzizVar.zzc().zza(zzztVarArr[0]);
@@ -21,7 +21,7 @@ public final class zzjq implements zzjt {
             zza2 = null;
         }
         if (zza2 == null) {
-            h7d.e(4, 5, null);
+            b8d.e(4, 5, null);
             return;
         }
         Object zza3 = zzizVar.zzc().zza(zzztVarArr[1]);
@@ -30,7 +30,7 @@ public final class zzjq implements zzjt {
         }
         Integer num = (Integer) zza3;
         if (num == null) {
-            h7d.e(4, 5, null);
+            b8d.e(4, 5, null);
             return;
         }
         int intValue = num.intValue();
@@ -40,7 +40,7 @@ public final class zzjq implements zzjt {
             }
             zzizVar.zzc().zze(i, Array.newInstance((Class<?>) zziy.zza(zza2), intValue));
         } catch (Exception e) {
-            h7d.e(6, 21, e);
+            b8d.e(6, 21, e);
         }
     }
 }

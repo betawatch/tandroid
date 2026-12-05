@@ -1,17 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ote {
-    public final i4f a;
-    public final qse b;
-    public final cse c;
-    public final oze d;
+public final class ote implements gx7 {
+    public static final ote a = new ote();
 
-    public /* synthetic */ ote(hea heaVar) {
-        this.a = (i4f) heaVar.a;
-        this.b = (qse) heaVar.b;
-        this.c = (cse) heaVar.c;
-        this.d = (oze) heaVar.d;
+    static {
+        wub.z(wub.r(jxd.class, new bwd(1)));
+    }
+
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

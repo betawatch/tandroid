@@ -10,9 +10,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class sr0 extends woc {
+public final class sr0 extends mqc {
     public final /* synthetic */ byte W;
     public Object a0;
     public final /* synthetic */ FrameLayout b0;
@@ -25,39 +25,39 @@ public final class sr0 extends woc {
         this.a0 = obj;
     }
 
-    @Override // woc
+    @Override // mqc
     public final void b() {
         switch (this.W) {
             case 1:
-                sla slaVar = (sla) this.b0;
-                voc vocVar = slaVar.n;
-                if (slaVar.b() && vocVar != null) {
-                    SpannableStringBuilder spannableStringBuilder = slaVar.K;
+                ana anaVar = (ana) this.b0;
+                lqc lqcVar = anaVar.n;
+                if (anaVar.b() && lqcVar != null) {
+                    SpannableStringBuilder spannableStringBuilder = anaVar.K;
                     if (spannableStringBuilder == null) {
-                        spannableStringBuilder = new SpannableStringBuilder("+ ".concat(qf6.M0(2131750049, null)));
+                        spannableStringBuilder = new SpannableStringBuilder("+ ".concat(ag6.M0(2131750049, null)));
                         no2 no2Var = new no2(R.drawable.poll_add_plus, 0);
                         no2Var.H = 0.8f;
                         spannableStringBuilder.setSpan(no2Var, 0, 1, 33);
-                        slaVar.K = spannableStringBuilder;
+                        anaVar.K = spannableStringBuilder;
                     }
-                    vocVar.a(-1, spannableStringBuilder);
+                    lqcVar.a(-1, spannableStringBuilder);
                     break;
                 }
                 break;
         }
     }
 
-    @Override // woc
+    @Override // mqc
     public final boolean c(MotionEvent motionEvent) {
         boolean z;
         byte b = this.W;
         FrameLayout frameLayout = this.b0;
         switch (b) {
             case 0:
-                z = ((rla) frameLayout).H.F1;
+                z = ((zma) frameLayout).H.F1;
                 break;
             case 1:
-                z = ((sla) frameLayout).h();
+                z = ((ana) frameLayout).h();
                 break;
             default:
                 return super.c(motionEvent);
@@ -65,23 +65,23 @@ public final class sr0 extends woc {
         return !z;
     }
 
-    @Override // woc
+    @Override // mqc
     public final void v(boolean z) {
         byte b = this.W;
         FrameLayout frameLayout = this.b0;
         switch (b) {
             case 0:
-                rla rlaVar = (rla) frameLayout;
-                String currentLang = rlaVar.getCurrentLang();
+                zma zmaVar = (zma) frameLayout;
+                String currentLang = zmaVar.getCurrentLang();
                 if (!TextUtils.equals((String) this.a0, currentLang)) {
                     this.a0 = currentLang;
-                    rlaVar.H.W0();
+                    zmaVar.H.W0();
                     break;
                 }
                 break;
             case 1:
-                sla slaVar = (sla) frameLayout;
-                slaVar.n();
+                ana anaVar = (ana) frameLayout;
+                anaVar.n();
                 e eVar = (e) this.a0;
                 if (eVar instanceof ProfileActivity) {
                     ((ProfileActivity) eVar).W();
@@ -90,42 +90,42 @@ public final class sr0 extends woc {
                         fragmentView.invalidate();
                     }
                 }
-                slaVar.r();
+                anaVar.r();
                 break;
             default:
-                ula ulaVar = (ula) this.a0;
-                ulaVar.d.T0(((vla) frameLayout).b.getAnimatingIndicatorProgress());
+                cna cnaVar = (cna) this.a0;
+                cnaVar.d.T0(((dna) frameLayout).b.getAnimatingIndicatorProgress());
                 break;
         }
     }
 
-    @Override // woc
+    @Override // mqc
     public final void x(int i) {
         switch (this.W) {
             case 0:
-                rla rlaVar = (rla) this.b0;
-                String currentLang = rlaVar.getCurrentLang();
+                zma zmaVar = (zma) this.b0;
+                String currentLang = zmaVar.getCurrentLang();
                 if (!TextUtils.equals((String) this.a0, currentLang)) {
                     this.a0 = currentLang;
-                    rlaVar.H.W0();
+                    zmaVar.H.W0();
                     break;
                 }
                 break;
         }
     }
 
-    @Override // woc
+    @Override // mqc
     public final void y(int i, boolean z) {
         switch (this.W) {
             case 2:
-                ula ulaVar = (ula) this.a0;
-                int i2 = ((vla) this.b0).b.c0.get(i, -1);
-                uoa uoaVar = ulaVar.d;
+                cna cnaVar = (cna) this.a0;
+                int i2 = ((dna) this.b0).b.c0.get(i, -1);
+                bqa bqaVar = cnaVar.d;
                 if (i2 > 0) {
-                    uoaVar.b1(uoaVar.y1(i2).a, z);
+                    bqaVar.b1(bqaVar.y1(i2).a, z);
                     break;
                 } else {
-                    uoaVar.b1(8, z);
+                    bqaVar.b1(8, z);
                     break;
                 }
             default:
@@ -134,22 +134,22 @@ public final class sr0 extends woc {
         }
     }
 
-    @Override // woc
+    @Override // mqc
     public final void z(int i) {
         byte b = this.W;
         FrameLayout frameLayout = this.b0;
         switch (b) {
             case 0:
-                rla rlaVar = (rla) frameLayout;
-                String currentLang = rlaVar.getCurrentLang();
+                zma zmaVar = (zma) frameLayout;
+                String currentLang = zmaVar.getCurrentLang();
                 if (!TextUtils.equals((String) this.a0, currentLang)) {
                     this.a0 = currentLang;
-                    rlaVar.H.W0();
+                    zmaVar.H.W0();
                     break;
                 }
                 break;
             case 1:
-                ((sla) frameLayout).n();
+                ((ana) frameLayout).n();
                 e eVar = (e) this.a0;
                 if (eVar instanceof ProfileActivity) {
                     ((ProfileActivity) eVar).W();
@@ -157,17 +157,17 @@ public final class sr0 extends woc {
                 }
                 break;
             default:
-                ula ulaVar = (ula) this.a0;
-                ((vla) frameLayout).b.c0.get(i, -1);
-                ulaVar.d.T0(1.0f);
+                cna cnaVar = (cna) this.a0;
+                ((dna) frameLayout).b.c0.get(i, -1);
+                cnaVar.d.T0(1.0f);
                 break;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sr0(rla rlaVar, Context context) {
+    public sr0(zma zmaVar, Context context) {
         super(context, null);
         this.W = (byte) 0;
-        this.b0 = rlaVar;
+        this.b0 = zmaVar;
     }
 }

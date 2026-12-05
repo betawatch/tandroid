@@ -1,46 +1,80 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.util.zip.CRC32;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public abstract class dpd {
-    public static final byte[] a = {-119, 80, 78, 71, 13, 10, 26, 10};
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class dpd extends khc implements ListIterator {
+    public final int b;
+    public int c;
+    public final opd d;
 
-    public static long a(int i, byte[] bArr) {
-        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
-    }
-
-    public static void b(long j, byte[] bArr, int i) {
-        bArr[i] = (byte) (j >>> 24);
-        bArr[i + 1] = (byte) (j >>> 16);
-        bArr[i + 2] = (byte) (j >>> 8);
-        bArr[i + 3] = (byte) j;
-    }
-
-    public static boolean c(int i, String str, byte[] bArr) {
-        for (int i2 = 0; i2 < 4; i2++) {
-            if (bArr[i + i2] != str.charAt(i2)) {
-                return false;
-            }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dpd(opd opdVar, int i) {
+        super((byte) 8);
+        int size = opdVar.size();
+        if (i < 0 || i > size) {
+            zt3.g(iif.e(i, size, "index"));
+            throw null;
         }
-        return true;
+        this.b = size;
+        this.c = i;
+        this.d = opdVar;
     }
 
-    public static void d(ByteArrayOutputStream byteArrayOutputStream, String str, byte[] bArr, CRC32 crc32) {
-        byte[] bArr2 = new byte[8];
-        b(bArr.length, bArr2, 0);
-        for (int i = 0; i < 4; i++) {
-            bArr2[i + 4] = (byte) str.charAt(i);
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            ea5.o();
+            return null;
         }
-        byteArrayOutputStream.write(bArr2, 0, 8);
-        byteArrayOutputStream.write(bArr, 0, bArr.length);
-        crc32.reset();
-        crc32.update(bArr2, 4, 4);
-        crc32.update(bArr, 0, bArr.length);
-        byte[] bArr3 = new byte[4];
-        b(crc32.getValue(), bArr3, 0);
-        byteArrayOutputStream.write(bArr3, 0, 4);
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            ea5.o();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

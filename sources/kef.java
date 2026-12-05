@@ -1,60 +1,27 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.SortedSet;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class kef {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String j;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
-            }
-            Object obj = objArr[i2];
+    public static boolean a(Comparator comparator, Collection collection) {
+        Object obj;
+        comparator.getClass();
+        collection.getClass();
+        if (collection instanceof SortedSet) {
+            obj = ((SortedSet) collection).comparator();
             if (obj == null) {
-                j = "null";
-            } else {
-                try {
-                    j = obj.toString();
-                } catch (Exception e) {
-                    String x = en4.x(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(x), (Throwable) e);
-                    j = a10.j("<", x, " threw ", e.getClass().getName(), ">");
-                }
+                obj = byd.b;
             }
-            objArr[i2] = j;
-            i2++;
-        }
-        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
+        } else {
+            if (!(collection instanceof uwd)) {
+                return false;
             }
-            sb.append((CharSequence) str, i3, indexOf);
-            sb.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
+            obj = ((uwd) collection).s;
         }
-        sb.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb.append(" [");
-            sb.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb.append(", ");
-                sb.append(objArr[i4]);
-            }
-            sb.append(']');
-        }
-        return sb.toString();
+        return comparator.equals(obj);
     }
 }

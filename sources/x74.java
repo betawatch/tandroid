@@ -1,26 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class x74 {
-    public final char a;
-    public final String b;
-    public final byte c;
-    public final int d;
+    public final long a;
+    public final long b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public x74(String str, int i, int i2) {
-        this.b = str;
-        this.a = i;
-        this.c = i2;
-        this.d = -1;
+    public x74(long j, long j2) {
+        if (j2 == 0) {
+            this.a = 0L;
+            this.b = 1L;
+        } else {
+            this.a = j;
+            this.b = j2;
+        }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public x74(int i, int i2, int i3, String str) {
-        this.b = str;
-        this.a = i;
-        this.c = i2;
-        this.d = i3;
+    public final String toString() {
+        return this.a + "/" + this.b;
     }
 }

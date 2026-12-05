@@ -1,57 +1,11 @@
 // default package
 
-import java.util.Iterator;
-import java.util.regex.Pattern;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public abstract class x06 {
-    static {
-        Pattern.compile("\\\\.");
-        Pattern.compile("[\\\\\"/\b\f\n\r\t]");
-    }
-
-    public static boolean a(Object obj, Object obj2) {
-        int i;
-        if (obj == null) {
-            return obj2 == null;
-        }
-        if (obj2 != null) {
-            try {
-                if ((obj instanceof JSONObject) && (obj2 instanceof JSONObject)) {
-                    JSONObject jSONObject = (JSONObject) obj;
-                    JSONObject jSONObject2 = (JSONObject) obj2;
-                    if (jSONObject.length() == jSONObject2.length()) {
-                        Iterator<String> keys = jSONObject.keys();
-                        while (keys.hasNext()) {
-                            String next = keys.next();
-                            if (jSONObject2.has(next)) {
-                                u2f.h(next);
-                                if (a(jSONObject.get(next), jSONObject2.get(next))) {
-                                }
-                            }
-                        }
-                        return true;
-                    }
-                } else {
-                    if (!(obj instanceof JSONArray) || !(obj2 instanceof JSONArray)) {
-                        return obj.equals(obj2);
-                    }
-                    JSONArray jSONArray = (JSONArray) obj;
-                    JSONArray jSONArray2 = (JSONArray) obj2;
-                    if (jSONArray.length() == jSONArray2.length()) {
-                        for (0; i < jSONArray.length(); i + 1) {
-                            i = a(jSONArray.get(i), jSONArray2.get(i)) ? i + 1 : 0;
-                        }
-                        return true;
-                    }
-                }
-            } catch (JSONException unused) {
-            }
-        }
-        return false;
-    }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+@Retention(RetentionPolicy.RUNTIME)
+/* loaded from: classes3.dex */
+public @interface x06 {
+    String discriminator();
 }

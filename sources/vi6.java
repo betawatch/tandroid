@@ -1,48 +1,41 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class vi6 extends AnimatorListenerAdapter {
+public final /* synthetic */ class vi6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ tl6 b;
+    public final /* synthetic */ dm6 b;
 
-    public /* synthetic */ vi6(tl6 tl6Var, byte b) {
+    public /* synthetic */ vi6(dm6 dm6Var, byte b) {
         this.a = b;
-        this.b = tl6Var;
+        this.b = dm6Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        tl6 tl6Var = this.b;
+        dm6 dm6Var = this.b;
         switch (b) {
             case 0:
-                if (tl6Var.d == animator) {
-                    tl6Var.d = null;
-                    break;
-                }
+                dm6Var.d0 = false;
+                break;
+            case 1:
+                dm6Var.y0 = false;
+                dm6Var.N1(true, true);
                 break;
             default:
-                tl6Var.c.setVisibility(8);
-                if (tl6Var.d == animator) {
-                    tl6Var.d = null;
+                if (dm6Var.getParentActivity() != null && !dm6Var.getParentActivity().isFinishing() && dm6Var.getParentActivity() != null) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(dm6Var.getParentActivity());
+                    String M0 = ag6.M0(2131745742, null);
+                    qd qdVar = alertDialog$Builder.a;
+                    qdVar.S = M0;
+                    qdVar.U = ag6.M0(2131745621, null);
+                    alertDialog$Builder.j(ag6.M0(2131747505, null), new xi6(dm6Var, (byte) 1));
+                    alertDialog$Builder.o();
                     break;
                 }
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                this.b.c.setVisibility(0);
-                break;
-            default:
-                super.onAnimationStart(animator);
                 break;
         }
     }

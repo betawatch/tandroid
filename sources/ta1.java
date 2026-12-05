@@ -5,15 +5,15 @@ import java.lang.annotation.Annotation;
 import java.util.List;
 import java.util.Map;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class ta1 implements a16, Serializable {
+public abstract class ta1 implements j16, Serializable {
     public static final Object NO_RECEIVER = sa1.a;
     private final boolean isTopLevel;
     private final String name;
     private final Class owner;
     protected final Object receiver;
-    private transient a16 reflected;
+    private transient j16 reflected;
     private final String signature;
 
     public ta1(Object obj, Class cls, String str, String str2, boolean z) {
@@ -24,32 +24,32 @@ public abstract class ta1 implements a16, Serializable {
         this.isTopLevel = z;
     }
 
-    @Override // a16
+    @Override // j16
     public Object call(Object... objArr) {
         return getReflected().call(objArr);
     }
 
-    @Override // a16
+    @Override // j16
     public Object callBy(Map map) {
         return getReflected().callBy(map);
     }
 
-    public a16 compute() {
-        a16 a16Var = this.reflected;
-        if (a16Var != null) {
-            return a16Var;
+    public j16 compute() {
+        j16 j16Var = this.reflected;
+        if (j16Var != null) {
+            return j16Var;
         }
-        a16 computeReflected = computeReflected();
+        j16 computeReflected = computeReflected();
         this.reflected = computeReflected;
         return computeReflected;
     }
 
-    public a16 computeReflected() {
-        ce9.a.getClass();
+    public j16 computeReflected() {
+        hf9.a.getClass();
         return this;
     }
 
-    @Override // z06
+    @Override // i16
     public List<Annotation> getAnnotations() {
         return getReflected().getAnnotations();
     }
@@ -62,27 +62,27 @@ public abstract class ta1 implements a16, Serializable {
         return this.name;
     }
 
-    public b16 getOwner() {
+    public k16 getOwner() {
         Class cls = this.owner;
         if (cls == null) {
             return null;
         }
         if (!this.isTopLevel) {
-            return ce9.a(cls);
+            return hf9.a(cls);
         }
-        ce9.a.getClass();
-        return new nz7(cls);
+        hf9.a.getClass();
+        return new u08(cls);
     }
 
-    @Override // a16
+    @Override // j16
     public List<Object> getParameters() {
         return getReflected().getParameters();
     }
 
-    public abstract a16 getReflected();
+    public abstract j16 getReflected();
 
-    @Override // a16
-    public f16 getReturnType() {
+    @Override // j16
+    public o16 getReturnType() {
         getReflected().getReturnType();
         return null;
     }
@@ -91,27 +91,27 @@ public abstract class ta1 implements a16, Serializable {
         return this.signature;
     }
 
-    @Override // a16
+    @Override // j16
     public List<Object> getTypeParameters() {
         return getReflected().getTypeParameters();
     }
 
-    @Override // a16
-    public g16 getVisibility() {
+    @Override // j16
+    public p16 getVisibility() {
         return getReflected().getVisibility();
     }
 
-    @Override // a16
+    @Override // j16
     public boolean isAbstract() {
         return getReflected().isAbstract();
     }
 
-    @Override // a16
+    @Override // j16
     public boolean isFinal() {
         return getReflected().isFinal();
     }
 
-    @Override // a16
+    @Override // j16
     public boolean isOpen() {
         return getReflected().isOpen();
     }

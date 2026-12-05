@@ -1,59 +1,48 @@
 // default package
 
-import android.net.Uri;
-import java.io.IOException;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class i38 implements pe6 {
-    public final long a;
-    public final n93 b;
-    public final byte c;
-    public final u7b d;
-    public final h38 e;
-    public volatile Object f;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class i38 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    public float U;
+    public float V;
+    public final u51 W;
+    public boolean a0;
 
-    public i38(d5d d5dVar) {
-        this.d = new u7b((h93) d5dVar.b);
-        this.b = (n93) d5dVar.c;
-        this.c = (byte) 4;
-        this.e = (h38) d5dVar.d;
-        this.a = ke6.h.getAndIncrement();
+    public i38(j38 j38Var, Context context) {
+        super(context, j38Var.A1);
+        this.W = new u51(this);
+        this.a0 = true;
     }
 
-    @Override // pe6
-    public final void a() {
-        this.d.b = 0L;
-        l93 l93Var = new l93(this.d, this.b);
-        try {
-            l93Var.a.open(l93Var.b);
-            l93Var.d = true;
-            Uri uri = this.d.a.getUri();
-            uri.getClass();
-            this.f = this.e.y(uri, l93Var);
-            try {
-                l93Var.close();
-            } catch (IOException unused) {
-            }
-        } finally {
-            String str = hic.a;
-            try {
-                l93Var.close();
-            } catch (IOException unused2) {
-            }
+    @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float a = this.W.a(0.05f);
+        if (a < 1.0f) {
+            canvas.save();
+            canvas.scale(a, a, this.U, this.V);
+        }
+        super.dispatchDraw(canvas);
+        if (a < 1.0f) {
+            canvas.restore();
         }
     }
 
-    @Override // pe6
-    public final void e() {
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public i38(h93 h93Var, n93 n93Var, int i, h38 h38Var) {
-        this.d = new u7b(h93Var);
-        this.b = n93Var;
-        this.c = i;
-        this.e = h38Var;
-        this.a = ke6.h.getAndIncrement();
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        u51 u51Var = this.W;
+        if (action == 0) {
+            this.U = motionEvent.getX();
+            this.V = motionEvent.getY();
+            u51Var.c(this.a0);
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            u51Var.c(false);
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

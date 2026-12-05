@@ -4,7 +4,7 @@ import android.content.SharedPreferences;
 import android.text.TextUtils;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
 public final class gu2 extends ut2 {
     public final String d;
@@ -47,7 +47,7 @@ public final class gu2 extends ut2 {
         try {
             this.f = sharedPreferences.getString(e(), this.d);
         } catch (ClassCastException e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
             this.f = this.d;
         }
     }

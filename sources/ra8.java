@@ -1,33 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class ra8 extends peb {
-    public final /* synthetic */ hib I;
-    public final /* synthetic */ ob8 J;
+public final /* synthetic */ class ra8 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeCallable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PeerConnection b;
+    public final /* synthetic */ MediaStream c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ra8(ob8 ob8Var, Context context, ta8 ta8Var, x73 x73Var, hib hibVar) {
-        super(context, ta8Var, x73Var);
-        this.J = ob8Var;
-        this.I = hibVar;
+    public /* synthetic */ ra8(PeerConnection peerConnection, MediaStream mediaStream, byte b) {
+        this.a = b;
+        this.b = peerConnection;
+        this.c = mediaStream;
     }
 
-    @Override // peb
-    public final void b(boolean z) {
-        jb8 jb8Var = this.J.K1;
-        if (jb8Var != null) {
-            hib hibVar = ((yhb) jb8Var).d;
-            hibVar.i1 = z;
-            hibVar.U();
+    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
+    public final Object call() {
+        Boolean lambda$addStream$17;
+        lambda$addStream$17 = this.b.lambda$addStream$17(this.c);
+        return lambda$addStream$17;
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    public final void run() {
+        byte b = this.a;
+        MediaStream mediaStream = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$removeStream$19(mediaStream);
+                break;
+            default:
+                peerConnection.lambda$dispose$47(mediaStream);
+                break;
         }
     }
 
-    @Override // peb
-    public final Bitmap getPlayingBitmap() {
-        return this.J.getPlayingBitmap();
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$addStream$16;
+        lambda$addStream$16 = this.b.lambda$addStream$16(this.c, j);
+        return lambda$addStream$16;
     }
 }

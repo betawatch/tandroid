@@ -1,41 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public enum w1c extends q2c {
+public enum w1c extends f4c {
     public w1c() {
-        super("DoctypeName", 52);
+        super("RawtextEndTagName", 15);
     }
 
-    @Override // q2c
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        qzb qzbVar = a0cVar.m;
-        if (kl1Var.o()) {
-            qzbVar.e.append(kl1Var.e());
-            return;
-        }
-        char d = kl1Var.d();
-        if (d == 0) {
-            a0cVar.m(this);
-            qzbVar.e.append((char) 65533);
-            return;
-        }
-        if (d != ' ') {
-            l0c l0cVar = q2c.a;
-            if (d == '>') {
-                a0cVar.j();
-                a0cVar.c = l0cVar;
-                return;
-            } else if (d == 65535) {
-                a0cVar.l(this);
-                a0cVar.j();
-                a0cVar.c = l0cVar;
-                return;
-            } else if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                qzbVar.e.append(d);
-                return;
-            }
-        }
-        a0cVar.c = q2c.r0;
+    @Override // f4c
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        f4c.b(p1cVar, jl1Var, f4c.e);
     }
 }

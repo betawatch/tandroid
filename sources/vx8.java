@@ -1,109 +1,53 @@
 // default package
 
-import j$.time.LocalDate;
-import j$.time.Period;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class vx8 {
-    public final int a;
-    public boolean b;
-    public xx8 c;
-    public final boolean[] g;
-    public boolean i;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final ArrayList h = new ArrayList();
-    public final ArrayList j = new ArrayList();
+public final class vx8 implements sib {
+    public final /* synthetic */ ProfileActivity a;
 
-    public vx8(int i, int i2) {
-        boolean[] zArr = new boolean[2];
-        this.g = zArr;
-        this.a = i2;
-        if (i2 <= 0) {
-            zArr[0] = true;
-        } else {
-            ArrayList arrayList = new ArrayList();
-            HashSet hashSet = new HashSet();
-            String valueOf = String.valueOf(i2);
-            for (int i3 = 0; i3 < valueOf.length(); i3++) {
-                int charAt = valueOf.charAt(i3) - '0';
-                if (charAt >= 0 && charAt <= 9) {
-                    arrayList.add(Integer.valueOf(charAt));
-                    hashSet.add(Integer.valueOf(charAt));
-                }
-            }
-            TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
-            String[] strArr = yx8.s;
-            tL_inputStickerSetShortName.short_name = "FestiveFontEmoji";
-            iw6.d0(i).m0(tL_inputStickerSetShortName, 0, false, false, new cr7((Object) this, (Object) hashSet, (Object) arrayList, (byte) 5));
-        }
-        String str = yx8.s[Utilities.b.nextInt(3)];
-        TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName2 = new TLRPC.TL_inputStickerSetShortName();
-        tL_inputStickerSetShortName2.short_name = "EmojiAnimations";
-        iw6.d0(i).m0(tL_inputStickerSetShortName2, 0, false, false, new v65(this, str, (byte) 23));
+    public vx8(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
-    public static vx8 c(int i, TLRPC.UserFull userFull, vx8 vx8Var) {
-        TL_account.TL_birthday tL_birthday;
-        if (!hc6.e(2) || !ok0.d(userFull)) {
-            if (vx8Var == null) {
-                return null;
-            }
-            vx8Var.b(false);
+    @Override // sib
+    public final wib a(long j) {
+        ProfileActivity profileActivity = this.a;
+        if (j != profileActivity.a()) {
             return null;
         }
-        int years = (userFull == null || (tL_birthday = userFull.birthday) == null || (tL_birthday.flags & 1) == 0) ? 0 : Period.between(LocalDate.of(tL_birthday.year, tL_birthday.month, tL_birthday.day), LocalDate.now()).getYears();
-        if (vx8Var != null) {
-            if (vx8Var.a == years) {
-                return vx8Var;
-            }
-            vx8Var.b(false);
+        profileActivity.f0.setRoundRadiusForExpand((int) pl.T1(profileActivity.m2(), 0.0f, profileActivity.l2));
+        yw8 yw8Var = profileActivity.f0;
+        boolean c0 = ne2.c0(profileActivity.F2);
+        if (yw8Var == null || yw8Var.getRootView() == null) {
+            return null;
         }
-        return new vx8(i, years);
+        float scaleX = ((View) yw8Var.getParent()).getScaleX();
+        float f = yw8Var.getImageReceiver().N0 * scaleX;
+        float f2 = c0 ? 0.32f * f : f;
+        uib uibVar = new uib(yw8Var, (byte) 0);
+        float[] fArr = new float[2];
+        yw8Var.getRootView().getLocationOnScreen(new int[2]);
+        pl.r1(yw8Var, (ViewGroup) yw8Var.getRootView(), fArr);
+        float f3 = (yw8Var.getImageReceiver().L0 * scaleX) + r4[0] + fArr[0];
+        float f4 = (yw8Var.getImageReceiver().M0 * scaleX) + r4[1] + fArr[1];
+        uibVar.c.set(f3, f4, f3 + f, f + f4);
+        uibVar.e = yw8Var.getImageReceiver();
+        uibVar.b = f2;
+        return uibVar;
     }
 
-    public final void a() {
-        if (this.b || this.f.size() < this.e.size()) {
-            return;
+    @Override // sib
+    public final void b(long j, uxa uxaVar) {
+        ProfileActivity profileActivity = this.a;
+        profileActivity.f0.setHasStories(profileActivity.N2());
+        if (j == profileActivity.a() && profileActivity.p2 && profileActivity.l2 > 0.0f) {
+            profileActivity.c.g1(0, profileActivity.d2() - profileActivity.a.getPaddingTop());
+            profileActivity.a.post(new ha6(profileActivity, (byte) 16));
         }
-        boolean[] zArr = this.g;
-        int i = 0;
-        if (zArr[0] && zArr[1]) {
-            this.b = true;
-            ArrayList arrayList = this.h;
-            int size = arrayList.size();
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((Runnable) obj).run();
-            }
-            arrayList.clear();
-        }
-    }
-
-    public final void b(boolean z) {
-        if (!z && !this.j.isEmpty()) {
-            this.i = true;
-            return;
-        }
-        this.h.clear();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i >= arrayList.size()) {
-                arrayList.clear();
-                return;
-            } else {
-                ((xx8) arrayList.get(i)).K();
-                i++;
-            }
-        }
+        pl.f3(uxaVar, 30L);
     }
 }

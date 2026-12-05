@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-final class zzeb extends ulb implements bv4 {
+final class zzeb extends hnb implements jv4 {
     int zza;
     final /* synthetic */ zzeh zzb;
     final /* synthetic */ String zzc;
@@ -13,8 +13,8 @@ final class zzeb extends ulb implements bv4 {
     private /* synthetic */ Object zzh;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzeb(zzeh zzehVar, String str, zzdw zzdwVar, zzdq zzdqVar, long j, zzhh zzhhVar, xy2 xy2Var) {
-        super(2, xy2Var);
+    public zzeb(zzeh zzehVar, String str, zzdw zzdwVar, zzdq zzdqVar, long j, zzhh zzhhVar, wy2 wy2Var) {
+        super(2, wy2Var);
         this.zzb = zzehVar;
         this.zzc = str;
         this.zzd = zzdwVar;
@@ -24,15 +24,15 @@ final class zzeb extends ulb implements bv4 {
     }
 
     @Override // og0
-    public final xy2 create(Object obj, xy2 xy2Var) {
-        zzeb zzebVar = new zzeb(this.zzb, this.zzc, this.zzd, this.zze, this.zzf, this.zzg, xy2Var);
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        zzeb zzebVar = new zzeb(this.zzb, this.zzc, this.zzd, this.zze, this.zzf, this.zzg, wy2Var);
         zzebVar.zzh = obj;
         return zzebVar;
     }
 
-    @Override // bv4
+    @Override // jv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzeb) create((zzgr) obj, (xy2) obj2)).invokeSuspend(gfc.a);
+        return ((zzeb) create((zzgr) obj, (wy2) obj2)).invokeSuspend(vgc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:12:0x00ae, code lost:
@@ -59,9 +59,9 @@ final class zzeb extends ulb implements bv4 {
         zzgr zzgrVar;
         zzeq zzeqVar;
         int i = this.zza;
-        tz2 tz2Var = tz2.a;
+        sz2 sz2Var = sz2.a;
         if (i == 0) {
-            j4f.b(obj);
+            e6f.b(obj);
             zzgrVar = (zzgr) this.zzh;
             zzeh zzehVar = this.zzb;
             zzeqVar = zzehVar.zzc;
@@ -76,7 +76,7 @@ final class zzeb extends ulb implements bv4 {
                     String str2 = this.zzc;
                     zzdq zzdqVar = this.zze;
                     zzfp zzfpVar = new zzfp(str2);
-                    zzdwVar = qv5.a(zzdqVar, zzdq.zza) ? new zzge(zzfpVar) : new zzgb(zzfpVar, new zzct());
+                    zzdwVar = yv5.a(zzdqVar, zzdq.zza) ? new zzge(zzfpVar) : new zzgb(zzfpVar, new zzct());
                 }
                 zzdw zzdwVar2 = zzdwVar;
                 String str3 = this.zzc;
@@ -86,25 +86,25 @@ final class zzeb extends ulb implements bv4 {
                 this.zza = 3;
                 obj = new zzhg(new zzee(zzehVar, j, zzdwVar2, str3, zzhhVar, null));
             }
-            return tz2Var;
+            return sz2Var;
         }
         if (i == 1) {
             zzgrVar = (zzgr) this.zzh;
-            j4f.b(obj);
+            e6f.b(obj);
             this.zzh = null;
             this.zza = 2;
             obj = ((zzhf) obj).zza(zzgrVar.zza(), this);
         } else {
             if (i == 2) {
-                j4f.b(obj);
+                e6f.b(obj);
                 return (zzeq) obj;
             }
             if (i != 3) {
-                j4f.b(obj);
+                e6f.b(obj);
                 return (zzeq) obj;
             }
             zzgrVar = (zzgr) this.zzh;
-            j4f.b(obj);
+            e6f.b(obj);
             this.zzh = null;
             this.zza = 4;
             obj = ((zzhg) obj).zza(zzgrVar.zza(), this);

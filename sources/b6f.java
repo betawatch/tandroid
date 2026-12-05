@@ -1,17 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class b6f implements xv7 {
-    public static final b6f a = new b6f();
-    public static final ld4 b = new ld4("errorCode", a10.n(zzb.p(ptd.class, new krd(1))));
-    public static final ld4 c = new ld4("subjectSegmenterOptions", a10.n(zzb.p(ptd.class, new krd(2))));
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.CancellationSignal;
+import android.util.Log;
+import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+import java.util.concurrent.Executor;
 
-    @Override // p54
-    public final void a(Object obj, Object obj2) {
-        fmf fmfVar = (fmf) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, fmfVar.a);
-        yv7Var.a(c, fmfVar.b);
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public abstract class b6f {
+    public static void a(int i, int i2, Intent intent, Executor executor, f43 f43Var, CancellationSignal cancellationSignal) {
+        ty4 ty4Var;
+        String string;
+        Bundle bundle;
+        boolean z = p43.c;
+        if (i != z) {
+            Log.w("GetCredentialController", "Returned request code " + (z ? 1 : 0) + " which  does not match what was given " + i);
+            return;
+        }
+        k43 k43Var = p43.a;
+        if (i2 != -1) {
+            qy4 py4Var = new py4(doe.a(i2), (byte) 2);
+            if (i2 == 0) {
+                py4Var = new ny4("activity is cancelled by the user.");
+            }
+            CredentialProviderPlayServicesImpl.Companion.getClass();
+            if (c53.a(cancellationSignal)) {
+                return;
+            }
+            executor.execute(new y43(f43Var, py4Var, (byte) 2));
+            return;
+        }
+        if (intent == null) {
+            CredentialProviderPlayServicesImpl.Companion.getClass();
+            if (c53.a(cancellationSignal)) {
+                return;
+            }
+            executor.execute(new h33(f43Var, (byte) 10));
+            return;
+        }
+        int i3 = Build.VERSION.SDK_INT;
+        qy4 qy4Var = null;
+        if (i3 >= 34) {
+            ty4Var = u4.d(intent);
+        } else {
+            Bundle bundleExtra = intent.getBundleExtra("android.service.credentials.extra.GET_CREDENTIAL_RESPONSE");
+            ty4Var = (bundleExtra == null || (string = bundleExtra.getString("androidx.credentials.provider.extra.EXTRA_CREDENTIAL_TYPE")) == null || (bundle = bundleExtra.getBundle("androidx.credentials.provider.extra.EXTRA_CREDENTIAL_DATA")) == null) ? null : new ty4(yne.a(string, bundle));
+        }
+        if (ty4Var != null) {
+            CredentialProviderPlayServicesImpl.Companion.getClass();
+            if (c53.a(cancellationSignal)) {
+                return;
+            }
+            executor.execute(new hi9(f43Var, ty4Var, (byte) 3));
+            return;
+        }
+        if (i3 >= 34) {
+            qy4Var = u4.c(intent);
+        } else {
+            int i4 = qy4.a;
+            Bundle bundleExtra2 = intent.getBundleExtra("android.service.credentials.extra.GET_CREDENTIAL_EXCEPTION");
+            if (bundleExtra2 != null) {
+                String string2 = bundleExtra2.getString("androidx.credentials.provider.extra.CREATE_CREDENTIAL_EXCEPTION_TYPE");
+                if (string2 == null) {
+                    zf6.i("Bundle was missing exception type.");
+                    return;
+                }
+                qy4Var = sle.b(bundleExtra2.getCharSequence("androidx.credentials.provider.extra.CREATE_CREDENTIAL_EXCEPTION_MESSAGE"), string2);
+            }
+        }
+        CredentialProviderPlayServicesImpl.Companion.getClass();
+        if (c53.a(cancellationSignal)) {
+            return;
+        }
+        executor.execute(new y43(f43Var, qy4Var, (byte) 1));
     }
 }

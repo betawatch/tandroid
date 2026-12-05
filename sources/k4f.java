@@ -1,30 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public abstract class k4f {
-    public static void a(kg9 kg9Var, stb stbVar) {
-        kg9Var.p(wtb.v0(wtb.Fi, stbVar), stbVar != null ? stbVar.b() : wtb.I.o());
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class k4f implements gx7 {
+    public static final k4f a = new k4f();
+
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)));
     }
 
-    public static int b(kl0 kl0Var) {
-        if (kl0Var == null) {
-            return 0;
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return c(kl0Var) + (Math.max(0, kl0Var.c) > 0 ? pl.M(dq1.i(r4, 1, 24, 28)) : 0);
-    }
-
-    public static int c(kl0 kl0Var) {
-        if ((kl0Var == null ? 0 : kl0Var.k.size()) <= 0) {
-            return 0;
-        }
-        return pl.M(((r1 - 1) << 4) + 12);
-    }
-
-    public static int d(kl0 kl0Var) {
-        if ((kl0Var == null ? 0 : kl0Var.k.size()) <= 0) {
-            return 0;
-        }
-        return pl.M(((r1 - 1) << 4) + 8);
+        throw null;
     }
 }

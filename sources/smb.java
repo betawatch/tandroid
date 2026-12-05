@@ -1,27 +1,16 @@
 // default package
 
-import android.os.Message;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
 public final class smb {
-    public Message a;
+    public final float a;
+    public final float b;
+    public final float c;
+    public float d;
 
-    public final void a() {
-        this.a = null;
-        ArrayList arrayList = tmb.b;
-        synchronized (arrayList) {
-            if (arrayList.size() < 50) {
-                arrayList.add(this);
-            }
-        }
-    }
-
-    public final void b() {
-        Message message = this.a;
-        message.getClass();
-        message.sendToTarget();
-        a();
+    public smb(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
     }
 }

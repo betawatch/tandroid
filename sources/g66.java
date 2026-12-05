@@ -1,32 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class g66 implements f29 {
-    public static final Object c = new Object();
-    public volatile Object a = c;
-    public volatile f29 b;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
 
-    public g66(f29 f29Var) {
-        this.b = f29Var;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class g66 implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ LaunchActivity a;
+
+    public g66(LaunchActivity launchActivity) {
+        this.a = launchActivity;
     }
 
-    @Override // f29
-    public final Object get() {
-        Object obj;
-        Object obj2 = this.a;
-        Object obj3 = c;
-        if (obj2 != obj3) {
-            return obj2;
-        }
-        synchronized (this) {
-            obj = this.a;
-            if (obj == obj3) {
-                obj = this.b.get();
-                this.a = obj;
-                this.b = null;
-            }
-        }
-        return obj;
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        LaunchActivity launchActivity = this.a;
+        launchActivity.getWindowManager().addCrossWindowBlurEnabledListener(launchActivity.d1);
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        LaunchActivity launchActivity = this.a;
+        launchActivity.getWindowManager().removeCrossWindowBlurEnabledListener(launchActivity.d1);
     }
 }

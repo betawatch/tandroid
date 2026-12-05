@@ -1,24 +1,44 @@
 // default package
 
-import android.content.Context;
+import org.telegram.messenger.camera.CameraController;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class zhb extends qm5 {
-    public final /* synthetic */ hib a;
+public final /* synthetic */ class zhb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bib b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zhb(hib hibVar, Context context) {
-        super(context);
-        this.a = hibVar;
+    public /* synthetic */ zhb(bib bibVar, byte b) {
+        this.a = b;
+        this.b = bibVar;
     }
 
-    @Override // qm5, android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        a40 a40Var = this.a.G0;
-        if (a40Var != null) {
-            a40Var.m();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        bib bibVar = this.b;
+        switch (b) {
+            case 0:
+                bjb bjbVar = bibVar.a;
+                hd1 hd1Var = bjbVar.D0;
+                if (hd1Var != null) {
+                    hd1Var.g(false);
+                }
+                if (bjbVar.R1 && bjbVar.S1 && bjbVar.C0 != null) {
+                    bjbVar.j0(false);
+                    CameraController.getInstance().stopVideoRecording(bjbVar.C0.getCameraSessionRecording(), false, false);
+                    break;
+                }
+                break;
+            case 1:
+                bibVar.a.J(1, true);
+                break;
+            case 2:
+                bibVar.a.J(1, true);
+                break;
+            default:
+                bibVar.a.J(1, true);
+                break;
         }
     }
 }

@@ -1,36 +1,43 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class zu8 {
+    public static final yu8 Companion = new yu8();
+    public final int a;
+    public final String b;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zu8 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
-    public final /* synthetic */ String c;
-
-    public /* synthetic */ zu8(ProfileActivity profileActivity, String str, byte b) {
-        this.a = b;
-        this.b = profileActivity;
-        this.c = str;
+    public /* synthetic */ zu8(int i, int i2, String str) {
+        if (3 != (i & 3)) {
+            l4f.a(i, 3, xu8.a.d());
+            throw null;
+        }
+        this.a = i2;
+        this.b = str;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        String str = this.c;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.a7;
-                l11.u(profileActivity.getParentActivity(), "https://" + profileActivity.getMessagesController().P2 + "/nft/" + str);
-                break;
-            default:
-                RectF rectF2 = ProfileActivity.a7;
-                l11.u(profileActivity.getParentActivity(), "https://" + profileActivity.getMessagesController().P2 + "/nft/" + str);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof zu8)) {
+            return false;
+        }
+        zu8 zu8Var = (zu8) obj;
+        return this.a == zu8Var.a && yv5.a(this.b, zu8Var.b);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a * 31);
+    }
+
+    public final String toString() {
+        return "ProcessData(pid=" + this.a + ", uuid=" + this.b + ')';
+    }
+
+    public zu8(int i, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
     }
 }

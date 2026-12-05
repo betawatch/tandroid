@@ -1,47 +1,10 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.Shader;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class bvc extends we6 {
-    public final Paint M;
-    public final /* synthetic */ dvc N;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bvc(dvc dvcVar, stb stbVar) {
-        super(stbVar);
-        this.N = dvcVar;
-        Paint paint = new Paint(1);
-        this.M = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-    }
-
-    @Override // we6
-    public final void b(Canvas canvas, Path path) {
-        super.b(canvas, path);
-        dvc dvcVar = this.N;
-        RectF rectF = dvcVar.f;
-        if (dvcVar.o0 != null) {
-            canvas.saveLayer(rectF, null);
-            dvcVar.o0.c((pl.M(206.0f) - dvcVar.o0.j()) / 2.0f, (rectF.bottom - pl.M(7.0f)) - dvcVar.o0.h(), 1.0f, -1, canvas);
-            Shader shader = this.x.getShader();
-            Paint paint = this.M;
-            paint.setShader(shader);
-            canvas.drawRect(rectF, paint);
-            canvas.restore();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        this.N.a.invalidate();
-    }
+public final class bvc {
+    public int a;
+    public int b;
+    public long c;
+    public float d;
 }

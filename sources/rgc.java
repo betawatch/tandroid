@@ -1,20 +1,35 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.view.View;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class rgc extends c4 {
-    public static final Parcelable.Creator<rgc> CREATOR = new yse((byte) 29);
-    public String a;
-    public String b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rgc implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ UndoView b;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.l(parcel, 2, this.a);
-        v4f.l(parcel, 3, this.b);
-        v4f.s(parcel, r);
+    public /* synthetic */ rgc(UndoView undoView, byte b) {
+        this.a = b;
+        this.b = undoView;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        UndoView undoView = this.b;
+        switch (b) {
+            case 0:
+                int i = UndoView.j0;
+                if (undoView.a()) {
+                    undoView.d(1, false);
+                    break;
+                }
+                break;
+            default:
+                int i2 = UndoView.j0;
+                undoView.d(1, false);
+                break;
+        }
     }
 }

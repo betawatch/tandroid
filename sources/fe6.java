@@ -1,154 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.SurfaceTexture;
-import android.os.SystemClock;
-import android.view.Surface;
-import android.view.TextureView;
-import android.view.View;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class fe6 extends TextureView implements ax9, TextureView.SurfaceTextureListener {
-    public final do4 a;
-    public volatile Surface b;
-    public volatile boolean c;
-    public int d;
-    public int e;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fe6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ie6 b;
 
-    public fe6(Context context, do4 do4Var) {
-        super(context);
-        this.a = do4Var;
-        setOpaque(false);
-        setSurfaceTextureListener(this);
+    public /* synthetic */ fe6(ie6 ie6Var, byte b) {
+        this.a = b;
+        this.b = ie6Var;
     }
 
-    @Override // ax9
-    public final void a(int i, int i2) {
-        pl.e3(new ot((Object) this, i, i2, (byte) 9));
-    }
-
-    @Override // ax9
-    public final boolean b() {
-        return this.c;
-    }
-
-    public final void c() {
-        this.c = isAttachedToWindow() && getWindowVisibility() == 0 && isShown();
-    }
-
-    @Override // ax9
-    public Surface getSurface() {
-        return this.b;
-    }
-
-    public int getVideoHeight() {
-        return this.e;
-    }
-
-    public int getVideoWidth() {
-        return this.d;
-    }
-
-    @Override // android.view.TextureView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        c();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        c();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int defaultSize = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i);
-        int defaultSize2 = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i2);
-        int i4 = this.d;
-        if (i4 <= 0 || (i3 = this.e) <= 0 || defaultSize <= 0 || defaultSize2 <= 0) {
-            setMeasuredDimension(defaultSize, defaultSize2);
-        } else {
-            float f = i4 / i3;
-            setMeasuredDimension(Math.min(defaultSize, Math.round(defaultSize2 * f)), Math.min(defaultSize2, Math.round(defaultSize / f)));
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        this.b = new Surface(surfaceTexture);
-        uv9.I(this, null);
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        Surface surface = this.b;
-        this.b = null;
-        uv9.I(this, new de6(surface, surfaceTexture, (byte) 2));
-        return false;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        int i;
-        zd6 zd6Var = (zd6) this.a.b;
-        if (!zd6Var.y) {
-            zd6Var.onFirstFrameRendered();
-        }
-        fe6 fe6Var = zd6Var.e;
-        if (fe6Var != null && fe6Var.isAvailable() && hc6.e(512)) {
-            int videoWidth = zd6Var.e.getVideoWidth();
-            int videoHeight = zd6Var.e.getVideoHeight();
-            if (videoWidth <= 0 || videoHeight <= 0) {
-                return;
-            }
-            if (zd6Var.e.getMeasuredWidth() < zd6Var.getMeasuredWidth() || zd6Var.e.getMeasuredHeight() < zd6Var.getMeasuredHeight()) {
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                if (elapsedRealtime - zd6Var.n >= 100) {
-                    zd6Var.n = elapsedRealtime;
-                    int i2 = 48;
-                    if (videoWidth >= videoHeight) {
-                        i = Math.max(1, Math.round((videoHeight * 48) / videoWidth));
-                    } else {
-                        i2 = Math.max(1, Math.round((videoWidth * 48) / videoHeight));
-                        i = 48;
-                    }
-                    Bitmap bitmap = zd6Var.h;
-                    if (bitmap == null || bitmap.getWidth() != i2 || zd6Var.h.getHeight() != i) {
-                        zd6Var.h = Bitmap.createBitmap(i2, i, Bitmap.Config.ARGB_8888);
-                    }
-                    try {
-                        zd6Var.e.getBitmap(zd6Var.h);
-                        Utilities.stackBlurBitmap(zd6Var.h, 3);
-                        z81 z81Var = zd6Var.f;
-                        z81Var.c = zd6Var.h;
-                        z81Var.invalidate();
-                    } catch (Exception e) {
-                        ve4.g(e, true);
-                    }
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        ie6 ie6Var = this.b;
+        switch (b) {
+            case 0:
+                if (tLObject instanceof TLRPC.Updates) {
+                    kh7.s1(ie6Var.e).Z3((TLRPC.Updates) tLObject, false);
+                    break;
                 }
-            }
+                break;
+            case 1:
+                pl.e3(new yw5(this.b, tLObject, tL_error, false, (byte) 15));
+                break;
+            case 2:
+                int i = ie6Var.e;
+                if (!(tLObject instanceof TLRPC.Updates)) {
+                    if (tL_error != null && "GROUPCALL_ALREADY_DISCARDED".equalsIgnoreCase(tL_error.text)) {
+                        pl.e3(new ge6(ie6Var, (byte) 7));
+                        break;
+                    }
+                } else {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    kh7.s1(i).k4(updates.users, false);
+                    kh7.s1(i).d4(updates.chats, false);
+                    kh7.s1(i).Z3(updates, false);
+                    break;
+                }
+                break;
+            default:
+                if (tLObject instanceof TLRPC.Updates) {
+                    kh7.s1(ie6Var.e).Z3((TLRPC.Updates) tLObject, false);
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // android.view.TextureView, android.view.View
-    public final void onVisibilityChanged(View view, int i) {
-        super.onVisibilityChanged(view, i);
-        c();
-    }
-
-    @Override // android.view.View
-    public final void onWindowVisibilityChanged(int i) {
-        super.onWindowVisibilityChanged(i);
-        this.c = isAttachedToWindow() && i == 0 && isShown();
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

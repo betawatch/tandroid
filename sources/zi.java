@@ -4,18 +4,18 @@ import android.content.Context;
 import android.graphics.Point;
 import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class zi extends LinearLayout {
     public final /* synthetic */ byte a;
     public boolean b;
-    public final /* synthetic */ fv7 c;
+    public final /* synthetic */ pw7 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zi(Context context, fv7 fv7Var, byte b) {
+    public /* synthetic */ zi(Context context, pw7 pw7Var, byte b) {
         super(context);
         this.a = b;
-        this.c = fv7Var;
+        this.c = pw7Var;
         this.b = false;
     }
 
@@ -23,10 +23,10 @@ public final class zi extends LinearLayout {
     public final void onMeasure(int i, int i2) {
         int i3;
         byte b = this.a;
-        fv7 fv7Var = this.c;
+        pw7 pw7Var = this.c;
         switch (b) {
             case 0:
-                yi yiVar = (yi) fv7Var;
+                yi yiVar = (yi) pw7Var;
                 this.b = true;
                 Point point = pl.q;
                 i3 = point.x > point.y ? 3 : 5;
@@ -36,7 +36,7 @@ public final class zi extends LinearLayout {
                 super.onMeasure(i, i2);
                 break;
             default:
-                ej ejVar = (ej) fv7Var;
+                ej ejVar = (ej) pw7Var;
                 this.b = true;
                 Point point2 = pl.q;
                 i3 = point2.x > point2.y ? 3 : 5;

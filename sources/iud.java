@@ -1,26 +1,11 @@
 // default package
 
-import java.util.AbstractMap;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class iud extends gtd {
-    public final /* synthetic */ oud r;
+public abstract class iud {
+    public static final /* synthetic */ int a = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iud(oud oudVar) {
-        super((byte) 4);
-        this.r = oudVar;
-    }
-
-    @Override // java.util.List
-    public final /* bridge */ /* synthetic */ Object get(int i) {
-        wud wudVar = this.r.s;
-        return new AbstractMap.SimpleImmutableEntry(wudVar.c.x.get(i), wudVar.d.get(i));
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r.s.d.size();
+    static {
+        iud.class.getClassLoader();
     }
 }

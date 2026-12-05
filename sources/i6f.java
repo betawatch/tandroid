@@ -1,11 +1,23 @@
 // default package
 
-import java.io.Serializable;
+import android.graphics.Rect;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
 public abstract class i6f {
-    public static ilb a(ilb ilbVar) {
-        return !(ilbVar instanceof klb) ? ilbVar instanceof jlb ? ilbVar : ilbVar instanceof Serializable ? new jlb(ilbVar) : new klb(ilbVar) : ilbVar;
+    public static StaticLayout a;
+
+    public static rl9 a(int i, int i2, int i3, int i4) {
+        Rect rect = new Rect(i, i2, i3, i4);
+        StaticLayout staticLayout = a;
+        if (staticLayout == null) {
+            StaticLayout staticLayout2 = new StaticLayout(" ", new TextPaint(), 1, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            a = staticLayout2;
+            staticLayout = staticLayout2;
+        }
+        return new rl9(staticLayout, rect);
     }
 }

@@ -1,140 +1,57 @@
 // default package
 
-import android.content.Intent;
-import android.graphics.Bitmap;
+import android.location.Location;
 import android.os.Parcel;
-import android.os.ResultReceiver;
-import com.android.billingclient.api.ProxyBillingActivityV2;
+import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.TaskCompletionSource;
-import java.io.IOException;
-import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gxd implements r9, cf9, sje, hgd {
-    public Object a;
+public final class gxd extends acd {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ TaskCompletionSource c;
 
-    public /* synthetic */ gxd(Object obj) {
-        this.a = obj;
-    }
-
-    public final void a() {
-        ArrayDeque arrayDeque = (ArrayDeque) this.a;
-        if (arrayDeque.isEmpty()) {
-            return;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gxd(TaskCompletionSource taskCompletionSource, byte b) {
+        super("com.google.android.gms.location.internal.ILocationStatusCallback", (byte) 8);
+        this.b = b;
+        switch (b) {
+            case 1:
+                this.c = taskCompletionSource;
+                super("com.google.android.gms.location.internal.ISettingsCallbacks", (byte) 8);
+                break;
+            default:
+                this.c = taskCompletionSource;
+                break;
         }
-        throw new IOException("data item not completed, stackSize: " + arrayDeque.size() + " scope: " + c());
     }
 
-    @Override // cf9
-    public final void accept(Object obj, Object obj2) {
-        o74 o74Var = (o74) this.a;
-        zxe zxeVar = new zxe((TaskCompletionSource) obj2, (byte) 0);
-        x9e x9eVar = (x9e) ((hbf) obj).k();
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
-        int i = hsd.a;
-        obtain.writeStrongBinder(zxeVar);
-        obtain.writeInt(1);
-        o74Var.writeToParcel(obtain, 0);
-        x9eVar.a(obtain, 2);
-    }
-
-    public final void b(long j) {
-        long c = c();
-        if (c != j) {
-            if (c != -1) {
-                if (c != -2) {
-                    return;
-                } else {
-                    c = -2;
+    @Override // acd
+    public final boolean e(Parcel parcel, int i) {
+        byte b = this.b;
+        TaskCompletionSource taskCompletionSource = this.c;
+        switch (b) {
+            case 0:
+                if (i == 1) {
+                    Status status = (Status) qtd.a(parcel, Status.CREATOR);
+                    Location location = (Location) qtd.a(parcel, Location.CREATOR);
+                    qtd.b(parcel);
+                    i8f.a(status, location, taskCompletionSource);
+                    break;
                 }
-            }
-            StringBuilder o = op8.o(j, "expected non-string scope or scope ", " but found ");
-            o.append(c);
-            throw new IOException(o.toString());
+                break;
+            default:
+                if (i == 1) {
+                    bi6 bi6Var = (bi6) qtd.a(parcel, bi6.CREATOR);
+                    qtd.b(parcel);
+                    Status status2 = bi6Var.a;
+                    ai6 ai6Var = new ai6();
+                    ai6Var.a = bi6Var;
+                    i8f.a(status2, ai6Var, taskCompletionSource);
+                    break;
+                }
+                break;
         }
-    }
-
-    public final long c() {
-        ArrayDeque arrayDeque = (ArrayDeque) this.a;
-        if (arrayDeque.isEmpty()) {
-            return 0L;
-        }
-        return ((Long) arrayDeque.peek()).longValue();
-    }
-
-    public final void d(int i, Object obj, asf asfVar) {
-        opf opfVar = (opf) this.a;
-        opfVar.i(i, 3);
-        asfVar.g((qof) obj, opfVar.a);
-        opfVar.i(i, 4);
-    }
-
-    public final void e(int i, Object obj, ime imeVar) {
-        k7e k7eVar = (k7e) this.a;
-        k7eVar.m(i, 3);
-        imeVar.f((a3e) obj, k7eVar.a);
-        k7eVar.m(i, 4);
-    }
-
-    public final void f(int i, Object obj, asf asfVar) {
-        qof qofVar = (qof) obj;
-        opf opfVar = (opf) this.a;
-        opfVar.j((i << 3) | 2);
-        opfVar.j(qofVar.a(asfVar));
-        asfVar.g(qofVar, opfVar.a);
-    }
-
-    @Override // hgd
-    public final void g(Bitmap bitmap) {
-        ((rrf) this.a).e(3, bitmap);
-    }
-
-    @Override // r9
-    public final void h(Object obj) {
-        ProxyBillingActivityV2 proxyBillingActivityV2 = (ProxyBillingActivityV2) this.a;
-        q9 q9Var = (q9) obj;
-        Intent intent = q9Var.b;
-        int i = gsd.e("ProxyBillingActivityV2", intent).a;
-        ResultReceiver resultReceiver = proxyBillingActivityV2.O;
-        if (resultReceiver != null) {
-            resultReceiver.send(i, intent == null ? null : intent.getExtras());
-        }
-        int i2 = q9Var.a;
-        if (i2 != -1 || i != 0) {
-            gsd.h("ProxyBillingActivityV2", "External offer dialog finished with resultCode: " + i2 + " and billing's responseCode: " + i);
-        }
-        proxyBillingActivityV2.finish();
-    }
-
-    public final void i(int i, Object obj, ime imeVar) {
-        a3e a3eVar = (a3e) obj;
-        k7e k7eVar = (k7e) this.a;
-        k7eVar.o((i << 3) | 2);
-        k7eVar.o(a3eVar.b(imeVar));
-        imeVar.f(a3eVar, k7eVar.a);
-    }
-
-    @Override // sje
-    public final cme zzb(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            sje sjeVar = ((sje[]) this.a)[i];
-            if (sjeVar.zzc(cls)) {
-                return sjeVar.zzb(cls);
-            }
-        }
-        rkc.e("No factory is available for message type: ".concat(cls.getName()));
-        return null;
-    }
-
-    @Override // sje
-    public final boolean zzc(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            if (((sje[]) this.a)[i].zzc(cls)) {
-                return true;
-            }
-        }
-        return false;
+        return true;
     }
 }

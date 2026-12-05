@@ -1,161 +1,148 @@
 // default package
 
-import android.view.ViewGroup;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class u7 extends pn4 {
-    public final /* synthetic */ byte e;
-    public final /* synthetic */ ViewGroup f;
+public final class u7 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ u7(ViewGroup viewGroup, byte b) {
-        super(false);
-        this.e = b;
-        this.f = viewGroup;
+    public /* synthetic */ u7(Object obj, float f, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = f;
     }
 
-    @Override // d4a
-    public final CharSequence d() {
-        byte b = this.e;
-        ViewGroup viewGroup = this.f;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        byte b2 = 2;
+        byte b3 = 0;
+        float f = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                return rua.a(((v7) viewGroup).getSpeed()) + "x  " + qf6.M0(2131754754, null);
+                x7 x7Var = (x7) obj;
+                x7Var.U = null;
+                x7Var.a = f;
+                x7Var.invalidate();
+                break;
             case 1:
-            default:
-                return super.d();
+                bi0 bi0Var = (bi0) obj;
+                bi0Var.g = f;
+                bi0Var.invalidateSelf();
+                break;
             case 2:
-                e4a e4aVar = ((f4a) viewGroup).y;
-                if (e4aVar != null) {
-                    return e4aVar.getContentDescription();
+                ez0 ez0Var = (ez0) obj;
+                ez0Var.i = f;
+                ez0Var.b.invalidate();
+                break;
+            case 3:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                chatActivityEnterView.c7 = null;
+                chatActivityEnterView.d7 = false;
+                if (!chatActivityEnterView.N2) {
+                    vy1 vy1Var = chatActivityEnterView.F0;
+                    if (vy1Var != null) {
+                        vy1Var.setText("");
+                        chatActivityEnterView.F0.setAlpha(1.0f);
+                    }
+                    dp3 dp3Var = chatActivityEnterView.j1;
+                    if (dp3Var != null) {
+                        dp3Var.o();
+                    }
+                    chatActivityEnterView.R0.invalidate();
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                    ofFloat.addUpdateListener(new rn1(this, f, b2));
+                    ofFloat.setDuration(200L);
+                    ofFloat.setInterpolator(j63.g);
+                    ofFloat.start();
+                    break;
                 }
-                return null;
-        }
-    }
-
-    @Override // pn4
-    public final float h() {
-        switch (this.e) {
-            case 0:
-                return 0.2f;
-            case 1:
-            default:
-                return super.h();
-            case 2:
-                int i0 = ((f4a) this.f).y.i0();
-                if (i0 > 0) {
-                    return 1.0f / i0;
+                break;
+            case 4:
+                up8 up8Var = (up8) obj;
+                up8Var.I.e();
+                up8Var.b = f;
+                if (f <= 0.0f) {
+                    up8Var.H = -1;
                 }
-                return 0.05f;
-        }
-    }
-
-    @Override // pn4
-    public final float i() {
-        switch (this.e) {
-            case 0:
-                return 3.0f;
-            default:
-                return super.i();
-        }
-    }
-
-    @Override // pn4
-    public final float j() {
-        switch (this.e) {
-            case 0:
-                return 0.2f;
-            default:
-                return super.j();
-        }
-    }
-
-    @Override // pn4
-    public final float k() {
-        float f;
-        int i;
-        int i2;
-        byte b = this.e;
-        ViewGroup viewGroup = this.f;
-        switch (b) {
-            case 0:
-                return ((v7) viewGroup).getSpeed();
-            case 1:
-                md2 md2Var = (md2) viewGroup;
-                bd2 bd2Var = md2Var.G4;
-                if (md2Var.T5.J3()) {
-                    f = bd2Var.b;
-                    i = bd2Var.f;
-                    i2 = c4a.E;
+                up8Var.c(true);
+                up8Var.f = false;
+                if (up8Var.Q != null && Math.abs(f - 1.0f) < 0.01f) {
+                    up8Var.Q.run();
+                    break;
+                }
+                break;
+            case 5:
+                j29 j29Var = (j29) obj;
+                czc czcVar = j29Var.r;
+                czcVar.getClass();
+                czcVar.setLayerType(0, null);
+                if (f != 0.0f) {
+                    if (!j29Var.S) {
+                        ValueAnimator valueAnimator = j29Var.Q;
+                        if (valueAnimator != null) {
+                            valueAnimator.cancel();
+                        }
+                        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(j29Var.R, 1.0f);
+                        j29Var.Q = ofFloat2;
+                        ofFloat2.setDuration(320L);
+                        j29Var.Q.setInterpolator(j63.g);
+                        j29Var.Q.addUpdateListener(new e29(j29Var, b3));
+                        j29Var.Q.start();
+                        break;
+                    }
                 } else {
-                    if (!u87.R4(md2Var.T5.k)) {
-                        if (md2Var.T5.h4()) {
-                            return md2Var.T5.b0;
-                        }
-                        return 0.0f;
-                    }
-                    if (md2Var.F4) {
-                        i4a i4aVar = md2Var.H4;
-                        return i4aVar.a / i4aVar.g;
-                    }
-                    f = bd2Var.b;
-                    i = bd2Var.f;
-                    i2 = c4a.E;
+                    j29Var.b();
+                    break;
                 }
-                return f / (i - i2);
-            default:
-                return ((f4a) viewGroup).getProgress();
-        }
-    }
-
-    @Override // pn4
-    public final void l(float f) {
-        byte b = this.e;
-        ViewGroup viewGroup = this.f;
-        switch (b) {
-            case 0:
-                ((v7) viewGroup).e(true, f);
                 break;
-            case 1:
-                md2 md2Var = (md2) viewGroup;
-                i4a i4aVar = md2Var.H4;
-                bd2 bd2Var = md2Var.G4;
-                if (md2Var.T5.J3()) {
-                    bd2Var.g(f);
-                } else if (u87.R4(md2Var.T5.k)) {
-                    if (md2Var.F4) {
-                        i4aVar.f(false, f);
-                    } else {
-                        bd2Var.g(f);
-                    }
-                } else if (md2Var.T5.h4()) {
-                    if (md2Var.F4) {
-                        if (i4aVar != null) {
-                            i4aVar.f(false, f);
-                        }
-                    } else if (bd2Var != null) {
-                        bd2Var.g(f);
-                    }
-                    md2Var.T5.b0 = f;
+            case 6:
+                w99 w99Var = (w99) obj;
+                w99Var.G = f;
+                w99Var.invalidate();
+                break;
+            case 7:
+                ColorMatrix colorMatrix = new ColorMatrix();
+                gua guaVar = (gua) obj;
+                guaVar.w = f;
+                colorMatrix.setSaturation(f);
+                if (lvb.I.o()) {
+                    pl.h(colorMatrix, (1.0f - guaVar.w) * (-0.3f));
                 }
-                md2Var.g(f);
-                md2Var.invalidate();
+                guaVar.d.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
                 break;
             default:
-                f4a f4aVar = (f4a) viewGroup;
-                f4aVar.x = true;
-                f4aVar.setProgress(f);
-                f4aVar.f(true, f);
-                f4aVar.x = false;
+                pyc pycVar = (pyc) obj;
+                if (pycVar.s0 == animator) {
+                    pycVar.s0 = null;
+                    pycVar.S0(f);
+                    pycVar.x0.l(false);
+                    break;
+                }
                 break;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u7(f4a f4aVar, boolean z) {
-        super(z);
-        this.e = (byte) 2;
-        this.f = f4aVar;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 4:
+                up8 up8Var = (up8) this.c;
+                up8Var.f = true;
+                up8Var.c = this.b;
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
     }
 }

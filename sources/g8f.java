@@ -1,29 +1,19 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class g8f implements x8f {
-    public final ArrayList a;
+public final class g8f implements gx7 {
+    public static final g8f a = new g8f();
 
-    public g8f(Context context, o7f o7fVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        o7fVar.getClass();
-        arrayList.add(new baf(context, o7fVar));
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)));
     }
 
-    @Override // x8f
-    public final void a(ey eyVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((x8f) obj).a(eyVar);
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

@@ -1,40 +1,13 @@
 // default package
 
-import java.io.Closeable;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class zy9 implements d76, Closeable {
-    public final String a;
-    public final yy9 b;
-    public boolean c;
+public abstract class zy9 {
+    public static final lv4 a;
 
-    public zy9(String str, yy9 yy9Var) {
-        this.a = str;
-        this.b = yy9Var;
-    }
-
-    public final void a(bp bpVar, y66 y66Var) {
-        bpVar.getClass();
-        y66Var.getClass();
-        if (this.c) {
-            knb.g("Already attached to lifecycleOwner");
-            return;
-        }
-        this.c = true;
-        y66Var.a(this);
-        bpVar.f(this.a, this.b.e);
-    }
-
-    @Override // d76
-    public final void b(g76 g76Var, w66 w66Var) {
-        if (w66Var == w66.ON_DESTROY) {
-            this.c = false;
-            g76Var.m().b(this);
-        }
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
+    static {
+        yy9 yy9Var = yy9.a;
+        gfc.a(3, yy9Var);
+        a = yy9Var;
     }
 }

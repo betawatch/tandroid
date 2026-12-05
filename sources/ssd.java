@@ -1,11 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public abstract class ssd {
-    public static final /* synthetic */ int a = 0;
+    public static final jsd a = new jsd();
+    public static final jsd b;
 
     static {
-        ssd.class.getClassLoader();
+        jsd jsdVar = null;
+        try {
+            jsdVar = (jsd) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        b = jsdVar;
     }
 }

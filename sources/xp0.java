@@ -14,7 +14,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
 public abstract class xp0 extends FrameLayout {
     public final Paint a;
@@ -24,27 +24,27 @@ public abstract class xp0 extends FrameLayout {
     public xp e;
     public final vp0[] f;
     public vp0 h;
-    public qic n;
+    public fkc n;
     public Runnable r;
 
-    public xp0(Context context, stb stbVar) {
+    public xp0(Context context, hvb hvbVar) {
         super(context);
         Paint paint = new Paint(1);
         this.a = paint;
         Paint paint2 = new Paint(1);
         this.b = paint2;
-        k63 k63Var = k63.h;
-        this.c = new um(this, 0L, 320L, k63Var);
-        this.d = new tl(this, 320L, k63Var, 0);
+        j63 j63Var = j63.h;
+        this.c = new um(this, 0L, 320L, j63Var);
+        this.d = new tl(this, 320L, j63Var, 0);
         xp xpVar = new xp((byte) 2, false);
         xpVar.c = new wp0();
         xpVar.d = new wp0();
         this.e = xpVar;
         this.f = new vp0[]{new vp0(this), new vp0(this)};
         setWillNotDraw(false);
-        paint2.setColor(wtb.p1(0.1f, -16777216));
+        paint2.setColor(lvb.p1(0.1f, -16777216));
         xp xpVar2 = this.e;
-        int v0 = wtb.v0(wtb.d6, stbVar);
+        int v0 = lvb.v0(lvb.d6, hvbVar);
         xpVar2.b = v0;
         paint.setColor(v0);
     }
@@ -80,10 +80,10 @@ public abstract class xp0 extends FrameLayout {
 
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        hf1 hf1Var;
+        gf1 gf1Var;
         float f;
         float e;
-        tj2 tj2Var;
+        sj2 sj2Var;
         float f2;
         float e2;
         float e3;
@@ -116,10 +116,10 @@ public abstract class xp0 extends FrameLayout {
             xp xpVar = xp0Var2.e;
             wp0 wp0Var = (wp0) (i4 == 0 ? xpVar.c : xpVar.d);
             um umVar = vp0Var.b;
-            hf1 hf1Var2 = vp0Var.p;
+            gf1 gf1Var2 = vp0Var.p;
             Paint paint2 = vp0Var.k;
             fg0 fg0Var2 = vp0Var.n;
-            tj2 tj2Var2 = vp0Var.o;
+            sj2 sj2Var2 = vp0Var.o;
             tl tlVar = vp0Var.g;
             un unVar = vp0Var.l;
             vp0[] vp0VarArr2 = vp0VarArr;
@@ -132,7 +132,7 @@ public abstract class xp0 extends FrameLayout {
             int i6 = i4;
             if (z) {
                 xp xpVar2 = xp0Var2.e;
-                hf1Var = hf1Var2;
+                gf1Var = gf1Var2;
                 if (((wp0) xpVar2.d).a && ((wp0) xpVar2.c).a) {
                     f = (!"left".equalsIgnoreCase(str) ? !(!"right".equalsIgnoreCase(str) || i6 == 0) : i6 == 0) ? 0 : 1;
                 } else {
@@ -141,13 +141,13 @@ public abstract class xp0 extends FrameLayout {
                 e = umVar2.e(false, f);
             } else {
                 e = umVar2.c;
-                hf1Var = hf1Var2;
+                gf1Var = gf1Var2;
             }
             boolean z2 = wp0Var.a;
             um umVar3 = vp0Var.d;
             if (z2) {
                 xp xpVar3 = xp0Var2.e;
-                tj2Var = tj2Var2;
+                sj2Var = sj2Var2;
                 if (((wp0) xpVar3.d).a && ((wp0) xpVar3.c).a) {
                     f2 = (!"top".equalsIgnoreCase(str) ? !(!"bottom".equalsIgnoreCase(str) || i6 == 0) : i6 == 0) ? 0 : 1;
                 } else {
@@ -156,7 +156,7 @@ public abstract class xp0 extends FrameLayout {
                 e2 = umVar3.e(false, f2);
             } else {
                 e2 = umVar3.c;
-                tj2Var = tj2Var2;
+                sj2Var = sj2Var2;
             }
             boolean z3 = wp0Var.a;
             um umVar4 = vp0Var.e;
@@ -178,7 +178,7 @@ public abstract class xp0 extends FrameLayout {
             canvas.save();
             float T13 = pl.T1(0.7f, 1.0f, d) * vp0Var.j.a(0.02f);
             canvas.scale(T13, T13, T12, W1);
-            paint2.setColor(wtb.p1(d, vp0Var.f.a(wp0Var.g, false)));
+            paint2.setColor(lvb.p1(d, vp0Var.f.a(wp0Var.g, false)));
             canvas.drawRoundRect(rectF, pl.M(9.0f), pl.M(9.0f), paint2);
             if (d2 < 1.0f) {
                 canvas.save();
@@ -187,12 +187,12 @@ public abstract class xp0 extends FrameLayout {
                 canvas.scale(T14, T14, T12, W1);
                 canvas.translate(0.0f, pl.M(-10.0f) * d2);
                 float f9 = f8 * d;
-                int p1 = wtb.p1(f9, tlVar.a(wp0Var.h, false));
+                int p1 = lvb.p1(f9, tlVar.a(wp0Var.h, false));
                 if (unVar.a0 != p1) {
                     unVar.a0 = p1;
                     unVar.b0 = new PorterDuffColorFilter(p1, PorterDuff.Mode.SRC_IN);
                 }
-                unVar.u(wtb.p1(f9, tlVar.a(wp0Var.h, false)));
+                unVar.u(lvb.p1(f9, tlVar.a(wp0Var.h, false)));
                 unVar.p(rectF);
                 unVar.draw(canvas);
                 canvas.restore();
@@ -202,30 +202,30 @@ public abstract class xp0 extends FrameLayout {
                 float T15 = pl.T1(0.75f, 1.0f, d2);
                 canvas.scale(T15, T15, T12, W1);
                 canvas.translate(0.0f, (1.0f - d2) * pl.M(10.0f));
-                tj2 tj2Var3 = tj2Var;
-                tj2Var3.b(wtb.p1(d2 * d, tlVar.a(wp0Var.h, false)));
-                tj2Var3.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-                tj2Var3.draw(canvas);
+                sj2 sj2Var3 = sj2Var;
+                sj2Var3.b(lvb.p1(d2 * d, tlVar.a(wp0Var.h, false)));
+                sj2Var3.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+                sj2Var3.draw(canvas);
                 canvas.restore();
                 f3 = 0.0f;
             } else {
                 f3 = 0.0f;
             }
             if (d3 > f3) {
-                int p12 = wtb.p1(d * d3, tlVar.a(wp0Var.h, false));
-                hf1 hf1Var3 = hf1Var;
-                hf1Var3.b(p12, 64);
+                int p12 = lvb.p1(d * d3, tlVar.a(wp0Var.h, false));
+                gf1 gf1Var3 = gf1Var;
+                gf1Var3.b(p12, 64);
                 xp0Var = this;
-                hf1Var3.a(pl.M(8.0f), canvas, rectF, xp0Var);
+                gf1Var3.a(pl.M(8.0f), canvas, rectF, xp0Var);
             } else {
                 xp0Var = this;
             }
-            if (vp0Var.m != wtb.p1(0.15f, wp0Var.h)) {
-                int p13 = wtb.p1(0.15f, wp0Var.h);
+            if (vp0Var.m != lvb.p1(0.15f, wp0Var.h)) {
+                int p13 = lvb.p1(0.15f, wp0Var.h);
                 vp0Var.m = p13;
                 fg0Var = fg0Var2;
                 i = 1;
-                wtb.F1(fg0Var, p13, true);
+                lvb.F1(fg0Var, p13, true);
             } else {
                 fg0Var = fg0Var2;
                 i = 1;
@@ -264,12 +264,12 @@ public abstract class xp0 extends FrameLayout {
 
     @Override // android.widget.FrameLayout, android.view.View
     public void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), op8.E(109.0f, 1, TLObject.FLAG_30));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), xq8.E(109.0f, 1, TLObject.FLAG_30));
     }
 
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        qic qicVar;
+        fkc fkcVar;
         if (motionEvent.getAction() == 0) {
             vp0 a = a(motionEvent.getX(), motionEvent.getY());
             this.h = a;
@@ -282,8 +282,8 @@ public abstract class xp0 extends FrameLayout {
             if (motionEvent.getAction() == 1) {
                 vp0 a2 = a(motionEvent.getX(), motionEvent.getY());
                 vp0 vp0Var = this.h;
-                if (a2 == vp0Var && (qicVar = this.n) != null) {
-                    qicVar.a(Boolean.valueOf(vp0Var == this.f[0]));
+                if (a2 == vp0Var && (fkcVar = this.n) != null) {
+                    fkcVar.a(Boolean.valueOf(vp0Var == this.f[0]));
                 }
             }
             this.h.j.c(false);
@@ -293,8 +293,8 @@ public abstract class xp0 extends FrameLayout {
         return this.h != null;
     }
 
-    public void setOnButtonClickListener(qic qicVar) {
-        this.n = qicVar;
+    public void setOnButtonClickListener(fkc fkcVar) {
+        this.n = fkcVar;
     }
 
     public void setOnResizeListener(Runnable runnable) {

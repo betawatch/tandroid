@@ -1,40 +1,34 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class x98 implements View.OnLongClickListener {
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class x98 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ob8 b;
+    public final /* synthetic */ ia8 b;
 
-    public /* synthetic */ x98(ob8 ob8Var, byte b) {
+    public /* synthetic */ x98(ia8 ia8Var, byte b) {
         this.a = b;
-        this.b = ob8Var;
+        this.b = ia8Var;
     }
 
-    @Override // android.view.View.OnLongClickListener
-    public final boolean onLongClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ob8 ob8Var = this.b;
+        ia8 ia8Var = this.b;
         switch (b) {
             case 0:
-                if (!ob8Var.x0(true)) {
-                    dy5 I = dy5.I(ob8Var.D0.w, ob8Var.v0, view);
-                    I.b(R.drawable.msg_edit, qf6.M0(2131748553, null), new u98(ob8Var, (byte) 6), false);
-                    I.l(R.drawable.menu_delete_paid, qf6.M0(2131748552, null), new u98(ob8Var, (byte) 7), ob8Var.E3 > 0);
-                    I.Y(5);
-                    I.f0 = true;
-                    I.c0();
-                    break;
-                } else {
+                if (ia8Var.H) {
+                    ia8Var.b.invalidate();
                     break;
                 }
+                break;
+            case 1:
+                ia8Var.h();
+                break;
             default:
-                ob8Var.F0.j(ob8Var.x0(false));
+                int i = ia8.r0;
+                ia8Var.h();
                 break;
         }
-        return true;
     }
 }

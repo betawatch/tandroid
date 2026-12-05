@@ -1,23 +1,17 @@
 // default package
 
-import org.webrtc.RendererCommon;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class iqc implements RendererCommon.RendererEvents {
-    public final /* synthetic */ qqc a;
+public final class iqc {
+    public int a;
+    public CharSequence b;
+    public int c;
 
-    public iqc(qqc qqcVar) {
-        this.a = qqcVar;
-    }
-
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        pl.e3(new hqc(this, (byte) 0));
-    }
-
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        pl.e3(new hya((byte) 12));
+    public final int a(TextPaint textPaint) {
+        int ceil = (int) Math.ceil(ok5.h(this.b, textPaint));
+        this.c = ceil;
+        return Math.max(0, ceil);
     }
 }

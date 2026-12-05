@@ -1,45 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public class ue6 extends pnc {
-    public static final lj5 d = new lj5(21);
-    public final dua b = new dua();
-    public boolean c = false;
+import android.net.Uri;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
 
-    @Override // pnc
-    public final void b() {
-        dua duaVar = this.b;
-        int i = duaVar.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            te6 te6Var = (te6) duaVar.b[i2];
-            efd efdVar = te6Var.l;
-            efdVar.b();
-            efdVar.c = true;
-            m41 m41Var = te6Var.n;
-            if (m41Var != null) {
-                te6Var.h(m41Var);
-            }
-            te6 te6Var2 = efdVar.a;
-            if (te6Var2 == null) {
-                knb.g("No listener register");
-                return;
-            }
-            if (te6Var2 != te6Var) {
-                pf6.i("Attempting to unregister the wrong listener");
-                return;
-            }
-            efdVar.a = null;
-            efdVar.d = true;
-            efdVar.b = false;
-            efdVar.c = false;
-            efdVar.e = false;
-        }
-        int i3 = duaVar.c;
-        Object[] objArr = duaVar.b;
-        for (int i4 = 0; i4 < i3; i4++) {
-            objArr[i4] = null;
-        }
-        duaVar.c = 0;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class ue6 {
+    public static final AtomicLong h = new AtomicLong();
+    public final long a;
+    public final m93 b;
+    public final Uri c;
+    public final Map d;
+    public final long e;
+    public final long f;
+    public final long g;
+
+    public ue6(te6 te6Var) {
+        this.a = te6Var.a;
+        this.b = te6Var.b;
+        this.c = te6Var.d;
+        this.d = te6Var.e;
+        this.e = te6Var.c;
+        this.f = te6Var.f;
+        this.g = te6Var.g;
+    }
+
+    public final te6 a() {
+        te6 te6Var = new te6();
+        te6Var.a = this.a;
+        te6Var.b = this.b;
+        te6Var.d = this.c;
+        te6Var.e = this.d;
+        te6Var.c = this.e;
+        te6Var.f = this.f;
+        te6Var.g = this.g;
+        return te6Var;
     }
 }

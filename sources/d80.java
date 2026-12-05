@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class d80 implements xv7 {
+public final class d80 implements gx7 {
     public static final d80 a = new d80();
-    public static final ld4 b = new ld4("eventsDroppedCount", a10.n(a10.m(x19.class, new jy(1))));
-    public static final ld4 c = new ld4("reason", a10.n(a10.m(x19.class, new jy(3))));
+    public static final ud4 b = new ud4("eventsDroppedCount", a10.n(a10.m(e39.class, new jy(1))));
+    public static final ud4 c = new ud4("reason", a10.n(a10.m(e39.class, new jy(3))));
 
     @Override // p54
     public final void a(Object obj, Object obj2) {
-        fi6 fi6Var = (fi6) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.g(b, fi6Var.a);
-        yv7Var.a(c, fi6Var.b);
+        pi6 pi6Var = (pi6) obj;
+        hx7 hx7Var = (hx7) obj2;
+        hx7Var.g(b, pi6Var.a);
+        hx7Var.a(c, pi6Var.b);
     }
 }

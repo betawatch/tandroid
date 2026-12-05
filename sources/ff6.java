@@ -1,38 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ff6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qf6 b;
-    public final /* synthetic */ int c;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadialProgressView;
 
-    public /* synthetic */ ff6(qf6 qf6Var, int i, byte b) {
-        this.a = b;
-        this.b = qf6Var;
-        this.c = i;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class ff6 extends FrameLayout {
+    public final int a;
+
+    public ff6(Context context, int i, int i2) {
+        super(context);
+        this.a = i2;
+        RadialProgressView radialProgressView = new RadialProgressView(context, null);
+        radialProgressView.setSize(i);
+        addView(radialProgressView, j0f.e(-2, -2, 17));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        qf6 qf6Var = this.b;
-        switch (b) {
-            case 0:
-                qf6Var.P = false;
-                qf6Var.j(i);
-                break;
-            case 1:
-                qf6Var.P = false;
-                qf6Var.j(i);
-                break;
-            case 2:
-                qf6Var.Z0(i, null, true, null);
-                break;
-            default:
-                qf6Var.Z0(i, null, true, null);
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
+    }
+
+    public ff6(Context context) {
+        this(context, pl.M(40.0f), pl.M(54.0f));
     }
 }

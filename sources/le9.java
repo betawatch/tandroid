@@ -1,31 +1,12 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public class le9 extends Handler {
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public le9(Looper looper, byte b) {
-        super(looper);
-        switch (b) {
-            case 3:
-                super(looper);
-                Looper.getMainLooper();
-                break;
-            case 4:
-                super(looper);
-                Looper.getMainLooper();
-                break;
-            default:
-                Looper.getMainLooper();
-                break;
-        }
-    }
-
-    public le9(Looper looper, Handler.Callback callback) {
-        super(looper, callback);
-        Looper.getMainLooper();
-    }
+public final class le9 {
+    public final ArrayList a = new ArrayList();
+    public byte b = 20;
+    public long c = 0;
+    public long d = 0;
 }

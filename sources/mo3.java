@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class mo3 {
     public final String a;
@@ -14,13 +14,16 @@ public final class mo3 {
     public volatile String[] d;
     public volatile long e;
     public volatile long f;
-    public int g;
-    public boolean i;
-    public boolean j;
-    public volatile float k;
-    public final ArrayList h = new ArrayList();
-    public final ArrayList l = new ArrayList();
-    public final HashSet m = new HashSet();
+    public long g;
+    public boolean h;
+    public int j;
+    public boolean l;
+    public boolean m;
+    public volatile float n;
+    public final Object i = new Object();
+    public final ArrayList k = new ArrayList();
+    public final ArrayList o = new ArrayList();
+    public final HashSet p = new HashSet();
 
     public mo3(String str, String[] strArr, String[] strArr2, long j) {
         this.a = str;
@@ -35,7 +38,7 @@ public final class mo3 {
             if (sb.length() > 0) {
                 sb.append(',');
             }
-            sb.append(DictationAsr.r0(this, str2));
+            sb.append(DictationAsr.v0(this, str2));
         }
         return sb.toString();
     }
@@ -58,7 +61,7 @@ public final class mo3 {
         String[] strArr2 = this.d;
         ArrayList arrayList = new ArrayList();
         for (String str2 : strArr2 != null ? strArr2 : strArr) {
-            if (DictationAsr.n(str2).equals(str)) {
+            if (DictationAsr.o(str2).equals(str)) {
                 arrayList.add(str2);
             }
         }
@@ -77,10 +80,10 @@ public final class mo3 {
                 }
             }
             if (arrayList2.isEmpty()) {
-                String q0 = DictationAsr.q0(arrayList);
-                if (q0 != null) {
-                    arrayList.remove(q0);
-                    arrayList.add(0, q0);
+                String u0 = DictationAsr.u0(arrayList);
+                if (u0 != null) {
+                    arrayList.remove(u0);
+                    arrayList.add(0, u0);
                 }
             } else {
                 int size2 = arrayList.size();
@@ -97,7 +100,7 @@ public final class mo3 {
             }
         }
         String[] strArr3 = DictationAsr.d[0];
-        if (DictationAsr.n(strArr3[0]).equals(str)) {
+        if (DictationAsr.o(strArr3[0]).equals(str)) {
             Collections.sort(arrayList, new i01(strArr3, (byte) 3));
         }
         return (String[]) arrayList.toArray(new String[0]);

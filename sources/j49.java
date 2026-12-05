@@ -1,19 +1,17 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
 public final class j49 {
-    public final byte a;
-    public final String b;
-    public final ArrayList c;
-    public int d;
+    public final fx3 a;
+    public final h0c b;
+    public final af1 c = new af1(64, new byte[64]);
+    public boolean d;
+    public boolean e;
+    public boolean f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public j49(int i, String str, ArrayList arrayList) {
-        this.a = i;
-        this.b = str;
-        this.c = arrayList;
+    public j49(fx3 fx3Var, h0c h0cVar) {
+        this.a = fx3Var;
+        this.b = h0cVar;
     }
 }

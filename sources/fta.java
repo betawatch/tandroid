@@ -1,46 +1,16 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class fta {
-    public final long a;
-    public final long b;
-    public final int c;
+public final class fta extends ylb {
+    public final /* synthetic */ dg3 c;
 
-    public fta(long j, int i, long j2) {
-        v2f.f(j < j2);
-        this.a = j;
-        this.b = j2;
-        this.c = i;
+    public fta(dg3 dg3Var) {
+        this.c = dg3Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && fta.class == obj.getClass()) {
-            fta ftaVar = (fta) obj;
-            if (this.a == ftaVar.a && this.b == ftaVar.b && this.c == ftaVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
-    }
-
-    public final String toString() {
-        String str = hic.a;
-        Locale locale = Locale.US;
-        StringBuilder o = op8.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
-        o.append(this.b);
-        o.append(", speedDivisor=");
-        o.append(this.c);
-        return o.toString();
+    @Override // tb3
+    public final void release() {
+        this.c.o(this);
     }
 }

@@ -1,110 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class vo7 extends ly0 {
-    public final js1 h1;
-    public final ArrayList i1;
-    public boolean j1;
-    public FrameLayout k1;
-    public Integer l1;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class vo7 {
+    public static final Pattern c = Pattern.compile("[ |\t]*([^/^ ^;^,]+/[^ ^;^,]+)", 2);
+    public static final Pattern d = Pattern.compile("[ |\t]*(charset)[ |\t]*=[ |\t]*['|\"]?([^\"^'^;^,]*)['|\"]?", 2);
+    public static final Pattern e = Pattern.compile("[ |\t]*(boundary)[ |\t]*=[ |\t]*['|\"]?([^\"^'^;^,]*)['|\"]?", 2);
+    public final String a;
+    public final String b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vo7(Context context, stb stbVar, View... viewArr) {
-        super(1, stbVar, context, true);
-        List asList = Arrays.asList(viewArr);
-        ArrayList arrayList = new ArrayList();
-        this.i1 = arrayList;
-        if (asList != null) {
-            arrayList.addAll(asList);
-        }
-        to7 to7Var = new to7(this, context);
-        this.b = to7Var;
-        js1 js1Var = new js1((byte) 3, context, this);
-        this.h1 = js1Var;
-        int i = this.s0;
-        js1Var.setPadding(i, 0, i, pl.n);
-        to7Var.addView(js1Var, sye.e(-1, -1, es7.D1));
-    }
-
-    public final void A0(LinearLayout linearLayout) {
-        FrameLayout frameLayout = this.k1;
-        if (frameLayout == null) {
-            FrameLayout frameLayout2 = new FrameLayout(getContext());
-            this.k1 = frameLayout2;
-            frameLayout2.setClipChildren(false);
-            this.k1.setClipToPadding(false);
-            this.b.addView(this.k1, sye.e(-1, -2, 80));
+    public vo7(String str) {
+        String str2;
+        this.a = str;
+        str2 = "";
+        if (str != null) {
+            Matcher matcher = c.matcher(str);
+            str2 = matcher.find() ? matcher.group(1) : "";
+            Matcher matcher2 = d.matcher(str);
+            this.b = matcher2.find() ? matcher2.group(2) : null;
         } else {
-            frameLayout.removeAllViews();
+            this.b = "UTF-8";
         }
-        this.k1.addView(linearLayout, sye.e(-1, -2, 80));
-        js1 js1Var = this.h1;
-        int i = this.s0;
-        js1Var.setPadding(i, 0, i, 0);
-        ((to7) this.b).requestLayout();
-    }
-
-    @Override // ly0
-    public final boolean C(MotionEvent motionEvent) {
-        return this.h1.getCurrentPosition() == 0;
-    }
-
-    @Override // ly0, android.app.Dialog
-    public final void onBackPressed() {
-        js1 js1Var = this.h1;
-        if (js1Var.getCurrentPosition() <= 0) {
-            super.onBackPressed();
-            return;
-        }
-        for (View view : js1Var.getViewPages()) {
-            if (view != null) {
-                pl.v1(view);
+        if ("multipart/form-data".equalsIgnoreCase(str2)) {
+            Matcher matcher3 = e.matcher(str);
+            if (matcher3.find()) {
+                matcher3.group(2);
             }
         }
-        js1Var.D(js1Var.getCurrentPosition() - 1);
-    }
-
-    @Override // ly0, android.app.Dialog
-    public final void show() {
-        if (!this.j1) {
-            this.j1 = true;
-            this.h1.setAdapter(new eo2(this, (byte) 3));
-        }
-        super.show();
-        Integer num = this.l1;
-        if (num != null) {
-            t0(num.intValue());
-        }
-    }
-
-    public final void y0(uo7 uo7Var) {
-        this.i1.add(uo7Var);
-        if (this.j1) {
-            js1 js1Var = this.h1;
-            js1Var.C(false);
-            js1Var.l(false);
-        }
-    }
-
-    @Override // ly0
-    public final boolean z() {
-        return this.h1.getCurrentPosition() == 0;
-    }
-
-    public final void z0(int i) {
-        this.l1 = Integer.valueOf(i);
-        o0(i);
-        H(i);
-        ((to7) this.b).invalidate();
     }
 }

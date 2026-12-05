@@ -1,478 +1,417 @@
 // default package
 
-import java.io.Closeable;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.nio.channels.FileLock;
-import org.telegram.tgnet.TLObject;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class cn7 implements jv5 {
-    public static final khe j = new khe();
-    public final kz2 a;
-    public final File b;
-    public final lj1 c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final zn7 g;
-    public final pmb h;
-    public final pmb i;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class cn7 extends mz0 {
+    public static cn7 l2;
+    public final an7 O1;
+    public final zm7 P1;
+    public final tb Q1;
+    public final ym7 R1;
+    public final ArrayList S1;
+    public final ArrayList T1;
+    public final HashSet U1;
+    public final ArrayList V1;
+    public final ArrayList W1;
+    public final HashMap X1;
+    public final ArrayList Y1;
+    public final LinkedHashMap Z1;
+    public String a2;
+    public f9a b2;
+    public int c2;
+    public int d2;
+    public float e2;
+    public ji2 f2;
+    public final int g2;
+    public final bn7 h2;
+    public final Boolean i2;
+    public final Boolean j2;
+    public final k97 k2;
 
-    public cn7(kz2 kz2Var, File file) {
-        kz2Var.getClass();
-        this.a = kz2Var;
-        this.b = file;
-        Object obj = fn7.b;
-        this.c = new lj1(new aa3(file, null, (byte) 1), y44.a, -2, w11.a, (byte) 0);
-        this.d = ".lock";
-        this.e = ".version";
-        this.f = "fcntl failed: EAGAIN";
-        this.g = new zn7();
-        this.h = new pmb(new zm7(this, (byte) 1));
-        this.i = new pmb(new zm7(this, (byte) 0));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cn7(e eVar, int i, Boolean bool, Boolean bool2, bn7 bn7Var) {
+        super(eVar, true, false, eVar.getResourceProvider());
+        byte b = 0;
+        this.S1 = new ArrayList();
+        ArrayList arrayList = new ArrayList();
+        this.T1 = arrayList;
+        HashSet hashSet = new HashSet();
+        this.U1 = hashSet;
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList arrayList3 = new ArrayList();
+        this.V1 = arrayList3;
+        this.W1 = new ArrayList();
+        HashMap hashMap = new HashMap();
+        this.X1 = hashMap;
+        ArrayList arrayList4 = new ArrayList();
+        this.Y1 = arrayList4;
+        this.Z1 = new LinkedHashMap();
+        this.c2 = pl.M(120.0f);
+        this.d2 = -1;
+        this.k2 = new k97(this, (byte) 2);
+        this.g2 = i;
+        this.i2 = bool;
+        this.j2 = bool2;
+        this.h2 = bn7Var;
+        this.k1.setTitle(E0());
+        ym7 ym7Var = new ym7(getContext(), this.H0, b);
+        this.R1 = ym7Var;
+        ym7Var.setOnCloseClickListener(new vm7(this, (byte) 0));
+        ym7Var.setText(E0());
+        ym7Var.setCloseImageVisible(false);
+        ym7Var.f.c(false, 0.0f);
+        this.f2 = new ji2(this, (byte) 2);
+        zm7 zm7Var = new zm7(this, getContext(), this.H0, b);
+        this.P1 = zm7Var;
+        int i2 = lvb.h5;
+        jwb.h(i2, this.H0, zm7Var);
+        zm7Var.setOnSearchTextChange(new wm7(this, (byte) 0));
+        zm7Var.b.s(ag6.M0(2131745508, null), false);
+        tb tbVar = new tb((byte) 21, getContext(), this);
+        this.Q1 = tbVar;
+        ViewGroup viewGroup = this.b;
+        int i3 = this.s0;
+        viewGroup.addView(ym7Var, 0, j0f.f(-2.0f, -1, 55, i3, 0, i3, 0));
+        ViewGroup viewGroup2 = this.b;
+        int i4 = this.s0;
+        viewGroup2.addView(zm7Var, j0f.f(-2.0f, -1, 55, i4, 0, i4, 0));
+        ViewGroup viewGroup3 = this.b;
+        int i5 = this.s0;
+        viewGroup3.addView(tbVar, j0f.f(1.0f, -1, 55, i5, 0, i5, 0));
+        bs0 bs0Var = new bs0(getContext(), this.H0, (td9) null);
+        bs0Var.setClickable(true);
+        bs0Var.setOrientation(1);
+        bs0Var.setPadding(pl.M(10.0f), pl.M(10.0f), pl.M(10.0f), pl.M(10.0f));
+        jwb.h(i2, this.H0, bs0Var);
+        an7 an7Var = new an7(this, getContext(), this.H0, (byte) 0);
+        this.O1 = an7Var;
+        an7Var.setOnClickListener(new xm7(this, (byte) 0));
+        bs0Var.addView(an7Var, j0f.r(-1, 48, 87));
+        ViewGroup viewGroup4 = this.b;
+        int i6 = this.s0;
+        viewGroup4.addView(bs0Var, j0f.f(-2.0f, -1, 87, i6, 0, i6, 0));
+        f9a f9aVar = this.b2;
+        td9 td9Var = this.j1;
+        f9aVar.n = arrayList;
+        f9aVar.f = td9Var;
+        int i7 = this.s0;
+        td9Var.setPadding(i7, 0, i7, pl.M(60.0f));
+        this.j1.j(new hq2(this, (byte) 29));
+        this.j1.setOnItemClickListener(new eh((Object) this, i, (byte) 15));
+        yd3 yd3Var = new yd3();
+        yd3Var.n(350L);
+        yd3Var.o(j63.h);
+        yd3Var.C = false;
+        yd3Var.m = false;
+        this.j1.setItemAnimator(yd3Var);
+        this.j1.i(new xr(this, (byte) 7));
+        zm7Var.setText("");
+        zm7Var.d.b(false);
+        zm7Var.b(false, hashSet, new vm7(this, (byte) 1), null);
+        ym7Var.setText(E0());
+        U0(false);
+        arrayList2.addAll(ix2.r(this.a).f0);
+        hashMap.putAll(ix2.r(this.a).h0);
+        arrayList4.addAll(ix2.r(this.a).i0);
+        arrayList3.addAll(sw6.d0(this.a).j1);
+        if (bool != null && bool.booleanValue()) {
+            arrayList3.addAll(sw6.d0(this.a).m1);
+        }
+        W0(false, true);
+        F();
     }
 
-    public static void f(File file) {
-        File parentFile = file.getCanonicalFile().getParentFile();
-        if (parentFile != null) {
-            parentFile.mkdirs();
-            if (!parentFile.isDirectory()) {
-                jg.f(file, "Unable to create parent directories of ");
-                return;
+    @Override // mz0
+    public final sd9 B0(td9 td9Var) {
+        f9a f9aVar = new f9a(this.H0, getContext(), true);
+        this.b2 = f9aVar;
+        f9aVar.s = true;
+        return f9aVar;
+    }
+
+    @Override // ly0
+    public final void E() {
+        super.E();
+        l2 = null;
+        pl.r(this.k2);
+    }
+
+    @Override // mz0
+    public final CharSequence E0() {
+        Boolean bool = this.i2;
+        if (bool == null || !bool.booleanValue()) {
+            return ag6.M0(2131752066, null);
+        }
+        return ag6.M0(this.g2 > 1 ? 2131752093 : 2131752094, null);
+    }
+
+    @Override // mz0
+    public final void H0(Canvas canvas, int i) {
+        float f = pl.m;
+        ym7 ym7Var = this.R1;
+        ym7Var.setTranslationY(Math.max(i, (((ym7Var.getMeasuredHeight() - pl.m) - pl.M(40.0f)) / 2.0f) + f) + pl.M(8.0f));
+        float translationY = ym7Var.getTranslationY() + ym7Var.getMeasuredHeight();
+        zm7 zm7Var = this.P1;
+        zm7Var.setTranslationY(translationY);
+        float translationY2 = zm7Var.getTranslationY() + zm7Var.getMeasuredHeight();
+        this.Q1.setTranslationY(translationY2);
+        this.j1.setTranslationY((r2.getMeasuredHeight() + (zm7Var.getMeasuredHeight() + ym7Var.getMeasuredHeight())) - pl.M(8.0f));
+    }
+
+    public final boolean T0(TLRPC.User user) {
+        if (user == null) {
+            return false;
+        }
+        Boolean bool = this.i2;
+        if (bool != null && bjc.v(user) != bool.booleanValue()) {
+            return false;
+        }
+        Boolean bool2 = this.j2;
+        return bool2 == null || user.premium == bool2.booleanValue();
+    }
+
+    public final void U0(boolean z) {
+        an7 an7Var = this.O1;
+        an7Var.setShowZero(false);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        HashSet hashSet = this.U1;
+        if (hashSet.size() == 0) {
+            spannableStringBuilder.append((CharSequence) "d").setSpan(this.f2, 0, 1, 33);
+            Boolean bool = this.i2;
+            if (bool == null || !bool.booleanValue()) {
+                spannableStringBuilder.append((CharSequence) ag6.M0(2131752066, null));
+            } else {
+                spannableStringBuilder.append((CharSequence) ag6.M0(this.g2 > 1 ? 2131752093 : 2131752094, null));
+            }
+        } else {
+            spannableStringBuilder.append((CharSequence) ag6.M0(2131749442, null));
+        }
+        an7Var.c(hashSet.size(), true);
+        an7Var.i(spannableStringBuilder, z, false);
+        an7Var.setEnabled(true);
+    }
+
+    public final void V0(boolean z, boolean z2) {
+        float f;
+        int i;
+        long j;
+        int i2;
+        float f2;
+        f9a f9aVar;
+        ArrayList arrayList = this.S1;
+        arrayList.clear();
+        ArrayList arrayList2 = this.T1;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        boolean isEmpty = TextUtils.isEmpty(this.a2);
+        float f3 = 56.0f;
+        HashSet hashSet = this.U1;
+        if (isEmpty) {
+            ArrayList arrayList3 = this.V1;
+            if (arrayList3.isEmpty()) {
+                f = 32.0f;
+                i = 0;
+            } else {
+                ArrayList arrayList4 = new ArrayList();
+                int size = arrayList3.size();
+                i = 0;
+                int i3 = 0;
+                while (i3 < size) {
+                    Object obj = arrayList3.get(i3);
+                    i3++;
+                    int i4 = size;
+                    TLRPC.User X1 = kh7.s1(this.a).X1(Long.valueOf(((TLRPC.TL_topPeer) obj).peer.user_id));
+                    if (!X1.self && !X1.bot && !bjc.C(X1.id) && !bjc.z(X1) && T0(X1)) {
+                        i += pl.M(56.0f);
+                        arrayList4.add(e9a.c(X1, hashSet.contains(Long.valueOf(X1.id))));
+                    }
+                    size = i4;
+                }
+                f = 32.0f;
+                if (!arrayList4.isEmpty()) {
+                    i += pl.M(32.0f);
+                    arrayList2.add(e9a.b(ag6.M0(2131749453, null)));
+                    arrayList2.addAll(arrayList4);
+                }
+            }
+            long e = nic.h(this.a).e();
+            Boolean bool = this.i2;
+            if (bool == null || !bool.booleanValue()) {
+                j = e;
+            } else {
+                ArrayList arrayList5 = new ArrayList();
+                ArrayList arrayList6 = kh7.s1(this.a).y;
+                int size2 = arrayList6.size();
+                int i5 = 0;
+                while (i5 < size2) {
+                    Object obj2 = arrayList6.get(i5);
+                    i5++;
+                    TLRPC.Dialog dialog = (TLRPC.Dialog) obj2;
+                    long j2 = e;
+                    if (dialog.id >= 0) {
+                        TLRPC.User X12 = kh7.s1(this.a).X1(Long.valueOf(dialog.id));
+                        if (T0(X12)) {
+                            i += pl.M(56.0f);
+                            arrayList5.add(e9a.c(X12, hashSet.contains(Long.valueOf(X12.id))));
+                        }
+                    }
+                    e = j2;
+                }
+                j = e;
+                if (!arrayList5.isEmpty()) {
+                    i += pl.M(f);
+                    arrayList2.add(e9a.b(ag6.M0(2131745494, null)));
+                    arrayList2.addAll(arrayList5);
+                }
+            }
+            ArrayList arrayList7 = this.Y1;
+            int size3 = arrayList7.size();
+            i2 = i;
+            int i6 = 0;
+            while (i6 < size3) {
+                Object obj3 = arrayList7.get(i6);
+                i6++;
+                String str = (String) obj3;
+                ArrayList arrayList8 = new ArrayList();
+                List<TLRPC.TL_contact> list = (List) this.X1.get(str);
+                if (list != null) {
+                    for (TLRPC.TL_contact tL_contact : list) {
+                        float f4 = f3;
+                        if (tL_contact.user_id == j) {
+                            f2 = f;
+                        } else {
+                            f2 = f;
+                            TLRPC.User X13 = kh7.s1(this.a).X1(Long.valueOf(tL_contact.user_id));
+                            if (T0(X13)) {
+                                i2 += pl.M(f4);
+                                arrayList8.add(e9a.c(X13, hashSet.contains(Long.valueOf(X13.id))));
+                            }
+                        }
+                        f = f2;
+                        f3 = f4;
+                    }
+                    float f5 = f3;
+                    float f6 = f;
+                    if (!arrayList8.isEmpty()) {
+                        int M = pl.M(f6) + i2;
+                        String upperCase = str.toUpperCase();
+                        e9a e9aVar = new e9a(7, false);
+                        e9aVar.f = upperCase;
+                        arrayList2.add(e9aVar);
+                        arrayList2.addAll(arrayList8);
+                        i2 = M;
+                    }
+                    f = f6;
+                    f3 = f5;
+                }
+            }
+        } else {
+            ArrayList arrayList9 = this.W1;
+            int size4 = arrayList9.size();
+            i2 = 0;
+            int i7 = 0;
+            while (i7 < size4) {
+                Object obj4 = arrayList9.get(i7);
+                i7++;
+                TLRPC.User user = (TLRPC.User) obj4;
+                i2 += pl.M(56.0f);
+                arrayList2.add(e9a.c(user, hashSet.contains(Long.valueOf(user.id))));
             }
         }
-        if (file.exists()) {
+        if (arrayList2.isEmpty()) {
+            arrayList2.add(new e9a(5, false));
+            i2 += pl.M(150.0f);
+        }
+        int max = Math.max(0, ((int) (pl.q.y * 0.6f)) - i2);
+        e9a e9aVar2 = new e9a(-1, false);
+        e9aVar2.k = max;
+        arrayList2.add(e9aVar2);
+        if (hashSet != null) {
+            int size5 = hashSet.size();
+            f9a f9aVar2 = this.b2;
+            if (size5 > 0) {
+                xm7 xm7Var = new xm7(this, (byte) 1);
+                q95 q95Var = f9aVar2.w;
+                if (q95Var != null) {
+                    q95Var.a(ag6.M0(2131743226, null), xm7Var);
+                }
+            } else {
+                q95 q95Var2 = f9aVar2.w;
+                if (q95Var2 != null) {
+                    q95Var2.setRightText(null);
+                }
+            }
+        }
+        if (!z2 || (f9aVar = this.b2) == null) {
             return;
         }
-        file.createNewFile();
-    }
-
-    @Override // jv5
-    public final Object a(na3 na3Var) {
-        if (this.i.b == lj5.d) {
-            return j1e.c(this.a, new ym7(this, null, (byte) 1), na3Var);
+        if (z) {
+            f9aVar.E(arrayList, arrayList2);
+        } else {
+            f9aVar.f();
         }
-        return new Integer(nka.b.nativeIncrementAndGetCounterValue(((nka) this.i.getValue()).a));
     }
 
-    @Override // jv5
-    public final Object b(xy2 xy2Var) {
-        if (this.i.b == lj5.d) {
-            return j1e.c(this.a, new ym7(this, null, (byte) 0), xy2Var);
-        }
-        return new Integer(nka.b.nativeGetCounterValue(((nka) this.i.getValue()).a));
+    @Override // ly0
+    public final void W(Configuration configuration) {
+        V0(false, true);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:60:0x0078, code lost:
-    
-        if (r10.d(r0) != r6) goto L26;
-     */
-    /* JADX WARN: Finally extract failed */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x00b4 A[Catch: all -> 0x00d8, TRY_ENTER, TRY_LEAVE, TryCatch #3 {all -> 0x00d8, blocks: (B:16:0x00b4, B:30:0x00d4, B:31:0x00d7), top: B:7:0x0022, outer: #0 }] */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00d4 A[Catch: all -> 0x00d8, TRY_ENTER, TryCatch #3 {all -> 0x00d8, blocks: (B:16:0x00b4, B:30:0x00d4, B:31:0x00d7), top: B:7:0x0022, outer: #0 }] */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x00ae  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x0097  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x0067  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0024  */
-    /* JADX WARN: Type inference failed for: r8v21, types: [xn7] */
-    /* JADX WARN: Type inference failed for: r9v0, types: [java.io.Closeable, java.lang.Object, nu4] */
-    @Override // jv5
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object c(nu4 nu4Var, xy2 xy2Var) {
-        an7 an7Var;
-        Object obj;
-        int i;
-        tz2 tz2Var;
-        zn7 zn7Var;
-        nu4 nu4Var2;
-        Throwable th;
-        Object i2;
-        xn7 xn7Var;
-        nu4 nu4Var3;
-        Closeable closeable;
-        FileLock fileLock;
-        FileLock fileLock2;
-        Object invoke;
-        xn7 xn7Var2;
-        try {
-            try {
-                try {
-                    if (xy2Var instanceof an7) {
-                        an7Var = (an7) xy2Var;
-                        int i3 = an7Var.f;
-                        if ((i3 & TLObject.FLAG_31) != 0) {
-                            an7Var.f = i3 - TLObject.FLAG_31;
-                            obj = an7Var.d;
-                            i = an7Var.f;
-                            tz2Var = tz2.a;
-                            if (i != 0) {
-                                j4f.b(obj);
-                                an7Var.a = this;
-                                an7Var.b = nu4Var;
-                                zn7Var = this.g;
-                                an7Var.c = zn7Var;
-                                an7Var.f = 1;
-                                nu4Var2 = nu4Var;
-                            } else {
-                                if (i != 1) {
-                                    if (i != 2) {
-                                        if (i != 3) {
-                                            knb.g("call to 'resume' before 'invoke' with coroutine");
-                                            return null;
-                                        }
-                                        fileLock = (FileLock) an7Var.c;
-                                        closeable = (Closeable) an7Var.b;
-                                        xn7Var2 = (xn7) an7Var.a;
-                                        try {
-                                            j4f.b(obj);
-                                            if (fileLock != null) {
-                                                fileLock.release();
-                                            }
-                                            try {
-                                                y2e.a(closeable, null);
-                                                ((zn7) xn7Var2).f(null);
-                                                return obj;
-                                            } catch (Throwable th2) {
-                                                th = th2;
-                                                obj = xn7Var2;
-                                                ((zn7) obj).f(null);
-                                                throw th;
-                                            }
-                                        } catch (Throwable th3) {
-                                            th = th3;
-                                            if (fileLock != null) {
-                                            }
-                                            throw th;
-                                        }
-                                    }
-                                    closeable = (Closeable) an7Var.c;
-                                    xn7Var = (xn7) an7Var.b;
-                                    nu4Var3 = (nu4) an7Var.a;
-                                    try {
-                                        j4f.b(obj);
-                                        fileLock2 = (FileLock) obj;
-                                        try {
-                                            an7Var.a = xn7Var;
-                                            an7Var.b = closeable;
-                                            an7Var.c = fileLock2;
-                                            an7Var.f = 3;
-                                            invoke = nu4Var3.invoke(an7Var);
-                                            if (invoke != tz2Var) {
-                                                xn7Var2 = xn7Var;
-                                                fileLock = fileLock2;
-                                                obj = invoke;
-                                                if (fileLock != null) {
-                                                }
-                                                y2e.a(closeable, null);
-                                                ((zn7) xn7Var2).f(null);
-                                                return obj;
-                                            }
-                                            return tz2Var;
-                                        } catch (Throwable th4) {
-                                            fileLock = fileLock2;
-                                            th = th4;
-                                            if (fileLock != null) {
-                                                fileLock.release();
-                                            }
-                                            throw th;
-                                        }
-                                    } catch (Throwable th5) {
-                                        th = th5;
-                                        fileLock = null;
-                                        if (fileLock != null) {
-                                        }
-                                        throw th;
-                                    }
-                                }
-                                ?? r8 = (xn7) an7Var.c;
-                                nu4 nu4Var4 = (nu4) an7Var.b;
-                                cn7 cn7Var = (cn7) an7Var.a;
-                                j4f.b(obj);
-                                zn7Var = r8;
-                                this = cn7Var;
-                                nu4Var2 = nu4Var4;
-                            }
-                            FileOutputStream fileOutputStream = new FileOutputStream((File) this.h.getValue());
-                            khe kheVar = j;
-                            an7Var.a = nu4Var2;
-                            an7Var.b = zn7Var;
-                            an7Var.c = fileOutputStream;
-                            an7Var.f = 2;
-                            i2 = kheVar.i(fileOutputStream, an7Var);
-                            if (i2 != tz2Var) {
-                                zn7 zn7Var2 = zn7Var;
-                                obj = i2;
-                                xn7Var = zn7Var2;
-                                nu4Var3 = nu4Var2;
-                                closeable = fileOutputStream;
-                                fileLock2 = (FileLock) obj;
-                                an7Var.a = xn7Var;
-                                an7Var.b = closeable;
-                                an7Var.c = fileLock2;
-                                an7Var.f = 3;
-                                invoke = nu4Var3.invoke(an7Var);
-                                if (invoke != tz2Var) {
-                                }
-                            }
-                            return tz2Var;
-                        }
-                    }
-                    khe kheVar2 = j;
-                    an7Var.a = nu4Var2;
-                    an7Var.b = zn7Var;
-                    an7Var.c = fileOutputStream;
-                    an7Var.f = 2;
-                    i2 = kheVar2.i(fileOutputStream, an7Var);
-                    if (i2 != tz2Var) {
-                    }
-                    return tz2Var;
-                } catch (Throwable th6) {
-                    th = th6;
-                    fileLock = null;
-                    if (fileLock != null) {
-                    }
-                    throw th;
-                }
-                if (i != 0) {
-                }
-                FileOutputStream fileOutputStream2 = new FileOutputStream((File) this.h.getValue());
-            } catch (Throwable th7) {
-                th = th7;
+    public final void W0(boolean z, boolean z2) {
+        int S;
+        V0(z, z2);
+        int i = -1;
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            td9 td9Var = this.j1;
+            if (i2 >= td9Var.getChildCount()) {
+                break;
             }
-        } catch (Throwable th8) {
-            obj = an7Var;
-            try {
-                throw th8;
-            } catch (Throwable th9) {
-                y2e.a(nu4Var, th8);
-                throw th9;
-            }
-        }
-        an7Var = new an7(this, xy2Var);
-        obj = an7Var.d;
-        i = an7Var.f;
-        tz2Var = tz2.a;
-    }
-
-    @Override // jv5
-    public final gp4 d() {
-        return this.c;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x00d4 A[Catch: all -> 0x00f0, TRY_ENTER, TRY_LEAVE, TryCatch #1 {all -> 0x00f0, blocks: (B:15:0x00d4, B:31:0x00ec, B:32:0x00ef), top: B:7:0x0025 }] */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x00dc  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0103  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00ec A[Catch: all -> 0x00f0, TRY_ENTER, TryCatch #1 {all -> 0x00f0, blocks: (B:15:0x00d4, B:31:0x00ec, B:32:0x00ef), top: B:7:0x0025 }] */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x006b  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x004c  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0027  */
-    /* JADX WARN: Type inference failed for: r18v0, types: [bv4] */
-    /* JADX WARN: Type inference failed for: r1v13 */
-    /* JADX WARN: Type inference failed for: r1v17 */
-    /* JADX WARN: Type inference failed for: r1v18, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r1v2 */
-    /* JADX WARN: Type inference failed for: r1v20 */
-    /* JADX WARN: Type inference failed for: r1v3 */
-    /* JADX WARN: Type inference failed for: r1v4 */
-    /* JADX WARN: Type inference failed for: r1v5 */
-    /* JADX WARN: Type inference failed for: r3v11 */
-    /* JADX WARN: Type inference failed for: r3v12 */
-    /* JADX WARN: Type inference failed for: r3v13 */
-    /* JADX WARN: Type inference failed for: r3v2, types: [bn7, java.lang.Object] */
-    /* JADX WARN: Type inference failed for: r3v3 */
-    /* JADX WARN: Type inference failed for: r3v6 */
-    /* JADX WARN: Type inference failed for: r3v7, types: [zn7] */
-    /* JADX WARN: Type inference failed for: r4v0, types: [int, java.io.Closeable] */
-    @Override // jv5
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object e(bv4 bv4Var, xy2 xy2Var) {
-        ?? r3;
-        ?? r4;
-        ?? r1;
-        zn7 zn7Var;
-        FileLock fileLock;
-        FileLock fileLock2;
-        FileInputStream fileInputStream;
-        boolean z;
-        try {
-            if (xy2Var instanceof bn7) {
-                bn7 bn7Var = (bn7) xy2Var;
-                int i = bn7Var.h;
-                if ((i & TLObject.FLAG_31) != 0) {
-                    bn7Var.h = i - TLObject.FLAG_31;
-                    r3 = bn7Var;
-                    Object obj = r3.e;
-                    r4 = r3.h;
-                    if (r4 == 0) {
-                        if (r4 == 1) {
-                            r1 = r3.d;
-                            zn7Var = r3.a;
-                            try {
-                                j4f.b(obj);
-                                z = r1;
-                                if (z) {
-                                    zn7Var.f(null);
-                                }
-                                return obj;
-                            } catch (Throwable th) {
-                                th = th;
-                                if (r1 != 0) {
-                                }
-                                throw th;
-                            }
-                        }
-                        if (r4 != 2) {
-                            knb.g("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        boolean z2 = r3.d;
-                        fileLock2 = r3.c;
-                        fileInputStream = r3.b;
-                        zn7 zn7Var2 = r3.a;
-                        try {
-                            j4f.b(obj);
-                            r1 = z2;
-                            r3 = zn7Var2;
-                            if (fileLock2 != null) {
-                                fileLock2.release();
-                            }
-                            try {
-                                y2e.a(fileInputStream, null);
-                                if (r1 != 0) {
-                                    r3.f(null);
-                                }
-                                return obj;
-                            } catch (Throwable th2) {
-                                th = th2;
-                                zn7Var = r3;
-                                if (r1 != 0) {
-                                    zn7Var.f(null);
-                                }
-                                throw th;
-                            }
-                        } catch (Throwable th3) {
-                            th = th3;
-                            if (fileLock2 != null) {
-                            }
-                            throw th;
-                        }
-                    }
-                    j4f.b(obj);
-                    zn7 zn7Var3 = this.g;
-                    boolean e = zn7Var3.e();
-                    tz2 tz2Var = tz2.a;
-                    try {
-                        if (e) {
-                            FileInputStream fileInputStream2 = new FileInputStream((File) this.h.getValue());
-                            try {
-                                try {
-                                    fileLock = fileInputStream2.getChannel().tryLock(0L, Long.MAX_VALUE, true);
-                                } catch (Throwable th4) {
-                                    th = th4;
-                                    fileLock2 = null;
-                                    if (fileLock2 != null) {
-                                    }
-                                    throw th;
-                                }
-                            } catch (IOException e2) {
-                                String message = e2.getMessage();
-                                if (message != null) {
-                                    String str = this.f;
-                                    str.getClass();
-                                    if (message.startsWith(str)) {
-                                        fileLock = null;
-                                    }
-                                }
-                                String message2 = e2.getMessage();
-                                if (message2 == null || !message2.startsWith("Resource deadlock would occur")) {
-                                    throw e2;
-                                }
-                                fileLock = null;
-                            }
-                            try {
-                                Boolean valueOf = Boolean.valueOf(fileLock != null);
-                                r3.a = zn7Var3;
-                                r3.b = fileInputStream2;
-                                r3.c = fileLock;
-                                r3.d = e;
-                                r3.h = 2;
-                                obj = bv4Var.invoke(valueOf, r3);
-                                if (obj != tz2Var) {
-                                    fileLock2 = fileLock;
-                                    r3 = zn7Var3;
-                                    r1 = e;
-                                    fileInputStream = fileInputStream2;
-                                    if (fileLock2 != null) {
-                                    }
-                                    y2e.a(fileInputStream, null);
-                                    if (r1 != 0) {
-                                    }
-                                    return obj;
-                                }
-                            } catch (Throwable th5) {
-                                th = th5;
-                                fileLock2 = fileLock;
-                                if (fileLock2 != null) {
-                                    fileLock2.release();
-                                }
-                                throw th;
-                            }
-                        } else {
-                            Boolean bool = Boolean.FALSE;
-                            r3.a = zn7Var3;
-                            r3.d = e;
-                            r3.h = 1;
-                            obj = bv4Var.invoke(bool, r3);
-                            if (obj != tz2Var) {
-                                zn7Var = zn7Var3;
-                                z = e;
-                                if (z) {
-                                }
-                                return obj;
-                            }
-                        }
-                        return tz2Var;
-                    } catch (Throwable th6) {
-                        th = th6;
-                        zn7Var = zn7Var3;
-                        r1 = e;
-                        if (r1 != 0) {
-                        }
-                        throw th;
+            View childAt = td9Var.getChildAt(i2);
+            if ((childAt instanceof w9a) && (S = RecyclerView.S(childAt)) > 0) {
+                if (i == -1) {
+                    i = S;
+                }
+                int i4 = S - 1;
+                if (i4 >= 0) {
+                    ArrayList arrayList = this.T1;
+                    if (i4 < arrayList.size()) {
+                        w9a w9aVar = (w9a) childAt;
+                        w9aVar.c(((e9a) arrayList.get(i4)).j, z);
+                        w9aVar.i(z, 1.0f);
                     }
                 }
+                i3 = S;
             }
-            if (r4 == 0) {
-            }
-        } catch (Throwable th7) {
-            try {
-                throw th7;
-            } catch (Throwable th8) {
-                try {
-                    y2e.a(r4, th7);
-                    throw th8;
-                } catch (Throwable th9) {
-                    th = th9;
-                    r1 = this;
-                    zn7Var = r3;
-                    if (r1 != 0) {
-                    }
-                    throw th;
-                }
-            }
+            i2++;
         }
-        r3 = new bn7(this, xy2Var);
-        Object obj2 = r3.e;
-        r4 = r3.h;
+        if (z) {
+            this.b2.m(0, i);
+            f9a f9aVar = this.b2;
+            f9aVar.m(i3, f9aVar.b() - i3);
+        }
+        U0(z);
+    }
+
+    @Override // ly0, android.app.Dialog, android.content.DialogInterface, yg0
+    public final void dismiss() {
+        pl.v1(this.P1.getEditText());
+        super.dismiss();
     }
 }

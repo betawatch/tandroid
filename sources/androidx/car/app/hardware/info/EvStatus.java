@@ -3,14 +3,14 @@ package androidx.car.app.hardware.info;
 import androidx.car.app.hardware.common.CarValue;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public class EvStatus {
     private final CarValue<Boolean> mEvChargePortConnected;
     private final CarValue<Boolean> mEvChargePortOpen;
 
-    public EvStatus(y64 y64Var) {
-        y64Var.getClass();
+    public EvStatus(x64 x64Var) {
+        x64Var.getClass();
         this.mEvChargePortConnected = null;
         this.mEvChargePortOpen = null;
     }

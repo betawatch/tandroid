@@ -1,319 +1,194 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextUtils;
-import android.view.View;
-import java.util.ArrayList;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class r87 implements um7 {
-    public float E;
-    public u87 F;
-    public int G;
-    public u51 H;
-    public boolean I;
-    public boolean J;
-    public boolean K;
-    public String L;
-    public nqb M;
-    public int N;
-    public boolean O;
-    public int P;
-    public Drawable Q;
-    public nqb R;
-    public int S;
-    public fg0 T;
-    public Paint U;
-    public boolean V;
-    public Paint W;
-    public boolean a;
-    public boolean b;
-    public int c;
-    public StaticLayout e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
-    public int s;
-    public int w;
-    public byte x;
-    public final AtomicReference d = new AtomicReference();
-    public final ArrayList y = new ArrayList();
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public abstract class r87 {
+    public static final char[] a;
 
-    public static String b(String str) {
-        if (str == null) {
-            return null;
-        }
-        String replaceAll = str.toLowerCase().replaceAll("\\W|lang$", "");
-        replaceAll.getClass();
-        switch (replaceAll) {
-            case "actionscript":
-                return "ActionScript";
-            case "aspnet":
-                return "ASP.NET";
-            case "bbcode":
-                return "BBCode";
-            case "csharp":
-            case "cs":
-                return "C#";
-            case "fsharp":
-                return "F#";
-            case "matlab":
-            case "r":
-            case "tl":
-            case "asm":
-            case "css":
-            case "csv":
-            case "ini":
-            case "jsx":
-            case "php":
-            case "qml":
-            case "sql":
-            case "tsx":
-            case "xml":
-            case "yml":
-            case "glsl":
-            case "hlsl":
-            case "html":
-            case "http":
-            case "json":
-            case "less":
-            case "nasm":
-            case "sass":
-            case "scss":
-            case "wasm":
-            case "yaml":
-            case "cobol":
-            case "json5":
-            case "jsonp":
-                return str.toUpperCase();
-            case "python":
-            case "py":
-                return "Python";
-            case "typescript":
-            case "ts":
-                return "TypeScript";
-            case "js":
-            case "javascript":
-                return "JavaScript";
-            case "md":
-            case "markdown":
-                return "Markdown";
-            case "rb":
-            case "ruby":
-                return "Ruby";
-            case "cpp":
-                return "C++";
-            case "tlb":
-            case "tl-b":
-                return "TL-B";
-            case "func":
-                return "FunC";
-            case "objc":
-            case "objectivec":
-                return "Objective-C";
-            case "vbnet":
-                return "VB.NET";
-            case "autohotkey":
-                return "AutoHotKey";
-            case "visual-basic":
-                return "Visual Basic";
-            case "gdscript":
-                return "GDScript";
-            default:
-                return str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase();
-        }
+    static {
+        char[] cArr = new char[80];
+        a = cArr;
+        Arrays.fill(cArr, ' ');
     }
 
-    @Override // um7
-    public final Layout a() {
-        return this.e;
-    }
-
-    public final int c() {
-        return pl.M(this.V ? 28.0f : 15.0f);
-    }
-
-    public final float d(td2 td2Var) {
-        boolean h;
-        if (td2Var.f3) {
-            HashSet hashSet = td2Var.e3;
-            h = true;
-            if (hashSet != null && hashSet.contains(Integer.valueOf(this.c))) {
-                h = false;
+    public static void a(int i, StringBuilder sb) {
+        while (i > 0) {
+            int i2 = 80;
+            if (i <= 80) {
+                i2 = i;
             }
-        } else {
-            h = h();
+            sb.append(a, 0, i2);
+            i -= i2;
         }
-        return pl.T1(h ? 1.0f : 0.0f, h() ? 1.0f : 0.0f, td2Var.L1);
     }
 
-    @Override // um7
-    public final boolean e() {
-        return false;
-    }
-
-    @Override // um7
-    public final View f() {
-        return null;
-    }
-
-    @Override // um7
-    public final String g() {
-        return null;
-    }
-
-    public final boolean h() {
-        HashSet hashSet;
-        u87 u87Var = this.F;
-        return u87Var == null || (hashSet = u87Var.K0) == null || !hashSet.contains(Integer.valueOf(this.c));
-    }
-
-    public final int i() {
-        return pl.M(this.M != null ? 32.0f : 12.0f);
-    }
-
-    public final int j() {
-        StaticLayout staticLayout;
-        return (this.M != null || (staticLayout = this.e) == null || staticLayout.getLineCount() == 0) ? pl.M(8.0f) + (-i()) : Math.round(((this.e.getLineBottom(0) + this.e.getLineTop(0)) / 2.0f) - (pl.M(18.0f) / 2.0f));
-    }
-
-    public final void k(Canvas canvas, float f, int i, int i2, boolean z, float f2) {
-        Canvas canvas2;
-        int i3;
-        float f3;
-        Paint paint = this.W;
-        if (paint == null) {
-            paint = new Paint(1);
-            this.W = paint;
-        }
-        paint.setColor(wtb.p1(f2, i));
-        RectF rectF = pl.P;
-        rectF.set(0.0f, -i(), f, pl.M(12.0f) + this.w);
-        canvas.drawRoundRect(rectF, pl.M(12.0f), pl.M(12.0f), this.W);
-        int M = this.O ? pl.M(28.0f) : 0;
-        nqb nqbVar = this.M;
-        if (nqbVar != null) {
-            nqbVar.p = x07.x(26.0f, (int) f, M);
-            canvas2 = canvas;
-            i3 = i2;
-            f3 = f2;
-            nqbVar.c(pl.M(14.0f), pl.M(17.0f) + (-i()), f3, i3, canvas2);
-        } else {
-            canvas2 = canvas;
-            i3 = i2;
-            f3 = f2;
-        }
-        if (this.O) {
-            if (this.P != i3) {
-                Drawable drawable = this.Q;
-                this.P = i3;
-                drawable.setColorFilter(new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN));
+    public static void b(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            Iterator it = ((List) obj).iterator();
+            while (it.hasNext()) {
+                b(sb, i, str, it.next());
             }
-            this.Q.setAlpha((int) (f3 * 255.0f * (z ? 0.5f : 1.0f)));
-            int M2 = ((int) f) - pl.M(10.0f);
-            int j = j();
-            this.Q.setBounds(M2 - pl.M(18.0f), j, M2, pl.M(18.0f) + j);
-            this.Q.draw(canvas2);
-        }
-    }
-
-    public final int l(td2 td2Var) {
-        boolean z = this.K;
-        int i = this.w;
-        if (!z) {
-            return i;
-        }
-        return pl.W1(d(td2Var), i, this.G);
-    }
-
-    public final boolean m(float f, float f2, float f3) {
-        if (!this.O || f < f3 - pl.M(38.0f) || f > f3 || f2 < (-i())) {
-            return false;
-        }
-        return f2 <= ((float) (pl.M(26.0f) + j()));
-    }
-
-    public final boolean n() {
-        byte b = this.x;
-        return (b & 1) != 0 && (b & 2) == 0;
-    }
-
-    public final void o(int i, String str, boolean z) {
-        boolean z2 = i >= 75 && !z;
-        this.O = z2;
-        if (z2) {
-            this.R = new nqb(qf6.M0(2131751722, null).toUpperCase(), mka.R0 - 3, pl.o());
-            Drawable e = a10.e(a.b, R.drawable.msg_copy);
-            this.Q = e;
-            e.setColorFilter(new PorterDuffColorFilter(this.P, PorterDuff.Mode.SRC_IN));
-            this.T = wtb.a0(this.S, 0, 0, Math.min(5, mka.T0), 0);
-            this.U = new Paint(1);
-        }
-        if (TextUtils.isEmpty(str)) {
-            this.L = null;
-            this.M = null;
             return;
         }
-        this.L = str;
-        String b = b(str);
-        int i2 = mka.R0 - 1;
-        ds8 ds8Var = dm2.a;
-        nqb nqbVar = new nqb(b, i2 - ((i <= 120 ? i > 50 ? 3 : 2 : 5) / 2), pl.o());
-        this.M = nqbVar;
-        this.N = pl.M(4.0f) + ((int) (nqbVar.a.getTextSize() * 1.714f));
+        if (obj instanceof Map) {
+            Iterator it2 = ((Map) obj).entrySet().iterator();
+            while (it2.hasNext()) {
+                b(sb, i, str, (Map.Entry) it2.next());
+            }
+            return;
+        }
+        sb.append('\n');
+        a(i, sb);
+        if (!str.isEmpty()) {
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append(Character.toLowerCase(str.charAt(0)));
+            for (int i2 = 1; i2 < str.length(); i2++) {
+                char charAt = str.charAt(i2);
+                if (Character.isUpperCase(charAt)) {
+                    sb2.append("_");
+                }
+                sb2.append(Character.toLowerCase(charAt));
+            }
+            str = sb2.toString();
+        }
+        sb.append(str);
+        if (obj instanceof String) {
+            sb.append(": \"");
+            m61 m61Var = m61.c;
+            sb.append(k8f.a(new m61(((String) obj).getBytes(tv5.a))));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof m61) {
+            sb.append(": \"");
+            sb.append(k8f.a((m61) obj));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof by4) {
+            sb.append(" {");
+            c((by4) obj, sb, i + 2);
+            sb.append("\n");
+            a(i, sb);
+            sb.append("}");
+            return;
+        }
+        if (!(obj instanceof Map.Entry)) {
+            sb.append(": ");
+            sb.append(obj);
+            return;
+        }
+        sb.append(" {");
+        Map.Entry entry = (Map.Entry) obj;
+        int i3 = i + 2;
+        b(sb, i3, "key", entry.getKey());
+        b(sb, i3, "value", entry.getValue());
+        sb.append("\n");
+        a(i, sb);
+        sb.append("}");
     }
 
-    public final void p(String str, boolean z) {
-        this.V = true;
-        this.O = !z;
-        if (!z) {
-            Drawable e = a10.e(a.b, R.drawable.msg_copy);
-            this.Q = e;
-            e.setColorFilter(new PorterDuffColorFilter(this.P, PorterDuff.Mode.SRC_IN));
-            this.T = wtb.a0(this.S, 0, 0, Math.min(5, mka.T0), 0);
+    /* JADX WARN: Code restructure failed: missing block: B:84:0x017d, code lost:
+    
+        if (((java.lang.Integer) r7).intValue() == 0) goto L94;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:86:0x01de, code lost:
+    
+        r13 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:90:0x018f, code lost:
+    
+        if (java.lang.Float.floatToRawIntBits(((java.lang.Float) r7).floatValue()) == 0) goto L94;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:94:0x01a5, code lost:
+    
+        if (java.lang.Double.doubleToRawLongBits(((java.lang.Double) r7).doubleValue()) == 0) goto L94;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void c(by4 by4Var, StringBuilder sb, int i) {
+        int i2;
+        boolean booleanValue;
+        boolean equals;
+        Method method;
+        Method method2;
+        HashSet hashSet = new HashSet();
+        HashMap hashMap = new HashMap();
+        TreeMap treeMap = new TreeMap();
+        Method[] declaredMethods = by4Var.getClass().getDeclaredMethods();
+        int length = declaredMethods.length;
+        int i3 = 0;
+        while (true) {
+            i2 = 3;
+            if (i3 >= length) {
+                break;
+            }
+            Method method3 = declaredMethods[i3];
+            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
+                if (method3.getName().startsWith("set")) {
+                    hashSet.add(method3.getName());
+                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
+                    if (method3.getName().startsWith("has")) {
+                        hashMap.put(method3.getName(), method3);
+                    } else if (method3.getName().startsWith("get")) {
+                        treeMap.put(method3.getName(), method3);
+                    }
+                }
+            }
+            i3++;
         }
-        if (TextUtils.isEmpty(str)) {
-            str = null;
+        for (Map.Entry entry : treeMap.entrySet()) {
+            String substring = ((String) entry.getKey()).substring(i2);
+            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List") && (method2 = (Method) entry.getValue()) != null && method2.getReturnType().equals(List.class)) {
+                b(sb, i, zt2.m(4, 0, substring), by4.e(method2, by4Var, new Object[0]));
+            } else if (substring.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !substring.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
+                b(sb, i, zt2.m(3, 0, substring), by4.e(method, by4Var, new Object[0]));
+            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
+                Method method4 = (Method) entry.getValue();
+                Method method5 = (Method) hashMap.get("has".concat(substring));
+                if (method4 != null) {
+                    Object e = by4.e(method4, by4Var, new Object[0]);
+                    if (method5 == null) {
+                        booleanValue = true;
+                        if (e instanceof Boolean) {
+                            equals = !((Boolean) e).booleanValue();
+                        } else if (!(e instanceof Integer)) {
+                            if (!(e instanceof Float)) {
+                                if (!(e instanceof Double)) {
+                                    equals = e instanceof String ? e.equals("") : e instanceof m61 ? e.equals(m61.c) : !(e instanceof p3) ? false : false;
+                                }
+                            }
+                        }
+                        if (equals) {
+                            booleanValue = false;
+                        }
+                    } else {
+                        booleanValue = ((Boolean) by4.e(method5, by4Var, new Object[0])).booleanValue();
+                    }
+                    if (booleanValue) {
+                        b(sb, i, substring, e);
+                    }
+                }
+            }
+            i2 = 3;
         }
-        this.L = str;
-        this.M = str != null ? new nqb(str, Math.max(8, mka.R0 - 4), null) : null;
-        this.N = 0;
-    }
-
-    public final float q(ArrayList arrayList) {
-        r87 r87Var;
-        if (arrayList == null) {
-            return 0.0f;
+        hhc hhcVar = by4Var.unknownFields;
+        if (hhcVar != null) {
+            for (int i4 = 0; i4 < hhcVar.a; i4++) {
+                b(sb, i, String.valueOf(hhcVar.b[i4] >>> 3), hhcVar.c[i4]);
+            }
         }
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size() && (r87Var = (r87) arrayList.get(i2)) != this; i2++) {
-            i += ((r87Var.K && r87Var.h()) ? r87Var.G : r87Var.w) + r87Var.f + r87Var.h;
-        }
-        return i;
-    }
-
-    public final float r(ArrayList arrayList, td2 td2Var) {
-        r87 r87Var;
-        if (arrayList == null) {
-            return 0.0f;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size() && (r87Var = (r87) arrayList.get(i2)) != this; i2++) {
-            i += r87Var.l(td2Var) + r87Var.f + r87Var.h;
-        }
-        return i;
     }
 }

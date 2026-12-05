@@ -1,62 +1,26 @@
 // default package
 
-import android.widget.ImageView;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class ho4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ro4 b;
+    public final /* synthetic */ kvb b;
 
-    public /* synthetic */ ho4(ro4 ro4Var, byte b) {
+    public /* synthetic */ ho4(kvb kvbVar, byte b) {
         this.a = b;
-        this.b = ro4Var;
+        this.b = kvbVar;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        Object[] objArr = 0;
-        byte b2 = 1;
-        ro4 ro4Var = this.b;
+        kvb kvbVar = this.b;
         switch (b) {
             case 0:
-                ImageView imageView = ro4Var.n;
-                if (imageView != null) {
-                    imageView.setVisibility(8);
-                    ro4Var.n.setImageDrawable(null);
-                    break;
-                }
-                break;
-            case 1:
-                ImageView imageView2 = ro4Var.n;
-                if (imageView2 != null) {
-                    imageView2.setVisibility(8);
-                    ro4Var.n.setImageDrawable(null);
-                    break;
-                }
-                break;
-            case 2:
-                if (ro4Var.b() && ro4Var.c()) {
-                    float f = ro4Var.S[0];
-                    if (ro4Var.b.C(f >= ((float) ro4Var.A) * 0.5f, f, ro4Var.J) && !ro4Var.x) {
-                        ro4Var.x = true;
-                        ro4Var.q(true);
-                        if (!ro4Var.z) {
-                            ro4Var.z = true;
-                            pl.f3(ro4Var.V, 1500L);
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 3:
-                pl.e3(new ho4(ro4Var, objArr == true ? 1 : 0));
+                rt7.e().k(rt7.y4, kvbVar, Boolean.TRUE, null, -1);
                 break;
             default:
-                ro4Var.getClass();
-                pl.e3(new ho4(ro4Var, b2));
+                kvbVar.r();
                 break;
         }
     }

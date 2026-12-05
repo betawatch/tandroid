@@ -1,22 +1,69 @@
 // default package
 
-import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public abstract class uu1 extends mc9 implements dcb {
-    public final /* synthetic */ cw1 f3;
+public final /* synthetic */ class uu1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lv1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uu1(cw1 cw1Var, Context context, aw1 aw1Var) {
-        super(context, aw1Var);
-        this.f3 = cw1Var;
+    public /* synthetic */ uu1(lv1 lv1Var, byte b) {
+        this.a = b;
+        this.b = lv1Var;
     }
 
-    @Override // dcb
-    public final void b(int[] iArr) {
-        cw1 cw1Var = this.f3;
-        iArr[0] = ((int) cw1Var.R9) - pl.M(4.0f);
-        iArr[1] = ep9.f(3.0f, cw1Var.A0.getPaddingBottom(), cw1Var.A0.getMeasuredHeight());
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        lv1 lv1Var = this.b;
+        switch (b) {
+            case 0:
+                bw1 bw1Var = lv1Var.a;
+                bw1Var.v5 = null;
+                bw1Var.w5 = null;
+                break;
+            case 1:
+                bw1 bw1Var2 = lv1Var.a;
+                new mr8((e) bw1Var2, 8, true).show();
+                bw1Var2.getMessagesController().P3();
+                break;
+            case 2:
+                bw1 bw1Var3 = lv1Var.a;
+                new mr8((e) bw1Var3, 8, true).show();
+                bw1Var3.getMessagesController().P3();
+                break;
+            case 3:
+                bw1 bw1Var4 = lv1Var.a;
+                new mr8((e) bw1Var4, 8, true).show();
+                bw1Var4.getMessagesController().P3();
+                break;
+            case 4:
+                lv1Var.a.presentFragment(new PremiumPreviewFragment(0, "similar_channels"));
+                break;
+            case 5:
+                bw1 bw1Var5 = lv1Var.a;
+                bw1Var5.v5 = null;
+                bw1Var5.w5 = null;
+                break;
+            case 6:
+                lv1Var.a.a0.n1();
+                break;
+            case 7:
+                lv1Var.a.a0.n1();
+                break;
+            case 8:
+                bw1 bw1Var6 = lv1Var.a;
+                ThemeActivity themeActivity = new ThemeActivity(0);
+                themeActivity.V0 = true;
+                bw1Var6.presentFragment(themeActivity);
+                break;
+            default:
+                bw1 bw1Var7 = lv1Var.a;
+                bw1Var7.showDialog(new mr8((e) bw1Var7, 39, false));
+                break;
+        }
     }
 }

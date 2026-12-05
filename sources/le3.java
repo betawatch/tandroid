@@ -1,202 +1,89 @@
 // default package
 
-import java.io.EOFException;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class le3 implements jw7 {
-    public final iw7 a;
-    public final long b;
-    public final long c;
-    public final rib d;
-    public byte e;
-    public long f;
-    public long h;
-    public long n;
-    public long r;
-    public long s;
-    public long w;
-    public long x;
+public final class le3 {
+    public final String a;
+    public int b;
+    public long c;
+    public final d47 d;
+    public boolean e;
+    public boolean f;
+    public final /* synthetic */ me3 g;
 
-    public le3(rib ribVar, long j, long j2, long j3, long j4, boolean z) {
-        v2f.f(j >= 0 && j2 > j);
-        this.d = ribVar;
-        this.b = j;
-        this.c = j2;
-        if (j3 == j2 - j || z) {
-            this.f = j4;
-            this.e = (byte) 4;
-        } else {
-            this.e = (byte) 0;
+    public le3(me3 me3Var, String str, int i, d47 d47Var) {
+        this.g = me3Var;
+        this.a = str;
+        this.b = i;
+        this.c = d47Var == null ? -1L : d47Var.d;
+        if (d47Var == null || !d47Var.c()) {
+            return;
         }
-        this.a = new iw7();
+        this.d = d47Var;
     }
 
-    @Override // jw7
-    public final k4a D() {
-        if (this.f != 0) {
-            return new ke3(this);
+    public final boolean a(ck ckVar) {
+        d47 d47Var = ckVar.d;
+        nzb nzbVar = ckVar.b;
+        if (d47Var == null) {
+            return this.b != ckVar.c;
         }
-        return null;
+        long j = this.c;
+        if (j == -1) {
+            return false;
+        }
+        if (d47Var.d > j) {
+            return true;
+        }
+        d47 d47Var2 = this.d;
+        if (d47Var2 == null) {
+            return false;
+        }
+        int i = d47Var2.b;
+        int b = nzbVar.b(d47Var.a);
+        int b2 = nzbVar.b(d47Var2.a);
+        if (d47Var.d < d47Var2.d || b < b2) {
+            return false;
+        }
+        if (b > b2) {
+            return true;
+        }
+        if (!d47Var.c()) {
+            int i2 = d47Var.e;
+            return i2 == -1 || i2 > i;
+        }
+        int i3 = d47Var.b;
+        int i4 = d47Var.c;
+        if (i3 <= i) {
+            return i3 == i && i4 > d47Var2.c;
+        }
+        return true;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x00cd A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00ce  */
-    /* JADX WARN: Type inference failed for: r14v0 */
-    /* JADX WARN: Type inference failed for: r14v1, types: [boolean, int, short] */
-    /* JADX WARN: Type inference failed for: r14v3 */
-    @Override // jw7
+    /* JADX WARN: Code restructure failed: missing block: B:4:0x000e, code lost:
+    
+        if (r0 < r8.o()) goto L15;
+     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final long o(cd3 cd3Var) {
-        long j;
-        iw7 iw7Var;
-        ?? r14;
-        long j2;
-        long j3;
-        iw7 iw7Var2;
-        long j4;
-        long j5;
-        byte b = this.e;
-        long j6 = this.c;
-        iw7 iw7Var3 = this.a;
-        if (b == 0) {
-            j = 0;
-            iw7Var = iw7Var3;
-            long j7 = cd3Var.d;
-            this.h = j7;
-            this.e = (byte) 1;
-            long j8 = j6 - 65307;
-            if (j8 > j7) {
-                return j8;
+    public final boolean b(nzb nzbVar, nzb nzbVar2) {
+        d47 d47Var;
+        int i = this.b;
+        if (i < nzbVar.o()) {
+            me3 me3Var = this.g;
+            mzb mzbVar = me3Var.a;
+            nzbVar.n(i, mzbVar);
+            for (int i2 = mzbVar.m; i2 <= mzbVar.n; i2++) {
+                int b = nzbVar2.b(nzbVar.l(i2));
+                if (b != -1) {
+                    i = nzbVar2.f(b, me3Var.b, false).c;
+                    break;
+                }
             }
-            r14 = 0;
-        } else if (b != 1) {
-            if (b == 2) {
-                long j9 = this.r;
-                long j10 = this.s;
-                if (j9 == j10) {
-                    iw7Var2 = iw7Var3;
-                    j5 = -1;
-                    j4 = -1;
-                } else {
-                    long j11 = cd3Var.d;
-                    if (iw7Var3.b(cd3Var, j10)) {
-                        iw7Var3.a(cd3Var, false);
-                        cd3Var.f = 0;
-                        long j12 = this.n;
-                        long j13 = iw7Var3.b;
-                        long j14 = j12 - j13;
-                        j3 = 2;
-                        int i = iw7Var3.d + iw7Var3.e;
-                        if (0 > j14 || j14 >= 72000) {
-                            if (j14 < 0) {
-                                this.s = j11;
-                                this.x = j13;
-                            } else {
-                                this.r = cd3Var.d + i;
-                                this.w = j13;
-                            }
-                            long j15 = this.s;
-                            long j16 = this.r;
-                            if (j15 - j16 < 100000) {
-                                this.s = j16;
-                                iw7Var2 = iw7Var3;
-                                j4 = -1;
-                                j5 = j16;
-                            } else {
-                                iw7Var2 = iw7Var3;
-                                j4 = -1;
-                                j5 = hic.j((((j15 - j16) * j14) / (this.x - this.w)) + (cd3Var.d - (i * (j14 <= 0 ? 2L : 1L))), j16, j15 - 1);
-                            }
-                        } else {
-                            iw7Var2 = iw7Var3;
-                            j5 = -1;
-                            j4 = -1;
-                        }
-                        if (j5 == j4) {
-                            return j5;
-                        }
-                        this.e = (byte) 3;
-                    } else {
-                        j5 = this.r;
-                        if (j5 == j11) {
-                            yt3.e("No ogg page can be found.");
-                            return 0L;
-                        }
-                        iw7Var2 = iw7Var3;
-                        j4 = -1;
-                    }
-                }
-                j3 = 2;
-                if (j5 == j4) {
-                }
-            } else {
-                if (b != 3) {
-                    if (b == 4) {
-                        return -1L;
-                    }
-                    knb.c();
-                    return 0L;
-                }
-                iw7Var2 = iw7Var3;
-                j4 = -1;
-                j3 = 2;
-            }
-            iw7 iw7Var4 = iw7Var2;
-            long j17 = j4;
-            while (true) {
-                iw7Var4.b(cd3Var, j17);
-                iw7Var4.a(cd3Var, false);
-                if (iw7Var4.b > this.n) {
-                    cd3Var.f = 0;
-                    this.e = (byte) 4;
-                    return -(this.w + j3);
-                }
-                cd3Var.l(iw7Var4.d + iw7Var4.e, false);
-                this.r = cd3Var.d;
-                this.w = iw7Var4.b;
-                j17 = -1;
-            }
-        } else {
-            j = 0;
-            iw7Var = iw7Var3;
-            r14 = 0;
+            i = -1;
         }
-        iw7Var.a = r14;
-        iw7Var.b = j;
-        iw7Var.c = r14;
-        iw7Var.d = r14;
-        iw7Var.e = r14;
-        if (!iw7Var.b(cd3Var, -1L)) {
-            throw new EOFException();
-        }
-        iw7Var.a(cd3Var, r14);
-        cd3Var.l(iw7Var.d + iw7Var.e, r14);
-        while (true) {
-            j2 = iw7Var.b;
-            if ((iw7Var.a & 4) == 4 || !iw7Var.b(cd3Var, -1L) || cd3Var.d >= j6 || !iw7Var.a(cd3Var, true)) {
-                break;
-            }
-            try {
-                cd3Var.l(iw7Var.d + iw7Var.e, false);
-            } catch (EOFException unused) {
-            }
-        }
-        this.f = j2;
-        this.e = (byte) 4;
-        return this.h;
-    }
-
-    @Override // jw7
-    public final void p0(long j) {
-        this.n = hic.j(j, 0L, this.f - 1);
-        this.e = (byte) 2;
-        this.r = this.b;
-        this.s = this.c;
-        this.w = 0L;
-        this.x = this.f;
+        this.b = i;
+        return i != -1 && ((d47Var = this.d) == null || nzbVar2.b(d47Var.a) != -1);
     }
 }

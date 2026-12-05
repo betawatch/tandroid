@@ -1,162 +1,291 @@
 // default package
 
-import android.app.Activity;
-import android.net.Uri;
-import android.os.Build;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.io.File;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class hs3 extends ImageView {
-    public int a;
-    public FrameLayout b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public tj2 f;
-    public yfb h;
-    public gs3 n;
-    public wdb r;
-    public es3 s;
-    public Uri w;
-    public boolean x;
-    public boolean y;
+public final class hs3 extends View {
+    public float E;
+    public boolean F;
+    public final um G;
+    public boolean H;
+    public float I;
+    public final um J;
+    public final um K;
+    public final RectF L;
+    public final RectF M;
+    public final RectF N;
+    public final RectF O;
+    public boolean P;
+    public gs3 Q;
+    public Runnable R;
+    public final Paint a;
+    public final TextPaint b;
+    public final TextPaint c;
+    public final Paint d;
+    public final Paint e;
+    public final Paint f;
+    public final u51 h;
+    public u89 n;
+    public final StaticLayout r;
+    public final float s;
+    public final float w;
+    public StaticLayout x;
+    public float y;
+
+    public hs3(Context context, String str) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        this.c = textPaint2;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        Paint paint3 = new Paint(1);
+        this.e = paint3;
+        Paint paint4 = new Paint(1);
+        this.f = paint4;
+        this.h = new u51(this);
+        this.F = false;
+        this.G = new um(0.0f, this, 0L, 350L, j63.h);
+        this.H = true;
+        this.I = 0.0f;
+        this.J = new um(this);
+        this.K = new um(this);
+        this.L = new RectF();
+        this.M = new RectF();
+        this.N = new RectF();
+        this.O = new RectF();
+        paint.setColor(1509949440);
+        textPaint.setColor(-1);
+        textPaint2.setColor(-1);
+        paint2.setColor(-869783512);
+        paint3.setColor(-1);
+        paint4.setColor(872415231);
+        Paint.Style style = Paint.Style.STROKE;
+        paint3.setStyle(style);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint3.setStrokeCap(cap);
+        paint3.setStrokeWidth(pl.M(4.0f));
+        paint4.setStyle(style);
+        paint4.setStrokeCap(cap);
+        paint4.setStrokeWidth(pl.M(4.0f));
+        textPaint.setTextSize(pl.M(14.0f));
+        textPaint2.setTextSize(pl.O(14.66f));
+        StaticLayout staticLayout = new StaticLayout(str, textPaint, pl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.r = staticLayout;
+        this.s = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
+        this.w = staticLayout.getLineCount() > 0 ? staticLayout.getLineLeft(0) : 0.0f;
+        this.F = true;
+        invalidate();
+    }
 
     public final void a() {
-        yfb yfbVar = this.h;
-        int i = Build.VERSION.SDK_INT;
-        if ((i <= 28 || e21.b) && getContext().checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") != 0) {
-            Activity X = pl.X(getContext());
-            if (X != null) {
-                X.requestPermissions(new String[]{"android.permission.WRITE_EXTERNAL_STORAGE"}, es7.x1);
-                return;
-            }
-            return;
-        }
-        if (this.c || this.r == null) {
-            return;
-        }
-        if (this.w != null) {
-            if (i >= 30) {
-                getContext().getContentResolver().delete(this.w, null);
-                this.w = null;
-            } else if (i < 29) {
-                try {
-                    new File(this.w.toString()).delete();
-                } catch (Exception e) {
-                    ve4.g(e, true);
-                }
-                this.w = null;
-            }
-        }
-        this.c = true;
-        gs3 gs3Var = this.n;
+        gs3 gs3Var = this.Q;
         if (gs3Var != null) {
-            gs3Var.a();
-            this.n = null;
+            pl.r(gs3Var);
+            this.Q = null;
         }
-        es3 es3Var = this.s;
-        if (es3Var != null) {
-            es3Var.a(true);
-            this.s = null;
-        }
-        if (yfbVar != null) {
-            this.e = true;
-            yfbVar.a(new bs3(this, (byte) 0));
-        }
-        d();
-        if (yfbVar == null) {
-            b();
-        }
+        this.F = false;
+        invalidate();
     }
 
-    public final void b() {
-        wdb wdbVar;
-        if (!this.e || (wdbVar = this.r) == null) {
-            return;
+    public final void b(int i, int i2, String str) {
+        u89 u89Var = this.n;
+        if (u89Var != null) {
+            u89Var.setCallback(null);
+            this.n.y(true);
         }
-        byte b = 0;
-        this.e = false;
-        byte b2 = 1;
-        if (wdbVar.D()) {
-            this.d = true;
-            gs3 gs3Var = new gs3(getContext());
-            this.n = gs3Var;
-            gs3Var.setOnCancelListener(new bs3(this, (byte) 1));
-            this.b.addView(this.n);
-            File t0 = pl.t0(false);
-            this.s = new es3(this.a, this.r, t0, new cs3(this, t0, b), new ds3(this, (byte) 0), new bs3(this, (byte) 2));
+        u89 u89Var2 = new u89(i, pl.M(36.0f), pl.M(36.0f));
+        this.n = u89Var2;
+        u89Var2.setCallback(this);
+        this.n.start();
+        StaticLayout staticLayout = new StaticLayout(str, this.c, pl.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.x = staticLayout;
+        this.y = staticLayout.getLineCount() > 0 ? this.x.getLineWidth(0) : 0.0f;
+        this.E = this.x.getLineCount() > 0 ? this.x.getLineLeft(0) : 0.0f;
+        this.H = false;
+        invalidate();
+        gs3 gs3Var = this.Q;
+        if (gs3Var != null) {
+            pl.r(gs3Var);
+        }
+        gs3 gs3Var2 = new gs3(this, (byte) 1);
+        this.Q = gs3Var2;
+        pl.f3(gs3Var2, i2);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        RectF rectF;
+        float f4;
+        int saveCount = canvas.getSaveCount();
+        float e = this.G.e(false, this.F ? 1.0f : 0.0f);
+        float e2 = this.J.e(false, this.H ? 0.0f : 1.0f);
+        float f5 = 1.0f - e2;
+        Paint paint = this.a;
+        paint.setAlpha((int) (90.0f * f5 * e));
+        Canvas canvas2 = canvas;
+        canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        float max = Math.max(this.s, pl.M(54.0f)) + pl.M(42.0f);
+        int M = pl.M(111.0f);
+        StaticLayout staticLayout = this.r;
+        float height = staticLayout.getHeight() + M;
+        float width = (getWidth() - max) / 2.0f;
+        float height2 = (getHeight() - height) / 2.0f;
+        float width2 = (getWidth() + max) / 2.0f;
+        float height3 = (getHeight() + height) / 2.0f;
+        RectF rectF2 = this.L;
+        rectF2.set(width, height2, width2, height3);
+        float M2 = pl.M(74.0f) + this.y;
+        float M3 = pl.M(48.0f);
+        float width3 = (getWidth() - M2) / 2.0f;
+        float height4 = (getHeight() - M3) / 2.0f;
+        float width4 = (getWidth() + M2) / 2.0f;
+        float height5 = (getHeight() + M3) / 2.0f;
+        RectF rectF3 = this.M;
+        rectF3.set(width3, height4, width4, height5);
+        RectF rectF4 = this.N;
+        pl.X1(e2, rectF2, rectF3, rectF4);
+        if (e >= 1.0f || !this.H) {
+            f = 42.0f;
         } else {
-            this.d = false;
-            File r0 = pl.r0("png", false);
-            if (r0 == null) {
-                this.n.b(R.raw.error, 3500, qf6.N0("UnknownError"));
-                this.c = false;
-                d();
-                return;
-            }
-            Utilities.i.b(new cs3(this, r0, b2));
+            f = 42.0f;
+            RectF rectF5 = this.O;
+            rectF5.set(getWidth() / 2.0f, getHeight() / 2.0f, getWidth() / 2.0f, getHeight() / 2.0f);
+            pl.X1(e, rectF5, rectF4, rectF4);
         }
-        d();
+        if (e < 1.0f && !this.H) {
+            canvas2.scale(pl.T1(0.8f, 1.0f, e), pl.T1(0.8f, 1.0f, e), rectF4.centerX(), rectF4.centerY());
+        }
+        Paint paint2 = this.d;
+        paint2.setAlpha((int) (204.0f * e));
+        canvas2.drawRoundRect(rectF4, pl.M(10.0f), pl.M(10.0f), paint2);
+        canvas2.save();
+        canvas2.clipRect(rectF4);
+        if (e2 < 1.0f) {
+            float f6 = f5 * e;
+            float e3 = this.K.e(false, this.I);
+            float centerX = rectF2.centerX();
+            float M4 = rectF2.top + pl.M(48.0f);
+            float M5 = pl.M(25.0f);
+            Paint paint3 = this.f;
+            paint3.setAlpha((int) (51.0f * f6));
+            canvas2.drawCircle(centerX, M4, M5, paint3);
+            RectF rectF6 = pl.P;
+            f4 = 255.0f;
+            rectF6.set(centerX - M5, M4 - M5, centerX + M5, M5 + M4);
+            int i = (int) (f6 * 255.0f);
+            Paint paint4 = this.e;
+            paint4.setAlpha(i);
+            paint4.setStrokeWidth(pl.M(4.0f));
+            f2 = e;
+            f3 = 2.0f;
+            rectF = rectF3;
+            canvas.drawArc(rectF6, -90.0f, 360.0f * e3, false, paint4);
+            float a = this.h.a(0.15f);
+            canvas.save();
+            canvas.scale(a, a, centerX, M4);
+            paint4.setStrokeWidth(pl.M(3.4f));
+            canvas.drawLine(centerX - pl.M(7.0f), M4 - pl.M(7.0f), pl.M(7.0f) + centerX, pl.M(7.0f) + M4, paint4);
+            canvas2 = canvas;
+            canvas2.drawLine(centerX - pl.M(7.0f), M4 + pl.M(7.0f), centerX + pl.M(7.0f), M4 - pl.M(7.0f), paint4);
+            canvas2.restore();
+            canvas2.save();
+            canvas2.translate((rectF2.left + pl.M(21.0f)) - this.w, (rectF2.bottom - pl.M(18.0f)) - staticLayout.getHeight());
+            this.b.setAlpha(i);
+            staticLayout.draw(canvas2);
+            canvas2.restore();
+        } else {
+            f2 = e;
+            f3 = 2.0f;
+            rectF = rectF3;
+            f4 = 255.0f;
+        }
+        if (e2 > 0.0f) {
+            float f7 = f2 * e2;
+            u89 u89Var = this.n;
+            if (u89Var != null) {
+                u89Var.setAlpha((int) (f7 * f4));
+                this.n.setBounds((int) (rectF.left + pl.M(9.0f)), (int) (rectF.top + pl.M(6.0f)), (int) (rectF.left + pl.M(45.0f)), (int) (rectF.top + pl.M(f)));
+                this.n.draw(canvas2);
+            }
+            if (this.x != null) {
+                canvas2.save();
+                io9.m(this.x.getHeight(), f3, rectF.centerY(), (rectF.left + pl.M(52.0f)) - this.E, canvas2);
+                this.c.setAlpha((int) (f7 * f4));
+                this.x.draw(canvas2);
+                canvas2.restore();
+            }
+        }
+        canvas2.restoreToCount(saveCount);
+        if (f2 > 0.0f || this.F || this.P) {
+            return;
+        }
+        this.P = true;
+        post(new gs3(this, (byte) 0));
     }
 
-    public final void c(String str) {
-        gs3 gs3Var = this.n;
-        if (gs3Var != null) {
-            gs3Var.a();
-            this.n = null;
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean contains = this.N.contains(motionEvent.getX(), motionEvent.getY());
+        int action = motionEvent.getAction();
+        u51 u51Var = this.h;
+        if (action == 0 && (this.H || contains)) {
+            u51Var.c(contains);
+            return true;
         }
-        gs3 gs3Var2 = new gs3(getContext());
-        this.n = gs3Var2;
-        gs3Var2.b(R.raw.error, 3500, str);
-        this.b.addView(this.n);
+        if (motionEvent.getAction() == 1) {
+            if (u51Var.i) {
+                if (contains) {
+                    if (this.H) {
+                        Runnable runnable = this.R;
+                        if (runnable != null) {
+                            runnable.run();
+                        }
+                    } else {
+                        a();
+                    }
+                }
+                u51Var.c(false);
+                return true;
+            }
+        } else if (motionEvent.getAction() == 3) {
+            u51Var.c(false);
+            return true;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 
-    public final void d() {
-        boolean z = this.x;
-        boolean z2 = this.c;
-        boolean z3 = false;
-        if (z != (z2 && !this.d)) {
-            boolean z4 = z2 && !this.d;
-            this.x = z4;
-            if (z4) {
-                pl.O3(this, this.f);
-            } else {
-                pl.N3(this, R.drawable.media_download);
-            }
-        }
-        if (this.y != (this.c && this.d)) {
-            clearAnimation();
-            ViewPropertyAnimator animate = animate();
-            if (this.c && this.d) {
-                z3 = true;
-            }
-            this.y = z3;
-            animate.alpha(z3 ? 0.4f : 1.0f).start();
-        }
+    public void setOnCancelListener(Runnable runnable) {
+        this.R = runnable;
     }
 
-    public void setEntry(wdb wdbVar) {
-        this.w = null;
-        this.r = wdbVar;
-        es3 es3Var = this.s;
-        if (es3Var != null) {
-            es3Var.a(true);
-            this.s = null;
-        }
-        gs3 gs3Var = this.n;
-        if (gs3Var != null) {
-            gs3Var.a();
-            this.n = null;
-        }
-        if (wdbVar == null) {
-            this.c = false;
-            d();
-        }
+    public void setProgress(float f) {
+        this.I = f;
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.n || super.verifyDrawable(drawable);
+    }
+
+    public hs3(Context context) {
+        this(context, ag6.M0(2131746594, null));
     }
 }

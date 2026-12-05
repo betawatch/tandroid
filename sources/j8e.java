@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class j8e implements xv7 {
+public final class j8e implements gx7 {
     public static final j8e a = new j8e();
-
-    static {
-        zzb.y(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, new lid(1)), 2)));
-    }
+    public static final ud4 b = new ud4("durationMs", a10.n(wub.o(fkd.class, new cjd(1))));
+    public static final ud4 c = new ud4("imageSource", a10.n(wub.o(fkd.class, new cjd(2))));
+    public static final ud4 d = new ud4("imageFormat", a10.n(wub.o(fkd.class, new cjd(3))));
+    public static final ud4 e = new ud4("imageByteSize", a10.n(wub.o(fkd.class, new cjd(4))));
+    public static final ud4 f = new ud4("imageWidth", a10.n(wub.o(fkd.class, new cjd(5))));
+    public static final ud4 g = new ud4("imageHeight", a10.n(wub.o(fkd.class, new cjd(6))));
+    public static final ud4 h = new ud4("rotationDegrees", a10.n(wub.o(fkd.class, new cjd(7))));
 
     @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public final void a(Object obj, Object obj2) {
+        vxe vxeVar = (vxe) obj;
+        hx7 hx7Var = (hx7) obj2;
+        hx7Var.a(b, vxeVar.a);
+        hx7Var.a(c, vxeVar.b);
+        hx7Var.a(d, vxeVar.c);
+        hx7Var.a(e, vxeVar.d);
+        hx7Var.a(f, vxeVar.e);
+        hx7Var.a(g, vxeVar.f);
+        hx7Var.a(h, vxeVar.g);
     }
 }

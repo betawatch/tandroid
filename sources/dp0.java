@@ -5,34 +5,34 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.view.View;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class dp0 extends View {
     public final /* synthetic */ byte a = 0;
-    public final tj2 b;
+    public final sj2 b;
 
     public dp0(Activity activity) {
         super(activity);
-        this.b = new tj2(pl.M(30.0f), pl.M(3.0f), wtb.w0(null, wtb.m5, false));
+        this.b = new sj2(pl.M(30.0f), pl.M(3.0f), lvb.w0(null, lvb.m5, false));
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         byte b = this.a;
-        tj2 tj2Var = this.b;
+        sj2 sj2Var = this.b;
         switch (b) {
             case 0:
-                tj2Var.setBounds(0, 0, getWidth(), getHeight());
-                tj2Var.b(wtb.w0(null, wtb.m5, false));
-                tj2Var.setAlpha(es7.d4);
-                tj2Var.draw(canvas);
+                sj2Var.setBounds(0, 0, getWidth(), getHeight());
+                sj2Var.b(lvb.w0(null, lvb.m5, false));
+                sj2Var.setAlpha(rt7.d4);
+                sj2Var.draw(canvas);
                 invalidate();
                 super.onDraw(canvas);
                 break;
             default:
                 int M = pl.M(1.0f);
-                tj2Var.setBounds(M, M, (getWidth() - M) - M, (getHeight() - M) - M);
-                tj2Var.draw(canvas);
+                sj2Var.setBounds(M, M, (getWidth() - M) - M, (getHeight() - M) - M);
+                sj2Var.draw(canvas);
                 invalidate();
                 break;
         }
@@ -40,6 +40,6 @@ public final class dp0 extends View {
 
     public dp0(Context context) {
         super(context);
-        this.b = new tj2(pl.M(36.0f), pl.M(2.0f), -13522392);
+        this.b = new sj2(pl.M(36.0f), pl.M(2.0f), -13522392);
     }
 }

@@ -1,38 +1,99 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
+import android.os.AsyncTask;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Set;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Semaphore;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class tgd {
-    public final /* synthetic */ ne1 a;
+    public df6 a;
+    public boolean b = false;
+    public boolean c = false;
+    public boolean d = true;
+    public boolean e = false;
+    public Executor f;
+    public volatile ay g;
+    public volatile ay h;
+    public final Semaphore i;
+    public final Set j;
 
-    public tgd(ne1 ne1Var) {
-        this.a = ne1Var;
+    public tgd(SignInHubActivity signInHubActivity, Set set) {
+        signInHubActivity.getApplicationContext();
+        this.i = new Semaphore(0);
+        this.j = set;
     }
 
     public final void a() {
-        ne1 ne1Var = this.a;
-        pjd pjdVar = ne1Var.e;
-        if (pjdVar != null) {
-            try {
-                ff9 ff9Var = ne1Var.j;
-                if (ff9Var != null) {
-                    ff9Var.u();
-                }
-                ejd ejdVar = (ejd) pjdVar;
-                Parcel R = ejdVar.R();
-                int i = srd.a;
-                R.writeInt(0);
-                ejdVar.V(R, 1);
-            } catch (RemoteException e) {
-                ne1.m.a(e, "Unable to call %s on %s.", "onConnected", pjd.class.getSimpleName());
-            }
-            mhe mheVar = ne1Var.l;
-            if (mheVar != null) {
-                sn2.L((sn2) mheVar.b, new etf(new vj8(3)));
+        if (this.h != null || this.g == null) {
+            return;
+        }
+        this.g.getClass();
+        if (this.f == null) {
+            this.f = AsyncTask.THREAD_POOL_EXECUTOR;
+        }
+        ay ayVar = this.g;
+        Executor executor = this.f;
+        if (ayVar.b == 1) {
+            ayVar.b = 2;
+            executor.execute(ayVar.a);
+            return;
+        }
+        int F = xq8.F(ayVar.b);
+        if (F == 1) {
+            xob.c("Cannot execute task: the task is already running.");
+        } else if (F != 2) {
+            xob.c("We should never reach this state");
+        } else {
+            xob.c("Cannot execute task: the task has already been executed (a task can be executed only once)");
+        }
+    }
+
+    public final boolean b() {
+        if (this.g == null) {
+            return false;
+        }
+        boolean z = this.b;
+        if (!z) {
+            if (z) {
+                c();
+            } else {
+                this.e = true;
             }
         }
+        ay ayVar = this.h;
+        ay ayVar2 = this.g;
+        if (ayVar != null) {
+            ayVar2.getClass();
+            this.g = null;
+            return false;
+        }
+        ayVar2.getClass();
+        ay ayVar3 = this.g;
+        ayVar3.c.set(true);
+        boolean cancel = ayVar3.a.cancel(false);
+        if (cancel) {
+            this.h = this.g;
+        }
+        this.g = null;
+        return cancel;
+    }
+
+    public final void c() {
+        b();
+        this.g = new ay(this);
+        a();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(64);
+        Class<?> cls = getClass();
+        sb.append(cls.getSimpleName());
+        sb.append("{");
+        sb.append(Integer.toHexString(System.identityHashCode(cls)));
+        sb.append(" id=0}");
+        return sb.toString();
     }
 }

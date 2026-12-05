@@ -1,83 +1,111 @@
 // default package
 
-import android.webkit.ValueCallback;
-import android.webkit.WebView;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.web.a;
+import android.graphics.Bitmap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class d4d implements ValueCallback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class d4d {
+    public String a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public int f;
+    public TLRPC.TL_wallPaper g;
+    public float h;
+    public final boolean i;
+    public final boolean j;
+    public TLRPC.WallPaper k;
+    public Bitmap l;
 
-    public /* synthetic */ d4d(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    public d4d(String str, int i, int i2, int i3, int i4, int i5, float f, boolean z) {
+        this.a = str;
+        this.b = i | (-16777216);
+        int i6 = i2 == 0 ? 0 : i2 | (-16777216);
+        this.c = i6;
+        this.d = i3 == 0 ? 0 : i3 | (-16777216);
+        this.e = i4 != 0 ? i4 | (-16777216) : 0;
+        this.f = i6 == 0 ? 45 : i5;
+        this.h = f;
+        this.i = z;
     }
 
-    @Override // android.webkit.ValueCallback
-    public final void onReceiveValue(Object obj) {
-        switch (this.a) {
-            case 0:
-                j4d j4dVar = (j4d) this.b;
-                lw0 lw0Var = (lw0) this.c;
-                File file = (File) this.d;
-                lw0Var.saveWebArchive(file.getAbsolutePath(), false, new d4d(j4dVar, lw0Var, file, (a) this.e, (byte) 1));
-                return;
-            case 1:
-                j4d j4dVar2 = (j4d) this.b;
-                lw0 lw0Var2 = (lw0) this.c;
-                File file2 = (File) this.d;
-                a aVar = (a) this.e;
-                lw0Var2.evaluateJavascript(pl.x2(null, R.raw.open_collapsed).replace("$OPEN$", "false"), new uv0());
-                try {
-                    d5d d5dVar = new d5d(file2);
-                    j4dVar2.b = d5dVar;
-                    if (!((ArrayList) d5dVar.c).isEmpty()) {
-                        aVar.a(((pm6) ((ArrayList) j4dVar2.b.c).get(0)).a());
-                        return;
-                    }
-                } catch (Exception e) {
-                    ve4.g(e, true);
-                }
-                aVar.a(null);
-                return;
-            default:
-                h5d h5dVar = (h5d) this.b;
-                lyc lycVar = (lyc) this.c;
-                WebView webView = (WebView) this.d;
-                az5 az5Var = (az5) this.e;
-                String str = (String) obj;
-                pl.r(lycVar);
-                synchronized (h5dVar.a) {
-                    if (h5dVar.u || h5dVar.o != webView || h5dVar.p != az5Var || h5dVar.r) {
-                        return;
-                    }
-                    if (!"true".equals(str)) {
-                        ve4.d("WEB proxy: Base64 bridge installation failed; transport stopped");
-                        h5dVar.q();
-                        return;
-                    } else {
-                        if (!h5dVar.j(webView)) {
-                            h5dVar.h();
-                            return;
-                        }
-                        h5dVar.s = false;
-                        h5dVar.r = true;
-                        ve4.b("WEB proxy: Base64 bridge ready");
-                        h5dVar.n(16, 0, new byte[]{1});
-                        return;
-                    }
-                }
+    public final String a() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(String.valueOf(this.b));
+        sb.append(this.c);
+        sb.append(this.d);
+        sb.append(this.e);
+        sb.append(this.f);
+        sb.append(this.h);
+        String str = this.a;
+        if (str == null) {
+            str = "";
         }
+        sb.append(str);
+        return Utilities.a(sb.toString());
+    }
+
+    public final String b() {
+        int i = this.c;
+        String lowerCase = i != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i >> 16)) & 255), Integer.valueOf(((byte) (i >> 8)) & 255), Byte.valueOf((byte) (i & rt7.d4))).toLowerCase() : null;
+        int i2 = this.b;
+        String lowerCase2 = String.format("%02x%02x%02x", Integer.valueOf(((byte) (i2 >> 16)) & 255), Integer.valueOf(((byte) (i2 >> 8)) & 255), Byte.valueOf((byte) (i2 & rt7.d4))).toLowerCase();
+        int i3 = this.d;
+        String lowerCase3 = i3 != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i3 >> 16)) & 255), Integer.valueOf(((byte) (i3 >> 8)) & 255), Byte.valueOf((byte) (i3 & rt7.d4))).toLowerCase() : null;
+        int i4 = this.e;
+        String lowerCase4 = i4 != 0 ? String.format("%02x%02x%02x", Integer.valueOf(((byte) (i4 >> 16)) & 255), Integer.valueOf(((byte) (i4 >> 8)) & 255), Byte.valueOf((byte) (i4 & rt7.d4))).toLowerCase() : null;
+        if (lowerCase != null) {
+            if (lowerCase3 == null) {
+                String q = tg4.q(lowerCase2, "-", lowerCase);
+                if (this.g != null) {
+                    StringBuilder l = a10.l(q, "&rotation=");
+                    l.append(pl.s1(this.f, true));
+                    lowerCase2 = l.toString();
+                } else {
+                    StringBuilder l2 = a10.l(q, "?rotation=");
+                    l2.append(pl.s1(this.f, true));
+                    lowerCase2 = l2.toString();
+                }
+            } else if (lowerCase4 != null) {
+                StringBuilder sb = new StringBuilder();
+                sb.append(lowerCase2);
+                sb.append("~");
+                sb.append(lowerCase);
+                sb.append("~");
+                sb.append(lowerCase3);
+                lowerCase2 = a10.k(sb, "~", lowerCase4);
+            } else {
+                lowerCase2 = lowerCase2 + "~" + lowerCase + "~" + lowerCase3;
+            }
+        }
+        TLRPC.TL_wallPaper tL_wallPaper = this.g;
+        int i5 = nic.t0;
+        if (tL_wallPaper == null) {
+            return wx6.p(kh7.s1(i5).P2, "/bg/", lowerCase2, new StringBuilder("https://"));
+        }
+        String str = "https://" + kh7.s1(i5).P2 + "/bg/" + this.g.slug + "?intensity=" + ((int) (this.h * 100.0f)) + "&bg_color=" + lowerCase2;
+        return this.i ? str.concat("&mode=motion") : str;
+    }
+
+    public d4d(int i, int i2, int i3, int i4, String str) {
+        this.a = str;
+        this.b = i | (-16777216);
+        this.c = i2 == 0 ? 0 : i2 | (-16777216);
+        this.d = i3 == 0 ? 0 : i3 | (-16777216);
+        this.e = i4 != 0 ? i4 | (-16777216) : 0;
+        this.h = 1.0f;
+        this.j = true;
+    }
+
+    public d4d(int i, int i2, int i3, String str) {
+        this.a = str;
+        this.b = i | (-16777216);
+        int i4 = i2 == 0 ? 0 : i2 | (-16777216);
+        this.c = i4;
+        this.f = i4 == 0 ? 0 : i3;
+        this.h = 1.0f;
     }
 }

@@ -1,82 +1,450 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.LinearInterpolator;
+import android.view.animation.PathInterpolator;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class kzc implements qic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nzc b;
-    public final /* synthetic */ k11 c;
+public final class kzc {
+    public final ViewGroup a;
+    public final View b;
+    public final w22 c;
+    public final vzc d;
+    public final bw1 e;
+    public final TL_wallet.walletTransaction f;
+    public final Runnable g;
+    public final hzc h;
+    public final vzc i;
+    public final z1d j = new z1d();
+    public final PathInterpolator k = new PathInterpolator(0.3f, 0.0f, 0.8f, 0.15f);
+    public final float l;
+    public final AnimatorSet m;
+    public final RectF n;
+    public final RectF o;
+    public em1 p;
+    public final izc q;
+    public float r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public final long w;
+    public final gzc x;
 
-    public /* synthetic */ kzc(nzc nzcVar, k11 k11Var, byte b) {
-        this.a = b;
-        this.b = nzcVar;
-        this.c = k11Var;
-    }
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v3, types: [gzc, java.lang.Runnable] */
+    /* JADX WARN: Type inference failed for: r7v0, types: [gzc] */
+    public kzc(ViewGroup viewGroup, View view, vzc vzcVar, bw1 bw1Var, TL_wallet.walletTransaction wallettransaction, Runnable runnable, w22 w22Var) {
+        AnimatorSet animatorSet = new AnimatorSet();
+        this.m = animatorSet;
+        this.o = new RectF();
+        this.w = SystemClock.uptimeMillis();
+        final byte b = 0;
+        ?? r1 = new Runnable(this) { // from class: gzc
+            public final /* synthetic */ kzc b;
 
-    @Override // qic
-    public final void a(Object obj) {
-        byte b = this.a;
-        k11 k11Var = this.c;
-        nzc nzcVar = this.b;
-        String str = (String) obj;
-        switch (b) {
-            case 0:
-                k11Var.c(false);
-                if (str == null) {
-                    so5 parentLayout = nzcVar.getParentLayout();
-                    if (parentLayout != null) {
-                        ArrayList arrayList = new ArrayList(parentLayout.getFragmentStack());
-                        int size = arrayList.size();
-                        int i = 0;
-                        while (i < size) {
-                            Object obj2 = arrayList.get(i);
-                            i++;
-                            e eVar = (e) obj2;
-                            if ((eVar instanceof s0d) || (eVar instanceof vzc) || (eVar instanceof f1d) || (eVar instanceof nzc)) {
-                                ((ActionBarLayout) parentLayout).c0(eVar, false);
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b2 = b;
+                kzc kzcVar = this.b;
+                switch (b2) {
+                    case 0:
+                        vzc vzcVar2 = kzcVar.d;
+                        float f = kzcVar.l;
+                        ViewGroup viewGroup2 = kzcVar.a;
+                        izc izcVar = kzcVar.q;
+                        AnimatorSet animatorSet2 = kzcVar.m;
+                        vzc vzcVar3 = kzcVar.i;
+                        RectF rectF = kzcVar.o;
+                        RectF rectF2 = kzcVar.n;
+                        if (!kzcVar.v && !kzcVar.u) {
+                            kzcVar.e();
+                            kzcVar.b(rectF2.centerX(), rectF2.centerY(), rectF2.width());
+                            em1 M6 = kzcVar.e.M6(kzcVar.f);
+                            if (M6 != null && M6.getWidth() > 0) {
+                                em1 em1Var = kzcVar.p;
+                                if (em1Var != M6) {
+                                    if (em1Var != null) {
+                                        em1Var.J0.i(false);
+                                    }
+                                    kzcVar.p = M6;
+                                } else {
+                                    M6 = em1Var;
+                                }
+                                swc swcVar = M6.J0.m;
+                                if (kzcVar.t && izcVar.n && swcVar != null && swcVar.n && swcVar.getWidth() > 0 && !kzcVar.p.isLayoutRequested()) {
+                                    rectF.set(kzcVar.c(swcVar));
+                                    if (rectF.centerY() > 0.0f && rectF.centerY() < viewGroup2.getHeight() && f > 0.01f) {
+                                        kzcVar.u = true;
+                                        kzcVar.p.J0.i(true);
+                                        vzcVar3.c(vzcVar2);
+                                        vzcVar3.setAlpha(f);
+                                        vzcVar2.setAlpha(0.0f);
+                                        kzcVar.j.b(rectF2.centerX(), rectF2.centerY());
+                                        animatorSet2.start();
+                                        break;
+                                    } else {
+                                        rectF.setEmpty();
+                                    }
+                                }
+                            }
+                            if (SystemClock.uptimeMillis() - kzcVar.w <= 700 && !kzcVar.s && viewGroup2.isAttachedToWindow()) {
+                                kzcVar.h.postOnAnimation(kzcVar.x);
+                                break;
+                            } else {
+                                kzcVar.u = true;
+                                vzcVar3.setAlpha(0.0f);
+                                izcVar.setAlpha(0.0f);
+                                animatorSet2.setDuration(180L);
+                                animatorSet2.start();
+                                break;
                             }
                         }
-                        nzcVar.finishFragment();
                         break;
-                    } else {
-                        nzcVar.finishFragment();
+                    case 1:
+                        kzcVar.d();
                         break;
-                    }
-                } else {
-                    c41.b0(nzcVar).f0(str, false);
-                    break;
+                    default:
+                        kzcVar.t = true;
+                        break;
                 }
-                break;
-            default:
-                k11Var.c(false);
-                so5 parentLayout2 = nzcVar.getParentLayout();
-                if (parentLayout2 != null) {
-                    ArrayList arrayList2 = new ArrayList(parentLayout2.getFragmentStack());
-                    int size2 = arrayList2.size();
-                    int i2 = 0;
-                    while (i2 < size2) {
-                        Object obj3 = arrayList2.get(i2);
-                        i2++;
-                        e eVar2 = (e) obj3;
-                        if ((eVar2 instanceof s0d) || (eVar2 instanceof vzc) || (eVar2 instanceof f1d)) {
-                            ((ActionBarLayout) parentLayout2).c0(eVar2, false);
+            }
+        };
+        this.x = r1;
+        this.c = w22Var;
+        this.a = viewGroup;
+        this.b = view;
+        this.d = vzcVar;
+        this.l = vzcVar.getAlpha();
+        this.e = bw1Var;
+        this.f = wallettransaction;
+        this.g = runnable;
+        RectF a = j2d.a(vzcVar, viewGroup);
+        this.n = a;
+        e();
+        hzc hzcVar = new hzc(this, viewGroup.getContext());
+        this.h = hzcVar;
+        hzcVar.setClipChildren(false);
+        hzcVar.setClipToPadding(false);
+        final byte b2 = 1;
+        hzcVar.setClickable(true);
+        vzc vzcVar2 = new vzc(60, viewGroup.getContext(), true);
+        this.i = vzcVar2;
+        vzcVar2.setContinuousRotation(540.0f);
+        vzcVar2.c(vzcVar);
+        vzcVar2.setAlpha(0.0f);
+        hzcVar.addView(vzcVar2, j0f.e(60, 60, 51));
+        izc izcVar = new izc(this, viewGroup.getContext(), new Runnable(this) { // from class: gzc
+            public final /* synthetic */ kzc b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b2;
+                kzc kzcVar = this.b;
+                switch (b22) {
+                    case 0:
+                        vzc vzcVar22 = kzcVar.d;
+                        float f = kzcVar.l;
+                        ViewGroup viewGroup2 = kzcVar.a;
+                        izc izcVar2 = kzcVar.q;
+                        AnimatorSet animatorSet2 = kzcVar.m;
+                        vzc vzcVar3 = kzcVar.i;
+                        RectF rectF = kzcVar.o;
+                        RectF rectF2 = kzcVar.n;
+                        if (!kzcVar.v && !kzcVar.u) {
+                            kzcVar.e();
+                            kzcVar.b(rectF2.centerX(), rectF2.centerY(), rectF2.width());
+                            em1 M6 = kzcVar.e.M6(kzcVar.f);
+                            if (M6 != null && M6.getWidth() > 0) {
+                                em1 em1Var = kzcVar.p;
+                                if (em1Var != M6) {
+                                    if (em1Var != null) {
+                                        em1Var.J0.i(false);
+                                    }
+                                    kzcVar.p = M6;
+                                } else {
+                                    M6 = em1Var;
+                                }
+                                swc swcVar = M6.J0.m;
+                                if (kzcVar.t && izcVar2.n && swcVar != null && swcVar.n && swcVar.getWidth() > 0 && !kzcVar.p.isLayoutRequested()) {
+                                    rectF.set(kzcVar.c(swcVar));
+                                    if (rectF.centerY() > 0.0f && rectF.centerY() < viewGroup2.getHeight() && f > 0.01f) {
+                                        kzcVar.u = true;
+                                        kzcVar.p.J0.i(true);
+                                        vzcVar3.c(vzcVar22);
+                                        vzcVar3.setAlpha(f);
+                                        vzcVar22.setAlpha(0.0f);
+                                        kzcVar.j.b(rectF2.centerX(), rectF2.centerY());
+                                        animatorSet2.start();
+                                        break;
+                                    } else {
+                                        rectF.setEmpty();
+                                    }
+                                }
+                            }
+                            if (SystemClock.uptimeMillis() - kzcVar.w <= 700 && !kzcVar.s && viewGroup2.isAttachedToWindow()) {
+                                kzcVar.h.postOnAnimation(kzcVar.x);
+                                break;
+                            } else {
+                                kzcVar.u = true;
+                                vzcVar3.setAlpha(0.0f);
+                                izcVar2.setAlpha(0.0f);
+                                animatorSet2.setDuration(180L);
+                                animatorSet2.start();
+                                break;
+                            }
                         }
+                        break;
+                    case 1:
+                        kzcVar.d();
+                        break;
+                    default:
+                        kzcVar.t = true;
+                        break;
+                }
+            }
+        });
+        this.q = izcVar;
+        izcVar.setAlpha(0.001f);
+        izcVar.setPaused(false);
+        hzcVar.addView(izcVar, j0f.e(60, 60, 51));
+        viewGroup.addView(hzcVar, new ViewGroup.LayoutParams(-1, -1));
+        b(a.centerX(), a.centerY(), a.width());
+        final byte b3 = 2;
+        vzcVar2.l(new Runnable(this) { // from class: gzc
+            public final /* synthetic */ kzc b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b3;
+                kzc kzcVar = this.b;
+                switch (b22) {
+                    case 0:
+                        vzc vzcVar22 = kzcVar.d;
+                        float f = kzcVar.l;
+                        ViewGroup viewGroup2 = kzcVar.a;
+                        izc izcVar2 = kzcVar.q;
+                        AnimatorSet animatorSet2 = kzcVar.m;
+                        vzc vzcVar3 = kzcVar.i;
+                        RectF rectF = kzcVar.o;
+                        RectF rectF2 = kzcVar.n;
+                        if (!kzcVar.v && !kzcVar.u) {
+                            kzcVar.e();
+                            kzcVar.b(rectF2.centerX(), rectF2.centerY(), rectF2.width());
+                            em1 M6 = kzcVar.e.M6(kzcVar.f);
+                            if (M6 != null && M6.getWidth() > 0) {
+                                em1 em1Var = kzcVar.p;
+                                if (em1Var != M6) {
+                                    if (em1Var != null) {
+                                        em1Var.J0.i(false);
+                                    }
+                                    kzcVar.p = M6;
+                                } else {
+                                    M6 = em1Var;
+                                }
+                                swc swcVar = M6.J0.m;
+                                if (kzcVar.t && izcVar2.n && swcVar != null && swcVar.n && swcVar.getWidth() > 0 && !kzcVar.p.isLayoutRequested()) {
+                                    rectF.set(kzcVar.c(swcVar));
+                                    if (rectF.centerY() > 0.0f && rectF.centerY() < viewGroup2.getHeight() && f > 0.01f) {
+                                        kzcVar.u = true;
+                                        kzcVar.p.J0.i(true);
+                                        vzcVar3.c(vzcVar22);
+                                        vzcVar3.setAlpha(f);
+                                        vzcVar22.setAlpha(0.0f);
+                                        kzcVar.j.b(rectF2.centerX(), rectF2.centerY());
+                                        animatorSet2.start();
+                                        break;
+                                    } else {
+                                        rectF.setEmpty();
+                                    }
+                                }
+                            }
+                            if (SystemClock.uptimeMillis() - kzcVar.w <= 700 && !kzcVar.s && viewGroup2.isAttachedToWindow()) {
+                                kzcVar.h.postOnAnimation(kzcVar.x);
+                                break;
+                            } else {
+                                kzcVar.u = true;
+                                vzcVar3.setAlpha(0.0f);
+                                izcVar2.setAlpha(0.0f);
+                                animatorSet2.setDuration(180L);
+                                animatorSet2.start();
+                                break;
+                            }
+                        }
+                        break;
+                    case 1:
+                        kzcVar.d();
+                        break;
+                    default:
+                        kzcVar.t = true;
+                        break;
+                }
+            }
+        });
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        ofFloat.setDuration(600L);
+        ofFloat.setInterpolator(new LinearInterpolator());
+        ofFloat.addUpdateListener(new wwb(this, (byte) 20));
+        animatorSet.playTogether(ofFloat);
+        animatorSet.addListener(new jzc(this, w22Var, vzcVar));
+        hzcVar.post(r1);
+    }
+
+    public final void a(boolean z) {
+        if (this.v) {
+            return;
+        }
+        byte b = 1;
+        this.v = true;
+        gzc gzcVar = this.x;
+        hzc hzcVar = this.h;
+        hzcVar.removeCallbacks(gzcVar);
+        vzc vzcVar = this.i;
+        vzcVar.l(null);
+        em1 em1Var = this.p;
+        if (em1Var != null) {
+            em1Var.J0.i(false);
+            if (z && this.r >= 1.0f) {
+                RectF rectF = this.o;
+                if (!rectF.isEmpty() && this.p.isAttachedToWindow() && c.T(this.p.getMessageObject(), this.f)) {
+                    float centerY = (((rectF.centerY() - (Math.min(this.n.centerY(), rectF.centerY()) - pl.M(150.0f))) * 2.0f) / 0.6f) / pl.p;
+                    twc twcVar = this.p.J0;
+                    twcVar.l();
+                    axa axaVar = new axa(new zn4(0.0f));
+                    twcVar.b0 = axaVar;
+                    bxa bxaVar = new bxa(0.0f);
+                    bxaVar.a(0.65f);
+                    bxaVar.b(200.0f);
+                    axaVar.m = bxaVar;
+                    twcVar.b0.f(0.001f);
+                    twcVar.b0.a = Math.max(20.0f, Math.min(36.0f, centerY * 0.04f));
+                    twcVar.b0.b(new mwc(twcVar, b));
+                    twcVar.b0.h();
+                }
+            }
+        }
+        izc izcVar = this.q;
+        izcVar.setPaused(true);
+        hzcVar.removeView(izcVar);
+        vzcVar.setPaused(true);
+        hzcVar.removeView(vzcVar);
+        hzcVar.setClickable(false);
+        this.d.setAlpha(this.l);
+        w22 w22Var = this.c;
+        ViewGroup viewGroup = this.a;
+        if (w22Var == null) {
+            this.b.setTranslationY(0.0f);
+        } else {
+            w22Var.V0(1.0f);
+            if (z && this.j.d()) {
+                bw1 bw1Var = this.e;
+                if (bw1Var.getParentLayout() != null) {
+                    ViewGroup view = bw1Var.getParentLayout().getView();
+                    if (view.isAttachedToWindow()) {
+                        viewGroup.getLocationOnScreen(new int[2]);
+                        view.getLocationOnScreen(new int[2]);
+                        viewGroup.removeView(hzcVar);
+                        hzcVar.setTranslationX(r4[0] - r1[0]);
+                        hzcVar.setTranslationY(r4[1] - r1[1]);
+                        view.addView(hzcVar, new ViewGroup.LayoutParams(-1, -1));
+                        viewGroup = view;
                     }
                 }
-                if (str == null) {
-                    u31 I = c41.b0(nzcVar).I(R.raw.contact_check, qf6.M0(2131742825, null), qf6.M0(2131742823, null));
-                    I.j = 5000;
-                    I.j();
-                    break;
+            }
+        }
+        this.g.run();
+        pl.f3(new ixc(this, viewGroup, (byte) 4), 650L);
+    }
+
+    public final void b(float f, float f2, float f3) {
+        float M = pl.M(60.0f);
+        hzc hzcVar = this.h;
+        float f4 = M / 2.0f;
+        vzc vzcVar = this.i;
+        vzcVar.setTranslationX((f - hzcVar.getLeft()) - f4);
+        vzcVar.setTranslationY((f2 - hzcVar.getTop()) - f4);
+        float f5 = f3 / M;
+        vzcVar.setScaleX(f5);
+        vzcVar.setScaleY(f5);
+        float translationX = vzcVar.getTranslationX();
+        izc izcVar = this.q;
+        izcVar.setTranslationX(translationX);
+        izcVar.setTranslationY(vzcVar.getTranslationY());
+        izcVar.setScaleX(f5);
+        izcVar.setScaleY(f5);
+    }
+
+    public final RectF c(swc swcVar) {
+        w22 w22Var = this.c;
+        ViewGroup viewGroup = this.a;
+        if (w22Var == null) {
+            return j2d.a(swcVar, viewGroup);
+        }
+        ViewGroup viewGroup2 = (ViewGroup) swcVar.getRootView();
+        RectF a = j2d.a(swcVar, viewGroup2);
+        int[] iArr = new int[2];
+        viewGroup2.getLocationOnScreen(iArr);
+        a.offset(iArr[0], iArr[1]);
+        viewGroup.getLocationOnScreen(iArr);
+        a.offset(-iArr[0], -iArr[1]);
+        return a;
+    }
+
+    public final void d() {
+        izc izcVar = this.q;
+        if (izcVar == null) {
+            return;
+        }
+        vzc vzcVar = this.i;
+        float flightYaw = vzcVar.getFlightYaw();
+        float flightPitch = vzcVar.getFlightPitch();
+        if (this.p != null) {
+            float i = zt2.i(this.r, 0.55f, 0.45f, 1.0f, 0.0f);
+            float B = wub.B(i, 2.0f, 3.0f, i * i);
+            flightYaw += ((float) Math.IEEEremainder(this.p.J0.g() - flightYaw, 6.283185307179586d)) * B;
+            flightPitch += ((this.p.J0.k.F * 0.14f) - flightPitch) * B;
+        }
+        izcVar.r = flightYaw;
+        izcVar.s = flightPitch;
+        izcVar.w = true;
+        izcVar.x = true;
+    }
+
+    public final void e() {
+        vzc vzcVar = this.d;
+        if (vzcVar.isAttachedToWindow()) {
+            View rootView = vzcVar.getRootView();
+            ViewGroup viewGroup = this.a;
+            if (rootView == viewGroup.getRootView()) {
+                w22 w22Var = this.c;
+                RectF rectF = this.n;
+                if (w22Var == null) {
+                    j2d.f(vzcVar, this.b, viewGroup, rectF);
                 } else {
-                    c41.b0(nzcVar).f0(str, false);
-                    break;
+                    rectF.set(j2d.a(vzcVar, viewGroup));
+                    rectF.offset(0.0f, -w22Var.E1);
                 }
+            }
         }
     }
 }

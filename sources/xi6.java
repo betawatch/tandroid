@@ -1,33 +1,31 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xi6 implements RequestDelegate {
+public final /* synthetic */ class xi6 implements nd {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gj6 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ dm6 b;
 
-    public /* synthetic */ xi6(gj6 gj6Var, String str, byte b) {
+    public /* synthetic */ xi6(dm6 dm6Var, byte b) {
         this.a = b;
-        this.b = gj6Var;
-        this.c = str;
+        this.b = dm6Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // nd
+    public final void n(qd qdVar, int i) {
         byte b = this.a;
-        String str = this.c;
-        gj6 gj6Var = this.b;
+        dm6 dm6Var = this.b;
         switch (b) {
             case 0:
-                pl.e3(new zi6(gj6Var, tL_error, str, tLObject));
+                dm6Var.b[dm6Var.a].e();
+                dm6Var.y1(true, true);
                 break;
             default:
-                pl.e3(new zi6(gj6Var, tL_error, tLObject, str));
+                dm6Var.m0 = true;
+                if (dm6Var.a != 0) {
+                    dm6Var.J1(0, true, null, true);
+                    break;
+                }
                 break;
         }
     }

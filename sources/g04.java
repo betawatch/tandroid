@@ -7,9 +7,9 @@ import android.graphics.Rect;
 import java.util.ArrayList;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class g04 extends ht3 {
+public final class g04 extends it3 {
     public int N;
     public ArrayList O;
     public final ArrayList P = new ArrayList();
@@ -19,14 +19,14 @@ public final class g04 extends ht3 {
         this.Q = h04Var;
     }
 
-    @Override // ht3
+    @Override // it3
     public final void a(Canvas canvas, long j, int i, int i2, float f) {
         ArrayList arrayList = this.O;
         if (arrayList == null) {
             return;
         }
         boolean z = true;
-        boolean z2 = arrayList.size() <= 3 || mka.o() == 0;
+        boolean z2 = arrayList.size() <= 3 || tla.o() == 0;
         if (!z2) {
             for (int i3 = 0; i3 < this.O.size(); i3++) {
                 i04 i04Var = (i04) this.O.get(i3);
@@ -45,7 +45,7 @@ public final class g04 extends ht3 {
         k();
     }
 
-    @Override // ht3
+    @Override // it3
     public final void c(Canvas canvas) {
         int i = 0;
         while (true) {
@@ -59,7 +59,7 @@ public final class g04 extends ht3 {
         }
     }
 
-    @Override // ht3
+    @Override // it3
     public final void d(Canvas canvas, float f) {
         em emVar;
         if (this.O != null) {
@@ -81,7 +81,7 @@ public final class g04 extends ht3 {
         }
     }
 
-    @Override // ht3
+    @Override // it3
     public final void g() {
         int i = 0;
         while (true) {
@@ -97,7 +97,7 @@ public final class g04 extends ht3 {
         }
     }
 
-    @Override // ht3
+    @Override // it3
     public final void i(long j) {
         em emVar;
         PorterDuffColorFilter porterDuffColorFilter;
@@ -107,19 +107,19 @@ public final class g04 extends ht3 {
         for (int i = 0; i < this.O.size(); i++) {
             i04 i04Var = (i04) this.O.get(i);
             pm pmVar = i04Var.c;
-            gr5[] gr5VarArr = i04Var.a;
+            nr5[] nr5VarArr = i04Var.a;
             if (pmVar != null && (emVar = (em) p04Var.h1.get(pmVar.getDocumentId())) != null && emVar.k != null) {
                 emVar.s(j);
                 vl vlVar = emVar.k;
                 int i2 = this.L;
-                gr5 Q = vlVar.Q(gr5VarArr[i2], i2);
-                gr5VarArr[i2] = Q;
+                nr5 Q = vlVar.Q(nr5VarArr[i2], i2);
+                nr5VarArr[i2] = Q;
                 Q.c = j;
-                emVar.setAlpha(es7.d4);
+                emVar.setAlpha(rt7.d4);
                 Rect rect = pl.Q;
                 rect.set(i04Var.getPaddingLeft() + i04Var.getLeft(), i04Var.getPaddingTop(), i04Var.getRight() - i04Var.getPaddingRight(), i04Var.getMeasuredHeight() - i04Var.getPaddingBottom());
-                gr5VarArr[i2].d(rect);
-                int v0 = wtb.v0(wtb.G6, p04Var.H0);
+                nr5VarArr[i2].d(rect);
+                int v0 = lvb.v0(lvb.G6, p04Var.H0);
                 if (v0 != p04Var.K1 || (porterDuffColorFilter = p04Var.J1) == null) {
                     p04Var.K1 = v0;
                     porterDuffColorFilter = new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN);

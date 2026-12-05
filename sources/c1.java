@@ -22,7 +22,7 @@ import org.telegram.ui.j;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class c1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -89,7 +89,7 @@ public final /* synthetic */ class c1 implements Runnable {
                             try {
                                 e1Var.d.run();
                             } catch (Throwable th) {
-                                ve4.g(th, true);
+                                ef4.g(th, true);
                             }
                         }
                     } catch (InterruptedException unused2) {
@@ -98,27 +98,27 @@ public final /* synthetic */ class c1 implements Runnable {
                 break;
             case 1:
                 q1 q1Var = (q1) this.b;
-                we6 we6Var = q1Var.d;
-                if (we6Var != null) {
-                    q1Var.h.F.m(we6Var, true);
+                gf6 gf6Var = q1Var.d;
+                if (gf6Var != null) {
+                    q1Var.h.F.m(gf6Var, true);
                     return;
                 }
                 return;
             case 2:
-                ((fj7) this.b).run();
+                ((qj7) this.b).run();
                 return;
             case 3:
-                ft6 ft6Var = (ft6) this.b;
+                pt6 pt6Var = (pt6) this.b;
                 Drawable drawable = ActionBarLayout.w1;
-                pl.e3(ft6Var);
+                pl.e3(pt6Var);
                 return;
             case 4:
-                ((q7) this.b).setSelectedForDelete(false);
+                ((r7) this.b).setSelectedForDelete(false);
                 return;
             case 5:
-                w7 w7Var = (w7) this.b;
-                w7Var.a0 = true;
-                pl.l2(new kg2(w7Var, r5), 8.0f);
+                x7 x7Var = (x7) this.b;
+                x7Var.a0 = true;
+                pl.l2(new jg2(x7Var, r5), 8.0f);
                 return;
             case 6:
                 ((fb) this.b).x.g3.O(true);
@@ -151,7 +151,7 @@ public final /* synthetic */ class c1 implements Runnable {
                     window.setAttributes(layoutParams2);
                     return;
                 } catch (Throwable th2) {
-                    ve4.g(th2, true);
+                    ef4.g(th2, true);
                     return;
                 }
             case 9:
@@ -164,7 +164,7 @@ public final /* synthetic */ class c1 implements Runnable {
                     try {
                         animation = AnimationUtils.loadAnimation(wdVar.getContext(), i9);
                     } catch (Resources.NotFoundException e) {
-                        ve4.g(e, true);
+                        ef4.g(e, true);
                     }
                 }
                 ViewGroup viewGroup = wdVar.o1;
@@ -185,9 +185,9 @@ public final /* synthetic */ class c1 implements Runnable {
                 pl.G3((EditText) this.b);
                 return;
             case 12:
-                zla zlaVar = (zla) this.b;
-                if (zlaVar.getAdapter() != null) {
-                    zlaVar.getAdapter().f();
+                hna hnaVar = (hna) this.b;
+                if (hnaVar.getAdapter() != null) {
+                    hnaVar.getAdapter().f();
                     return;
                 }
                 return;
@@ -200,14 +200,14 @@ public final /* synthetic */ class c1 implements Runnable {
                 am amVar = (am) this.b;
                 ArrayList arrayList = new ArrayList(amVar.c);
                 amVar.c.clear();
-                pj7.a0(amVar.e).a.b(new wl(amVar, arrayList, (byte) 0));
+                ak7.a0(amVar.e).a.b(new wl(amVar, arrayList, (byte) 0));
                 amVar.d = null;
                 return;
             case 15:
                 ((cm) this.b).invalidate();
                 return;
             case 16:
-                ((nva) this.b).h();
+                ((axa) this.b).h();
                 return;
             case 17:
                 vn vnVar = (vn) this.b;
@@ -239,7 +239,7 @@ public final /* synthetic */ class c1 implements Runnable {
                 o oVar2 = ((j) ((ev) this.b).b).y;
                 View view = oVar2.P;
                 if (view != null) {
-                    oVar2.Q.addView(view, sye.c(-1.0f, -1));
+                    oVar2.Q.addView(view, j0f.c(-1.0f, -1));
                     oVar2.Q.setVisibility(0);
                     return;
                 }
@@ -289,7 +289,7 @@ public final /* synthetic */ class c1 implements Runnable {
                     }
                     TL_iv.PageBlock pageBlock = (i3 < 0 || i3 >= arrayList2.size()) ? null : (TL_iv.PageBlock) arrayList2.get(i3);
                     if (pageBlock == null || pageBlock.cachedHeight == 0 || pageBlock.cachedWidth != View.MeasureSpec.getSize(makeMeasureSpec)) {
-                        pd9 a = qxVar.a(uwVar, qx.I(pageBlock));
+                        ue9 a = qxVar.a(uwVar, qx.I(pageBlock));
                         View view2 = a.a;
                         i4 = i11;
                         i5 = i12;
@@ -317,7 +317,7 @@ public final /* synthetic */ class c1 implements Runnable {
                         i6 = 0;
                     }
                 }
-                pl.e3(new fj7(qxVar, i12, iArr, iArr2));
+                pl.e3(new qj7(qxVar, i12, iArr, iArr2));
                 return;
             case 26:
                 a();
@@ -327,20 +327,20 @@ public final /* synthetic */ class c1 implements Runnable {
                     ((xy) ((h0) this.b).b).d();
                     return;
                 } catch (Exception e2) {
-                    ve4.g(e2, true);
+                    ef4.g(e2, true);
                     return;
                 }
             case 28:
-                x22 x22Var = ((ry) this.b).b;
-                DialogInterface.OnDismissListener onDismissListener = x22Var.R;
+                w22 w22Var = ((ry) this.b).b;
+                DialogInterface.OnDismissListener onDismissListener = w22Var.R;
                 if (onDismissListener != null) {
-                    onDismissListener.onDismiss(x22Var);
+                    onDismissListener.onDismiss(w22Var);
                 }
                 try {
-                    x22Var.d();
+                    w22Var.d();
                     return;
                 } catch (Exception e3) {
-                    ve4.g(e3, true);
+                    ef4.g(e3, true);
                     return;
                 }
             default:

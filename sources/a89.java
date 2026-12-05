@@ -1,158 +1,53 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class a89 extends FrameLayout {
-    public final o79 a;
-    public final o79 b;
-    public final fg0 c;
-    public md8 d;
-    public z79 e;
-    public int f;
+public abstract class a89 {
+    public static final DecelerateInterpolator a = new DecelerateInterpolator();
+    public static final LinearInterpolator b;
+    public static final z79 c;
+    public static final z79 d;
+    public static final z79 e;
+    public static final z79 f;
+    public static final z79 g;
+    public static final z79 h;
+    public static final z79 i;
+    public static final z79 j;
+    public static final z79 k;
+    public static final z79 l;
+    public static final z79 m;
+    public static final z79 n;
+    public static final z79 o;
+    public static final z79 p;
+    public static final z79 q;
+    public static final z79 r;
+    public static final z79 s;
+    public static final z79 t;
 
-    public a89(Activity activity) {
-        super(activity);
-        this.f = 0;
-        setWillNotDraw(false);
-        o79 o79Var = new o79(activity);
-        this.a = o79Var;
-        o79 o79Var2 = new o79(activity);
-        this.b = o79Var2;
-        o79Var.f(R.raw.star_stroke, 37, 37, null);
-        o79Var2.f(R.raw.star_fill, 37, 37, null);
-        o79Var2.setAlpha(0.0f);
-        addView(o79Var, sye.c(37.0f, 37));
-        addView(o79Var2, sye.c(37.0f, 37));
-        fg0 h0 = wtb.h0(pl.M(37.0f), 0, mo2.o(-1, 76));
-        this.c = h0;
-        h0.setCallback(this);
-        setClickable(true);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        z79 z79Var;
-        int action = motionEvent.getAction();
-        byte b = 0;
-        if (action == 0) {
-            z79 z79Var2 = this.e;
-            if (z79Var2 != null) {
-                a89[] a89VarArr = (a89[]) ((hp0) ((i48) z79Var2).b).d;
-                while (true) {
-                    if (b > this.f) {
-                        break;
-                    }
-                    a89 a89Var = a89VarArr[b];
-                    o79 o79Var = a89Var.a;
-                    o79 o79Var2 = a89Var.b;
-                    o79Var.animate().alpha(0.0f).scaleX(0.8f).scaleY(0.8f).setDuration(250L).start();
-                    o79Var2.animate().alpha(1.0f).scaleX(0.8f).scaleY(0.8f).setDuration(250L).start();
-                    b++;
-                }
-                for (int i = r7 + 1; i < a89VarArr.length; i++) {
-                    a89 a89Var2 = a89VarArr[i];
-                    o79 o79Var3 = a89Var2.a;
-                    o79 o79Var4 = a89Var2.b;
-                    o79Var3.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                    o79Var4.animate().alpha(0.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                }
-            }
-        } else if (action == 1) {
-            z79 z79Var3 = this.e;
-            if (z79Var3 != null) {
-                a89[] a89VarArr2 = (a89[]) ((hp0) ((i48) z79Var3).b).d;
-                for (int i2 = 0; i2 <= this.f; i2++) {
-                    a89 a89Var3 = a89VarArr2[i2];
-                    o79 o79Var5 = a89Var3.a;
-                    o79 o79Var6 = a89Var3.b;
-                    o79Var5.animate().scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                    o79Var6.animate().scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                }
-            }
-            if (this.d != null) {
-                int[] iArr = new int[2];
-                getLocationOnScreen(iArr);
-                int i3 = iArr[0];
-                int i4 = iArr[1];
-                md8 md8Var = this.d;
-                float width = (getWidth() / 2.0f) + i3;
-                float height = (getHeight() / 2.0f) + i4;
-                int i5 = this.f + 1;
-                hp0 hp0Var = (hp0) md8Var.b;
-                Activity activity = (Activity) md8Var.c;
-                if (i5 >= 4) {
-                    o79 o79Var7 = new o79(activity);
-                    int M = pl.M(133.0f);
-                    o79Var7.f(R.raw.rate, es7.Q1, es7.Q1, null);
-                    int[] iArr2 = new int[2];
-                    hp0Var.getLocationOnScreen(iArr2);
-                    int i6 = iArr2[0];
-                    int i7 = iArr2[1];
-                    hp0Var.addView(o79Var7, sye.c(133.0f, es7.Q1));
-                    float f = M / 2.0f;
-                    o79Var7.setTranslationX((width - i6) - f);
-                    o79Var7.setTranslationY((height - i7) - f);
-                    o79Var7.setOnAnimationEndListener(new y79(hp0Var, o79Var7, b));
-                    o79Var7.d();
-                }
-                zpc zpcVar = (zpc) hp0Var.e;
-                if (zpcVar != null) {
-                    zpcVar.b.M = i5;
-                }
-            }
-        } else if (action == 3 && (z79Var = this.e) != null) {
-            for (a89 a89Var4 : (a89[]) ((hp0) ((i48) z79Var).b).d) {
-                o79 o79Var8 = a89Var4.a;
-                o79 o79Var9 = a89Var4.b;
-                o79Var8.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-                o79Var9.animate().alpha(0.0f).scaleX(1.0f).scaleY(1.0f).setDuration(250L).start();
-            }
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        fg0 fg0Var = this.c;
-        if (fg0Var != null) {
-            fg0Var.setState(getDrawableState());
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        fg0 fg0Var = this.c;
-        if (fg0Var != null) {
-            fg0Var.jumpToCurrentState();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int width = getWidth();
-        int height = getHeight();
-        fg0 fg0Var = this.c;
-        fg0Var.setBounds(0, 0, width, height);
-        fg0Var.draw(canvas);
-    }
-
-    public void setAllStarsProvider(z79 z79Var) {
-        this.e = z79Var;
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.c == drawable || super.verifyDrawable(drawable);
+    static {
+        LinearInterpolator linearInterpolator = new LinearInterpolator();
+        b = linearInterpolator;
+        c = b89.j(new DecelerateInterpolator(), 0, rt7.O3, rt7.O3, false);
+        d = b89.j(linearInterpolator, 0, rt7.O3, rt7.O3, false);
+        e = b89.j(new DecelerateInterpolator(), rt7.w3, rt7.O3, rt7.O3, false);
+        f = b89.j(new j63(0.7f, -0.6f, 0.4f, 1.0f), 0, rt7.d3, 560, false);
+        g = b89.j(new j63(0.7f, -0.6f, 0.4f, 1.0f), rt7.d3, 400, 560, true);
+        h = b89.j(new DecelerateInterpolator(), 0, rt7.f2, 560, false);
+        i = b89.j(new DecelerateInterpolator(), rt7.n3, 425, 560, false);
+        j63 j63Var = j63.h;
+        j = b89.j(j63Var, 0, rt7.q5, 560, false);
+        k = b89.j(j63Var, 40, rt7.q5, 560, false);
+        l = b89.j(new DecelerateInterpolator(), 0, rt7.Y3, 560, false);
+        m = b89.j(j63Var, 0, 460, 560, false);
+        n = b89.j(j63Var, 0, rt7.v5, 560, false);
+        o = b89.j(new DecelerateInterpolator(), rt7.f2, rt7.Y3, 560, false);
+        p = b89.j(new DecelerateInterpolator(), rt7.d3, 480, 560, false);
+        q = b89.j(j63Var, 60, rt7.q5, 560, false);
+        r = b89.j(j63Var, 90, 380, 560, false);
+        s = b89.j(j63Var, rt7.u1, 440, 560, false);
+        t = b89.j(new DecelerateInterpolator(), rt7.d3, 460, 560, false);
     }
 }

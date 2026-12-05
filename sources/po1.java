@@ -1,50 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class po1 implements jic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cw1 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ sv0 d;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ po1(byte b, sv0 sv0Var, cw1 cw1Var, String str) {
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class po1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bw1 b;
+    public final /* synthetic */ TLRPC.User c;
+
+    public /* synthetic */ po1(bw1 bw1Var, TLRPC.User user, byte b) {
         this.a = b;
-        this.b = cw1Var;
-        this.c = str;
-        this.d = sv0Var;
+        this.b = bw1Var;
+        this.c = user;
     }
 
-    @Override // jic
-    public final void a(Object obj, Object obj2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        sv0 sv0Var = this.d;
-        String str = this.c;
-        cw1 cw1Var = this.b;
-        Boolean bool = (Boolean) obj;
-        Boolean bool2 = (Boolean) obj2;
-        cw1Var.getClass();
+        TLRPC.User user = this.c;
+        bw1 bw1Var = this.b;
         switch (b) {
             case 0:
-                if (bool.booleanValue()) {
-                    if (bool2.booleanValue()) {
-                        cw1Var.getMessagesController().m(str, true);
-                    }
-                    sv0Var.run();
-                    l11.o(cw1Var.getParentActivity(), str, false, null);
-                    break;
-                }
+                bw1Var.presentFragment(bw1.ga(user.id));
                 break;
             default:
-                if (bool.booleanValue()) {
-                    if (bool2.booleanValue()) {
-                        cw1Var.getMessagesController().m(str, false);
-                    }
-                    sv0Var.run();
-                    cw1Var.getParentActivity();
-                    l11.p(str);
-                    break;
-                }
+                bw1Var.Ca(user);
                 break;
         }
     }

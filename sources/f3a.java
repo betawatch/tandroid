@@ -1,43 +1,136 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class f3a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h3a b;
-    public final /* synthetic */ ArrayList c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class f3a extends View {
+    public e3a a;
+    public final um b;
+    public final hm0 c;
+    public nb9 d;
+    public boolean e;
+    private final Path f;
+    public final RectF h;
+    public final RectF n;
+    public boolean r;
+    public final /* synthetic */ g3a s;
 
-    public /* synthetic */ f3a(h3a h3aVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = h3aVar;
-        this.c = arrayList;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f3a(g3a g3aVar, Context context) {
+        super(context);
+        this.s = g3aVar;
+        this.b = new um(this, 0L, 260L, j63.h);
+        this.f = new Path();
+        this.h = new RectF();
+        this.n = new RectF();
+        x6f.a(this);
+        jm0 jm0Var = g3aVar.w;
+        if (jm0Var != null) {
+            hm0 c = jm0Var.c(this, null, false);
+            c.q(g3aVar.x);
+            c.v(pl.M(5.0f));
+            c.s = false;
+            fm0 fm0Var = c.h0;
+            if (fm0Var != null) {
+                fm0Var.g(false);
+            }
+            xq8.r(c, pl.M(6.0f), 4.0f);
+            this.c = c;
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        h3a h3aVar = this.b;
-        switch (b) {
-            case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    u87 u87Var = new u87(h3aVar.currentAccount, (TLRPC.Message) arrayList.get(i), false, true);
-                    u87Var.C0 = true;
-                    h3aVar.getSendMessagesHelper().j0(0L, u87Var, true);
-                }
-                break;
-            default:
-                h3aVar.getClass();
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    u87 u87Var2 = (u87) h3aVar.getMessagesController().V.f(((Long) arrayList.get(i2)).longValue());
-                    if (u87Var2 != null) {
-                        u87Var2.Z = true;
-                    }
-                }
-                break;
+    public final void a(boolean z, boolean z2) {
+        if (this.e == z) {
+            return;
         }
+        this.e = z;
+        e3a e3aVar = this.a;
+        if (e3aVar != null) {
+            e3aVar.o = z;
+            um umVar = this.b;
+            if (z2) {
+                e3aVar.h = e3aVar.M;
+                e3aVar.f = e3aVar.N;
+                e3aVar.g = e3aVar.O;
+                umVar.e(true, 0.0f);
+            } else {
+                umVar.e(true, 1.0f);
+            }
+            invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (this.r) {
+            return;
+        }
+        e3a e3aVar = this.a;
+        if (e3aVar != null) {
+            e3aVar.a();
+        }
+        this.r = true;
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        if (this.r) {
+            e3a e3aVar = this.a;
+            if (e3aVar != null) {
+                e3aVar.b();
+            }
+            this.r = false;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        g3a g3aVar = this.s;
+        Paint paint = g3aVar.y;
+        int width = (getWidth() - this.a.z) / 2;
+        int height = getHeight();
+        e3a e3aVar = this.a;
+        int i = e3aVar.A;
+        int i2 = (height - i) / 2;
+        hm0 hm0Var = this.c;
+        if (hm0Var != null) {
+            Rect rect = pl.Q;
+            rect.set(width, i2, e3aVar.z + width, i + i2);
+            RectF rectF = this.n;
+            rectF.set(rect);
+            RectF rectF2 = this.h;
+            if (!rectF.equals(rectF2)) {
+                rectF2.set(rectF);
+                ob9.h(rectF2, rectF, this.f);
+            }
+            rect.inset(-pl.M(4.0f), -pl.M(4.0f));
+            rect.right = pl.M(1.0f) + rect.right;
+            hm0Var.setBounds(rect);
+            canvas.save();
+            canvas.clipPath(this.f);
+            hm0Var.draw(canvas);
+            hvb hvbVar = g3aVar.c;
+            paint.setColor((hvbVar == null ? !lvb.I.o() : !hvbVar.b()) ? -1 : 687865855);
+            canvas.drawPath(this.f, paint);
+            canvas.restore();
+        }
+        this.a.d(canvas, width, i2, this.b.e(false, 1.0f), 1.0f, false, false, 0.0f);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int M = pl.M(8.67f);
+        e3a e3aVar = this.a;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M + (e3aVar != null ? e3aVar.z : pl.M(44.33f)), TLObject.FLAG_30), i2);
     }
 }

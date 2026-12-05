@@ -1,29 +1,29 @@
 // default package
 
-import android.content.Context;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class zfd implements bod, wu3, ks2, gqf {
-    @Override // ks2
-    public final Object X(sn2 sn2Var) {
-        return new hf9(sn2Var.e(khe.class));
+public final class zfd extends c4 {
+    public static final Parcelable.Creator<zfd> CREATOR = new ydd((byte) 12);
+    public final int a;
+    public final su2 b;
+    public final jgd c;
+
+    public zfd(int i, su2 su2Var, jgd jgdVar) {
+        this.a = i;
+        this.b = su2Var;
+        this.c = jgdVar;
     }
 
-    @Override // wu3
-    public final int a(Context context, String str, boolean z) {
-        return yu3.d(context, str, z);
-    }
-
-    @Override // wu3
-    public final int b(Context context, String str) {
-        return yu3.a(context, str);
-    }
-
-    @Override // bod
-    public final byte[] c(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        q6f.k(parcel, 2, this.b, i);
+        q6f.k(parcel, 3, this.c, i);
+        q6f.s(parcel, r);
     }
 }

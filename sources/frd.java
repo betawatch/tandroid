@@ -1,37 +1,8 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class frd extends mod {
-    public final transient prd h;
-    public final transient jrd n;
-
-    public frd(prd prdVar, jrd jrdVar) {
-        super((byte) 1);
-        this.h = prdVar;
-        this.n = jrdVar;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.h.get(obj) != null;
-    }
-
-    @Override // ikd
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        this.h.getClass();
-        return 1;
-    }
+public abstract class frd {
+    public static final ab4 a = new ab4("is_user_verifying_platform_authenticator_available_for_credential", 1);
+    public static final ab4 b = new ab4("is_user_verifying_platform_authenticator_available", 1);
 }

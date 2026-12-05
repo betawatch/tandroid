@@ -1,78 +1,166 @@
 // default package
 
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class sm2 {
-    public static ArrayList f;
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int[] d;
-    public final ArrayList e = new ArrayList();
+public final class sm2 extends Drawable {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final Path d;
+    public final float[] e;
+    public final boolean f;
 
-    public sm2(String str) {
-        str = str == null ? "." : str;
-        this.a = str;
-        String[] split = str.split("/");
-        int length = split.length;
-        this.c = length;
-        this.d = new int[length];
-        int i = 0;
-        for (int i2 = 0; i2 < split.length; i2++) {
-            this.d[i2] = split[i2].length();
-            i = Math.max(i, split[i2].length());
-        }
-        this.b = i;
-        for (int i3 = 0; i3 < split.length; i3++) {
-            for (int i4 = 0; i4 < split[i3].length(); i4++) {
-                this.e.add(new rm2(this, i4, i3));
-            }
-        }
-    }
-
-    public static ArrayList a() {
-        if (f == null) {
-            ArrayList arrayList = new ArrayList();
-            f = arrayList;
-            arrayList.add(new sm2("./."));
-            f.add(new sm2(".."));
-            f.add(new sm2("../."));
-            f.add(new sm2("./.."));
-            f.add(new sm2("././."));
-            f.add(new sm2("..."));
-            f.add(new sm2("../.."));
-            f.add(new sm2("./../.."));
-            f.add(new sm2("../../."));
-            f.add(new sm2("../../.."));
-            boolean z = e21.a;
-        }
-        return f;
-    }
-
-    public static int b() {
-        ArrayList a = a();
-        int size = a.size();
-        int i = 0;
+    public sm2(rm2 rm2Var, boolean z) {
+        rm2 rm2Var2 = rm2Var;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.c = new Paint(1);
+        Path path = new Path();
+        this.d = path;
+        this.e = new float[8];
+        this.f = z;
+        paint.setColor(-1);
+        float O = pl.O(13.333333f);
+        float O2 = pl.O(18.666666f);
+        float O3 = pl.O(3.0f);
+        float O4 = pl.O(10.0f);
+        float O5 = pl.O(15.333333f);
+        float O6 = pl.O(1.0f);
+        float f = 1.33f;
+        float O7 = pl.O(1.33f);
+        path.setFillType(Path.FillType.EVEN_ODD);
+        RectF rectF = pl.P;
+        float f2 = 2.0f;
+        rectF.set((-O) / 2.0f, (-O2) / 2.0f, O / 2.0f, O2 / 2.0f);
+        path.addRoundRect(rectF, O3, O3, Path.Direction.CW);
+        ArrayList arrayList = rm2Var2.e;
+        int i = rm2Var2.c;
+        int size = arrayList.size();
         int i2 = 0;
-        while (i2 < size) {
-            Object obj = a.get(i2);
-            i2++;
-            i = Math.max(i, ((sm2) obj).e.size());
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            int i4 = i3 + 1;
+            qm2 qm2Var = (qm2) obj;
+            int[] iArr = rm2Var2.d;
+            float f3 = f;
+            int i5 = qm2Var.c;
+            int i6 = qm2Var.b;
+            int i7 = iArr[i5];
+            float f4 = f2;
+            int i8 = i7 - 1;
+            float max = (O4 - (Math.max(i2, i8) * O7)) / i7;
+            int i9 = i - 1;
+            int i10 = i2;
+            float max2 = (O5 - (Math.max(i2, i9) * O7)) / i;
+            RectF rectF2 = pl.P;
+            ArrayList arrayList2 = arrayList;
+            float f5 = (-O4) / f4;
+            int i11 = i;
+            float f6 = i6;
+            float f7 = (max * f6) + f5;
+            float f8 = f6 * O7;
+            int i12 = size;
+            float f9 = (-O5) / f4;
+            float f10 = O4;
+            float f11 = i5;
+            float f12 = (max2 * f11) + f9;
+            float f13 = f11 * O7;
+            float f14 = O5;
+            float f15 = f13 + f12;
+            float f16 = O6;
+            rectF2.set(f8 + f7, f15, zt2.h(max, i6 + 1, f5, f8), zt2.h(max2, i5 + 1, f9, f13));
+            float[] fArr = this.e;
+            float f17 = 0.0f;
+            float f18 = (i6 == 0 && i5 == 0) ? f16 : 0.0f;
+            fArr[1] = f18;
+            fArr[i10] = f18;
+            float f19 = (i6 == i8 && i5 == 0) ? f16 : 0.0f;
+            fArr[3] = f19;
+            fArr[2] = f19;
+            float f20 = (i6 == i8 && i5 == i9) ? f16 : 0.0f;
+            fArr[5] = f20;
+            fArr[4] = f20;
+            if (i6 == 0 && i5 == i9) {
+                f17 = f16;
+            }
+            fArr[7] = f17;
+            fArr[6] = f17;
+            this.d.addRoundRect(rectF2, fArr, Path.Direction.CW);
+            rm2Var2 = rm2Var;
+            f = f3;
+            f2 = f4;
+            i2 = i10;
+            arrayList = arrayList2;
+            i = i11;
+            i3 = i4;
+            size = i12;
+            O4 = f10;
+            O6 = f16;
+            O5 = f14;
         }
-        return i;
+        Paint paint2 = this.b;
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        this.b.setStrokeWidth(pl.M(3.33f));
+        this.b.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        this.c.setStyle(style);
+        this.c.setStrokeWidth(pl.M(f));
+        this.c.setColor(-1);
+        this.c.setStrokeCap(Paint.Cap.ROUND);
+        this.c.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof sm2)) {
-            return false;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        boolean z = this.f;
+        if (z) {
+            canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, rt7.d4, 31);
+        } else {
+            canvas.save();
         }
-        return TextUtils.equals(this.a, ((sm2) obj).a);
+        canvas.translate(getBounds().centerX(), getBounds().centerY());
+        canvas.drawPath(this.d, this.a);
+        if (z) {
+            canvas.drawLine(-pl.M(8.66f), -pl.M(8.66f), pl.M(8.66f), pl.M(8.66f), this.b);
+            canvas.drawLine(-pl.M(8.66f), -pl.M(8.66f), pl.M(8.66f), pl.M(8.66f), this.c);
+        }
+        canvas.restore();
     }
 
-    public final String toString() {
-        return this.a;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return pl.M(32.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return pl.M(32.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

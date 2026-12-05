@@ -1,80 +1,68 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class aze {
-    public static void a(ekb ekbVar, int i, lv2 lv2Var) {
-        long d = ekbVar.d(i);
-        List f = ekbVar.f(d);
-        if (f.isEmpty()) {
-            return;
-        }
-        if (i == ekbVar.g() - 1) {
-            knb.c();
-            return;
-        }
-        long d2 = ekbVar.d(i + 1) - ekbVar.d(i);
-        if (d2 > 0) {
-            lv2Var.accept(new p63(d, d2, f));
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0059 A[LOOP:0: B:14:0x0053->B:16:0x0059, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0063  */
-    /* JADX WARN: Removed duplicated region for block: B:31:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void b(ekb ekbVar, nkb nkbVar, lv2 lv2Var) {
-        int a;
-        boolean z;
-        int i;
-        long j = nkbVar.a;
-        if (j == -9223372036854775807L) {
-            a = 0;
-        } else {
-            a = ekbVar.a(j);
-            if (a == -1) {
-                a = ekbVar.g();
-            }
-            if (a > 0 && ekbVar.d(a - 1) == j) {
-                a--;
-            }
-        }
-        if (j != -9223372036854775807L && a < ekbVar.g()) {
-            List f = ekbVar.f(j);
-            long d = ekbVar.d(a);
-            if (!f.isEmpty()) {
-                long j2 = nkbVar.a;
-                if (j2 < d) {
-                    lv2Var.accept(new p63(j2, d - j2, f));
-                    z = true;
-                    for (i = a; i < ekbVar.g(); i++) {
-                        a(ekbVar, i, lv2Var);
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
+    java.lang.NullPointerException: Cannot invoke "java.util.List.iterator()" because the return value of "jadx.core.dex.visitors.regions.SwitchOverStringVisitor$SwitchData.getNewCases()" is null
+    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.restoreSwitchOverString(SwitchOverStringVisitor.java:109)
+    	at jadx.core.dex.visitors.regions.SwitchOverStringVisitor.visitRegion(SwitchOverStringVisitor.java:66)
+    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterativeStepInternal(DepthRegionTraversal.java:77)
+    	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseIterativeStepInternal(DepthRegionTraversal.java:82)
+     */
+    public static final Class a(zj2 zj2Var) {
+        Class a = zj2Var.a();
+        if (a.isPrimitive()) {
+            String name = a.getName();
+            switch (name.hashCode()) {
+                case -1325958191:
+                    if (name.equals("double")) {
+                        return Double.class;
                     }
-                    if (nkbVar.b) {
-                        return;
+                    break;
+                case 104431:
+                    if (name.equals("int")) {
+                        return Integer.class;
                     }
-                    if (z) {
-                        a--;
+                    break;
+                case 3039496:
+                    if (name.equals("byte")) {
+                        return Byte.class;
                     }
-                    for (int i2 = 0; i2 < a; i2++) {
-                        a(ekbVar, i2, lv2Var);
+                    break;
+                case 3052374:
+                    if (name.equals("char")) {
+                        return Character.class;
                     }
-                    if (z) {
-                        lv2Var.accept(new p63(ekbVar.d(a), j - ekbVar.d(a), ekbVar.f(j)));
-                        return;
+                    break;
+                case 3327612:
+                    if (name.equals("long")) {
+                        return Long.class;
                     }
-                    return;
-                }
+                    break;
+                case 3625364:
+                    if (name.equals("void")) {
+                        return Void.class;
+                    }
+                    break;
+                case 64711720:
+                    if (name.equals("boolean")) {
+                        return Boolean.class;
+                    }
+                    break;
+                case 97526364:
+                    if (name.equals("float")) {
+                        return Float.class;
+                    }
+                    break;
+                case 109413500:
+                    if (name.equals("short")) {
+                        return Short.class;
+                    }
+                    break;
             }
         }
-        z = false;
-        while (i < ekbVar.g()) {
-        }
-        if (nkbVar.b) {
-        }
+        return a;
     }
 }

@@ -10,21 +10,21 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class f54 extends FrameLayout {
-    public final stb a;
+    public final hvb a;
     public final TextView b;
     public final RadialProgressView c;
-    public final o79 d;
+    public final x89 d;
     public boolean e;
     public int f;
 
-    public f54(Context context, stb stbVar) {
+    public f54(Context context, hvb hvbVar) {
         super(context);
-        this.a = stbVar;
+        this.a = hvbVar;
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        addView(radialProgressView, sye.c(-2.0f, -2));
+        addView(radialProgressView, j0f.c(-2.0f, -2));
         this.c = radialProgressView;
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setPadding(pl.M(20.0f), 0, pl.M(20.0f), 0);
@@ -32,31 +32,31 @@ public final class f54 extends FrameLayout {
         linearLayout.setClipChildren(false);
         linearLayout.setClipToPadding(false);
         linearLayout.setOrientation(1);
-        o79 o79Var = new o79(context);
-        this.d = o79Var;
-        o79Var.setScaleType(ImageView.ScaleType.FIT_XY);
-        o79Var.setImportantForAccessibility(2);
-        o79Var.setVisibility(8);
-        linearLayout.addView(o79Var, sye.t(es7.f2, es7.f2, 17, 0, 0, 0, 20));
+        x89 x89Var = new x89(context);
+        this.d = x89Var;
+        x89Var.setScaleType(ImageView.ScaleType.FIT_XY);
+        x89Var.setImportantForAccessibility(2);
+        x89Var.setVisibility(8);
+        linearLayout.addView(x89Var, j0f.t(rt7.f2, rt7.f2, 17, 0, 0, 0, 20));
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setTextSize(1, 20.0f);
-        uub.X(textView, wtb.c7, stbVar);
-        ep9.p(textView, 1, null, 2131747885);
-        linearLayout.addView(textView, sye.r(-2, -2, 17));
-        addView(linearLayout, sye.c(-2.0f, -2));
+        jwb.X(textView, lvb.c7, hvbVar);
+        io9.p(textView, 1, null, 2131747845);
+        linearLayout.addView(textView, j0f.r(-2, -2, 17));
+        addView(linearLayout, j0f.c(-2.0f, -2));
         pl.V3(textView, false, 2.0f, true, false);
         pl.V3(radialProgressView, false, 1.0f, true, false);
-        setOnTouchListener(new e12((byte) 9));
+        setOnTouchListener(new d12((byte) 9));
     }
 
     public final void a(int i, int i2, int i3) {
         int i4 = i != 0 ? 0 : 8;
-        o79 o79Var = this.d;
-        o79Var.setVisibility(i4);
+        x89 x89Var = this.d;
+        x89Var.setVisibility(i4);
         if (i != 0) {
-            o79Var.f(i, i2, i3, null);
-            o79Var.d();
+            x89Var.f(i, i2, i3, null);
+            x89Var.d();
         }
     }
 
@@ -115,7 +115,7 @@ public final class f54 extends FrameLayout {
 
     public void setProgressBarColor(int i) {
         RadialProgressView radialProgressView = this.c;
-        if (op8.A(radialProgressView)) {
+        if (xq8.A(radialProgressView)) {
             radialProgressView.setProgressColor(i);
         }
     }
@@ -134,7 +134,7 @@ public final class f54 extends FrameLayout {
 
     public void setTextColor(int i) {
         TextView textView = this.b;
-        uub.q(textView);
+        jwb.q(textView);
         textView.setTextColor(i);
     }
 
@@ -150,7 +150,7 @@ public final class f54 extends FrameLayout {
         }
         Drawable mutate = getContext().getResources().getDrawable(i).mutate();
         if (mutate != null) {
-            uub.x(this, mutate, wtb.c7, this.a, PorterDuff.Mode.MULTIPLY);
+            jwb.x(this, mutate, lvb.c7, this.a, PorterDuff.Mode.MULTIPLY);
         }
         textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, mutate, (Drawable) null, (Drawable) null);
         textView.setCompoundDrawablePadding(pl.M(1.0f));

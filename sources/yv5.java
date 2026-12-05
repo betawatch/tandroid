@@ -1,6 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class yv5 extends RuntimeException {
+public abstract class yv5 {
+    public static final qc a = new qc(1);
+
+    public static boolean a(Object obj, Object obj2) {
+        return obj == null ? obj2 == null : obj.equals(obj2);
+    }
+
+    public static int b(int i, int i2) {
+        if (i < i2) {
+            return -1;
+        }
+        return i == i2 ? 0 : 1;
+    }
+
+    public static Task c(Task task, Task task2) {
+        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
+        bw2 bw2Var = new bw2((Object) taskCompletionSource, (Object) new AtomicBoolean(false), (Object) cancellationTokenSource, (byte) 1);
+        qc qcVar = a;
+        task.continueWithTask(qcVar, bw2Var);
+        task2.continueWithTask(qcVar, bw2Var);
+        return taskCompletionSource.getTask();
+    }
+
+    public static void d(RuntimeException runtimeException, String str) {
+        StackTraceElement[] stackTrace = runtimeException.getStackTrace();
+        int length = stackTrace.length;
+        int i = -1;
+        for (int i2 = 0; i2 < length; i2++) {
+            if (str.equals(stackTrace[i2].getClassName())) {
+                i = i2;
+            }
+        }
+        runtimeException.setStackTrace((StackTraceElement[]) Arrays.copyOfRange(stackTrace, i + 1, length));
+    }
+
+    public static void e(String str) {
+        qr2 qr2Var = new qr2(wx6.o("lateinit property ", str, " has not been initialized"));
+        d(qr2Var, yv5.class.getName());
+        throw qr2Var;
+    }
 }

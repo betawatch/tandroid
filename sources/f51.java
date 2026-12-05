@@ -17,9 +17,9 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class f51 extends nfc implements as7 {
+public final class f51 extends chc implements nt7 {
     public String E;
     public TLRPC.InputDocument F;
     public boolean G;
@@ -29,10 +29,10 @@ public final class f51 extends nfc implements as7 {
     public boolean K;
     public boolean L;
     public e51 M;
-    public era f;
+    public qsa f;
     public b51 h;
     public a51 n;
-    public uz9 r;
+    public b1a r;
     public d51 s;
     public d51 w;
     public TLRPC.Document y;
@@ -40,75 +40,70 @@ public final class f51 extends nfc implements as7 {
     public boolean x = true;
 
     public f51() {
-        iw6 mediaDataController = getMediaDataController();
+        sw6 mediaDataController = getMediaDataController();
         TLRPC.Document document = mediaDataController.z0;
         mediaDataController.p1();
         this.y = document;
         this.L = i0();
     }
 
-    @Override // nfc
-    public final void Z(ArrayList arrayList, lfc lfcVar) {
-        arrayList.add(cec.k(this.h));
-        arrayList.add(cec.v(qf6.M0(2131752697, null)));
-        arrayList.add(cec.k(this.s));
-        arrayList.add(cec.k(this.w));
+    @Override // chc
+    public final void Z(ArrayList arrayList, ahc ahcVar) {
+        arrayList.add(rfc.k(this.h));
+        arrayList.add(rfc.v(ag6.M0(2131752697, null)));
+        arrayList.add(rfc.k(this.s));
+        arrayList.add(rfc.k(this.w));
         if (this.x) {
-            arrayList.add(cec.f(qf6.M0(2131752693, null), qf6.M0(2131752692, null), 1));
+            arrayList.add(rfc.f(ag6.M0(2131752693, null), ag6.M0(2131752692, null), 1));
         } else if (this.E != null) {
-            String M0 = qf6.M0(2131752693, null);
+            String M0 = ag6.M0(2131752693, null);
             String str = this.E;
-            cec cecVar = new cec(3);
-            cecVar.d = 1;
-            cecVar.m = M0;
-            cecVar.H = str;
-            arrayList.add(cecVar);
+            rfc rfcVar = new rfc(3);
+            rfcVar.d = 1;
+            rfcVar.m = M0;
+            rfcVar.H = str;
+            arrayList.add(rfcVar);
         } else {
-            String M02 = qf6.M0(2131752693, null);
+            String M02 = ag6.M0(2131752693, null);
             TLRPC.Document document = this.y;
-            cec cecVar2 = new cec(3);
-            cecVar2.d = 1;
-            cecVar2.m = M02;
-            cecVar2.H = document;
-            arrayList.add(cecVar2);
+            rfc rfcVar2 = new rfc(3);
+            rfcVar2.d = 1;
+            rfcVar2.m = M02;
+            rfcVar2.H = document;
+            arrayList.add(rfcVar2);
         }
-        arrayList.add(cec.D(qf6.M0(2131752696, null)));
+        arrayList.add(rfc.D(ag6.M0(2131752696, null)));
         boolean i0 = i0();
         this.L = !i0;
         if (!i0) {
-            arrayList.add(cec.D(null));
-            cec e = cec.e(2, qf6.M0(2131752694, null));
+            arrayList.add(rfc.D(null));
+            rfc e = rfc.e(2, ag6.M0(2131752694, null));
             e.s = true;
             arrayList.add(e);
         }
-        cec cecVar3 = new cec(8);
-        cecVar3.m = null;
-        arrayList.add(cecVar3);
-    }
-
-    @Override // nfc
-    public final CharSequence a0() {
-        return qf6.M0(2131752698, null);
+        rfc rfcVar3 = new rfc(8);
+        rfcVar3.m = null;
+        arrayList.add(rfcVar3);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // nfc
-    public final void b0(cec cecVar, View view) {
-        int i = cecVar.d;
+    @Override // chc
+    public final void b0(rfc rfcVar, View view) {
+        int i = rfcVar.d;
         byte b = 1;
         if (i == 1) {
-            dz3 dz3Var = new dz3(getResourceProvider(), getParentActivity(), true, true);
-            dz3Var.u1 = new g11(this, view, b);
-            dz3Var.v1 = new y41(this, 0 == true ? 1 : 0);
-            for (View view2 : dz3Var.l1.getViewPages()) {
-                if (view2 instanceof sy3) {
-                    ry3 ry3Var = ((sy3) view2).c;
-                    if (ry3Var.I == null) {
-                        ry3Var.D(null);
+            ez3 ez3Var = new ez3(getResourceProvider(), getParentActivity(), true, true);
+            ez3Var.u1 = new g11(this, view, b);
+            ez3Var.v1 = new y41(this, 0 == true ? 1 : 0);
+            for (View view2 : ez3Var.l1.getViewPages()) {
+                if (view2 instanceof ty3) {
+                    sy3 sy3Var = ((ty3) view2).c;
+                    if (sy3Var.I == null) {
+                        sy3Var.D(null);
                     }
                 }
             }
-            showDialog(dz3Var);
+            showDialog(ez3Var);
             return;
         }
         if (i == 2) {
@@ -119,7 +114,7 @@ public final class f51 extends nfc implements as7 {
             this.x = true;
             this.n.c("", "");
             a51 a51Var = this.n;
-            iw6 d0 = iw6.d0(this.currentAccount);
+            sw6 d0 = sw6.d0(this.currentAccount);
             TLRPC.Document document = d0.z0;
             d0.p1();
             this.y = document;
@@ -131,7 +126,7 @@ public final class f51 extends nfc implements as7 {
         }
     }
 
-    @Override // nfc, org.telegram.ui.ActionBar.e
+    @Override // chc, org.telegram.ui.ActionBar.e
     public final View createView(Context context) {
         byte b = 1;
         setHasOwnBackground(true);
@@ -145,48 +140,48 @@ public final class f51 extends nfc implements as7 {
         a51 a51Var = this.n;
         b51 b51Var2 = this.h;
         Paint themedPaint = getThemedPaint("paintChatActionBackground");
-        int i = wtb.a;
-        this.r = new uz9(a51Var, b51Var2, M, themedPaint);
+        int i = lvb.a;
+        this.r = new b1a(a51Var, b51Var2, M, themedPaint);
         this.n.setBackground(new ColorDrawable(0));
         c51 c51Var = new c51(context, (byte) 0);
         c51Var.setScaleType(ImageView.ScaleType.MATRIX);
-        c51Var.setImageDrawable(tr8.d(null, this.currentAccount, getUserConfig().e(), wtb.I.o()));
-        this.h.addView(c51Var, sye.e(-1, -1, es7.D1));
-        this.h.addView(this.n, sye.d(-2, -2.0f, 17, 42.0f, 18.0f, 42.0f, 18.0f));
-        d51 d51Var = new d51(this, context, qf6.M0(2131752691, null), getMessagesController().n4.u2.f(), this.resourceProvider, (byte) 0);
+        c51Var.setImageDrawable(dt8.d(null, this.currentAccount, getUserConfig().e(), lvb.I.o()));
+        this.h.addView(c51Var, j0f.e(-1, -1, rt7.D1));
+        this.h.addView(this.n, j0f.d(-2, -2.0f, 17, 42.0f, 18.0f, 42.0f, 18.0f));
+        d51 d51Var = new d51(this, context, ag6.M0(2131752691, null), getMessagesController().n4.v2.f(), this.resourceProvider, (byte) 0);
         this.s = d51Var;
         d51Var.r = true;
         d51Var.setShowLimitOnFocus(true);
         d51 d51Var2 = this.s;
-        int i2 = wtb.d6;
-        uub.h(i2, getResourceProvider(), d51Var2);
+        int i2 = lvb.d6;
+        jwb.h(i2, getResourceProvider(), d51Var2);
         this.s.setDivider(true);
         d51 d51Var3 = this.s;
         d51Var3.getClass();
-        y82 y82Var = new y82(d51Var3, b);
-        bw3 bw3Var = d51Var3.d;
-        bw3Var.setImeOptions(6);
+        x82 x82Var = new x82(d51Var3, b);
+        cw3 cw3Var = d51Var3.d;
+        cw3Var.setImeOptions(6);
         byte b2 = 2;
-        bw3Var.setOnEditorActionListener(new yy1(y82Var, b2));
-        d51 d51Var4 = new d51(this, context, qf6.M0(2131752695, null), getMessagesController().n4.v2.f(), this.resourceProvider, (byte) 1);
+        cw3Var.setOnEditorActionListener(new xy1(x82Var, b2));
+        d51 d51Var4 = new d51(this, context, ag6.M0(2131752695, null), getMessagesController().n4.w2.f(), this.resourceProvider, (byte) 1);
         this.w = d51Var4;
         d51Var4.setShowLimitOnFocus(true);
-        uub.h(i2, getResourceProvider(), this.w);
+        jwb.h(i2, getResourceProvider(), this.w);
         this.w.setDivider(true);
         d51 d51Var5 = this.w;
         d51Var5.getClass();
-        y82 y82Var2 = new y82(d51Var5, b);
-        bw3 bw3Var2 = d51Var5.d;
-        bw3Var2.setImeOptions(6);
-        bw3Var2.setOnEditorActionListener(new yy1(y82Var2, b2));
+        x82 x82Var2 = new x82(d51Var5, b);
+        cw3 cw3Var2 = d51Var5.d;
+        cw3Var2.setImeOptions(6);
+        cw3Var2.setOnEditorActionListener(new xy1(x82Var2, b2));
         this.n.c("", "");
         super.createView(context);
         this.b.setBackground(null);
-        this.a.y1();
+        this.a.x1();
         this.a.setSectionsDrawBackground(true);
         this.a.g3.r = false;
-        this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 12));
-        this.f = this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new s8(this, (byte) 12));
+        this.f = this.simpleActionBar.C(1, ag6.M0(2131745618, null), null, null);
         g0(false);
         this.a.addOnLayoutChangeListener(new hx0(this, b));
         byte b3 = 10;
@@ -199,13 +194,13 @@ public final class f51 extends nfc implements as7 {
             ((ViewGroup) view).setClipChildren(false);
         }
         l0();
-        new o16(this.fragmentView, false, new kg2(this, b3));
+        new x16(this.fragmentView, false, new jg2(this, b3));
         return this.fragmentView;
     }
 
-    @Override // as7
+    @Override // nt7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == es7.E0) {
+        if (i == rt7.G0) {
             l0();
         }
     }
@@ -251,7 +246,7 @@ public final class f51 extends nfc implements as7 {
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final mc9 getListViewForSimpleGlass() {
+    public final td9 getListViewForSimpleGlass() {
         return this.a;
     }
 
@@ -292,7 +287,7 @@ public final class f51 extends nfc implements as7 {
 
     public final void j0() {
         f51 f51Var;
-        py2.e().T = null;
+        oy2.e().T = null;
         if (getParentActivity() == null) {
             return;
         }
@@ -302,7 +297,7 @@ public final class f51 extends nfc implements as7 {
             f51Var = this;
             e51 e51Var = new e51(f51Var, getParentActivity(), this, this.resourceProvider, (byte) 0);
             f51Var.M = e51Var;
-            e51Var.d3 = new rfd(f51Var);
+            e51Var.d3 = new ghd(f51Var);
         }
         f51Var.M.p1.getClass();
         ChatAttachAlertPhotoLayout.x0();
@@ -322,11 +317,11 @@ public final class f51 extends nfc implements as7 {
 
     public final void k0() {
         TLRPC.Document document;
-        era eraVar = this.f;
-        if (eraVar.y.f) {
+        qsa qsaVar = this.f;
+        if (qsaVar.y.f) {
             return;
         }
-        eraVar.b(true);
+        qsaVar.b(true);
         TLRPC.UserFull Y1 = getMessagesController().Y1(getUserConfig().e());
         TL_account.updateBusinessIntro updatebusinessintro = new TL_account.updateBusinessIntro();
         TLRPC.TL_inputDocument tL_inputDocument = null;
@@ -343,7 +338,7 @@ public final class f51 extends nfc implements as7 {
                 if (inputDocument != null) {
                     tL_inputBusinessIntro2.sticker = inputDocument;
                 } else {
-                    ah7 messagesController = getMessagesController();
+                    kh7 messagesController = getMessagesController();
                     TLRPC.Document document2 = this.y;
                     messagesController.getClass();
                     if (document2 != null) {
@@ -381,7 +376,7 @@ public final class f51 extends nfc implements as7 {
 
     public final void l0() {
         TLRPC.Document document;
-        lfc lfcVar;
+        ahc ahcVar;
         if (this.K) {
             return;
         }
@@ -420,7 +415,7 @@ public final class f51 extends nfc implements as7 {
             a51 a51Var2 = this.n;
             TLRPC.Document document2 = this.y;
             if (document2 == null || this.x) {
-                iw6 d0 = iw6.d0(this.currentAccount);
+                sw6 d0 = sw6.d0(this.currentAccount);
                 TLRPC.Document document3 = d0.z0;
                 d0.p1();
                 document2 = document3;
@@ -433,8 +428,8 @@ public final class f51 extends nfc implements as7 {
             pl.f3(y41Var, 5000L);
         }
         wa waVar = this.a;
-        if (waVar != null && (lfcVar = waVar.g3) != null) {
-            lfcVar.O(true);
+        if (waVar != null && (ahcVar = waVar.g3) != null) {
+            ahcVar.O(true);
         }
         this.K = true;
     }
@@ -454,7 +449,7 @@ public final class f51 extends nfc implements as7 {
         a51 a51Var = this.n;
         if (a51Var != null && a51Var.isAttachedToWindow() && this.x) {
             a51 a51Var2 = this.n;
-            iw6 d0 = iw6.d0(this.currentAccount);
+            sw6 d0 = sw6.d0(this.currentAccount);
             TLRPC.Document document = d0.z0;
             d0.p1();
             y41 y41Var = new y41(this, (byte) 2);
@@ -466,12 +461,12 @@ public final class f51 extends nfc implements as7 {
             if (animatorSet != null) {
                 animatorSet.cancel();
             }
-            a51Var2.n.getImageReceiver().h1 = new mb2(a51Var2, y41Var);
-            cmb f = nr3.f(document, wtb.cd, 1.0f, null);
+            a51Var2.n.getImageReceiver().h1 = new lb2(a51Var2, y41Var);
+            pnb f = nr3.f(document, lvb.cd, 1.0f, null);
             if (f != null) {
-                a51Var2.n.q(er5.b(document), ob2.a(document), f, document);
+                a51Var2.n.q(lr5.b(document), nb2.a(document), f, document);
             } else {
-                a51Var2.n.j(er5.b(document), ob2.a(document), er5.c(qe4.x(document.thumbs, 90, false, null, false), document), null, 0, document);
+                a51Var2.n.j(lr5.b(document), nb2.a(document), lr5.c(ze4.x(document.thumbs, 90, false, null, false), document), null, 0, document);
             }
             a51Var2.n.setOnClickListener(new sc1((Object) a51Var2, (Object) document, (byte) 18));
         }
@@ -485,11 +480,11 @@ public final class f51 extends nfc implements as7 {
         final byte b = 0;
         if (z) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = qf6.M0(2131743473, null);
+            String M0 = ag6.M0(2131743431, null);
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = M0;
-            qdVar.U = qf6.M0(2131752690, null);
-            alertDialog$Builder.j(qf6.M0(2131754201, null), new nd(this) { // from class: z41
+            qdVar.U = ag6.M0(2131752690, null);
+            alertDialog$Builder.j(ag6.M0(2131754201, null), new nd(this) { // from class: z41
                 public final /* synthetic */ f51 b;
 
                 {
@@ -511,7 +506,7 @@ public final class f51 extends nfc implements as7 {
                 }
             });
             final byte b2 = 1;
-            alertDialog$Builder.g(qf6.M0(2131747294, null), new nd(this) { // from class: z41
+            alertDialog$Builder.g(ag6.M0(2131747254, null), new nd(this) { // from class: z41
                 public final /* synthetic */ f51 b;
 
                 {
@@ -539,16 +534,16 @@ public final class f51 extends nfc implements as7 {
 
     @Override // org.telegram.ui.ActionBar.e
     public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, es7.E0);
-        iw6.d0(this.currentAccount).D(0);
-        iw6.d0(this.currentAccount).Y0(false, true, false, 0);
-        iw6.d0(this.currentAccount).Y0(false, true, false, 2);
+        getNotificationCenter().b(this, rt7.G0);
+        sw6.d0(this.currentAccount).D(0);
+        sw6.d0(this.currentAccount).Y0(false, true, false, 0);
+        sw6.d0(this.currentAccount).Y0(false, true, false, 2);
         return super.onFragmentCreate();
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, es7.E0);
+        getNotificationCenter().n(this, rt7.G0);
         super.onFragmentDestroy();
     }
 

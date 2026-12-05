@@ -1,32 +1,9 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c69 implements oic, pic {
-    public final /* synthetic */ h69 a;
+public interface c69 {
+    void H(d69 d69Var);
 
-    public /* synthetic */ c69(h69 h69Var) {
-        this.a = h69Var;
-    }
-
-    @Override // pic
-    public final Boolean e(cec cecVar, View view, Integer num, Float f, Float f2) {
-        boolean z = false;
-        if (cecVar.a == 16) {
-            Object obj = cecVar.H;
-            if (!(obj instanceof k69) || !((k69) obj).g) {
-                this.a.i0(cecVar, view);
-                z = true;
-            }
-        }
-        return Boolean.valueOf(z);
-    }
-
-    @Override // oic
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.g0((cec) obj, (View) obj2);
-    }
+    void z(String str);
 }

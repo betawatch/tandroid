@@ -1,34 +1,29 @@
 // default package
 
-import java.util.concurrent.Executor;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class qd3 extends q74 implements Executor {
-    public static final qd3 c = new qd3();
-    public static final nz2 d;
+public final /* synthetic */ class qd3 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yd3 b;
 
-    static {
-        ufc ufcVar = ufc.c;
-        int i = ymb.a;
-        if (64 >= i) {
-            i = 64;
+    public /* synthetic */ qd3(yd3 yd3Var, ue9 ue9Var, byte b) {
+        this.a = b;
+        this.b = yd3Var;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        yd3 yd3Var = this.b;
+        switch (b) {
+            case 0:
+                yd3Var.Q();
+                break;
+            default:
+                yd3Var.M();
+                break;
         }
-        d = ufcVar.e(l6f.b(i, 12, "kotlinx.coroutines.io.parallelism"));
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        throw new IllegalStateException("Cannot be invoked on Dispatchers.IO");
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        c(y44.a, runnable);
-    }
-
-    @Override // nz2
-    public final String toString() {
-        return "Dispatchers.IO";
     }
 }

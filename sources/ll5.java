@@ -1,35 +1,27 @@
 // default package
 
-import j$.util.Objects;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class ll5 {
-    public final er4 a;
-    public final String b;
+    public final Uri a;
+    public final mr4 b;
     public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final String h;
 
-    public ll5(er4 er4Var, String str, String str2) {
-        dr4 a = er4Var.a();
-        a.a = null;
-        a.l = null;
-        this.a = new er4(a);
-        this.b = str;
-        this.c = str2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ll5)) {
-            return false;
-        }
-        ll5 ll5Var = (ll5) obj;
-        return this.a.equals(ll5Var.a) && Objects.equals(this.b, ll5Var.b) && Objects.equals(this.c, ll5Var.c);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c);
+    public ll5(Uri uri, mr4 mr4Var, String str, String str2, String str3, String str4, String str5, String str6) {
+        this.a = uri;
+        this.b = mr4Var;
+        this.c = str;
+        this.d = str2;
+        this.e = str3;
+        this.f = str4;
+        this.g = str5;
+        this.h = str6;
     }
 }

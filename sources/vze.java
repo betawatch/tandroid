@@ -1,18 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public abstract class vze {
-    public static void a(long j, String str) {
-        if (j >= 0) {
-            return;
-        }
-        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
-    }
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public static void b(boolean z) {
-        if (!z) {
-            throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
-        }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class vze extends c4 {
+    public static final Parcelable.Creator<vze> CREATOR = new oue((byte) 17);
+    public Bundle a;
+    public ab4[] b;
+    public int c;
+    public uu2 d;
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.b(parcel, 1, this.a);
+        q6f.o(parcel, 2, this.b, i);
+        int i2 = this.c;
+        q6f.q(parcel, 3, 4);
+        parcel.writeInt(i2);
+        q6f.k(parcel, 4, this.d, i);
+        q6f.s(parcel, r);
     }
 }

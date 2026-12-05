@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ai0 implements ub6 {
-    public final ub6 a;
+public final class ai0 implements ec6 {
+    public final ec6 a;
     public byte b = 0;
     public int c = -1;
     public int d = -1;
 
-    public ai0(ub6 ub6Var) {
-        this.a = ub6Var;
+    public ai0(ec6 ec6Var) {
+        this.a = ec6Var;
     }
 
-    @Override // ub6
-    public final void B(int i, int i2) {
+    @Override // ec6
+    public final void I(int i, int i2) {
         int i3;
         if (this.b == 1 && i >= (i3 = this.c)) {
             int i4 = this.d;
@@ -29,7 +29,7 @@ public final class ai0 implements ub6 {
         this.b = (byte) 1;
     }
 
-    @Override // ub6
+    @Override // ec6
     public final void X(int i, int i2) {
         int i3;
         if (this.b == 2 && (i3 = this.c) >= i && i3 <= i + i2) {
@@ -48,19 +48,25 @@ public final class ai0 implements ub6 {
         if (b == 0) {
             return;
         }
-        ub6 ub6Var = this.a;
+        ec6 ec6Var = this.a;
         if (b == 1) {
-            ub6Var.B(this.c, this.d);
+            ec6Var.I(this.c, this.d);
         } else if (b == 2) {
-            ub6Var.X(this.c, this.d);
+            ec6Var.X(this.c, this.d);
         } else if (b == 3) {
-            ub6Var.m0(this.c, this.d);
+            ec6Var.w0(this.c, this.d);
         }
         this.b = (byte) 0;
     }
 
-    @Override // ub6
-    public final void m0(int i, int i2) {
+    @Override // ec6
+    public final void s(int i, int i2) {
+        a();
+        this.a.s(i, i2);
+    }
+
+    @Override // ec6
+    public final void w0(int i, int i2) {
         int i3;
         int i4;
         int i5;
@@ -73,11 +79,5 @@ public final class ai0 implements ub6 {
             this.d = i2;
             this.b = (byte) 3;
         }
-    }
-
-    @Override // ub6
-    public final void q(int i, int i2) {
-        a();
-        this.a.q(i, i2);
     }
 }

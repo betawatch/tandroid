@@ -5,13 +5,13 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class kq3 {
     public static final HashSet h = new HashSet(Arrays.asList("a", "an", "and", "the", "but", "so", "or", "to", "of", "in", "on", "at", "for", "with", "it", "it's", "that", "this", "these", "those", "then", "than", "also", "because", "which", "who", "if", "when", "while", "just", "like", "is", "are", "was", "were", "be", "been", "we", "you", "they", "he", "she", "my", "our", "your", "their", "his", "her", "not", "as", "what", "how", "why", "where", "there", "here", "now", "do", "does", "did", "have", "has", "had", "will", "would", "can", "could", "should", "maybe", "really", "very", "too", "и", "а", "но", "что", "как", "это", "в", "во", "на", "с", "со", "к", "по", "за", "из", "у", "о", "об", "от", "до", "для", "что-то", "где", "почему", "зачем", "сейчас", "не", "ни", "же", "ли", "бы", "то", "так", "там", "тут", "вот", "ну", "или", "если", "когда", "потому", "чтобы", "мы", "вы", "он", "она", "они", "оно", "ты", "я", "мой", "моя", "мне", "меня", "его", "её", "их", "был", "была", "было", "были", "будет", "уже", "ещё", "еще", "тоже", "очень", "просто", "наверное", "может"));
     public boolean d;
     public boolean f;
-    public dc3 g;
+    public cc3 g;
     public final StringBuilder a = new StringBuilder();
     public String b = "";
     public String c = "";
@@ -116,7 +116,7 @@ public final class kq3 {
                 trim2 = new String(Character.toChars(Character.toLowerCase(codePointAt))).concat(trim2.substring(Character.charCount(codePointAt)));
             }
         }
-        return en4.x(trim, " ", trim2);
+        return wx6.o(trim, " ", trim2);
     }
 
     public static String j(String str) {
@@ -275,7 +275,7 @@ public final class kq3 {
 
     public final void i(String str) {
         if (this.g != null) {
-            ve4.b("Dictation: ".concat(str));
+            ef4.b("Dictation: ".concat(str));
         }
     }
 

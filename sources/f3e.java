@@ -1,27 +1,21 @@
 // default package
 
-import android.os.Parcel;
-import android.os.ParcelFileDescriptor;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class f3e extends c4 {
-    public static final Parcelable.Creator<f3e> CREATOR = new z0e((byte) 8);
-    public final int a;
-    public final ParcelFileDescriptor b;
-
-    public f3e(int i, ParcelFileDescriptor parcelFileDescriptor) {
-        this.a = i;
-        this.b = parcelFileDescriptor;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        v4f.k(parcel, 3, this.b, i);
-        v4f.s(parcel, r);
+public abstract class f3e {
+    public static Object a(Bundle bundle) {
+        if (Build.VERSION.SDK_INT >= 34) {
+            return t4.g(bundle);
+        }
+        Parcelable parcelable = bundle.getParcelable("RESULT_DATA");
+        if (Intent.class.isInstance(parcelable)) {
+            return parcelable;
+        }
+        return null;
     }
 }

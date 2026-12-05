@@ -1,89 +1,39 @@
 // default package
 
-import java.io.Serializable;
+import java.util.Set;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class gs5 implements Serializable {
-    public static final gs5 c = new gs5(new int[0], 0);
-    public final int[] a;
-    public final int b;
-
-    public gs5(int[] iArr, int i) {
-        this.a = iArr;
-        this.b = i;
+public final class gs5 extends xp {
+    public final xf9 D() {
+        if (this.b == 0) {
+            return xf9.r;
+        }
+        return new xf9(this.b, (Object[]) this.c);
     }
 
-    public static gs5 c(int... iArr) {
-        v2f.e("the total number of elements must fit in an int", iArr.length <= 2147483646);
-        int length = iArr.length + 1;
-        int[] iArr2 = new int[length];
-        iArr2[0] = 0;
-        System.arraycopy(iArr, 0, iArr2, 1, iArr.length);
-        return new gs5(iArr2, length);
+    public final void F(f9c f9cVar, String str) {
+        super.x(f9cVar, str);
     }
 
-    public final boolean a(int i) {
-        int i2 = 0;
-        while (true) {
-            if (i2 >= this.b) {
-                i2 = -1;
-                break;
-            }
-            if (this.a[i2] == i) {
-                break;
-            }
-            i2++;
-        }
-        return i2 >= 0;
+    public final void G(Set set) {
+        super.y(set);
     }
 
-    public final int b(int i) {
-        v2f.j(i, this.b);
-        return this.a[i];
+    @Override // xp
+    public final vs5 f() {
+        throw new UnsupportedOperationException("Not supported for bimaps");
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof gs5) {
-            gs5 gs5Var = (gs5) obj;
-            int i = gs5Var.b;
-            int i2 = this.b;
-            if (i2 == i) {
-                for (int i3 = 0; i3 < i2; i3++) {
-                    if (b(i3) == gs5Var.b(i3)) {
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
+    @Override // xp
+    public final xp x(Object obj, Object obj2) {
+        super.x(obj, obj2);
+        return this;
     }
 
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + this.a[i2];
-        }
-        return i;
-    }
-
-    public final String toString() {
-        int i = this.b;
-        if (i == 0) {
-            return "[]";
-        }
-        StringBuilder sb = new StringBuilder(i * 5);
-        sb.append('[');
-        int[] iArr = this.a;
-        sb.append(iArr[0]);
-        for (int i2 = 1; i2 < i; i2++) {
-            sb.append(", ");
-            sb.append(iArr[i2]);
-        }
-        sb.append(']');
-        return sb.toString();
+    @Override // xp
+    public final xp y(Set set) {
+        super.y(set);
+        return this;
     }
 }

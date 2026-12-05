@@ -12,17 +12,17 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public class PollVotesAlert$UserCell extends LinearLayout implements ptb {
+public class PollVotesAlert$UserCell extends LinearLayout implements evb {
     public ArrayList E;
-    public final /* synthetic */ bo8 F;
+    public final /* synthetic */ jp8 F;
     public final bf0 a;
-    public final ura b;
+    public final gta b;
     public final TextView c;
     public final TextView d;
     public final pc0 e;
-    public final v7b f;
+    public final i9b f;
     public TLRPC.User h;
     public TLRPC.Chat n;
     public CharSequence r;
@@ -32,43 +32,43 @@ public class PollVotesAlert$UserCell extends LinearLayout implements ptb {
     public float y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public PollVotesAlert$UserCell(bo8 bo8Var, Context context) {
+    public PollVotesAlert$UserCell(jp8 jp8Var, Context context) {
         super(context);
-        this.F = bo8Var;
+        this.F = jp8Var;
         this.y = 1.0f;
         setOrientation(0);
         setLayoutDirection(3);
         setWillNotDraw(false);
         setPadding(pl.M(12.0f), 0, pl.M(12.0f), 0);
-        this.e = new pc0((stb) null);
+        this.e = new pc0((hvb) null);
         bf0 bf0Var = new bf0(context);
         this.a = bf0Var;
         bf0Var.setRoundRadius(pl.M(18.0f));
-        addView(bf0Var, sye.t(34, 34, 16, 0, 0, 11, 0));
-        ura uraVar = new ura(context);
-        this.b = uraVar;
-        int i = wtb.j5;
-        uub.W(uraVar, i, null);
-        uraVar.setTypeface(pl.o());
-        uraVar.setTextSize(16);
-        uraVar.setGravity((qf6.a0 ? 5 : 3) | 16);
-        addView(uraVar, sye.q(0, 24, 1.0f, 16, 0, 0, 0, 0));
+        addView(bf0Var, j0f.t(34, 34, 16, 0, 0, 11, 0));
+        gta gtaVar = new gta(context);
+        this.b = gtaVar;
+        int i = lvb.j5;
+        jwb.W(gtaVar, i, null);
+        gtaVar.setTypeface(pl.o());
+        gtaVar.setTextSize(16);
+        gtaVar.setGravity((ag6.a0 ? 5 : 3) | 16);
+        addView(gtaVar, j0f.q(0, 24, 1.0f, 16, 0, 0, 0, 0));
         TextView textView = new TextView(context);
         this.c = textView;
-        uub.X(textView, wtb.r5, null);
+        jwb.X(textView, lvb.r5, null);
         textView.setTextSize(1, 13.0f);
-        addView(textView, sye.q(-2, -2, 0.0f, 21, 4, 0, 2, 0));
+        addView(textView, j0f.q(-2, -2, 0.0f, 21, 4, 0, 2, 0));
         TextView textView2 = new TextView(context);
         this.d = textView2;
-        uub.X(textView2, i, null);
+        jwb.X(textView2, i, null);
         textView2.setTextSize(1, 13.0f);
-        addView(textView2, sye.q(-2, -2, 0.0f, 21, 2, 0, 4, 0));
-        this.f = new v7b(20, uraVar);
+        addView(textView2, j0f.q(-2, -2, 0.0f, 21, 2, 0, 4, 0));
+        this.f = new i9b(20, gtaVar);
     }
 
-    @Override // ptb
+    @Override // evb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(wtb.z9));
+        hashSet.add(Integer.valueOf(lvb.z9));
     }
 
     public float getPlaceholderAlpha() {
@@ -98,9 +98,9 @@ public class PollVotesAlert$UserCell extends LinearLayout implements ptb {
         int M2;
         int M3;
         int M4;
-        bo8 bo8Var = this.F;
-        RectF rectF = bo8Var.C1;
-        Paint paint = bo8Var.w1;
+        jp8 jp8Var = this.F;
+        RectF rectF = jp8Var.C1;
+        Paint paint = jp8Var.w1;
         if (this.x || this.y != 0.0f) {
             paint.setAlpha((int) (this.y * 255.0f));
             bf0 bf0Var = this.a;
@@ -112,7 +112,7 @@ public class PollVotesAlert$UserCell extends LinearLayout implements ptb {
                 M = pl.M(65.0f);
                 M2 = pl.M(60.0f);
             }
-            if (qf6.a0) {
+            if (ag6.a0) {
                 M = (getMeasuredWidth() - M) - M2;
             }
             rectF.set(M, r6 - pl.M(4.0f), M + M2, pl.M(4.0f) + r6);
@@ -124,14 +124,14 @@ public class PollVotesAlert$UserCell extends LinearLayout implements ptb {
                 M3 = pl.M(131.0f);
                 M4 = pl.M(80.0f);
             }
-            if (qf6.a0) {
+            if (ag6.a0) {
                 M3 = (getMeasuredWidth() - M3) - M4;
             }
             rectF.set(M3, r6 - pl.M(4.0f), M3 + M4, pl.M(4.0f) + r6);
             canvas.drawRoundRect(rectF, pl.M(4.0f), pl.M(4.0f), paint);
         }
         if (this.s) {
-            canvas.drawLine(qf6.a0 ? 0.0f : pl.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qf6.a0 ? pl.M(64.0f) : 0), getMeasuredHeight() - 1, wtb.j0);
+            canvas.drawLine(ag6.a0 ? 0.0f : pl.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ag6.a0 ? pl.M(64.0f) : 0), getMeasuredHeight() - 1, lvb.j0);
         }
     }
 
@@ -145,25 +145,25 @@ public class PollVotesAlert$UserCell extends LinearLayout implements ptb {
         invalidate();
     }
 
-    @Override // ptb
+    @Override // evb
     public final void updateColors() {
-        v7b v7bVar = this.f;
-        if (v7bVar != null) {
+        i9b i9bVar = this.f;
+        if (i9bVar != null) {
             try {
-                cm cmVar = v7bVar.a;
+                cm cmVar = i9bVar.a;
                 if (!(cmVar != null) || cmVar.G == null) {
                     return;
                 }
-                int i = wtb.z9;
-                bo8 bo8Var = this.F;
-                dn dnVar = bo8.H1;
-                cmVar.k(Integer.valueOf(wtb.v0(i, bo8Var.H0)));
-                ura uraVar = this.b;
-                if (uraVar != null) {
-                    uraVar.invalidate();
+                int i = lvb.z9;
+                jp8 jp8Var = this.F;
+                dn dnVar = jp8.H1;
+                cmVar.k(Integer.valueOf(lvb.v0(i, jp8Var.H0)));
+                gta gtaVar = this.b;
+                if (gtaVar != null) {
+                    gtaVar.invalidate();
                 }
             } catch (Exception e) {
-                ve4.g(e, true);
+                ef4.g(e, true);
             }
         }
     }

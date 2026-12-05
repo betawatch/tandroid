@@ -13,13 +13,13 @@ import org.telegram.messenger.a;
 import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class i14 {
-    public static final int[] h = {wtb.ra, wtb.rb, wtb.Fi, wtb.Ee, wtb.Fe, wtb.Ge, wtb.He, wtb.Ie};
+    public static final int[] h = {lvb.ra, lvb.rb, lvb.Fi, lvb.Ee, lvb.Fe, lvb.Ge, lvb.He, lvb.Ie};
     public boolean a;
     public boolean b;
-    public zub c;
+    public owb c;
     public TLRPC.ChatTheme d;
     public String e;
     public final ArrayList f;
@@ -32,7 +32,7 @@ public final class i14 {
         this.a = false;
         String str = tL_theme.emoticon;
         this.e = str;
-        this.c = new zub(str, null);
+        this.c = new owb(str, null);
         this.d = TLRPC.ChatTheme.ofEmoticon(str);
         h14 h14Var = new h14();
         h14Var.b = tL_theme;
@@ -47,7 +47,7 @@ public final class i14 {
     public static i14 a(int i) {
         i14 i14Var = new i14(i);
         i14Var.e = "❌";
-        i14Var.c = zub.d("❌");
+        i14Var.c = owb.d("❌");
         i14Var.d = TLRPC.ChatTheme.ofEmoticon("❌");
         i14Var.b = true;
         h14 h14Var = new h14();
@@ -63,23 +63,23 @@ public final class i14 {
     public static i14 b(int i) {
         i14 i14Var = new i14(i);
         i14Var.e = "🏠";
-        i14Var.c = zub.d("🏠");
+        i14Var.c = owb.d("🏠");
         i14Var.d = TLRPC.ChatTheme.ofEmoticon(i14Var.e);
         h14 h14Var = new h14();
-        h14Var.a = wtb.O0("Blue");
+        h14Var.a = lvb.O0("Blue");
         h14Var.e = 99;
         ArrayList arrayList = i14Var.f;
         arrayList.add(h14Var);
         h14 h14Var2 = new h14();
-        h14Var2.a = wtb.O0("Day");
+        h14Var2.a = lvb.O0("Day");
         h14Var2.e = 9;
         arrayList.add(h14Var2);
         h14 h14Var3 = new h14();
-        h14Var3.a = wtb.O0("Night");
+        h14Var3.a = lvb.O0("Night");
         h14Var3.e = 0;
         arrayList.add(h14Var3);
         h14 h14Var4 = new h14();
-        h14Var4.a = wtb.O0("Dark Blue");
+        h14Var4.a = lvb.O0("Dark Blue");
         h14Var4.e = 0;
         arrayList.add(h14Var4);
         return i14Var;
@@ -89,7 +89,7 @@ public final class i14 {
         i14 i14Var = new i14(i);
         String str = tL_theme.emoticon;
         i14Var.e = str;
-        i14Var.c = new zub(str, null);
+        i14Var.c = new owb(str, null);
         i14Var.d = TLRPC.ChatTheme.ofEmoticon(str);
         for (int i2 = 0; i2 < tL_theme.settings.size(); i2++) {
             h14 h14Var = new h14();
@@ -100,21 +100,21 @@ public final class i14 {
         return i14Var;
     }
 
-    public static vtb d(boolean z) {
-        vtb B0 = z ? wtb.J : wtb.B0();
+    public static kvb d(boolean z) {
+        kvb B0 = z ? lvb.J : lvb.B0();
         if (z != B0.o()) {
             SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
-            B0 = wtb.O0(z ? sharedPreferences.getString("lastDarkTheme", "Dark Blue") : sharedPreferences.getString("lastDayTheme", "Blue"));
+            B0 = lvb.O0(z ? sharedPreferences.getString("lastDarkTheme", "Dark Blue") : sharedPreferences.getString("lastDayTheme", "Blue"));
             if (B0 == null) {
-                B0 = wtb.O0(z ? "Dark Blue" : "Blue");
+                B0 = lvb.O0(z ? "Dark Blue" : "Blue");
             }
         }
-        return new vtb(B0);
+        return new kvb(B0);
     }
 
     public static int f(SparseIntArray sparseIntArray, int i) {
         if (sparseIntArray == null) {
-            return wtb.D0(i);
+            return lvb.D0(i);
         }
         try {
             int indexOfKey = sparseIntArray.indexOfKey(i);
@@ -122,47 +122,47 @@ public final class i14 {
                 return sparseIntArray.valueAt(indexOfKey);
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
         }
-        return wtb.D0(i);
+        return lvb.D0(i);
     }
 
-    public static void o(int i, long j, qic qicVar, TLRPC.WallPaper wallPaper) {
+    public static void o(int i, long j, fkc fkcVar, TLRPC.WallPaper wallPaper) {
         if (wallPaper.pattern) {
-            pl.e3(new em3(i, y1d.b(wallPaper), !TextUtils.isEmpty(wallPaper.slug), wallPaper, new b82(qicVar, (byte) 1)));
+            pl.e3(new dm3(i, o3d.b(wallPaper), !TextUtils.isEmpty(wallPaper.slug), wallPaper, new a82(fkcVar, (byte) 1)));
         } else {
-            rg2.e(i);
-            rg2.s.b(new wt(j, (Object) new pu0(i, j, qicVar, wallPaper), (byte) 9));
+            qg2.e(i);
+            qg2.s.b(new wt(j, (Object) new pu0(i, j, fkcVar, wallPaper), (byte) 9));
         }
     }
 
-    public static void q(vtb vtbVar, int i) {
+    public static void q(kvb kvbVar, int i) {
         String str;
         String str2;
         SparseArray sparseArray;
-        utb utbVar;
-        if (vtbVar != null) {
-            if (i < 0 || (sparseArray = vtbVar.b0) == null || !((utbVar = (utb) sparseArray.get(i)) == null || utbVar.z)) {
-                if (vtbVar.k().equals("Blue") && i == 99) {
+        jvb jvbVar;
+        if (kvbVar != null) {
+            if (i < 0 || (sparseArray = kvbVar.b0) == null || !((jvbVar = (jvb) sparseArray.get(i)) == null || jvbVar.z)) {
+                if (kvbVar.k().equals("Blue") && i == 99) {
                     return;
                 }
-                if (vtbVar.k().equals("Day") && i == 9) {
+                if (kvbVar.k().equals("Day") && i == 9) {
                     return;
                 }
-                if (vtbVar.k().equals("Night") && i == 0) {
+                if (kvbVar.k().equals("Night") && i == 0) {
                     return;
                 }
-                if (vtbVar.k().equals("Dark Blue") && i == 0) {
+                if (kvbVar.k().equals("Dark Blue") && i == 0) {
                     return;
                 }
-                if (vtbVar.o()) {
+                if (kvbVar.o()) {
                     str = "lastDarkCustomTheme";
                     str2 = "lastDarkCustomThemeAccentId";
                 } else {
                     str = "lastDayCustomTheme";
                     str2 = "lastDayCustomThemeAccentId";
                 }
-                a.b.getSharedPreferences("themeconfig", 0).edit().putString(str, vtbVar.k()).putInt(str2, i).apply();
+                a.b.getSharedPreferences("themeconfig", 0).edit().putString(str, kvbVar.k()).putInt(str2, i).apply();
             }
         }
     }
@@ -170,75 +170,75 @@ public final class i14 {
     public final TLRPC.Document e() {
         TLRPC.ChatTheme chatTheme = this.d;
         if (chatTheme instanceof TLRPC.TL_chatThemeUniqueGift) {
-            return yyb.e(((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift);
+            return n0c.e(((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift);
         }
         if (chatTheme instanceof TLRPC.TL_chatTheme) {
-            return iw6.d0(this.g).V(((TLRPC.TL_chatTheme) this.d).emoticon);
+            return sw6.d0(this.g).V(((TLRPC.TL_chatTheme) this.d).emoticon);
         }
         return null;
     }
 
     public final SparseIntArray g(int i, int i2) {
-        utb utbVar;
+        jvb jvbVar;
         SparseIntArray R0;
         int indexOfKey;
-        vtb vtbVar;
-        utb utbVar2;
+        kvb kvbVar;
+        jvb jvbVar2;
         ArrayList arrayList = this.f;
         SparseIntArray sparseIntArray = ((h14) arrayList.get(i2)).f;
         if (sparseIntArray != null) {
             return sparseIntArray;
         }
-        vtb i3 = i(i2);
+        kvb i3 = i(i2);
         if (i3 == null) {
             int i4 = ((h14) arrayList.get(i2)).d;
-            dp5 dp5Var = (dp5) arrayList.get(i2);
+            kp5 kp5Var = (kp5) arrayList.get(i2);
             TLRPC.TL_theme tL_theme = ((h14) arrayList.get(i2)).b;
-            vtb O0 = dp5Var != null ? wtb.O0(wtb.q0(((h14) dp5Var).b(i4))) : wtb.O0("Blue");
+            kvb O0 = kp5Var != null ? lvb.O0(lvb.q0(((h14) kp5Var).b(i4))) : lvb.O0("Blue");
             if (O0 != null) {
-                vtb vtbVar2 = new vtb(O0);
-                if (dp5Var != null) {
-                    h14 h14Var = (h14) dp5Var;
-                    utbVar2 = vtbVar2.c(h14Var.a(), h14Var.b(i4), tL_theme, i, true);
+                kvb kvbVar2 = new kvb(O0);
+                if (kp5Var != null) {
+                    h14 h14Var = (h14) kp5Var;
+                    jvbVar2 = kvbVar2.c(h14Var.a(), h14Var.b(i4), tL_theme, i, true);
                 } else {
-                    utbVar2 = null;
+                    jvbVar2 = null;
                 }
-                if (utbVar2 != null) {
-                    vtbVar2.u(utbVar2.a);
+                if (jvbVar2 != null) {
+                    kvbVar2.u(jvbVar2.a);
                 }
-                utbVar = utbVar2;
-                i3 = vtbVar2;
+                jvbVar = jvbVar2;
+                i3 = kvbVar2;
             }
-            utbVar = null;
+            jvbVar = null;
         } else {
             SparseArray sparseArray = i3.b0;
             if (sparseArray != null) {
-                utbVar = (utb) sparseArray.get(((h14) arrayList.get(i2)).e);
+                jvbVar = (jvb) sparseArray.get(((h14) arrayList.get(i2)).e);
             }
-            utbVar = null;
+            jvbVar = null;
         }
         if (i3 == null) {
             return sparseIntArray;
         }
         String[] strArr = new String[1];
         if (i3.b != null) {
-            R0 = wtb.R0(new File(i3.b), null, strArr);
+            R0 = lvb.R0(new File(i3.b), null, strArr);
         } else {
             String str = i3.d;
-            R0 = str != null ? wtb.R0(null, str, strArr) : new SparseIntArray();
+            R0 = str != null ? lvb.R0(null, str, strArr) : new SparseIntArray();
         }
         int i5 = 0;
         ((h14) arrayList.get(i2)).g = strArr[0];
-        if (utbVar != null) {
+        if (jvbVar != null) {
             SparseIntArray clone = R0.clone();
-            utbVar.d(R0, clone);
-            zub zubVar = this.c;
-            if (zubVar != null && !TextUtils.isEmpty(zubVar.b) && (vtbVar = utbVar.b) != null && vtbVar.b == null && !vtbVar.o()) {
-                utb.g(clone);
+            jvbVar.d(R0, clone);
+            owb owbVar = this.c;
+            if (owbVar != null && !TextUtils.isEmpty(owbVar.b) && (kvbVar = jvbVar.b) != null && kvbVar.b == null && !kvbVar.o()) {
+                jvb.g(clone);
             }
             R0 = clone;
         }
-        SparseIntArray sparseIntArray2 = wtb.im;
+        SparseIntArray sparseIntArray2 = lvb.im;
         SparseIntArray sparseIntArray3 = new SparseIntArray();
         ((h14) arrayList.get(i2)).f = sparseIntArray3;
         while (true) {
@@ -259,7 +259,7 @@ public final class i14 {
                 }
                 i5++;
             } catch (Exception e) {
-                ve4.g(e, true);
+                ef4.g(e, true);
                 return sparseIntArray3;
             }
         }
@@ -269,7 +269,7 @@ public final class i14 {
         return ((h14) this.f.get(i)).a();
     }
 
-    public final vtb i(int i) {
+    public final kvb i(int i) {
         return ((h14) this.f.get(i)).a;
     }
 
@@ -300,15 +300,15 @@ public final class i14 {
             }
             if (arrayList.get(i2) != null) {
                 SparseIntArray g = g(i, i2);
-                ((h14) arrayList.get(i2)).h = f(g, wtb.ra);
-                ((h14) arrayList.get(i2)).i = f(g, wtb.rb);
-                ((h14) arrayList.get(i2)).j = f(g, wtb.Fi);
-                ((h14) arrayList.get(i2)).k = g.get(wtb.Ee, 0);
-                ((h14) arrayList.get(i2)).l = g.get(wtb.Fe, 0);
-                ((h14) arrayList.get(i2)).m = g.get(wtb.Ge, 0);
-                ((h14) arrayList.get(i2)).n = g.get(wtb.He, 0);
+                ((h14) arrayList.get(i2)).h = f(g, lvb.ra);
+                ((h14) arrayList.get(i2)).i = f(g, lvb.rb);
+                ((h14) arrayList.get(i2)).j = f(g, lvb.Fi);
+                ((h14) arrayList.get(i2)).k = g.get(lvb.Ee, 0);
+                ((h14) arrayList.get(i2)).l = g.get(lvb.Fe, 0);
+                ((h14) arrayList.get(i2)).m = g.get(lvb.Ge, 0);
+                ((h14) arrayList.get(i2)).n = g.get(lvb.He, 0);
                 h14 h14Var = (h14) arrayList.get(i2);
-                g.get(wtb.Ie, 0);
+                g.get(lvb.Ie, 0);
                 h14Var.getClass();
                 if (((h14) arrayList.get(i2)).a != null && ((h14) arrayList.get(i2)).a.k().equals("Blue")) {
                     if ((((h14) arrayList.get(i2)).e >= 0 ? ((h14) arrayList.get(i2)).e : ((h14) arrayList.get(i2)).a.Z) == 99) {
@@ -352,9 +352,9 @@ public final class i14 {
             }
             return;
         }
-        Bitmap bitmap = (Bitmap) rg2.e(this.g).a.get(Long.valueOf(h2));
+        Bitmap bitmap = (Bitmap) qg2.e(this.g).a.get(Long.valueOf(h2));
         if (bitmap == null) {
-            bitmap = s9f.b("thumb_" + h2);
+            bitmap = kbf.b("thumb_" + h2);
         }
         if (bitmap != null) {
             if (resultCallback != null) {
@@ -369,12 +369,12 @@ public final class i14 {
                 resultCallback.onComplete(new Pair(Long.valueOf(h2), null));
             }
         } else {
-            er5 c = er5.c(qe4.x(document.thumbs, es7.V1, false, null, false), j.document);
+            lr5 c = lr5.c(ze4.x(document.thumbs, rt7.V1, false, null, false), j.document);
             ImageReceiver imageReceiver = new ImageReceiver(null);
             imageReceiver.A1 = false;
             imageReceiver.d0(c, "120_140", null, null, null, 1);
-            imageReceiver.h1 = new i12((Object) resultCallback, h2, (byte) 5);
-            dr5.z().J(imageReceiver, null);
+            imageReceiver.h1 = new h12((Object) resultCallback, h2, (byte) 5);
+            kr5.z().J(imageReceiver, null);
         }
     }
 
@@ -389,7 +389,7 @@ public final class i14 {
         this.g = i;
         this.a = false;
         this.e = tL_chatThemeUniqueGift.gift.slug;
-        this.c = zub.c(tL_chatThemeUniqueGift);
+        this.c = owb.c(tL_chatThemeUniqueGift);
         this.d = tL_chatThemeUniqueGift;
         h14 h14Var = new h14();
         h14Var.c = tL_chatThemeUniqueGift;

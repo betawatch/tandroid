@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public interface dk {
-    void h(hx6 hx6Var);
+    void a(rx6 rx6Var);
 
-    void j(pb3 pb3Var);
+    void j(ob3 ob3Var);
 
-    void k(u84 u84Var, o17 o17Var);
+    void k(t84 t84Var, y17 y17Var);
 
     void n(ck ckVar, int i, long j);
 
@@ -15,11 +15,11 @@ public interface dk {
 
     void onSeekStarted(ck ckVar);
 
-    void s(imc imcVar);
+    void s(ync yncVar);
 
-    void u(g84 g84Var);
+    void u(f84 f84Var);
 
-    void w(ck ckVar, hx6 hx6Var);
+    void w(ck ckVar, rx6 rx6Var);
 
     void y(ck ckVar, int i);
 }

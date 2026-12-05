@@ -1,30 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class pha extends bec {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class pha implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qha b;
 
-    static {
-        bec.h(new pha());
+    public /* synthetic */ pha(qha qhaVar, byte b) {
+        this.a = b;
+        this.b = qhaVar;
     }
 
-    @Override // bec
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        Object obj = cecVar.H;
-        if (obj instanceof px8) {
-            px8 px8Var = (px8) obj;
-            ((rha) view).b(cecVar.m, px8Var.d, px8Var.e, z);
-        } else if (obj instanceof ng7) {
-            ((rha) view).a(cecVar.m, ((ng7) obj).b, true, z);
+    @Override // java.lang.Runnable
+    public final void run() {
+        String str;
+        byte b = this.a;
+        qha qhaVar = this.b;
+        switch (b) {
+            case 0:
+                String str2 = qhaVar.b.text;
+                if (str2 == null || !str2.equals("AUTH_TOKEN_EXCEPTION")) {
+                    str = ag6.M0(2131751062, null) + "\n" + qhaVar.b.text;
+                } else {
+                    str = ag6.M0(2131754704, null);
+                }
+                rj.r0(qhaVar.c, ag6.M0(2131753879, null), str, null);
+                break;
+            default:
+                rj.r0(qhaVar.c, ag6.M0(2131753879, null), ag6.M0(2131751062, null), null);
+                break;
         }
-    }
-
-    @Override // bec
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new rha(context);
     }
 }

@@ -1,32 +1,53 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.DesugarCollections;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ph6 extends c4 {
-    public static final Parcelable.Creator<ph6> CREATOR = new erf((byte) 15);
-    public final ArrayList a;
-    public final boolean b;
-    public final boolean c;
+public final /* synthetic */ class ph6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uh6 b;
+    public final /* synthetic */ th6 c;
 
-    public ph6(ArrayList arrayList, boolean z, boolean z2) {
-        this.a = arrayList;
-        this.b = z;
-        this.c = z2;
+    public /* synthetic */ ph6(uh6 uh6Var, th6 th6Var, byte b) {
+        this.a = b;
+        this.b = uh6Var;
+        this.c = th6Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.p(parcel, 1, DesugarCollections.unmodifiableList(this.a));
-        v4f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        v4f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        v4f.s(parcel, r);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        th6 th6Var = this.c;
+        uh6 uh6Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = uh6Var.J;
+                arrayList.remove(th6Var);
+                uh6Var.K.l(th6Var.a);
+                if (arrayList.isEmpty()) {
+                    uh6.s();
+                }
+                rt7.e().k(rt7.I4, new Object[0]);
+                break;
+            case 1:
+                ArrayList arrayList2 = uh6Var.J;
+                arrayList2.remove(th6Var);
+                uh6Var.K.l(th6Var.a);
+                if (arrayList2.isEmpty()) {
+                    uh6.s();
+                }
+                rt7.e().k(rt7.I4, new Object[0]);
+                break;
+            default:
+                ArrayList arrayList3 = uh6Var.J;
+                arrayList3.remove(th6Var);
+                uh6Var.K.l(th6Var.a);
+                if (arrayList3.isEmpty()) {
+                    uh6.s();
+                }
+                rt7.e().k(rt7.I4, new Object[0]);
+                break;
+        }
     }
 }

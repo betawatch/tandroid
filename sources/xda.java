@@ -1,26 +1,18 @@
 // default package
 
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
+import org.telegram.tgnet.TLObject;
 
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class xda extends zda {
-    public static List a(sda sdaVar) {
-        sdaVar.getClass();
-        Iterator it = sdaVar.iterator();
-        if (!it.hasNext()) {
-            return b54.a;
-        }
-        Object next = it.next();
-        if (!it.hasNext()) {
-            return ln2.a(next);
-        }
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(next);
-        while (it.hasNext()) {
-            arrayList.add(it.next());
-        }
-        return arrayList;
-    }
+public final class xda {
+    public TLObject a;
+    public e97 b;
+    public ArrayList c;
+    public String d;
+    public ArrayList e;
+    public ArrayList f;
+    public wda g;
+    public Object h;
+    public boolean i;
 }

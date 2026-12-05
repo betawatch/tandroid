@@ -1,13 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public abstract class sx9 {
-    public static final dv4 a;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
 
-    static {
-        rx9 rx9Var = rx9.a;
-        rdc.a(3, rx9Var);
-        a = rx9Var;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class sx9 extends hm0 {
+    public final RectF j0;
+
+    public sx9(tx9 tx9Var) {
+        super(tx9Var, tx9Var, tx9Var);
+        this.j0 = new RectF();
+    }
+
+    @Override // hm0, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        Rect rect = this.S.m;
+        if (rect.isEmpty() || this.c == 0) {
+            return;
+        }
+        RectF rectF = this.j0;
+        rectF.set(rect);
+        canvas.save();
+        canvas.clipPath(m());
+        y59.c(canvas, rectF, 0.0f, this.c / 255.0f);
+        canvas.restore();
     }
 }

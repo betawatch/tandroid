@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class qb0 {
     public final String a;
@@ -35,7 +35,7 @@ public final class qb0 {
         }
         int i = qb0Var.c;
         int i2 = this.c;
-        return i2 == 0 ? i == 0 : op8.c(i2, i);
+        return i2 == 0 ? i == 0 : xq8.c(i2, i);
     }
 
     public final int hashCode() {
@@ -44,7 +44,7 @@ public final class qb0 {
         long j = this.b;
         int i = (((hashCode ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003;
         int i2 = this.c;
-        return i ^ (i2 != 0 ? op8.F(i2) : 0);
+        return i ^ (i2 != 0 ? xq8.F(i2) : 0);
     }
 
     public final String toString() {

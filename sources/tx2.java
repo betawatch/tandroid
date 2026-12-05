@@ -1,12 +1,36 @@
 // default package
 
 import android.content.ClipData;
+import android.net.Uri;
+import android.os.Bundle;
 import android.view.ContentInfo;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class tx2 {
-    public static /* synthetic */ ContentInfo.Builder a(ClipData clipData, int i) {
-        return new ContentInfo.Builder(clipData, i);
+public final class tx2 implements ux2 {
+    public final ContentInfo.Builder a;
+
+    public tx2(ClipData clipData, int i) {
+        this.a = sx2.a(clipData, i);
+    }
+
+    @Override // ux2
+    public final yx2 build() {
+        return new yx2(new wx2(this.a.build()));
+    }
+
+    @Override // ux2
+    public final void c(Uri uri) {
+        this.a.setLinkUri(uri);
+    }
+
+    @Override // ux2
+    public final void d(int i) {
+        this.a.setFlags(i);
+    }
+
+    @Override // ux2
+    public final void setExtras(Bundle bundle) {
+        this.a.setExtras(bundle);
     }
 }

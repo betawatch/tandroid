@@ -1,31 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public abstract class ub9 extends lc9 {
-    public boolean E(mc9 mc9Var) {
+public final class ub9 implements q21 {
+    @Override // q21
+    public final boolean a() {
         return true;
     }
 
-    public String F(int i) {
-        return null;
+    @Override // q21
+    public final boolean d() {
+        return true;
     }
 
-    public void G(mc9 mc9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
+    @Override // q21
+    public final int e(int i) {
+        return 0;
     }
 
-    public float H(mc9 mc9Var) {
-        return mc9Var.computeVerticalScrollOffset() / ((e() * mc9Var.getChildAt(0).getMeasuredHeight()) - mc9Var.getMeasuredHeight());
+    @Override // q21
+    public final boolean f(int i) {
+        return false;
     }
 
-    public void I() {
+    @Override // q21
+    public final int h(int i) {
+        return pl.m;
     }
 
-    public void J(mc9 mc9Var) {
+    @Override // q21
+    public final void b(float f) {
     }
 
-    public void K() {
+    @Override // q21
+    public final void c(u31 u31Var) {
+    }
+
+    @Override // q21
+    public final void g(u31 u31Var) {
     }
 }

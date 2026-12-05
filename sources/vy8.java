@@ -1,59 +1,62 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.DataSettingsActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vy8 implements View.OnClickListener {
+public final /* synthetic */ class vy8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ FrameLayout d;
+    public final /* synthetic */ e b;
 
-    public /* synthetic */ vy8(FrameLayout frameLayout, boolean z, int i, byte b) {
+    public /* synthetic */ vy8(e eVar, byte b) {
         this.a = b;
-        this.d = frameLayout;
-        this.b = z;
-        this.c = i;
+        this.b = eVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        boolean z = this.b;
-        FrameLayout frameLayout = this.d;
+        e eVar = this.b;
         switch (b) {
             case 0:
-                sla slaVar = (sla) frameLayout;
-                if (slaVar.e.h() && slaVar.h.getCurrentPosition() != 0) {
-                    slaVar.a();
-                    break;
-                } else {
-                    int i = this.c;
-                    if (!z) {
-                        l05.a1(false, ok0.a(i).b());
-                        break;
-                    } else {
-                        i15 i15Var = new i15(slaVar.getContext(), i, slaVar.c, null, null);
-                        i15Var.V0(ok0.a(i).c(slaVar.c));
-                        i15Var.show();
-                        break;
-                    }
-                }
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 1:
+                eVar.presentFragment(new eb9());
+                break;
+            case 2:
+                eVar.presentFragment(new pyc());
+                break;
+            case 3:
+                pyc.N0(eVar.getContext(), eVar.getResourceProvider());
+                break;
+            case 4:
+                rj.q0(7, null, eVar);
+                break;
+            case 5:
+                rj.q0(8, null, eVar);
+                break;
+            case 6:
+                ThemeActivity themeActivity = new ThemeActivity(0);
+                themeActivity.V0 = true;
+                eVar.presentFragment(themeActivity);
+                break;
+            case 7:
+                io9.n(1, eVar);
+                break;
+            case 8:
+                eVar.presentFragment(new PremiumPreviewFragment(0, "summarize_limit"));
                 break;
             default:
-                uoa uoaVar = (uoa) frameLayout;
-                e eVar = uoaVar.y1;
-                if (!z) {
-                    eVar.getMessagesController().a4.edit().putBoolean("story_keep", true).apply();
-                    ohb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
-                    break;
-                } else {
-                    uoaVar.Y0(this.c, uoaVar.m1, eVar);
+                if (c41.a(eVar)) {
+                    c41.b0(eVar).I(R.raw.contact_check, ag6.M0(2131742742, null), ag6.M0(2131742741, null)).j();
                     break;
                 }
+                break;
         }
     }
 }

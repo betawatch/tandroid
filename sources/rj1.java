@@ -1,35 +1,40 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rj1 implements bdc {
+public final /* synthetic */ class rj1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kk1 b;
-    public final /* synthetic */ TwoStepVerificationActivity c;
+    public final /* synthetic */ jk1 b;
+    public final /* synthetic */ c9b c;
+    public final /* synthetic */ TwoStepVerificationActivity d;
 
-    public /* synthetic */ rj1(kk1 kk1Var, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+    public /* synthetic */ rj1(jk1 jk1Var, c9b c9bVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
         this.a = b;
-        this.b = kk1Var;
-        this.c = twoStepVerificationActivity;
+        this.b = jk1Var;
+        this.c = c9bVar;
+        this.d = twoStepVerificationActivity;
     }
 
-    @Override // bdc
-    public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
-        kk1 kk1Var = this.b;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        c9b c9bVar = this.c;
+        jk1 jk1Var = this.b;
         switch (b) {
             case 0:
-                kk1Var.G(false, tL_inputCheckPasswordSRP, twoStepVerificationActivity);
+                jk1Var.A0.setLoading(false);
+                c9bVar.presentFragment(twoStepVerificationActivity);
                 break;
             case 1:
-                kk1Var.G(true, tL_inputCheckPasswordSRP, twoStepVerificationActivity);
+                jk1Var.G0.setLoading(false);
+                c9bVar.presentFragment(twoStepVerificationActivity);
                 break;
             default:
-                kk1Var.G(true, tL_inputCheckPasswordSRP, twoStepVerificationActivity);
+                jk1Var.G0.setLoading(false);
+                c9bVar.presentFragment(twoStepVerificationActivity);
                 break;
         }
     }

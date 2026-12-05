@@ -1,49 +1,32 @@
 // default package
 
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class q38 implements ActionMode.Callback {
+public final /* synthetic */ class q38 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ u38 b;
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+    public /* synthetic */ q38(u38 u38Var, byte b) {
+        this.a = b;
+        this.b = u38Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        return false;
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        byte b = this.a;
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        return false;
-    }
-
-    private final void a(ActionMode actionMode) {
-    }
-
-    private final void b(ActionMode actionMode) {
-    }
-
-    private final void c(ActionMode actionMode) {
-    }
-
-    private final void d(ActionMode actionMode) {
-    }
-
-    private final void e(ActionMode actionMode) {
+        u38 u38Var = this.b;
+        switch (b) {
+            case 0:
+                u38Var.c = null;
+                vp8 vp8Var = u38Var.a;
+                if (vp8Var != null) {
+                    vp8Var.c0();
+                    break;
+                }
+                break;
+            default:
+                u38Var.b();
+                break;
+        }
     }
 }

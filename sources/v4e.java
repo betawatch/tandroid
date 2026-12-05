@@ -1,48 +1,27 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
+import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class v4e implements ServiceConnection {
+public final class v4e extends c4 {
+    public static final Parcelable.Creator<v4e> CREATOR = new p2e((byte) 8);
     public final int a;
-    public final /* synthetic */ gh0 b;
+    public final ParcelFileDescriptor b;
 
-    public v4e(gh0 gh0Var, int i) {
-        this.b = gh0Var;
+    public v4e(int i, ParcelFileDescriptor parcelFileDescriptor) {
         this.a = i;
+        this.b = parcelFileDescriptor;
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        gh0 gh0Var = this.b;
-        if (iBinder == null) {
-            gh0Var.z();
-            return;
-        }
-        synchronized (gh0Var.m) {
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IGmsServiceBroker");
-            gh0Var.n = (queryLocalInterface == null || !(queryLocalInterface instanceof pgd)) ? new pgd(iBinder) : (pgd) queryLocalInterface;
-        }
-        gh0 gh0Var2 = this.b;
-        int i = this.a;
-        nhe nheVar = new nhe(gh0Var2, 0, null);
-        and andVar = gh0Var2.k;
-        andVar.sendMessage(andVar.obtainMessage(7, i, -1, nheVar));
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        gh0 gh0Var = this.b;
-        synchronized (gh0Var.m) {
-            gh0Var.n = null;
-        }
-        gh0 gh0Var2 = this.b;
-        int i = this.a;
-        and andVar = gh0Var2.k;
-        andVar.sendMessage(andVar.obtainMessage(6, i, 1));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        q6f.k(parcel, 3, this.b, i);
+        q6f.s(parcel, r);
     }
 }

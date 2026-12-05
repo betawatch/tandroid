@@ -4,14 +4,14 @@ import androidx.car.app.IOnDoneCallback;
 import androidx.car.app.navigation.INavigationManager;
 import androidx.car.app.utils.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 class NavigationManager$1 extends INavigationManager.Stub {
     final /* synthetic */ b this$0;
-    final /* synthetic */ y66 val$lifecycle;
+    final /* synthetic */ h76 val$lifecycle;
 
-    public NavigationManager$1(b bVar, y66 y66Var) {
-        this.val$lifecycle = y66Var;
+    public NavigationManager$1(b bVar, h76 h76Var) {
+        this.val$lifecycle = h76Var;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -21,8 +21,8 @@ class NavigationManager$1 extends INavigationManager.Stub {
 
     @Override // androidx.car.app.navigation.INavigationManager
     public void onStopNavigation(IOnDoneCallback iOnDoneCallback) {
-        e.b(this.val$lifecycle, iOnDoneCallback, "onStopNavigation", new nf9() { // from class: androidx.car.app.navigation.a
-            @Override // nf9
+        e.b(this.val$lifecycle, iOnDoneCallback, "onStopNavigation", new sg9() { // from class: androidx.car.app.navigation.a
+            @Override // sg9
             public final Object a() {
                 Object lambda$onStopNavigation$0;
                 lambda$onStopNavigation$0 = NavigationManager$1.this.lambda$onStopNavigation$0();

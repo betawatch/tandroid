@@ -2,64 +2,64 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class nu2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ w17 b;
-    public final /* synthetic */ u07 c;
+    public final /* synthetic */ g27 b;
+    public final /* synthetic */ f17 c;
 
-    public /* synthetic */ nu2(w17 w17Var, u07 u07Var, byte b) {
+    public /* synthetic */ nu2(g27 g27Var, f17 f17Var, byte b) {
         this.a = b;
-        this.b = w17Var;
-        this.c = u07Var;
+        this.b = g27Var;
+        this.c = f17Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        u07 u07Var = this.c;
-        w17 w17Var = this.b;
+        f17 f17Var = this.c;
+        g27 g27Var = this.b;
         switch (b) {
             case 0:
-                if (!w17Var.i()) {
-                    if (w17Var.x) {
-                        if (!w17.j(u07Var)) {
-                            if (w17Var.h(u07Var)) {
-                                w17Var.x = false;
+                if (!g27Var.i()) {
+                    if (g27Var.x) {
+                        if (!g27.j(f17Var)) {
+                            if (g27Var.h(f17Var)) {
+                                g27Var.x = false;
                             }
                         }
                     }
-                    w17Var.e.getClass();
+                    g27Var.e.getClass();
                     break;
                 }
                 break;
             case 1:
-                w17Var.g.S(u07Var, TLObject.FLAG_31, 1, q37.X(new c37((byte) 7)));
+                g27Var.g.S(f17Var, TLObject.FLAG_31, 1, a47.X(new m37((byte) 7)));
                 break;
             case 2:
-                w17Var.g.S(u07Var, TLObject.FLAG_31, 9, q37.X(new c37((byte) 12)));
+                g27Var.g.S(f17Var, TLObject.FLAG_31, 9, a47.X(new m37((byte) 12)));
                 break;
             case 3:
-                w17Var.g.S(u07Var, TLObject.FLAG_31, 7, q37.X(new c37((byte) 9)));
+                g27Var.g.S(f17Var, TLObject.FLAG_31, 7, a47.X(new m37((byte) 9)));
                 break;
             case 4:
-                w17Var.g.S(u07Var, TLObject.FLAG_31, 12, q37.X(new c37((byte) 11)));
+                g27Var.g.S(f17Var, TLObject.FLAG_31, 12, a47.X(new m37((byte) 11)));
                 break;
             case 5:
-                w17Var.g.S(u07Var, TLObject.FLAG_31, 11, q37.X(new c37((byte) 8)));
+                g27Var.g.S(f17Var, TLObject.FLAG_31, 11, a47.X(new m37((byte) 8)));
                 break;
             case 6:
-                w17Var.g.S(u07Var, TLObject.FLAG_31, 3, q37.X(new c37((byte) 13)));
+                g27Var.g.S(f17Var, TLObject.FLAG_31, 3, a47.X(new m37((byte) 13)));
                 break;
             case 7:
-                w17Var.g.S(u07Var, TLObject.FLAG_31, 1, q37.X(new c37((byte) 7)));
+                g27Var.g.S(f17Var, TLObject.FLAG_31, 1, a47.X(new m37((byte) 7)));
                 break;
             case 8:
-                w17Var.g.Q(u07Var, TLObject.FLAG_31);
+                g27Var.g.Q(f17Var, TLObject.FLAG_31);
                 break;
             default:
-                w17Var.g.Q(u07Var, TLObject.FLAG_31);
+                g27Var.g.Q(f17Var, TLObject.FLAG_31);
                 break;
         }
     }

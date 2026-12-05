@@ -2,12 +2,12 @@
 
 import android.media.AudioTrack;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class z40 {
     public final y40 a;
     public final int b;
-    public final vu2 c;
+    public final p35 c;
     public byte d;
     public long e;
     public int f;
@@ -15,10 +15,10 @@ public final class z40 {
     public long h;
     public long i;
 
-    public z40(AudioTrack audioTrack, vu2 vu2Var) {
+    public z40(AudioTrack audioTrack, p35 p35Var) {
         this.a = new y40(audioTrack);
         this.b = audioTrack.getSampleRate();
-        this.c = vu2Var;
+        this.c = p35Var;
         a(0);
     }
 
@@ -42,7 +42,7 @@ public final class z40 {
         } else if (i == 4) {
             this.f = 500000;
         } else {
-            knb.c();
+            xob.b();
         }
     }
 }

@@ -1,68 +1,28 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.TwoStepVerificationActivity;
-import org.telegram.ui.p;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c78 implements Runnable {
+public final /* synthetic */ class c78 implements nd {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ TLObject d;
+    public final /* synthetic */ g78 b;
 
-    public /* synthetic */ c78(p pVar, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
+    public /* synthetic */ c78(g78 g78Var, byte b) {
         this.a = b;
-        this.b = pVar;
-        this.c = tL_error;
-        this.d = tLObject;
+        this.b = g78Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // nd
+    public final void n(qd qdVar, int i) {
         byte b = this.a;
-        TLObject tLObject = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        p pVar = this.b;
+        g78 g78Var = this.b;
         switch (b) {
             case 0:
-                pVar.f0 = false;
-                if (tL_error == null) {
-                    TL_account.Password password = (TL_account.Password) tLObject;
-                    pVar.b0 = password;
-                    byte b2 = 1;
-                    if (!TwoStepVerificationActivity.b0(password, false)) {
-                        rj.u0(pVar.getParentActivity(), qf6.M0(2131743458, null), true);
-                        break;
-                    } else {
-                        TLRPC.PaymentForm paymentForm = pVar.D0;
-                        if (paymentForm != null && pVar.b0.has_password) {
-                            paymentForm.password_missing = false;
-                            paymentForm.can_save_credentials = true;
-                            pVar.Q0();
-                        }
-                        TwoStepVerificationActivity.f0(pVar.b0);
-                        p pVar2 = pVar.g0;
-                        if (pVar2 != null) {
-                            pVar2.I0(pVar.b0);
-                        }
-                        if (!pVar.b0.has_password && pVar.e0 == null) {
-                            x68 x68Var = new x68(pVar, b2);
-                            pVar.e0 = x68Var;
-                            pl.f3(x68Var, 5000L);
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 1:
-                pVar.w0(tLObject, tL_error);
+                g78Var.c(true);
+                g78Var.R.N1(null, 0, true);
                 break;
             default:
-                pVar.z0(tLObject, tL_error);
+                g78Var.c(true);
+                g78Var.R.finishFragment();
                 break;
         }
     }

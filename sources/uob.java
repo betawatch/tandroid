@@ -1,83 +1,84 @@
 // default package
 
-import android.graphics.Rect;
-import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class uob extends o94 {
-    public final Rect o;
-    public final /* synthetic */ wob p;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class uob implements Vector.TLDeserializer {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uob(wob wobVar, wob wobVar2) {
-        super(wobVar2);
-        this.p = wobVar;
-        this.o = new Rect();
+    public /* synthetic */ uob(byte b) {
+        this.a = b;
     }
 
-    @Override // o94
-    public final int g(float f, float f2) {
-        int i;
-        wob wobVar = this.p;
-        int childCount = wobVar.getChildCount();
-        for (int i2 = 0; i2 < childCount; i2++) {
-            pob e = wobVar.e(i2);
-            if (e.k > 0 && (i = e.l) > 0) {
-                if (f >= e.p && f < r5 + r3) {
-                    if (f2 >= e.q && f2 < r2 + i) {
-                        return i2;
-                    }
-                }
-            }
+    @Override // org.telegram.tgnet.Vector.TLDeserializer
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 0:
+                return TLRPC.Photo.TLdeserialize(inputSerializedData, i, z);
+            case 1:
+                return TLRPC.PollAnswerVoters.TLdeserialize(inputSerializedData, i, z);
+            case 2:
+                return TL_keyboard.KeyboardInlineButtonRow.TLdeserialize(inputSerializedData, i, z);
+            case 3:
+                return TL_keyboard.KeyboardButtonRow.TLdeserialize(inputSerializedData, i, z);
+            case 4:
+                return TLRPC.TL_messageReportOption.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TLRPC.SecureRequiredType.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                return TLRPC.SecureFile.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return TLRPC.TL_shareThemeBackdropOption.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TLRPC.TL_themeSettings.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TLRPC.TL_topPeer.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return TLRPC.Update.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TLRPC.EncryptedMessage.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return TLRPC.TL_fileHash.TLdeserialize(inputSerializedData, i, z);
+            case 13:
+                return TLRPC.TL_premiumGiftOption.TLdeserialize(inputSerializedData, i, z);
+            case 14:
+                return TLRPC.WebPageAttribute.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TL_account.Passkey.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                return TL_account.TL_businessWeeklyOpen.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return TLRPC.EmojiStatus.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TLRPC.Theme.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                return TLRPC.WallPaper.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return TL_account.WebDomainException.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TLRPC.ChatTheme.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TLRPC.TL_secureValue.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TLRPC.SecureValueError.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TLRPC.TL_authorization.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TL_account.TL_businessChatLink.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TL_account.TL_connectedBot.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TL_account.TL_contactBirthday.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TL_account.RequirementToContact.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return TL_account.inputSimBindDiagnosticSubscription.TLdeserialize(inputSerializedData, i, z);
         }
-        return TLObject.FLAG_31;
-    }
-
-    @Override // o94
-    public final void h(ArrayList arrayList) {
-        wob wobVar = this.p;
-        int childCount = wobVar.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            pob e = wobVar.e(i);
-            if (e.k > 0 && e.l > 0) {
-                arrayList.add(Integer.valueOf(i));
-            }
-        }
-    }
-
-    @Override // o94
-    public final void l(int i, v4 v4Var) {
-        Rect rect = this.o;
-        if (i >= 0) {
-            wob wobVar = this.p;
-            if (i < wobVar.getChildCount()) {
-                pob e = wobVar.e(i);
-                int i2 = e.p;
-                int i3 = e.q;
-                rect.set(i2, i3, e.k + i2, e.l + i3);
-                v4Var.h(rect);
-                v4Var.i("android.widget.TextView");
-                v4Var.a.setEnabled(true);
-                oob oobVar = e.b;
-                CharSequence text = oobVar != null ? oobVar.getText() : null;
-                if (text == null || text.length() == 0) {
-                    text = " ";
-                }
-                v4Var.o(text);
-                TL_iv.pageTableCell pagetablecell = e.c;
-                if (pagetablecell == null || !pagetablecell.header) {
-                    return;
-                }
-                v4Var.k(true);
-                return;
-            }
-        }
-        rect.set(0, 0, 1, 1);
-        v4Var.h(rect);
-        v4Var.p(false);
-        v4Var.j("");
     }
 }

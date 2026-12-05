@@ -1,110 +1,48 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
+import android.text.SpannableStringBuilder;
+import android.view.View;
 import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class a1d extends LinearLayout {
-    public final stb a;
-    public final TextView b;
-    public final TextView c;
-    public final oa6 d;
-    public final gvc e;
+public final class a1d extends qfc {
+    public static final /* synthetic */ int b = 0;
 
-    public a1d(Context context, stb stbVar, gvc gvcVar, gvc gvcVar2) {
-        super(context);
-        this.a = stbVar;
-        this.e = gvcVar2;
-        setOrientation(1);
-        setPadding(pl.M(16.0f), 0, pl.M(16.0f), pl.M(12.0f));
-        setClickable(true);
-        FrameLayout frameLayout = new FrameLayout(context);
-        int i = wtb.d6;
-        int v0 = wtb.v0(i, stbVar);
-        int v02 = wtb.v0(i, stbVar);
-        int i2 = wtb.i6;
-        Drawable Z = wtb.Z(v0, wtb.v(v02, wtb.v0(i2, stbVar)), 20, 20);
-        qub M = uub.M(i);
-        qub p = uub.p(i, i2);
-        frameLayout.setBackground(Z);
-        uub.j(frameLayout, Z, M, p, stbVar);
-        addView(frameLayout, sye.o(-1, 72));
-        frameLayout.addView(c1d.f(context, 44), sye.d(44, 44.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        frameLayout.addView(linearLayout, sye.d(-1, -2.0f, 19, 72.0f, 0.0f, 40.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setTextSize(1, 16.0f);
-        textView.setTypeface(pl.o());
-        uub.X(textView, wtb.G6, stbVar);
-        linearLayout.addView(textView, sye.o(-1, -2));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(truncateAt);
-        textView2.setTextSize(1, 14.0f);
-        linearLayout.addView(textView2, sye.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
-        ImageView imageView = new ImageView(context);
-        imageView.setImageResource(R.drawable.attach_arrow_right);
-        uub.s(imageView, wtb.z6, stbVar, PorterDuff.Mode.SRC_IN);
-        frameLayout.addView(imageView, sye.d(-2, -2.0f, 21, 0.0f, 0.0f, 16.0f, 0.0f));
-        oa6 oa6Var = new oa6(context, stbVar);
-        this.d = oa6Var;
-        oa6Var.setTextSize(1, 14.0f);
-        uub.X(oa6Var, wtb.B6, stbVar);
-        uub.G(oa6Var, wtb.Fi, stbVar);
-        addView(oa6Var, sye.k(16.0f, 10.0f, 16.0f, 4.0f, -1, -2));
-        frameLayout.setOnClickListener(new gya(gvcVar, (byte) 29));
+    static {
+        qfc.h(new a1d());
     }
 
-    public final void a(TL_wallet.walletStakingInfo walletstakinginfo, long j, boolean z) {
-        String b = c1d.b(walletstakinginfo.apr);
-        long j2 = walletstakinginfo.staked;
-        boolean z2 = j2 > 0;
-        stb stbVar = this.a;
-        TextView textView = this.c;
-        CharSequence charSequence = null;
-        TextView textView2 = this.b;
-        if (z2) {
-            textView2.setText(qf6.V(null, null, 2131742575, c.x(c1d.d(j2))));
-            if (z) {
-                op8.x(textView, wtb.z6, stbVar, null, 2131742568);
-            } else {
-                uub.X(textView, wtb.lk, stbVar);
-                textView.setText(qf6.V(null, null, 2131742612, b, c1d.c(c1d.j(walletstakinginfo.apr, walletstakinginfo.staked))));
-            }
+    @Override // qfc
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+        b1d b1dVar = (b1d) view;
+        String charSequence = rfcVar.m.toString();
+        long j = rfcVar.C;
+        int i = rfcVar.A;
+        boolean z2 = rfcVar.r;
+        TextView textView = b1dVar.c;
+        TextView textView2 = b1dVar.b;
+        textView2.setText(w0d.a0(charSequence));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        if (j < 0) {
+            spannableStringBuilder.append((CharSequence) ag6.M0(2131748522, null));
+            spannableStringBuilder.setSpan(new jf6(pl.M(35.0f), textView), 0, spannableStringBuilder.length(), 33);
         } else {
-            textView2.setText(qf6.a0(null, null, 2131742611, b));
-            op8.x(textView, wtb.z6, stbVar, null, 2131742610);
+            spannableStringBuilder.append((CharSequence) c.w(j, false));
         }
-        if (walletstakinginfo.halted) {
-            charSequence = qf6.M0(2131742597, null);
-        } else if (z2) {
-            if (walletstakinginfo.deposits_closed) {
-                charSequence = qf6.M0(2131742608, null);
-            } else if (!z) {
-                long max = Math.max(0L, j - 1060000000);
-                if (max >= 1000000000) {
-                    charSequence = pl.I2(pl.P2(qf6.M0(2131742598, null), wtb.Fi, 0, this.e, stbVar), c1d.c(c1d.j(walletstakinginfo.apr, max)), "%1$s");
-                }
-            }
+        if (i > 0) {
+            spannableStringBuilder = new SpannableStringBuilder(ag6.V(null, null, 2131742622, spannableStringBuilder, ag6.Q(i)));
         }
-        oa6 oa6Var = this.d;
-        oa6Var.setText(charSequence);
-        oa6Var.setVisibility(charSequence == null ? 8 : 0);
+        textView.setText(spannableStringBuilder);
+        textView2.setAlpha(z2 ? 0.5f : 1.0f);
+        textView.setAlpha(z2 ? 0.5f : 1.0f);
+        b1dVar.d.setAlpha(z2 ? 0.5f : 1.0f);
+    }
+
+    @Override // qfc
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
+        return new b1d(context, hvbVar);
     }
 }

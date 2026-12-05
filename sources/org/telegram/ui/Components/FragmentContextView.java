@@ -48,48 +48,48 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.FragmentContextView;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public class FragmentContextView extends FrameLayout implements as7, VoIPService.StateListener, GroupCallMessagesController.CallMessageListener, ptb {
+public class FragmentContextView extends FrameLayout implements nt7, VoIPService.StateListener, GroupCallMessagesController.CallMessageListener, evb {
     public static final float[] W0 = {0.5f, 1.0f, 1.2f, 1.5f, 1.7f, 2.0f};
     public boolean A0;
-    public gk5 B0;
+    public ok5 B0;
     public ViewGroup C0;
     public long D0;
-    public l79 E;
+    public u89 E;
     public fg0 E0;
     public ImageView F;
     public PorterDuffColorFilter F0;
-    public r7 G;
+    public s7 G;
     public PorterDuffColorFilter G0;
-    public rua H;
+    public ewa H;
     public int H0;
-    public v7 I;
+    public w7 I;
     public int I0;
-    public final p7[] J;
+    public final q7[] J;
     public int J0;
     public FrameLayout K;
-    public final bs7[] K0;
+    public final ot7[] K0;
     public ImageView L;
-    public hea L0;
+    public ofa L0;
     public dy0 M;
     public float M0;
     public int N;
     public float N0;
-    public hf1 O;
+    public gf1 O;
     public boolean O0;
     public boolean P;
     public boolean P0;
     public int Q;
     public final Paint Q0;
-    public u87 R;
+    public e97 R;
     public boolean R0;
     public float S;
     public int S0;
     public boolean T;
     public float T0;
     public int U;
-    public final hg9 U0;
+    public final mh9 U0;
     public String V;
     public int V0;
     public boolean W;
@@ -97,11 +97,11 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
     public boolean a0;
     public ImageView b;
     public hd0 b0;
-    public sk8 c;
+    public zl8 c;
     public Paint c0;
-    public ms4 d;
+    public us4 d;
     public LinearGradient d0;
-    public ms4 e;
+    public us4 e;
     public Matrix e0;
     public AnimatorSet f;
     public int f0;
@@ -112,51 +112,51 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
     public final un j0;
     public u51 k0;
     public boolean l0;
-    public final ks4 m0;
-    public final m02 n;
+    public final ss4 m0;
+    public final l02 n;
     public final int n0;
     public final boolean o0;
-    public qs4 p0;
-    public final stb q0;
-    public ls4 r;
+    public ys4 p0;
+    public final hvb q0;
+    public ts4 r;
     public boolean r0;
     public b6 s;
     public int s0;
-    public final gw3 t0;
+    public final hw3 t0;
     public final co u0;
     public final co v0;
     public View w;
     public boolean w0;
-    public o79 x;
+    public x89 x;
     public boolean x0;
-    public os4 y;
+    public ws4 y;
     public boolean y0;
     public boolean z0;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public FragmentContextView(Context context, org.telegram.ui.ActionBar.e eVar, FrameLayout frameLayout, boolean z, stb stbVar) {
+    public FragmentContextView(Context context, org.telegram.ui.ActionBar.e eVar, FrameLayout frameLayout, boolean z, hvb hvbVar) {
         super(context);
         this.a = new dc1();
-        this.J = new p7[6];
+        this.J = new q7[6];
         this.Q = -1;
         this.U = -1;
         this.a0 = true;
         this.j0 = new un(false, true, true);
-        this.m0 = new ks4(this);
-        this.n0 = ygc.t0;
+        this.m0 = new ss4(this);
+        this.n0 = nic.t0;
         this.s0 = -1;
-        this.t0 = new gw3(this, (byte) 9);
+        this.t0 = new hw3(this, (byte) 9);
         this.u0 = new co((int[]) null);
-        this.v0 = new co(new int[]{es7.C});
-        this.K0 = new bs7[4];
+        this.v0 = new co(new int[]{rt7.C});
+        this.K0 = new ot7[4];
         this.Q0 = new Paint(1);
         this.S0 = 0;
-        this.U0 = new hg9(new fs4(this), k63.h, 450L);
+        this.U0 = new mh9(new ns4(this), j63.h, 450L);
         this.V0 = 0;
-        this.q0 = stbVar;
+        this.q0 = hvbVar;
         this.h = eVar;
-        if (eVar instanceof m02) {
-            this.n = (m02) eVar;
+        if (eVar instanceof l02) {
+            this.n = (l02) eVar;
         }
         this.T = true;
         this.o0 = z;
@@ -168,8 +168,8 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
 
     private int getTitleTextColor() {
         int i = this.U;
-        stb stbVar = this.q0;
-        return i == 4 ? wtb.v0(wtb.t7, stbVar) : (i == 1 || i == 3) ? wtb.v0(wtb.A7, stbVar) : wtb.v0(wtb.u7, stbVar);
+        hvb hvbVar = this.q0;
+        return i == 4 ? lvb.v0(lvb.t7, hvbVar) : (i == 1 || i == 3) ? lvb.v0(lvb.A7, hvbVar) : lvb.v0(lvb.u7, hvbVar);
     }
 
     public static boolean i(float f, float f2) {
@@ -177,8 +177,8 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
     }
 
     public static boolean j() {
-        u87 u87Var = MediaController.z().v0;
-        return u87Var != null && u87.R4(u87Var.k);
+        e97 e97Var = MediaController.z().v0;
+        return e97Var != null && e97.R4(e97Var.k);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:25:0x0091  */
@@ -189,8 +189,8 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
     public final void a(boolean z) {
         boolean z2;
         boolean z3;
-        me2 groupCall;
-        me2 me2Var;
+        le2 groupCall;
+        le2 le2Var;
         int i;
         int i2;
         VoIPService sharedInstance = VoIPService.getSharedInstance();
@@ -200,16 +200,16 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         org.telegram.ui.ActionBar.e eVar = this.h;
         View fragmentView = eVar.getFragmentView();
         boolean z4 = (z || fragmentView == null || (fragmentView.getParent() != null && ((View) fragmentView.getParent()).getVisibility() == 0)) ? z : true;
-        boolean d = ne5.d();
-        m02 m02Var = this.n;
+        boolean d = ue5.d();
+        l02 l02Var = this.n;
         if (d) {
             z2 = false;
         } else {
-            z2 = (fd5.p5 || !this.a0 || sharedInstance == null || sharedInstance.isHangingUp()) ? false : true;
-            if (sharedInstance != null && (me2Var = sharedInstance.groupCall) != null && (me2Var.b instanceof TLRPC.TL_groupCallDiscarded)) {
+            z2 = (nd5.p5 || !this.a0 || sharedInstance == null || sharedInstance.isHangingUp()) ? false : true;
+            if (sharedInstance != null && (le2Var = sharedInstance.groupCall) != null && (le2Var.b instanceof TLRPC.TL_groupCallDiscarded)) {
                 z2 = false;
             }
-            if (j() || fd5.p5 || !this.a0 || z2 || m02Var == null || (groupCall = m02Var.getGroupCall()) == null || !groupCall.A()) {
+            if (j() || nd5.p5 || !this.a0 || z2 || l02Var == null || (groupCall = l02Var.getGroupCall()) == null || !groupCall.A()) {
                 z3 = false;
                 co coVar = this.u0;
                 byte b = 8;
@@ -233,18 +233,18 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                             this.f = animatorSet2;
                             animatorSet2.playTogether(ObjectAnimator.ofFloat(this, "topPadding", 0.0f));
                             this.f.setDuration(220L);
-                            this.f.setInterpolator(k63.f);
-                            this.f.addListener(new js4(this, b));
+                            this.f.setInterpolator(j63.f);
+                            this.f.addListener(new rs4(this, b));
                             this.f.start();
                         }
                     } else if (z5 && ((i = this.U) == -1 || i == 4 || i == 3 || i == 1)) {
                         this.T = false;
                         setVisibility(8);
                     }
-                    if (!z4 || m02Var == null || !m02Var.L() || ne5.d()) {
+                    if (!z4 || l02Var == null || !l02Var.L() || ue5.d()) {
                         return;
                     }
-                    zt2.v(null, 2131748898, c41.b0(eVar), R.raw.linkbroken, 36);
+                    zt2.u(null, 2131748898, c41.b0(eVar), R.raw.linkbroken, 36);
                     return;
                 }
                 b();
@@ -265,16 +265,16 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                     this.f = animatorSet4;
                     animatorSet4.playTogether(ObjectAnimator.ofFloat(this, "topPadding", 0.0f));
                     this.f.setDuration(220L);
-                    this.f.setInterpolator(k63.f);
-                    this.f.addListener(new js4(this, (byte) 9));
+                    this.f.setInterpolator(j63.f);
+                    this.f.addListener(new rs4(this, (byte) 9));
                     this.f.start();
                     return;
                 }
                 if (z3) {
                     boolean z6 = i4 == 4 && this.T;
                     r(4);
-                    me2 groupCall2 = m02Var.getGroupCall();
-                    TLRPC.Chat f = m02Var.f();
+                    le2 groupCall2 = l02Var.getGroupCall();
+                    TLRPC.Chat f = l02Var.f();
                     if (groupCall2.k()) {
                         if (this.c0 == null) {
                             TextPaint textPaint = new TextPaint(1);
@@ -288,22 +288,22 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                             this.e0 = new Matrix();
                         }
                         this.h0 = true;
-                        qf6.M0(2131743075, null);
+                        ag6.M0(2131743033, null);
                         TLRPC.GroupCall groupCall3 = groupCall2.b;
                         this.i0 = groupCall3 != null && groupCall3.schedule_start_subscribed;
                         this.M.setVisibility(8);
                         if (TextUtils.isEmpty(groupCall2.b.title)) {
-                            boolean W = oe2.W(f);
-                            ms4 ms4Var = this.d;
+                            boolean W = ne2.W(f);
+                            us4 us4Var = this.d;
                             if (W) {
-                                ms4Var.b(qf6.M0(2131743096, null), false);
+                                us4Var.b(ag6.M0(2131743054, null), false);
                             } else {
-                                ms4Var.b(qf6.M0(2131742975, null), false);
+                                us4Var.b(ag6.M0(2131742933, null), false);
                             }
                         } else {
                             this.d.b(groupCall2.b.title, false);
                         }
-                        this.e.b(qf6.W(4, groupCall2.b.schedule_date, true), false);
+                        this.e.b(ag6.W(4, groupCall2.b.schedule_date, true), false);
                         if (!this.l0) {
                             this.l0 = true;
                             this.m0.run();
@@ -311,28 +311,28 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                     } else {
                         this.h0 = false;
                         this.M.setVisibility(0);
-                        this.M.setText(qf6.M0(2131743077, null));
+                        this.M.setText(ag6.M0(2131743035, null));
                         if (!TextUtils.isEmpty(groupCall2.b.title)) {
                             this.d.b(groupCall2.b.title, false);
                         } else if (groupCall2.b.rtmp_stream) {
-                            this.d.b(qf6.M0(2131743082, null), false);
+                            this.d.b(ag6.M0(2131743040, null), false);
                         } else {
-                            boolean W2 = oe2.W(f);
-                            ms4 ms4Var2 = this.d;
+                            boolean W2 = ne2.W(f);
+                            us4 us4Var2 = this.d;
                             if (W2) {
-                                ms4Var2.b(qf6.M0(2131743082, null), false);
+                                us4Var2.b(ag6.M0(2131743040, null), false);
                             } else {
-                                ms4Var2.b(qf6.M0(2131742941, null), false);
+                                us4Var2.b(ag6.M0(2131742899, null), false);
                             }
                         }
                         TLRPC.GroupCall groupCall4 = groupCall2.b;
                         int i5 = groupCall4.participants_count;
-                        ms4 ms4Var3 = this.e;
+                        us4 us4Var3 = this.e;
                         boolean z7 = groupCall4.rtmp_stream;
                         if (i5 == 0) {
-                            ms4Var3.b(qf6.M0(z7 ? 2131743170 : 2131748357, null), false);
+                            us4Var3.b(ag6.M0(z7 ? 2131743128 : 2131748357, null), false);
                         } else {
-                            ms4Var3.b(qf6.G(i5, z7 ? "ViewersWatching" : "Participants", new Object[0]), false);
+                            us4Var3.b(ag6.G(i5, z7 ? "ViewersWatching" : "Participants", new Object[0]), false);
                         }
                         this.r.invalidate();
                     }
@@ -360,8 +360,8 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                     this.v0.d();
                     this.f.playTogether(ObjectAnimator.ofFloat(this, "topPadding", pl.N(getStyleHeight())));
                     this.f.setDuration(220L);
-                    this.f.setInterpolator(k63.f);
-                    this.f.addListener(new js4(this, (byte) 10));
+                    this.f.setInterpolator(j63.f);
+                    this.f.addListener(new rs4(this, (byte) 10));
                     this.f.start();
                 }
                 this.T = true;
@@ -382,39 +382,39 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
             return;
         }
         Context context = getContext();
-        ls4 ls4Var = new ls4(this, context);
-        this.r = ls4Var;
-        this.k0 = new u51(ls4Var);
+        ts4 ts4Var = new ts4(this, context);
+        this.r = ts4Var;
+        this.k0 = new u51(ts4Var);
         int i = pl.q.x;
         un unVar = this.j0;
         unVar.N = i;
         unVar.B = 0.4f;
-        unVar.setCallback(ls4Var);
+        unVar.setCallback(ts4Var);
         unVar.u(-1);
         unVar.w(pl.M(14.0f));
         unVar.x(pl.o());
-        addView(this.r, sye.d(-1, 36.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(this.r, j0f.d(-1, 36.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
         View view = new View(context);
         this.w = view;
-        this.r.addView(view, sye.c(-1.0f, -1));
+        this.r.addView(view, j0f.c(-1.0f, -1));
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
         ImageView imageView2 = this.b;
-        int i2 = wtb.w7;
+        int i2 = lvb.w7;
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        stb stbVar = this.q0;
-        uub.s(imageView2, i2, stbVar, mode);
+        hvb hvbVar = this.q0;
+        jwb.s(imageView2, i2, hvbVar, mode);
         ImageView imageView3 = this.b;
-        sk8 sk8Var = new sk8(16);
-        this.c = sk8Var;
-        imageView3.setImageDrawable(sk8Var);
+        zl8 zl8Var = new zl8(16);
+        this.c = zl8Var;
+        imageView3.setImageDrawable(zl8Var);
         final byte b = 1;
-        this.b.setBackground(wtb.f0(wtb.v0(i2, stbVar) & 436207615, 1, pl.M(14.0f)));
-        addView(this.b, sye.e(36, 36, 51));
+        this.b.setBackground(lvb.f0(lvb.v0(i2, hvbVar) & 436207615, 1, pl.M(14.0f)));
+        addView(this.b, j0f.e(36, 36, 51));
         final byte b2 = 2;
-        this.b.setOnClickListener(new View.OnClickListener(this) { // from class: gs4
+        this.b.setOnClickListener(new View.OnClickListener(this) { // from class: os4
             public final /* synthetic */ FragmentContextView b;
 
             {
@@ -423,7 +423,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
 
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                me2 groupCall;
+                le2 groupCall;
                 int i3;
                 long j;
                 TL_stories.StoryItem t;
@@ -433,33 +433,33 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                 switch (b3) {
                     case 0:
                         float[] fArr = FragmentContextView.W0;
-                        m02 m02Var = fragmentContextView.n;
-                        stb stbVar2 = fragmentContextView.q0;
+                        l02 l02Var = fragmentContextView.n;
+                        hvb hvbVar2 = fragmentContextView.q0;
                         e eVar = fragmentContextView.h;
                         if (fragmentContextView.U == 2) {
-                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar2, eVar.getParentActivity());
-                            String M0 = qf6.M0(2131744475, null);
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hvbVar2, eVar.getParentActivity());
+                            String M0 = ag6.M0(2131744433, null);
                             qd qdVar = alertDialog$Builder.a;
                             qdVar.S = M0;
-                            if (eVar instanceof sl3) {
-                                qdVar.U = qf6.M0(2131744477, null);
+                            if (eVar instanceof rl3) {
+                                qdVar.U = ag6.M0(2131744435, null);
                             } else {
-                                TLRPC.Chat f = m02Var.f();
-                                TLRPC.User i4 = m02Var.i();
+                                TLRPC.Chat f = l02Var.f();
+                                TLRPC.User h = l02Var.h();
                                 if (f != null) {
-                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToGroupText", null, 2131744476, f.title));
-                                } else if (i4 != null) {
-                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToUserText", null, 2131744474, mhc.k(i4, true)));
+                                    qdVar.U = pl.U2(ag6.a0("StopLiveLocationAlertToGroupText", null, 2131744434, f.title));
+                                } else if (h != null) {
+                                    qdVar.U = pl.U2(ag6.a0("StopLiveLocationAlertToUserText", null, 2131744432, bjc.k(h, true)));
                                 } else {
-                                    qdVar.U = qf6.M0(2131754105, null);
+                                    qdVar.U = ag6.M0(2131754105, null);
                                 }
                             }
-                            alertDialog$Builder.j(qf6.M0(2131744481, null), new fs4(fragmentContextView));
-                            alertDialog$Builder.g(qf6.M0(2131752562, null), null);
+                            alertDialog$Builder.j(ag6.M0(2131744439, null), new ns4(fragmentContextView));
+                            alertDialog$Builder.g(ag6.M0(2131752562, null), null);
                             alertDialog$Builder.o();
                             TextView textView = (TextView) qdVar.c(-1);
                             if (textView != null) {
-                                uub.X(textView, wtb.q7, stbVar2);
+                                jwb.X(textView, lvb.q7, hvbVar2);
                                 break;
                             }
                         } else {
@@ -469,109 +469,109 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                         break;
                     case 1:
                         float[] fArr2 = FragmentContextView.W0;
-                        m02 m02Var2 = fragmentContextView.n;
-                        stb stbVar3 = fragmentContextView.q0;
+                        l02 l02Var2 = fragmentContextView.n;
+                        hvb hvbVar3 = fragmentContextView.q0;
                         e eVar2 = fragmentContextView.h;
-                        int i5 = fragmentContextView.U;
-                        if (i5 == 6) {
-                            yd6 yd6Var = yd6.N;
-                            if (yd6Var != null) {
-                                long j2 = yd6Var.b;
-                                int i6 = yd6Var.e;
-                                if (i6 != ygc.t0) {
+                        int i4 = fragmentContextView.U;
+                        if (i4 == 6) {
+                            ie6 ie6Var = ie6.N;
+                            if (ie6Var != null) {
+                                long j2 = ie6Var.b;
+                                int i5 = ie6Var.e;
+                                if (i5 != nic.t0) {
                                     LaunchActivity launchActivity = LaunchActivity.H1;
                                     if (launchActivity != null) {
-                                        launchActivity.N0(i6);
+                                        launchActivity.N0(i5);
                                     }
                                 }
                                 e S = LaunchActivity.S();
-                                if (S != null && (t = ah7.s1(i6).O1().t(yd6Var.c, j2)) != null) {
+                                if (S != null && (t = kh7.s1(i5).O1().t(ie6Var.c, j2)) != null) {
                                     t.dialogId = j2;
-                                    S.getOrCreateStoryViewer(i6).E(i6, fragmentContextView.getContext(), t, null);
+                                    S.getOrCreateStoryViewer(i5).E(i5, fragmentContextView.getContext(), t, null);
                                     break;
                                 }
                             }
-                        } else if (i5 == 0) {
-                            u87 u87Var = MediaController.z().v0;
-                            if (eVar2 != null && u87Var != null) {
-                                if (u87Var.J3()) {
+                        } else if (i4 == 0) {
+                            e97 e97Var = MediaController.z().v0;
+                            if (eVar2 != null && e97Var != null) {
+                                if (e97Var.J3()) {
                                     Activity X = pl.X(fragmentContextView.getContext());
                                     if (X instanceof LaunchActivity) {
-                                        new g30(X, stbVar3).show();
+                                        new g30(X, hvbVar3).show();
                                         break;
                                     } else if (pl.E1(LaunchActivity.H1)) {
-                                        new g30(LaunchActivity.H1, stbVar3).show();
+                                        new g30(LaunchActivity.H1, hvbVar3).show();
                                         break;
                                     }
-                                } else if (u87.B0(u87Var.k) == (m02Var2 != null ? m02Var2.a() : 0L)) {
-                                    fragmentContextView.n.k(u87Var.f1(), 0, false, 0, true, 0);
+                                } else if (e97.B0(e97Var.k) == (l02Var2 != null ? l02Var2.a() : 0L)) {
+                                    fragmentContextView.n.k(e97Var.f1(), 0, false, 0, true, 0);
                                     break;
                                 } else {
-                                    long B0 = u87.B0(u87Var.k);
+                                    long B0 = e97.B0(e97Var.k);
                                     Bundle bundle = new Bundle();
-                                    if (vh3.B(B0)) {
+                                    if (uh3.B(B0)) {
                                         bundle.putInt("enc_id", (int) (B0 & 4294967295L));
-                                    } else if (vh3.D(B0)) {
+                                    } else if (uh3.D(B0)) {
                                         bundle.putLong("user_id", B0);
                                     } else {
                                         bundle.putLong("chat_id", -B0);
                                     }
-                                    bundle.putInt("message_id", u87Var.f1());
-                                    eVar2.presentFragment(new cw1(bundle), eVar2 instanceof cw1);
+                                    bundle.putInt("message_id", e97Var.f1());
+                                    eVar2.presentFragment(new bw1(bundle), eVar2 instanceof bw1);
                                     break;
                                 }
                             }
-                        } else if (i5 == 1) {
+                        } else if (i4 == 1) {
                             fragmentContextView.getContext().startActivity(new Intent(fragmentContextView.getContext(), (Class<?>) LaunchActivity.class).setAction("voip"));
                             break;
-                        } else if (i5 == 2) {
-                            int i7 = ygc.t0;
-                            if (m02Var2 != null) {
-                                j = m02Var2.a();
+                        } else if (i4 == 2) {
+                            int i6 = nic.t0;
+                            if (l02Var2 != null) {
+                                j = l02Var2.a();
                                 i3 = eVar2.getCurrentAccount();
                             } else {
-                                if (kh6.g() == 1) {
-                                    for (int i8 = 0; i8 < 4; i8++) {
-                                        if (!kh6.f(i8).J.isEmpty()) {
-                                            jh6 jh6Var = (jh6) kh6.f(i8).J.get(0);
-                                            j = jh6Var.a;
-                                            i3 = jh6Var.h.K1;
+                                if (uh6.g() == 1) {
+                                    for (int i7 = 0; i7 < 4; i7++) {
+                                        if (!uh6.f(i7).J.isEmpty()) {
+                                            th6 th6Var = (th6) uh6.f(i7).J.get(0);
+                                            j = th6Var.a;
+                                            i3 = th6Var.h.K1;
                                         }
                                     }
                                 }
-                                i3 = i7;
+                                i3 = i6;
                                 j = 0;
                             }
                             if (j != 0) {
-                                fragmentContextView.k(kh6.f(i3).h(j));
+                                fragmentContextView.k(uh6.f(i3).h(j));
                                 break;
                             } else {
-                                eVar2.showDialog(new tpa(fragmentContextView.getContext(), new fs4(fragmentContextView), stbVar3));
+                                eVar2.showDialog(new ara(fragmentContextView.getContext(), new ns4(fragmentContextView), hvbVar3));
                                 break;
                             }
-                        } else if (i5 != 3) {
-                            if (i5 != 4) {
-                                if (i5 == 5) {
-                                    cw1 cw1Var = (cw1) eVar2;
-                                    if (eVar2.getSendMessagesHelper().A(cw1Var.a()) != null) {
-                                        zs5 zs5Var = new zs5(fragmentContextView.getContext(), null, cw1Var, stbVar3);
-                                        zs5Var.G0 = new o1(fragmentContextView, (byte) 22);
-                                        eVar2.showDialog(zs5Var);
+                        } else if (i4 != 3) {
+                            if (i4 != 4) {
+                                if (i4 == 5) {
+                                    bw1 bw1Var = (bw1) eVar2;
+                                    if (eVar2.getSendMessagesHelper().A(bw1Var.a()) != null) {
+                                        gt5 gt5Var = new gt5(fragmentContextView.getContext(), null, bw1Var, hvbVar3);
+                                        gt5Var.G0 = new o1(fragmentContextView, (byte) 22);
+                                        eVar2.showDialog(gt5Var);
                                         fragmentContextView.c(false);
                                         break;
                                     }
                                 }
-                            } else if (eVar2.getParentActivity() != null && (groupCall = m02Var2.getGroupCall()) != null) {
+                            } else if (eVar2.getParentActivity() != null && (groupCall = l02Var2.getGroupCall()) != null) {
                                 TLRPC.Chat M02 = eVar2.getMessagesController().M0(Long.valueOf(groupCall.c));
                                 TLRPC.GroupCall groupCall2 = groupCall.b;
                                 if (groupCall2 != null && !groupCall2.rtmp_stream) {
                                     z = true;
                                 }
-                                brc.l(M02, null, false, Boolean.valueOf(z), eVar2.getParentActivity(), eVar2, eVar2.getAccountInstance());
+                                psc.l(M02, null, false, Boolean.valueOf(z), eVar2.getParentActivity(), eVar2, eVar2.getAccountInstance());
                                 break;
                             }
                         } else if (VoIPService.getSharedInstance() != null && (fragmentContextView.getContext() instanceof LaunchActivity)) {
-                            fd5.N0((LaunchActivity) fragmentContextView.getContext(), k5.a(VoIPService.getSharedInstance().getAccount()), null, null, false, null);
+                            nd5.N0((LaunchActivity) fragmentContextView.getContext(), k5.a(VoIPService.getSharedInstance().getAccount()), null, null, false, null);
                             break;
                         }
                         break;
@@ -597,10 +597,10 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                         if (sharedInstance != null) {
                             if (sharedInstance.groupCall != null) {
                                 k5.a(sharedInstance.getAccount());
-                                me2 me2Var = sharedInstance.groupCall;
+                                le2 le2Var = sharedInstance.groupCall;
                                 TLRPC.Chat chat = sharedInstance.getChat();
-                                TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) me2Var.d.f(sharedInstance.getSelfId());
-                                if (groupCallParticipant != null && !groupCallParticipant.can_self_unmute && groupCallParticipant.muted && !oe2.w(14, chat)) {
+                                TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) le2Var.d.f(sharedInstance.getSelfId());
+                                if (groupCallParticipant != null && !groupCallParticipant.can_self_unmute && groupCallParticipant.muted && !ne2.w(14, chat)) {
                                 }
                             }
                             boolean z2 = !sharedInstance.isMicMute();
@@ -608,15 +608,15 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                             sharedInstance.setMicMute(z2, false, true);
                             if (fragmentContextView.E.L(fragmentContextView.P ? 15 : 29)) {
                                 boolean z3 = fragmentContextView.P;
-                                l79 l79Var = fragmentContextView.E;
+                                u89 u89Var = fragmentContextView.E;
                                 if (z3) {
-                                    l79Var.I(0);
+                                    u89Var.I(0);
                                 } else {
-                                    l79Var.I(14);
+                                    u89Var.I(14);
                                 }
                             }
                             fragmentContextView.y.d();
-                            wtb.E0().c(true);
+                            lvb.E0().c(true);
                             fragmentContextView.a.h(true);
                             try {
                                 fragmentContextView.y.performHapticFeedback(3, 2);
@@ -629,42 +629,42 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                 }
             }
         });
-        o79 o79Var = new o79(context);
-        this.x = o79Var;
-        o79Var.setScaleType(scaleType);
+        x89 x89Var = new x89(context);
+        this.x = x89Var;
+        x89Var.setScaleType(scaleType);
         this.x.setAutoRepeat(true);
         this.x.f(R.raw.import_progress, 30, 30, null);
-        uub.B(this.x, wtb.K(pl.M(22.0f), wtb.v0(i2, stbVar)), uub.M(i2), stbVar);
-        addView(this.x, sye.d(22, 22.0f, 51, 7.0f, 7.0f, 0.0f, 0.0f));
+        jwb.B(this.x, lvb.K(pl.M(22.0f), lvb.v0(i2, hvbVar)), jwb.M(i2), hvbVar);
+        addView(this.x, j0f.d(22, 22.0f, 51, 7.0f, 7.0f, 0.0f, 0.0f));
         final byte b3 = 0;
-        ms4 ms4Var = new ms4(this, context, context, b3);
-        this.d = ms4Var;
-        addView(ms4Var, sye.d(-1, 36.0f, 51, 35.0f, 0.0f, 36.0f, 0.0f));
-        ms4 ms4Var2 = new ms4(this, context, context, b);
-        this.e = ms4Var2;
-        addView(ms4Var2, sye.d(-1, 36.0f, 51, 35.0f, 10.0f, 36.0f, 0.0f));
-        hf1 hf1Var = new hf1();
-        this.O = hf1Var;
-        hf1Var.g = 1.0f;
-        hf1Var.j = false;
+        us4 us4Var = new us4(this, context, context, b3);
+        this.d = us4Var;
+        addView(us4Var, j0f.d(-1, 36.0f, 51, 35.0f, 0.0f, 36.0f, 0.0f));
+        us4 us4Var2 = new us4(this, context, context, b);
+        this.e = us4Var2;
+        addView(us4Var2, j0f.d(-1, 36.0f, 51, 35.0f, 10.0f, 36.0f, 0.0f));
+        gf1 gf1Var = new gf1();
+        this.O = gf1Var;
+        gf1Var.g = 1.0f;
+        gf1Var.j = false;
         final byte b4 = 3;
         dy0 dy0Var = new dy0((byte) 3, context, this);
         this.M = dy0Var;
-        dy0Var.setText(qf6.M0(2131743077, null));
-        uub.X(this.M, wtb.Ji, stbVar);
+        dy0Var.setText(ag6.M0(2131743035, null));
+        jwb.X(this.M, lvb.Ji, hvbVar);
         dy0 dy0Var2 = this.M;
         int M = pl.M(16.0f);
-        int i3 = wtb.Fi;
-        int v0 = wtb.v0(i3, stbVar);
-        int i4 = wtb.Hi;
-        int v02 = wtb.v0(i4, stbVar);
-        uub.R(dy0Var2, wtb.i0(M, M, M, M, v0, v02, v02), uub.M(i3), uub.M(i4), stbVar);
+        int i3 = lvb.Fi;
+        int v0 = lvb.v0(i3, hvbVar);
+        int i4 = lvb.Hi;
+        int v02 = lvb.v0(i4, hvbVar);
+        jwb.R(dy0Var2, lvb.i0(M, M, M, M, v0, v02, v02), jwb.M(i3), jwb.M(i4), hvbVar);
         this.M.setTextSize(1, 14.0f);
         this.M.setTypeface(pl.o());
         this.M.setGravity(17);
         this.M.setPadding(pl.M(14.0f), 0, pl.M(14.0f), 0);
-        addView(this.M, sye.d(-2, 28.0f, 53, 0.0f, 10.0f, 14.0f, 0.0f));
-        this.M.setOnClickListener(new View.OnClickListener(this) { // from class: gs4
+        addView(this.M, j0f.d(-2, 28.0f, 53, 0.0f, 10.0f, 14.0f, 0.0f));
+        this.M.setOnClickListener(new View.OnClickListener(this) { // from class: os4
             public final /* synthetic */ FragmentContextView b;
 
             {
@@ -673,7 +673,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
 
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                me2 groupCall;
+                le2 groupCall;
                 int i32;
                 long j;
                 TL_stories.StoryItem t;
@@ -683,33 +683,33 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                 switch (b32) {
                     case 0:
                         float[] fArr = FragmentContextView.W0;
-                        m02 m02Var = fragmentContextView.n;
-                        stb stbVar2 = fragmentContextView.q0;
+                        l02 l02Var = fragmentContextView.n;
+                        hvb hvbVar2 = fragmentContextView.q0;
                         e eVar = fragmentContextView.h;
                         if (fragmentContextView.U == 2) {
-                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar2, eVar.getParentActivity());
-                            String M0 = qf6.M0(2131744475, null);
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hvbVar2, eVar.getParentActivity());
+                            String M0 = ag6.M0(2131744433, null);
                             qd qdVar = alertDialog$Builder.a;
                             qdVar.S = M0;
-                            if (eVar instanceof sl3) {
-                                qdVar.U = qf6.M0(2131744477, null);
+                            if (eVar instanceof rl3) {
+                                qdVar.U = ag6.M0(2131744435, null);
                             } else {
-                                TLRPC.Chat f = m02Var.f();
-                                TLRPC.User i42 = m02Var.i();
+                                TLRPC.Chat f = l02Var.f();
+                                TLRPC.User h = l02Var.h();
                                 if (f != null) {
-                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToGroupText", null, 2131744476, f.title));
-                                } else if (i42 != null) {
-                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToUserText", null, 2131744474, mhc.k(i42, true)));
+                                    qdVar.U = pl.U2(ag6.a0("StopLiveLocationAlertToGroupText", null, 2131744434, f.title));
+                                } else if (h != null) {
+                                    qdVar.U = pl.U2(ag6.a0("StopLiveLocationAlertToUserText", null, 2131744432, bjc.k(h, true)));
                                 } else {
-                                    qdVar.U = qf6.M0(2131754105, null);
+                                    qdVar.U = ag6.M0(2131754105, null);
                                 }
                             }
-                            alertDialog$Builder.j(qf6.M0(2131744481, null), new fs4(fragmentContextView));
-                            alertDialog$Builder.g(qf6.M0(2131752562, null), null);
+                            alertDialog$Builder.j(ag6.M0(2131744439, null), new ns4(fragmentContextView));
+                            alertDialog$Builder.g(ag6.M0(2131752562, null), null);
                             alertDialog$Builder.o();
                             TextView textView = (TextView) qdVar.c(-1);
                             if (textView != null) {
-                                uub.X(textView, wtb.q7, stbVar2);
+                                jwb.X(textView, lvb.q7, hvbVar2);
                                 break;
                             }
                         } else {
@@ -719,109 +719,109 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                         break;
                     case 1:
                         float[] fArr2 = FragmentContextView.W0;
-                        m02 m02Var2 = fragmentContextView.n;
-                        stb stbVar3 = fragmentContextView.q0;
+                        l02 l02Var2 = fragmentContextView.n;
+                        hvb hvbVar3 = fragmentContextView.q0;
                         e eVar2 = fragmentContextView.h;
-                        int i5 = fragmentContextView.U;
-                        if (i5 == 6) {
-                            yd6 yd6Var = yd6.N;
-                            if (yd6Var != null) {
-                                long j2 = yd6Var.b;
-                                int i6 = yd6Var.e;
-                                if (i6 != ygc.t0) {
+                        int i42 = fragmentContextView.U;
+                        if (i42 == 6) {
+                            ie6 ie6Var = ie6.N;
+                            if (ie6Var != null) {
+                                long j2 = ie6Var.b;
+                                int i5 = ie6Var.e;
+                                if (i5 != nic.t0) {
                                     LaunchActivity launchActivity = LaunchActivity.H1;
                                     if (launchActivity != null) {
-                                        launchActivity.N0(i6);
+                                        launchActivity.N0(i5);
                                     }
                                 }
                                 e S = LaunchActivity.S();
-                                if (S != null && (t = ah7.s1(i6).O1().t(yd6Var.c, j2)) != null) {
+                                if (S != null && (t = kh7.s1(i5).O1().t(ie6Var.c, j2)) != null) {
                                     t.dialogId = j2;
-                                    S.getOrCreateStoryViewer(i6).E(i6, fragmentContextView.getContext(), t, null);
+                                    S.getOrCreateStoryViewer(i5).E(i5, fragmentContextView.getContext(), t, null);
                                     break;
                                 }
                             }
-                        } else if (i5 == 0) {
-                            u87 u87Var = MediaController.z().v0;
-                            if (eVar2 != null && u87Var != null) {
-                                if (u87Var.J3()) {
+                        } else if (i42 == 0) {
+                            e97 e97Var = MediaController.z().v0;
+                            if (eVar2 != null && e97Var != null) {
+                                if (e97Var.J3()) {
                                     Activity X = pl.X(fragmentContextView.getContext());
                                     if (X instanceof LaunchActivity) {
-                                        new g30(X, stbVar3).show();
+                                        new g30(X, hvbVar3).show();
                                         break;
                                     } else if (pl.E1(LaunchActivity.H1)) {
-                                        new g30(LaunchActivity.H1, stbVar3).show();
+                                        new g30(LaunchActivity.H1, hvbVar3).show();
                                         break;
                                     }
-                                } else if (u87.B0(u87Var.k) == (m02Var2 != null ? m02Var2.a() : 0L)) {
-                                    fragmentContextView.n.k(u87Var.f1(), 0, false, 0, true, 0);
+                                } else if (e97.B0(e97Var.k) == (l02Var2 != null ? l02Var2.a() : 0L)) {
+                                    fragmentContextView.n.k(e97Var.f1(), 0, false, 0, true, 0);
                                     break;
                                 } else {
-                                    long B0 = u87.B0(u87Var.k);
+                                    long B0 = e97.B0(e97Var.k);
                                     Bundle bundle = new Bundle();
-                                    if (vh3.B(B0)) {
+                                    if (uh3.B(B0)) {
                                         bundle.putInt("enc_id", (int) (B0 & 4294967295L));
-                                    } else if (vh3.D(B0)) {
+                                    } else if (uh3.D(B0)) {
                                         bundle.putLong("user_id", B0);
                                     } else {
                                         bundle.putLong("chat_id", -B0);
                                     }
-                                    bundle.putInt("message_id", u87Var.f1());
-                                    eVar2.presentFragment(new cw1(bundle), eVar2 instanceof cw1);
+                                    bundle.putInt("message_id", e97Var.f1());
+                                    eVar2.presentFragment(new bw1(bundle), eVar2 instanceof bw1);
                                     break;
                                 }
                             }
-                        } else if (i5 == 1) {
+                        } else if (i42 == 1) {
                             fragmentContextView.getContext().startActivity(new Intent(fragmentContextView.getContext(), (Class<?>) LaunchActivity.class).setAction("voip"));
                             break;
-                        } else if (i5 == 2) {
-                            int i7 = ygc.t0;
-                            if (m02Var2 != null) {
-                                j = m02Var2.a();
+                        } else if (i42 == 2) {
+                            int i6 = nic.t0;
+                            if (l02Var2 != null) {
+                                j = l02Var2.a();
                                 i32 = eVar2.getCurrentAccount();
                             } else {
-                                if (kh6.g() == 1) {
-                                    for (int i8 = 0; i8 < 4; i8++) {
-                                        if (!kh6.f(i8).J.isEmpty()) {
-                                            jh6 jh6Var = (jh6) kh6.f(i8).J.get(0);
-                                            j = jh6Var.a;
-                                            i32 = jh6Var.h.K1;
+                                if (uh6.g() == 1) {
+                                    for (int i7 = 0; i7 < 4; i7++) {
+                                        if (!uh6.f(i7).J.isEmpty()) {
+                                            th6 th6Var = (th6) uh6.f(i7).J.get(0);
+                                            j = th6Var.a;
+                                            i32 = th6Var.h.K1;
                                         }
                                     }
                                 }
-                                i32 = i7;
+                                i32 = i6;
                                 j = 0;
                             }
                             if (j != 0) {
-                                fragmentContextView.k(kh6.f(i32).h(j));
+                                fragmentContextView.k(uh6.f(i32).h(j));
                                 break;
                             } else {
-                                eVar2.showDialog(new tpa(fragmentContextView.getContext(), new fs4(fragmentContextView), stbVar3));
+                                eVar2.showDialog(new ara(fragmentContextView.getContext(), new ns4(fragmentContextView), hvbVar3));
                                 break;
                             }
-                        } else if (i5 != 3) {
-                            if (i5 != 4) {
-                                if (i5 == 5) {
-                                    cw1 cw1Var = (cw1) eVar2;
-                                    if (eVar2.getSendMessagesHelper().A(cw1Var.a()) != null) {
-                                        zs5 zs5Var = new zs5(fragmentContextView.getContext(), null, cw1Var, stbVar3);
-                                        zs5Var.G0 = new o1(fragmentContextView, (byte) 22);
-                                        eVar2.showDialog(zs5Var);
+                        } else if (i42 != 3) {
+                            if (i42 != 4) {
+                                if (i42 == 5) {
+                                    bw1 bw1Var = (bw1) eVar2;
+                                    if (eVar2.getSendMessagesHelper().A(bw1Var.a()) != null) {
+                                        gt5 gt5Var = new gt5(fragmentContextView.getContext(), null, bw1Var, hvbVar3);
+                                        gt5Var.G0 = new o1(fragmentContextView, (byte) 22);
+                                        eVar2.showDialog(gt5Var);
                                         fragmentContextView.c(false);
                                         break;
                                     }
                                 }
-                            } else if (eVar2.getParentActivity() != null && (groupCall = m02Var2.getGroupCall()) != null) {
+                            } else if (eVar2.getParentActivity() != null && (groupCall = l02Var2.getGroupCall()) != null) {
                                 TLRPC.Chat M02 = eVar2.getMessagesController().M0(Long.valueOf(groupCall.c));
                                 TLRPC.GroupCall groupCall2 = groupCall.b;
                                 if (groupCall2 != null && !groupCall2.rtmp_stream) {
                                     z = true;
                                 }
-                                brc.l(M02, null, false, Boolean.valueOf(z), eVar2.getParentActivity(), eVar2, eVar2.getAccountInstance());
+                                psc.l(M02, null, false, Boolean.valueOf(z), eVar2.getParentActivity(), eVar2, eVar2.getAccountInstance());
                                 break;
                             }
                         } else if (VoIPService.getSharedInstance() != null && (fragmentContextView.getContext() instanceof LaunchActivity)) {
-                            fd5.N0((LaunchActivity) fragmentContextView.getContext(), k5.a(VoIPService.getSharedInstance().getAccount()), null, null, false, null);
+                            nd5.N0((LaunchActivity) fragmentContextView.getContext(), k5.a(VoIPService.getSharedInstance().getAccount()), null, null, false, null);
                             break;
                         }
                         break;
@@ -847,10 +847,10 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                         if (sharedInstance != null) {
                             if (sharedInstance.groupCall != null) {
                                 k5.a(sharedInstance.getAccount());
-                                me2 me2Var = sharedInstance.groupCall;
+                                le2 le2Var = sharedInstance.groupCall;
                                 TLRPC.Chat chat = sharedInstance.getChat();
-                                TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) me2Var.d.f(sharedInstance.getSelfId());
-                                if (groupCallParticipant != null && !groupCallParticipant.can_self_unmute && groupCallParticipant.muted && !oe2.w(14, chat)) {
+                                TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) le2Var.d.f(sharedInstance.getSelfId());
+                                if (groupCallParticipant != null && !groupCallParticipant.can_self_unmute && groupCallParticipant.muted && !ne2.w(14, chat)) {
                                 }
                             }
                             boolean z2 = !sharedInstance.isMicMute();
@@ -858,15 +858,15 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                             sharedInstance.setMicMute(z2, false, true);
                             if (fragmentContextView.E.L(fragmentContextView.P ? 15 : 29)) {
                                 boolean z3 = fragmentContextView.P;
-                                l79 l79Var = fragmentContextView.E;
+                                u89 u89Var = fragmentContextView.E;
                                 if (z3) {
-                                    l79Var.I(0);
+                                    u89Var.I(0);
                                 } else {
-                                    l79Var.I(14);
+                                    u89Var.I(14);
                                 }
                             }
                             fragmentContextView.y.d();
-                            wtb.E0().c(true);
+                            lvb.E0().c(true);
                             fragmentContextView.a.h(true);
                             try {
                                 fragmentContextView.y.performHapticFeedback(3, 2);
@@ -887,34 +887,34 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         this.L = imageView4;
         imageView4.setImageResource(R.drawable.msg_mute);
         ImageView imageView5 = this.L;
-        int i5 = wtb.x7;
-        uub.s(imageView5, i5, stbVar, mode);
-        this.K.addView(this.L, sye.e(20, 20, 17));
-        this.K.setBackground(wtb.f0(wtb.v0(i5, stbVar) & 436207615, 1, pl.M(14.0f)));
-        this.K.setContentDescription(qf6.M0(2131743487, null));
+        int i5 = lvb.x7;
+        jwb.s(imageView5, i5, hvbVar, mode);
+        this.K.addView(this.L, j0f.e(20, 20, 17));
+        this.K.setBackground(lvb.f0(lvb.v0(i5, hvbVar) & 436207615, 1, pl.M(14.0f)));
+        this.K.setContentDescription(ag6.M0(2131743445, null));
         this.K.setOnClickListener(new w10((byte) 7));
         this.K.setVisibility(8);
-        addView(this.K, sye.d(36, 36.0f, 53, 0.0f, 0.0f, 36.0f, 0.0f));
+        addView(this.K, j0f.d(36, 36.0f, 53, 0.0f, 0.0f, 36.0f, 0.0f));
         if (!this.o0) {
             h();
         }
         hd0 hd0Var = new hd0(context, false);
         this.b0 = hd0Var;
         hd0Var.setAvatarsTextSize(pl.M(21.0f));
-        this.b0.setDelegate(new is4(this, (byte) 1));
+        this.b0.setDelegate(new qs4(this, (byte) 1));
         this.b0.setVisibility(8);
-        addView(this.b0, sye.e(es7.s1, 36, 51));
-        this.E = new l79(R.raw.voice_muted, pl.M(16.0f), pl.M(20.0f), true, null);
-        os4 os4Var = new os4(this, context);
-        this.y = os4Var;
-        uub.s(os4Var, wtb.A7, stbVar, PorterDuff.Mode.SRC_IN);
-        this.y.setBackground(wtb.f0(wtb.v0(i5, stbVar) & 436207615, 1, pl.M(14.0f)));
+        addView(this.b0, j0f.e(rt7.s1, 36, 51));
+        this.E = new u89(R.raw.voice_muted, pl.M(16.0f), pl.M(20.0f), true, null);
+        ws4 ws4Var = new ws4(this, context);
+        this.y = ws4Var;
+        jwb.s(ws4Var, lvb.A7, hvbVar, PorterDuff.Mode.SRC_IN);
+        this.y.setBackground(lvb.f0(lvb.v0(i5, hvbVar) & 436207615, 1, pl.M(14.0f)));
         this.y.setAnimation(this.E);
         this.y.setScaleType(scaleType);
         this.y.setVisibility(8);
-        addView(this.y, sye.d(36, 36.0f, 53, 0.0f, 0.0f, 2.0f, 0.0f));
+        addView(this.y, j0f.d(36, 36.0f, 53, 0.0f, 0.0f, 2.0f, 0.0f));
         final byte b5 = 4;
-        this.y.setOnClickListener(new View.OnClickListener(this) { // from class: gs4
+        this.y.setOnClickListener(new View.OnClickListener(this) { // from class: os4
             public final /* synthetic */ FragmentContextView b;
 
             {
@@ -923,7 +923,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
 
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                me2 groupCall;
+                le2 groupCall;
                 int i32;
                 long j;
                 TL_stories.StoryItem t;
@@ -933,33 +933,33 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                 switch (b32) {
                     case 0:
                         float[] fArr = FragmentContextView.W0;
-                        m02 m02Var = fragmentContextView.n;
-                        stb stbVar2 = fragmentContextView.q0;
+                        l02 l02Var = fragmentContextView.n;
+                        hvb hvbVar2 = fragmentContextView.q0;
                         e eVar = fragmentContextView.h;
                         if (fragmentContextView.U == 2) {
-                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar2, eVar.getParentActivity());
-                            String M0 = qf6.M0(2131744475, null);
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hvbVar2, eVar.getParentActivity());
+                            String M0 = ag6.M0(2131744433, null);
                             qd qdVar = alertDialog$Builder.a;
                             qdVar.S = M0;
-                            if (eVar instanceof sl3) {
-                                qdVar.U = qf6.M0(2131744477, null);
+                            if (eVar instanceof rl3) {
+                                qdVar.U = ag6.M0(2131744435, null);
                             } else {
-                                TLRPC.Chat f = m02Var.f();
-                                TLRPC.User i42 = m02Var.i();
+                                TLRPC.Chat f = l02Var.f();
+                                TLRPC.User h = l02Var.h();
                                 if (f != null) {
-                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToGroupText", null, 2131744476, f.title));
-                                } else if (i42 != null) {
-                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToUserText", null, 2131744474, mhc.k(i42, true)));
+                                    qdVar.U = pl.U2(ag6.a0("StopLiveLocationAlertToGroupText", null, 2131744434, f.title));
+                                } else if (h != null) {
+                                    qdVar.U = pl.U2(ag6.a0("StopLiveLocationAlertToUserText", null, 2131744432, bjc.k(h, true)));
                                 } else {
-                                    qdVar.U = qf6.M0(2131754105, null);
+                                    qdVar.U = ag6.M0(2131754105, null);
                                 }
                             }
-                            alertDialog$Builder.j(qf6.M0(2131744481, null), new fs4(fragmentContextView));
-                            alertDialog$Builder.g(qf6.M0(2131752562, null), null);
+                            alertDialog$Builder.j(ag6.M0(2131744439, null), new ns4(fragmentContextView));
+                            alertDialog$Builder.g(ag6.M0(2131752562, null), null);
                             alertDialog$Builder.o();
                             TextView textView = (TextView) qdVar.c(-1);
                             if (textView != null) {
-                                uub.X(textView, wtb.q7, stbVar2);
+                                jwb.X(textView, lvb.q7, hvbVar2);
                                 break;
                             }
                         } else {
@@ -969,109 +969,109 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                         break;
                     case 1:
                         float[] fArr2 = FragmentContextView.W0;
-                        m02 m02Var2 = fragmentContextView.n;
-                        stb stbVar3 = fragmentContextView.q0;
+                        l02 l02Var2 = fragmentContextView.n;
+                        hvb hvbVar3 = fragmentContextView.q0;
                         e eVar2 = fragmentContextView.h;
-                        int i52 = fragmentContextView.U;
-                        if (i52 == 6) {
-                            yd6 yd6Var = yd6.N;
-                            if (yd6Var != null) {
-                                long j2 = yd6Var.b;
-                                int i6 = yd6Var.e;
-                                if (i6 != ygc.t0) {
+                        int i42 = fragmentContextView.U;
+                        if (i42 == 6) {
+                            ie6 ie6Var = ie6.N;
+                            if (ie6Var != null) {
+                                long j2 = ie6Var.b;
+                                int i52 = ie6Var.e;
+                                if (i52 != nic.t0) {
                                     LaunchActivity launchActivity = LaunchActivity.H1;
                                     if (launchActivity != null) {
-                                        launchActivity.N0(i6);
+                                        launchActivity.N0(i52);
                                     }
                                 }
                                 e S = LaunchActivity.S();
-                                if (S != null && (t = ah7.s1(i6).O1().t(yd6Var.c, j2)) != null) {
+                                if (S != null && (t = kh7.s1(i52).O1().t(ie6Var.c, j2)) != null) {
                                     t.dialogId = j2;
-                                    S.getOrCreateStoryViewer(i6).E(i6, fragmentContextView.getContext(), t, null);
+                                    S.getOrCreateStoryViewer(i52).E(i52, fragmentContextView.getContext(), t, null);
                                     break;
                                 }
                             }
-                        } else if (i52 == 0) {
-                            u87 u87Var = MediaController.z().v0;
-                            if (eVar2 != null && u87Var != null) {
-                                if (u87Var.J3()) {
+                        } else if (i42 == 0) {
+                            e97 e97Var = MediaController.z().v0;
+                            if (eVar2 != null && e97Var != null) {
+                                if (e97Var.J3()) {
                                     Activity X = pl.X(fragmentContextView.getContext());
                                     if (X instanceof LaunchActivity) {
-                                        new g30(X, stbVar3).show();
+                                        new g30(X, hvbVar3).show();
                                         break;
                                     } else if (pl.E1(LaunchActivity.H1)) {
-                                        new g30(LaunchActivity.H1, stbVar3).show();
+                                        new g30(LaunchActivity.H1, hvbVar3).show();
                                         break;
                                     }
-                                } else if (u87.B0(u87Var.k) == (m02Var2 != null ? m02Var2.a() : 0L)) {
-                                    fragmentContextView.n.k(u87Var.f1(), 0, false, 0, true, 0);
+                                } else if (e97.B0(e97Var.k) == (l02Var2 != null ? l02Var2.a() : 0L)) {
+                                    fragmentContextView.n.k(e97Var.f1(), 0, false, 0, true, 0);
                                     break;
                                 } else {
-                                    long B0 = u87.B0(u87Var.k);
+                                    long B0 = e97.B0(e97Var.k);
                                     Bundle bundle = new Bundle();
-                                    if (vh3.B(B0)) {
+                                    if (uh3.B(B0)) {
                                         bundle.putInt("enc_id", (int) (B0 & 4294967295L));
-                                    } else if (vh3.D(B0)) {
+                                    } else if (uh3.D(B0)) {
                                         bundle.putLong("user_id", B0);
                                     } else {
                                         bundle.putLong("chat_id", -B0);
                                     }
-                                    bundle.putInt("message_id", u87Var.f1());
-                                    eVar2.presentFragment(new cw1(bundle), eVar2 instanceof cw1);
+                                    bundle.putInt("message_id", e97Var.f1());
+                                    eVar2.presentFragment(new bw1(bundle), eVar2 instanceof bw1);
                                     break;
                                 }
                             }
-                        } else if (i52 == 1) {
+                        } else if (i42 == 1) {
                             fragmentContextView.getContext().startActivity(new Intent(fragmentContextView.getContext(), (Class<?>) LaunchActivity.class).setAction("voip"));
                             break;
-                        } else if (i52 == 2) {
-                            int i7 = ygc.t0;
-                            if (m02Var2 != null) {
-                                j = m02Var2.a();
+                        } else if (i42 == 2) {
+                            int i6 = nic.t0;
+                            if (l02Var2 != null) {
+                                j = l02Var2.a();
                                 i32 = eVar2.getCurrentAccount();
                             } else {
-                                if (kh6.g() == 1) {
-                                    for (int i8 = 0; i8 < 4; i8++) {
-                                        if (!kh6.f(i8).J.isEmpty()) {
-                                            jh6 jh6Var = (jh6) kh6.f(i8).J.get(0);
-                                            j = jh6Var.a;
-                                            i32 = jh6Var.h.K1;
+                                if (uh6.g() == 1) {
+                                    for (int i7 = 0; i7 < 4; i7++) {
+                                        if (!uh6.f(i7).J.isEmpty()) {
+                                            th6 th6Var = (th6) uh6.f(i7).J.get(0);
+                                            j = th6Var.a;
+                                            i32 = th6Var.h.K1;
                                         }
                                     }
                                 }
-                                i32 = i7;
+                                i32 = i6;
                                 j = 0;
                             }
                             if (j != 0) {
-                                fragmentContextView.k(kh6.f(i32).h(j));
+                                fragmentContextView.k(uh6.f(i32).h(j));
                                 break;
                             } else {
-                                eVar2.showDialog(new tpa(fragmentContextView.getContext(), new fs4(fragmentContextView), stbVar3));
+                                eVar2.showDialog(new ara(fragmentContextView.getContext(), new ns4(fragmentContextView), hvbVar3));
                                 break;
                             }
-                        } else if (i52 != 3) {
-                            if (i52 != 4) {
-                                if (i52 == 5) {
-                                    cw1 cw1Var = (cw1) eVar2;
-                                    if (eVar2.getSendMessagesHelper().A(cw1Var.a()) != null) {
-                                        zs5 zs5Var = new zs5(fragmentContextView.getContext(), null, cw1Var, stbVar3);
-                                        zs5Var.G0 = new o1(fragmentContextView, (byte) 22);
-                                        eVar2.showDialog(zs5Var);
+                        } else if (i42 != 3) {
+                            if (i42 != 4) {
+                                if (i42 == 5) {
+                                    bw1 bw1Var = (bw1) eVar2;
+                                    if (eVar2.getSendMessagesHelper().A(bw1Var.a()) != null) {
+                                        gt5 gt5Var = new gt5(fragmentContextView.getContext(), null, bw1Var, hvbVar3);
+                                        gt5Var.G0 = new o1(fragmentContextView, (byte) 22);
+                                        eVar2.showDialog(gt5Var);
                                         fragmentContextView.c(false);
                                         break;
                                     }
                                 }
-                            } else if (eVar2.getParentActivity() != null && (groupCall = m02Var2.getGroupCall()) != null) {
+                            } else if (eVar2.getParentActivity() != null && (groupCall = l02Var2.getGroupCall()) != null) {
                                 TLRPC.Chat M02 = eVar2.getMessagesController().M0(Long.valueOf(groupCall.c));
                                 TLRPC.GroupCall groupCall2 = groupCall.b;
                                 if (groupCall2 != null && !groupCall2.rtmp_stream) {
                                     z = true;
                                 }
-                                brc.l(M02, null, false, Boolean.valueOf(z), eVar2.getParentActivity(), eVar2, eVar2.getAccountInstance());
+                                psc.l(M02, null, false, Boolean.valueOf(z), eVar2.getParentActivity(), eVar2, eVar2.getAccountInstance());
                                 break;
                             }
                         } else if (VoIPService.getSharedInstance() != null && (fragmentContextView.getContext() instanceof LaunchActivity)) {
-                            fd5.N0((LaunchActivity) fragmentContextView.getContext(), k5.a(VoIPService.getSharedInstance().getAccount()), null, null, false, null);
+                            nd5.N0((LaunchActivity) fragmentContextView.getContext(), k5.a(VoIPService.getSharedInstance().getAccount()), null, null, false, null);
                             break;
                         }
                         break;
@@ -1097,10 +1097,10 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                         if (sharedInstance != null) {
                             if (sharedInstance.groupCall != null) {
                                 k5.a(sharedInstance.getAccount());
-                                me2 me2Var = sharedInstance.groupCall;
+                                le2 le2Var = sharedInstance.groupCall;
                                 TLRPC.Chat chat = sharedInstance.getChat();
-                                TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) me2Var.d.f(sharedInstance.getSelfId());
-                                if (groupCallParticipant != null && !groupCallParticipant.can_self_unmute && groupCallParticipant.muted && !oe2.w(14, chat)) {
+                                TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) le2Var.d.f(sharedInstance.getSelfId());
+                                if (groupCallParticipant != null && !groupCallParticipant.can_self_unmute && groupCallParticipant.muted && !ne2.w(14, chat)) {
                                 }
                             }
                             boolean z2 = !sharedInstance.isMicMute();
@@ -1108,15 +1108,15 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                             sharedInstance.setMicMute(z2, false, true);
                             if (fragmentContextView.E.L(fragmentContextView.P ? 15 : 29)) {
                                 boolean z3 = fragmentContextView.P;
-                                l79 l79Var = fragmentContextView.E;
+                                u89 u89Var = fragmentContextView.E;
                                 if (z3) {
-                                    l79Var.I(0);
+                                    u89Var.I(0);
                                 } else {
-                                    l79Var.I(14);
+                                    u89Var.I(14);
                                 }
                             }
                             fragmentContextView.y.d();
-                            wtb.E0().c(true);
+                            lvb.E0().c(true);
                             fragmentContextView.a.h(true);
                             try {
                                 fragmentContextView.y.performHapticFeedback(3, 2);
@@ -1132,11 +1132,11 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         ImageView imageView6 = new ImageView(context);
         this.F = imageView6;
         imageView6.setImageResource(R.drawable.miniplayer_close);
-        uub.s(this.F, i5, stbVar, mode);
-        this.F.setBackground(wtb.f0(wtb.v0(i5, stbVar) & 436207615, 1, pl.M(14.0f)));
+        jwb.s(this.F, i5, hvbVar, mode);
+        this.F.setBackground(lvb.f0(lvb.v0(i5, hvbVar) & 436207615, 1, pl.M(14.0f)));
         this.F.setScaleType(scaleType);
-        addView(this.F, sye.d(36, 36.0f, 53, 0.0f, 0.0f, 4.0f, 0.0f));
-        this.F.setOnClickListener(new View.OnClickListener(this) { // from class: gs4
+        addView(this.F, j0f.d(36, 36.0f, 53, 0.0f, 0.0f, 4.0f, 0.0f));
+        this.F.setOnClickListener(new View.OnClickListener(this) { // from class: os4
             public final /* synthetic */ FragmentContextView b;
 
             {
@@ -1145,7 +1145,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
 
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                me2 groupCall;
+                le2 groupCall;
                 int i32;
                 long j;
                 TL_stories.StoryItem t;
@@ -1155,33 +1155,33 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                 switch (b32) {
                     case 0:
                         float[] fArr = FragmentContextView.W0;
-                        m02 m02Var = fragmentContextView.n;
-                        stb stbVar2 = fragmentContextView.q0;
+                        l02 l02Var = fragmentContextView.n;
+                        hvb hvbVar2 = fragmentContextView.q0;
                         e eVar = fragmentContextView.h;
                         if (fragmentContextView.U == 2) {
-                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar2, eVar.getParentActivity());
-                            String M0 = qf6.M0(2131744475, null);
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hvbVar2, eVar.getParentActivity());
+                            String M0 = ag6.M0(2131744433, null);
                             qd qdVar = alertDialog$Builder.a;
                             qdVar.S = M0;
-                            if (eVar instanceof sl3) {
-                                qdVar.U = qf6.M0(2131744477, null);
+                            if (eVar instanceof rl3) {
+                                qdVar.U = ag6.M0(2131744435, null);
                             } else {
-                                TLRPC.Chat f = m02Var.f();
-                                TLRPC.User i42 = m02Var.i();
+                                TLRPC.Chat f = l02Var.f();
+                                TLRPC.User h = l02Var.h();
                                 if (f != null) {
-                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToGroupText", null, 2131744476, f.title));
-                                } else if (i42 != null) {
-                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToUserText", null, 2131744474, mhc.k(i42, true)));
+                                    qdVar.U = pl.U2(ag6.a0("StopLiveLocationAlertToGroupText", null, 2131744434, f.title));
+                                } else if (h != null) {
+                                    qdVar.U = pl.U2(ag6.a0("StopLiveLocationAlertToUserText", null, 2131744432, bjc.k(h, true)));
                                 } else {
-                                    qdVar.U = qf6.M0(2131754105, null);
+                                    qdVar.U = ag6.M0(2131754105, null);
                                 }
                             }
-                            alertDialog$Builder.j(qf6.M0(2131744481, null), new fs4(fragmentContextView));
-                            alertDialog$Builder.g(qf6.M0(2131752562, null), null);
+                            alertDialog$Builder.j(ag6.M0(2131744439, null), new ns4(fragmentContextView));
+                            alertDialog$Builder.g(ag6.M0(2131752562, null), null);
                             alertDialog$Builder.o();
                             TextView textView = (TextView) qdVar.c(-1);
                             if (textView != null) {
-                                uub.X(textView, wtb.q7, stbVar2);
+                                jwb.X(textView, lvb.q7, hvbVar2);
                                 break;
                             }
                         } else {
@@ -1191,109 +1191,109 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                         break;
                     case 1:
                         float[] fArr2 = FragmentContextView.W0;
-                        m02 m02Var2 = fragmentContextView.n;
-                        stb stbVar3 = fragmentContextView.q0;
+                        l02 l02Var2 = fragmentContextView.n;
+                        hvb hvbVar3 = fragmentContextView.q0;
                         e eVar2 = fragmentContextView.h;
-                        int i52 = fragmentContextView.U;
-                        if (i52 == 6) {
-                            yd6 yd6Var = yd6.N;
-                            if (yd6Var != null) {
-                                long j2 = yd6Var.b;
-                                int i6 = yd6Var.e;
-                                if (i6 != ygc.t0) {
+                        int i42 = fragmentContextView.U;
+                        if (i42 == 6) {
+                            ie6 ie6Var = ie6.N;
+                            if (ie6Var != null) {
+                                long j2 = ie6Var.b;
+                                int i52 = ie6Var.e;
+                                if (i52 != nic.t0) {
                                     LaunchActivity launchActivity = LaunchActivity.H1;
                                     if (launchActivity != null) {
-                                        launchActivity.N0(i6);
+                                        launchActivity.N0(i52);
                                     }
                                 }
                                 e S = LaunchActivity.S();
-                                if (S != null && (t = ah7.s1(i6).O1().t(yd6Var.c, j2)) != null) {
+                                if (S != null && (t = kh7.s1(i52).O1().t(ie6Var.c, j2)) != null) {
                                     t.dialogId = j2;
-                                    S.getOrCreateStoryViewer(i6).E(i6, fragmentContextView.getContext(), t, null);
+                                    S.getOrCreateStoryViewer(i52).E(i52, fragmentContextView.getContext(), t, null);
                                     break;
                                 }
                             }
-                        } else if (i52 == 0) {
-                            u87 u87Var = MediaController.z().v0;
-                            if (eVar2 != null && u87Var != null) {
-                                if (u87Var.J3()) {
+                        } else if (i42 == 0) {
+                            e97 e97Var = MediaController.z().v0;
+                            if (eVar2 != null && e97Var != null) {
+                                if (e97Var.J3()) {
                                     Activity X = pl.X(fragmentContextView.getContext());
                                     if (X instanceof LaunchActivity) {
-                                        new g30(X, stbVar3).show();
+                                        new g30(X, hvbVar3).show();
                                         break;
                                     } else if (pl.E1(LaunchActivity.H1)) {
-                                        new g30(LaunchActivity.H1, stbVar3).show();
+                                        new g30(LaunchActivity.H1, hvbVar3).show();
                                         break;
                                     }
-                                } else if (u87.B0(u87Var.k) == (m02Var2 != null ? m02Var2.a() : 0L)) {
-                                    fragmentContextView.n.k(u87Var.f1(), 0, false, 0, true, 0);
+                                } else if (e97.B0(e97Var.k) == (l02Var2 != null ? l02Var2.a() : 0L)) {
+                                    fragmentContextView.n.k(e97Var.f1(), 0, false, 0, true, 0);
                                     break;
                                 } else {
-                                    long B0 = u87.B0(u87Var.k);
+                                    long B0 = e97.B0(e97Var.k);
                                     Bundle bundle = new Bundle();
-                                    if (vh3.B(B0)) {
+                                    if (uh3.B(B0)) {
                                         bundle.putInt("enc_id", (int) (B0 & 4294967295L));
-                                    } else if (vh3.D(B0)) {
+                                    } else if (uh3.D(B0)) {
                                         bundle.putLong("user_id", B0);
                                     } else {
                                         bundle.putLong("chat_id", -B0);
                                     }
-                                    bundle.putInt("message_id", u87Var.f1());
-                                    eVar2.presentFragment(new cw1(bundle), eVar2 instanceof cw1);
+                                    bundle.putInt("message_id", e97Var.f1());
+                                    eVar2.presentFragment(new bw1(bundle), eVar2 instanceof bw1);
                                     break;
                                 }
                             }
-                        } else if (i52 == 1) {
+                        } else if (i42 == 1) {
                             fragmentContextView.getContext().startActivity(new Intent(fragmentContextView.getContext(), (Class<?>) LaunchActivity.class).setAction("voip"));
                             break;
-                        } else if (i52 == 2) {
-                            int i7 = ygc.t0;
-                            if (m02Var2 != null) {
-                                j = m02Var2.a();
+                        } else if (i42 == 2) {
+                            int i6 = nic.t0;
+                            if (l02Var2 != null) {
+                                j = l02Var2.a();
                                 i32 = eVar2.getCurrentAccount();
                             } else {
-                                if (kh6.g() == 1) {
-                                    for (int i8 = 0; i8 < 4; i8++) {
-                                        if (!kh6.f(i8).J.isEmpty()) {
-                                            jh6 jh6Var = (jh6) kh6.f(i8).J.get(0);
-                                            j = jh6Var.a;
-                                            i32 = jh6Var.h.K1;
+                                if (uh6.g() == 1) {
+                                    for (int i7 = 0; i7 < 4; i7++) {
+                                        if (!uh6.f(i7).J.isEmpty()) {
+                                            th6 th6Var = (th6) uh6.f(i7).J.get(0);
+                                            j = th6Var.a;
+                                            i32 = th6Var.h.K1;
                                         }
                                     }
                                 }
-                                i32 = i7;
+                                i32 = i6;
                                 j = 0;
                             }
                             if (j != 0) {
-                                fragmentContextView.k(kh6.f(i32).h(j));
+                                fragmentContextView.k(uh6.f(i32).h(j));
                                 break;
                             } else {
-                                eVar2.showDialog(new tpa(fragmentContextView.getContext(), new fs4(fragmentContextView), stbVar3));
+                                eVar2.showDialog(new ara(fragmentContextView.getContext(), new ns4(fragmentContextView), hvbVar3));
                                 break;
                             }
-                        } else if (i52 != 3) {
-                            if (i52 != 4) {
-                                if (i52 == 5) {
-                                    cw1 cw1Var = (cw1) eVar2;
-                                    if (eVar2.getSendMessagesHelper().A(cw1Var.a()) != null) {
-                                        zs5 zs5Var = new zs5(fragmentContextView.getContext(), null, cw1Var, stbVar3);
-                                        zs5Var.G0 = new o1(fragmentContextView, (byte) 22);
-                                        eVar2.showDialog(zs5Var);
+                        } else if (i42 != 3) {
+                            if (i42 != 4) {
+                                if (i42 == 5) {
+                                    bw1 bw1Var = (bw1) eVar2;
+                                    if (eVar2.getSendMessagesHelper().A(bw1Var.a()) != null) {
+                                        gt5 gt5Var = new gt5(fragmentContextView.getContext(), null, bw1Var, hvbVar3);
+                                        gt5Var.G0 = new o1(fragmentContextView, (byte) 22);
+                                        eVar2.showDialog(gt5Var);
                                         fragmentContextView.c(false);
                                         break;
                                     }
                                 }
-                            } else if (eVar2.getParentActivity() != null && (groupCall = m02Var2.getGroupCall()) != null) {
+                            } else if (eVar2.getParentActivity() != null && (groupCall = l02Var2.getGroupCall()) != null) {
                                 TLRPC.Chat M02 = eVar2.getMessagesController().M0(Long.valueOf(groupCall.c));
                                 TLRPC.GroupCall groupCall2 = groupCall.b;
                                 if (groupCall2 != null && !groupCall2.rtmp_stream) {
                                     z = true;
                                 }
-                                brc.l(M02, null, false, Boolean.valueOf(z), eVar2.getParentActivity(), eVar2, eVar2.getAccountInstance());
+                                psc.l(M02, null, false, Boolean.valueOf(z), eVar2.getParentActivity(), eVar2, eVar2.getAccountInstance());
                                 break;
                             }
                         } else if (VoIPService.getSharedInstance() != null && (fragmentContextView.getContext() instanceof LaunchActivity)) {
-                            fd5.N0((LaunchActivity) fragmentContextView.getContext(), k5.a(VoIPService.getSharedInstance().getAccount()), null, null, false, null);
+                            nd5.N0((LaunchActivity) fragmentContextView.getContext(), k5.a(VoIPService.getSharedInstance().getAccount()), null, null, false, null);
                             break;
                         }
                         break;
@@ -1319,10 +1319,10 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                         if (sharedInstance != null) {
                             if (sharedInstance.groupCall != null) {
                                 k5.a(sharedInstance.getAccount());
-                                me2 me2Var = sharedInstance.groupCall;
+                                le2 le2Var = sharedInstance.groupCall;
                                 TLRPC.Chat chat = sharedInstance.getChat();
-                                TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) me2Var.d.f(sharedInstance.getSelfId());
-                                if (groupCallParticipant != null && !groupCallParticipant.can_self_unmute && groupCallParticipant.muted && !oe2.w(14, chat)) {
+                                TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) le2Var.d.f(sharedInstance.getSelfId());
+                                if (groupCallParticipant != null && !groupCallParticipant.can_self_unmute && groupCallParticipant.muted && !ne2.w(14, chat)) {
                                 }
                             }
                             boolean z2 = !sharedInstance.isMicMute();
@@ -1330,15 +1330,15 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                             sharedInstance.setMicMute(z2, false, true);
                             if (fragmentContextView.E.L(fragmentContextView.P ? 15 : 29)) {
                                 boolean z3 = fragmentContextView.P;
-                                l79 l79Var = fragmentContextView.E;
+                                u89 u89Var = fragmentContextView.E;
                                 if (z3) {
-                                    l79Var.I(0);
+                                    u89Var.I(0);
                                 } else {
-                                    l79Var.I(14);
+                                    u89Var.I(14);
                                 }
                             }
                             fragmentContextView.y.d();
-                            wtb.E0().c(true);
+                            lvb.E0().c(true);
                             fragmentContextView.a.h(true);
                             try {
                                 fragmentContextView.y.performHapticFeedback(3, 2);
@@ -1353,8 +1353,8 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         });
         b6 b6Var = new b6(getContext(), (byte) 14);
         this.s = b6Var;
-        addView(b6Var, sye.d(-1, -2.0f, 48, 96.0f, 3.0f, 96.0f, 0.0f));
-        setOnClickListener(new View.OnClickListener(this) { // from class: gs4
+        addView(b6Var, j0f.d(-1, -2.0f, 48, 96.0f, 3.0f, 96.0f, 0.0f));
+        setOnClickListener(new View.OnClickListener(this) { // from class: os4
             public final /* synthetic */ FragmentContextView b;
 
             {
@@ -1363,7 +1363,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
 
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                me2 groupCall;
+                le2 groupCall;
                 int i32;
                 long j;
                 TL_stories.StoryItem t;
@@ -1373,33 +1373,33 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                 switch (b32) {
                     case 0:
                         float[] fArr = FragmentContextView.W0;
-                        m02 m02Var = fragmentContextView.n;
-                        stb stbVar2 = fragmentContextView.q0;
+                        l02 l02Var = fragmentContextView.n;
+                        hvb hvbVar2 = fragmentContextView.q0;
                         e eVar = fragmentContextView.h;
                         if (fragmentContextView.U == 2) {
-                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar2, eVar.getParentActivity());
-                            String M0 = qf6.M0(2131744475, null);
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hvbVar2, eVar.getParentActivity());
+                            String M0 = ag6.M0(2131744433, null);
                             qd qdVar = alertDialog$Builder.a;
                             qdVar.S = M0;
-                            if (eVar instanceof sl3) {
-                                qdVar.U = qf6.M0(2131744477, null);
+                            if (eVar instanceof rl3) {
+                                qdVar.U = ag6.M0(2131744435, null);
                             } else {
-                                TLRPC.Chat f = m02Var.f();
-                                TLRPC.User i42 = m02Var.i();
+                                TLRPC.Chat f = l02Var.f();
+                                TLRPC.User h = l02Var.h();
                                 if (f != null) {
-                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToGroupText", null, 2131744476, f.title));
-                                } else if (i42 != null) {
-                                    qdVar.U = pl.U2(qf6.a0("StopLiveLocationAlertToUserText", null, 2131744474, mhc.k(i42, true)));
+                                    qdVar.U = pl.U2(ag6.a0("StopLiveLocationAlertToGroupText", null, 2131744434, f.title));
+                                } else if (h != null) {
+                                    qdVar.U = pl.U2(ag6.a0("StopLiveLocationAlertToUserText", null, 2131744432, bjc.k(h, true)));
                                 } else {
-                                    qdVar.U = qf6.M0(2131754105, null);
+                                    qdVar.U = ag6.M0(2131754105, null);
                                 }
                             }
-                            alertDialog$Builder.j(qf6.M0(2131744481, null), new fs4(fragmentContextView));
-                            alertDialog$Builder.g(qf6.M0(2131752562, null), null);
+                            alertDialog$Builder.j(ag6.M0(2131744439, null), new ns4(fragmentContextView));
+                            alertDialog$Builder.g(ag6.M0(2131752562, null), null);
                             alertDialog$Builder.o();
                             TextView textView = (TextView) qdVar.c(-1);
                             if (textView != null) {
-                                uub.X(textView, wtb.q7, stbVar2);
+                                jwb.X(textView, lvb.q7, hvbVar2);
                                 break;
                             }
                         } else {
@@ -1409,109 +1409,109 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                         break;
                     case 1:
                         float[] fArr2 = FragmentContextView.W0;
-                        m02 m02Var2 = fragmentContextView.n;
-                        stb stbVar3 = fragmentContextView.q0;
+                        l02 l02Var2 = fragmentContextView.n;
+                        hvb hvbVar3 = fragmentContextView.q0;
                         e eVar2 = fragmentContextView.h;
-                        int i52 = fragmentContextView.U;
-                        if (i52 == 6) {
-                            yd6 yd6Var = yd6.N;
-                            if (yd6Var != null) {
-                                long j2 = yd6Var.b;
-                                int i6 = yd6Var.e;
-                                if (i6 != ygc.t0) {
+                        int i42 = fragmentContextView.U;
+                        if (i42 == 6) {
+                            ie6 ie6Var = ie6.N;
+                            if (ie6Var != null) {
+                                long j2 = ie6Var.b;
+                                int i52 = ie6Var.e;
+                                if (i52 != nic.t0) {
                                     LaunchActivity launchActivity = LaunchActivity.H1;
                                     if (launchActivity != null) {
-                                        launchActivity.N0(i6);
+                                        launchActivity.N0(i52);
                                     }
                                 }
                                 e S = LaunchActivity.S();
-                                if (S != null && (t = ah7.s1(i6).O1().t(yd6Var.c, j2)) != null) {
+                                if (S != null && (t = kh7.s1(i52).O1().t(ie6Var.c, j2)) != null) {
                                     t.dialogId = j2;
-                                    S.getOrCreateStoryViewer(i6).E(i6, fragmentContextView.getContext(), t, null);
+                                    S.getOrCreateStoryViewer(i52).E(i52, fragmentContextView.getContext(), t, null);
                                     break;
                                 }
                             }
-                        } else if (i52 == 0) {
-                            u87 u87Var = MediaController.z().v0;
-                            if (eVar2 != null && u87Var != null) {
-                                if (u87Var.J3()) {
+                        } else if (i42 == 0) {
+                            e97 e97Var = MediaController.z().v0;
+                            if (eVar2 != null && e97Var != null) {
+                                if (e97Var.J3()) {
                                     Activity X = pl.X(fragmentContextView.getContext());
                                     if (X instanceof LaunchActivity) {
-                                        new g30(X, stbVar3).show();
+                                        new g30(X, hvbVar3).show();
                                         break;
                                     } else if (pl.E1(LaunchActivity.H1)) {
-                                        new g30(LaunchActivity.H1, stbVar3).show();
+                                        new g30(LaunchActivity.H1, hvbVar3).show();
                                         break;
                                     }
-                                } else if (u87.B0(u87Var.k) == (m02Var2 != null ? m02Var2.a() : 0L)) {
-                                    fragmentContextView.n.k(u87Var.f1(), 0, false, 0, true, 0);
+                                } else if (e97.B0(e97Var.k) == (l02Var2 != null ? l02Var2.a() : 0L)) {
+                                    fragmentContextView.n.k(e97Var.f1(), 0, false, 0, true, 0);
                                     break;
                                 } else {
-                                    long B0 = u87.B0(u87Var.k);
+                                    long B0 = e97.B0(e97Var.k);
                                     Bundle bundle = new Bundle();
-                                    if (vh3.B(B0)) {
+                                    if (uh3.B(B0)) {
                                         bundle.putInt("enc_id", (int) (B0 & 4294967295L));
-                                    } else if (vh3.D(B0)) {
+                                    } else if (uh3.D(B0)) {
                                         bundle.putLong("user_id", B0);
                                     } else {
                                         bundle.putLong("chat_id", -B0);
                                     }
-                                    bundle.putInt("message_id", u87Var.f1());
-                                    eVar2.presentFragment(new cw1(bundle), eVar2 instanceof cw1);
+                                    bundle.putInt("message_id", e97Var.f1());
+                                    eVar2.presentFragment(new bw1(bundle), eVar2 instanceof bw1);
                                     break;
                                 }
                             }
-                        } else if (i52 == 1) {
+                        } else if (i42 == 1) {
                             fragmentContextView.getContext().startActivity(new Intent(fragmentContextView.getContext(), (Class<?>) LaunchActivity.class).setAction("voip"));
                             break;
-                        } else if (i52 == 2) {
-                            int i7 = ygc.t0;
-                            if (m02Var2 != null) {
-                                j = m02Var2.a();
+                        } else if (i42 == 2) {
+                            int i6 = nic.t0;
+                            if (l02Var2 != null) {
+                                j = l02Var2.a();
                                 i32 = eVar2.getCurrentAccount();
                             } else {
-                                if (kh6.g() == 1) {
-                                    for (int i8 = 0; i8 < 4; i8++) {
-                                        if (!kh6.f(i8).J.isEmpty()) {
-                                            jh6 jh6Var = (jh6) kh6.f(i8).J.get(0);
-                                            j = jh6Var.a;
-                                            i32 = jh6Var.h.K1;
+                                if (uh6.g() == 1) {
+                                    for (int i7 = 0; i7 < 4; i7++) {
+                                        if (!uh6.f(i7).J.isEmpty()) {
+                                            th6 th6Var = (th6) uh6.f(i7).J.get(0);
+                                            j = th6Var.a;
+                                            i32 = th6Var.h.K1;
                                         }
                                     }
                                 }
-                                i32 = i7;
+                                i32 = i6;
                                 j = 0;
                             }
                             if (j != 0) {
-                                fragmentContextView.k(kh6.f(i32).h(j));
+                                fragmentContextView.k(uh6.f(i32).h(j));
                                 break;
                             } else {
-                                eVar2.showDialog(new tpa(fragmentContextView.getContext(), new fs4(fragmentContextView), stbVar3));
+                                eVar2.showDialog(new ara(fragmentContextView.getContext(), new ns4(fragmentContextView), hvbVar3));
                                 break;
                             }
-                        } else if (i52 != 3) {
-                            if (i52 != 4) {
-                                if (i52 == 5) {
-                                    cw1 cw1Var = (cw1) eVar2;
-                                    if (eVar2.getSendMessagesHelper().A(cw1Var.a()) != null) {
-                                        zs5 zs5Var = new zs5(fragmentContextView.getContext(), null, cw1Var, stbVar3);
-                                        zs5Var.G0 = new o1(fragmentContextView, (byte) 22);
-                                        eVar2.showDialog(zs5Var);
+                        } else if (i42 != 3) {
+                            if (i42 != 4) {
+                                if (i42 == 5) {
+                                    bw1 bw1Var = (bw1) eVar2;
+                                    if (eVar2.getSendMessagesHelper().A(bw1Var.a()) != null) {
+                                        gt5 gt5Var = new gt5(fragmentContextView.getContext(), null, bw1Var, hvbVar3);
+                                        gt5Var.G0 = new o1(fragmentContextView, (byte) 22);
+                                        eVar2.showDialog(gt5Var);
                                         fragmentContextView.c(false);
                                         break;
                                     }
                                 }
-                            } else if (eVar2.getParentActivity() != null && (groupCall = m02Var2.getGroupCall()) != null) {
+                            } else if (eVar2.getParentActivity() != null && (groupCall = l02Var2.getGroupCall()) != null) {
                                 TLRPC.Chat M02 = eVar2.getMessagesController().M0(Long.valueOf(groupCall.c));
                                 TLRPC.GroupCall groupCall2 = groupCall.b;
                                 if (groupCall2 != null && !groupCall2.rtmp_stream) {
                                     z = true;
                                 }
-                                brc.l(M02, null, false, Boolean.valueOf(z), eVar2.getParentActivity(), eVar2, eVar2.getAccountInstance());
+                                psc.l(M02, null, false, Boolean.valueOf(z), eVar2.getParentActivity(), eVar2, eVar2.getAccountInstance());
                                 break;
                             }
                         } else if (VoIPService.getSharedInstance() != null && (fragmentContextView.getContext() instanceof LaunchActivity)) {
-                            fd5.N0((LaunchActivity) fragmentContextView.getContext(), k5.a(VoIPService.getSharedInstance().getAccount()), null, null, false, null);
+                            nd5.N0((LaunchActivity) fragmentContextView.getContext(), k5.a(VoIPService.getSharedInstance().getAccount()), null, null, false, null);
                             break;
                         }
                         break;
@@ -1537,10 +1537,10 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                         if (sharedInstance != null) {
                             if (sharedInstance.groupCall != null) {
                                 k5.a(sharedInstance.getAccount());
-                                me2 me2Var = sharedInstance.groupCall;
+                                le2 le2Var = sharedInstance.groupCall;
                                 TLRPC.Chat chat = sharedInstance.getChat();
-                                TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) me2Var.d.f(sharedInstance.getSelfId());
-                                if (groupCallParticipant != null && !groupCallParticipant.can_self_unmute && groupCallParticipant.muted && !oe2.w(14, chat)) {
+                                TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) le2Var.d.f(sharedInstance.getSelfId());
+                                if (groupCallParticipant != null && !groupCallParticipant.can_self_unmute && groupCallParticipant.muted && !ne2.w(14, chat)) {
                                 }
                             }
                             boolean z2 = !sharedInstance.isMicMute();
@@ -1548,15 +1548,15 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                             sharedInstance.setMicMute(z2, false, true);
                             if (fragmentContextView.E.L(fragmentContextView.P ? 15 : 29)) {
                                 boolean z3 = fragmentContextView.P;
-                                l79 l79Var = fragmentContextView.E;
+                                u89 u89Var = fragmentContextView.E;
                                 if (z3) {
-                                    l79Var.I(0);
+                                    u89Var.I(0);
                                 } else {
-                                    l79Var.I(14);
+                                    u89Var.I(14);
                                 }
                             }
                             fragmentContextView.y.d();
-                            wtb.E0().c(true);
+                            lvb.E0().c(true);
                             fragmentContextView.a.h(true);
                             try {
                                 fragmentContextView.y.performHapticFeedback(3, 2);
@@ -1574,21 +1574,21 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
 
     public final void c(boolean z) {
         int i;
-        m02 m02Var = this.n;
-        if (m02Var != null) {
+        l02 l02Var = this.n;
+        if (l02Var != null) {
             byte b = 3;
             if (this.T && ((i = this.U) == 1 || i == 3)) {
                 return;
             }
             b();
             org.telegram.ui.ActionBar.e eVar = this.h;
-            uca A = eVar.getSendMessagesHelper().A(m02Var.a());
+            bea A = eVar.getSendMessagesHelper().A(l02Var.a());
             View fragmentView = eVar.getFragmentView();
             if (!z && fragmentView != null && (fragmentView.getParent() == null || ((View) fragmentView.getParent()).getVisibility() != 0)) {
                 z = true;
             }
             Dialog visibleDialog = eVar.getVisibleDialog();
-            if ((j() || m02Var.o() || ((visibleDialog instanceof zs5) && !((zs5) visibleDialog).I)) && A != null) {
+            if ((j() || l02Var.o() || ((visibleDialog instanceof gt5) && !((gt5) visibleDialog).I)) && A != null) {
                 A = null;
             }
             co coVar = this.u0;
@@ -1620,8 +1620,8 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                 this.f = animatorSet2;
                 animatorSet2.playTogether(ObjectAnimator.ofFloat(this, "topPadding", 0.0f));
                 this.f.setDuration(220L);
-                this.f.setInterpolator(k63.f);
-                this.f.addListener(new js4(this, b));
+                this.f.setInterpolator(j63.f);
+                this.f.addListener(new rs4(this, b));
                 this.f.start();
                 return;
             }
@@ -1632,10 +1632,10 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
             r(5);
             if (z && this.S == 0.0f) {
                 setTopPadding(pl.N(getStyleHeight()));
-                qs4 qs4Var = this.p0;
-                if (qs4Var != null) {
-                    ((wka) qs4Var).b(true);
-                    ((wka) this.p0).b(false);
+                ys4 ys4Var = this.p0;
+                if (ys4Var != null) {
+                    ((dma) ys4Var).b(true);
+                    ((dma) this.p0).b(false);
                 }
             }
             if (!this.T) {
@@ -1647,13 +1647,13 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                     }
                     coVar.d();
                     this.f = new AnimatorSet();
-                    qs4 qs4Var2 = this.p0;
-                    if (qs4Var2 != null) {
-                        ((wka) qs4Var2).b(true);
+                    ys4 ys4Var2 = this.p0;
+                    if (ys4Var2 != null) {
+                        ((dma) ys4Var2).b(true);
                     }
                     this.f.playTogether(ObjectAnimator.ofFloat(this, "topPadding", pl.N(getStyleHeight())));
                     this.f.setDuration(200L);
-                    this.f.addListener(new js4(this, (byte) 4));
+                    this.f.addListener(new rs4(this, (byte) 4));
                     this.f.start();
                 }
                 this.T = true;
@@ -1663,7 +1663,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
             int i4 = A.l;
             if (i3 != i4) {
                 this.Q = i4;
-                this.d.b(pl.U2(qf6.a0("ImportUploading", null, 2131748968, Integer.valueOf(i4))), false);
+                this.d.b(pl.U2(ag6.a0("ImportUploading", null, 2131748968, Integer.valueOf(i4))), false);
             }
         }
     }
@@ -1676,13 +1676,13 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         if (!z && fragmentView != null && (fragmentView.getParent() == null || ((View) fragmentView.getParent()).getVisibility() != 0)) {
             z = true;
         }
-        boolean z2 = eVar instanceof sl3;
+        boolean z2 = eVar instanceof rl3;
         byte b = 0;
-        boolean i = z2 ? kh6.g() != 0 : kh6.f(eVar.getCurrentAccount()).i(this.n.a());
-        gw3 gw3Var = this.t0;
+        boolean i = z2 ? uh6.g() != 0 : uh6.f(eVar.getCurrentAccount()).i(this.n.a());
+        hw3 hw3Var = this.t0;
         if (!i) {
             this.s0 = -1;
-            pl.r(gw3Var);
+            pl.r(hw3Var);
             if (this.T || z) {
                 this.T = false;
                 if (z) {
@@ -1701,7 +1701,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                 this.f = animatorSet2;
                 animatorSet2.playTogether(ObjectAnimator.ofFloat(this, "topPadding", 0.0f));
                 this.f.setDuration(200L);
-                this.f.addListener(new js4(this, (byte) 11));
+                this.f.addListener(new rs4(this, (byte) 11));
                 this.f.start();
                 return;
             }
@@ -1709,7 +1709,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         }
         b();
         r(2);
-        this.b.setImageDrawable(new dka(getContext(), 1));
+        this.b.setImageDrawable(new jla(getContext(), 1));
         if (z && this.S == 0.0f) {
             setTopPadding(pl.N(getStyleHeight()));
         }
@@ -1724,72 +1724,72 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                 this.f = animatorSet4;
                 animatorSet4.playTogether(ObjectAnimator.ofFloat(this, "topPadding", pl.N(getStyleHeight())));
                 this.f.setDuration(200L);
-                this.f.addListener(new js4(this, b));
+                this.f.addListener(new rs4(this, b));
                 this.f.start();
             }
             this.T = true;
             setVisibility(0);
         }
         if (!z2) {
-            gw3Var.run();
+            hw3Var.run();
             f();
             return;
         }
-        String M02 = qf6.M0(2131748583, null);
+        String M02 = ag6.M0(2131748583, null);
         ArrayList arrayList = new ArrayList();
         for (int i2 = 0; i2 < 4; i2++) {
-            arrayList.addAll(kh6.f(i2).J);
+            arrayList.addAll(uh6.f(i2).J);
         }
         if (arrayList.size() == 1) {
-            jh6 jh6Var = (jh6) arrayList.get(0);
-            long B0 = u87.B0(jh6Var.h.k);
-            boolean D = vh3.D(B0);
-            u87 u87Var = jh6Var.h;
+            th6 th6Var = (th6) arrayList.get(0);
+            long B0 = e97.B0(th6Var.h.k);
+            boolean D = uh3.D(B0);
+            e97 e97Var = th6Var.h;
             if (D) {
-                G = mhc.k(ah7.s1(u87Var.K1).X1(Long.valueOf(B0)), true);
-                M0 = qf6.M0(2131753950, null);
+                G = bjc.k(kh7.s1(e97Var.K1).X1(Long.valueOf(B0)), true);
+                M0 = ag6.M0(2131753950, null);
             } else {
-                TLRPC.Chat M03 = ah7.s1(u87Var.K1).M0(Long.valueOf(-B0));
+                TLRPC.Chat M03 = kh7.s1(e97Var.K1).M0(Long.valueOf(-B0));
                 G = M03 != null ? M03.title : "";
-                M0 = qf6.M0(2131753949, null);
+                M0 = ag6.M0(2131753949, null);
             }
         } else {
-            G = qf6.G(arrayList.size(), "Chats", new Object[0]);
-            M0 = qf6.M0(2131753948, null);
+            G = ag6.G(arrayList.size(), "Chats", new Object[0]);
+            M0 = ag6.M0(2131753948, null);
         }
         String format = String.format(M0, M02, G);
         int indexOf = format.indexOf(M02);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(format);
         int i3 = 0;
         while (i3 < 2) {
-            ms4 ms4Var = this.d;
-            TextView textView = i3 == 0 ? ms4Var.getTextView() : ms4Var.getNextTextView();
+            us4 us4Var = this.d;
+            TextView textView = i3 == 0 ? us4Var.getTextView() : us4Var.getNextTextView();
             if (textView != null) {
                 textView.setEllipsize(TextUtils.TruncateAt.END);
             }
             i3++;
         }
-        spannableStringBuilder.setSpan(new zdc(pl.o(), wtb.v0(wtb.t7, this.q0)), indexOf, M02.length() + indexOf, 18);
+        spannableStringBuilder.setSpan(new ofc(pl.o(), lvb.v0(lvb.t7, this.q0)), indexOf, M02.length() + indexOf, 18);
         this.d.b(spannableStringBuilder, false);
     }
 
-    @Override // as7
+    @Override // nt7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         VoIPService sharedInstance;
         TLRPC.GroupCallParticipant groupCallParticipant;
-        if (i == es7.G4) {
+        if (i == rt7.I4) {
             d(false);
             return;
         }
-        if (i == es7.F2) {
+        if (i == rt7.H2) {
             e(false);
             return;
         }
-        int i3 = es7.I4;
-        m02 m02Var = this.n;
+        int i3 = rt7.K4;
+        l02 l02Var = this.n;
         if (i == i3) {
-            if (m02Var != null) {
-                if (m02Var.a() == ((Long) objArr[0]).longValue()) {
+            if (l02Var != null) {
+                if (l02Var.a() == ((Long) objArr[0]).longValue()) {
                     f();
                     return;
                 }
@@ -1797,7 +1797,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
             }
             return;
         }
-        if (i == es7.h2 || i == es7.g2 || i == es7.f2 || i == es7.C2) {
+        if (i == rt7.j2 || i == rt7.i2 || i == rt7.h2 || i == rt7.E2) {
             int i4 = this.U;
             if (i4 == 1 || i4 == 3 || i4 == 4) {
                 a(false);
@@ -1805,8 +1805,8 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
             g(false);
             return;
         }
-        int i5 = es7.u2;
-        if (i == i5 || i == es7.v2 || i == es7.E2) {
+        int i5 = rt7.w2;
+        if (i == i5 || i == rt7.x2 || i == rt7.G2) {
             a(false);
             if (this.U != 3 || (sharedInstance = VoIPService.getSharedInstance()) == null || sharedInstance.groupCall == null) {
                 return;
@@ -1815,7 +1815,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                 sharedInstance.registerStateListener(this);
             }
             int callState = sharedInstance.getCallState();
-            if (callState == 1 || callState == 2 || callState == 6 || callState == 5 || this.y == null || (groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId())) == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || oe2.w(14, sharedInstance.getChat())) {
+            if (callState == 1 || callState == 2 || callState == 6 || callState == 5 || this.y == null || (groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId())) == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || ne2.w(14, sharedInstance.getChat())) {
                 return;
             }
             sharedInstance.setMicMute(true, false, false);
@@ -1823,22 +1823,22 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
             this.y.dispatchTouchEvent(MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0));
             return;
         }
-        if (i == es7.B2) {
+        if (i == rt7.D2) {
             b();
             if (this.T && this.U == 4) {
-                me2 groupCall = m02Var.getGroupCall();
+                le2 groupCall = l02Var.getGroupCall();
                 if (groupCall != null && this.e != null) {
                     if (groupCall.k()) {
-                        this.e.b(qf6.W(4, groupCall.b.schedule_date, true), false);
+                        this.e.b(ag6.W(4, groupCall.b.schedule_date, true), false);
                     } else {
                         TLRPC.GroupCall groupCall2 = groupCall.b;
                         int i6 = groupCall2.participants_count;
-                        ms4 ms4Var = this.e;
+                        us4 us4Var = this.e;
                         boolean z = groupCall2.rtmp_stream;
                         if (i6 == 0) {
-                            ms4Var.b(qf6.M0(z ? 2131743170 : 2131748357, null), false);
+                            us4Var.b(ag6.M0(z ? 2131743128 : 2131748357, null), false);
                         } else {
-                            ms4Var.b(qf6.G(i6, z ? "ViewersWatching" : "Participants", new Object[0]), false);
+                            us4Var.b(ag6.G(i6, z ? "ViewersWatching" : "Participants", new Object[0]), false);
                         }
                     }
                 }
@@ -1847,7 +1847,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
             }
             return;
         }
-        if (i == es7.v1) {
+        if (i == rt7.x1) {
             int i7 = this.U;
             if (i7 == 1 || i7 == 3 || i7 == 4) {
                 a(false);
@@ -1855,11 +1855,11 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
             c(false);
             return;
         }
-        if (i == es7.M4) {
+        if (i == rt7.O4) {
             q(true);
             return;
         }
-        int i8 = es7.Q4;
+        int i8 = rt7.S4;
         dc1 dc1Var = this.a;
         if (i == i8) {
             if (VoIPService.getSharedInstance() == null || VoIPService.getSharedInstance().isMicMute()) {
@@ -1868,14 +1868,14 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                 this.N0 = Math.min(8500.0f, ((Float) objArr[0]).floatValue() * 4000.0f) / 8500.0f;
             }
             if (VoIPService.getSharedInstance() != null) {
-                wtb.E0().a(Math.max(this.M0, this.N0));
+                lvb.E0().a(Math.max(this.M0, this.N0));
                 dc1Var.f(Math.max(this.M0, this.N0));
                 return;
             }
             return;
         }
-        if (i != es7.R4) {
-            if (i == es7.e2 && this.U == 0) {
+        if (i != rt7.T4) {
+            if (i == rt7.g2 && this.U == 0) {
                 invalidate();
                 return;
             }
@@ -1887,7 +1887,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
             this.N0 = 0.0f;
         }
         if (VoIPService.getSharedInstance() != null) {
-            wtb.E0().a(Math.max(this.M0, this.N0));
+            lvb.E0().a(Math.max(this.M0, this.N0));
             dc1Var.f(Math.max(this.M0, this.N0));
         }
         this.b0.invalidate();
@@ -1920,48 +1920,48 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         long j2;
         float f10;
         float f11;
-        rs4 rs4Var;
-        u87 u87Var;
+        zs4 zs4Var;
+        e97 e97Var;
         if (this.r != null) {
             if (!this.R0 || getVisibility() == 0) {
                 int i2 = this.U;
                 float f12 = 1.0f;
                 if (i2 == 3 || i2 == 1) {
-                    wtb.E0().c(this.P0);
+                    lvb.E0().c(this.P0);
                     this.a.h(this.P0);
                     getStyleHeight();
                     Typeface typeface = pl.a;
-                    q E0 = wtb.E0();
+                    q E0 = lvb.E0();
                     float measuredWidth = getMeasuredWidth();
                     float measuredHeight = getMeasuredHeight();
                     Paint paint = E0.m;
                     int i3 = 0;
                     while (true) {
-                        rs4[] rs4VarArr = E0.a;
-                        if (i3 >= rs4VarArr.length) {
+                        zs4[] zs4VarArr = E0.a;
+                        if (i3 >= zs4VarArr.length) {
                             break;
                         }
-                        rs4 rs4Var2 = rs4VarArr[i3];
-                        int i4 = rs4Var2.i;
+                        zs4 zs4Var2 = zs4VarArr[i3];
+                        int i4 = zs4Var2.i;
                         if (i4 == 0) {
-                            if (rs4Var2.j != wtb.w0(null, rs4Var2.m, false) || rs4Var2.k != wtb.w0(null, rs4Var2.n, false)) {
-                                rs4Var2.a();
+                            if (zs4Var2.j != lvb.w0(null, zs4Var2.m, false) || zs4Var2.k != lvb.w0(null, zs4Var2.n, false)) {
+                                zs4Var2.a();
                             }
                         } else if (i4 == 1) {
-                            if (rs4Var2.j != wtb.w0(null, rs4Var2.o, false) || rs4Var2.k != wtb.w0(null, rs4Var2.p, false)) {
-                                rs4Var2.a();
+                            if (zs4Var2.j != lvb.w0(null, zs4Var2.o, false) || zs4Var2.k != lvb.w0(null, zs4Var2.p, false)) {
+                                zs4Var2.a();
                             }
-                        } else if (i4 == 3 && (rs4Var2.j != wtb.w0(null, rs4Var2.q, false) || rs4Var2.k != wtb.w0(null, rs4Var2.r, false))) {
-                            rs4Var2.a();
+                        } else if (i4 == 3 && (zs4Var2.j != lvb.w0(null, zs4Var2.q, false) || zs4Var2.k != lvb.w0(null, zs4Var2.r, false))) {
+                            zs4Var2.a();
                         }
                         i3++;
                     }
                     boolean z5 = E0.l.size() > 0;
                     if (0.0f <= measuredHeight) {
-                        rs4 rs4Var3 = E0.b;
-                        if (rs4Var3 != null && (rs4Var = E0.c) != null) {
-                            int i5 = rs4Var.i;
-                            int i6 = rs4Var3.i;
+                        zs4 zs4Var3 = E0.b;
+                        if (zs4Var3 != null && (zs4Var = E0.c) != null) {
+                            int i5 = zs4Var.i;
+                            int i6 = zs4Var3.i;
                             if ((i6 == 1 && i5 == 0) || (i5 == 1 && i6 == 0)) {
                                 z = true;
                                 boolean z6 = z5;
@@ -2024,8 +2024,8 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                                         i = 0;
                                         while (i < 2) {
                                             if (i != 0) {
-                                                rs4 rs4Var4 = E0.b;
-                                                if (rs4Var4 == null) {
+                                                zs4 zs4Var4 = E0.b;
+                                                if (zs4Var4 == null) {
                                                     break;
                                                 }
                                                 f3 = f12;
@@ -2037,35 +2037,35 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                                                     float f24 = f13;
                                                     float f25 = E0.e;
                                                     f4 = f23;
-                                                    Matrix matrix = rs4Var4.h;
+                                                    Matrix matrix = zs4Var4.h;
                                                     z3 = z2;
-                                                    int i9 = rs4Var4.i;
+                                                    int i9 = zs4Var4.i;
                                                     if (i9 == 2) {
                                                         f5 = measuredWidth;
                                                         z4 = z;
                                                     } else {
-                                                        float f26 = rs4Var4.e;
-                                                        if (f26 == f24 || rs4Var4.f >= f26) {
+                                                        float f26 = zs4Var4.e;
+                                                        if (f26 == f24 || zs4Var4.f >= f26) {
                                                             SecureRandom secureRandom = Utilities.b;
                                                             f8 = f25;
-                                                            rs4Var4.e = secureRandom.nextInt(700) + 500;
-                                                            rs4Var4.f = f24;
-                                                            if (rs4Var4.a == -1.0f) {
+                                                            zs4Var4.e = secureRandom.nextInt(700) + 500;
+                                                            zs4Var4.f = f24;
+                                                            if (zs4Var4.a == -1.0f) {
                                                                 z4 = z;
                                                                 if (i9 == 3) {
                                                                     f5 = measuredWidth;
                                                                     f9 = 100.0f;
-                                                                    rs4Var4.a = en4.A(secureRandom.nextInt(100), 0.05f, 100.0f, -0.3f);
-                                                                    rs4Var4.b = en4.A(secureRandom.nextInt(100), 0.05f, 100.0f, 0.7f);
+                                                                    zs4Var4.a = wx6.d(secureRandom.nextInt(100), 0.05f, 100.0f, -0.3f);
+                                                                    zs4Var4.b = wx6.d(secureRandom.nextInt(100), 0.05f, 100.0f, 0.7f);
                                                                 } else {
                                                                     f5 = measuredWidth;
                                                                     f9 = 100.0f;
                                                                     if (i9 == 0) {
-                                                                        rs4Var4.a = en4.A(secureRandom.nextInt(100), 0.2f, 100.0f, -0.3f);
-                                                                        rs4Var4.b = en4.A(secureRandom.nextInt(100), 0.3f, 100.0f, 0.7f);
+                                                                        zs4Var4.a = wx6.d(secureRandom.nextInt(100), 0.2f, 100.0f, -0.3f);
+                                                                        zs4Var4.b = wx6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.7f);
                                                                     } else {
-                                                                        rs4Var4.a = a10.B(secureRandom.nextInt(100), 100.0f, 0.2f, 1.1f);
-                                                                        rs4Var4.b = (secureRandom.nextInt(100) * 4.0f) / 100.0f;
+                                                                        zs4Var4.a = a10.B(secureRandom.nextInt(100), 100.0f, 0.2f, 1.1f);
+                                                                        zs4Var4.b = (secureRandom.nextInt(100) * 4.0f) / 100.0f;
                                                                     }
                                                                 }
                                                             } else {
@@ -2073,17 +2073,17 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                                                                 z4 = z;
                                                                 f9 = 100.0f;
                                                             }
-                                                            rs4Var4.c = rs4Var4.a;
-                                                            rs4Var4.d = rs4Var4.b;
+                                                            zs4Var4.c = zs4Var4.a;
+                                                            zs4Var4.d = zs4Var4.b;
                                                             if (i9 == 3) {
-                                                                rs4Var4.a = en4.A(secureRandom.nextInt(100), 0.05f, f9, -0.3f);
-                                                                rs4Var4.b = en4.A(secureRandom.nextInt(100), 0.05f, f9, 0.7f);
+                                                                zs4Var4.a = wx6.d(secureRandom.nextInt(100), 0.05f, f9, -0.3f);
+                                                                zs4Var4.b = wx6.d(secureRandom.nextInt(100), 0.05f, f9, 0.7f);
                                                             } else if (i9 == 0) {
-                                                                rs4Var4.a = en4.A(secureRandom.nextInt(100), 0.2f, f9, -0.3f);
-                                                                rs4Var4.b = en4.A(secureRandom.nextInt(100), 0.3f, f9, 0.7f);
+                                                                zs4Var4.a = wx6.d(secureRandom.nextInt(100), 0.2f, f9, -0.3f);
+                                                                zs4Var4.b = wx6.d(secureRandom.nextInt(100), 0.3f, f9, 0.7f);
                                                             } else {
-                                                                rs4Var4.a = a10.B(secureRandom.nextInt(100), f9, 0.2f, 1.1f);
-                                                                rs4Var4.b = (secureRandom.nextInt(100) * 4.0f) / f9;
+                                                                zs4Var4.a = a10.B(secureRandom.nextInt(100), f9, 0.2f, 1.1f);
+                                                                zs4Var4.b = (secureRandom.nextInt(100) * 4.0f) / f9;
                                                             }
                                                         } else {
                                                             f8 = f25;
@@ -2091,24 +2091,24 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                                                             z4 = z;
                                                         }
                                                         float f27 = j;
-                                                        float f28 = (f27 * 0.02f * f8) + (f27 * f3) + rs4Var4.f;
-                                                        rs4Var4.f = f28;
-                                                        float f29 = rs4Var4.e;
+                                                        float f28 = (f27 * 0.02f * f8) + (f27 * f3) + zs4Var4.f;
+                                                        zs4Var4.f = f28;
+                                                        float f29 = zs4Var4.e;
                                                         if (f28 > f29) {
-                                                            rs4Var4.f = f29;
+                                                            zs4Var4.f = f29;
                                                             f28 = f29;
                                                         }
-                                                        float interpolation = k63.g.getInterpolation(f28 / f29);
+                                                        float interpolation = j63.g.getInterpolation(f28 / f29);
                                                         float f30 = i8;
-                                                        float f31 = rs4Var4.c;
-                                                        float f32 = ((((rs4Var4.a - f31) * interpolation) + f31) * f30) - 200.0f;
-                                                        float f33 = rs4Var4.d;
-                                                        float f34 = ((((rs4Var4.b - f33) * interpolation) + f33) * i7) - 200.0f;
+                                                        float f31 = zs4Var4.c;
+                                                        float f32 = ((((zs4Var4.a - f31) * interpolation) + f31) * f30) - 200.0f;
+                                                        float f33 = zs4Var4.d;
+                                                        float f34 = ((((zs4Var4.b - f33) * interpolation) + f33) * i7) - 200.0f;
                                                         float f35 = (f30 / 400.0f) * ((i9 == 0 || i9 == 3) ? 3.0f : 1.5f);
                                                         matrix.reset();
                                                         matrix.postTranslate(f32, f34);
                                                         matrix.postScale(f35, f35, f32 + 200.0f, f34 + 200.0f);
-                                                        rs4Var4.g.setLocalMatrix(matrix);
+                                                        zs4Var4.g.setLocalMatrix(matrix);
                                                     }
                                                 } else {
                                                     f4 = f23;
@@ -2120,8 +2120,8 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                                                 E0.b.b(paint);
                                                 f7 = f4;
                                             } else {
-                                                rs4 rs4Var5 = E0.c;
-                                                if (rs4Var5 == null) {
+                                                zs4 zs4Var5 = E0.c;
+                                                if (zs4Var5 == null) {
                                                     f3 = f12;
                                                     z3 = z2;
                                                     j2 = j;
@@ -2137,7 +2137,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                                                     z = z4;
                                                 } else {
                                                     f7 = f12 - E0.k;
-                                                    rs4Var5.b(paint);
+                                                    zs4Var5.b(paint);
                                                     f3 = f12;
                                                     z3 = z2;
                                                     f5 = measuredWidth;
@@ -2146,9 +2146,9 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                                                 }
                                             }
                                             if (i != 1) {
-                                                paint.setAlpha(es7.d4);
+                                                paint.setAlpha(rt7.d4);
                                             } else if (z4) {
-                                                paint.setAlpha(es7.d4);
+                                                paint.setAlpha(rt7.d4);
                                             } else {
                                                 paint.setAlpha((int) (255.0f * f7));
                                             }
@@ -2157,7 +2157,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                                                 f10 = f2;
                                                 float f36 = f6;
                                                 float f37 = f5;
-                                                E0.n.addCircle(f5 - pl.M(18.0f), dq1.z(measuredHeight, f10, 2.0f, f10), en4.y(f37, f36, 1.1f, f7), Path.Direction.CW);
+                                                E0.n.addCircle(f5 - pl.M(18.0f), cq1.y(measuredHeight, f10, 2.0f, f10), tg4.z(f37, f36, 1.1f, f7), Path.Direction.CW);
                                                 canvas.save();
                                                 canvas.clipPath(E0.n);
                                                 measuredWidth = f37;
@@ -2209,12 +2209,12 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                     f = 1.0f;
                 }
                 super.dispatchDraw(canvas);
-                if (this.U == 0 && (u87Var = MediaController.z().v0) != null) {
+                if (this.U == 0 && (e97Var = MediaController.z().v0) != null) {
                     float f38 = -pl.O(f);
-                    float T1 = pl.T1(f38, pl.O(f) + getMeasuredWidth(), u87Var.b0);
+                    float T1 = pl.T1(f38, pl.O(f) + getMeasuredWidth(), e97Var.b0);
                     float measuredHeight2 = getMeasuredHeight();
                     float O = measuredHeight2 - pl.O(2.0f);
-                    int v0 = wtb.v0(wtb.Yl, this.q0);
+                    int v0 = lvb.v0(lvb.Yl, this.q0);
                     Paint paint2 = this.Q0;
                     paint2.setColor(v0);
                     canvas.drawRoundRect(f38, O, T1, measuredHeight2, pl.O(f), pl.O(f), paint2);
@@ -2229,10 +2229,10 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         if (!z && fragmentView != null && (fragmentView.getParent() == null || ((View) fragmentView.getParent()).getVisibility() != 0)) {
             z = true;
         }
-        yd6 yd6Var = yd6.N;
+        ie6 ie6Var = ie6.N;
         co coVar = this.u0;
         byte b = 6;
-        if (yd6Var != null) {
+        if (ie6Var != null) {
             b();
             int i = this.U;
             if (6 != i && this.f != null && !z) {
@@ -2250,8 +2250,8 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                 this.f = animatorSet2;
                 animatorSet2.playTogether(ObjectAnimator.ofFloat(this, "topPadding", 0.0f));
                 this.f.setDuration(220L);
-                this.f.setInterpolator(k63.f);
-                this.f.addListener(new js4(this, b));
+                this.f.setInterpolator(j63.f);
+                this.f.addListener(new rs4(this, b));
                 this.f.start();
                 return;
             }
@@ -2273,8 +2273,8 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                     this.v0.d();
                     this.f.playTogether(ObjectAnimator.ofFloat(this, "topPadding", pl.N(getStyleHeight())));
                     this.f.setDuration(220L);
-                    this.f.setInterpolator(k63.f);
-                    this.f.addListener(new js4(this, (byte) 7));
+                    this.f.setInterpolator(j63.f);
+                    this.f.addListener(new rs4(this, (byte) 7));
                     this.f.start();
                 }
                 this.T = true;
@@ -2300,8 +2300,8 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                     this.f = animatorSet5;
                     animatorSet5.playTogether(ObjectAnimator.ofFloat(this, "topPadding", 0.0f));
                     this.f.setDuration(220L);
-                    this.f.setInterpolator(k63.f);
-                    this.f.addListener(new js4(this, (byte) 5));
+                    this.f.setInterpolator(j63.f);
+                    this.f.addListener(new rs4(this, (byte) 5));
                     this.f.start();
                 }
             } else if (z2 && this.U == -1) {
@@ -2309,13 +2309,13 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                 setVisibility(8);
             }
         }
-        yd6 yd6Var2 = yd6.N;
-        if (yd6Var2 == null || this.U != 6) {
+        ie6 ie6Var2 = ie6.N;
+        if (ie6Var2 == null || this.U != 6) {
             return;
         }
-        ms4 ms4Var = this.d;
-        TLRPC.GroupCall groupCall = yd6Var2.s;
-        ms4Var.setText(qf6.H(',', "LiveStoryTopPanelWatching", Math.max(1, groupCall != null ? groupCall.participants_count : 0)));
+        us4 us4Var = this.d;
+        TLRPC.GroupCall groupCall = ie6Var2.s;
+        us4Var.setText(ag6.H(',', "LiveStoryTopPanelWatching", Math.max(1, groupCall != null ? groupCall.participants_count : 0)));
     }
 
     public final void f() {
@@ -2323,29 +2323,29 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         TLRPC.User user;
         int i2;
         String format;
-        m02 m02Var = this.n;
-        if (m02Var == null || this.d == null) {
+        l02 l02Var = this.n;
+        if (l02Var == null || this.d == null) {
             return;
         }
         b();
-        long a = m02Var.a();
+        long a = l02Var.a();
         int currentAccount = this.h.getCurrentAccount();
-        ArrayList arrayList = (ArrayList) kh6.f(currentAccount).c.f(a);
+        ArrayList arrayList = (ArrayList) uh6.f(currentAccount).c.f(a);
         byte b = 2;
         if (!this.r0) {
-            kh6 f = kh6.f(currentAccount);
-            bm6 bm6Var = f.H;
-            if (bm6Var.h(a) < 0) {
-                bm6Var.k(a, Boolean.TRUE);
+            uh6 f = uh6.f(currentAccount);
+            lm6 lm6Var = f.H;
+            if (lm6Var.h(a) < 0) {
+                lm6Var.k(a, Boolean.TRUE);
                 TLRPC.TL_messages_getRecentLocations tL_messages_getRecentLocations = new TLRPC.TL_messages_getRecentLocations();
                 tL_messages_getRecentLocations.peer = f.getMessagesController().j1(a);
                 tL_messages_getRecentLocations.limit = 100;
-                f.getConnectionsManager().sendRequest(tL_messages_getRecentLocations, new ww2(f, a, b));
+                f.getConnectionsManager().sendRequest(tL_messages_getRecentLocations, new vw2(f, a, b));
             }
             this.r0 = true;
         }
         if (arrayList != null) {
-            long e = ygc.h(currentAccount).e();
+            long e = nic.h(currentAccount).e();
             int currentTime = ConnectionsManager.getInstance(currentAccount).getCurrentTime();
             user = null;
             i2 = 0;
@@ -2353,9 +2353,9 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                 TLRPC.Message message = (TLRPC.Message) arrayList.get(i3);
                 TLRPC.MessageMedia messageMedia = message.media;
                 if (messageMedia != null && message.date + messageMedia.period > currentTime) {
-                    long C1 = u87.C1(message.from_id);
+                    long C1 = e97.C1(message.from_id);
                     if (user == null && C1 != e) {
-                        user = ah7.s1(currentAccount).X1(Long.valueOf(C1));
+                        user = kh7.s1(currentAccount).X1(Long.valueOf(C1));
                     }
                     i2++;
                 }
@@ -2368,38 +2368,38 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         }
         if (this.s0 != i2) {
             this.s0 = i2;
-            String M0 = qf6.M0(2131748583, null);
+            String M0 = ag6.M0(2131748583, null);
             if (i2 == 0) {
                 format = M0;
             } else {
                 int i4 = i2 - 1;
-                if (!kh6.f(currentAccount).i(a)) {
+                if (!uh6.f(currentAccount).i(a)) {
                     int i5 = i;
                     if (i4 != 0) {
-                        String k = mhc.k(user, true);
-                        String G = qf6.G(i4, "AndOther", new Object[i5]);
+                        String k = bjc.k(user, true);
+                        String G = ag6.G(i4, "AndOther", new Object[i5]);
                         Object[] objArr = new Object[3];
                         objArr[i5] = M0;
                         objArr[1] = k;
                         objArr[2] = G;
                         format = String.format("%1$s - %2$s %3$s", objArr);
                     } else {
-                        String k2 = mhc.k(user, true);
+                        String k2 = bjc.k(user, true);
                         Object[] objArr2 = new Object[2];
                         objArr2[i5] = M0;
                         objArr2[1] = k2;
                         format = String.format("%1$s - %2$s", objArr2);
                     }
                 } else if (i4 == 0) {
-                    String M02 = qf6.M0(2131752141, null);
+                    String M02 = ag6.M0(2131752141, null);
                     Object[] objArr3 = new Object[2];
                     objArr3[i] = M0;
                     objArr3[1] = M02;
                     format = String.format("%1$s - %2$s", objArr3);
                 } else if (i4 != 1 || user == null) {
-                    String M03 = qf6.M0(2131752141, null);
+                    String M03 = ag6.M0(2131752141, null);
                     int i6 = i;
-                    String G2 = qf6.G(i4, "AndOther", new Object[i6]);
+                    String G2 = ag6.G(i4, "AndOther", new Object[i6]);
                     Object[] objArr4 = new Object[3];
                     objArr4[i6] = M0;
                     objArr4[1] = M03;
@@ -2407,8 +2407,8 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                     format = String.format("%1$s - %2$s %3$s", objArr4);
                 } else {
                     Object[] objArr5 = new Object[1];
-                    objArr5[i] = mhc.k(user, true);
-                    String a0 = qf6.a0("SharingYouAndOtherName", null, 2131745080, objArr5);
+                    objArr5[i] = bjc.k(user, true);
+                    String a0 = ag6.a0("SharingYouAndOtherName", null, 2131745040, objArr5);
                     Object[] objArr6 = new Object[2];
                     objArr6[i] = M0;
                     objArr6[1] = a0;
@@ -2423,15 +2423,15 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(format);
             int i7 = 0;
             while (i7 < 2) {
-                ms4 ms4Var = this.d;
-                TextView textView = i7 == 0 ? ms4Var.getTextView() : ms4Var.getNextTextView();
+                us4 us4Var = this.d;
+                TextView textView = i7 == 0 ? us4Var.getTextView() : us4Var.getNextTextView();
                 if (textView != null) {
                     textView.setEllipsize(TextUtils.TruncateAt.END);
                 }
                 i7++;
             }
             if (indexOf >= 0) {
-                spannableStringBuilder.setSpan(new zdc(pl.o(), wtb.v0(wtb.t7, this.q0)), indexOf, M0.length() + indexOf, 18);
+                spannableStringBuilder.setSpan(new ofc(pl.o(), lvb.v0(lvb.t7, this.q0)), indexOf, M0.length() + indexOf, 18);
             }
             this.d.b(spannableStringBuilder, false);
         }
@@ -2449,23 +2449,23 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                 return;
             }
         }
-        u87 u87Var = MediaController.z().v0;
+        e97 e97Var = MediaController.z().v0;
         View fragmentView = this.h.getFragmentView();
         boolean z3 = (z || fragmentView == null || (fragmentView.getParent() != null && ((View) fragmentView.getParent()).getVisibility() == 0)) ? z : true;
         boolean z4 = this.T;
         co coVar = this.u0;
-        if (u87Var == null || u87Var.f1() == 0 || u87.L4(u87Var.k)) {
+        if (e97Var == null || e97Var.f1() == 0 || e97.L4(e97Var.k)) {
             this.R = null;
-            boolean z5 = (!this.a0 || VoIPService.getSharedInstance() == null || VoIPService.getSharedInstance().isHangingUp() || VoIPService.getSharedInstance().getCallState() == 15 || ne5.d()) ? false : true;
+            boolean z5 = (!this.a0 || VoIPService.getSharedInstance() == null || VoIPService.getSharedInstance().isHangingUp() || VoIPService.getSharedInstance().getCallState() == 15 || ue5.d()) ? false : true;
             boolean z6 = z5;
             z6 = z5;
             if (!j() && !z5) {
-                m02 m02Var = this.n;
+                l02 l02Var = this.n;
                 z6 = z5;
-                if (m02Var != null) {
+                if (l02Var != null) {
                     z6 = z5;
-                    if (!ne5.d()) {
-                        me2 groupCall = m02Var.getGroupCall();
+                    if (!ue5.d()) {
+                        le2 groupCall = l02Var.getGroupCall();
                         z6 = groupCall != null && groupCall.A();
                     }
                 }
@@ -2478,8 +2478,8 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                 setVisibility(8);
                 return;
             }
-            r7 r7Var = this.G;
-            if (r7Var != null && r7Var.y()) {
+            s7 s7Var = this.G;
+            if (s7Var != null && s7Var.y()) {
                 this.G.U(null, null);
             }
             this.T = false;
@@ -2500,11 +2500,11 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
             this.f = animatorSet2;
             animatorSet2.playTogether(ObjectAnimator.ofFloat(this, "topPadding", 0.0f));
             this.f.setDuration(200L);
-            qs4 qs4Var = this.p0;
-            if (qs4Var != null) {
-                ((wka) qs4Var).b(true);
+            ys4 ys4Var = this.p0;
+            if (ys4Var != null) {
+                ((dma) ys4Var).b(true);
             }
-            this.f.addListener(new js4(this, z2 ? 1 : 0));
+            this.f.addListener(new rs4(this, z2 ? 1 : 0));
             this.f.start();
             return;
         }
@@ -2517,10 +2517,10 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         r(0);
         if (z3 && this.S == 0.0f) {
             setTopPadding(pl.N(getStyleHeight()));
-            qs4 qs4Var2 = this.p0;
-            if (qs4Var2 != null) {
-                ((wka) qs4Var2).b(true);
-                ((wka) this.p0).b(false);
+            ys4 ys4Var2 = this.p0;
+            if (ys4Var2 != null) {
+                ((dma) ys4Var2).b(true);
+                ((dma) this.p0).b(false);
             }
         }
         byte b = 2;
@@ -2533,44 +2533,44 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                 }
                 coVar.d();
                 this.f = new AnimatorSet();
-                qs4 qs4Var3 = this.p0;
-                if (qs4Var3 != null) {
-                    ((wka) qs4Var3).b(true);
+                ys4 ys4Var3 = this.p0;
+                if (ys4Var3 != null) {
+                    ((dma) ys4Var3).b(true);
                 }
                 this.f.playTogether(ObjectAnimator.ofFloat(this, "topPadding", pl.N(getStyleHeight())));
                 this.f.setDuration(200L);
-                this.f.addListener(new js4(this, b));
+                this.f.addListener(new rs4(this, b));
                 this.f.start();
             }
             this.T = true;
             setVisibility(0);
         }
         boolean G = MediaController.z().G();
-        sk8 sk8Var = this.c;
+        zl8 zl8Var = this.c;
         if (G) {
-            sk8Var.a(false, !z3);
-            this.b.setContentDescription(qf6.M0(2131754925, null));
+            zl8Var.a(false, !z3);
+            this.b.setContentDescription(ag6.M0(2131754925, null));
         } else {
-            sk8Var.a(true, !z3);
-            this.b.setContentDescription(qf6.M0(2131754926, null));
+            zl8Var.a(true, !z3);
+            this.b.setContentDescription(ag6.M0(2131754926, null));
         }
-        if (this.R == u87Var && i2 == 0) {
+        if (this.R == e97Var && i2 == 0) {
             return;
         }
-        this.R = u87Var;
-        if (u87.R4(u87Var.k) || this.R.h4()) {
+        this.R = e97Var;
+        if (e97.R4(e97Var.k) || this.R.h4()) {
             this.W = false;
-            r7 r7Var2 = this.G;
-            if (r7Var2 != null) {
-                r7Var2.setAlpha(1.0f);
+            s7 s7Var2 = this.G;
+            if (s7Var2 != null) {
+                s7Var2.setAlpha(1.0f);
                 this.G.setEnabled(true);
             }
             this.d.setPadding(0, 0, pl.M(44.0f) + this.N, 0);
-            spannableStringBuilder = new SpannableStringBuilder(en4.p(u87Var.x1(true), " ", u87Var.z1(true)));
+            spannableStringBuilder = new SpannableStringBuilder(tg4.q(e97Var.x1(true), " ", e97Var.z1(true)));
             int i3 = 0;
             while (i3 < 2) {
-                ms4 ms4Var = this.d;
-                TextView textView = i3 == 0 ? ms4Var.getTextView() : ms4Var.getNextTextView();
+                us4 us4Var = this.d;
+                TextView textView = i3 == 0 ? us4Var.getTextView() : us4Var.getNextTextView();
                 if (textView != null) {
                     textView.setEllipsize(TextUtils.TruncateAt.MIDDLE);
                 }
@@ -2580,33 +2580,33 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         } else {
             this.W = true;
             if (this.G != null) {
-                double M0 = u87Var.M0();
-                r7 r7Var3 = this.G;
+                double M0 = e97Var.M0();
+                s7 s7Var3 = this.G;
                 if (M0 >= 600.0d) {
-                    r7Var3.setAlpha(1.0f);
+                    s7Var3.setAlpha(1.0f);
                     this.G.setEnabled(true);
                     this.d.setPadding(0, 0, pl.M(44.0f) + this.N, 0);
                     q(false);
                 } else {
-                    r7Var3.setAlpha(0.0f);
+                    s7Var3.setAlpha(0.0f);
                     this.G.setEnabled(false);
                     this.d.setPadding(0, 0, this.N, 0);
                 }
             } else {
                 this.d.setPadding(0, 0, this.N, 0);
             }
-            spannableStringBuilder = new SpannableStringBuilder(en4.p(u87Var.x1(true), " - ", u87Var.z1(true)));
+            spannableStringBuilder = new SpannableStringBuilder(tg4.q(e97Var.x1(true), " - ", e97Var.z1(true)));
             int i4 = 0;
             while (i4 < 2) {
-                ms4 ms4Var2 = this.d;
-                TextView textView2 = i4 == 0 ? ms4Var2.getTextView() : ms4Var2.getNextTextView();
+                us4 us4Var2 = this.d;
+                TextView textView2 = i4 == 0 ? us4Var2.getTextView() : us4Var2.getNextTextView();
                 if (textView2 != null) {
                     textView2.setEllipsize(TextUtils.TruncateAt.END);
                 }
                 i4++;
             }
         }
-        spannableStringBuilder.setSpan(new zdc(pl.o(), wtb.v0(wtb.t7, this.q0)), 0, u87Var.x1(true).length(), 18);
+        spannableStringBuilder.setSpan(new ofc(pl.o(), lvb.v0(lvb.t7, this.q0)), 0, e97Var.x1(true).length(), 18);
         this.d.b(spannableStringBuilder, !z3 && z4 && this.W);
     }
 
@@ -2631,45 +2631,45 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
             return;
         }
         Context context = getContext();
-        int i = wtb.j5;
-        stb stbVar = this.q0;
-        r7 r7Var = new r7(context, null, 0, wtb.v0(i, stbVar), false, this.q0);
-        this.G = r7Var;
-        if (r7Var.getIconView() != null) {
-            uub.s(this.G.getIconView(), i, stbVar, PorterDuff.Mode.SRC_IN);
+        int i = lvb.j5;
+        hvb hvbVar = this.q0;
+        s7 s7Var = new s7(context, null, 0, lvb.v0(i, hvbVar), false, this.q0);
+        this.G = s7Var;
+        if (s7Var.getIconView() != null) {
+            jwb.s(this.G.getIconView(), i, hvbVar, PorterDuff.Mode.SRC_IN);
         }
         this.G.setAdditionalYOffset(pl.M(30.0f));
         this.G.setLongClickEnabled(false);
         this.G.setVisibility(8);
         this.G.setTag(null);
         this.G.setShowSubmenuByMove(false);
-        this.G.setContentDescription(qf6.M0(2131754800, null));
-        this.G.setDelegate(new fs4(this));
-        r7 r7Var2 = this.G;
-        rua ruaVar = new rua();
-        this.H = ruaVar;
-        r7Var2.setIcon(ruaVar);
+        this.G.setContentDescription(ag6.M0(2131754800, null));
+        this.G.setDelegate(new ns4(this));
+        s7 s7Var2 = this.G;
+        ewa ewaVar = new ewa();
+        this.H = ewaVar;
+        s7Var2.setIcon(ewaVar);
         float[] fArr = {1.0f, 1.5f, 2.0f};
-        v7 v7Var = new v7(getContext(), stbVar);
-        this.I = v7Var;
-        v7Var.setRoundRadiusDp(6.0f);
+        w7 w7Var = new w7(getContext(), hvbVar);
+        this.I = w7Var;
+        w7Var.setRoundRadiusDp(6.0f);
         this.I.setDrawShadow(true);
-        this.I.setOnValueChange(new ca2(this, (byte) 29));
-        p7 A = this.G.A(0, R.drawable.msg_speed_slow, qf6.M0(2131744906, null));
-        p7[] p7VarArr = this.J;
-        p7VarArr[0] = A;
-        p7VarArr[1] = this.G.A(1, R.drawable.msg_speed_normal, qf6.M0(2131744907, null));
-        p7VarArr[2] = this.G.A(2, R.drawable.msg_speed_medium, qf6.M0(2131744908, null));
-        p7VarArr[3] = this.G.A(3, R.drawable.msg_speed_fast, qf6.M0(2131744910, null));
+        this.I.setOnValueChange(new ba2(this, (byte) 29));
+        q7 A = this.G.A(0, R.drawable.msg_speed_slow, ag6.M0(2131744864, null));
+        q7[] q7VarArr = this.J;
+        q7VarArr[0] = A;
+        q7VarArr[1] = this.G.A(1, R.drawable.msg_speed_normal, ag6.M0(2131744865, null));
+        q7VarArr[2] = this.G.A(2, R.drawable.msg_speed_medium, ag6.M0(2131744866, null));
+        q7VarArr[3] = this.G.A(3, R.drawable.msg_speed_fast, ag6.M0(2131744868, null));
         byte b = 4;
-        p7VarArr[4] = this.G.A(4, R.drawable.msg_speed_veryfast, qf6.M0(2131744904, null));
-        p7VarArr[5] = this.G.A(5, R.drawable.msg_speed_superfast, qf6.M0(2131744905, null));
+        q7VarArr[4] = this.G.A(4, R.drawable.msg_speed_veryfast, ag6.M0(2131744862, null));
+        q7VarArr[5] = this.G.A(5, R.drawable.msg_speed_superfast, ag6.M0(2131744863, null));
         if (pl.p >= 3.0f) {
             this.G.setPadding(0, 1, 0, 0);
         }
         this.G.setAdditionalXOffset(pl.M(8.0f));
-        addView(this.G, sye.d(36, 36.0f, 53, 0.0f, 0.0f, 36.0f, 0.0f));
-        this.G.setOnClickListener(new jg3(this, fArr, (byte) 13));
+        addView(this.G, j0f.d(36, 36.0f, 53, 0.0f, 0.0f, 36.0f, 0.0f));
+        this.G.setOnClickListener(new ig3(this, fArr, (byte) 14));
         this.G.setOnLongClickListener(new mt(this, b));
         q(false);
     }
@@ -2683,16 +2683,16 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         }
     }
 
-    public final void k(jh6 jh6Var) {
-        if (jh6Var != null) {
+    public final void k(th6 th6Var) {
+        if (th6Var != null) {
             org.telegram.ui.ActionBar.e eVar = this.h;
             if (eVar.getParentActivity() instanceof LaunchActivity) {
                 LaunchActivity launchActivity = (LaunchActivity) eVar.getParentActivity();
-                launchActivity.N0(jh6Var.h.K1);
-                wg6 wg6Var = new wg6(2);
-                wg6Var.G0(jh6Var.h);
-                wg6Var.M0 = new i12((Object) jh6Var, u87.B0(jh6Var.h.k), (byte) 6);
-                launchActivity.t0(wg6Var);
+                launchActivity.N0(th6Var.h.K1);
+                gh6 gh6Var = new gh6(2);
+                gh6Var.G0(th6Var.h);
+                gh6Var.M0 = new h12((Object) th6Var, e97.B0(th6Var.h.k), (byte) 6);
+                launchActivity.t0(gh6Var);
             }
         }
     }
@@ -2723,50 +2723,50 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
             if (f < f2) {
                 return;
             }
-            a0 = qf6.M0(2131753886, null);
+            a0 = ag6.M0(2131753886, null);
             if (Math.abs(f - 2.0f) < 0.05f) {
                 i = R.raw.speed_2to1;
             }
         } else if (z && i(f2, 1.5f) && i(f, 1.0f)) {
-            a0 = qf6.a0("AudioSpeedCustom", null, 2131753888, rua.a(f2));
+            a0 = ag6.a0("AudioSpeedCustom", null, 2131753888, ewa.a(f2));
             i = R.raw.speed_1to15;
         } else if (z && i(f2, 2.0f) && i(f, 1.5f)) {
-            a0 = qf6.M0(2131753887, null);
+            a0 = ag6.M0(2131753887, null);
             i = R.raw.speed_15to2;
         } else {
-            a0 = qf6.a0("AudioSpeedCustom", null, 2131753888, rua.a(f2));
+            a0 = ag6.a0("AudioSpeedCustom", null, 2131753888, ewa.a(f2));
         }
         c41.b0(this.h).Q(i, 36, a0).j();
     }
 
     public final void m() {
-        hea heaVar = this.L0;
-        if (heaVar != null) {
-            heaVar.a();
+        ofa ofaVar = this.L0;
+        if (ofaVar != null) {
+            ofaVar.a();
             this.L0 = null;
         }
         for (int i = 0; i < 4; i++) {
-            bs7[] bs7VarArr = this.K0;
-            bs7 bs7Var = bs7VarArr[i];
-            if (bs7Var != null) {
-                bs7Var.a();
-                bs7VarArr[i] = null;
+            ot7[] ot7VarArr = this.K0;
+            ot7 ot7Var = ot7VarArr[i];
+            if (ot7Var != null) {
+                ot7Var.a();
+                ot7VarArr[i] = null;
             }
         }
     }
 
     public final void n() {
-        hf1 hf1Var = this.O;
-        if (hf1Var == null || hf1Var.g < 1.0f) {
+        gf1 gf1Var = this.O;
+        if (gf1Var == null || gf1Var.g < 1.0f) {
             this.O0 = true;
         } else {
             this.O0 = false;
-            pl.f3(new is4(this, (byte) 0), 150L);
+            pl.f3(new qs4(this, (byte) 0), 150L);
         }
     }
 
     public final void o(boolean z) {
-        me2 me2Var;
+        le2 le2Var;
         int i;
         TLRPC.User user;
         ValueAnimator valueAnimator;
@@ -2782,27 +2782,27 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         }
         int i2 = this.U;
         int i3 = this.n0;
-        m02 m02Var = this.n;
+        l02 l02Var = this.n;
         if (i2 == 4) {
-            if (m02Var != null) {
-                me2Var = m02Var.getGroupCall();
+            if (l02Var != null) {
+                le2Var = l02Var.getGroupCall();
                 i3 = this.h.getCurrentAccount();
             } else {
-                me2Var = null;
+                le2Var = null;
             }
             i = i3;
             user = null;
         } else if (VoIPService.getSharedInstance() != null) {
-            me2Var = VoIPService.getSharedInstance().groupCall;
-            user = m02Var != null ? null : VoIPService.getSharedInstance().getUser();
+            le2Var = VoIPService.getSharedInstance().groupCall;
+            user = l02Var != null ? null : VoIPService.getSharedInstance().getUser();
             i = VoIPService.getSharedInstance().getAccount();
         } else {
-            me2Var = null;
+            le2Var = null;
             i = i3;
             user = null;
         }
-        if (me2Var != null) {
-            ArrayList arrayList = me2Var.e;
+        if (le2Var != null) {
+            ArrayList arrayList = le2Var.e;
             int size = arrayList.size();
             for (int i4 = 0; i4 < 3; i4++) {
                 hd0 hd0Var = this.b0;
@@ -2823,32 +2823,32 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
             }
         }
         this.b0.a(z);
-        if (this.U != 4 || me2Var == null) {
+        if (this.U != 4 || le2Var == null) {
             return;
         }
-        int min = me2Var.b.rtmp_stream ? 0 : Math.min(3, me2Var.e.size());
-        int i7 = (min == 0 ? 10 : dq1.i(min, 1, 24, 52)) + 3;
-        ms4 ms4Var = this.d;
+        int min = le2Var.b.rtmp_stream ? 0 : Math.min(3, le2Var.e.size());
+        int i7 = (min == 0 ? 10 : cq1.i(min, 1, 24, 52)) + 3;
+        us4 us4Var = this.d;
         if (z) {
-            int i8 = ((FrameLayout.LayoutParams) ms4Var.getLayoutParams()).leftMargin;
+            int i8 = ((FrameLayout.LayoutParams) us4Var.getLayoutParams()).leftMargin;
             if (pl.M(i7) != i8) {
                 float translationX = (this.d.getTranslationX() + i8) - pl.M(r2);
                 this.d.setTranslationX(translationX);
                 this.e.setTranslationX(translationX);
                 ViewPropertyAnimator duration = this.d.animate().translationX(0.0f).setDuration(220L);
-                k63 k63Var = k63.f;
-                duration.setInterpolator(k63Var);
-                this.e.animate().translationX(0.0f).setDuration(220L).setInterpolator(k63Var);
+                j63 j63Var = j63.f;
+                duration.setInterpolator(j63Var);
+                this.e.animate().translationX(0.0f).setDuration(220L).setInterpolator(j63Var);
             }
         } else {
-            ms4Var.animate().cancel();
+            us4Var.animate().cancel();
             this.e.animate().cancel();
             this.d.setTranslationX(0.0f);
             this.e.setTranslationX(0.0f);
         }
         float f = i7;
-        this.d.setLayoutParams(sye.d(-1, 20.0f, 51, f, 5.0f, me2Var.k() ? 90 : 36, 0.0f));
-        this.e.setLayoutParams(sye.d(-1, 20.0f, 51, f, 25.0f, me2Var.k() ? 90 : 36, 0.0f));
+        this.d.setLayoutParams(j0f.d(-1, 20.0f, 51, f, 5.0f, le2Var.k() ? 90 : 36, 0.0f));
+        this.e.setLayoutParams(j0f.d(-1, 20.0f, 51, f, 25.0f, le2Var.k() ? 90 : 36, 0.0f));
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -2856,40 +2856,40 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         super.onAttachedToWindow();
         m();
         if (this.o0) {
-            hea heaVar = new hea(es7.e(), this);
-            heaVar.b(es7.G4);
-            heaVar.b(es7.I4);
-            this.L0 = heaVar;
+            ofa ofaVar = new ofa(rt7.e(), this);
+            ofaVar.b(rt7.I4);
+            ofaVar.b(rt7.K4);
+            this.L0 = ofaVar;
             d(true);
         } else {
             for (int i = 0; i < 4; i++) {
-                hea heaVar2 = new hea(es7.f(i), this);
-                heaVar2.b(es7.f2);
-                heaVar2.b(es7.g2);
-                heaVar2.b(es7.h2);
-                heaVar2.b(es7.v2);
-                heaVar2.b(es7.B2);
-                heaVar2.b(es7.v1);
-                heaVar2.b(es7.F2);
-                heaVar2.b(es7.e2);
-                this.K0[i] = heaVar2;
+                ofa ofaVar2 = new ofa(rt7.f(i), this);
+                ofaVar2.b(rt7.h2);
+                ofaVar2.b(rt7.i2);
+                ofaVar2.b(rt7.j2);
+                ofaVar2.b(rt7.x2);
+                ofaVar2.b(rt7.D2);
+                ofaVar2.b(rt7.x1);
+                ofaVar2.b(rt7.H2);
+                ofaVar2.b(rt7.g2);
+                this.K0[i] = ofaVar2;
                 GroupCallMessagesController.getInstance(i).subscribeToCallMessages(0L, this);
             }
-            hea heaVar3 = new hea(es7.e(), this);
-            heaVar3.b(es7.M4);
-            heaVar3.b(es7.u2);
-            heaVar3.b(es7.C2);
-            heaVar3.b(es7.R4);
-            heaVar3.b(es7.Q4);
-            heaVar3.b(es7.E2);
-            this.L0 = heaVar3;
-            if (yd6.N != null) {
+            ofa ofaVar3 = new ofa(rt7.e(), this);
+            ofaVar3.b(rt7.O4);
+            ofaVar3.b(rt7.w2);
+            ofaVar3.b(rt7.E2);
+            ofaVar3.b(rt7.T4);
+            ofaVar3.b(rt7.S4);
+            ofaVar3.b(rt7.G2);
+            this.L0 = ofaVar3;
+            if (ie6.N != null) {
                 e(true);
-            } else if (VoIPService.getSharedInstance() == null || VoIPService.getSharedInstance().isHangingUp() || VoIPService.getSharedInstance().getCallState() == 15 || ne5.d()) {
-                m02 m02Var = this.n;
-                if (m02Var != null && this.h.getSendMessagesHelper().A(m02Var.a()) != null && !j()) {
+            } else if (VoIPService.getSharedInstance() == null || VoIPService.getSharedInstance().isHangingUp() || VoIPService.getSharedInstance().getCallState() == 15 || ue5.d()) {
+                l02 l02Var = this.n;
+                if (l02Var != null && this.h.getSendMessagesHelper().A(l02Var.a()) != null && !j()) {
                     c(true);
-                } else if (m02Var == null || m02Var.getGroupCall() == null || !m02Var.getGroupCall().A() || ne5.d() || j()) {
+                } else if (l02Var == null || l02Var.getGroupCall() == null || !l02Var.getGroupCall().A() || ue5.d() || j()) {
                     a(true);
                     g(true);
                     q(false);
@@ -2902,7 +2902,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         }
         int i2 = this.U;
         if (i2 == 3 || i2 == 1) {
-            ArrayList arrayList = wtb.E0().l;
+            ArrayList arrayList = lvb.E0().l;
             if (!arrayList.contains(this)) {
                 arrayList.add(this);
             }
@@ -2910,7 +2910,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
             if (!dc1Var.u) {
                 dc1Var.u = true;
                 dc1Var.t = SystemClock.elapsedRealtime();
-                zi2.d().a(60, dc1Var.F);
+                yi2.d().a(60, dc1Var.F);
             }
             if (VoIPService.getSharedInstance() != null) {
                 VoIPService.getSharedInstance().registerStateListener(this);
@@ -2919,8 +2919,8 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
             if (this.P != z && this.y != null) {
                 this.P = z;
                 this.E.L(z ? 15 : 29);
-                l79 l79Var = this.E;
-                l79Var.J(l79Var.f - 1, false, true);
+                u89 u89Var = this.E;
+                u89Var.J(u89Var.f - 1, false, true);
                 this.y.invalidate();
             }
         } else if (i2 == 4 && !this.l0) {
@@ -2942,15 +2942,15 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         if (z2 != z) {
             this.P = z;
             this.E.L(z ? 15 : 29);
-            l79 l79Var = this.E;
-            l79Var.J(l79Var.f - 1, false, true);
+            u89 u89Var = this.E;
+            u89Var.J(u89Var.f - 1, false, true);
             this.y.invalidate();
-            wtb.E0().c(this.T);
+            lvb.E0().c(this.T);
             dc1Var.h(this.T);
         }
         if (this.P) {
             this.N0 = 0.0f;
-            wtb.E0().a(0.0f);
+            lvb.E0().a(0.0f);
             dc1Var.f(0.0f);
         }
     }
@@ -2978,7 +2978,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         }
         int i2 = this.U;
         if (i2 == 3 || i2 == 1) {
-            q E0 = wtb.E0();
+            q E0 = lvb.E0();
             ArrayList arrayList = E0.l;
             arrayList.remove(this);
             if (arrayList.isEmpty()) {
@@ -2989,7 +2989,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
             dc1 dc1Var = this.a;
             if (dc1Var.u) {
                 dc1Var.u = false;
-                zi2.d().g(dc1Var.F);
+                yi2.d().g(dc1Var.F);
             }
         }
         if (VoIPService.getSharedInstance() != null) {
@@ -3012,7 +3012,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                 if (groupCallMessage.isOut()) {
                     return;
                 }
-                this.U0.h(new ps4(this.s, groupCallMessage), true);
+                this.U0.h(new xs4(this.s, groupCallMessage), true);
             }
         }
     }
@@ -3035,7 +3035,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
     }
 
     public final void p() {
-        me2 me2Var;
+        le2 le2Var;
         b();
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         if (sharedInstance != null) {
@@ -3043,12 +3043,12 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
             if (i == 1 || i == 3) {
                 int callState = sharedInstance.getCallState();
                 if (!sharedInstance.isSwitchingStream() && (callState == 1 || callState == 2 || callState == 6 || callState == 5)) {
-                    this.d.b(qf6.M0(2131743027, null), false);
+                    this.d.b(ag6.M0(2131742985, null), false);
                     return;
                 }
-                if (sharedInstance.isConference() && (me2Var = sharedInstance.groupCall) != null) {
-                    if (me2Var.e.size() <= 1) {
-                        this.d.b(qf6.M0(2131751780, null), false);
+                if (sharedInstance.isConference() && (le2Var = sharedInstance.groupCall) != null) {
+                    if (le2Var.e.size() <= 1) {
+                        this.d.b(ag6.M0(2131751780, null), false);
                         return;
                     }
                     StringBuilder sb = new StringBuilder();
@@ -3056,25 +3056,25 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                         if (i2 > 0) {
                             sb.append(", ");
                         }
-                        sb.append(vh3.r(sharedInstance.getAccount(), vh3.n(((TLRPC.GroupCallParticipant) sharedInstance.groupCall.e.get(i2)).peer)));
+                        sb.append(uh3.r(sharedInstance.getAccount(), uh3.n(((TLRPC.GroupCallParticipant) sharedInstance.groupCall.e.get(i2)).peer)));
                     }
                     if (sharedInstance.groupCall.e.size() > 3) {
                         sb.append(" ");
-                        sb.append(qf6.G(sharedInstance.groupCall.e.size() - 3, "AndOther", new Object[0]));
+                        sb.append(ag6.G(sharedInstance.groupCall.e.size() - 3, "AndOther", new Object[0]));
                     }
                     this.d.b(sb.toString(), false);
                     return;
                 }
                 TLRPC.Chat chat = sharedInstance.getChat();
-                m02 m02Var = this.n;
+                l02 l02Var = this.n;
                 if (chat == null) {
                     if (sharedInstance.getUser() != null) {
                         TLRPC.User user = sharedInstance.getUser();
-                        if (m02Var == null || m02Var.i() == null || m02Var.i().id != user.id) {
-                            this.d.setText(jx2.m(0, user.first_name, user.last_name));
+                        if (l02Var == null || l02Var.h() == null || l02Var.h().id != user.id) {
+                            this.d.setText(ix2.m(0, user.first_name, user.last_name));
                             return;
                         } else {
-                            this.d.setText(qf6.M0(2131745757, null));
+                            this.d.setText(ag6.M0(2131745717, null));
                             return;
                         }
                     }
@@ -3084,21 +3084,21 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                     this.d.b(sharedInstance.groupCall.b.title, false);
                     return;
                 }
-                if (m02Var == null || m02Var.f() == null || m02Var.f().id != sharedInstance.getChat().id) {
+                if (l02Var == null || l02Var.f() == null || l02Var.f().id != sharedInstance.getChat().id) {
                     this.d.b(sharedInstance.getChat().title, false);
                     return;
                 }
-                TLRPC.Chat f = m02Var.f();
+                TLRPC.Chat f = l02Var.f();
                 if (VoIPService.hasRtmpStream()) {
-                    this.d.b(qf6.M0(2131743083, null), false);
+                    this.d.b(ag6.M0(2131743041, null), false);
                     return;
                 }
-                boolean W = oe2.W(f);
-                ms4 ms4Var = this.d;
+                boolean W = ne2.W(f);
+                us4 us4Var = this.d;
                 if (W) {
-                    ms4Var.b(qf6.M0(2131743083, null), false);
+                    us4Var.b(ag6.M0(2131743041, null), false);
                 } else {
-                    ms4Var.b(qf6.M0(2131742942, null), false);
+                    us4Var.b(ag6.M0(2131742900, null), false);
                 }
             }
         }
@@ -3115,30 +3115,30 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         int i = 0;
         this.A0 = false;
         while (true) {
-            p7[] p7VarArr = this.J;
-            if (i >= p7VarArr.length) {
+            q7[] q7VarArr = this.J;
+            if (i >= q7VarArr.length) {
                 this.I.e(z, A);
                 return;
             }
-            stb stbVar = this.q0;
+            hvb hvbVar = this.q0;
             if (z2 || Math.abs(A - W0[i]) >= 0.05f) {
-                p7 p7Var = p7VarArr[i];
-                int i2 = wtb.E8;
-                p7Var.a(wtb.v0(i2, stbVar), wtb.v0(i2, stbVar));
+                q7 q7Var = q7VarArr[i];
+                int i2 = lvb.E8;
+                q7Var.a(lvb.v0(i2, hvbVar), lvb.v0(i2, hvbVar));
             } else {
-                p7 p7Var2 = p7VarArr[i];
-                int i3 = wtb.Hi;
-                p7Var2.a(wtb.v0(i3, stbVar), wtb.v0(i3, stbVar));
+                q7 q7Var2 = q7VarArr[i];
+                int i3 = lvb.Hi;
+                q7Var2.a(lvb.v0(i3, hvbVar), lvb.v0(i3, hvbVar));
             }
             i++;
         }
     }
 
     public final void r(int i) {
-        ms4 ms4Var;
-        ms4 ms4Var2;
-        ms4 ms4Var3;
-        ms4 ms4Var4;
+        us4 us4Var;
+        us4 us4Var2;
+        us4 us4Var3;
+        us4 us4Var4;
         if (this.U == i) {
             return;
         }
@@ -3147,7 +3147,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         dc1 dc1Var = this.a;
         int i3 = 0;
         if (i2 == 3 || i2 == 1) {
-            q E0 = wtb.E0();
+            q E0 = lvb.E0();
             ArrayList arrayList = E0.l;
             arrayList.remove(this);
             if (arrayList.isEmpty()) {
@@ -3157,14 +3157,14 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
             }
             if (dc1Var.u) {
                 dc1Var.u = false;
-                zi2.d().g(dc1Var.F);
+                yi2.d().g(dc1Var.F);
             }
             if (VoIPService.getSharedInstance() != null) {
                 VoIPService.getSharedInstance().unregisterStateListener(this);
             }
-            hg9 hg9Var = this.U0;
-            if (hg9Var != null) {
-                hg9Var.h(null, true);
+            mh9 mh9Var = this.U0;
+            if (mh9Var != null) {
+                mh9Var.h(null, true);
             }
         }
         this.U = i;
@@ -3175,35 +3175,35 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         hd0 hd0Var = this.b0;
         if (hd0Var != null) {
             hd0Var.setStyle(this.U);
-            this.b0.setLayoutParams(sye.e(es7.s1, getStyleHeight(), 51));
+            this.b0.setLayoutParams(j0f.e(rt7.s1, getStyleHeight(), 51));
         }
-        this.r.setLayoutParams(sye.d(-1, getStyleHeight(), 51, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.r.setLayoutParams(j0f.d(-1, getStyleHeight(), 51, 0.0f, 0.0f, 0.0f, 0.0f));
         float f = this.S;
         if (f > 0.0f && f != pl.N(getStyleHeight())) {
             setTopPadding(pl.N(getStyleHeight()));
         }
-        stb stbVar = this.q0;
+        hvb hvbVar = this.q0;
         if (i != 6) {
             if (i == 5) {
-                this.w.setBackground(wtb.L0(false));
+                this.w.setBackground(lvb.L0(false));
                 this.r.setBackgroundColor(0);
-                this.r.setTag(Integer.valueOf(wtb.v7));
+                this.r.setTag(Integer.valueOf(lvb.v7));
                 int i4 = 0;
                 while (true) {
-                    ms4Var4 = this.d;
+                    us4Var4 = this.d;
                     if (i4 >= 2) {
                         break;
                     }
-                    TextView textView = i4 == 0 ? ms4Var4.getTextView() : ms4Var4.getNextTextView();
+                    TextView textView = i4 == 0 ? us4Var4.getTextView() : us4Var4.getNextTextView();
                     if (textView != null) {
                         textView.setGravity(19);
-                        uub.X(textView, wtb.u7, stbVar);
+                        jwb.X(textView, lvb.u7, hvbVar);
                         textView.setTypeface(Typeface.DEFAULT);
                         textView.setTextSize(1, 15.0f);
                     }
                     i4++;
                 }
-                ms4Var4.setTag(Integer.valueOf(wtb.u7));
+                us4Var4.setTag(Integer.valueOf(lvb.u7));
                 this.e.setVisibility(8);
                 this.M.setVisibility(8);
                 this.F.setVisibility(8);
@@ -3212,19 +3212,19 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                 this.b0.setVisibility(8);
                 this.x.setVisibility(0);
                 this.x.d();
-                this.F.setContentDescription(qf6.M0(2131754896, null));
-                r7 r7Var = this.G;
-                if (r7Var != null) {
-                    r7Var.setVisibility(8);
+                this.F.setContentDescription(ag6.M0(2131754896, null));
+                s7 s7Var = this.G;
+                if (s7Var != null) {
+                    s7Var.setVisibility(8);
                     this.G.setTag(null);
                 }
-                this.d.setLayoutParams(sye.d(-1, 36.0f, 51, 35.0f, 0.0f, 36.0f, 0.0f));
+                this.d.setLayoutParams(j0f.d(-1, 36.0f, 51, 35.0f, 0.0f, 36.0f, 0.0f));
                 return;
             }
             if (i == 0 || i == 2) {
-                this.w.setBackground(wtb.L0(false));
+                this.w.setBackground(lvb.L0(false));
                 this.r.setBackgroundColor(0);
-                this.r.setTag(Integer.valueOf(wtb.v7));
+                this.r.setTag(Integer.valueOf(lvb.v7));
                 this.e.setVisibility(8);
                 this.M.setVisibility(8);
                 this.F.setVisibility(0);
@@ -3235,72 +3235,72 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                 this.b0.setVisibility(8);
                 int i5 = 0;
                 while (true) {
-                    ms4Var = this.d;
+                    us4Var = this.d;
                     if (i5 >= 2) {
                         break;
                     }
-                    TextView textView2 = i5 == 0 ? ms4Var.getTextView() : ms4Var.getNextTextView();
+                    TextView textView2 = i5 == 0 ? us4Var.getTextView() : us4Var.getNextTextView();
                     if (textView2 != null) {
                         textView2.setGravity(19);
-                        uub.X(textView2, wtb.u7, stbVar);
+                        jwb.X(textView2, lvb.u7, hvbVar);
                         textView2.setTypeface(Typeface.DEFAULT);
                         textView2.setTextSize(1, 15.0f);
                     }
                     i5++;
                 }
-                ms4Var.setTag(Integer.valueOf(wtb.u7));
+                us4Var.setTag(Integer.valueOf(lvb.u7));
                 ImageView imageView = this.b;
                 if (i == 6) {
-                    imageView.setLayoutParams(sye.d(36, 36.0f, 51, 8.0f, 0.0f, 0.0f, 0.0f));
-                    this.d.setLayoutParams(sye.d(-1, 36.0f, 51, 51.0f, 0.0f, 36.0f, 0.0f));
+                    imageView.setLayoutParams(j0f.d(36, 36.0f, 51, 8.0f, 0.0f, 0.0f, 0.0f));
+                    this.d.setLayoutParams(j0f.d(-1, 36.0f, 51, 51.0f, 0.0f, 36.0f, 0.0f));
                     this.F.setVisibility(8);
                     return;
                 } else {
                     if (i != 0) {
-                        imageView.setLayoutParams(sye.d(36, 36.0f, 51, 8.0f, 0.0f, 0.0f, 0.0f));
-                        this.d.setLayoutParams(sye.d(-1, 36.0f, 51, 51.0f, 0.0f, 36.0f, 0.0f));
-                        this.F.setContentDescription(qf6.M0(2131754750, null));
+                        imageView.setLayoutParams(j0f.d(36, 36.0f, 51, 8.0f, 0.0f, 0.0f, 0.0f));
+                        this.d.setLayoutParams(j0f.d(-1, 36.0f, 51, 51.0f, 0.0f, 36.0f, 0.0f));
+                        this.F.setContentDescription(ag6.M0(2131754750, null));
                         return;
                     }
-                    imageView.setLayoutParams(sye.d(36, 36.0f, 51, 3.0f, 0.0f, 0.0f, 0.0f));
-                    this.d.setLayoutParams(sye.d(-1, 36.0f, 51, 37.0f, 0.0f, 36.0f, 0.0f));
+                    imageView.setLayoutParams(j0f.d(36, 36.0f, 51, 3.0f, 0.0f, 0.0f, 0.0f));
+                    this.d.setLayoutParams(j0f.d(-1, 36.0f, 51, 37.0f, 0.0f, 36.0f, 0.0f));
                     h();
-                    r7 r7Var2 = this.G;
-                    if (r7Var2 != null) {
-                        r7Var2.setVisibility(0);
+                    s7 s7Var2 = this.G;
+                    if (s7Var2 != null) {
+                        s7Var2.setVisibility(0);
                         this.G.setTag(1);
                     }
-                    this.F.setContentDescription(qf6.M0(2131754896, null));
+                    this.F.setContentDescription(ag6.M0(2131754896, null));
                     return;
                 }
             }
             if (i == 4) {
-                this.w.setBackground(wtb.L0(false));
+                this.w.setBackground(lvb.L0(false));
                 this.r.setBackgroundColor(0);
-                this.r.setTag(Integer.valueOf(wtb.v7));
+                this.r.setTag(Integer.valueOf(lvb.v7));
                 this.y.setVisibility(8);
                 this.e.setVisibility(0);
                 int i6 = 0;
                 while (true) {
-                    ms4Var3 = this.d;
+                    us4Var3 = this.d;
                     if (i6 >= 2) {
                         break;
                     }
-                    TextView textView3 = i6 == 0 ? ms4Var3.getTextView() : ms4Var3.getNextTextView();
+                    TextView textView3 = i6 == 0 ? us4Var3.getTextView() : us4Var3.getNextTextView();
                     if (textView3 != null) {
                         textView3.setGravity(51);
-                        uub.X(textView3, wtb.t7, stbVar);
+                        jwb.X(textView3, lvb.t7, hvbVar);
                         textView3.setTypeface(pl.o());
                         textView3.setTextSize(1, 15.0f);
                     }
                     i6++;
                 }
-                ms4Var3.setTag(Integer.valueOf(wtb.t7));
+                us4Var3.setTag(Integer.valueOf(lvb.t7));
                 this.d.setPadding(0, 0, this.N, 0);
                 this.x.setVisibility(8);
                 this.x.i();
-                m02 m02Var = this.n;
-                this.b0.setVisibility(!((m02Var == null || m02Var.getGroupCall() == null || m02Var.getGroupCall().b == null || !m02Var.getGroupCall().b.rtmp_stream) ? false : true) ? 0 : 8);
+                l02 l02Var = this.n;
+                this.b0.setVisibility(!((l02Var == null || l02Var.getGroupCall() == null || l02Var.getGroupCall().b == null || !l02Var.getGroupCall().b.rtmp_stream) ? false : true) ? 0 : 8);
                 if (this.b0.getVisibility() != 8) {
                     o(false);
                 } else {
@@ -3309,9 +3309,9 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                 }
                 this.F.setVisibility(8);
                 this.b.setVisibility(8);
-                r7 r7Var3 = this.G;
-                if (r7Var3 != null) {
-                    r7Var3.setVisibility(8);
+                s7 s7Var3 = this.G;
+                if (s7Var3 != null) {
+                    s7Var3.setVisibility(8);
                     this.G.setTag(null);
                     return;
                 }
@@ -3335,48 +3335,48 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
                 boolean z = VoIPService.getSharedInstance() != null && VoIPService.getSharedInstance().isMicMute();
                 this.P = z;
                 this.E.L(z ? 15 : 29);
-                l79 l79Var = this.E;
-                l79Var.J(l79Var.f - 1, false, true);
+                u89 u89Var = this.E;
+                u89Var.J(u89Var.f - 1, false, true);
                 this.y.invalidate();
                 this.r.setBackground(null);
                 this.r.setBackgroundColor(0);
                 this.x.setVisibility(8);
                 this.x.i();
-                ArrayList arrayList2 = wtb.E0().l;
+                ArrayList arrayList2 = lvb.E0().l;
                 if (!arrayList2.contains(this)) {
                     arrayList2.add(this);
                 }
                 if (!dc1Var.u) {
                     dc1Var.u = true;
                     dc1Var.t = SystemClock.elapsedRealtime();
-                    zi2.d().a(60, dc1Var.F);
+                    yi2.d().a(60, dc1Var.F);
                 }
                 invalidate();
                 int i7 = 0;
                 while (true) {
-                    ms4Var2 = this.d;
+                    us4Var2 = this.d;
                     if (i7 >= 2) {
                         break;
                     }
-                    TextView textView4 = i7 == 0 ? ms4Var2.getTextView() : ms4Var2.getNextTextView();
+                    TextView textView4 = i7 == 0 ? us4Var2.getTextView() : us4Var2.getNextTextView();
                     if (textView4 != null) {
                         textView4.setGravity(19);
-                        uub.X(textView4, wtb.A7, stbVar);
+                        jwb.X(textView4, lvb.A7, hvbVar);
                         textView4.setTypeface(pl.o());
                         textView4.setTextSize(1, 14.0f);
                     }
                     i7++;
                 }
-                ms4Var2.setTag(Integer.valueOf(wtb.A7));
+                us4Var2.setTag(Integer.valueOf(lvb.A7));
                 this.F.setVisibility(8);
                 this.b.setVisibility(8);
                 this.e.setVisibility(8);
                 this.M.setVisibility(8);
-                this.d.setLayoutParams(sye.d(-2, -2.0f, 17, 0.0f, 0.0f, 0.0f, 0.0f));
+                this.d.setLayoutParams(j0f.d(-2, -2.0f, 17, 0.0f, 0.0f, 0.0f, 0.0f));
                 this.d.setPadding(pl.M(88.0f), 0, pl.M(88.0f) + this.N, 0);
-                r7 r7Var4 = this.G;
-                if (r7Var4 != null) {
-                    r7Var4.setVisibility(8);
+                s7 s7Var4 = this.G;
+                if (s7Var4 != null) {
+                    s7Var4.setVisibility(8);
                     this.G.setTag(null);
                     return;
                 }
@@ -3384,8 +3384,8 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
             }
             return;
         }
-        this.w.setBackground(wtb.L0(false));
-        this.r.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{wtb.v0(wtb.el, stbVar), wtb.v0(wtb.fl, stbVar)}));
+        this.w.setBackground(lvb.L0(false));
+        this.r.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{lvb.v0(lvb.el, hvbVar), lvb.v0(lvb.fl, hvbVar)}));
         this.r.setTag(null);
         this.e.setVisibility(8);
         this.M.setVisibility(8);
@@ -3395,17 +3395,17 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         this.x.setVisibility(8);
         this.x.i();
         this.b0.setVisibility(8);
-        this.d.setTag(Integer.valueOf(wtb.A7));
+        this.d.setTag(Integer.valueOf(lvb.A7));
         while (true) {
-            ms4 ms4Var5 = this.d;
+            us4 us4Var5 = this.d;
             if (i3 >= 2) {
-                ms4Var5.setLayoutParams(sye.d(-2, -2.0f, 17, 0.0f, -1.0f, 0.0f, 0.0f));
+                us4Var5.setLayoutParams(j0f.d(-2, -2.0f, 17, 0.0f, -1.0f, 0.0f, 0.0f));
                 return;
             }
-            TextView textView5 = i3 == 0 ? ms4Var5.getTextView() : ms4Var5.getNextTextView();
+            TextView textView5 = i3 == 0 ? us4Var5.getTextView() : us4Var5.getNextTextView();
             if (textView5 != null) {
                 textView5.setGravity(19);
-                uub.X(textView5, wtb.A7, stbVar);
+                jwb.X(textView5, lvb.A7, hvbVar);
                 textView5.setTypeface(pl.o());
                 textView5.setTextSize(1, 15.0f);
             }
@@ -3413,8 +3413,8 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         }
     }
 
-    public void setDelegate(qs4 qs4Var) {
-        this.p0 = qs4Var;
+    public void setDelegate(ys4 ys4Var) {
+        this.p0 = ys4Var;
     }
 
     public void setDrawOverlay(boolean z) {
@@ -3430,17 +3430,17 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         if (imageView != null) {
             imageView.setTranslationX(f);
         }
-        o79 o79Var = this.x;
-        if (o79Var != null) {
-            o79Var.setTranslationX(f);
+        x89 x89Var = this.x;
+        if (x89Var != null) {
+            x89Var.setTranslationX(f);
         }
-        ms4 ms4Var = this.d;
-        if (ms4Var != null) {
-            ms4Var.setTranslationX(f);
+        us4 us4Var = this.d;
+        if (us4Var != null) {
+            us4Var.setTranslationX(f);
         }
-        ms4 ms4Var2 = this.e;
-        if (ms4Var2 != null) {
-            ms4Var2.setTranslationX(f);
+        us4 us4Var2 = this.e;
+        if (us4Var2 != null) {
+            us4Var2.setTranslationX(f);
         }
         hd0 hd0Var = this.b0;
         if (hd0Var != null) {
@@ -3469,42 +3469,42 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         }
     }
 
-    @Override // ptb
+    @Override // evb
     public final void updateColors() {
-        zdc[] zdcVarArr;
+        ofc[] ofcVarArr;
         dc1 dc1Var = this.a;
         int i = dc1Var.A;
         if (i >= 0) {
             dc1Var.E = 1.0f;
             dc1Var.a(dc1.e(i));
         }
-        int i2 = !i(MediaController.z().A(this.W), 1.0f) ? wtb.Hi : wtb.x7;
-        stb stbVar = this.q0;
-        int v0 = wtb.v0(i2, stbVar);
-        rua ruaVar = this.H;
-        if (ruaVar != null) {
-            ruaVar.a.u(v0);
-            Paint paint = ruaVar.b;
+        int i2 = !i(MediaController.z().A(this.W), 1.0f) ? lvb.Hi : lvb.x7;
+        hvb hvbVar = this.q0;
+        int v0 = lvb.v0(i2, hvbVar);
+        ewa ewaVar = this.H;
+        if (ewaVar != null) {
+            ewaVar.a.u(v0);
+            Paint paint = ewaVar.b;
             if (paint != null) {
                 paint.setColor(v0);
             }
         }
-        r7 r7Var = this.G;
-        if (r7Var != null) {
-            Drawable background = r7Var.getBackground();
+        s7 s7Var = this.G;
+        if (s7Var != null) {
+            Drawable background = s7Var.getBackground();
             if (background == null || background != this.E0) {
-                r7 r7Var2 = this.G;
-                fg0 f0 = wtb.f0(436207615 & v0, 1, pl.M(14.0f));
+                s7 s7Var2 = this.G;
+                fg0 f0 = lvb.f0(436207615 & v0, 1, pl.M(14.0f));
                 this.E0 = f0;
-                r7Var2.setBackground(f0);
+                s7Var2.setBackground(f0);
                 this.J0 = v0;
             } else if (v0 != this.J0) {
                 this.J0 = v0;
-                wtb.F1(background, v0 & 436207615, true);
+                lvb.F1(background, v0 & 436207615, true);
             }
         }
         if (this.b != null) {
-            int v02 = wtb.v0(wtb.w7, stbVar);
+            int v02 = lvb.v0(lvb.w7, hvbVar);
             if (this.F0 == null || v02 != this.H0) {
                 ImageView imageView = this.b;
                 this.H0 = v02;
@@ -3514,7 +3514,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
             }
         }
         if (this.F != null) {
-            int v03 = wtb.v0(wtb.x7, stbVar);
+            int v03 = lvb.v0(lvb.x7, hvbVar);
             if (this.G0 == null || v03 != this.I0) {
                 ImageView imageView2 = this.F;
                 this.I0 = v03;
@@ -3526,29 +3526,29 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         if (this.e != null) {
             int i3 = 0;
             while (i3 < 2) {
-                ms4 ms4Var = this.e;
-                TextView textView = i3 == 0 ? ms4Var.getTextView() : ms4Var.getNextTextView();
+                us4 us4Var = this.e;
+                TextView textView = i3 == 0 ? us4Var.getTextView() : us4Var.getNextTextView();
                 if (textView != null) {
-                    textView.setTextColor(wtb.v0(wtb.x7, stbVar));
+                    textView.setTextColor(lvb.v0(lvb.x7, hvbVar));
                 }
                 i3++;
             }
         }
-        ms4 ms4Var2 = this.d;
-        if (ms4Var2 != null) {
-            Object tag = ms4Var2.getTag();
+        us4 us4Var2 = this.d;
+        if (us4Var2 != null) {
+            Object tag = us4Var2.getTag();
             if (tag instanceof Integer) {
                 int intValue = ((Integer) tag).intValue();
                 int i4 = 0;
                 while (i4 < 2) {
-                    ms4 ms4Var3 = this.d;
-                    TextView textView2 = i4 == 0 ? ms4Var3.getTextView() : ms4Var3.getNextTextView();
+                    us4 us4Var3 = this.d;
+                    TextView textView2 = i4 == 0 ? us4Var3.getTextView() : us4Var3.getNextTextView();
                     if (textView2 != null) {
-                        textView2.setTextColor(wtb.v0(intValue, stbVar));
+                        textView2.setTextColor(lvb.v0(intValue, hvbVar));
                         CharSequence text = textView2.getText();
-                        if ((text instanceof Spanned) && (zdcVarArr = (zdc[]) ((Spanned) text).getSpans(0, text.length(), zdc.class)) != null) {
-                            for (zdc zdcVar : zdcVarArr) {
-                                zdcVar.b = wtb.v0(wtb.t7, stbVar);
+                        if ((text instanceof Spanned) && (ofcVarArr = (ofc[]) ((Spanned) text).getSpans(0, text.length(), ofc.class)) != null) {
+                            for (ofc ofcVar : ofcVarArr) {
+                                ofcVar.b = lvb.v0(lvb.t7, hvbVar);
                             }
                         }
                     }
@@ -3558,7 +3558,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
         }
     }
 
-    @Override // ptb
+    @Override // evb
     public final void addColorKeys(HashSet hashSet) {
     }
 
@@ -3586,7 +3586,7 @@ public class FragmentContextView extends FrameLayout implements as7, VoIPService
     public final void onMediaStateUpdated(int i, int i2) {
     }
 
-    public FragmentContextView(Context context, sl3 sl3Var, boolean z) {
-        this(context, sl3Var, null, z, null);
+    public FragmentContextView(Context context, rl3 rl3Var, boolean z) {
+        this(context, rl3Var, null, z, null);
     }
 }

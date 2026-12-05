@@ -1,19 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class wde implements xv7 {
-    public static final wde a = new wde();
+public final class wde extends l0f {
+    private static final wde zzf;
+    private static volatile a9f zzg;
+    private int zzc;
+    private String zzd = "";
+    private String zze = "";
 
     static {
-        zzb.y(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, new lid(1)), 2)));
+        wde wdeVar = new wde();
+        zzf = wdeVar;
+        l0f.g(wde.class, wdeVar);
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static vde k() {
+        return (vde) ((h0f) zzf.d(5));
+    }
+
+    /* JADX WARN: Type inference failed for: r2v12, types: [a9f, java.lang.Object] */
+    @Override // l0f
+    public final Object d(int i) {
+        a9f a9fVar;
+        switch (jfe.a[i - 1]) {
+            case 1:
+                return new wde();
+            case 2:
+                return new vde(zzf);
+            case 3:
+                return new p9f(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzc", "zzd", "zze"});
+            case 4:
+                return zzf;
+            case 5:
+                a9f a9fVar2 = zzg;
+                if (a9fVar2 != null) {
+                    return a9fVar2;
+                }
+                synchronized (wde.class) {
+                    a9f a9fVar3 = zzg;
+                    a9fVar = a9fVar3;
+                    if (a9fVar3 == null) {
+                        ?? g0fVar = new g0f();
+                        zzg = g0fVar;
+                        a9fVar = g0fVar;
+                    }
+                }
+                return a9fVar;
+            case 6:
+                return (byte) 1;
+            default:
+                b8d.b();
+            case 7:
+                return null;
         }
-        throw null;
+    }
+
+    public final void j(String str) {
+        str.getClass();
+        this.zzc |= 1;
+        this.zzd = str;
+    }
+
+    public final void m(String str) {
+        this.zzc |= 2;
+        this.zze = str;
     }
 }

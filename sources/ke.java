@@ -5,22 +5,22 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ke implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
     public final /* synthetic */ long c;
     public final /* synthetic */ long d;
-    public final /* synthetic */ qic e;
+    public final /* synthetic */ fkc e;
     public final /* synthetic */ long f;
 
-    public /* synthetic */ ke(int i, long j, long j2, qic qicVar, long j3, byte b) {
+    public /* synthetic */ ke(int i, long j, long j2, fkc fkcVar, long j3, byte b) {
         this.a = b;
         this.b = i;
         this.c = j;
         this.d = j2;
-        this.e = qicVar;
+        this.e = fkcVar;
         this.f = j3;
     }
 
@@ -30,35 +30,35 @@ public final /* synthetic */ class ke implements Runnable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        stb x73Var;
+        hvb w73Var;
         switch (this.a) {
             case 0:
                 int i = this.b;
-                long j = c3b.v(i, false).m().amount;
+                long j = o4b.v(i, false).m().amount;
                 long j2 = this.c;
-                qic qicVar = this.e;
+                fkc fkcVar = this.e;
                 long j3 = this.f;
                 if (j >= j2) {
-                    qicVar.a(Long.valueOf(j3));
+                    fkcVar.a(Long.valueOf(j3));
                     break;
                 } else {
                     Activity v0 = pl.v0();
                     e S = LaunchActivity.S();
                     if (!PhotoViewer.r0().V0()) {
                         if (S == null) {
-                            x73Var = null;
+                            w73Var = null;
                         } else if (!S.hasShownSheet()) {
-                            x73Var = S.getResourceProvider();
+                            w73Var = S.getResourceProvider();
                         }
-                        stb stbVar = x73Var;
+                        hvb hvbVar = w73Var;
                         if (v0 == null) {
                             long j4 = this.d;
-                            new v4b(v0, stbVar, j2, 13, vh3.r(i, j4), new df(qicVar, j3, (byte) 0), j4).show();
+                            new h6b(v0, hvbVar, j2, 13, uh3.r(i, j4), new df(fkcVar, j3, (byte) 0), j4).show();
                             break;
                         }
                     }
-                    x73Var = new x73();
-                    stb stbVar2 = x73Var;
+                    w73Var = new w73();
+                    hvb hvbVar2 = w73Var;
                     if (v0 == null) {
                     }
                 }
@@ -66,8 +66,8 @@ public final /* synthetic */ class ke implements Runnable {
             default:
                 int i2 = this.b;
                 ke keVar = new ke(i2, this.c, this.d, this.e, this.f, (byte) 0);
-                if (!c3b.v(i2, false).e) {
-                    c3b v = c3b.v(i2, false);
+                if (!o4b.v(i2, false).e) {
+                    o4b v = o4b.v(i2, false);
                     v.e = false;
                     v.n(keVar, false, true);
                     v.e = true;

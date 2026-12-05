@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import java.util.concurrent.CancellationException;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class f6e implements xv7 {
-    public static final f6e a = new f6e();
+public final class f6e {
+    public static final f6e b;
+    public static final f6e c;
+    public final CancellationException a;
 
     static {
-        zzb.y(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, new lud(1)), 2)), 3)));
+        if (vhf.d) {
+            c = null;
+            b = null;
+        } else {
+            c = new f6e(null);
+            b = new f6e(null);
+        }
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public f6e(CancellationException cancellationException) {
+        this.a = cancellationException;
     }
 }

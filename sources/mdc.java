@@ -1,50 +1,26 @@
 // default package
 
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class mdc extends d6 {
-    public final /* synthetic */ pdc a;
+public final class mdc implements ValueAnimator.AnimatorUpdateListener {
+    public int a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ qdc c;
 
-    public mdc(pdc pdcVar) {
-        this.a = pdcVar;
+    public mdc(qdc qdcVar, int i) {
+        this.c = qdcVar;
+        this.b = i;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        so5 so5Var;
-        pdc pdcVar = this.a;
-        if (i == -1) {
-            if (pdcVar.H >= 0) {
-                so5Var = ((e) pdcVar).parentLayout;
-                if (so5Var.getFragmentStack().size() == 1) {
-                    pdcVar.N0();
-                    return;
-                }
-            }
-            pdcVar.finishFragment();
-            return;
-        }
-        if (i == 1) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(pdcVar.getParentActivity());
-            TL_account.Password password = pdcVar.V;
-            String M0 = (password == null || !password.has_password) ? qf6.M0(2131752551, null) : qf6.M0(2131752559, null);
-            String M02 = qf6.M0(2131752558, null);
-            String M03 = qf6.M0(2131754946, null);
-            qd qdVar = alertDialog$Builder.a;
-            qdVar.U = M0;
-            qdVar.S = M02;
-            alertDialog$Builder.j(M03, new dzb(this, (byte) 3));
-            alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-            pdcVar.showDialog(qdVar);
-            TextView textView = (TextView) qdVar.c(-1);
-            if (textView != null) {
-                uub.X(textView, wtb.q7, null);
-            }
-        }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int floatValue = (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * this.b);
+        qdc qdcVar = this.c;
+        qdcVar.O = true;
+        qdcVar.n.scrollBy(0, floatValue - this.a);
+        qdcVar.O = false;
+        this.a = floatValue;
     }
 }

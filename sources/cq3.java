@@ -3,7 +3,7 @@
 import android.os.SystemClock;
 import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class cq3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -27,7 +27,7 @@ public final class cq3 implements Runnable {
                             eq3Var.y = c;
                             eq3Var.v = true;
                             byte[] b = eq3Var.l.b(0, c);
-                            DictationLid.a.execute(new vi3(b, new uy1(this, b, (byte) 14), (byte) 19));
+                            DictationLid.a.execute(new ui3(b, new ty1(this, b, (byte) 14), (byte) 19));
                             break;
                         }
                     }

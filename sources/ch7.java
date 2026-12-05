@@ -1,24 +1,11 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class ch7 extends bec {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        bec.h(new ch7());
-    }
-
-    @Override // bec
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        ((dh7) view).a((lbb) cecVar.H);
-    }
-
-    @Override // bec
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new dh7(context, stbVar);
-    }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class ch7 {
+    public long a;
+    public long b;
+    public TLRPC.SendMessageAction c;
 }

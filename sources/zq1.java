@@ -1,47 +1,46 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zq1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ar1 b;
+public final class zq1 implements Runnable {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
     public final /* synthetic */ int c;
     public final /* synthetic */ boolean d;
-    public final /* synthetic */ s99 e;
+    public final /* synthetic */ za9 e;
     public final /* synthetic */ float f;
     public final /* synthetic */ float h;
-    public final /* synthetic */ ga9 n;
+    public final /* synthetic */ nb9 n;
+    public final /* synthetic */ e97 r;
+    public final /* synthetic */ bw1 s;
 
-    public /* synthetic */ zq1(ar1 ar1Var, int i, boolean z, s99 s99Var, float f, float f2, ga9 ga9Var, byte b) {
-        this.a = b;
-        this.b = ar1Var;
+    public zq1(bw1 bw1Var, boolean z, boolean z2, int i, boolean z3, za9 za9Var, float f, float f2, nb9 nb9Var, e97 e97Var) {
+        this.s = bw1Var;
+        this.a = z;
+        this.b = z2;
         this.c = i;
-        this.d = z;
-        this.e = s99Var;
+        this.d = z3;
+        this.e = za9Var;
         this.f = f;
         this.h = f2;
-        this.n = ga9Var;
+        this.n = nb9Var;
+        this.r = e97Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        int i;
-        switch (this.a) {
-            case 0:
-                pl.f3(new zq1(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 1), 50L);
-                break;
-            default:
-                cw1 cw1Var = this.b.s;
-                hg0 L6 = cw1Var.L6(this.c, true);
-                if (this.d) {
-                    i = ((e) cw1Var).currentAccount;
-                    ca9.d(cw1Var, this.e, L6, null, this.f, this.h, this.n, i, 1);
-                    ca9.f();
-                    break;
-                }
-                break;
+        if (this.a) {
+            return;
+        }
+        bw1 bw1Var = this.s;
+        if (bw1Var.gd != null) {
+            bw1Var.gd = null;
+            if (this.b) {
+                bw1Var.z6(new yq1(this, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
+            } else {
+                bw1Var.z6(new kk1(this, this.r, (byte) 20));
+            }
+            bw1Var.M5(true);
         }
     }
 }

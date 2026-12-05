@@ -9,9 +9,9 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class hz0 extends psa {
+public final class hz0 extends bua {
     public final /* synthetic */ byte q0;
     public boolean r0;
     public final /* synthetic */ Object s0;
@@ -24,7 +24,7 @@ public final class hz0 extends psa {
         this.r0 = z;
     }
 
-    @Override // psa, android.view.ViewGroup, android.view.View
+    @Override // bua, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         switch (this.q0) {
             case 0:
@@ -86,7 +86,7 @@ public final class hz0 extends psa {
     /* JADX WARN: Removed duplicated region for block: B:82:0x0170  */
     /* JADX WARN: Removed duplicated region for block: B:84:0x017a  */
     /* JADX WARN: Removed duplicated region for block: B:91:0x0154  */
-    @Override // psa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override // bua, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -102,7 +102,7 @@ public final class hz0 extends psa {
         int i11;
         int i12;
         int i13;
-        ow3 ow3Var;
+        pw3 pw3Var;
         int measuredHeight3;
         int measuredHeight4;
         int i14;
@@ -111,7 +111,7 @@ public final class hz0 extends psa {
         int i17;
         int i18;
         int i19;
-        ow3 ow3Var2;
+        pw3 pw3Var2;
         int measuredHeight5;
         int measuredHeight6;
         int i20;
@@ -120,7 +120,7 @@ public final class hz0 extends psa {
         int i23;
         int i24;
         int i25;
-        ow3 ow3Var3;
+        pw3 pw3Var3;
         int measuredHeight7;
         int measuredHeight8;
         int i26;
@@ -161,14 +161,14 @@ public final class hz0 extends psa {
                             if (i38 == -1) {
                                 i38 = 51;
                             }
-                            int i39 = i38 & es7.w1;
+                            int i39 = i38 & rt7.w1;
                             int i40 = i38 & 7;
                             if (i40 == 1) {
                                 i5 = (((i3 - i) - measuredWidth) / 2) + layoutParams.leftMargin;
                                 i6 = layoutParams.rightMargin;
                             } else if (i40 != 5) {
                                 i7 = getPaddingLeft() + layoutParams.leftMargin;
-                                int f = i39 == i32 ? i39 != 48 ? i39 != 80 ? layoutParams.topMargin : en4.f(i4, paddingBottom, i2, measuredHeight11) - layoutParams.bottomMargin : layoutParams.topMargin + getPaddingTop() : (((((i4 - paddingBottom) - i2) - measuredHeight11) / 2) + layoutParams.topMargin) - layoutParams.bottomMargin;
+                                int f = i39 == i32 ? i39 != 48 ? i39 != 80 ? layoutParams.topMargin : tg4.f(i4, paddingBottom, i2, measuredHeight11) - layoutParams.bottomMargin : layoutParams.topMargin + getPaddingTop() : (((((i4 - paddingBottom) - i2) - measuredHeight11) / 2) + layoutParams.topMargin) - layoutParams.bottomMargin;
                                 if (childAt instanceof s44) {
                                     if (pl.Q1()) {
                                         measuredHeight = getMeasuredHeight();
@@ -202,10 +202,10 @@ public final class hz0 extends psa {
                 }
                 break;
             case 1:
-                ij1 ij1Var = (ij1) obj;
+                hj1 hj1Var = (hj1) obj;
                 int childCount2 = getChildCount();
                 int R2 = R();
-                int emojiPadding = (R2 > pl.M(20.0f) || pl.E || pl.Q1()) ? 0 : ij1Var.d.getEmojiPadding();
+                int emojiPadding = (R2 > pl.M(20.0f) || pl.E || pl.Q1()) ? 0 : hj1Var.d.getEmojiPadding();
                 setBottomClip(emojiPadding);
                 while (i36 < childCount2) {
                     View childAt2 = getChildAt(i36);
@@ -217,7 +217,7 @@ public final class hz0 extends psa {
                         if (i41 == -1) {
                             i41 = 51;
                         }
-                        int i42 = i41 & es7.w1;
+                        int i42 = i41 & rt7.w1;
                         int i43 = i41 & 7;
                         if (i43 == 1) {
                             i8 = (((i3 - i) - measuredWidth2) / 2) + layoutParams2.leftMargin;
@@ -230,11 +230,11 @@ public final class hz0 extends psa {
                                 } else if (i42 != 80) {
                                     i13 = layoutParams2.topMargin;
                                 } else {
-                                    i11 = en4.f(i4, emojiPadding, i2, measuredHeight12);
+                                    i11 = tg4.f(i4, emojiPadding, i2, measuredHeight12);
                                     i12 = layoutParams2.bottomMargin;
                                 }
-                                ow3Var = ij1Var.d;
-                                if (ow3Var != null && ow3Var.n(childAt2)) {
+                                pw3Var = hj1Var.d;
+                                if (pw3Var != null && pw3Var.n(childAt2)) {
                                     if (pl.Q1()) {
                                         measuredHeight3 = getMeasuredHeight() + R2;
                                         measuredHeight4 = childAt2.getMeasuredHeight();
@@ -250,8 +250,8 @@ public final class hz0 extends psa {
                                 i12 = layoutParams2.bottomMargin;
                             }
                             i13 = i11 - i12;
-                            ow3Var = ij1Var.d;
-                            if (ow3Var != null) {
+                            pw3Var = hj1Var.d;
+                            if (pw3Var != null) {
                                 if (pl.Q1()) {
                                 }
                                 i13 = measuredHeight3 - measuredHeight4;
@@ -265,8 +265,8 @@ public final class hz0 extends psa {
                         if (i42 == 16) {
                         }
                         i13 = i11 - i12;
-                        ow3Var = ij1Var.d;
-                        if (ow3Var != null) {
+                        pw3Var = hj1Var.d;
+                        if (pw3Var != null) {
                         }
                         childAt2.layout(i10, i13, measuredWidth2 + i10, measuredHeight12 + i13);
                     }
@@ -275,10 +275,10 @@ public final class hz0 extends psa {
                 S();
                 break;
             case 2:
-                va2 va2Var = (va2) obj;
+                ua2 ua2Var = (ua2) obj;
                 int childCount3 = getChildCount();
                 int R3 = R();
-                int emojiPadding2 = (R3 > pl.M(20.0f) || pl.E || pl.Q1()) ? 0 : va2Var.w.getEmojiPadding();
+                int emojiPadding2 = (R3 > pl.M(20.0f) || pl.E || pl.Q1()) ? 0 : ua2Var.w.getEmojiPadding();
                 setBottomClip(emojiPadding2);
                 while (i36 < childCount3) {
                     View childAt3 = getChildAt(i36);
@@ -290,7 +290,7 @@ public final class hz0 extends psa {
                         if (i44 == -1) {
                             i44 = 51;
                         }
-                        int i45 = i44 & es7.w1;
+                        int i45 = i44 & rt7.w1;
                         int i46 = i44 & 7;
                         if (i46 == 1) {
                             i14 = (((i3 - i) - measuredWidth3) / 2) + layoutParams3.leftMargin;
@@ -303,11 +303,11 @@ public final class hz0 extends psa {
                                 } else if (i45 != 80) {
                                     i19 = layoutParams3.topMargin;
                                 } else {
-                                    i17 = en4.f(i4, emojiPadding2, i2, measuredHeight13);
+                                    i17 = tg4.f(i4, emojiPadding2, i2, measuredHeight13);
                                     i18 = layoutParams3.bottomMargin;
                                 }
-                                ow3Var2 = va2Var.w;
-                                if (ow3Var2 != null && ow3Var2.n(childAt3)) {
+                                pw3Var2 = ua2Var.w;
+                                if (pw3Var2 != null && pw3Var2.n(childAt3)) {
                                     if (pl.Q1()) {
                                         measuredHeight5 = getMeasuredHeight() + R3;
                                         measuredHeight6 = childAt3.getMeasuredHeight();
@@ -323,8 +323,8 @@ public final class hz0 extends psa {
                                 i18 = layoutParams3.bottomMargin;
                             }
                             i19 = i17 - i18;
-                            ow3Var2 = va2Var.w;
-                            if (ow3Var2 != null) {
+                            pw3Var2 = ua2Var.w;
+                            if (pw3Var2 != null) {
                                 if (pl.Q1()) {
                                 }
                                 i19 = measuredHeight5 - measuredHeight6;
@@ -338,8 +338,8 @@ public final class hz0 extends psa {
                         if (i45 == 16) {
                         }
                         i19 = i17 - i18;
-                        ow3Var2 = va2Var.w;
-                        if (ow3Var2 != null) {
+                        pw3Var2 = ua2Var.w;
+                        if (pw3Var2 != null) {
                         }
                         childAt3.layout(i16, i19, measuredWidth3 + i16, measuredHeight13 + i19);
                     }
@@ -348,10 +348,10 @@ public final class hz0 extends psa {
                 S();
                 break;
             case 3:
-                tg5 tg5Var = (tg5) obj;
+                ah5 ah5Var = (ah5) obj;
                 int childCount4 = getChildCount();
                 int R4 = R();
-                int emojiPadding3 = (R4 > pl.M(20.0f) || pl.E || pl.Q1()) ? 0 : tg5Var.c.getEmojiPadding();
+                int emojiPadding3 = (R4 > pl.M(20.0f) || pl.E || pl.Q1()) ? 0 : ah5Var.c.getEmojiPadding();
                 setBottomClip(emojiPadding3);
                 while (i36 < childCount4) {
                     View childAt4 = getChildAt(i36);
@@ -363,7 +363,7 @@ public final class hz0 extends psa {
                         if (i47 == -1) {
                             i47 = 51;
                         }
-                        int i48 = i47 & es7.w1;
+                        int i48 = i47 & rt7.w1;
                         int i49 = i47 & 7;
                         if (i49 == i37) {
                             i20 = (((i3 - i) - measuredWidth4) / 2) + layoutParams4.leftMargin;
@@ -376,11 +376,11 @@ public final class hz0 extends psa {
                                 } else if (i48 != 80) {
                                     i25 = layoutParams4.topMargin;
                                 } else {
-                                    i23 = en4.f(i4, emojiPadding3, i2, measuredHeight14);
+                                    i23 = tg4.f(i4, emojiPadding3, i2, measuredHeight14);
                                     i24 = layoutParams4.bottomMargin;
                                 }
-                                ow3Var3 = tg5Var.c;
-                                if (ow3Var3 != null && ow3Var3.n(childAt4)) {
+                                pw3Var3 = ah5Var.c;
+                                if (pw3Var3 != null && pw3Var3.n(childAt4)) {
                                     if (pl.Q1()) {
                                         measuredHeight7 = getMeasuredHeight() + R4;
                                         measuredHeight8 = childAt4.getMeasuredHeight();
@@ -396,8 +396,8 @@ public final class hz0 extends psa {
                                 i24 = layoutParams4.bottomMargin;
                             }
                             i25 = i23 - i24;
-                            ow3Var3 = tg5Var.c;
-                            if (ow3Var3 != null) {
+                            pw3Var3 = ah5Var.c;
+                            if (pw3Var3 != null) {
                                 if (pl.Q1()) {
                                 }
                                 i25 = measuredHeight7 - measuredHeight8;
@@ -411,8 +411,8 @@ public final class hz0 extends psa {
                         if (i48 == 16) {
                         }
                         i25 = i23 - i24;
-                        ow3Var3 = tg5Var.c;
-                        if (ow3Var3 != null) {
+                        pw3Var3 = ah5Var.c;
+                        if (pw3Var3 != null) {
                         }
                         childAt4.layout(i22, i25, measuredWidth4 + i22, measuredHeight14 + i25);
                     }
@@ -422,10 +422,10 @@ public final class hz0 extends psa {
                 S();
                 break;
             default:
-                cn8 cn8Var = (cn8) obj;
+                jo8 jo8Var = (jo8) obj;
                 int childCount5 = getChildCount();
                 int R5 = R();
-                int i50 = (R5 > pl.M(20.0f) || pl.E || pl.Q1()) ? 0 : cn8Var.W;
+                int i50 = (R5 > pl.M(20.0f) || pl.E || pl.Q1()) ? 0 : jo8Var.W;
                 setBottomClip(i50);
                 while (i36 < childCount5) {
                     View childAt5 = getChildAt(i36);
@@ -437,7 +437,7 @@ public final class hz0 extends psa {
                         if (i51 == i34) {
                             i51 = 51;
                         }
-                        int i52 = i51 & es7.w1;
+                        int i52 = i51 & rt7.w1;
                         int i53 = i51 & 7;
                         if (i53 == 1) {
                             i26 = (((i3 - i) - measuredWidth5) / 2) + layoutParams5.leftMargin;
@@ -450,10 +450,10 @@ public final class hz0 extends psa {
                                 } else if (i52 != 80) {
                                     i31 = layoutParams5.topMargin;
                                 } else {
-                                    i29 = en4.f(i4, i50, i2, measuredHeight15);
+                                    i29 = tg4.f(i4, i50, i2, measuredHeight15);
                                     i30 = layoutParams5.bottomMargin;
                                 }
-                                s44Var = cn8Var.S;
+                                s44Var = jo8Var.S;
                                 if (s44Var != null && s44Var == childAt5) {
                                     if (pl.Q1()) {
                                         measuredHeight9 = getMeasuredHeight() + R5;
@@ -470,7 +470,7 @@ public final class hz0 extends psa {
                                 i30 = layoutParams5.bottomMargin;
                             }
                             i31 = i29 - i30;
-                            s44Var = cn8Var.S;
+                            s44Var = jo8Var.S;
                             if (s44Var != null) {
                                 if (pl.Q1()) {
                                 }
@@ -485,7 +485,7 @@ public final class hz0 extends psa {
                         if (i52 == 16) {
                         }
                         i31 = i29 - i30;
-                        s44Var = cn8Var.S;
+                        s44Var = jo8Var.S;
                         if (s44Var != null) {
                         }
                         childAt5.layout(i28, i31, i28 + measuredWidth5, measuredHeight15 + i31);
@@ -502,11 +502,11 @@ public final class hz0 extends psa {
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        ov3 ov3Var;
+        pv3 pv3Var;
         a aVar;
         a aVar2;
-        bra braVar;
-        bra braVar2;
+        nsa nsaVar;
+        nsa nsaVar2;
         a aVar3;
         a aVar4;
         a aVar5;
@@ -527,15 +527,15 @@ public final class hz0 extends psa {
                     int size = View.MeasureSpec.getSize(i);
                     int size2 = View.MeasureSpec.getSize(makeMeasureSpec);
                     setMeasuredDimension(size, size2);
-                    ov3 ov3Var2 = mz0Var.G1;
-                    if (ov3Var2 != null && !ov3Var2.N && pl.M(20.0f) >= 0) {
-                        ov3 ov3Var3 = mz0Var.G1;
-                        if (!ov3Var3.e && !ov3Var3.O) {
-                            ov3Var3.k();
+                    pv3 pv3Var2 = mz0Var.G1;
+                    if (pv3Var2 != null && !pv3Var2.N && pl.M(20.0f) >= 0) {
+                        pv3 pv3Var3 = mz0Var.G1;
+                        if (!pv3Var3.e && !pv3Var3.O) {
+                            pv3Var3.k();
                         }
                     }
                     if (pl.M(20.0f) >= 0) {
-                        int emojiPadding = (mz0Var.d || (ov3Var = mz0Var.G1) == null) ? 0 : ov3Var.getEmojiPadding();
+                        int emojiPadding = (mz0Var.d || (pv3Var = mz0Var.G1) == null) ? 0 : pv3Var.getEmojiPadding();
                         if (!pl.E) {
                             size2 -= emojiPadding;
                             makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30);
@@ -547,8 +547,8 @@ public final class hz0 extends psa {
                     while (i3 < childCount) {
                         View childAt = getChildAt(i3);
                         if (childAt != null && childAt.getVisibility() != 8) {
-                            ov3 ov3Var4 = mz0Var.G1;
-                            if (ov3Var4 == null || !ov3Var4.n(childAt)) {
+                            pv3 pv3Var4 = mz0Var.G1;
+                            if (pv3Var4 == null || !pv3Var4.n(childAt)) {
                                 measureChildWithMargins(childAt, i, 0, i4, 0);
                             } else if (!pl.E && !pl.Q1()) {
                                 childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, TLObject.FLAG_30));
@@ -568,22 +568,22 @@ public final class hz0 extends psa {
                 int size4 = View.MeasureSpec.getSize(i2);
                 setMeasuredDimension(size3, size4);
                 int paddingTop = size4 - getPaddingTop();
-                ij1 ij1Var = (ij1) obj;
-                aVar = ((e) ij1Var).actionBar;
+                hj1 hj1Var = (hj1) obj;
+                aVar = ((e) hj1Var).actionBar;
                 measureChildWithMargins(aVar, i, 0, i2, 0);
                 if (R() > pl.M(20.0f)) {
                     this.r0 = true;
-                    ij1Var.d.k();
+                    hj1Var.d.k();
                     this.r0 = false;
                 }
                 int childCount2 = getChildCount();
                 while (i3 < childCount2) {
                     View childAt2 = getChildAt(i3);
                     if (childAt2 != null && childAt2.getVisibility() != 8) {
-                        aVar2 = ((e) ij1Var).actionBar;
+                        aVar2 = ((e) hj1Var).actionBar;
                         if (childAt2 != aVar2) {
-                            ow3 ow3Var = ij1Var.d;
-                            if (ow3Var == null || !ow3Var.n(childAt2)) {
+                            pw3 pw3Var = hj1Var.d;
+                            if (pw3Var == null || !pw3Var.n(childAt2)) {
                                 measureChildWithMargins(childAt2, i, 0, i2, 0);
                             } else if (!pl.E && !pl.Q1()) {
                                 childAt2.measure(View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt2.getLayoutParams().height, TLObject.FLAG_30));
@@ -602,22 +602,22 @@ public final class hz0 extends psa {
                 int size6 = View.MeasureSpec.getSize(i2);
                 setMeasuredDimension(size5, size6);
                 int paddingTop2 = size6 - getPaddingTop();
-                va2 va2Var = (va2) obj;
-                braVar = ((e) va2Var).simpleActionBar;
-                measureChildWithMargins(braVar, i, 0, i2, 0);
+                ua2 ua2Var = (ua2) obj;
+                nsaVar = ((e) ua2Var).simpleActionBar;
+                measureChildWithMargins(nsaVar, i, 0, i2, 0);
                 if (R() > pl.M(20.0f)) {
                     this.r0 = true;
-                    va2Var.w.k();
+                    ua2Var.w.k();
                     this.r0 = false;
                 }
                 int childCount3 = getChildCount();
                 while (i3 < childCount3) {
                     View childAt3 = getChildAt(i3);
                     if (childAt3 != null && childAt3.getVisibility() != 8) {
-                        braVar2 = ((e) va2Var).simpleActionBar;
-                        if (childAt3 != braVar2) {
-                            ow3 ow3Var2 = va2Var.w;
-                            if (ow3Var2 == null || !ow3Var2.n(childAt3)) {
+                        nsaVar2 = ((e) ua2Var).simpleActionBar;
+                        if (childAt3 != nsaVar2) {
+                            pw3 pw3Var2 = ua2Var.w;
+                            if (pw3Var2 == null || !pw3Var2.n(childAt3)) {
                                 measureChildWithMargins(childAt3, i, 0, i2, 0);
                             } else if (!pl.E && !pl.Q1()) {
                                 childAt3.measure(View.MeasureSpec.makeMeasureSpec(size5, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt3.getLayoutParams().height, TLObject.FLAG_30));
@@ -636,14 +636,14 @@ public final class hz0 extends psa {
                 int size8 = View.MeasureSpec.getSize(i2);
                 setMeasuredDimension(size7, size8);
                 int paddingTop3 = size8 - getPaddingTop();
-                tg5 tg5Var = (tg5) obj;
-                aVar3 = ((e) tg5Var).actionBar;
+                ah5 ah5Var = (ah5) obj;
+                aVar3 = ((e) ah5Var).actionBar;
                 measureChildWithMargins(aVar3, i, 0, i2, 0);
                 if (R() > pl.M(20.0f)) {
-                    ow3 ow3Var3 = tg5Var.c;
-                    if (!ow3Var3.e) {
+                    pw3 pw3Var3 = ah5Var.c;
+                    if (!pw3Var3.e) {
                         this.r0 = true;
-                        ow3Var3.k();
+                        pw3Var3.k();
                         this.r0 = false;
                     }
                 }
@@ -651,10 +651,10 @@ public final class hz0 extends psa {
                 while (i3 < childCount4) {
                     View childAt4 = getChildAt(i3);
                     if (childAt4 != null && childAt4.getVisibility() != 8) {
-                        aVar4 = ((e) tg5Var).actionBar;
+                        aVar4 = ((e) ah5Var).actionBar;
                         if (childAt4 != aVar4) {
-                            ow3 ow3Var4 = tg5Var.c;
-                            if (ow3Var4 == null || !ow3Var4.n(childAt4)) {
+                            pw3 pw3Var4 = ah5Var.c;
+                            if (pw3Var4 == null || !pw3Var4.n(childAt4)) {
                                 measureChildWithMargins(childAt4, i, 0, i2, 0);
                             } else if (!pl.E && !pl.Q1()) {
                                 childAt4.measure(View.MeasureSpec.makeMeasureSpec(size7, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt4.getLayoutParams().height, TLObject.FLAG_30));
@@ -673,18 +673,18 @@ public final class hz0 extends psa {
                 int size10 = View.MeasureSpec.getSize(i2);
                 setMeasuredDimension(size9, size10);
                 int paddingTop4 = size10 - getPaddingTop();
-                cn8 cn8Var = (cn8) obj;
-                aVar5 = ((e) cn8Var).actionBar;
+                jo8 jo8Var = (jo8) obj;
+                aVar5 = ((e) jo8Var).actionBar;
                 int i6 = i;
                 measureChildWithMargins(aVar5, i6, 0, i2, 0);
                 int R = R();
-                if (R > pl.M(20.0f) && !cn8Var.Q && !cn8Var.C0) {
+                if (R > pl.M(20.0f) && !jo8Var.Q && !jo8Var.C0) {
                     this.r0 = true;
-                    cn8Var.n0();
+                    jo8Var.n0();
                     this.r0 = false;
                 }
-                int i7 = (R > pl.M(20.0f) || pl.E || pl.Q1()) ? 0 : cn8Var.W;
-                if (R > pl.M(20.0f) && cn8Var.C0) {
+                int i7 = (R > pl.M(20.0f) || pl.E || pl.Q1()) ? 0 : jo8Var.W;
+                if (R > pl.M(20.0f) && jo8Var.C0) {
                     i7 = pl.M(120.0f);
                 }
                 int i8 = i7;
@@ -692,11 +692,11 @@ public final class hz0 extends psa {
                 while (i3 < childCount5) {
                     View childAt5 = getChildAt(i3);
                     if (childAt5 != null && childAt5.getVisibility() != 8) {
-                        aVar6 = ((e) cn8Var).actionBar;
+                        aVar6 = ((e) jo8Var).actionBar;
                         if (childAt5 != aVar6) {
-                            s44 s44Var = cn8Var.S;
+                            s44 s44Var = jo8Var.S;
                             if (s44Var == null || s44Var != childAt5) {
-                                if (cn8Var.c == childAt5) {
+                                if (jo8Var.c == childAt5) {
                                     childAt5.measure(i6, View.MeasureSpec.makeMeasureSpec(paddingTop4 - i8, TLObject.FLAG_30));
                                 } else {
                                     measureChildWithMargins(childAt5, i6, 0, i2, 0);

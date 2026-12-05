@@ -1,95 +1,102 @@
 // default package
 
-import java.io.IOException;
-
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class nme extends eud {
-    private static volatile i4e zzbg;
-    private static final nme zzbir;
-    private vvd zzbiq = h5e.c;
+public final class nme implements xne {
+    public final q4e a;
+    public final xid b;
 
-    static {
-        nme nmeVar = new nme();
-        zzbir = nmeVar;
-        eud.c(nme.class, nmeVar);
+    public nme(xid xidVar, q4e q4eVar) {
+        hpd hpdVar = zae.a;
+        this.b = xidVar;
+        this.a = q4eVar;
     }
 
-    public static nme f() {
-        return zzbir;
-    }
-
-    public static nme g(byte[] bArr) {
-        eud eudVar = (eud) zzbir.a(4);
-        try {
-            b5e b5eVar = b5e.c;
-            b5eVar.getClass();
-            b5eVar.a(eudVar.getClass()).c(eudVar, bArr, 0, bArr.length, new dmd());
-            b5eVar.a(eudVar.getClass()).b(eudVar);
-            if (eudVar.zzex != 0) {
-                throw new RuntimeException();
-            }
-            boolean z = true;
-            byte byteValue = ((Byte) eudVar.a(1)).byteValue();
-            if (byteValue != 1) {
-                if (byteValue == 0) {
-                    z = false;
-                } else {
-                    z = b5eVar.a(eudVar.getClass()).g(eudVar);
-                    eudVar.a(2);
-                }
-            }
-            if (z) {
-                return (nme) eudVar;
-            }
-            throw new ewd(new qr2().getMessage());
-        } catch (IOException e) {
-            if (e.getCause() instanceof ewd) {
-                throw ((ewd) e.getCause());
-            }
-            throw new ewd(e.getMessage());
-        } catch (IndexOutOfBoundsException unused) {
-            throw ewd.a();
+    @Override // xne
+    public final void a(Object obj, byte[] bArr, int i, int i2, zp6 zp6Var) {
+        afe afeVar = (afe) obj;
+        if (afeVar.zzc == fre.f) {
+            afeVar.zzc = fre.b();
         }
+        obj.getClass();
+        throw new ClassCastException();
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [i4e, java.lang.Object] */
-    @Override // eud
-    public final Object a(int i) {
-        i4e i4eVar;
-        switch (xme.a[i - 1]) {
-            case 1:
-                return new nme();
-            case 2:
-                return new kme(zzbir);
-            case 3:
-                return new n5e(zzbir, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0002\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzbiq", mme.class});
-            case 4:
-                return zzbir;
-            case 5:
-                i4e i4eVar2 = zzbg;
-                if (i4eVar2 != null) {
-                    return i4eVar2;
-                }
-                synchronized (nme.class) {
-                    i4e i4eVar3 = zzbg;
-                    i4eVar = i4eVar3;
-                    if (i4eVar3 == null) {
-                        ?? dudVar = new dud();
-                        zzbg = dudVar;
-                        i4eVar = dudVar;
-                    }
-                }
-                return i4eVar;
-            case 6:
-                return (byte) 1;
-            default:
-                h7d.b();
-            case 7:
-                return null;
+    @Override // xne
+    public final boolean b(afe afeVar, afe afeVar2) {
+        return afeVar.zzc.equals(afeVar2.zzc);
+    }
+
+    @Override // xne
+    public final int c(afe afeVar) {
+        return afeVar.zzc.hashCode();
+    }
+
+    @Override // xne
+    public final boolean d(Object obj) {
+        obj.getClass();
+        throw new ClassCastException();
+    }
+
+    @Override // xne
+    public final int e(afe afeVar) {
+        fre freVar = afeVar.zzc;
+        int i = freVar.d;
+        if (i != -1) {
+            return i;
         }
+        int i2 = 0;
+        for (int i3 = 0; i3 < freVar.a; i3++) {
+            int i4 = freVar.b[i3] >>> 3;
+            x7e x7eVar = (x7e) freVar.c[i3];
+            int b = a9e.b(8) << 1;
+            int b2 = a9e.b(i4) + a9e.b(16);
+            int b3 = a9e.b(24);
+            int j = x7eVar.j();
+            i2 += b + b2 + wub.g(j, j, b3);
+        }
+        freVar.d = i2;
+        return i2;
     }
 
-    public final vvd e() {
-        return this.zzbiq;
+    @Override // xne
+    public final void f(Object obj, wyd wydVar) {
+        obj.getClass();
+        throw new ClassCastException();
+    }
+
+    @Override // xne
+    public final afe zze() {
+        q4e q4eVar = this.a;
+        if (q4eVar instanceof afe) {
+            return (afe) ((afe) q4eVar).d(4);
+        }
+        cde cdeVar = (cde) ((afe) q4eVar).d(5);
+        boolean m = cdeVar.b.m();
+        afe afeVar = cdeVar.b;
+        if (!m) {
+            return afeVar;
+        }
+        afeVar.getClass();
+        fne.c.a(afeVar.getClass()).zzf(afeVar);
+        afeVar.j();
+        return cdeVar.b;
+    }
+
+    @Override // xne
+    public final void zzf(Object obj) {
+        this.b.getClass();
+        fre freVar = ((afe) obj).zzc;
+        if (freVar.e) {
+            freVar.e = false;
+        }
+        hpd hpdVar = zae.a;
+        obj.getClass();
+        throw new ClassCastException();
+    }
+
+    @Override // xne
+    public final void zzg(Object obj, Object obj2) {
+        loe.o(obj, obj2);
     }
 }

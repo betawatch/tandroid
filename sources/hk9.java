@@ -1,31 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.util.concurrent.atomic.AtomicReferenceArray;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class hk9 extends bec {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class hk9 {
+    private volatile AtomicReferenceArray<Object> array;
 
-    static {
-        bec.h(new hk9());
+    public hk9(int i) {
+        this.array = new AtomicReferenceArray<>(i);
     }
 
-    @Override // bec
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        ((ik9) view).i((kl0) cecVar.H, (rn9) cecVar.I);
+    public final int a() {
+        return this.array.length();
     }
 
-    @Override // bec
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        ik9 ik9Var = new ik9(i, stbVar, context);
-        ik9Var.setBackground(new em9(wtb.v0(wtb.d6, stbVar)));
-        return ik9Var;
+    public final Object b(int i) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        if (i < atomicReferenceArray.length()) {
+            return atomicReferenceArray.get(i);
+        }
+        return null;
     }
 
-    @Override // bec
-    public final boolean f() {
-        return false;
+    public final void c(int i, oz2 oz2Var) {
+        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
+        int length = atomicReferenceArray.length();
+        if (i < length) {
+            atomicReferenceArray.set(i, oz2Var);
+            return;
+        }
+        int i2 = i + 1;
+        int i3 = length << 1;
+        if (i2 < i3) {
+            i2 = i3;
+        }
+        AtomicReferenceArray<Object> atomicReferenceArray2 = new AtomicReferenceArray<>(i2);
+        for (int i4 = 0; i4 < length; i4++) {
+            atomicReferenceArray2.set(i4, atomicReferenceArray.get(i4));
+        }
+        atomicReferenceArray2.set(i, oz2Var);
+        this.array = atomicReferenceArray2;
     }
 }

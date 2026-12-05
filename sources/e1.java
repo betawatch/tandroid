@@ -2,9 +2,9 @@
 
 import android.os.Looper;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class e1 implements cr4 {
+public final class e1 implements kr4 {
     public final Thread c;
     public final sc d;
     public volatile boolean e;
@@ -26,7 +26,7 @@ public final class e1 implements cr4 {
         thread.start();
     }
 
-    @Override // cr4
+    @Override // kr4
     public final void a() {
         synchronized (this.a) {
             this.f++;
@@ -36,7 +36,7 @@ public final class e1 implements cr4 {
         this.c.interrupt();
     }
 
-    @Override // cr4
+    @Override // kr4
     public final void b() {
         synchronized (this.a) {
             this.f++;

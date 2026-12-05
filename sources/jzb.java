@@ -1,6 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class jzb {
+public final class jzb extends nzb {
+    @Override // nzb
+    public final int b(Object obj) {
+        return -1;
+    }
+
+    @Override // nzb
+    public final kzb f(int i, kzb kzbVar, boolean z) {
+        throw new IndexOutOfBoundsException();
+    }
+
+    @Override // nzb
+    public final int h() {
+        return 0;
+    }
+
+    @Override // nzb
+    public final Object l(int i) {
+        throw new IndexOutOfBoundsException();
+    }
+
+    @Override // nzb
+    public final int o() {
+        return 0;
+    }
 }

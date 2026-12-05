@@ -1,45 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class pif {
-    public Object a;
-    public ppf b;
-    public mrf c;
-    public boolean d;
+public final class pif extends rrf {
+    private static final pif zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
 
-    public final void a(Object obj) {
-        this.d = true;
-        ppf ppfVar = this.b;
-        if (ppfVar != null) {
-            bof bofVar = ppfVar.b;
-            bofVar.getClass();
-            if (obj == null) {
-                obj = ggf.h;
-            }
-            if (ggf.f.d(bofVar, null, obj)) {
-                ggf.d(bofVar);
-                this.a = null;
-                this.b = null;
-                this.c = null;
-            }
-        }
+    static {
+        pif pifVar = new pif();
+        zzb = pifVar;
+        rrf.e(pif.class, pifVar);
     }
 
-    public final void finalize() {
-        mrf mrfVar;
-        ppf ppfVar = this.b;
-        if (ppfVar != null) {
-            bof bofVar = ppfVar.b;
-            if (!bofVar.isDone()) {
-                if (ggf.f.d(bofVar, null, new hhe(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: ".concat(String.valueOf(this.a)), (byte) 4)))) {
-                    ggf.d(bofVar);
-                }
-            }
+    @Override // rrf
+    public final Object h(int i, rrf rrfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (this.d || (mrfVar = this.c) == null) {
-            return;
+        if (i2 == 2) {
+            return new otf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", fff.r, "zzf", aje.h});
         }
-        mrfVar.i(null);
+        if (i2 == 3) {
+            return new pif();
+        }
+        if (i2 == 4) {
+            return new rle(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

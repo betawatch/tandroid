@@ -1,109 +1,117 @@
 // default package
 
+import android.R;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.util.StateSet;
 import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class tk2 {
-    public int a;
-    public float b;
-    public float c;
-    public Object d;
-    public Object e;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class tk2 extends vn {
+    public final Rect s;
+    public Drawable w;
+    public boolean x;
 
-    public tk2(sk2 sk2Var) {
-        this.d = sk2Var;
+    public tk2(Context context) {
+        super(context, false, false, false);
+        this.s = new Rect();
     }
 
-    public final boolean a(View view, MotionEvent motionEvent) {
-        sk2 sk2Var = (sk2) this.d;
-        float x = motionEvent.getX();
-        float y = motionEvent.getY();
-        int action = motionEvent.getAction();
-        if (action == 0) {
-            b(view, x, y);
-            if (sk2Var.V0(x, y)) {
-                this.a |= 1;
-                this.b = x;
-                this.c = y;
-                sk2Var.p0();
-                if (sk2Var.Y1() && view != null) {
-                    if (((yb2) this.e) != null) {
-                        w95.h();
-                        return false;
-                    }
-                    this.a |= 2;
-                    yb2 yb2Var = new yb2(this, view, (byte) 18);
-                    this.e = yb2Var;
-                    view.postDelayed(yb2Var, sk2Var.getLongPressDuration());
-                    return true;
-                }
-            }
-        }
-        if (action == 1) {
-            int i = this.a;
-            if ((i & 1) != 0) {
-                if ((i & 4) != 0) {
-                    sk2Var.i(view, x, y);
-                    this.a &= -5;
-                } else {
-                    sk2Var.I(x, y);
-                    if ((this.a & 256) == 0 && view != null) {
-                        view.playSoundEffect(0);
-                    }
-                }
-                b(view, x, y);
-                return true;
-            }
-        } else if (action != 2) {
-            if (action == 3 && (this.a & 1) != 0) {
-                b(view, x, y);
-                return true;
-            }
-        } else if ((this.a & 1) != 0) {
-            sk2Var.m(x, y);
-            if ((this.a & 4) != 0) {
-                sk2Var.D1(view, x, y);
-                return true;
-            }
-            if (sk2Var.e0() && Math.max(Math.abs(this.b - x), Math.abs(this.c - y)) > ViewConfiguration.get(view.getContext()).getScaledTouchSlop() * 1.89f) {
-                b(view, x, y);
-                return true;
-            }
-        }
-        return (this.a & 1) != 0;
+    public Rect getClickBounds() {
+        return this.s;
     }
 
-    public final void b(View view, float f, float f2) {
-        sk2 sk2Var = (sk2) this.d;
-        int i = this.a;
-        if ((i & 2) != 0) {
-            this.a = i & (-3);
-            yb2 yb2Var = (yb2) this.e;
-            if (yb2Var == null) {
-                w95.h();
-                return;
-            } else {
-                view.removeCallbacks(yb2Var);
-                this.e = null;
+    @Override // vn, android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.w != null) {
+            Rect bounds = getDrawable().getBounds();
+            Rect rect = this.s;
+            rect.set(bounds);
+            int ceil = (int) Math.ceil(getDrawable().c());
+            if (getDrawable().b == 3) {
+                rect.right = rect.left + ceil;
+            } else if (getDrawable().b == 5) {
+                rect.left = rect.right - ceil;
+            } else if (getDrawable().b == 17) {
+                int i = (rect.left + rect.right) / 2;
+                int i2 = ceil / 2;
+                rect.left = i - i2;
+                rect.right = i + i2;
+            }
+            rect.left -= getPaddingLeft();
+            rect.top -= getPaddingTop();
+            rect.right = getPaddingRight() + rect.right;
+            rect.bottom = getPaddingBottom() + rect.bottom;
+            this.w.setBounds(rect);
+            this.w.draw(canvas);
+        }
+        super.onDraw(canvas);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean contains = getClickBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY());
+        if (motionEvent.getAction() == 0 && contains) {
+            this.x = true;
+            Drawable drawable = this.w;
+            if (drawable != null) {
+                drawable.setHotspot(motionEvent.getX(), motionEvent.getY());
+                this.w.setState(new int[]{R.attr.state_pressed, R.attr.state_enabled});
+            }
+            invalidate();
+            return contains;
+        }
+        if (motionEvent.getAction() == 1) {
+            if (this.x && contains) {
+                callOnClick();
+            }
+            this.x = false;
+            Drawable drawable2 = this.w;
+            if (drawable2 != null) {
+                drawable2.setState(StateSet.NOTHING);
+                return contains;
+            }
+        } else if (motionEvent.getAction() == 3) {
+            this.x = false;
+            Drawable drawable3 = this.w;
+            if (drawable3 != null) {
+                drawable3.setState(StateSet.NOTHING);
             }
         }
-        int i2 = this.a;
-        if ((i2 & 8) != 0) {
-            this.a = i2 & (-9);
-            sk2Var.s(view, f, f2);
+        return contains;
+    }
+
+    @Override // android.view.View
+    public void setBackground(Drawable drawable) {
+        Drawable drawable2 = this.w;
+        if (drawable2 != null) {
+            drawable2.setCallback(null);
         }
-        int i3 = this.a;
-        if ((i3 & 4) != 0) {
-            sk2Var.i(view, f, f2);
-            i3 = this.a & (-5);
-            this.a = i3;
+        this.w = drawable;
+        if (drawable != null) {
+            drawable.setCallback(this);
         }
-        if ((i3 & 1) != 0) {
-            sk2Var.x0();
-            this.a &= -2;
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public void setBackgroundDrawable(Drawable drawable) {
+        Drawable drawable2 = this.w;
+        if (drawable2 != null) {
+            drawable2.setCallback(null);
         }
+        this.w = drawable;
+        if (drawable != null) {
+            drawable.setCallback(this);
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.w || super.verifyDrawable(drawable);
     }
 }

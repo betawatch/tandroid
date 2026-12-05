@@ -1,33 +1,67 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class lhf extends c4 {
-    public static final Parcelable.Creator<lhf> CREATOR = new kbf((byte) 10);
-    public final String a;
-    public final float b;
-    public final String c;
-    public final int d;
-
-    public lhf(float f, int i, String str, String str2) {
-        this.a = str;
-        this.b = f;
-        this.c = str2;
-        this.d = i;
+public abstract class lhf {
+    public lof a(rof rofVar) {
+        lof lofVar;
+        lof lofVar2 = lof.d;
+        synchronized (rofVar) {
+            lofVar = rofVar.b;
+            if (lofVar != lofVar2) {
+                rofVar.b = lofVar2;
+            }
+        }
+        return lofVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.l(parcel, 1, this.a);
-        v4f.q(parcel, 2, 4);
-        parcel.writeFloat(this.b);
-        v4f.l(parcel, 3, this.c);
-        v4f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        v4f.s(parcel, r);
+    public pof b(rof rofVar) {
+        pof pofVar;
+        pof pofVar2 = pof.c;
+        synchronized (rofVar) {
+            pofVar = rofVar.c;
+            if (pofVar != pofVar2) {
+                rofVar.c = pofVar2;
+            }
+        }
+        return pofVar;
+    }
+
+    public void c(pof pofVar, pof pofVar2) {
+        pofVar.b = pofVar2;
+    }
+
+    public void d(pof pofVar, Thread thread) {
+        pofVar.a = thread;
+    }
+
+    public boolean e(rof rofVar, lof lofVar, lof lofVar2) {
+        synchronized (rofVar) {
+            if (rofVar.b != lofVar) {
+                return false;
+            }
+            rofVar.b = lofVar2;
+            return true;
+        }
+    }
+
+    public boolean f(rof rofVar, Object obj, Object obj2) {
+        synchronized (rofVar) {
+            if (rofVar.a != obj) {
+                return false;
+            }
+            rofVar.a = obj2;
+            return true;
+        }
+    }
+
+    public boolean g(rof rofVar, pof pofVar, pof pofVar2) {
+        synchronized (rofVar) {
+            if (rofVar.c != pofVar) {
+                return false;
+            }
+            rofVar.c = pofVar2;
+            return true;
+        }
     }
 }

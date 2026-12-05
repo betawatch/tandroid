@@ -1,17 +1,61 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class zr4 {
-    public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public Object f;
-    public Object g;
-    public Object h;
-    public View i;
+public abstract class zr4 extends nzb {
+    public final nzb e;
+
+    public zr4(nzb nzbVar) {
+        this.e = nzbVar;
+    }
+
+    @Override // nzb
+    public final int a(boolean z) {
+        return this.e.a(z);
+    }
+
+    @Override // nzb
+    public int b(Object obj) {
+        return this.e.b(obj);
+    }
+
+    @Override // nzb
+    public final int c(boolean z) {
+        return this.e.c(z);
+    }
+
+    @Override // nzb
+    public int e(int i, int i2, boolean z) {
+        return this.e.e(i, i2, z);
+    }
+
+    @Override // nzb
+    public kzb f(int i, kzb kzbVar, boolean z) {
+        return this.e.f(i, kzbVar, z);
+    }
+
+    @Override // nzb
+    public final int h() {
+        return this.e.h();
+    }
+
+    @Override // nzb
+    public int k(int i, int i2, boolean z) {
+        return this.e.k(i, i2, z);
+    }
+
+    @Override // nzb
+    public Object l(int i) {
+        return this.e.l(i);
+    }
+
+    @Override // nzb
+    public mzb m(int i, mzb mzbVar, long j) {
+        return this.e.m(i, mzbVar, j);
+    }
+
+    @Override // nzb
+    public final int o() {
+        return this.e.o();
+    }
 }

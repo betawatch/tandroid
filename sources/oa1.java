@@ -5,7 +5,7 @@ import android.view.ViewGroup;
 import org.webrtc.VideoFrame;
 import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class oa1 implements VideoSink {
     public final /* synthetic */ byte a;
@@ -32,12 +32,12 @@ public final class oa1 implements VideoSink {
                 }
                 break;
             default:
-                ((xe5) this.b).s = SystemClock.elapsedRealtime();
-                ((xe5) this.b).w = videoFrame.getRotatedWidth();
-                ((xe5) this.b).x = videoFrame.getRotatedHeight();
-                ksc kscVar = ((xe5) this.b).c;
-                if (kscVar != null) {
-                    kscVar.d.onFrame(videoFrame);
+                ((ef5) this.b).s = SystemClock.elapsedRealtime();
+                ((ef5) this.b).w = videoFrame.getRotatedWidth();
+                ((ef5) this.b).x = videoFrame.getRotatedHeight();
+                ztc ztcVar = ((ef5) this.b).c;
+                if (ztcVar != null) {
+                    ztcVar.d.onFrame(videoFrame);
                     break;
                 }
                 break;

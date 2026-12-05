@@ -1,31 +1,59 @@
 // default package
 
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class a8a implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e8a b;
+public final class a8a extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ z7a b;
+    public final /* synthetic */ boolean[] c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ z7a e;
+    public final /* synthetic */ c8a f;
 
-    public /* synthetic */ a8a(e8a e8aVar, byte b) {
-        this.a = b;
-        this.b = e8aVar;
+    public a8a(c8a c8aVar, boolean z, z7a z7aVar, boolean[] zArr, boolean z2, z7a z7aVar2) {
+        this.f = c8aVar;
+        this.a = z;
+        this.b = z7aVar;
+        this.c = zArr;
+        this.d = z2;
+        this.e = z7aVar2;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        e8a e8aVar = this.b;
-        switch (b) {
-            case 0:
-                e8aVar.V1.clear();
-                e8aVar.P1.d.b(true);
-                e8aVar.d1(true, false);
-                break;
-            default:
-                e8aVar.Y0(false);
-                break;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        z7a z7aVar;
+        c8a c8aVar = this.f;
+        k66 k66Var = c8aVar.s;
+        boolean z = this.a;
+        float f = z ? 1.0f : 0.0f;
+        c8aVar.J = f;
+        pl.Y1(c8aVar.c, c8aVar.d, f, c8aVar.e);
+        k66Var.invalidate();
+        if (!z) {
+            c8aVar.w.setAlpha(c8aVar.J);
+        }
+        if (c8aVar.J < 0.5f && !z && (z7aVar = this.b) != null) {
+            boolean[] zArr = this.c;
+            if (!zArr[0]) {
+                zArr[0] = true;
+                z7aVar.run();
+            }
+        }
+        if (!z) {
+            if (this.d) {
+                c8aVar.a.b = false;
+                c8aVar.Q.i0.invalidate();
+            }
+            rt7.e().k(rt7.m1, 4);
+        }
+        c8aVar.L = null;
+        k66Var.invalidate();
+        z7a z7aVar2 = this.e;
+        if (z7aVar2 != null) {
+            z7aVar2.run();
         }
     }
 }

@@ -1,139 +1,168 @@
 // default package
 
-import android.content.ContentResolver;
-import android.content.Context;
-import android.net.Uri;
-import android.os.Binder;
-import android.os.Build;
-import android.os.Process;
-import android.util.Log;
-import j$.util.concurrent.ConcurrentHashMap;
+import android.location.Location;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import java.util.HashMap;
 
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class qhd {
-    public static final Object f = new Object();
-    public static Context g;
-    public static volatile Boolean h;
-    public final ys9 a;
-    public final String b;
-    public final String c;
-    public final Object d;
-    public volatile zgd e = null;
+public final class qhd extends acd {
+    public final /* synthetic */ byte b = 2;
+    public final Object c;
 
-    public qhd(ys9 ys9Var, String str, Object obj) {
-        if (((Uri) ys9Var.b) == null) {
-            pf6.i("Must pass a valid SharedPreferences file name or ContentProvider URI");
-            throw null;
-        }
-        this.a = ys9Var;
-        String valueOf = String.valueOf((String) ys9Var.c);
-        this.c = str.length() != 0 ? valueOf.concat(str) : new String(valueOf);
-        String valueOf2 = String.valueOf((String) ys9Var.d);
-        this.b = str.length() != 0 ? valueOf2.concat(str) : new String(valueOf2);
-        this.d = obj;
+    public qhd(yi4 yi4Var) {
+        super("com.google.android.gms.maps.internal.ICancelableCallback", (byte) 9);
+        this.c = yi4Var;
     }
 
-    public static void b(Context context) {
-        Context applicationContext;
-        if (g == null) {
-            synchronized (f) {
-                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
-                    context = applicationContext;
-                }
-                if (g != context) {
-                    h = null;
-                }
-                g = context;
-            }
-        }
-    }
-
-    public static Object c(qjd qjdVar) {
-        try {
-            return qjdVar.zzp();
-        } catch (SecurityException unused) {
-            long clearCallingIdentity = Binder.clearCallingIdentity();
-            try {
-                return qjdVar.zzp();
-            } finally {
-                Binder.restoreCallingIdentity(clearCallingIdentity);
-            }
-        }
-    }
-
-    public static boolean e() {
-        if (h == null) {
-            Context context = g;
-            if (context == null) {
-                return false;
-            }
-            h = Boolean.valueOf(e2f.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), Binder.getCallingPid() == Process.myPid() ? context.getPackageName() : null) == 0);
-        }
-        return h.booleanValue();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0091 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0092  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object a() {
-        Object obj;
-        String b;
-        Object obj2 = null;
-        if (g == null) {
-            knb.g("Must call PhenotypeFlag.init() first");
-            return null;
-        }
-        if (e() ? ((Boolean) c(new jv2("gms:phenotype:phenotype_flag:debug_bypass_phenotype"))).booleanValue() : false) {
-            String str = this.b;
-            Log.w("PhenotypeFlag", str.length() != 0 ? "Bypass reading Phenotype values for flag: ".concat(str) : new String("Bypass reading Phenotype values for flag: "));
-        } else if (((Uri) this.a.b) != null) {
-            if (this.e == null) {
-                ContentResolver contentResolver = g.getContentResolver();
-                Uri uri = (Uri) this.a.b;
-                ConcurrentHashMap concurrentHashMap = zgd.h;
-                zgd zgdVar = (zgd) concurrentHashMap.get(uri);
-                if (zgdVar == null) {
-                    zgdVar = new zgd(contentResolver, uri);
-                    zgd zgdVar2 = (zgd) concurrentHashMap.putIfAbsent(uri, zgdVar);
-                    if (zgdVar2 == null) {
-                        zgdVar.a.registerContentObserver(zgdVar.b, false, zgdVar.c);
-                    } else {
-                        zgdVar = zgdVar2;
+    @Override // acd
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        byte b = this.b;
+        hid hidVar = null;
+        yie yieVar = null;
+        int i2 = 2;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                if (i == 1) {
+                    IBinder readStrongBinder = parcel.readStrongBinder();
+                    if (readStrongBinder != null) {
+                        IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IMarkerDelegate");
+                        hidVar = queryLocalInterface instanceof hid ? (hid) queryLocalInterface : new ouf(readStrongBinder, "com.google.android.gms.maps.model.internal.IMarkerDelegate", (byte) 6);
                     }
+                    rtd.a(parcel);
+                    np6 np6Var = new np6(hidVar);
+                    HashMap hashMap = ((q45) ((x35) obj).b).b;
+                    if (((p45) hashMap.get(np6Var)) == null) {
+                        hashMap.put(np6Var, new p45(np6Var));
+                    }
+                    parcel2.writeNoException();
+                    parcel2.writeInt(1);
+                    break;
                 }
-                this.e = zgdVar;
-            }
-            String str2 = (String) c(new jpb(this, this.e, false, (byte) 10));
-            if (str2 != null) {
-                obj = d(str2);
-                if (obj == null) {
-                    return obj;
+                break;
+            case 1:
+                yi4 yi4Var = (yi4) obj;
+                if (i == 1) {
+                    ((aj2) yi4Var.b).w();
+                } else if (i == 2) {
+                    ((aj2) yi4Var.b).w();
                 }
-                String str3 = this.c;
-                if (e()) {
-                    try {
-                        b = xsf.b(g.getContentResolver(), str3);
-                    } catch (SecurityException unused) {
-                        long clearCallingIdentity = Binder.clearCallingIdentity();
-                        try {
-                            b = xsf.b(g.getContentResolver(), str3);
-                        } finally {
-                            Binder.restoreCallingIdentity(clearCallingIdentity);
+                parcel2.writeNoException();
+                break;
+            case 2:
+                if (i == 1) {
+                    IBinder readStrongBinder2 = parcel.readStrongBinder();
+                    if (readStrongBinder2 != null) {
+                        IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("com.google.android.gms.maps.internal.IGoogleMapDelegate");
+                        yieVar = queryLocalInterface2 instanceof yie ? (yie) queryLocalInterface2 : new yie(readStrongBinder2, "com.google.android.gms.maps.internal.IGoogleMapDelegate", (byte) 6);
+                    }
+                    rtd.a(parcel);
+                    s45 s45Var = (s45) obj;
+                    cq4 cq4Var = new cq4(yieVar);
+                    rn2 rn2Var = s45Var.a;
+                    lv2 lv2Var = s45Var.b;
+                    q45 q45Var = new q45();
+                    q45Var.b = new HashMap();
+                    q45Var.c = new HashMap();
+                    q45Var.a = cq4Var;
+                    lv2Var.accept(q45Var);
+                    rn2Var.j((fu) rn2Var.b);
+                    parcel2.writeNoException();
+                    break;
+                }
+                break;
+            case 3:
+                if (i == 1) {
+                    dp5 T = ix7.T(parcel.readStrongBinder());
+                    rtd.a(parcel);
+                    ((w52) ((x35) obj).b).accept((Location) ix7.U(T));
+                    parcel2.writeNoException();
+                    break;
+                }
+                break;
+            case 4:
+                if (i == 1) {
+                    ((r52) ((x35) obj).b).run();
+                    parcel2.writeNoException();
+                    break;
+                }
+                break;
+            case 5:
+                if (i == 1) {
+                    int readInt = parcel.readInt();
+                    rtd.a(parcel);
+                    eo5 eo5Var = (eo5) ((x35) obj).b;
+                    if (readInt != 2) {
+                        i2 = 3;
+                        if (readInt != 3) {
+                            i2 = 1;
                         }
                     }
-                    if (b != null) {
-                        obj2 = d(b);
-                    }
+                    eo5Var.c(i2);
+                    parcel2.writeNoException();
+                    break;
                 }
-                return obj2 != null ? obj2 : this.d;
-            }
+                break;
+            case 6:
+                if (i == 1) {
+                    ((pg6) ((x35) obj).b).run();
+                    parcel2.writeNoException();
+                    break;
+                }
+                break;
+            default:
+                if (i == 1) {
+                    ((r52) ((x35) obj).b).run();
+                    parcel2.writeNoException();
+                    break;
+                }
+                break;
         }
-        obj = null;
-        if (obj == null) {
-        }
+        return true;
     }
 
-    public abstract Object d(String str);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qhd(x35 x35Var) {
+        super("com.google.android.gms.maps.internal.IOnMarkerClickListener", (byte) 9);
+        this.c = x35Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qhd(x35 x35Var, byte b) {
+        super("com.google.android.gms.maps.internal.IOnMyLocationChangeListener", (byte) 9);
+        this.c = x35Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qhd(x35 x35Var, byte b, boolean z) {
+        super("com.google.android.gms.maps.internal.IOnCameraIdleListener", (byte) 9);
+        this.c = x35Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qhd(x35 x35Var, char c) {
+        super("com.google.android.gms.maps.internal.IOnMapLoadedCallback", (byte) 9);
+        this.c = x35Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qhd(x35 x35Var, int i) {
+        super("com.google.android.gms.maps.internal.IOnCameraMoveStartedListener", (byte) 9);
+        this.c = x35Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qhd(x35 x35Var, short s) {
+        super("com.google.android.gms.maps.internal.IOnCameraMoveListener", (byte) 9);
+        this.c = x35Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qhd(s45 s45Var) {
+        super("com.google.android.gms.maps.internal.IOnMapReadyCallback", (byte) 9);
+        this.c = s45Var;
+    }
 }

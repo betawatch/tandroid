@@ -1,139 +1,50 @@
 // default package
 
-import android.view.View;
+import android.content.Intent;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class d82 implements t34 {
-    public final /* synthetic */ qic a;
+public final class d82 implements s42 {
+    public final /* synthetic */ fkc a;
     public final /* synthetic */ e51 b;
+    public final /* synthetic */ e c;
 
-    public d82(qic qicVar, e51 e51Var) {
-        this.a = qicVar;
+    public d82(e51 e51Var, fkc fkcVar, e eVar) {
+        this.a = fkcVar;
         this.b = e51Var;
+        this.c = eVar;
     }
 
-    @Override // t34
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // t34
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // t34
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // t34
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // t34
-    public final int f() {
-        return 0;
-    }
-
-    @Override // t34
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // t34
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // t34
-    public final boolean l() {
-        return false;
-    }
-
-    @Override // t34
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override // t34
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        this.a.a(new pm8(null, document));
+    @Override // s42
+    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        if (!arrayList.isEmpty()) {
+            this.a.a(new pn8((String) arrayList.get(0)));
+        }
         this.b.W(true);
     }
 
-    @Override // t34
-    public final void x(View view, TLRPC.Document document, String str, Object obj, q87 q87Var, boolean z, int i) {
-        this.a.a(new pm8(obj, document));
+    @Override // s42
+    public final void n(ArrayList arrayList, boolean z, int i, long j) {
+        if (!arrayList.isEmpty()) {
+            this.a.a(new qn8((jea) arrayList.get(0)));
+        }
         this.b.W(true);
     }
 
-    @Override // t34
-    public final boolean z() {
-        return false;
+    @Override // s42
+    public final void z() {
+        try {
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.setType("*/*");
+            this.c.getParentActivity().startActivityForResult(intent, 28);
+        } catch (Exception e) {
+            ef4.g(e, true);
+        }
     }
 
-    @Override // t34
-    public final void g(bcc bccVar) {
-    }
-
-    @Override // t34
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // t34
-    public final void j(int i) {
-    }
-
-    @Override // t34
-    public final void m(String str) {
-    }
-
-    @Override // t34
-    public final void n() {
-    }
-
-    @Override // t34
-    public final void p() {
-    }
-
-    @Override // t34
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // t34
-    public final void r(int i) {
-    }
-
-    @Override // t34
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override // t34
-    public final void t() {
-    }
-
-    @Override // t34
-    public final void v() {
-    }
-
-    @Override // t34
-    public final void y(long j) {
-    }
-
-    @Override // t34
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override // t34
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // t34
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    @Override // s42
+    public final void T() {
     }
 }

@@ -5,7 +5,7 @@ import android.content.pm.PackageInfo;
 import android.os.Build;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class qr {
     public final String a;
@@ -15,9 +15,9 @@ public final class qr {
     public final String e;
     public final String f;
     public final String g;
-    public final bj2 h;
+    public final aj2 h;
 
-    public qr(String str, String str2, ArrayList arrayList, String str3, String str4, String str5, String str6, bj2 bj2Var) {
+    public qr(String str, String str2, ArrayList arrayList, String str3, String str4, String str5, String str6, aj2 aj2Var) {
         this.a = str;
         this.b = str2;
         this.c = arrayList;
@@ -25,18 +25,18 @@ public final class qr {
         this.e = str4;
         this.f = str5;
         this.g = str6;
-        this.h = bj2Var;
+        this.h = aj2Var;
     }
 
-    public static qr a(Context context, up5 up5Var, String str, String str2, ArrayList arrayList, bj2 bj2Var) {
+    public static qr a(Context context, bq5 bq5Var, String str, String str2, ArrayList arrayList, aj2 aj2Var) {
         String packageName = context.getPackageName();
-        String d = up5Var.d();
+        String d = bq5Var.d();
         PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
         String l = Build.VERSION.SDK_INT >= 28 ? Long.toString(packageInfo.getLongVersionCode()) : Integer.toString(packageInfo.versionCode);
         String str3 = packageInfo.versionName;
         if (str3 == null) {
             str3 = "0.0";
         }
-        return new qr(str, str2, arrayList, d, packageName, l, str3, bj2Var);
+        return new qr(str, str2, arrayList, d, packageName, l, str3, aj2Var);
     }
 }

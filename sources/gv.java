@@ -12,11 +12,11 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class gv extends View implements yrb {
+public final class gv extends View implements ltb {
     public TL_iv.pageBlockEmbedPost E;
-    public final tm5 a;
+    public final an5 a;
     public final qx b;
     public final ImageReceiver c;
     public final pc0 d;
@@ -30,18 +30,18 @@ public final class gv extends View implements yrb {
     public int x;
     public int y;
 
-    public gv(Activity activity, tm5 tm5Var, qx qxVar) {
+    public gv(Activity activity, an5 an5Var, qx qxVar) {
         super(activity);
-        this.a = tm5Var;
+        this.a = an5Var;
         this.b = qxVar;
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.c = imageReceiver;
         imageReceiver.q0(pl.M(20.0f));
         imageReceiver.i0(pl.M(32.0f), pl.M(8.0f), pl.M(40.0f), pl.M(40.0f));
-        this.d = new pc0((stb) null);
+        this.d = new pc0((hvb) null);
     }
 
-    @Override // yrb
+    @Override // ltb
     public final void k(ArrayList arrayList) {
         ow owVar = this.f;
         if (owVar != null) {
@@ -110,7 +110,7 @@ public final class gv extends View implements yrb {
         TL_iv.pageBlockEmbedPost pageblockembedpost = this.E;
         if (pageblockembedpost != null) {
             boolean z = pageblockembedpost instanceof hx;
-            tm5 tm5Var = this.a;
+            an5 an5Var = this.a;
             if (z) {
                 canvas2 = canvas;
             } else {
@@ -120,7 +120,7 @@ public final class gv extends View implements yrb {
                 if (this.f != null) {
                     canvas.save();
                     canvas.translate(pl.M((this.r ? 54 : 0) + 32), pl.M(this.e != null ? 10.0f : 19.0f));
-                    o.s(tm5Var, canvas, this, 0);
+                    o.s(an5Var, canvas, this, 0);
                     this.f.d(canvas, this);
                     canvas.restore();
                     i = 1;
@@ -130,7 +130,7 @@ public final class gv extends View implements yrb {
                 if (this.e != null) {
                     canvas.save();
                     canvas.translate(pl.M((this.r ? 54 : 0) + 32), pl.M(29.0f));
-                    o.s(tm5Var, canvas, this, i);
+                    o.s(an5Var, canvas, this, i);
                     this.e.d(canvas, this);
                     canvas.restore();
                     i++;
@@ -142,7 +142,7 @@ public final class gv extends View implements yrb {
             if (this.h != null) {
                 canvas2.save();
                 canvas2.translate(this.s, this.w);
-                o.s(tm5Var, canvas2, this, r2);
+                o.s(an5Var, canvas2, this, r2);
                 this.h.d(canvas2, this);
                 canvas2.restore();
                 r2++;
@@ -150,7 +150,7 @@ public final class gv extends View implements yrb {
             if (this.n != null) {
                 canvas2.save();
                 canvas2.translate(this.s, this.w + this.x);
-                o.s(tm5Var, canvas2, this, r2);
+                o.s(an5Var, canvas2, this, r2);
                 this.n.d(canvas2, this);
                 canvas2.restore();
             }
@@ -161,7 +161,7 @@ public final class gv extends View implements yrb {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(qf6.M0(2131754862, null));
+        StringBuilder sb = new StringBuilder(ag6.M0(2131754862, null));
         if (this.f != null) {
             sb.append(", ");
             sb.append(this.f.d.getText());
@@ -220,7 +220,7 @@ public final class gv extends View implements yrb {
                     r14 = pl.M(4.0f) + height;
                 }
                 TL_iv.pageBlockEmbedPost pageblockembedpost3 = this.E;
-                ow n2 = o.n(this.a, this, null, pageblockembedpost3.caption.credit, M, 0, pageblockembedpost3, qxVar.H ? g6b.a() : Layout.Alignment.ALIGN_NORMAL, 0, this.b);
+                ow n2 = o.n(this.a, this, null, pageblockembedpost3.caption.credit, M, 0, pageblockembedpost3, qxVar.H ? u7b.a() : Layout.Alignment.ALIGN_NORMAL, 0, this.b);
                 this.n = n2;
                 if (n2 != null) {
                     r14 += this.n.d.getHeight() + pl.M(4.0f);
@@ -239,7 +239,7 @@ public final class gv extends View implements yrb {
                         pc0 pc0Var = this.d;
                         pc0Var.j(0L, str, null, null);
                         owVar = null;
-                        this.c.c0(er5.i(qe4.x(e.sizes, pl.M(40.0f), true, null, false), e), "40_40", pc0Var, 0L, null, qxVar.F, 1);
+                        this.c.c0(lr5.i(ze4.x(e.sizes, pl.M(40.0f), true, null, false), e), "40_40", pc0Var, 0L, null, qxVar.F, 1);
                         String str2 = this.E.author;
                         int M2 = size - pl.M((!this.r ? 54 : 0) + 50);
                         TL_iv.pageBlockEmbedPost pageblockembedpost4 = this.E;
@@ -252,7 +252,7 @@ public final class gv extends View implements yrb {
                             this.f.w = pl.M(this.e != null ? 10.0f : 19.0f);
                         }
                         if (this.E.date == 0) {
-                            this.e = o.m(this.a, this, qf6.D0().h0().format(this.E.date * 1000), null, size - pl.M((this.r ? 54 : 0) + 50), pl.M(29.0f), this.E, this.b);
+                            this.e = o.m(this.a, this, ag6.D0().h0().format(this.E.date * 1000), null, size - pl.M((this.r ? 54 : 0) + 50), pl.M(29.0f), this.E, this.b);
                         } else {
                             this.e = owVar5;
                         }
@@ -270,11 +270,11 @@ public final class gv extends View implements yrb {
                             if (m2 != null) {
                                 int height2 = this.h.d.getHeight() + pl.M(4.0f);
                                 this.x = height2;
-                                M3 = ep9.v(4.0f, height2, M3);
+                                M3 = io9.v(4.0f, height2, M3);
                             }
                             int i4 = M3;
                             TL_iv.pageBlockEmbedPost pageblockembedpost6 = this.E;
-                            ow n3 = o.n(this.a, this, null, pageblockembedpost6.caption.credit, M4, 0, pageblockembedpost6, qxVar.H ? g6b.a() : alignment, 0, this.b);
+                            ow n3 = o.n(this.a, this, null, pageblockembedpost6.caption.credit, M4, 0, pageblockembedpost6, qxVar.H ? u7b.a() : alignment, 0, this.b);
                             this.n = n3;
                             M3 = n3 != null ? this.n.d.getHeight() + pl.M(4.0f) + i4 : i4;
                         }

@@ -2,42 +2,22 @@
 
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
 /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class uj9 {
     public static final uj9 a;
     public static final uj9 b;
     public static final uj9 c;
-    public static final uj9 d;
-    public static final uj9 e;
-    public static final uj9 f;
-    public static final /* synthetic */ uj9[] h;
-
-    /* JADX INFO: Fake field, exist only in values array */
-    uj9 EF0;
+    public static final /* synthetic */ uj9[] d;
 
     static {
-        uj9 uj9Var = new uj9("OTHER", 0);
-        uj9 uj9Var2 = new uj9("ORIENTATION", 1);
-        uj9 uj9Var3 = new uj9("BYTE_SEGMENTS", 2);
-        a = uj9Var3;
-        uj9 uj9Var4 = new uj9("ERROR_CORRECTION_LEVEL", 3);
-        b = uj9Var4;
-        uj9 uj9Var5 = new uj9("ERRORS_CORRECTED", 4);
-        c = uj9Var5;
-        uj9 uj9Var6 = new uj9("ERASURES_CORRECTED", 5);
-        uj9 uj9Var7 = new uj9("ISSUE_NUMBER", 6);
-        uj9 uj9Var8 = new uj9("SUGGESTED_PRICE", 7);
-        uj9 uj9Var9 = new uj9("POSSIBLE_COUNTRY", 8);
-        uj9 uj9Var10 = new uj9("UPC_EAN_EXTENSION", 9);
-        uj9 uj9Var11 = new uj9("PDF417_EXTRA_METADATA", 10);
-        uj9 uj9Var12 = new uj9("STRUCTURED_APPEND_SEQUENCE", 11);
-        d = uj9Var12;
-        uj9 uj9Var13 = new uj9("STRUCTURED_APPEND_PARITY", 12);
-        e = uj9Var13;
-        uj9 uj9Var14 = new uj9("SYMBOLOGY_IDENTIFIER", 13);
-        f = uj9Var14;
-        h = new uj9[]{uj9Var, uj9Var2, uj9Var3, uj9Var4, uj9Var5, uj9Var6, uj9Var7, uj9Var8, uj9Var9, uj9Var10, uj9Var11, uj9Var12, uj9Var13, uj9Var14};
+        uj9 uj9Var = new uj9("BY_PRICE", 0);
+        a = uj9Var;
+        uj9 uj9Var2 = new uj9("BY_DATE", 1);
+        b = uj9Var2;
+        uj9 uj9Var3 = new uj9("BY_NUMBER", 2);
+        c = uj9Var3;
+        d = new uj9[]{uj9Var, uj9Var2, uj9Var3};
     }
 
     public static uj9 valueOf(String str) {
@@ -45,6 +25,6 @@ public final class uj9 {
     }
 
     public static uj9[] values() {
-        return (uj9[]) h.clone();
+        return (uj9[]) d.clone();
     }
 }

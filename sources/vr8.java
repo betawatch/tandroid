@@ -1,86 +1,32 @@
 // default package
 
-import java.util.List;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class vr8 implements bea {
-    public final String a;
-    public final ur8 b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vr8 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zr8 b;
 
-    public vr8(String str, ur8 ur8Var) {
-        ur8Var.getClass();
-        this.a = str;
-        this.b = ur8Var;
+    public /* synthetic */ vr8(zr8 zr8Var, byte b) {
+        this.a = b;
+        this.b = zr8Var;
     }
 
-    @Override // bea
-    public final String a() {
-        return this.a;
-    }
-
-    @Override // bea
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // bea
-    public final int d(String str) {
-        str.getClass();
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    @Override // bea
-    public final h5f e() {
-        return this.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        zr8 zr8Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zr8Var.E2.getLayoutParams().height = pl.W1(floatValue, zr8Var.F2[0].getHeight(), zr8Var.F2[1].getHeight());
+                zr8Var.E2.requestLayout();
+                break;
+            default:
+                zr8Var.x2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zr8Var.c.invalidate();
+                break;
         }
-        if (!(obj instanceof vr8)) {
-            return false;
-        }
-        vr8 vr8Var = (vr8) obj;
-        return this.a.equals(vr8Var.a) && qv5.a(this.b, vr8Var.b);
-    }
-
-    @Override // bea
-    public final int f() {
-        return 0;
-    }
-
-    @Override // bea
-    public final String g(int i) {
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    @Override // bea
-    public final List getAnnotations() {
-        return b54.a;
-    }
-
-    @Override // bea
-    public final List h(int i) {
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    public final int hashCode() {
-        return (this.b.hashCode() * 31) + this.a.hashCode();
-    }
-
-    @Override // bea
-    public final bea i(int i) {
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    @Override // bea
-    public final boolean isInline() {
-        return false;
-    }
-
-    public final String toString() {
-        return "PrimitiveDescriptor(" + this.a + ')';
     }
 }

@@ -1,39 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class e88 implements qic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h98 b;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-    public /* synthetic */ e88(h98 h98Var, byte b) {
-        this.a = b;
-        this.b = h98Var;
-    }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class e88 extends c4 {
+    public static final Parcelable.Creator<e88> CREATOR = new shd((byte) 9);
+    public boolean a;
+    public boolean b;
+    public de1 c;
+    public boolean d;
+    public bra e;
+    public ArrayList f;
+    public l98 h;
+    public y9c n;
+    public boolean r;
+    public String s;
+    public Bundle w;
 
-    @Override // qic
-    public final void a(Object obj) {
-        byte b = this.a;
-        h98 h98Var = this.b;
-        switch (b) {
-            case 0:
-                Integer num = (Integer) obj;
-                js1 js1Var = h98Var.J;
-                if (js1Var != null) {
-                    js1Var.D(num.intValue());
-                    break;
-                }
-                break;
-            default:
-                h98Var.r = false;
-                h98Var.R.setLoading(false);
-                if (((Boolean) obj).booleanValue()) {
-                    h98Var.A0();
-                    h98Var.finishFragment();
-                    h98Var.I0();
-                    break;
-                }
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        boolean z = this.a;
+        q6f.q(parcel, 1, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.b;
+        q6f.q(parcel, 2, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        q6f.k(parcel, 3, this.c, i);
+        boolean z3 = this.d;
+        q6f.q(parcel, 4, 4);
+        parcel.writeInt(z3 ? 1 : 0);
+        q6f.k(parcel, 5, this.e, i);
+        q6f.h(parcel, 6, this.f);
+        q6f.k(parcel, 7, this.h, i);
+        q6f.k(parcel, 8, this.n, i);
+        boolean z4 = this.r;
+        q6f.q(parcel, 9, 4);
+        parcel.writeInt(z4 ? 1 : 0);
+        q6f.l(parcel, 10, this.s);
+        q6f.b(parcel, 11, this.w);
+        q6f.s(parcel, r);
     }
 }

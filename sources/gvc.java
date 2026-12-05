@@ -1,121 +1,102 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gvc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ywc b;
+import org.telegram.ui.Dictation.DictationAsr;
 
-    public /* synthetic */ gvc(ywc ywcVar, byte b) {
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class gvc implements fkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lvc b;
+    public final /* synthetic */ String[] c;
+
+    public /* synthetic */ gvc(lvc lvcVar, String[] strArr, byte b) {
         this.a = b;
-        this.b = ywcVar;
+        this.b = lvcVar;
+        this.c = strArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        i65 i65Var;
-        i65 i65Var2;
+    @Override // fkc
+    public final void a(Object obj) {
+        eq3 eq3Var;
+        eq3 eq3Var2;
+        ovc ovcVar;
         byte b = this.a;
-        ywc ywcVar = this.b;
+        String[] strArr = this.c;
+        lvc lvcVar = this.b;
+        Integer num = (Integer) obj;
         switch (b) {
             case 0:
-                ywcVar.presentFragment(new nzc());
-                break;
-            case 1:
-                ywcVar.presentFragment(new pnb());
-                break;
-            case 2:
-                ywcVar.A0();
-                break;
-            case 3:
-                ywcVar.B0();
-                break;
-            case 4:
-                ywcVar.K0(false);
-                break;
-            case 5:
-                ywcVar.l1();
-                break;
-            case 6:
-                ezc ezcVar = ywcVar.p0;
-                if (ezcVar != null && (i65Var = ywcVar.M0) != null) {
-                    ezcVar.a0(i65Var);
-                }
-                i65 i65Var3 = ywcVar.M0;
-                boolean z = (i65Var3 == null || i65Var3.a.isEmpty()) ? false : true;
-                if (ywcVar.l0 != z) {
-                    ywcVar.R0(z);
-                }
-                if (z && ywcVar.N0) {
-                    tzc tzcVar = ywcVar.o0;
-                    if (tzcVar != null) {
-                        tzcVar.b(false);
+                if (num.intValue() != 0) {
+                    String str = strArr[num.intValue() - 1];
+                    mo3 V = DictationAsr.V(str);
+                    boolean z = (V == null || DictationAsr.B(V)) ? false : true;
+                    DictationAsr.m0(str);
+                    DictationAsr.u(V, str);
+                    if (z && lvcVar.c == 2 && lvcVar.Y == null && lvcVar.g0 == null) {
+                        lvcVar.N.clear();
+                        lvcVar.p();
                     }
-                    if (ywcVar.l0) {
-                        ywcVar.N0 = false;
-                        ywcVar.k0 = 1;
-                        js1 js1Var = ywcVar.x0;
-                        if (js1Var != null) {
-                            js1Var.setPosition(1);
-                        }
-                    } else {
-                        ywcVar.N0 = true;
+                    String L = dp3.L(str);
+                    lvcVar.n0 = L;
+                    dvc dvcVar = lvcVar.L;
+                    if (dvcVar != null) {
+                        dvcVar.setLanguage(L);
                     }
-                }
-                wa waVar = ywcVar.a;
-                if (waVar != null && waVar.g3 != null) {
-                    ywcVar.f1(true);
+                    if (lvcVar.c == 2 && (eq3Var = lvcVar.f) != null) {
+                        eq3Var.l(str);
+                    }
+                    lvcVar.u();
+                    break;
+                } else {
+                    DictationAsr.n0(true);
                     break;
                 }
-                break;
-            case 7:
-                ywcVar.i0(false);
-                break;
-            case 8:
-                ywcVar.I0();
-                break;
-            case 9:
-                qfc qfcVar = ywcVar.z0[1];
-                if (ywcVar.k0 == 1 && qfcVar != null && qfcVar.H && (i65Var2 = ywcVar.M0) != null && !i65Var2.i && !i65Var2.g && i65Var2.m == null && qfcVar.f3.M0() >= qfcVar.g3.E.size() - 3) {
-                    ywcVar.M0.e();
-                    break;
-                }
-                break;
-            case 10:
-                ywcVar.K0(true);
-                break;
-            case 11:
-                ywcVar.K0(false);
-                break;
-            case 12:
-                ywcVar.K0(false);
-                break;
-            case 13:
-                if (ywcVar.S.isAttachedToWindow()) {
-                    if (!ywcVar.a.canScrollVertically(-1)) {
-                        ywcVar.a.f3.g1(0, 0);
-                    }
-                    ywcVar.S.requestLayout();
-                    break;
-                }
-                break;
-            case 14:
-                ywcVar.V0 = null;
-                break;
-            case 15:
-                ywcVar.j0();
-                break;
-            case 16:
-                ywcVar.b1();
-                break;
-            case 17:
-                c41.b0(ywcVar).N(qf6.M0(2131745573, null), qf6.M0(2131751062, null)).j();
-                break;
-            case 18:
-                ywcVar.S.post(new gvc(ywcVar, (byte) 13));
                 break;
             default:
-                ywcVar.z0();
+                lvcVar.getClass();
+                if (num.intValue() != 0) {
+                    String str2 = strArr[num.intValue() - 1];
+                    mo3 V2 = DictationAsr.V(str2);
+                    boolean z2 = (V2 == null || DictationAsr.B(V2)) ? false : true;
+                    DictationAsr.m0(str2);
+                    DictationAsr.u(V2, str2);
+                    if (z2 && lvcVar.c == 2 && (ovcVar = lvcVar.h) != null) {
+                        lvcVar.n = "";
+                        if (ovcVar.S1) {
+                            ovcVar.A1 = null;
+                        }
+                        ovcVar.n0 = "";
+                        ovcVar.B1 = -1;
+                        ovcVar.o0 = null;
+                        ovcVar.r0.clear();
+                        ovcVar.X0 = true;
+                        ovcVar.G0 = 0.0f;
+                        ovcVar.F0 = 0.0f;
+                        ovcVar.H0 = 0.0f;
+                        ovcVar.I0 = 0.0f;
+                        ovcVar.K0 = -1.0f;
+                        ovcVar.J0 = -1.0f;
+                        ovcVar.M0 = -1.0f;
+                        ovcVar.O0 = false;
+                        ovcVar.V0 = 0L;
+                        ovcVar.W0 = 0.0f;
+                        ovcVar.D0 = true;
+                        ovcVar.c1 = true;
+                        ovcVar.invalidate();
+                    }
+                    ovc ovcVar2 = lvcVar.h;
+                    if (ovcVar2 != null) {
+                        ovcVar2.setLanguage(dp3.L(str2));
+                    }
+                    if (lvcVar.c == 2 && (eq3Var2 = lvcVar.f) != null) {
+                        eq3Var2.l(str2);
+                    }
+                    lvcVar.u();
+                    break;
+                } else {
+                    DictationAsr.n0(true);
+                    break;
+                }
                 break;
         }
     }

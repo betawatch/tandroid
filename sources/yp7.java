@@ -1,31 +1,27 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yp7 implements pb9, lw7 {
-    public final /* synthetic */ xq7 a;
+public final /* synthetic */ class yp7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eq7 b;
 
-    public /* synthetic */ yp7(xq7 xq7Var) {
-        this.a = xq7Var;
+    public /* synthetic */ yp7(eq7 eq7Var, byte b) {
+        this.a = b;
+        this.b = eq7Var;
     }
 
-    @Override // pb9
-    public final void e() {
-        this.a.x1();
-    }
-
-    @Override // lw7
-    public final d9d p0(View view, d9d d9dVar) {
-        gu5 I0 = pl.I0(d9dVar, false);
-        int i = I0.d;
-        xq7 xq7Var = this.a;
-        xq7Var.H = i;
-        xq7Var.Q = d9dVar.a.f(8).d;
-        view.setPadding(I0.a, view.getPaddingTop(), I0.c, 0);
-        xq7Var.s1(false);
-        view.post(new aq7(xq7Var, (byte) 2));
-        return d9d.b;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        eq7 eq7Var = this.b;
+        switch (b) {
+            case 0:
+                pl.v1(eq7Var.h1);
+                break;
+            default:
+                pl.G3(eq7Var.i1.getEditText());
+                break;
+        }
     }
 }

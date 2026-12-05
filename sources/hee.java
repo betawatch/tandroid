@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class hee implements xv7 {
-    public static final hee a = new hee();
-    public static final ld4 b = new ld4("logEventKey", a10.n(zzb.p(ptd.class, new krd(1))));
-    public static final ld4 c = new ld4("eventCount", a10.n(zzb.p(ptd.class, new krd(2))));
-    public static final ld4 d = new ld4("inferenceDurationStats", a10.n(zzb.p(ptd.class, new krd(3))));
+public enum hee implements z0f {
+    b(0),
+    c(1),
+    d(2),
+    e(3);
 
-    @Override // p54
-    public final void a(Object obj, Object obj2) {
-        a4e a4eVar = (a4e) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, a4eVar.a);
-        yv7Var.a(c, a4eVar.b);
-        yv7Var.a(d, a4eVar.c);
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    hee(int i) {
+        this.a = i;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "<" + hee.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

@@ -1,40 +1,87 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_update;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class uaa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dda b;
-    public final /* synthetic */ TL_update.TL_updateNewChannelMessage c;
-    public final /* synthetic */ long d;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class uaa extends vpc {
+    public boolean x0;
+    public final /* synthetic */ zaa y0;
+    public final /* synthetic */ zaa z0;
 
-    public /* synthetic */ uaa(dda ddaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, long j, byte b) {
-        this.a = b;
-        this.b = ddaVar;
-        this.c = tL_updateNewChannelMessage;
-        this.d = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uaa(zaa zaaVar, Context context) {
+        super(context);
+        this.z0 = zaaVar;
+        this.y0 = zaaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
-        dda ddaVar = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
-                ddaVar.getMessagesStorage().f2(-j, arrayList, true, -1, 0, false, null);
-                break;
-            default:
-                ArrayList arrayList2 = new ArrayList();
-                arrayList2.add(Integer.valueOf(tL_updateNewChannelMessage.message.id));
-                ddaVar.getMessagesStorage().f2(-j, arrayList2, true, -1, 0, false, null);
-                break;
+    public final boolean A(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.x0 = true;
         }
+        if (this.x0 && this.y0.y <= 0) {
+            try {
+                return super.onInterceptTouchEvent(motionEvent);
+            } catch (Exception unused) {
+            }
+        }
+        return false;
+    }
+
+    public final boolean B(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            this.x0 = true;
+        }
+        if (!this.x0 || this.y0.y > 0) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float y = motionEvent.getY();
+        currentTopOffset = this.z0.getCurrentTopOffset();
+        if (y >= currentTopOffset || motionEvent.getAction() != 0) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        return false;
+    }
+
+    @Override // vpc, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float currentTopOffset2;
+        float y = motionEvent.getY();
+        zaa zaaVar = this.z0;
+        currentTopOffset = zaaVar.getCurrentTopOffset();
+        if (y < currentTopOffset) {
+            return false;
+        }
+        currentTopOffset2 = zaaVar.getCurrentTopOffset();
+        if (Math.abs(currentTopOffset2 - zaaVar.d) > pl.M(1.0f)) {
+            return false;
+        }
+        return A(motionEvent);
+    }
+
+    @Override // vpc, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        float currentTopOffset;
+        float currentTopOffset2;
+        float y = motionEvent.getY();
+        zaa zaaVar = this.z0;
+        currentTopOffset = zaaVar.getCurrentTopOffset();
+        if (y < currentTopOffset) {
+            return false;
+        }
+        currentTopOffset2 = zaaVar.getCurrentTopOffset();
+        if (Math.abs(currentTopOffset2 - zaaVar.d) > pl.M(1.0f)) {
+            return false;
+        }
+        return B(motionEvent);
     }
 }

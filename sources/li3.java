@@ -1,25 +1,35 @@
 // default package
 
-import j$.util.Objects;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class li3 extends ka {
-    public final long c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class li3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mi3 b;
 
-    public li3(long j) {
-        super(0, false);
-        this.c = j;
+    public /* synthetic */ li3(mi3 mi3Var, byte b) {
+        this.a = b;
+        this.b = mi3Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        mi3 mi3Var = this.b;
+        switch (b) {
+            case 0:
+                gk3 gk3Var = mi3Var.c0;
+                ValueAnimator valueAnimator = gk3Var.k0;
+                if (valueAnimator != null) {
+                    valueAnimator.start();
+                }
+                gk3Var.l0 = null;
+                break;
+            default:
+                mi3Var.x = false;
+                mi3Var.invalidate();
+                break;
         }
-        return (obj instanceof li3) && this.c == ((li3) obj).c;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.c));
     }
 }

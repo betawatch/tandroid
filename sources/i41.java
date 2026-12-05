@@ -5,7 +5,7 @@ import android.os.SharedMemory;
 import android.system.OsConstants;
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class i41 {
     public final SharedMemory a;
@@ -30,7 +30,7 @@ public final class i41 {
             return new i41(sharedMemory);
         } catch (Exception e2) {
             e = e2;
-            amd.g("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
+            qnd.g("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
             if (sharedMemory != null) {
                 sharedMemory.close();
             }
@@ -60,7 +60,7 @@ public final class i41 {
                     return bArr;
                 } catch (Exception e) {
                     e = e;
-                    amd.g("BundleableByteArray", "Failed to read byte array from shared memory", e);
+                    qnd.g("BundleableByteArray", "Failed to read byte array from shared memory", e);
                     if (byteBuffer != null) {
                         SharedMemory.unmap(byteBuffer);
                     }

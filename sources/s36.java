@@ -1,118 +1,47 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.telephony.PhoneNumberUtils;
+import j$.util.function.Predicate$-CC;
+import java.util.function.Predicate;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s36 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ LaunchActivity b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ String e;
-    public final /* synthetic */ TLRPC.TL_error f;
-    public final /* synthetic */ pk5 h;
+public final /* synthetic */ class s36 implements Predicate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
 
-    public /* synthetic */ s36(LaunchActivity launchActivity, TLObject tLObject, int i, String str, TLRPC.TL_error tL_error, pk5 pk5Var) {
-        this.b = launchActivity;
-        this.c = tLObject;
-        this.d = i;
-        this.e = str;
-        this.f = tL_error;
-        this.h = pk5Var;
+    public /* synthetic */ s36(String str, byte b) {
+        this.a = b;
+        this.b = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        c41 b0;
-        int i;
-        int i2;
+    public final /* synthetic */ Predicate and(Predicate predicate) {
         byte b = this.a;
-        pk5 pk5Var = this.h;
-        TLRPC.TL_error tL_error = this.f;
-        String str = this.e;
-        TLObject tLObject = this.c;
+        return Predicate$-CC.$default$and(this, predicate);
+    }
+
+    public final /* synthetic */ Predicate negate() {
+        byte b = this.a;
+        return Predicate$-CC.$default$negate(this);
+    }
+
+    public final /* synthetic */ Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$-CC.$default$or(this, predicate);
+    }
+
+    @Override // java.util.function.Predicate
+    public final boolean test(Object obj) {
+        byte b = this.a;
+        String str = this.b;
+        String str2 = (String) obj;
         switch (b) {
             case 0:
-                String str2 = LaunchActivity.C1;
-                if (tL_error != null) {
-                    e S = LaunchActivity.S();
-                    if (S != null) {
-                        if ("STARGIFT_ALREADY_BURNED".equalsIgnoreCase(tL_error.text)) {
-                            b0 = c41.b0(S);
-                            i = R.raw.fire_on;
-                            i2 = 2131743518;
-                        } else {
-                            b0 = c41.b0(S);
-                            i = R.raw.error;
-                            i2 = 2131743519;
-                        }
-                        zt2.v(null, i2, b0, i, 36);
-                    }
-                } else if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
-                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
-                    LaunchActivity launchActivity = this.b;
-                    ah7.s1(launchActivity.P).k4(tL_payments_uniqueStarGift.users, false);
-                    ah7.s1(launchActivity.P).d4(tL_payments_uniqueStarGift.chats, false);
-                    e S2 = LaunchActivity.S();
-                    TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
-                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                        q0b q0bVar = new q0b(launchActivity, this.d, 0L, null, null);
-                        q0bVar.h2(str, (TL_stars.TL_starGiftUnique) starGift, null);
-                        if (S2 == null) {
-                            q0bVar.show();
-                        } else if (S2.getLastStoryViewer() == null || !S2.getLastStoryViewer().K0) {
-                            S2.showDialog(q0bVar);
-                        } else {
-                            S2.getLastStoryViewer().t(q0bVar);
-                        }
-                    }
-                }
-                try {
-                    pk5Var.run();
-                    break;
-                } catch (Exception e) {
-                    ve4.g(e, true);
-                    return;
-                }
-                break;
+                return str2 != null && str2.equals(str);
+            case 1:
+                return PhoneNumberUtils.compare(str, str2);
             default:
-                String str3 = LaunchActivity.C1;
-                boolean z = tLObject instanceof TLRPC.User;
-                LaunchActivity launchActivity2 = this.b;
-                if (z) {
-                    TLRPC.User user = (TLRPC.User) tLObject;
-                    ah7.s1(this.d).j4(user, false, false);
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("user_id", user.id);
-                    launchActivity2.t0(new cw1(bundle));
-                } else {
-                    StringBuilder p = op8.p("cant import contact token. token=", str, " err=");
-                    p.append(tL_error == null ? null : tL_error.text);
-                    ve4.d(p.toString());
-                    zzb.x(null, 2131747852, c41.b0((e) a10.g(1, launchActivity2.e0)), null);
-                }
-                try {
-                    pk5Var.run();
-                    break;
-                } catch (Exception e2) {
-                    ve4.g(e2, true);
-                }
+                return str2 != null && str2.equals(str);
         }
-    }
-
-    public /* synthetic */ s36(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, String str, pk5 pk5Var) {
-        this.b = launchActivity;
-        this.f = tL_error;
-        this.c = tLObject;
-        this.d = i;
-        this.e = str;
-        this.h = pk5Var;
     }
 }

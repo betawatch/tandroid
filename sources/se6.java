@@ -1,7 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public interface se6 {
-    void g();
+public final class se6 {
+    public final byte a;
+    public final int b;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public se6(int i, long j) {
+        q4f.f(j >= 0);
+        this.a = i;
+        this.b = (int) j;
+    }
 }

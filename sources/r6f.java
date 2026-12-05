@@ -1,25 +1,19 @@
 // default package
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.CancellationException;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class r6f {
-    public static final Object a(Task task, hu5 hu5Var) {
-        if (!task.isComplete()) {
-            wb1 wb1Var = new wb1(1, qwe.a(hu5Var));
-            wb1Var.s();
-            task.addOnCompleteListener(pq3.b, new gw8(wb1Var, (byte) 18));
-            return wb1Var.q();
+public final class r6f implements gx7 {
+    public static final r6f a = new r6f();
+
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)));
+    }
+
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        Exception exception = task.getException();
-        if (exception != null) {
-            throw exception;
-        }
-        if (!task.isCanceled()) {
-            return task.getResult();
-        }
-        throw new CancellationException("Task " + task + " was cancelled normally.");
+        throw null;
     }
 }

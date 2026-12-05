@@ -23,12 +23,12 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.Components.Premium.LimitPreviewView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public class LimitPreviewView extends LinearLayout implements ptb {
+public class LimitPreviewView extends LinearLayout implements evb {
     public static final /* synthetic */ int p0 = 0;
     public ViewGroup E;
-    public gq8 F;
+    public pr8 F;
     public int G;
     public boolean H;
     public boolean I;
@@ -42,7 +42,7 @@ public class LimitPreviewView extends LinearLayout implements ptb {
     public boolean Q;
     public boolean R;
     public boolean S;
-    public final stb T;
+    public final hvb T;
     public boolean U;
     public boolean V;
     public boolean W;
@@ -54,13 +54,13 @@ public class LimitPreviewView extends LinearLayout implements ptb {
     public float c0;
     public boolean d;
     public boolean d0;
-    public final q76 e;
+    public final z76 e;
     public boolean e0;
     public boolean f;
-    public r76 f0;
-    public final el3 g0;
+    public a86 f0;
+    public final dl3 g0;
     public float h;
-    public final el3 h0;
+    public final dl3 h0;
     public boolean i0;
     public ValueAnimator j0;
     public boolean k0;
@@ -75,15 +75,15 @@ public class LimitPreviewView extends LinearLayout implements ptb {
     public final TextView x;
     public float y;
 
-    public LimitPreviewView(Context context, int i, int i2, int i3, float f, stb stbVar) {
+    public LimitPreviewView(Context context, int i, int i2, int i3, float f, hvb hvbVar) {
         super(context);
         this.s = 1.0f;
         this.I = true;
         this.L = new Paint(1);
         this.e0 = true;
         this.n0 = -1;
-        this.T = stbVar;
-        this.a = yze.a(f, 0.1f, 0.9f);
+        this.T = hvbVar;
+        this.a = p1f.a(f, 0.1f, 0.9f);
         this.r = i;
         this.b = i2;
         setOrientation(1);
@@ -91,19 +91,19 @@ public class LimitPreviewView extends LinearLayout implements ptb {
         setClipToPadding(false);
         if (i != 0) {
             setPadding(0, pl.M(16.0f), 0, 0);
-            q76 q76Var = new q76(this, context);
-            this.e = q76Var;
+            z76 z76Var = new z76(this, context);
+            this.e = z76Var;
             j(i2, false);
-            q76Var.setPadding(pl.M(19.0f), pl.M(6.0f), pl.M(19.0f), pl.M(14.0f));
-            addView(q76Var, sye.p(-2, -2, 0.0f, 3));
+            z76Var.setPadding(pl.M(19.0f), pl.M(6.0f), pl.M(19.0f), pl.M(14.0f));
+            addView(z76Var, j0f.p(-2, -2, 0.0f, 3));
         }
-        el3 el3Var = new el3(this, context, true);
-        this.g0 = el3Var;
+        dl3 dl3Var = new dl3(this, context, true);
+        this.g0 = dl3Var;
         vn vnVar = new vn(context, false, false, false);
         this.O = vnVar;
         vnVar.setTextSize(pl.M(14.0f));
         vnVar.setTypeface(pl.o());
-        vnVar.setText(qf6.M0(2131748724, null));
+        vnVar.setText(ag6.M0(2131748724, null));
         vnVar.setGravity(16);
         setDefaultTextColor(false);
         TextView textView = new TextView(context);
@@ -111,20 +111,20 @@ public class LimitPreviewView extends LinearLayout implements ptb {
         textView.setTypeface(pl.o());
         textView.setText(String.format("%d", Integer.valueOf(i3)));
         textView.setGravity(16);
-        uub.X(textView, wtb.G6, stbVar);
-        if (qf6.a0) {
-            el3Var.addView(vnVar, sye.d(-1, 30.0f, 5, 12.0f, 0.0f, 12.0f, 0.0f));
-            el3Var.addView(textView, sye.d(-2, 30.0f, 3, 12.0f, 0.0f, 12.0f, 0.0f));
+        jwb.X(textView, lvb.G6, hvbVar);
+        if (ag6.a0) {
+            dl3Var.addView(vnVar, j0f.d(-1, 30.0f, 5, 12.0f, 0.0f, 12.0f, 0.0f));
+            dl3Var.addView(textView, j0f.d(-2, 30.0f, 3, 12.0f, 0.0f, 12.0f, 0.0f));
         } else {
-            el3Var.addView(vnVar, sye.d(-1, 30.0f, 3, 12.0f, 0.0f, 12.0f, 0.0f));
-            el3Var.addView(textView, sye.d(-2, 30.0f, 5, 12.0f, 0.0f, 12.0f, 0.0f));
+            dl3Var.addView(vnVar, j0f.d(-1, 30.0f, 3, 12.0f, 0.0f, 12.0f, 0.0f));
+            dl3Var.addView(textView, j0f.d(-2, 30.0f, 5, 12.0f, 0.0f, 12.0f, 0.0f));
         }
-        el3 el3Var2 = new el3(this, context, false);
-        this.h0 = el3Var2;
+        dl3 dl3Var2 = new dl3(this, context, false);
+        this.h0 = dl3Var2;
         TextView textView2 = new TextView(context);
         this.P = textView2;
         textView2.setTypeface(pl.o());
-        textView2.setText(qf6.M0(2131748722, null));
+        textView2.setText(ag6.M0(2131748722, null));
         textView2.setGravity(16);
         textView2.setTextColor(-1);
         vn vnVar2 = new vn(context, false, false, false);
@@ -134,18 +134,18 @@ public class LimitPreviewView extends LinearLayout implements ptb {
         vnVar2.setText(String.format("%d", Integer.valueOf(i3)));
         vnVar2.setGravity(21);
         setPremiumCountColor(true);
-        if (qf6.a0) {
-            el3Var2.addView(textView2, sye.d(-1, 30.0f, 5, 12.0f, 0.0f, 12.0f, 0.0f));
-            el3Var2.addView(vnVar2, sye.d(-2, 30.0f, 3, 12.0f, 0.0f, 12.0f, 0.0f));
+        if (ag6.a0) {
+            dl3Var2.addView(textView2, j0f.d(-1, 30.0f, 5, 12.0f, 0.0f, 12.0f, 0.0f));
+            dl3Var2.addView(vnVar2, j0f.d(-2, 30.0f, 3, 12.0f, 0.0f, 12.0f, 0.0f));
         } else {
-            el3Var2.addView(textView2, sye.d(-1, 30.0f, 3, 12.0f, 0.0f, 12.0f, 0.0f));
-            el3Var2.addView(vnVar2, sye.d(-2, 30.0f, 5, 12.0f, 0.0f, 12.0f, 0.0f));
+            dl3Var2.addView(textView2, j0f.d(-1, 30.0f, 3, 12.0f, 0.0f, 12.0f, 0.0f));
+            dl3Var2.addView(vnVar2, j0f.d(-2, 30.0f, 5, 12.0f, 0.0f, 12.0f, 0.0f));
         }
-        hp0 hp0Var = new hp0(this, context, stbVar);
+        hp0 hp0Var = new hp0(this, context, hvbVar);
         this.J = hp0Var;
-        hp0Var.addView(el3Var, sye.c(30.0f, -1));
-        hp0Var.addView(el3Var2, sye.c(30.0f, -1));
-        addView(hp0Var, sye.q(-1, 30, 0.0f, 0, 14, i != 0 ? 12 : 0, 14, 0));
+        hp0Var.addView(dl3Var, j0f.c(30.0f, -1));
+        hp0Var.addView(dl3Var2, j0f.c(30.0f, -1));
+        addView(hp0Var, j0f.q(-1, 30, 0.0f, 0, 14, i != 0 ? 12 : 0, 14, 0));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -157,38 +157,38 @@ public class LimitPreviewView extends LinearLayout implements ptb {
         this.n = f >= 1.0f ? this.J.getMeasuredWidth() : 0;
         float M = pl.M(14.0f);
         float max = Math.max(this.n, (getMeasuredWidth() - (r0 << 1)) * f) + M;
-        q76 q76Var = this.e;
-        q76Var.setTranslationX(Utilities.i(max - (q76Var.getMeasuredWidth() / 2.0f), (getMeasuredWidth() - r0) - q76Var.getMeasuredWidth(), M));
-        if (q76Var.s != f) {
-            q76Var.s = f;
-            q76Var.w = true;
-            q76Var.invalidate();
+        z76 z76Var = this.e;
+        z76Var.setTranslationX(Utilities.i(max - (z76Var.getMeasuredWidth() / 2.0f), (getMeasuredWidth() - r0) - z76Var.getMeasuredWidth(), M));
+        if (z76Var.s != f) {
+            z76Var.s = f;
+            z76Var.w = true;
+            z76Var.invalidate();
         }
-        q76Var.setPivotX(q76Var.getMeasuredWidth() * f);
+        z76Var.setPivotX(z76Var.getMeasuredWidth() * f);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void setDefaultTextColor(boolean z) {
         this.o0 = !z;
-        this.O.setTextColor(z ? -1 : wtb.v0(wtb.G6, this.T));
+        this.O.setTextColor(z ? -1 : lvb.v0(lvb.G6, this.T));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void setPremiumCountColor(boolean z) {
         this.m0 = !z;
-        this.w.setTextColor(z ? -1 : wtb.v0(wtb.G6, this.T));
+        this.w.setTextColor(z ? -1 : lvb.v0(lvb.G6, this.T));
     }
 
     private void setRatingPaintColorKey(int i) {
         this.n0 = i;
-        this.L.setColor(wtb.v0(i, this.T));
+        this.L.setColor(lvb.v0(i, this.T));
     }
 
     public final void d(TL_stars.Tl_starsRating tl_starsRating, final TL_stars.Tl_starsRating tl_starsRating2) {
         boolean z;
         pl.r(this.l0);
         this.l0 = null;
-        int i = wtb.Fi;
+        int i = lvb.Fi;
         setRatingPaintColorKey(i);
         this.M = false;
         int i2 = tl_starsRating.level;
@@ -201,21 +201,21 @@ public class LimitPreviewView extends LinearLayout implements ptb {
             if (tl_starsRating2.stars <= 0) {
                 this.a = 0.0f;
                 vnVar2.setText("");
-                vnVar.setText(qf6.M0(2131744813, null));
-                setRatingPaintColorKey(wtb.nk);
+                vnVar.setText(ag6.M0(2131744771, null));
+                setRatingPaintColorKey(lvb.nk);
                 this.M = true;
                 z = false;
             } else {
                 z = false;
                 if (tl_starsRating2.next_level_stars == 0) {
                     this.a = 1.0f;
-                    vnVar2.setText(qf6.a0(null, null, 2131744814, Integer.valueOf(i3 - 1)));
-                    vnVar.setText(qf6.a0(null, null, 2131744814, Integer.valueOf(tl_starsRating2.level)));
+                    vnVar2.setText(ag6.a0(null, null, 2131744772, Integer.valueOf(i3 - 1)));
+                    vnVar.setText(ag6.a0(null, null, 2131744772, Integer.valueOf(tl_starsRating2.level)));
                 } else {
                     long j = tl_starsRating2.current_level_stars;
-                    this.a = yze.a((r10 - j) / (r5 - j), 0.0f, 1.0f);
-                    vnVar2.setText(qf6.a0(null, null, 2131744814, Integer.valueOf(tl_starsRating2.level)));
-                    vnVar.setText(qf6.a0(null, null, 2131744814, Integer.valueOf(tl_starsRating2.level + 1)));
+                    this.a = p1f.a((r10 - j) / (r5 - j), 0.0f, 1.0f);
+                    vnVar2.setText(ag6.a0(null, null, 2131744772, Integer.valueOf(tl_starsRating2.level)));
+                    vnVar.setText(ag6.a0(null, null, 2131744772, Integer.valueOf(tl_starsRating2.level + 1)));
                 }
             }
             this.U = true;
@@ -244,12 +244,12 @@ public class LimitPreviewView extends LinearLayout implements ptb {
             setPremiumCountColor(this.M);
             setDefaultTextColor(true);
             ViewPropertyAnimator duration = vnVar2.animate().alpha(0.0f).scaleX(0.7f).scaleY(0.7f).setDuration(320L);
-            k63 k63Var = k63.h;
-            duration.setInterpolator(k63Var).start();
-            vnVar.animate().alpha(0.0f).scaleX(0.7f).scaleY(0.7f).setDuration(320L).setInterpolator(k63Var).start();
+            j63 j63Var = j63.h;
+            duration.setInterpolator(j63Var).start();
+            vnVar.animate().alpha(0.0f).scaleX(0.7f).scaleY(0.7f).setDuration(320L).setInterpolator(j63Var).start();
             i((int) tl_starsRating.stars, (int) tl_starsRating.next_level_stars);
             final byte b2 = 0;
-            Runnable runnable = new Runnable(this) { // from class: m76
+            Runnable runnable = new Runnable(this) { // from class: v76
                 public final /* synthetic */ LimitPreviewView b;
 
                 {
@@ -291,13 +291,13 @@ public class LimitPreviewView extends LinearLayout implements ptb {
             hp0Var.requestLayout();
             requestLayout();
             ViewPropertyAnimator duration2 = vnVar2.animate().alpha(0.0f).scaleX(0.7f).scaleY(0.7f).setDuration(320L);
-            k63 k63Var2 = k63.h;
-            duration2.setInterpolator(k63Var2).start();
-            vnVar.animate().alpha(0.0f).scaleX(0.7f).scaleY(0.7f).setDuration(320L).setInterpolator(k63Var2).start();
+            j63 j63Var2 = j63.h;
+            duration2.setInterpolator(j63Var2).start();
+            vnVar.animate().alpha(0.0f).scaleX(0.7f).scaleY(0.7f).setDuration(320L).setInterpolator(j63Var2).start();
             setPremiumCountColor(this.M);
             setDefaultTextColor(true);
             i((int) tl_starsRating.stars, (int) tl_starsRating.next_level_stars);
-            Runnable runnable2 = new Runnable(this) { // from class: m76
+            Runnable runnable2 = new Runnable(this) { // from class: v76
                 public final /* synthetic */ LimitPreviewView b;
 
                 {
@@ -362,28 +362,28 @@ public class LimitPreviewView extends LinearLayout implements ptb {
                 valueAnimator.cancel();
             }
             this.M = false;
-            setRatingPaintColorKey(wtb.Fi);
+            setRatingPaintColorKey(lvb.Fi);
             long j = tl_starsRating.stars;
             vn vnVar = this.w;
             vn vnVar2 = this.O;
             if (j <= 0) {
                 this.a = 0.0f;
                 vnVar2.setText("");
-                vnVar.setText(qf6.M0(2131744813, null));
-                setRatingPaintColorKey(wtb.nk);
+                vnVar.setText(ag6.M0(2131744771, null));
+                setRatingPaintColorKey(lvb.nk);
                 this.M = true;
             } else {
                 if (tl_starsRating.next_level_stars != 0) {
                     long j2 = tl_starsRating.current_level_stars;
                     z = false;
-                    this.a = yze.a((j - j2) / (r14 - j2), 0.0f, 1.0f);
-                    vnVar2.setText(qf6.a0(null, null, 2131744814, Integer.valueOf(tl_starsRating.level)));
-                    vnVar.setText(qf6.a0(null, null, 2131744814, Integer.valueOf(tl_starsRating.level + 1)));
+                    this.a = p1f.a((j - j2) / (r14 - j2), 0.0f, 1.0f);
+                    vnVar2.setText(ag6.a0(null, null, 2131744772, Integer.valueOf(tl_starsRating.level)));
+                    vnVar.setText(ag6.a0(null, null, 2131744772, Integer.valueOf(tl_starsRating.level + 1)));
                     setArrowX(0.0f);
-                    q76 q76Var = this.e;
-                    q76Var.setScaleX(0.6f);
-                    q76Var.setScaleY(0.6f);
-                    q76Var.setAlpha(0.0f);
+                    z76 z76Var = this.e;
+                    z76Var.setScaleX(0.6f);
+                    z76Var.setScaleY(0.6f);
+                    z76Var.setAlpha(0.0f);
                     this.U = true;
                     this.V = true;
                     this.W = z;
@@ -391,23 +391,23 @@ public class LimitPreviewView extends LinearLayout implements ptb {
                     this.J.requestLayout();
                     requestLayout();
                     ViewPropertyAnimator duration = vnVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L);
-                    k63 k63Var = k63.h;
-                    duration.setInterpolator(k63Var).start();
-                    vnVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L).setInterpolator(k63Var).start();
+                    j63 j63Var = j63.h;
+                    duration.setInterpolator(j63Var).start();
+                    vnVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L).setInterpolator(j63Var).start();
                     setPremiumCountColor(this.M);
                     setDefaultTextColor(true);
                     i((int) tl_starsRating.stars, (int) tl_starsRating.next_level_stars);
                 }
                 this.a = 1.0f;
-                vnVar2.setText(qf6.a0(null, null, 2131744814, Integer.valueOf(tl_starsRating.level - 1)));
-                vnVar.setText(qf6.a0(null, null, 2131744814, Integer.valueOf(tl_starsRating.level)));
+                vnVar2.setText(ag6.a0(null, null, 2131744772, Integer.valueOf(tl_starsRating.level - 1)));
+                vnVar.setText(ag6.a0(null, null, 2131744772, Integer.valueOf(tl_starsRating.level)));
             }
             z = false;
             setArrowX(0.0f);
-            q76 q76Var2 = this.e;
-            q76Var2.setScaleX(0.6f);
-            q76Var2.setScaleY(0.6f);
-            q76Var2.setAlpha(0.0f);
+            z76 z76Var2 = this.e;
+            z76Var2.setScaleX(0.6f);
+            z76Var2.setScaleY(0.6f);
+            z76Var2.setAlpha(0.0f);
             this.U = true;
             this.V = true;
             this.W = z;
@@ -415,9 +415,9 @@ public class LimitPreviewView extends LinearLayout implements ptb {
             this.J.requestLayout();
             requestLayout();
             ViewPropertyAnimator duration2 = vnVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L);
-            k63 k63Var2 = k63.h;
-            duration2.setInterpolator(k63Var2).start();
-            vnVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L).setInterpolator(k63Var2).start();
+            j63 j63Var2 = j63.h;
+            duration2.setInterpolator(j63Var2).start();
+            vnVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L).setInterpolator(j63Var2).start();
             setPremiumCountColor(this.M);
             setDefaultTextColor(true);
             i((int) tl_starsRating.stars, (int) tl_starsRating.next_level_stars);
@@ -433,28 +433,28 @@ public class LimitPreviewView extends LinearLayout implements ptb {
                 valueAnimator.cancel();
             }
             this.M = false;
-            setRatingPaintColorKey(wtb.Fi);
+            setRatingPaintColorKey(lvb.Fi);
             long j = tl_starsRating.stars;
             vn vnVar = this.w;
             vn vnVar2 = this.O;
             if (j <= 0) {
                 this.a = 0.5f;
                 vnVar2.setText("");
-                vnVar.setText(qf6.M0(2131744813, null));
-                setRatingPaintColorKey(wtb.nk);
+                vnVar.setText(ag6.M0(2131744771, null));
+                setRatingPaintColorKey(lvb.nk);
                 this.M = true;
             } else {
                 if (tl_starsRating.next_level_stars != 0) {
                     long j2 = tl_starsRating.current_level_stars;
                     z = false;
-                    this.a = yze.a((j - j2) / (r14 - j2), 0.0f, 1.0f);
-                    vnVar2.setText(qf6.a0(null, null, 2131744814, Integer.valueOf(tl_starsRating.level)));
-                    vnVar.setText(qf6.a0(null, null, 2131744814, Integer.valueOf(tl_starsRating.level + 1)));
+                    this.a = p1f.a((j - j2) / (r14 - j2), 0.0f, 1.0f);
+                    vnVar2.setText(ag6.a0(null, null, 2131744772, Integer.valueOf(tl_starsRating.level)));
+                    vnVar.setText(ag6.a0(null, null, 2131744772, Integer.valueOf(tl_starsRating.level + 1)));
                     setArrowX(1.0f);
-                    q76 q76Var = this.e;
-                    q76Var.setScaleX(0.6f);
-                    q76Var.setScaleY(0.6f);
-                    q76Var.setAlpha(0.0f);
+                    z76 z76Var = this.e;
+                    z76Var.setScaleX(0.6f);
+                    z76Var.setScaleY(0.6f);
+                    z76Var.setAlpha(0.0f);
                     this.U = true;
                     this.V = true;
                     this.W = z;
@@ -462,23 +462,23 @@ public class LimitPreviewView extends LinearLayout implements ptb {
                     this.J.requestLayout();
                     requestLayout();
                     ViewPropertyAnimator duration = vnVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L);
-                    k63 k63Var = k63.h;
-                    duration.setInterpolator(k63Var).start();
-                    vnVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L).setInterpolator(k63Var).start();
+                    j63 j63Var = j63.h;
+                    duration.setInterpolator(j63Var).start();
+                    vnVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L).setInterpolator(j63Var).start();
                     setPremiumCountColor(this.M);
                     setDefaultTextColor(true);
                     i((int) tl_starsRating.stars, (int) tl_starsRating.next_level_stars);
                 }
                 this.a = 1.0f;
-                vnVar2.setText(qf6.a0(null, null, 2131744814, Integer.valueOf(tl_starsRating.level - 1)));
-                vnVar.setText(qf6.a0(null, null, 2131744814, Integer.valueOf(tl_starsRating.level)));
+                vnVar2.setText(ag6.a0(null, null, 2131744772, Integer.valueOf(tl_starsRating.level - 1)));
+                vnVar.setText(ag6.a0(null, null, 2131744772, Integer.valueOf(tl_starsRating.level)));
             }
             z = false;
             setArrowX(1.0f);
-            q76 q76Var2 = this.e;
-            q76Var2.setScaleX(0.6f);
-            q76Var2.setScaleY(0.6f);
-            q76Var2.setAlpha(0.0f);
+            z76 z76Var2 = this.e;
+            z76Var2.setScaleX(0.6f);
+            z76Var2.setScaleY(0.6f);
+            z76Var2.setAlpha(0.0f);
             this.U = true;
             this.V = true;
             this.W = z;
@@ -486,9 +486,9 @@ public class LimitPreviewView extends LinearLayout implements ptb {
             this.J.requestLayout();
             requestLayout();
             ViewPropertyAnimator duration2 = vnVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L);
-            k63 k63Var2 = k63.h;
-            duration2.setInterpolator(k63Var2).start();
-            vnVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L).setInterpolator(k63Var2).start();
+            j63 j63Var2 = j63.h;
+            duration2.setInterpolator(j63Var2).start();
+            vnVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(320L).setInterpolator(j63Var2).start();
             setPremiumCountColor(this.M);
             setDefaultTextColor(true);
             i((int) tl_starsRating.stars, (int) tl_starsRating.next_level_stars);
@@ -503,12 +503,12 @@ public class LimitPreviewView extends LinearLayout implements ptb {
         vn vnVar2 = this.w;
         if ((i2 == i3 && z) || (i = tL_premium_boostsStatus.next_level_boosts) == 0) {
             this.a = 1.0f;
-            vnVar.setText(qf6.a0("BoostsLevel", null, 2131753145, Integer.valueOf(tL_premium_boostsStatus.level - 1)));
-            vnVar2.setText(qf6.a0("BoostsLevel", null, 2131753145, Integer.valueOf(tL_premium_boostsStatus.level)));
+            vnVar.setText(ag6.a0("BoostsLevel", null, 2131753145, Integer.valueOf(tL_premium_boostsStatus.level - 1)));
+            vnVar2.setText(ag6.a0("BoostsLevel", null, 2131753145, Integer.valueOf(tL_premium_boostsStatus.level)));
         } else {
-            this.a = yze.a((i3 - i2) / (i - i2), 0.0f, 1.0f);
-            vnVar.setText(qf6.a0("BoostsLevel", null, 2131753145, Integer.valueOf(tL_premium_boostsStatus.level)));
-            vnVar2.setText(qf6.a0("BoostsLevel", null, 2131753145, Integer.valueOf(tL_premium_boostsStatus.level + 1)));
+            this.a = p1f.a((i3 - i2) / (i - i2), 0.0f, 1.0f);
+            vnVar.setText(ag6.a0("BoostsLevel", null, 2131753145, Integer.valueOf(tL_premium_boostsStatus.level)));
+            vnVar2.setText(ag6.a0("BoostsLevel", null, 2131753145, Integer.valueOf(tL_premium_boostsStatus.level + 1)));
         }
         ((FrameLayout.LayoutParams) vnVar2.getLayoutParams()).gravity = 5;
         setType(17);
@@ -530,15 +530,15 @@ public class LimitPreviewView extends LinearLayout implements ptb {
         spannableStringBuilder.append((CharSequence) "d").setSpan(new no2(this.r, 0), 0, 1, 0);
         byte b = 2;
         spannableStringBuilder.append((CharSequence) " ").setSpan(new RelativeSizeSpan(0.8f), 1, 2, 0);
-        spannableStringBuilder.append((CharSequence) (i > 1200 ? qf6.S(null, i) : qf6.E(i, ',')));
+        spannableStringBuilder.append((CharSequence) (i > 1200 ? ag6.S(null, i) : ag6.E(i, ',')));
         int length = spannableStringBuilder.length();
         spannableStringBuilder.append((CharSequence) "\u200a/\u200a");
-        spannableStringBuilder.append((CharSequence) (i2 > 1200 ? qf6.S(null, i2) : qf6.E(i2, ',')));
-        spannableStringBuilder.setSpan(new al(b, es7.z2, z), length, spannableStringBuilder.length(), 33);
+        spannableStringBuilder.append((CharSequence) (i2 > 1200 ? ag6.S(null, i2) : ag6.E(i2, ',')));
+        spannableStringBuilder.setSpan(new al(b, rt7.z2, z), length, spannableStringBuilder.length(), 33);
         spannableStringBuilder.setSpan(new RelativeSizeSpan(0.65f), length, spannableStringBuilder.length(), 33);
-        q76 q76Var = this.e;
-        q76Var.f = spannableStringBuilder;
-        q76Var.requestLayout();
+        z76 z76Var = this.e;
+        z76Var.f = spannableStringBuilder;
+        z76Var.requestLayout();
     }
 
     public final void j(int i, boolean z) {
@@ -557,68 +557,68 @@ public class LimitPreviewView extends LinearLayout implements ptb {
         spannableStringBuilder.append((CharSequence) "d").setSpan(no2Var, 0, 1, 0);
         if (i >= 0 || !this.i0) {
             spannableStringBuilder.append((CharSequence) " ").setSpan(new RelativeSizeSpan(0.8f), 1, 2, 0);
-            spannableStringBuilder.append((CharSequence) qf6.E(i, ','));
+            spannableStringBuilder.append((CharSequence) ag6.E(i, ','));
         }
-        q76 q76Var = this.e;
+        z76 z76Var = this.e;
         if (z) {
-            SpannableStringBuilder spannableStringBuilder2 = q76Var.f;
-            q76Var.f = spannableStringBuilder;
-            TextPaint textPaint = q76Var.c;
-            ArrayList arrayList = q76Var.h;
-            if (q76Var.d != null) {
+            SpannableStringBuilder spannableStringBuilder2 = z76Var.f;
+            z76Var.f = spannableStringBuilder;
+            TextPaint textPaint = z76Var.c;
+            ArrayList arrayList = z76Var.h;
+            if (z76Var.d != null) {
                 arrayList.clear();
-                SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(q76Var.f);
-                int length = q76Var.f.length() - 1;
+                SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(z76Var.f);
+                int length = z76Var.f.length() - 1;
                 int i2 = 0;
                 while (length >= 0) {
                     char charAt = length < spannableStringBuilder2.length() ? spannableStringBuilder2.charAt(length) : ' ';
-                    if (charAt != q76Var.f.charAt(length) && Character.isDigit(q76Var.f.charAt(length))) {
-                        p76 p76Var = new p76();
-                        arrayList.add(p76Var);
-                        p76Var.e = q76Var.d.getSecondaryHorizontal(length);
-                        p76Var.a = true;
+                    if (charAt != z76Var.f.charAt(length) && Character.isDigit(z76Var.f.charAt(length))) {
+                        y76 y76Var = new y76();
+                        arrayList.add(y76Var);
+                        y76Var.e = z76Var.d.getSecondaryHorizontal(length);
+                        y76Var.a = true;
                         if (i2 >= 1) {
                             i2 = 0;
                         }
                         int i3 = i2 + 1;
                         String valueOf = String.valueOf(charAt);
-                        int i4 = (int) q76Var.e;
+                        int i4 = (int) z76Var.e;
                         Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
                         StaticLayout staticLayout = new StaticLayout(valueOf, textPaint, i4, alignment, 1.0f, 0.0f, false);
-                        ArrayList arrayList2 = p76Var.b;
+                        ArrayList arrayList2 = y76Var.b;
                         arrayList2.add(staticLayout);
-                        arrayList2.add(new StaticLayout(String.valueOf(q76Var.f.charAt(length)), textPaint, (int) q76Var.e, alignment, 1.0f, 0.0f, false));
-                        spannableStringBuilder3.setSpan(new d03(b2), length, length + 1, 0);
+                        arrayList2.add(new StaticLayout(String.valueOf(z76Var.f.charAt(length)), textPaint, (int) z76Var.e, alignment, 1.0f, 0.0f, false));
+                        spannableStringBuilder3.setSpan(new c03(b2), length, length + 1, 0);
                         i2 = i3;
                     }
                     length--;
                 }
-                q76Var.n = new StaticLayout(spannableStringBuilder3, textPaint, pl.M(12.0f) + ((int) q76Var.e), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                z76Var.n = new StaticLayout(spannableStringBuilder3, textPaint, pl.M(12.0f) + ((int) z76Var.e), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
                 for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                    q76Var.r = true;
-                    p76 p76Var2 = (p76) arrayList.get(i5);
+                    z76Var.r = true;
+                    y76 y76Var2 = (y76) arrayList.get(i5);
                     ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    p76Var2.f = ofFloat;
-                    ofFloat.addUpdateListener(new n76(q76Var, p76Var2, b));
-                    p76Var2.f.addListener(new o76(q76Var, p76Var2, b2));
-                    p76Var2.f.setInterpolator(k63.g);
-                    p76Var2.f.setDuration(250L);
-                    p76Var2.f.setStartDelay(((arrayList.size() - 1) - i5) * 60);
-                    p76Var2.f.start();
+                    y76Var2.f = ofFloat;
+                    ofFloat.addUpdateListener(new w76(z76Var, y76Var2, b));
+                    y76Var2.f.addListener(new x76(z76Var, y76Var2, b2));
+                    y76Var2.f.setInterpolator(j63.g);
+                    y76Var2.f.setDuration(250L);
+                    y76Var2.f.setStartDelay(((arrayList.size() - 1) - i5) * 60);
+                    y76Var2.f.start();
                 }
             }
         } else {
-            q76Var.f = spannableStringBuilder;
+            z76Var.f = spannableStringBuilder;
         }
-        q76Var.requestLayout();
+        z76Var.requestLayout();
     }
 
     public final void k(TL_stars.StarGiftUpgradePrice starGiftUpgradePrice, long j, TL_stars.StarGiftUpgradePrice starGiftUpgradePrice2) {
         this.N = true;
-        setRatingPaintColorKey(wtb.Fi);
+        setRatingPaintColorKey(lvb.Fi);
         this.a = pl.z1(j, starGiftUpgradePrice.upgrade_stars, starGiftUpgradePrice2.upgrade_stars);
-        this.O.setText(qf6.H(',', "Stars", (int) starGiftUpgradePrice.upgrade_stars));
-        String H = qf6.H(',', "Stars", (int) starGiftUpgradePrice2.upgrade_stars);
+        this.O.setText(ag6.H(',', "Stars", (int) starGiftUpgradePrice.upgrade_stars));
+        String H = ag6.H(',', "Stars", (int) starGiftUpgradePrice2.upgrade_stars);
         vn vnVar = this.w;
         vnVar.setText(H);
         ((FrameLayout.LayoutParams) vnVar.getLayoutParams()).gravity = 5;
@@ -654,51 +654,51 @@ public class LimitPreviewView extends LinearLayout implements ptb {
         super.onLayout(z, i, i2, i3, i4);
         boolean z4 = this.a0;
         float f7 = 0.5f;
-        q76 q76Var = this.e;
-        if (!z4 && !this.U && (this.d || q76Var == null || !this.I || this.K)) {
+        z76 z76Var = this.e;
+        if (!z4 && !this.U && (this.d || z76Var == null || !this.I || this.K)) {
             if (this.Q) {
                 if (this.V || this.W) {
                     return;
                 }
-                q76Var.setAlpha(1.0f);
-                q76Var.setScaleX(1.0f);
-                q76Var.setScaleY(1.0f);
+                z76Var.setAlpha(1.0f);
+                z76Var.setScaleX(1.0f);
+                z76Var.setScaleY(1.0f);
                 return;
             }
             if (!this.K) {
-                if (q76Var != null) {
-                    q76Var.setAlpha(0.0f);
+                if (z76Var != null) {
+                    z76Var.setAlpha(0.0f);
                     return;
                 }
                 return;
             }
-            float measuredWidth2 = (((getMeasuredWidth() - (r0 << 1)) * 0.5f) + pl.M(14.0f)) - (q76Var.getMeasuredWidth() / 2.0f);
+            float measuredWidth2 = (((getMeasuredWidth() - (r0 << 1)) * 0.5f) + pl.M(14.0f)) - (z76Var.getMeasuredWidth() / 2.0f);
             if (this.d) {
-                q76Var.setAlpha(1.0f);
-                q76Var.setScaleX(1.0f);
-                q76Var.setScaleY(1.0f);
+                z76Var.setAlpha(1.0f);
+                z76Var.setScaleX(1.0f);
+                z76Var.setScaleY(1.0f);
             } else if (this.I) {
                 this.d = true;
-                q76Var.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(200L).setInterpolator(new OvershootInterpolator()).start();
+                z76Var.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(200L).setInterpolator(new OvershootInterpolator()).start();
             } else {
-                q76Var.setAlpha(0.0f);
-                q76Var.setScaleX(0.0f);
-                q76Var.setScaleY(0.0f);
+                z76Var.setAlpha(0.0f);
+                z76Var.setScaleX(0.0f);
+                z76Var.setScaleY(0.0f);
             }
-            q76Var.setTranslationX(measuredWidth2);
+            z76Var.setTranslationX(measuredWidth2);
             return;
         }
         int M = pl.M(14.0f);
         boolean z5 = this.U || this.a0;
         this.a0 = false;
         this.U = false;
-        float translationX = z5 ? q76Var.getTranslationX() : 0.0f;
+        float translationX = z5 ? z76Var.getTranslationX() : 0.0f;
         float f8 = M;
         int i5 = M << 1;
-        float max = (Math.max(this.n, (getMeasuredWidth() - i5) * this.y) + f8) - (q76Var.getMeasuredWidth() / 2.0f);
+        float max = (Math.max(this.n, (getMeasuredWidth() - i5) * this.y) + f8) - (z76Var.getMeasuredWidth() / 2.0f);
         if (this.R) {
-            float f9 = q76Var.s;
-            measuredWidth = Utilities.i(max, (getMeasuredWidth() - M) - q76Var.getMeasuredWidth(), f8);
+            float f9 = z76Var.s;
+            measuredWidth = Utilities.i(max, (getMeasuredWidth() - M) - z76Var.getMeasuredWidth(), f8);
             int i6 = this.n;
             if (i6 <= 0) {
                 f4 = measuredWidth;
@@ -710,7 +710,7 @@ public class LimitPreviewView extends LinearLayout implements ptb {
                 f2 = f;
                 f3 = 1.0f;
             } else {
-                f3 = Utilities.i((this.n - (measuredWidth - f8)) / q76Var.getMeasuredWidth(), 1.0f, 0.0f);
+                f3 = Utilities.i((this.n - (measuredWidth - f8)) / z76Var.getMeasuredWidth(), 1.0f, 0.0f);
                 f4 = measuredWidth;
                 f2 = f9;
             }
@@ -722,8 +722,8 @@ public class LimitPreviewView extends LinearLayout implements ptb {
                 f8 = max;
                 f = 0.5f;
             }
-            if (f8 > (getMeasuredWidth() - M) - q76Var.getMeasuredWidth()) {
-                measuredWidth = (getMeasuredWidth() - M) - q76Var.getMeasuredWidth();
+            if (f8 > (getMeasuredWidth() - M) - z76Var.getMeasuredWidth()) {
+                measuredWidth = (getMeasuredWidth() - M) - z76Var.getMeasuredWidth();
                 f4 = measuredWidth;
                 f2 = f;
                 f3 = 1.0f;
@@ -736,36 +736,36 @@ public class LimitPreviewView extends LinearLayout implements ptb {
         final boolean z6 = this.V;
         final boolean z7 = this.W;
         if (!z6 && !z7) {
-            q76Var.setAlpha(1.0f);
+            z76Var.setAlpha(1.0f);
         }
-        q76Var.setTranslationX(translationX);
-        q76Var.setPivotX(q76Var.getMeasuredWidth() / 2.0f);
-        q76Var.setPivotY(q76Var.getMeasuredHeight());
+        z76Var.setTranslationX(translationX);
+        z76Var.setPivotX(z76Var.getMeasuredWidth() / 2.0f);
+        z76Var.setPivotY(z76Var.getMeasuredHeight());
         if (!z5) {
-            q76Var.setScaleX(0.0f);
-            q76Var.setScaleY(0.0f);
-            TextPaint textPaint2 = q76Var.c;
-            ArrayList arrayList = q76Var.h;
+            z76Var.setScaleX(0.0f);
+            z76Var.setScaleY(0.0f);
+            TextPaint textPaint2 = z76Var.c;
+            ArrayList arrayList = z76Var.h;
             arrayList.clear();
-            LimitPreviewView limitPreviewView = q76Var.E;
+            LimitPreviewView limitPreviewView = z76Var.E;
             if (!limitPreviewView.Q || limitPreviewView.b != 0) {
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(q76Var.f);
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(z76Var.f);
                 int i7 = 0;
                 int i8 = 0;
                 boolean z8 = true;
-                while (i7 < q76Var.f.length()) {
-                    if (Character.isDigit(q76Var.f.charAt(i7))) {
-                        p76 p76Var = new p76();
-                        arrayList.add(p76Var);
+                while (i7 < z76Var.f.length()) {
+                    if (Character.isDigit(z76Var.f.charAt(i7))) {
+                        y76 y76Var = new y76();
+                        arrayList.add(y76Var);
                         f6 = f2;
-                        p76Var.e = q76Var.d.getSecondaryHorizontal(i7);
-                        p76Var.d = z8;
+                        y76Var.e = z76Var.d.getSecondaryHorizontal(i7);
+                        y76Var.d = z8;
                         if (i8 >= 1) {
                             z8 = !z8;
                             i8 = 0;
                         }
                         i8++;
-                        int charAt = q76Var.f.charAt(i7) - '0';
+                        int charAt = z76Var.f.charAt(i7) - '0';
                         if (charAt == 0) {
                             charAt = 10;
                         }
@@ -774,13 +774,13 @@ public class LimitPreviewView extends LinearLayout implements ptb {
                         while (i9 <= charAt) {
                             int i10 = charAt;
                             TextPaint textPaint3 = textPaint2;
-                            p76Var.b.add(new StaticLayout(String.valueOf(i9 == 10 ? 0 : i9), textPaint3, (int) q76Var.e, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false));
+                            y76Var.b.add(new StaticLayout(String.valueOf(i9 == 10 ? 0 : i9), textPaint3, (int) z76Var.e, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false));
                             i9++;
                             textPaint2 = textPaint3;
                             charAt = i10;
                         }
                         textPaint = textPaint2;
-                        spannableStringBuilder.setSpan(new d03((byte) 1), i7, i7 + 1, 0);
+                        spannableStringBuilder.setSpan(new c03((byte) 1), i7, i7 + 1, 0);
                     } else {
                         f6 = f2;
                         z3 = z5;
@@ -793,18 +793,18 @@ public class LimitPreviewView extends LinearLayout implements ptb {
                 }
                 f5 = f2;
                 z2 = z5;
-                q76Var.n = new StaticLayout(spannableStringBuilder, textPaint2, pl.M(12.0f) + ((int) q76Var.e), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                z76Var.n = new StaticLayout(spannableStringBuilder, textPaint2, pl.M(12.0f) + ((int) z76Var.e), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
                 for (int i11 = 0; i11 < arrayList.size(); i11++) {
-                    q76Var.r = true;
-                    p76 p76Var2 = (p76) arrayList.get(i11);
+                    z76Var.r = true;
+                    y76 y76Var2 = (y76) arrayList.get(i11);
                     ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    p76Var2.f = ofFloat;
-                    ofFloat.addUpdateListener(new n76(q76Var, p76Var2, (byte) 1));
-                    p76Var2.f.addListener(new o76(q76Var, p76Var2, (byte) 0));
-                    p76Var2.f.setInterpolator(k63.g);
-                    p76Var2.f.setDuration(750L);
-                    p76Var2.f.setStartDelay(((arrayList.size() - 1) - i11) * 60);
-                    p76Var2.f.start();
+                    y76Var2.f = ofFloat;
+                    ofFloat.addUpdateListener(new w76(z76Var, y76Var2, (byte) 1));
+                    y76Var2.f.addListener(new x76(z76Var, y76Var2, (byte) 0));
+                    y76Var2.f.setInterpolator(j63.g);
+                    y76Var2.f.setDuration(750L);
+                    y76Var2.f.setStartDelay(((arrayList.size() - 1) - i11) * 60);
+                    y76Var2.f.start();
                 }
                 ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
                 this.j0 = ofFloat2;
@@ -818,65 +818,65 @@ public class LimitPreviewView extends LinearLayout implements ptb {
                 final boolean z10 = z2;
                 final float f12 = f3;
                 final float f13 = translationX;
-                ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: l76
+                ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: u76
                     @Override // android.animation.ValueAnimator.AnimatorUpdateListener
                     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
                         int i12 = LimitPreviewView.p0;
                         LimitPreviewView limitPreviewView2 = LimitPreviewView.this;
-                        q76 q76Var2 = limitPreviewView2.e;
+                        z76 z76Var2 = limitPreviewView2.e;
                         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                         float min = Math.min(1.0f, floatValue);
                         if (floatValue > 1.0f && z9) {
                             if (!limitPreviewView2.H) {
                                 limitPreviewView2.H = true;
                                 try {
-                                    q76Var2.performHapticFeedback(3);
+                                    z76Var2.performHapticFeedback(3);
                                 } catch (Exception unused) {
                                 }
                             }
-                            q76Var2.setRotation(((floatValue - 1.0f) * 60.0f) + limitPreviewView2.c0);
+                            z76Var2.setRotation(((floatValue - 1.0f) * 60.0f) + limitPreviewView2.c0);
                         } else if (!limitPreviewView2.k0) {
-                            q76Var2.setRotation(limitPreviewView2.c0);
+                            z76Var2.setRotation(limitPreviewView2.c0);
                         }
                         if (valueAnimator == limitPreviewView2.j0) {
-                            q76Var2.setTranslationX(pl.T1(f13, f4, min));
+                            z76Var2.setTranslationX(pl.T1(f13, f4, min));
                             float T1 = pl.T1(f11, f12, min);
-                            if (q76Var2.s != T1) {
-                                q76Var2.s = T1;
-                                q76Var2.w = true;
-                                q76Var2.invalidate();
+                            if (z76Var2.s != T1) {
+                                z76Var2.s = T1;
+                                z76Var2.w = true;
+                                z76Var2.invalidate();
                             }
-                            q76Var2.setPivotX(q76Var2.getMeasuredWidth() * T1);
+                            z76Var2.setPivotX(z76Var2.getMeasuredWidth() * T1);
                         }
                         float min2 = Math.min(1.0f, 2.0f * min);
                         if (z10) {
                             limitPreviewView2.n = (int) pl.T1(limitPreviewView2.b0, f10, min);
                             limitPreviewView2.J.invalidate();
                         } else {
-                            q76Var2.setScaleX(min2);
-                            q76Var2.setScaleY(min2);
+                            z76Var2.setScaleX(min2);
+                            z76Var2.setScaleY(min2);
                         }
                         if (z6) {
-                            q76Var2.setScaleX(pl.T1(0.6f, 1.0f, floatValue));
-                            q76Var2.setScaleY(pl.T1(0.6f, 1.0f, floatValue));
-                            q76Var2.setAlpha(floatValue);
+                            z76Var2.setScaleX(pl.T1(0.6f, 1.0f, floatValue));
+                            z76Var2.setScaleY(pl.T1(0.6f, 1.0f, floatValue));
+                            z76Var2.setAlpha(floatValue);
                         } else if (z7) {
                             float f14 = 1.0f - floatValue;
-                            q76Var2.setScaleX(pl.T1(0.6f, 1.0f, f14));
-                            q76Var2.setScaleY(pl.T1(0.6f, 1.0f, f14));
-                            q76Var2.setAlpha(f14);
+                            z76Var2.setScaleX(pl.T1(0.6f, 1.0f, f14));
+                            z76Var2.setScaleY(pl.T1(0.6f, 1.0f, f14));
+                            z76Var2.setAlpha(f14);
                         }
                     }
                 });
-                this.j0.addListener(new ai4((byte) 10, this, z9));
+                this.j0.addListener(new ki4((byte) 10, this, z9));
                 this.j0.setInterpolator(new OvershootInterpolator());
                 if (this.a0) {
                     ValueAnimator valueAnimator = this.j0;
                     if (z7) {
-                        valueAnimator.setInterpolator(k63.i);
+                        valueAnimator.setInterpolator(j63.i);
                         this.j0.setDuration(320L);
                     } else if (z6) {
-                        valueAnimator.setInterpolator(k63.h);
+                        valueAnimator.setInterpolator(j63.h);
                         this.j0.setDuration(500L);
                     } else {
                         valueAnimator.setDuration(1000L);
@@ -884,7 +884,7 @@ public class LimitPreviewView extends LinearLayout implements ptb {
                     }
                 } else {
                     ValueAnimator ofFloat3 = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    ofFloat3.addUpdateListener(new yh4((Object) this, (byte) 21));
+                    ofFloat3.addUpdateListener(new zb4((Object) this, (byte) 25));
                     ofFloat3.setDuration(500L);
                     ofFloat3.start();
                     this.j0.setDuration(600L);
@@ -906,57 +906,57 @@ public class LimitPreviewView extends LinearLayout implements ptb {
         final boolean z102 = z2;
         final float f122 = f3;
         final float f132 = translationX;
-        ofFloat22.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: l76
+        ofFloat22.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: u76
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
                 int i12 = LimitPreviewView.p0;
                 LimitPreviewView limitPreviewView2 = LimitPreviewView.this;
-                q76 q76Var2 = limitPreviewView2.e;
+                z76 z76Var2 = limitPreviewView2.e;
                 float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
                 float min = Math.min(1.0f, floatValue);
                 if (floatValue > 1.0f && z92) {
                     if (!limitPreviewView2.H) {
                         limitPreviewView2.H = true;
                         try {
-                            q76Var2.performHapticFeedback(3);
+                            z76Var2.performHapticFeedback(3);
                         } catch (Exception unused) {
                         }
                     }
-                    q76Var2.setRotation(((floatValue - 1.0f) * 60.0f) + limitPreviewView2.c0);
+                    z76Var2.setRotation(((floatValue - 1.0f) * 60.0f) + limitPreviewView2.c0);
                 } else if (!limitPreviewView2.k0) {
-                    q76Var2.setRotation(limitPreviewView2.c0);
+                    z76Var2.setRotation(limitPreviewView2.c0);
                 }
                 if (valueAnimator2 == limitPreviewView2.j0) {
-                    q76Var2.setTranslationX(pl.T1(f132, f4, min));
+                    z76Var2.setTranslationX(pl.T1(f132, f4, min));
                     float T1 = pl.T1(f112, f122, min);
-                    if (q76Var2.s != T1) {
-                        q76Var2.s = T1;
-                        q76Var2.w = true;
-                        q76Var2.invalidate();
+                    if (z76Var2.s != T1) {
+                        z76Var2.s = T1;
+                        z76Var2.w = true;
+                        z76Var2.invalidate();
                     }
-                    q76Var2.setPivotX(q76Var2.getMeasuredWidth() * T1);
+                    z76Var2.setPivotX(z76Var2.getMeasuredWidth() * T1);
                 }
                 float min2 = Math.min(1.0f, 2.0f * min);
                 if (z102) {
                     limitPreviewView2.n = (int) pl.T1(limitPreviewView2.b0, f102, min);
                     limitPreviewView2.J.invalidate();
                 } else {
-                    q76Var2.setScaleX(min2);
-                    q76Var2.setScaleY(min2);
+                    z76Var2.setScaleX(min2);
+                    z76Var2.setScaleY(min2);
                 }
                 if (z6) {
-                    q76Var2.setScaleX(pl.T1(0.6f, 1.0f, floatValue));
-                    q76Var2.setScaleY(pl.T1(0.6f, 1.0f, floatValue));
-                    q76Var2.setAlpha(floatValue);
+                    z76Var2.setScaleX(pl.T1(0.6f, 1.0f, floatValue));
+                    z76Var2.setScaleY(pl.T1(0.6f, 1.0f, floatValue));
+                    z76Var2.setAlpha(floatValue);
                 } else if (z7) {
                     float f14 = 1.0f - floatValue;
-                    q76Var2.setScaleX(pl.T1(0.6f, 1.0f, f14));
-                    q76Var2.setScaleY(pl.T1(0.6f, 1.0f, f14));
-                    q76Var2.setAlpha(f14);
+                    z76Var2.setScaleX(pl.T1(0.6f, 1.0f, f14));
+                    z76Var2.setScaleY(pl.T1(0.6f, 1.0f, f14));
+                    z76Var2.setAlpha(f14);
                 }
             }
         });
-        this.j0.addListener(new ai4((byte) 10, this, z92));
+        this.j0.addListener(new ki4((byte) 10, this, z92));
         this.j0.setInterpolator(new OvershootInterpolator());
         if (this.a0) {
         }
@@ -965,11 +965,11 @@ public class LimitPreviewView extends LinearLayout implements ptb {
     }
 
     public void setBagePosition(float f) {
-        this.y = yze.a(f, 0.1f, 0.9f);
+        this.y = p1f.a(f, 0.1f, 0.9f);
     }
 
-    public void setDarkGradientProvider(r76 r76Var) {
-        this.f0 = r76Var;
+    public void setDarkGradientProvider(a86 a86Var) {
+        this.f0 = a86Var;
     }
 
     public void setHideNegativeValues(boolean z) {
@@ -986,7 +986,7 @@ public class LimitPreviewView extends LinearLayout implements ptb {
 
     public void setStarRating(TL_stars.Tl_starsRating tl_starsRating) {
         this.M = false;
-        setRatingPaintColorKey(wtb.Fi);
+        setRatingPaintColorKey(lvb.Fi);
         long j = tl_starsRating.current_level_stars;
         long j2 = tl_starsRating.stars;
         vn vnVar = this.O;
@@ -994,18 +994,18 @@ public class LimitPreviewView extends LinearLayout implements ptb {
         if (j2 <= 0) {
             this.a = 0.5f;
             vnVar.setText("");
-            vnVar2.setText(qf6.M0(2131744813, null));
-            setRatingPaintColorKey(wtb.nk);
+            vnVar2.setText(ag6.M0(2131744771, null));
+            setRatingPaintColorKey(lvb.nk);
             this.M = true;
         } else {
             if (tl_starsRating.next_level_stars == 0) {
                 this.a = 1.0f;
-                vnVar.setText(qf6.a0(null, null, 2131744814, Integer.valueOf(tl_starsRating.level - 1)));
-                vnVar2.setText(qf6.a0(null, null, 2131744814, Integer.valueOf(tl_starsRating.level)));
+                vnVar.setText(ag6.a0(null, null, 2131744772, Integer.valueOf(tl_starsRating.level - 1)));
+                vnVar2.setText(ag6.a0(null, null, 2131744772, Integer.valueOf(tl_starsRating.level)));
             } else {
-                this.a = yze.a((j2 - j) / (r12 - j), 0.0f, 1.0f);
-                vnVar.setText(qf6.a0(null, null, 2131744814, Integer.valueOf(tl_starsRating.level)));
-                vnVar2.setText(qf6.a0(null, null, 2131744814, Integer.valueOf(tl_starsRating.level + 1)));
+                this.a = p1f.a((j2 - j) / (r12 - j), 0.0f, 1.0f);
+                vnVar.setText(ag6.a0(null, null, 2131744772, Integer.valueOf(tl_starsRating.level)));
+                vnVar2.setText(ag6.a0(null, null, 2131744772, Integer.valueOf(tl_starsRating.level + 1)));
             }
         }
         ((FrameLayout.LayoutParams) vnVar2.getLayoutParams()).gravity = 5;
@@ -1020,8 +1020,8 @@ public class LimitPreviewView extends LinearLayout implements ptb {
         this.S = true;
     }
 
-    public void setStaticGradinet(gq8 gq8Var) {
-        this.F = gq8Var;
+    public void setStaticGradinet(pr8 pr8Var) {
+        this.F = pr8Var;
     }
 
     public void setStatus(int i, int i2, boolean z) {
@@ -1029,7 +1029,7 @@ public class LimitPreviewView extends LinearLayout implements ptb {
             z = false;
         }
         this.b = i;
-        this.a = yze.a(i / i2, 0.0f, 1.0f);
+        this.a = p1f.a(i / i2, 0.0f, 1.0f);
         if (z) {
             this.a0 = true;
             this.b0 = this.n;
@@ -1050,65 +1050,65 @@ public class LimitPreviewView extends LinearLayout implements ptb {
     public void setType(int i) {
         vn vnVar = this.w;
         int i2 = this.r;
-        q76 q76Var = this.e;
+        z76 z76Var = this.e;
         if (i == 6) {
-            if (q76Var != null) {
+            if (z76Var != null) {
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                 spannableStringBuilder.append((CharSequence) "d ").setSpan(new no2(i2, 0), 0, 1, 0);
-                spannableStringBuilder.append((CharSequence) (ygc.h(ygc.t0).p() ? "4 GB" : "2 GB"));
-                q76Var.f = spannableStringBuilder;
+                spannableStringBuilder.append((CharSequence) (nic.h(nic.t0).p() ? "4 GB" : "2 GB"));
+                z76Var.f = spannableStringBuilder;
             }
             vnVar.setText("4 GB");
             return;
         }
         if (i == 11) {
-            if (q76Var != null) {
+            if (z76Var != null) {
                 SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
                 spannableStringBuilder2.append((CharSequence) "d").setSpan(new no2(i2, 0), 0, 1, 0);
-                q76Var.f = spannableStringBuilder2;
+                z76Var.f = spannableStringBuilder2;
             }
             vnVar.setText("");
         }
     }
 
-    @Override // ptb
+    @Override // evb
     public final void updateColors() {
         vn vnVar;
         vn vnVar2;
-        stb stbVar = this.T;
+        hvb hvbVar = this.T;
         try {
             if (this.o0 && (vnVar2 = this.O) != null) {
-                vnVar2.setTextColor(wtb.v0(wtb.G6, stbVar));
+                vnVar2.setTextColor(lvb.v0(lvb.G6, hvbVar));
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
         }
         try {
             if (this.m0 && (vnVar = this.w) != null) {
-                vnVar.setTextColor(wtb.v0(wtb.G6, stbVar));
+                vnVar.setTextColor(lvb.v0(lvb.G6, hvbVar));
             }
             int i = this.n0;
             if (i >= 0) {
-                this.L.setColor(wtb.v0(i, stbVar));
+                this.L.setColor(lvb.v0(i, hvbVar));
                 hp0 hp0Var = this.J;
                 if (hp0Var != null) {
                     hp0Var.invalidate();
                 }
-                q76 q76Var = this.e;
-                if (q76Var != null) {
-                    q76Var.invalidate();
+                z76 z76Var = this.e;
+                if (z76Var != null) {
+                    z76Var.invalidate();
                 }
             }
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ef4.g(e2, true);
         }
     }
 
-    @Override // ptb
+    @Override // evb
     public final void addColorKeys(HashSet hashSet) {
     }
 
-    public LimitPreviewView(Context context, int i, int i2, int i3, stb stbVar) {
-        this(context, i, i2, i3, 0.5f, stbVar);
+    public LimitPreviewView(Context context, int i, int i2, int i3, hvb hvbVar) {
+        this(context, i, i2, i3, 0.5f, hvbVar);
     }
 }

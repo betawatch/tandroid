@@ -7,7 +7,7 @@ import java.util.Iterator;
 import org.telegram.messenger.camera.CameraView;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class g0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -31,15 +31,15 @@ public final /* synthetic */ class g0 implements ValueAnimator.AnimatorUpdateLis
                 i0Var.requestLayout();
                 break;
             case 1:
-                w7 w7Var = (w7) obj;
-                w7Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                w7Var.invalidate();
+                x7 x7Var = (x7) obj;
+                x7Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                x7Var.invalidate();
                 break;
             case 2:
-                a8 a8Var = (a8) obj;
+                b8 b8Var = (b8) obj;
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                a8Var.setTextColor(mo2.f(floatValue, -1, -9194260));
-                a8Var.setIconColor(mo2.f(floatValue, -1, -9194260));
+                b8Var.setTextColor(mo2.f(floatValue, -1, -9194260));
+                b8Var.setIconColor(mo2.f(floatValue, -1, -9194260));
                 break;
             case 3:
                 ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) obj;
@@ -47,7 +47,7 @@ public final /* synthetic */ class g0 implements ValueAnimator.AnimatorUpdateLis
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 while (i < itemsCount) {
                     View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.M.getChildAt(i);
-                    if (!(childAt instanceof j8)) {
+                    if (!(childAt instanceof k8)) {
                         float s = pl.s(floatValue2, actionBarPopupWindow$ActionBarPopupWindowLayout.w ? (itemsCount - 1) - i : i, itemsCount, 4.0f);
                         childAt.setTranslationY((1.0f - s) * pl.M(-6.0f));
                         childAt.setAlpha(s * (childAt.isEnabled() ? 1.0f : 0.5f));
@@ -62,11 +62,11 @@ public final /* synthetic */ class g0 implements ValueAnimator.AnimatorUpdateLis
                     if (hbVar.r) {
                         floatValue3 = 1.0f - floatValue3;
                     }
-                    float z = (int) en4.z(1.0f, floatValue3, hbVar.q, hbVar.p * floatValue3);
-                    if (!(hbVar instanceof ea2)) {
-                        hbVar.a.setTranslationY(z);
+                    float A = (int) tg4.A(1.0f, floatValue3, hbVar.q, hbVar.p * floatValue3);
+                    if (!(hbVar instanceof da2)) {
+                        hbVar.a.setTranslationY(A);
                     }
-                    hbVar.e(-z, floatValue3, hbVar.s);
+                    hbVar.e(-A, floatValue3, hbVar.s);
                     break;
                 }
                 break;
@@ -74,9 +74,9 @@ public final /* synthetic */ class g0 implements ValueAnimator.AnimatorUpdateLis
                 un unVar = (un) obj;
                 float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 unVar.q = floatValue4;
-                k63 k63Var = unVar.x;
-                if (k63Var != null) {
-                    floatValue4 = k63Var.getInterpolation(floatValue4);
+                j63 j63Var = unVar.x;
+                if (j63Var != null) {
+                    floatValue4 = j63Var.getInterpolation(floatValue4);
                 }
                 unVar.r = floatValue4;
                 unVar.invalidateSelf();
@@ -214,17 +214,17 @@ public final /* synthetic */ class g0 implements ValueAnimator.AnimatorUpdateLis
                 qc1Var.invalidate();
                 break;
             case 27:
-                ij1 ij1Var = (ij1) obj;
-                ij1Var.b.a(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                ij1Var.b.invalidateSelf();
+                hj1 hj1Var = (hj1) obj;
+                hj1Var.b.a(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                hj1Var.b.invalidateSelf();
                 break;
             case 28:
-                ul1 ul1Var = (ul1) obj;
-                ul1Var.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ul1Var.g.a.invalidate();
+                tl1 tl1Var = (tl1) obj;
+                tl1Var.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tl1Var.g.a.invalidate();
                 break;
             default:
-                ((e63) obj).a(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((d63) obj).a(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
         }
     }

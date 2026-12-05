@@ -1,6 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class ekf {
+public final class ekf {
+    public Object a;
+    public erf b;
+    public btf c;
+    public boolean d;
+
+    public final void a(Object obj) {
+        this.d = true;
+        erf erfVar = this.b;
+        if (erfVar != null) {
+            qpf qpfVar = erfVar.b;
+            qpfVar.getClass();
+            if (obj == null) {
+                obj = vhf.h;
+            }
+            if (vhf.f.d(qpfVar, null, obj)) {
+                vhf.d(qpfVar);
+                this.a = null;
+                this.b = null;
+                this.c = null;
+            }
+        }
+    }
+
+    public final void finalize() {
+        btf btfVar;
+        erf erfVar = this.b;
+        if (erfVar != null) {
+            qpf qpfVar = erfVar.b;
+            if (!qpfVar.isDone()) {
+                if (vhf.f.d(qpfVar, null, new xie(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: ".concat(String.valueOf(this.a)), (byte) 4)))) {
+                    vhf.d(qpfVar);
+                }
+            }
+        }
+        if (this.d || (btfVar = this.c) == null) {
+            return;
+        }
+        btfVar.i(null);
+    }
 }

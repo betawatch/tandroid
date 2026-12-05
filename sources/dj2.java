@@ -1,374 +1,702 @@
 // default package
 
 import android.net.Uri;
-import android.net.wifi.WifiManager;
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.util.Base64;
-import android.util.Log;
-import android.util.Pair;
-import java.io.BufferedInputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.net.InetAddress;
-import java.net.NetworkInterface;
-import java.net.SocketException;
+import android.os.Trace;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityManager;
+import androidx.recyclerview.widget.RecyclerView;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Enumeration;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.logging.Level;
-import org.telegram.messenger.a;
-import org.telegram.messenger.secretmedia.ExtendedDefaultDataSourceFactory;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.Arrays;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class dj2 extends qo7 {
-    public static final fj2 l;
-    public static final HashMap m;
-    public final ExtendedDefaultDataSourceFactory e;
-    public final l32 f;
-    public final wgf g;
-    public final HashMap h;
-    public Pair i;
-    public boolean j;
-    public final AtomicInteger k;
+public final class dj2 {
+    public int a;
+    public int b;
+    public final Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object g;
+    public Object h;
 
-    static {
-        fj2 fj2Var = new fj2(new ej2("image/png", Uri.parse("file:///android_asset/cast/default.png"), "/assets/default"));
-        l = fj2Var;
-        fj2[] fj2VarArr = {fj2Var};
-        HashMap hashMap = new HashMap();
-        m = hashMap;
-        fj2 fj2Var2 = fj2VarArr[0];
-        hashMap.put(fj2Var2.d, fj2Var2);
+    public dj2(RecyclerView recyclerView) {
+        this.h = recyclerView;
+        ArrayList arrayList = new ArrayList();
+        this.c = arrayList;
+        this.d = null;
+        this.e = new ArrayList();
+        this.f = DesugarCollections.unmodifiableList(arrayList);
+        this.a = 2;
+        this.b = 2;
     }
 
-    public dj2() {
-        this.c = new pi2((byte) 4);
-        this.h = new HashMap();
-        this.i = null;
-        this.j = false;
-        this.k = new AtomicInteger();
-        this.f = new l32((byte) 13);
-        this.g = new wgf((byte) 19);
-        this.e = new ExtendedDefaultDataSourceFactory(a.b, "Mozilla/5.0 (X11; Linux x86_64; rv:10.0) Gecko/20150101 Firefox/47.0 (Chrome)");
-    }
-
-    public static String h() {
-        int ipAddress = ((WifiManager) a.b.getSystemService("wifi")).getConnectionInfo().getIpAddress();
-        if (ipAddress == 0) {
-            try {
-                Enumeration<NetworkInterface> networkInterfaces = NetworkInterface.getNetworkInterfaces();
-                while (networkInterfaces.hasMoreElements()) {
-                    Enumeration<InetAddress> inetAddresses = networkInterfaces.nextElement().getInetAddresses();
-                    while (inetAddresses.hasMoreElements()) {
-                        InetAddress nextElement = inetAddresses.nextElement();
-                        if (nextElement.isSiteLocalAddress()) {
-                            byte[] address = nextElement.getAddress();
-                            ipAddress = ((address[0] + ConnectionsManager.USE_IPV4_ONLY) % 256) + (((address[1] + ConnectionsManager.USE_IPV4_ONLY) % 256) << 8) + (((address[2] + ConnectionsManager.USE_IPV4_ONLY) % 256) << 16) + (((address[3] + ConnectionsManager.USE_IPV4_ONLY) % 256) << 24);
-                        }
-                    }
-                }
-            } catch (SocketException e) {
-                ve4.g(e, true);
-            }
-        }
-        return (String.valueOf(ipAddress & es7.d4) + '.' + ((ipAddress >> 8) & es7.d4) + '.' + ((ipAddress >> 16) & es7.d4) + '.' + ((ipAddress >> 24) & es7.d4)).concat(":61578");
-    }
-
-    public static String i(String str, String str2) {
-        return en4.x("http://", str, str2);
-    }
-
-    @Override // qo7
-    public final oo7 d(mo7 mo7Var) {
-        String str;
-        int incrementAndGet = this.k.incrementAndGet();
-        StringBuilder l2 = ep9.l(incrementAndGet, "Request ", " ");
-        switch (mo7Var.g) {
-            case 1:
-                str = "GET";
-                break;
-            case 2:
-                str = "PUT";
-                break;
-            case 3:
-                str = "POST";
-                break;
-            case 4:
-                str = "DELETE";
-                break;
-            case 5:
-                str = "HEAD";
-                break;
-            case 6:
-                str = "OPTIONS";
-                break;
-            case 7:
-                str = "TRACE";
-                break;
-            case 8:
-                str = "CONNECT";
-                break;
-            case 9:
-                str = "PATCH";
-                break;
-            case 10:
-                str = "PROPFIND";
-                break;
-            case 11:
-                str = "PROPPATCH";
-                break;
-            case 12:
-                str = "MKCOL";
-                break;
-            case 13:
-                str = "MOVE";
-                break;
-            case 14:
-                str = "COPY";
-                break;
-            case 15:
-                str = "LOCK";
-                break;
-            case 16:
-                str = "UNLOCK";
-                break;
-            default:
-                str = "null";
-                break;
-        }
-        l2.append(str);
-        l2.append(" ");
-        l2.append(mo7Var.f);
-        l2.append(" ");
-        l2.append((String) mo7Var.i.get("range"));
-        Log.d("CAST_SERVER", l2.toString());
-        try {
-            oo7 j = j(mo7Var);
-            h02 h02Var = j.e;
-            h02Var.put("Access-Control-Allow-Origin", "*");
-            h02Var.put("Access-Control-Max-Age", "3628800");
-            h02Var.put("Access-Control-Allow-Methods", "*");
-            h02Var.put("Access-Control-Allow-Headers", "*");
-            return j;
-        } catch (Throwable unused) {
-            Log.d("CAST_SERVER", "Error " + incrementAndGet);
-            oo7 b = qo7.b(29, "text/plain", "Error reading file");
-            h02 h02Var2 = b.e;
-            h02Var2.put("Access-Control-Allow-Origin", "*");
-            h02Var2.put("Access-Control-Max-Age", "3628800");
-            h02Var2.put("Access-Control-Allow-Methods", "*");
-            h02Var2.put("Access-Control-Allow-Headers", "*");
-            return b;
-        }
-    }
-
-    public final void g() {
-        boolean isEmpty = this.h.isEmpty();
-        boolean z = this.j;
-        if (!isEmpty) {
-            if (z) {
-                return;
-            }
-            try {
-                e();
-                this.j = true;
-                return;
-            } catch (IOException e) {
-                knb.h(e);
-                return;
-            }
+    public final void a(ue9 ue9Var, boolean z) {
+        RecyclerView.n(ue9Var);
+        if (ue9Var.e(TLObject.FLAG_14)) {
+            ue9Var.p(0, TLObject.FLAG_14);
+            zoc.l(ue9Var.a, null);
         }
         if (z) {
-            try {
-                qo7.c(this.a);
-                ArrayList arrayList = new ArrayList((List) this.c.c);
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    jo7 jo7Var = (jo7) obj;
-                    qo7.c(jo7Var.a);
-                    qo7.c(jo7Var.b);
-                }
-                Thread thread = this.b;
-                if (thread != null) {
-                    thread.join();
-                }
-            } catch (Exception e2) {
-                qo7.d.log(Level.SEVERE, "Could not stop all connections", (Throwable) e2);
+            RecyclerView recyclerView = (RecyclerView) this.h;
+            yd9 yd9Var = recyclerView.x;
+            if (yd9Var != null) {
+                yd9Var.A(ue9Var);
             }
-            this.j = false;
+            if (recyclerView.v0 != null) {
+                recyclerView.f.w(ue9Var);
+            }
+        }
+        ue9Var.t = null;
+        me9 me9Var = (me9) this.g;
+        if (me9Var == null) {
+            me9Var = new me9();
+            this.g = me9Var;
+        }
+        int i = ue9Var.f;
+        ArrayList arrayList = me9Var.b(i).a;
+        if (((le9) me9Var.a.get(i)).b <= arrayList.size()) {
+            return;
+        }
+        ue9Var.o();
+        arrayList.add(ue9Var);
+    }
+
+    public final int b(int i) {
+        RecyclerView recyclerView = (RecyclerView) this.h;
+        re9 re9Var = recyclerView.v0;
+        if (i >= 0 && i < re9Var.b()) {
+            return !re9Var.g ? i : recyclerView.d.f(i, 0);
+        }
+        StringBuilder l = io9.l(i, "invalid position ", ". State item count is ");
+        l.append(re9Var.b());
+        l.append(recyclerView.D());
+        throw new IndexOutOfBoundsException(l.toString());
+    }
+
+    public final dj2 c(q10 q10Var) {
+        return new dj2((mr4) this.c, (mr4) this.d, this.a, this.b, q10Var, (i30) this.f, (nzb) this.g, this.h);
+    }
+
+    public final boolean d() {
+        return Objects.equals(((mr4) this.c).t, "audio/raw");
+    }
+
+    public final void e(yd9 yd9Var, yd9 yd9Var2) {
+        ((ArrayList) this.c).clear();
+        f();
+        me9 me9Var = (me9) this.g;
+        if (me9Var == null) {
+            me9Var = new me9();
+            this.g = me9Var;
+        }
+        if (yd9Var != null) {
+            me9Var.b--;
+        }
+        if (me9Var.b == 0) {
+            me9Var.a();
+        }
+        if (yd9Var2 != null) {
+            me9Var.b++;
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:69:0x01dc  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x01eb  */
-    /* JADX WARN: Removed duplicated region for block: B:73:0x0211  */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x01e8  */
+    public final void f() {
+        ArrayList arrayList = (ArrayList) this.e;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            g(size);
+        }
+        arrayList.clear();
+        int[] iArr = RecyclerView.R0;
+        co coVar = ((RecyclerView) this.h).u0;
+        int[] iArr2 = coVar.b;
+        if (iArr2 != null) {
+            Arrays.fill(iArr2, -1);
+        }
+        coVar.e = 0;
+    }
+
+    public final void g(int i) {
+        ArrayList arrayList = (ArrayList) this.e;
+        a((ue9) arrayList.get(i), true);
+        arrayList.remove(i);
+    }
+
+    public final void h(View view) {
+        RecyclerView recyclerView = (RecyclerView) this.h;
+        ue9 V = RecyclerView.V(view);
+        if (V.l()) {
+            recyclerView.removeDetachedView(view, false);
+        }
+        if (V.k()) {
+            V.p.l(V);
+        } else if (V.s()) {
+            V.l &= -33;
+        }
+        i(V);
+        if (recyclerView.d0 == null || V.i()) {
+            return;
+        }
+        recyclerView.d0.f(V);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x008d, code lost:
+    
+        r4 = r4 - 1;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x003d  */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x00a3  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final oo7 j(mo7 mo7Var) {
-        String str;
-        qz0 qz0Var;
-        long j;
-        long j2;
-        oo7 b;
-        long parseLong;
-        long j3;
-        long j4;
-        String str2 = (String) mo7Var.i.get("host");
-        StringBuilder l2 = a10.l("http://", str2);
-        l2.append(mo7Var.f);
-        String path = Uri.parse(l2.toString()).getPath();
-        if (op8.c(6, mo7Var.g)) {
-            return qo7.b(2, "text/plain", "");
+    public final void i(ue9 ue9Var) {
+        boolean z;
+        boolean z2;
+        ArrayList arrayList = (ArrayList) this.e;
+        RecyclerView recyclerView = (RecyclerView) this.h;
+        co coVar = recyclerView.u0;
+        boolean k = ue9Var.k();
+        View view = ue9Var.a;
+        boolean z3 = true;
+        if (k || view.getParent() != null) {
+            StringBuilder sb = new StringBuilder("Scrapped or attached views may not be recycled. isScrap:");
+            sb.append(ue9Var.k());
+            sb.append(" isAttached:");
+            sb.append(view.getParent() != null);
+            sb.append(recyclerView.D());
+            throw new IllegalArgumentException(sb.toString());
         }
-        boolean equals = TextUtils.equals(path, "/");
-        HashMap hashMap = this.h;
-        HashMap hashMap2 = m;
-        int i = 0;
-        if (equals) {
-            StringBuilder sb = new StringBuilder();
-            if (this.i != null) {
-                if (sb.length() > 0) {
-                    sb.append('\n');
-                }
-                sb.append(i(str2, (String) this.i.first));
-            }
-            while (i < 2) {
-                for (Map.Entry entry : (i == 0 ? hashMap2 : hashMap).entrySet()) {
-                    if (sb.length() > 0) {
-                        sb.append('\n');
-                    }
-                    sb.append(i(str2, (String) entry.getKey()));
-                    kx6 kx6Var = ((fj2) entry.getValue()).b;
-                    if (kx6Var != null) {
-                        Bundle bundle = kx6Var.b;
-                        kx6.c(1, "com.google.android.gms.cast.metadata.TITLE");
-                        String string = bundle.getString("com.google.android.gms.cast.metadata.TITLE");
-                        kx6.c(1, "com.google.android.gms.cast.metadata.SUBTITLE");
-                        String string2 = bundle.getString("com.google.android.gms.cast.metadata.SUBTITLE");
-                        if (string != null) {
-                            sb.append(' ');
-                            sb.append(string);
+        if (ue9Var.l()) {
+            throw new IllegalArgumentException("Tmp detached view should be removed from RecyclerView before it can be recycled: " + ue9Var + recyclerView.D());
+        }
+        if (ue9Var.r()) {
+            zf6.i("Trying to recycle an ignored view holder. You should first call stopIgnoringView(view) before calling recycle.".concat(recyclerView.D()));
+            return;
+        }
+        if ((ue9Var.l & 16) == 0) {
+            WeakHashMap weakHashMap = zoc.a;
+            if (view.hasTransientState()) {
+                z = true;
+                if (ue9Var.i()) {
+                    z3 = false;
+                } else {
+                    if (this.b <= 0 || ue9Var.e(526)) {
+                        z2 = false;
+                    } else {
+                        int size = arrayList.size();
+                        if (size >= this.b && size > 0) {
+                            g(0);
+                            size--;
                         }
-                        if (string2 != null) {
-                            sb.append(" [");
-                            sb.append(string2);
-                            sb.append(']');
+                        int[] iArr = RecyclerView.R0;
+                        if (size > 0) {
+                            int i = ue9Var.c;
+                            if (coVar.b != null) {
+                                int i2 = coVar.e << 1;
+                                for (int i3 = 0; i3 < i2; i3 += 2) {
+                                    if (coVar.b[i3] == i) {
+                                        break;
+                                    }
+                                }
+                            }
+                            int i4 = size - 1;
+                            loop1: while (i4 >= 0) {
+                                int i5 = ((ue9) arrayList.get(i4)).c;
+                                if (coVar.b == null) {
+                                    break;
+                                }
+                                int i6 = coVar.e << 1;
+                                for (int i7 = 0; i7 < i6; i7 += 2) {
+                                    if (coVar.b[i7] == i5) {
+                                        break;
+                                    }
+                                }
+                                break loop1;
+                            }
+                            size = i4 + 1;
                         }
+                        arrayList.add(size, ue9Var);
+                        z2 = true;
                     }
+                    if (z2) {
+                        z3 = false;
+                    } else {
+                        a(ue9Var, true);
+                    }
+                    r5 = z2;
                 }
-                i++;
-            }
-            return qo7.b(2, "text/plain", sb.toString());
-        }
-        fj2 fj2Var = (fj2) hashMap2.get(path);
-        if (fj2Var == null) {
-            fj2Var = (fj2) hashMap.get(path);
-        }
-        if (fj2Var == null) {
-            Pair pair = this.i;
-            File file = (pair == null || !((String) pair.first).equalsIgnoreCase(path)) ? null : (File) this.i.second;
-            return file != null ? new oo7(2, "image/jpeg", new BufferedInputStream(new FileInputStream(file)), file.length()) : qo7.b(16, "text/plain", "file not found");
-        }
-        Uri uri = fj2Var.c;
-        String str3 = (String) mo7Var.i.get("host");
-        String str4 = fj2Var.a;
-        if (uri.toString().startsWith("data:application/x-mpegurl;base64,")) {
-            return qo7.b(2, str4, new String(Base64.decode(uri.toString().substring(34), 0)).replaceAll("mtproto:", i(str3, "/mtproto_")));
-        }
-        h93 createDataSource = (uri.toString().startsWith("file://") ? uri.toString().startsWith("file:///android_asset/") ? this.f : this.g : this.e).createDataSource();
-        Map map = Collections.EMPTY_MAP;
-        long j5 = 0;
-        long j6 = -1;
-        long open = createDataSource.open(new n93(uri, 1, null, map, 0L, -1L, null, 0));
-        createDataSource.close();
-        boolean equals2 = TextUtils.equals(str4, "application/x-mpegURL");
-        if (!equals2) {
-            String str5 = (String) mo7Var.i.get("range");
-            if (!TextUtils.isEmpty(str5)) {
-                String substring = str5.trim().substring(6);
-                if (substring.startsWith("-")) {
-                    parseLong = open - 1;
-                    j3 = parseLong - Long.parseLong(substring.substring(1));
-                } else {
-                    String[] split = substring.split("-");
-                    long parseLong2 = Long.parseLong(split[0]);
-                    parseLong = split.length > 1 ? Long.parseLong(split[1]) : open - 1;
-                    j3 = parseLong2;
+                recyclerView.f.w(ue9Var);
+                if (r5 && !z3 && z) {
+                    ue9Var.t = null;
+                    return;
                 }
-                long j7 = open - 1;
-                if (parseLong > j7) {
-                    str = "";
-                    j4 = j7;
-                } else {
-                    str = "";
-                    j4 = parseLong;
-                }
-                qz0Var = new qz0(j3, j4);
-                if (qz0Var == null) {
-                    long j8 = qz0Var.b;
-                    long j9 = qz0Var.a;
-                    j6 = (j8 - j9) + 1;
-                    j5 = j9;
-                    j = j6;
-                } else {
-                    j = open;
-                }
-                if (!equals2) {
-                    int i2 = (int) j;
-                    byte[] bArr = new byte[i2];
-                    createDataSource.open(new n93(uri, 1, null, map, j5, j6, null, 0));
-                    createDataSource.read(bArr, 0, i2);
-                    createDataSource.close();
-                    return qo7.b(2, str4, new String(bArr).replaceAll("mtproto:", i(str3, "/mtproto_")));
-                }
-                if (j != 0) {
-                    j2 = open;
-                    b = new oo7(qz0Var != null ? 6 : 2, fj2Var.a, new cj2(createDataSource, new n93(uri, 1, null, map, j5, j6, null, 0)), j);
-                } else {
-                    j2 = open;
-                    b = qo7.b(5, str4, str);
-                }
-                oo7 oo7Var = b;
-                if (qz0Var != null) {
-                    oo7Var.e.put("Content-Range", "bytes " + qz0Var.a + "-" + qz0Var.b + "/" + j2);
-                }
-                return oo7Var;
+                return;
             }
         }
-        str = "";
-        qz0Var = null;
-        if (qz0Var == null) {
+        z = false;
+        if (ue9Var.i()) {
         }
-        if (!equals2) {
+        recyclerView.f.w(ue9Var);
+        if (r5) {
         }
     }
 
-    public final void k(File file, String str) {
-        if (str == null || file == null) {
-            Pair pair = this.i;
-            if (pair != null && ((File) pair.second).exists()) {
-                try {
-                    ((File) this.i.second).delete();
-                } catch (Exception unused) {
+    public final void j(View view) {
+        de9 de9Var;
+        RecyclerView recyclerView = (RecyclerView) this.h;
+        ue9 V = RecyclerView.V(view);
+        if (!V.e(12) && V.m() && (de9Var = recyclerView.d0) != null && !de9Var.c(V, V.d())) {
+            ArrayList arrayList = (ArrayList) this.d;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                this.d = arrayList;
+            }
+            V.p = this;
+            V.q = true;
+            arrayList.add(V);
+            return;
+        }
+        if (V.h() && !V.j() && !recyclerView.x.b) {
+            zf6.i("Called scrap view with an invalid view. Invalid views cannot be reused from scrap, they should rebound from recycler pool.".concat(recyclerView.D()));
+            return;
+        }
+        V.p = this;
+        V.q = false;
+        ((ArrayList) this.c).add(V);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:223:0x04cf  */
+    /* JADX WARN: Removed duplicated region for block: B:226:0x04ef A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:231:0x04d9  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final ue9 k(int i, long j) {
+        ue9 ue9Var;
+        int i2;
+        int i3;
+        ue9 ue9Var2;
+        long j2;
+        boolean z;
+        int i4;
+        int i5;
+        ViewGroup.LayoutParams layoutParams;
+        ge9 ge9Var;
+        ue9 ue9Var3;
+        View view;
+        ue9 ue9Var4;
+        int i6;
+        int size;
+        int f;
+        ArrayList arrayList = (ArrayList) this.c;
+        ArrayList arrayList2 = (ArrayList) this.e;
+        RecyclerView recyclerView = (RecyclerView) this.h;
+        re9 re9Var = recyclerView.v0;
+        if (i < 0 || i >= re9Var.b()) {
+            StringBuilder o = zt2.o("Invalid item position ", i, "(", i, "). Item count:");
+            o.append(re9Var.b());
+            o.append(recyclerView.D());
+            throw new IndexOutOfBoundsException(o.toString());
+        }
+        if (re9Var.g) {
+            ArrayList arrayList3 = (ArrayList) this.d;
+            if (arrayList3 != null && (size = arrayList3.size()) != 0) {
+                int i7 = 0;
+                while (true) {
+                    if (i7 < size) {
+                        ue9Var2 = (ue9) ((ArrayList) this.d).get(i7);
+                        if (!ue9Var2.s() && ue9Var2.c() == i) {
+                            ue9Var2.a(32);
+                            ue9Var = null;
+                            i2 = 1;
+                            break;
+                        }
+                        i7++;
+                    } else if (recyclerView.x.b && (f = recyclerView.d.f(i, 0)) > 0 && f < recyclerView.x.b()) {
+                        long c = recyclerView.x.c(f);
+                        for (int i8 = 0; i8 < size; i8++) {
+                            ue9 ue9Var5 = (ue9) ((ArrayList) this.d).get(i8);
+                            if (!ue9Var5.s()) {
+                                ue9Var = null;
+                                i2 = 1;
+                                if (ue9Var5.e == c) {
+                                    ue9Var5.a(32);
+                                    ue9Var2 = ue9Var5;
+                                    break;
+                                }
+                            }
+                        }
+                    }
                 }
             }
-            this.i = null;
+            ue9Var = null;
+            i2 = 1;
+            ue9Var2 = null;
+            i3 = ue9Var2 != null ? i2 : 0;
         } else {
-            this.i = new Pair(str, file);
+            ue9Var = null;
+            i2 = 1;
+            i3 = 0;
+            ue9Var2 = null;
         }
-        g();
+        if (ue9Var2 == null) {
+            int size2 = arrayList.size();
+            for (int i9 = 0; i9 < size2; i9++) {
+                ue9Var4 = (ue9) arrayList.get(i9);
+                if (!ue9Var4.s() && ue9Var4.c() == i && !ue9Var4.h() && (re9Var.g || !ue9Var4.j())) {
+                    ue9Var4.a(32);
+                    break;
+                }
+            }
+            ArrayList arrayList4 = (ArrayList) recyclerView.e.d;
+            int size3 = arrayList4.size();
+            int i10 = 0;
+            while (true) {
+                if (i10 >= size3) {
+                    view = ue9Var;
+                    break;
+                }
+                view = (View) arrayList4.get(i10);
+                ue9 V = RecyclerView.V(view);
+                if (V.c() == i && !V.h() && !V.j()) {
+                    break;
+                }
+                i10++;
+            }
+            if (view == null) {
+                int size4 = arrayList2.size();
+                int i11 = 0;
+                while (true) {
+                    if (i11 >= size4) {
+                        ue9Var4 = ue9Var;
+                        break;
+                    }
+                    ue9Var4 = (ue9) arrayList2.get(i11);
+                    if (!ue9Var4.h() && ue9Var4.c() == i && !ue9Var4.f()) {
+                        arrayList2.remove(i11);
+                        break;
+                    }
+                    i11++;
+                }
+            } else {
+                ue9 V2 = RecyclerView.V(view);
+                z17 z17Var = recyclerView.e;
+                oi2 oi2Var = (oi2) z17Var.c;
+                int indexOfChild = ((RecyclerView) ((e59) z17Var.b).b).indexOfChild(view);
+                if (indexOfChild < 0) {
+                    zf6.h(view, "view is not a child, cannot hide ");
+                    return ue9Var;
+                }
+                if (!oi2Var.x(indexOfChild)) {
+                    ucc.e(view, "trying to unhide a view that was not hidden");
+                    return ue9Var;
+                }
+                oi2Var.a(indexOfChild);
+                z17Var.C0(view);
+                z17 z17Var2 = recyclerView.e;
+                oi2 oi2Var2 = (oi2) z17Var2.c;
+                int indexOfChild2 = ((RecyclerView) ((e59) z17Var2.b).b).indexOfChild(view);
+                int s = (indexOfChild2 == -1 || oi2Var2.x(indexOfChild2)) ? -1 : indexOfChild2 - oi2Var2.s(indexOfChild2);
+                if (s == -1) {
+                    StringBuilder sb = new StringBuilder("layout index should not be -1 after unhiding a view:");
+                    sb.append(V2);
+                    ucc.h(sb, recyclerView.D());
+                    return ue9Var;
+                }
+                recyclerView.e.B(s);
+                j(view);
+                V2.a(8224);
+                ue9Var4 = V2;
+            }
+            if (ue9Var4 != null) {
+                if (ue9Var4.j()) {
+                    i6 = re9Var.g;
+                } else {
+                    int i12 = ue9Var4.c;
+                    if (i12 < 0 || i12 >= recyclerView.x.b()) {
+                        throw new IndexOutOfBoundsException("Inconsistency detected. Invalid view holder adapter position" + ue9Var4 + recyclerView.D());
+                    }
+                    if (re9Var.g || recyclerView.x.d(ue9Var4.c) == ue9Var4.f) {
+                        yd9 yd9Var = recyclerView.x;
+                        if (!yd9Var.b || ue9Var4.e == yd9Var.c(ue9Var4.c)) {
+                            i6 = i2;
+                        }
+                    }
+                    i6 = 0;
+                }
+                if (i6 == 0) {
+                    ue9Var4.a(4);
+                    if (ue9Var4.k()) {
+                        recyclerView.removeDetachedView(ue9Var4.a, false);
+                        ue9Var4.p.l(ue9Var4);
+                    } else if (ue9Var4.s()) {
+                        ue9Var4.l &= -33;
+                    }
+                    i(ue9Var4);
+                    ue9Var2 = ue9Var;
+                } else {
+                    ue9Var2 = ue9Var4;
+                    i3 = i2;
+                }
+            } else {
+                ue9Var2 = ue9Var4;
+            }
+        }
+        if (ue9Var2 == null) {
+            int f2 = recyclerView.d.f(i, 0);
+            if (f2 < 0 || f2 >= recyclerView.x.b()) {
+                StringBuilder o2 = zt2.o("Inconsistency detected. Invalid item position ", i, "(offset:", f2, ").state:");
+                o2.append(re9Var.b());
+                o2.append(recyclerView.D());
+                throw new IndexOutOfBoundsException(o2.toString());
+            }
+            int d = recyclerView.x.d(f2);
+            j2 = 4;
+            yd9 yd9Var2 = recyclerView.x;
+            if (yd9Var2.b) {
+                long c2 = yd9Var2.c(f2);
+                int size5 = arrayList.size() - 1;
+                while (true) {
+                    if (size5 >= 0) {
+                        ue9 ue9Var6 = (ue9) arrayList.get(size5);
+                        long j3 = ue9Var6.e;
+                        View view2 = ue9Var6.a;
+                        if (j3 == c2 && !ue9Var6.s()) {
+                            if (d == ue9Var6.f) {
+                                ue9Var6.a(32);
+                                if (ue9Var6.j() && !re9Var.g) {
+                                    ue9Var6.p(2, 14);
+                                }
+                                ue9Var2 = ue9Var6;
+                            } else {
+                                arrayList.remove(size5);
+                                recyclerView.removeDetachedView(view2, false);
+                                ue9 V3 = RecyclerView.V(view2);
+                                V3.p = null;
+                                V3.q = false;
+                                V3.l &= -33;
+                                i(V3);
+                            }
+                        }
+                        size5--;
+                    } else {
+                        int size6 = arrayList2.size() - 1;
+                        while (true) {
+                            if (size6 < 0) {
+                                break;
+                            }
+                            ue9 ue9Var7 = (ue9) arrayList2.get(size6);
+                            if (ue9Var7.e != c2 || ue9Var7.f()) {
+                                size6--;
+                            } else if (d == ue9Var7.f) {
+                                arrayList2.remove(size6);
+                                ue9Var2 = ue9Var7;
+                            } else {
+                                g(size6);
+                            }
+                        }
+                        ue9Var2 = null;
+                    }
+                }
+                if (ue9Var2 != null) {
+                    ue9Var2.c = f2;
+                    i3 = i2;
+                }
+            }
+            if (ue9Var2 == null) {
+                me9 me9Var = (me9) this.g;
+                if (me9Var == null) {
+                    me9Var = new me9();
+                    this.g = me9Var;
+                }
+                le9 le9Var = (le9) me9Var.a.get(d);
+                if (le9Var != null) {
+                    ArrayList arrayList5 = le9Var.a;
+                    if (!arrayList5.isEmpty()) {
+                        for (int size7 = arrayList5.size() - 1; size7 >= 0; size7--) {
+                            if (!((ue9) arrayList5.get(size7)).f()) {
+                                ue9Var3 = (ue9) arrayList5.remove(size7);
+                                break;
+                            }
+                        }
+                    }
+                }
+                ue9Var3 = null;
+                if (ue9Var3 != null) {
+                    ue9Var3.o();
+                    int[] iArr = RecyclerView.R0;
+                }
+                ue9Var2 = ue9Var3;
+            }
+            if (ue9Var2 == null) {
+                long nanoTime = recyclerView.getNanoTime();
+                if (j != Long.MAX_VALUE) {
+                    long j4 = ((me9) this.g).b(d).c;
+                    if (j4 != 0 && j4 + nanoTime >= j) {
+                        return null;
+                    }
+                }
+                ue9Var = null;
+                ue9Var2 = recyclerView.x.a(recyclerView, d);
+                int[] iArr2 = RecyclerView.R0;
+                RecyclerView K = RecyclerView.K(ue9Var2.a);
+                if (K != null) {
+                    ue9Var2.b = new WeakReference(K);
+                }
+                long nanoTime2 = recyclerView.getNanoTime() - nanoTime;
+                le9 b = ((me9) this.g).b(d);
+                long j5 = b.c;
+                if (j5 != 0) {
+                    nanoTime2 = (nanoTime2 / 4) + ((j5 / 4) * 3);
+                }
+                b.c = nanoTime2;
+            } else {
+                ue9Var = null;
+            }
+        } else {
+            j2 = 4;
+        }
+        View view3 = ue9Var2.a;
+        if (i3 != 0 && !re9Var.g && ue9Var2.e(TLObject.FLAG_13)) {
+            ue9Var2.p(0, TLObject.FLAG_13);
+            if (re9Var.j) {
+                recyclerView.r0(ue9Var2, recyclerView.d0.l(re9Var, ue9Var2, de9.b(ue9Var2) | TLObject.FLAG_12, ue9Var2.d()));
+            }
+        }
+        if (re9Var.g && ue9Var2.g()) {
+            ue9Var2.g = i;
+        } else if (!ue9Var2.g() || (ue9Var2.l & 2) != 0 || ue9Var2.h()) {
+            z = false;
+            int f3 = recyclerView.d.f(i, 0);
+            ue9Var2.t = recyclerView;
+            int i13 = ue9Var2.f;
+            long nanoTime3 = recyclerView.getNanoTime();
+            if (j != Long.MAX_VALUE) {
+                long j6 = ((me9) this.g).b(i13).d;
+                if (j6 != 0 && j6 + nanoTime3 >= j) {
+                    i5 = 0;
+                    i4 = i2;
+                    layoutParams = view3.getLayoutParams();
+                    if (layoutParams == null) {
+                        ge9Var = (ge9) recyclerView.generateDefaultLayoutParams();
+                        view3.setLayoutParams(ge9Var);
+                    } else if (recyclerView.checkLayoutParams(layoutParams)) {
+                        ge9Var = (ge9) layoutParams;
+                    } else {
+                        ge9Var = (ge9) recyclerView.generateLayoutParams(layoutParams);
+                        view3.setLayoutParams(ge9Var);
+                    }
+                    ge9Var.a = ue9Var2;
+                    ge9Var.d = (i3 != 0 || i5 == 0) ? z : i4;
+                    return ue9Var2;
+                }
+            }
+            yd9 yd9Var3 = recyclerView.x;
+            yd9Var3.getClass();
+            ue9Var2.c = f3;
+            if (yd9Var3.b) {
+                ue9Var2.e = yd9Var3.c(f3);
+            }
+            ue9Var2.p(i2, 519);
+            int i14 = z8c.a;
+            Trace.beginSection("RV OnBindView");
+            yd9Var3.w(ue9Var2, f3, ue9Var2.d());
+            ArrayList arrayList6 = ue9Var2.m;
+            if (arrayList6 != null) {
+                arrayList6.clear();
+            }
+            ue9Var2.l &= -1025;
+            ViewGroup.LayoutParams layoutParams2 = view3.getLayoutParams();
+            if (layoutParams2 instanceof ge9) {
+                ((ge9) layoutParams2).c = true;
+            }
+            Trace.endSection();
+            long nanoTime4 = recyclerView.getNanoTime() - nanoTime3;
+            le9 b2 = ((me9) this.g).b(ue9Var2.f);
+            long j7 = b2.d;
+            if (j7 != 0) {
+                nanoTime4 = (nanoTime4 / j2) + ((j7 / j2) * 3);
+            }
+            b2.d = nanoTime4;
+            AccessibilityManager accessibilityManager = recyclerView.P;
+            if (accessibilityManager == null || !accessibilityManager.isEnabled()) {
+                i4 = 1;
+            } else {
+                WeakHashMap weakHashMap = zoc.a;
+                i4 = 1;
+                if (view3.getImportantForAccessibility() == 0) {
+                    view3.setImportantForAccessibility(1);
+                }
+                View.AccessibilityDelegate e = zoc.e(view3);
+                Object r4Var = e == null ? ue9Var : e instanceof q4 ? ((q4) e).a : new r4(e);
+                if (r4Var == null || r4Var.getClass().equals(r4.class)) {
+                    ue9Var2.a(TLObject.FLAG_14);
+                    zoc.l(view3, recyclerView.C0.e);
+                }
+            }
+            if (re9Var.g) {
+                ue9Var2.g = i;
+            }
+            i5 = i4;
+            layoutParams = view3.getLayoutParams();
+            if (layoutParams == null) {
+            }
+            ge9Var.a = ue9Var2;
+            ge9Var.d = (i3 != 0 || i5 == 0) ? z : i4;
+            return ue9Var2;
+        }
+        i4 = i2;
+        i5 = 0;
+        z = false;
+        layoutParams = view3.getLayoutParams();
+        if (layoutParams == null) {
+        }
+        ge9Var.a = ue9Var2;
+        ge9Var.d = (i3 != 0 || i5 == 0) ? z : i4;
+        return ue9Var2;
+    }
+
+    public final void l(ue9 ue9Var) {
+        if (ue9Var.q) {
+            ((ArrayList) this.d).remove(ue9Var);
+        } else {
+            ((ArrayList) this.c).remove(ue9Var);
+        }
+        ue9Var.p = null;
+        ue9Var.q = false;
+        ue9Var.l &= -33;
+    }
+
+    public final void m() {
+        ArrayList arrayList = (ArrayList) this.e;
+        fe9 fe9Var = ((RecyclerView) this.h).y;
+        this.b = this.a + (fe9Var != null ? fe9Var.i : 0);
+        for (int size = arrayList.size() - 1; size >= 0 && arrayList.size() > this.b; size--) {
+            g(size);
+        }
+    }
+
+    public dj2(mr4 mr4Var, mr4 mr4Var2, int i, int i2, q10 q10Var, i30 i30Var, nzb nzbVar, Object obj) {
+        this.c = mr4Var;
+        this.d = mr4Var2;
+        this.a = i;
+        this.b = i2;
+        this.e = q10Var;
+        this.f = i30Var;
+        this.g = nzbVar;
+        this.h = obj;
+    }
+
+    public dj2(String str, Uri uri, String str2) {
+        this.c = str;
+        this.g = uri;
+        this.d = str2;
     }
 }

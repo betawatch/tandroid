@@ -13,36 +13,36 @@ import org.json.JSONObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class qs0 extends FrameLayout implements n7d, um5 {
+public final class qs0 extends FrameLayout implements d9d, bn5 {
     public boolean E;
     public boolean F;
     public boolean G;
     public final int a;
     public final long b;
-    public final stb c;
+    public final hvb c;
     public final ms0 d;
-    public final o7d e;
+    public final e9d e;
     public final gd f;
     public final tb h;
     public final FrameLayout n;
     public final b61 r;
     public final int s;
-    public j7d w;
+    public z8d w;
     public final Rect x;
     public int y;
 
-    public qs0(Context context, int i, long j, stb stbVar, ms0 ms0Var) {
+    public qs0(Context context, int i, long j, hvb hvbVar, ms0 ms0Var) {
         super(context);
         this.x = new Rect();
         this.F = true;
         this.a = i;
         this.b = j;
-        this.c = stbVar;
+        this.c = hvbVar;
         this.d = ms0Var;
-        this.e = new o7d(this, pl.p);
-        this.s = wtb.v0(wtb.d6, stbVar);
+        this.e = new e9d(this, pl.p);
+        this.s = lvb.v0(lvb.d6, hvbVar);
         gd gdVar = new gd(context, ms0Var);
         this.f = gdVar;
         gdVar.setFillViewport(true);
@@ -51,53 +51,53 @@ public final class qs0 extends FrameLayout implements n7d, um5 {
         tb tbVar = new tb((byte) 2, context, this);
         this.h = tbVar;
         gdVar.addView(tbVar, new FrameLayout.LayoutParams(-1, -2));
-        addView(gdVar, sye.c(-1.0f, -1));
+        addView(gdVar, j0f.c(-1.0f, -1));
         FrameLayout frameLayout = new FrameLayout(context);
         this.n = frameLayout;
-        b61 i2 = zzb.i(24, stbVar, context, true);
+        b61 i2 = wub.i(24, hvbVar, context, true);
         this.r = i2;
         i2.setOnClickListener(new k1(this, (byte) 22));
-        frameLayout.addView(i2, sye.d(-1, 48.0f, es7.D1, 16.0f, 12.0f, 16.0f, 12.0f));
-        addView(frameLayout, sye.e(-1, -2, 80));
+        frameLayout.addView(i2, j0f.d(-1, 48.0f, rt7.D1, 16.0f, 12.0f, 16.0f, 12.0f));
+        addView(frameLayout, j0f.e(-1, -2, 80));
         j();
     }
 
-    @Override // um5
-    public final void a(nkb nkbVar, RectF rectF) {
-        nkbVar.b = true;
+    @Override // bn5
+    public final void a(amb ambVar, RectF rectF) {
+        ambVar.b = true;
     }
 
-    @Override // n7d
+    @Override // d9d
     public final void b(boolean z) {
         this.f.requestDisallowInterceptTouchEvent(z);
     }
 
     public final void c() {
         g();
-        j7d j7dVar = this.w;
-        if (j7dVar != null) {
-            z6d g = c7d.g(j7dVar);
+        z8d z8dVar = this.w;
+        if (z8dVar != null) {
+            q8d g = t8d.g(z8dVar);
             if (g != null) {
                 g.p = null;
             }
-            j7d j7dVar2 = this.w;
-            z6d g2 = c7d.g(j7dVar2);
+            z8d z8dVar2 = this.w;
+            q8d g2 = t8d.g(z8dVar2);
             if (g2 != null && g2.o) {
-                c7d.i();
+                t8d.i();
                 g2.p = null;
-                c7d.a.remove(g2.a);
-                j7dVar2.n();
-                j7dVar2.f = null;
-                j7dVar2.g = null;
-                j7dVar2.d = null;
-                c7d.F();
+                t8d.a.remove(g2.a);
+                z8dVar2.n();
+                z8dVar2.f = null;
+                z8dVar2.g = null;
+                z8dVar2.d = null;
+                t8d.F();
             }
             this.w = null;
         }
         this.e.r();
     }
 
-    @Override // um5
+    @Override // bn5
     public final void e(Canvas canvas, RectF rectF) {
         canvas.drawColor(this.s);
         if (canvas.isHardwareAccelerated()) {
@@ -118,36 +118,36 @@ public final class qs0 extends FrameLayout implements n7d, um5 {
         }
         this.G = true;
         this.w.m(getWidth());
-        h();
-        j7d j7dVar = this.w;
-        int[] iArr = u7d.a;
-        stb stbVar = this.c;
-        boolean b = stbVar != null ? stbVar.b() : wtb.I.o();
+        i();
+        z8d z8dVar = this.w;
+        int[] iArr = k9d.a;
+        hvb hvbVar = this.c;
+        boolean b = hvbVar != null ? hvbVar.b() : lvb.I.o();
         try {
             JSONObject jSONObject = new JSONObject();
             jSONObject.put("colorScheme", b ? "dark" : "light");
-            JSONObject u = vx0.u(stbVar, true);
+            JSONObject u = vx0.u(hvbVar, true);
             if (u != null) {
                 jSONObject.put("params", u);
             }
-            JSONObject f = u7d.f();
+            JSONObject f = k9d.f();
             f.put("padding", "8px 16px");
             jSONObject.put("text", f);
             d = jSONObject.toString();
         } catch (Exception e) {
-            ve4.g(e, true);
-            d = u7d.d(b);
+            ef4.g(e, true);
+            d = k9d.d(b);
         }
-        j7dVar.k(d);
-        j7d j7dVar2 = this.w;
-        o7d o7dVar = this.e;
-        o7dVar.b(j7dVar2);
-        o7dVar.q(true);
-        z6d g = c7d.g(this.w);
+        z8dVar.k(d);
+        z8d z8dVar2 = this.w;
+        e9d e9dVar = this.e;
+        e9dVar.b(z8dVar2);
+        e9dVar.q(true);
+        q8d g = t8d.g(this.w);
         if (g != null) {
             g.p = this;
         }
-        c7d.u(this.w);
+        t8d.u(this.w);
         tb tbVar = this.h;
         tbVar.requestLayout();
         tbVar.invalidate();
@@ -156,12 +156,12 @@ public final class qs0 extends FrameLayout implements n7d, um5 {
     public final void g() {
         if (this.G) {
             this.G = false;
-            o7d o7dVar = this.e;
-            o7dVar.q(false);
-            o7dVar.r();
-            j7d j7dVar = this.w;
-            if (j7dVar != null) {
-                c7d.r(j7dVar);
+            e9d e9dVar = this.e;
+            e9dVar.q(false);
+            e9dVar.r();
+            z8d z8dVar = this.w;
+            if (z8dVar != null) {
+                t8d.r(z8dVar);
             }
         }
     }
@@ -174,13 +174,19 @@ public final class qs0 extends FrameLayout implements n7d, um5 {
         return this.h;
     }
 
+    @Override // d9d
     public final void h() {
+        this.h.invalidate();
+        this.d.a();
+    }
+
+    public final void i() {
         if (this.w == null || getHeight() <= 0) {
             return;
         }
         float f = pl.p;
         float M = pl.M(72.0f);
-        j7d j7dVar = this.w;
+        z8d z8dVar = this.w;
         Rect rect = this.x;
         float f2 = rect.top / f;
         float f3 = rect.bottom / f;
@@ -189,21 +195,15 @@ public final class qs0 extends FrameLayout implements n7d, um5 {
         float f6 = this.y / f;
         float f7 = M / f;
         float height = getHeight() / f;
-        synchronized (j7dVar) {
+        synchronized (z8dVar) {
             String format = String.format(Locale.US, "{\"device\":{\"top\":%.2f,\"right\":%.2f,\"bottom\":%.2f,\"left\":%.2f},\"content\":{\"top\":%.2f,\"right\":0,\"bottom\":%.2f,\"left\":0,\"cornerLeft\":0,\"cornerRight\":0},\"viewportHeight\":%.2f}", Float.valueOf(f2), Float.valueOf(f5), Float.valueOf(f3), Float.valueOf(f4), Float.valueOf(f6), Float.valueOf(f7), Float.valueOf(height));
-            if (format.equals(j7dVar.w)) {
+            if (format.equals(z8dVar.w)) {
                 return;
             }
-            j7dVar.w = format;
-            j7dVar.x = true;
-            pl.e3(new i7d(j7dVar, (byte) 1));
+            z8dVar.w = format;
+            z8dVar.x = true;
+            pl.e3(new y8d(z8dVar, (byte) 1));
         }
-    }
-
-    @Override // n7d
-    public final void i() {
-        this.h.invalidate();
-        this.d.a();
     }
 
     public final void j() {
@@ -212,16 +212,16 @@ public final class qs0 extends FrameLayout implements n7d, um5 {
         ps0 ps0Var = ms0Var.a;
         TLRPC.Dialog S0 = ps0Var.getMessagesController().S0(ps0Var.a);
         if (S0 == null || S0.top_message == 0 || ms0Var.a.e0()) {
-            M0 = qf6.M0(2131744555, null);
+            M0 = ag6.M0(2131744513, null);
         } else {
             ps0 ps0Var2 = ms0Var.a;
             TLRPC.User X1 = ps0Var2.getMessagesController().X1(Long.valueOf(ps0Var2.a));
-            M0 = (X1 == null || !X1.bot_has_main_app) ? qf6.M0(2131752985, null) : qf6.M0(2131746422, null);
+            M0 = (X1 == null || !X1.bot_has_main_app) ? ag6.M0(2131752985, null) : ag6.M0(2131746382, null);
         }
         this.r.i(M0, false, true);
     }
 
-    @Override // n7d
+    @Override // d9d
     public final void k() {
         this.h.requestLayout();
     }
@@ -243,10 +243,10 @@ public final class qs0 extends FrameLayout implements n7d, um5 {
     @Override // android.view.View
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
-        j7d j7dVar = this.w;
-        if (j7dVar != null && this.G) {
-            j7dVar.m(i);
-            h();
+        z8d z8dVar = this.w;
+        if (z8dVar != null && this.G) {
+            z8dVar.m(i);
+            i();
         }
         pl.e3(new f00(this, (byte) 26));
     }
@@ -268,14 +268,14 @@ public final class qs0 extends FrameLayout implements n7d, um5 {
             return;
         }
         this.y = i;
-        h();
+        i();
     }
 
     public void setWidget(TL_bots.TL_botProfileWidget tL_botProfileWidget) {
-        j7d j7dVar;
-        ConcurrentHashMap concurrentHashMap = c7d.a;
+        z8d z8dVar;
+        ConcurrentHashMap concurrentHashMap = t8d.a;
         if (tL_botProfileWidget == null || tL_botProfileWidget.payload == null) {
-            j7dVar = null;
+            z8dVar = null;
         } else {
             StringBuilder sb = new StringBuilder("tg-widget:profile/");
             int i = this.a;
@@ -289,32 +289,32 @@ public final class qs0 extends FrameLayout implements n7d, um5 {
             sb.append(tL_botProfileWidget.can_query ? 1 : 0);
             sb.append(tL_botProfileWidget.background_query ? 1 : 0);
             String sb2 = sb.toString();
-            ConcurrentHashMap concurrentHashMap2 = c7d.a;
-            z6d z6dVar = (z6d) concurrentHashMap2.get(sb2);
-            if (z6dVar == null) {
-                z6d z6dVar2 = new z6d(sb2, i, j, tL_botProfileWidget);
-                concurrentHashMap2.put(sb2, z6dVar2);
-                pj7 a0 = pj7.a0(z6dVar2.b);
-                a0.a.b(new qzc(a0, z6dVar2, (byte) 18));
+            ConcurrentHashMap concurrentHashMap2 = t8d.a;
+            q8d q8dVar = (q8d) concurrentHashMap2.get(sb2);
+            if (q8dVar == null) {
+                q8d q8dVar2 = new q8d(sb2, i, j, tL_botProfileWidget);
+                concurrentHashMap2.put(sb2, q8dVar2);
+                ak7 a0 = ak7.a0(q8dVar2.b);
+                a0.a.b(new ixc(a0, q8dVar2, (byte) 29));
             } else {
-                z6dVar.s = tL_botProfileWidget.public_data_hash;
-                c7d.a(z6dVar, c7d.D(tL_botProfileWidget.chat_data), c7d.D(tL_botProfileWidget.public_data));
+                q8dVar.s = tL_botProfileWidget.public_data_hash;
+                t8d.a(q8dVar, t8d.D(tL_botProfileWidget.chat_data), t8d.D(tL_botProfileWidget.public_data));
             }
-            j7dVar = c7d.h(sb2);
+            z8dVar = t8d.h(sb2);
         }
-        if (j7dVar == this.w) {
+        if (z8dVar == this.w) {
             return;
         }
         c();
-        this.w = j7dVar;
+        this.w = z8dVar;
         f();
     }
 
-    @Override // n7d
+    @Override // d9d
     public final void d() {
     }
 
-    @Override // n7d
+    @Override // d9d
     public void setCursor(String str) {
     }
 }

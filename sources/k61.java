@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class k61 extends m61 {
     public final int e;
@@ -20,7 +20,7 @@ public final class k61 extends m61 {
             return this.b[this.e + i];
         }
         if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(ep9.j(i, "Index < 0: "));
+            throw new ArrayIndexOutOfBoundsException(io9.j(i, "Index < 0: "));
         }
         throw new ArrayIndexOutOfBoundsException(a10.h(i, i2, "Index > length: ", ", "));
     }

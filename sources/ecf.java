@@ -1,29 +1,19 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ecf implements wbf {
-    public final ArrayList a;
+public final class ecf implements gx7 {
+    public static final ecf a = new ecf();
 
-    public ecf(Context context, sbf sbfVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        sbfVar.getClass();
-        arrayList.add(new bdf(context, sbfVar));
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)));
     }
 
-    @Override // wbf
-    public final void a(qib qibVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((wbf) obj).a(qibVar);
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

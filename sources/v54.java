@@ -8,7 +8,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class v54 extends FrameLayout {
     public final u54 a;
@@ -21,13 +21,13 @@ public final class v54 extends FrameLayout {
         setWillNotDraw(false);
         u54 u54Var = new u54(activity);
         this.a = u54Var;
-        addView(u54Var, sye.e(52, 52, 5));
+        addView(u54Var, j0f.e(52, 52, 5));
         TransitionSet transitionSet = new TransitionSet();
         this.b = transitionSet;
         transitionSet.setOrdering(0);
         transitionSet.addTransition(new a6((byte) 1));
         transitionSet.setDuration(500L);
-        transitionSet.setInterpolator((TimeInterpolator) k63.f);
+        transitionSet.setInterpolator((TimeInterpolator) j63.f);
     }
 
     public final void a(View.OnClickListener onClickListener, boolean z) {
@@ -39,7 +39,7 @@ public final class v54 extends FrameLayout {
             TransitionManager.beginDelayedTransition(this, this.b);
         }
         u54 u54Var = this.a;
-        u54Var.w = es7.d4;
+        u54Var.w = rt7.d4;
         u54Var.n = -1;
         u54Var.s = 0;
         u54Var.r = pl.M(8.0f);

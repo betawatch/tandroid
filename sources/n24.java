@@ -3,52 +3,52 @@
 import android.view.MotionEvent;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class n24 extends ybc {
+public final class n24 extends ndc {
     public final /* synthetic */ s44 b;
 
     public n24(s44 s44Var) {
         this.b = s44Var;
     }
 
-    @Override // ybc
+    @Override // ndc
     public final boolean a() {
         return this.b.u1.b();
     }
 
-    @Override // ybc
+    @Override // ndc
     public final String[] b() {
         return this.b.X0;
     }
 
-    @Override // ybc
+    @Override // ndc
     public final boolean c() {
         return this.b.u1.c();
     }
 
-    @Override // ybc
-    public final boolean d(rbc rbcVar, MotionEvent motionEvent) {
-        py2 e = py2.e();
+    @Override // ndc
+    public final boolean d(gdc gdcVar, MotionEvent motionEvent) {
+        oy2 e = oy2.e();
         s44 s44Var = this.b;
         s44Var.getMeasuredHeight();
-        return e.h(motionEvent, rbcVar, s44Var.h2, s44Var.a2);
+        return e.h(motionEvent, gdcVar, s44Var.h2, s44Var.a2);
     }
 
-    @Override // ybc
-    public final boolean e(rbc rbcVar, d99 d99Var, MotionEvent motionEvent) {
-        py2 e = py2.e();
+    @Override // ndc
+    public final boolean e(gdc gdcVar, la9 la9Var, MotionEvent motionEvent) {
+        oy2 e = oy2.e();
         s44 s44Var = this.b;
         s44Var.getMeasuredHeight();
-        return e.i(motionEvent, rbcVar, d99Var, s44Var.h2, s44Var.a2);
+        return e.i(motionEvent, gdcVar, la9Var, s44Var.h2, s44Var.a2);
     }
 
-    @Override // ybc
+    @Override // ndc
     public final void f(int i, Object obj, TLRPC.Document document, boolean z) {
         this.b.u1.x(null, document, null, obj, null, z, i);
     }
 
-    @Override // ybc
+    @Override // ndc
     public final void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z) {
         s44 s44Var = this.b;
         s44Var.u1.q(stickerSetCovered);
@@ -57,12 +57,12 @@ public final class n24 extends ybc {
         }
     }
 
-    @Override // ybc
+    @Override // ndc
     public final void h(TLRPC.StickerSetCovered stickerSetCovered) {
         this.b.u1.i(stickerSetCovered);
     }
 
-    @Override // ybc
+    @Override // ndc
     public final void i(String[] strArr) {
         this.b.X0 = strArr;
     }

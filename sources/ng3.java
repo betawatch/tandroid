@@ -1,6 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class ng3 {
+    public final bsb a;
+    public final char b;
+    public final boolean c;
+    public final boolean d;
+    public ng3 e;
+    public ng3 f;
+    public int g = 1;
+    public int h = 1;
+
+    public ng3(bsb bsbVar, char c, boolean z, boolean z2, ng3 ng3Var) {
+        this.a = bsbVar;
+        this.b = c;
+        this.c = z;
+        this.d = z2;
+        this.e = ng3Var;
+    }
 }

@@ -1,77 +1,135 @@
 // default package
 
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.text.SpannableString;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public abstract class g6b {
-    public static final Layout.Alignment[] a = Layout.Alignment.values();
+public final class g6b extends LinearLayout implements nt7 {
+    public long a;
+    public final int b;
+    public final gi2 c;
+    public SpannableString d;
+    public long e;
+    public ValueAnimator f;
 
-    public static Layout.Alignment a() {
-        Layout.Alignment[] alignmentArr = a;
-        return alignmentArr.length >= 5 ? alignmentArr[4] : Layout.Alignment.ALIGN_OPPOSITE;
+    public g6b(int i, hvb hvbVar, Context context) {
+        super(context);
+        this.e = -1L;
+        this.b = i;
+        this.a = nic.h(i).e();
+        setOrientation(1);
+        setGravity(21);
+        TextView textView = new TextView(context);
+        int i2 = lvb.G6;
+        jwb.X(textView, i2, hvbVar);
+        zt2.q(13.0f, 1, 2131744753, textView, null);
+        textView.setGravity(5);
+        textView.setTypeface(pl.o());
+        addView(textView, j0f.r(-2, -2, 5));
+        gi2 gi2Var = new gi2(this, context, context.getResources().getDrawable(R.drawable.star_small_inner).mutate());
+        this.c = gi2Var;
+        gi2Var.n = true;
+        gi2Var.getDrawable().r(false, true);
+        gi2Var.setTypeface(pl.o());
+        jwb.U(gi2Var, i2, hvbVar);
+        gi2Var.setTextSize(pl.M(13.0f));
+        gi2Var.setGravity(5);
+        gi2Var.setPadding(pl.M(19.0f), 0, 0, 0);
+        addView(gi2Var, j0f.t(-2, 20, 5, 0, -2, 0, 0));
+        a(false);
+        setPadding(pl.M(15.0f), pl.M(4.0f), pl.M(15.0f), pl.M(4.0f));
     }
 
-    public static StaticLayout b(CharSequence charSequence, TextPaint textPaint, int i, float f, int i2, int i3) {
-        return c(charSequence, textPaint, i, Layout.Alignment.ALIGN_NORMAL, f, TextUtils.TruncateAt.END, i2, i3, true);
-    }
-
-    public static StaticLayout c(CharSequence charSequence, TextPaint textPaint, int i, Layout.Alignment alignment, float f, TextUtils.TruncateAt truncateAt, int i2, int i3, boolean z) {
+    public final void a(boolean z) {
+        long j;
         boolean z2;
-        CharSequence charSequence2 = charSequence;
-        if (i3 == 1) {
-            try {
-                int indexOf = TextUtils.indexOf(charSequence2, "\n") - 1;
-                if (indexOf > 0) {
-                    charSequence2 = SpannableStringBuilder.valueOf(charSequence2.subSequence(0, indexOf)).append((CharSequence) "…");
-                }
-                CharSequence ellipsize = TextUtils.ellipsize(charSequence2, textPaint, i2, TextUtils.TruncateAt.END);
-                return new StaticLayout(ellipsize, 0, ellipsize.length(), textPaint, i, alignment, 1.0f, f, false);
-            } catch (Exception e) {
-                e = e;
-                z2 = true;
-            }
+        TLRPC.TL_starsRevenueStatus tL_starsRevenueStatus;
+        int i = this.b;
+        o4b v = o4b.v(i, false);
+        gi2 gi2Var = this.c;
+        gi2Var.a();
+        if (this.a == nic.h(i).e()) {
+            z2 = !v.e;
+            j = v.m().amount;
         } else {
-            try {
-                StaticLayout build = StaticLayout.Builder.obtain(charSequence2, 0, charSequence2.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(null).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(1).setHyphenationFrequency(0).build();
-                int i4 = 0;
-                while (true) {
-                    if (i4 >= build.getLineCount()) {
-                        break;
-                    }
-                    if (build.getLineRight(i4) > i) {
-                        build = StaticLayout.Builder.obtain(charSequence2, 0, charSequence2.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(null).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(0).setHyphenationFrequency(0).build();
-                        break;
-                    }
-                    i4++;
-                }
-                if (build.getLineCount() <= i3) {
-                    return build;
-                }
-                int i5 = i3 - 1;
-                float lineLeft = build.getLineLeft(i5);
-                float lineWidth = build.getLineWidth(i5);
-                int offsetForHorizontal = lineLeft != 0.0f ? build.getOffsetForHorizontal(i5, lineLeft) : build.getOffsetForHorizontal(i5, lineWidth);
-                if (lineWidth < i2 - pl.M(10.0f)) {
-                    offsetForHorizontal += 3;
-                }
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence2.subSequence(0, Math.max(0, offsetForHorizontal - 3)));
-                spannableStringBuilder.append((CharSequence) "…");
-                return StaticLayout.Builder.obtain(spannableStringBuilder, 0, spannableStringBuilder.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(((pm[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), pm.class)).length > 0 ? null : truncateAt).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(z ? 1 : 0).setHyphenationFrequency(0).build();
-            } catch (Exception e2) {
-                e = e2;
-                z2 = true;
-            }
+            TLRPC.TL_payments_starsRevenueStats h = ju0.g(i).h(this.a, false);
+            boolean z3 = h == null || h.status == null;
+            j = (h == null || (tL_starsRevenueStatus = h.status) == null) ? 0L : tL_starsRevenueStatus.current_balance.amount;
+            z2 = z3;
         }
-        ve4.g(e, z2);
-        return null;
+        long j2 = this.e;
+        if (j > j2 && j2 != -1) {
+            ValueAnimator valueAnimator = this.f;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.9f, 1.0f);
+            this.f = ofFloat;
+            ofFloat.addUpdateListener(new saa(this, (byte) 15));
+            this.f.addListener(new x49(this, (byte) 25));
+            this.f.setDuration(320L);
+            this.f.setInterpolator(new OvershootInterpolator());
+            this.f.start();
+        }
+        if (!z2) {
+            gi2Var.setText(ag6.E(j, ' '));
+            this.e = j;
+            return;
+        }
+        if (this.d == null) {
+            SpannableString spannableString = new SpannableString("x");
+            this.d = spannableString;
+            spannableString.setSpan(new jf6(pl.M(48.0f), gi2Var), 0, this.d.length(), 33);
+        }
+        gi2Var.c(this.d, z, true);
+        this.e = -1L;
     }
 
-    public static StaticLayout d(CharSequence charSequence, TextPaint textPaint, boolean z, int i, int i2) {
-        return StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), textPaint, i).setAlignment(Layout.Alignment.ALIGN_CENTER).setLineSpacing(0.0f, 1.0f).setIncludePad(z).setEllipsize(TextUtils.TruncateAt.END).setEllipsizedWidth(i).setMaxLines(i2).setBreakStrategy(1).setHyphenationFrequency(0).build();
+    @Override // nt7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == rt7.B3) {
+            a(true);
+        } else if (i == rt7.F3 && ((Long) objArr[0]).longValue() == this.a) {
+            a(true);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a(false);
+        int i = this.b;
+        rt7.f(i).b(this, rt7.B3);
+        rt7.f(i).b(this, rt7.F3);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        int i = this.b;
+        rt7.f(i).n(this, rt7.B3);
+        rt7.f(i).n(this, rt7.F3);
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), TLObject.FLAG_30));
+    }
+
+    public void setDialogId(long j) {
+        if (this.a != j) {
+            this.a = j;
+            a(true);
+        }
     }
 }

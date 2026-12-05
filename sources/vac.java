@@ -1,16 +1,24 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class vac {
-    public tt0 a;
-    public String e;
-    public int g;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public int f = 80;
-    public int h = -1;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class vac extends dbc {
+    public final /* synthetic */ icb P1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vac(Context context, String str, String str2, CharSequence charSequence, icb icbVar) {
+        super(context, str, str2, charSequence, null, 0, false, null);
+        this.P1 = icbVar;
+    }
+
+    @Override // dbc, ly0, android.app.Dialog, android.content.DialogInterface, yg0
+    public final void dismiss() {
+        super.dismiss();
+        icb icbVar = this.P1;
+        if (icbVar != null) {
+            icbVar.run();
+        }
+    }
 }

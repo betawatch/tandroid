@@ -2,11 +2,11 @@
 
 import android.os.Looper;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ks extends o6f {
+public final class ks extends h8f {
     public static volatile ks b;
-    public final xe3 a = new xe3();
+    public final we3 a = new we3();
 
     public static ks a() {
         if (b != null) {
@@ -21,14 +21,14 @@ public final class ks extends o6f {
     }
 
     public final void b(Runnable runnable) {
-        xe3 xe3Var = this.a;
-        if (xe3Var.c == null) {
-            synchronized (xe3Var.a) {
-                if (xe3Var.c == null) {
-                    xe3Var.c = xe3.a(Looper.getMainLooper());
+        we3 we3Var = this.a;
+        if (we3Var.c == null) {
+            synchronized (we3Var.a) {
+                if (we3Var.c == null) {
+                    we3Var.c = we3.a(Looper.getMainLooper());
                 }
             }
         }
-        xe3Var.c.post(runnable);
+        we3Var.c.post(runnable);
     }
 }

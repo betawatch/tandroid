@@ -1,34 +1,23 @@
 // default package
 
-import android.content.Context;
-import com.google.android.datatransport.cct.CctBackendFactory;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class bk7 {
-    public final em4 a;
-    public final p17 b;
-    public final HashMap c;
+public enum bk7 implements c39 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    b(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF23(2);
 
-    public bk7(Context context, p17 p17Var) {
-        em4 em4Var = new em4(context, (byte) 11);
-        this.c = new HashMap();
-        this.a = em4Var;
-        this.b = p17Var;
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    bk7(int i) {
+        this.a = i;
     }
 
-    public final synchronized cbc a(String str) {
-        if (this.c.containsKey(str)) {
-            return (cbc) this.c.get(str);
-        }
-        CctBackendFactory l = this.a.l(str);
-        if (l == null) {
-            return null;
-        }
-        p17 p17Var = this.b;
-        cbc create = l.create(new ma0((Context) p17Var.b, (fl2) p17Var.c, (fl2) p17Var.d, str));
-        this.c.put(str, create);
-        return create;
+    @Override // c39
+    public final int a() {
+        return this.a;
     }
 }

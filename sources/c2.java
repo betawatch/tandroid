@@ -1,22 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class c2 extends qz5 implements xy2, sz2 {
-    public final kz2 d;
+public abstract class c2 extends a06 implements wy2, rz2 {
+    public final jz2 d;
 
-    public c2(kz2 kz2Var, boolean z) {
+    public c2(jz2 jz2Var, boolean z) {
         super(z);
-        y((cz5) kz2Var.get(lj5.c));
-        this.d = kz2Var.plus(this);
+        y((mz5) jz2Var.get(tj5.c));
+        this.d = jz2Var.plus(this);
     }
 
-    @Override // qz5
+    @Override // a06
     public String D() {
         return super.D();
     }
 
-    @Override // qz5
+    @Override // a06
     public final void G(Object obj) {
         if (!(obj instanceof pr2)) {
             Q(obj);
@@ -27,73 +27,73 @@ public abstract class c2 extends qz5 implements xy2, sz2 {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public final void R(vz2 vz2Var, c2 c2Var, bv4 bv4Var) {
-        int ordinal = vz2Var.ordinal();
-        gfc gfcVar = gfc.a;
+    public final void R(uz2 uz2Var, c2 c2Var, jv4 jv4Var) {
+        int ordinal = uz2Var.ordinal();
+        vgc vgcVar = vgc.a;
         if (ordinal == 0) {
             try {
-                rdc.c(qwe.a(((og0) bv4Var).create(c2Var, this)), gfcVar);
+                gfc.c(hye.a(((og0) jv4Var).create(c2Var, this)), vgcVar);
                 return;
             } finally {
-                resumeWith(new rj9(th));
+                resumeWith(new xk9(th));
             }
         }
         if (ordinal != 1) {
             if (ordinal == 2) {
-                qwe.a(((og0) bv4Var).create(c2Var, this)).resumeWith(gfcVar);
+                hye.a(((og0) jv4Var).create(c2Var, this)).resumeWith(vgcVar);
                 return;
             }
             if (ordinal != 3) {
                 throw new qr2();
             }
             try {
-                kz2 kz2Var = this.d;
-                Object c = wod.c(kz2Var, null);
+                jz2 jz2Var = this.d;
+                Object c = mqd.c(jz2Var, null);
                 try {
-                    rdc.a(2, bv4Var);
-                    Object invoke = bv4Var.invoke(c2Var, this);
-                    if (invoke != tz2.a) {
+                    gfc.a(2, jv4Var);
+                    Object invoke = jv4Var.invoke(c2Var, this);
+                    if (invoke != sz2.a) {
                         resumeWith(invoke);
                     }
                 } finally {
-                    wod.a(kz2Var, c);
+                    mqd.a(jz2Var, c);
                 }
             } catch (Throwable th) {
             }
         }
     }
 
-    @Override // sz2
-    public final kz2 c() {
+    @Override // rz2
+    public final jz2 c() {
         return this.d;
     }
 
-    @Override // xy2
-    public final kz2 getContext() {
+    @Override // wy2
+    public final jz2 getContext() {
         return this.d;
     }
 
-    @Override // qz5
+    @Override // a06
     public final String l() {
         return getClass().getSimpleName().concat(" was cancelled");
     }
 
-    @Override // xy2
+    @Override // wy2
     public final void resumeWith(Object obj) {
-        Throwable a = sj9.a(obj);
+        Throwable a = yk9.a(obj);
         if (a != null) {
             obj = new pr2(a, false);
         }
         Object C = C(obj);
-        if (C == vld.b) {
+        if (C == lnd.b) {
             return;
         }
         g(C);
     }
 
-    @Override // qz5
+    @Override // a06
     public final void x(qr2 qr2Var) {
-        zke.a(this.d, qr2Var);
+        ome.a(this.d, qr2Var);
     }
 
     public void Q(Object obj) {

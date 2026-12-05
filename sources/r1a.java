@@ -2,60 +2,43 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TextView;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class r1a extends TextView {
-    private final Path a;
-    public final RectF b;
-    public final Paint c;
-    public final /* synthetic */ a2a d;
+public final class r1a extends om {
+    public final um d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ ScrollSlidingTextTabStrip f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r1a(a2a a2aVar, Context context) {
+    public r1a(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, Context context, int i) {
         super(context);
-        this.d = a2aVar;
-        this.a = new Path();
-        this.b = new RectF();
-        this.c = new Paint();
+        this.f = scrollSlidingTextTabStrip;
+        this.e = i;
+        this.d = new um(360L, this, j63.h);
+    }
+
+    @Override // om, android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.d.d(this.f.o0);
+        if (d > 0.0f) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (pl.T1(1.0f, 0.5f, d) * 255.0f));
+        } else {
+            canvas2 = canvas;
+        }
+        super.onDraw(canvas2);
+        if (d > 0.0f) {
+            canvas2.restore();
+        }
     }
 
     @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int p1 = wtb.p1(0.15f, wtb.v0(wtb.o6, this.d.c));
-        Paint paint = this.c;
-        paint.setColor(p1);
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, width, height);
-        Path path = this.a;
-        Paint paint2 = ha9.S;
-        ha9.h(rectF, pl.P, path);
-        canvas.drawPath(this.a, paint);
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int width = getWidth();
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            a2a a2aVar = this.d;
-            if (i5 >= a2aVar.getChildCount()) {
-                setPivotX((width + i6) / 2.0f);
-                return;
-            } else {
-                width = Math.min(width, a2aVar.getChildAt(i5).getLeft());
-                i6 = Math.max(i6, a2aVar.getChildAt(i5).getRight());
-                i5++;
-            }
-        }
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setSelected(this.f.r == this.e);
     }
 }

@@ -1,32 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class v1b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hg2 b;
+import android.text.Spanned;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-    public /* synthetic */ v1b(hg2 hg2Var, byte b) {
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class v1b implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z1b b;
+
+    public /* synthetic */ v1b(z1b z1bVar, byte b) {
         this.a = b;
-        this.b = hg2Var;
+        this.b = z1bVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        View.OnClickListener onClickListener;
         byte b = this.a;
-        hg2 hg2Var = this.b;
+        z1b z1bVar = this.b;
         switch (b) {
             case 0:
-                hg2Var.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
-                break;
-            case 1:
-                hg2Var.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
-                break;
-            case 2:
-                hg2Var.a(Boolean.FALSE, null);
+                CharSequence text = z1bVar.w.getText();
+                if (text instanceof Spanned) {
+                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class);
+                    if (clickableSpanArr.length > 0) {
+                        clickableSpanArr[0].onClick(view);
+                        break;
+                    }
+                }
                 break;
             default:
-                pl.e3(new v1b(hg2Var, (byte) 2));
+                if (z1bVar.P.getVisibility() == 0 && (onClickListener = z1bVar.a0) != null) {
+                    onClickListener.onClick(view);
+                    break;
+                }
                 break;
         }
     }

@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class jke {
-    public static iz2 a(iz2 iz2Var, jz2 jz2Var) {
-        jz2Var.getClass();
-        if (qv5.a(iz2Var.getKey(), jz2Var)) {
-            return iz2Var;
+public final class jke implements gx7 {
+    public static final jke a = new jke();
+
+    static {
+        wub.z(wub.p(ild.class, wub.t(wub.p(ild.class, new akd(1)), 2)));
+    }
+
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return null;
-    }
-
-    public static kz2 b(iz2 iz2Var, jz2 jz2Var) {
-        jz2Var.getClass();
-        return qv5.a(iz2Var.getKey(), jz2Var) ? y44.a : iz2Var;
-    }
-
-    public static kz2 c(iz2 iz2Var, kz2 kz2Var) {
-        kz2Var.getClass();
-        return kz2Var == y44.a ? iz2Var : (kz2) kz2Var.fold(iz2Var, new oo2((byte) 1));
+        throw null;
     }
 }

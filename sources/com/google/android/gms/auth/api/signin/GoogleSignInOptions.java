@@ -14,14 +14,14 @@ import java.util.HashSet;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 @Deprecated
 /* loaded from: classes.dex */
 public class GoogleSignInOptions extends c4 implements ko, ReflectedParcelable {
     public static final Parcelable.Creator<GoogleSignInOptions> CREATOR;
     public static final Scope E;
     public static final Scope F;
-    public static final ly6 G;
+    public static final wy6 G;
     public static final GoogleSignInOptions w;
     public static final Scope x;
     public static final Scope y;
@@ -66,8 +66,8 @@ public class GoogleSignInOptions extends c4 implements ko, ReflectedParcelable {
             }
         }
         new GoogleSignInOptions(3, new ArrayList(hashSet2), null, false, false, false, null, null, hashMap2, null);
-        CREATOR = new jcd((byte) 8);
-        G = new ly6((byte) 14);
+        CREATOR = new ydd((byte) 8);
+        G = new wy6((byte) 14);
     }
 
     public GoogleSignInOptions(int i, ArrayList arrayList, Account account, boolean z, boolean z2, boolean z3, String str, String str2, HashMap hashMap, String str3) {
@@ -106,8 +106,8 @@ public class GoogleSignInOptions extends c4 implements ko, ReflectedParcelable {
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                p45 p45Var = (p45) obj;
-                hashMap.put(Integer.valueOf(p45Var.b), p45Var);
+                x45 x45Var = (x45) obj;
+                hashMap.put(Integer.valueOf(x45Var.b), x45Var);
             }
         }
         return hashMap;
@@ -173,21 +173,21 @@ public class GoogleSignInOptions extends c4 implements ko, ReflectedParcelable {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 1, 4);
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 1, 4);
         parcel.writeInt(this.a);
-        v4f.p(parcel, 2, new ArrayList(this.b));
-        v4f.k(parcel, 3, this.c, i);
-        v4f.q(parcel, 4, 4);
+        q6f.p(parcel, 2, new ArrayList(this.b));
+        q6f.k(parcel, 3, this.c, i);
+        q6f.q(parcel, 4, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        v4f.q(parcel, 5, 4);
+        q6f.q(parcel, 5, 4);
         parcel.writeInt(this.e ? 1 : 0);
-        v4f.q(parcel, 6, 4);
+        q6f.q(parcel, 6, 4);
         parcel.writeInt(this.f ? 1 : 0);
-        v4f.l(parcel, 7, this.h);
-        v4f.l(parcel, 8, this.n);
-        v4f.p(parcel, 9, this.r);
-        v4f.l(parcel, 10, this.s);
-        v4f.s(parcel, r);
+        q6f.l(parcel, 7, this.h);
+        q6f.l(parcel, 8, this.n);
+        q6f.p(parcel, 9, this.r);
+        q6f.l(parcel, 10, this.s);
+        q6f.s(parcel, r);
     }
 }

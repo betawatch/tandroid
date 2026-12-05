@@ -1,19 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ge6 {
-    public final ol8 a;
-    public final wxb b;
-    public final t37 c;
-    public final long d;
-    public final float e;
+public final /* synthetic */ class ge6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ie6 b;
 
-    public ge6(ol8 ol8Var, wxb wxbVar, t37 t37Var, long j, float f, boolean z, long j2) {
-        this.a = ol8Var;
-        this.b = wxbVar;
-        this.c = t37Var;
-        this.d = j;
-        this.e = f;
+    public /* synthetic */ ge6(ie6 ie6Var, byte b) {
+        this.a = b;
+        this.b = ie6Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ie6 ie6Var = this.b;
+        switch (b) {
+            case 0:
+                ie6Var.u();
+                rt7.f(ie6Var.e).k(rt7.H2, Long.valueOf(ie6Var.s.id));
+                ie6Var.E(true);
+                break;
+            case 1:
+                ie6Var.A();
+                break;
+            case 2:
+                ie6Var.B();
+                break;
+            case 3:
+                rt7.f(ie6Var.e).k(rt7.H2, Long.valueOf(ie6Var.j()));
+                break;
+            case 4:
+            case 7:
+                ie6Var.G();
+                break;
+            case 5:
+                ie6Var.B();
+                break;
+            case 6:
+                if (!ie6Var.w) {
+                    ie6Var.x();
+                    break;
+                }
+                break;
+            case 8:
+                ie6Var.A();
+                break;
+            default:
+                ie6Var.f();
+                break;
+        }
     }
 }

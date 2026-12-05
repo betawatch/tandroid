@@ -1,25 +1,28 @@
 // default package
 
-import com.google.android.recaptcha.internal.zzqv;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class t5f {
-    public static int a(int i, int i2, int i3) {
-        return zzqv.zzA(i) + i2 + i3;
+public final class t5f implements b7f {
+    public b7f[] a;
+
+    @Override // b7f
+    public final boolean zza(Class cls) {
+        for (b7f b7fVar : this.a) {
+            if (b7fVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public static int b(int i, int i2, int i3, int i4) {
-        return sue.t(i) + i2 + i3 + i4;
-    }
-
-    public static int c(int i, int i2, long j, ArrayList arrayList) {
-        arrayList.add(Long.valueOf(j));
-        return i + i2;
-    }
-
-    public static int d(int i, int i2, int i3) {
-        return opf.o(i) + i2 + i3;
+    @Override // b7f
+    public final p9f zzb(Class cls) {
+        for (b7f b7fVar : this.a) {
+            if (b7fVar.zza(cls)) {
+                return b7fVar.zzb(cls);
+            }
+        }
+        String name = cls.getName();
+        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
     }
 }

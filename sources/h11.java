@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class h11 {
     public final int a;
@@ -14,15 +14,15 @@ public final class h11 {
     public final int c;
     public final boolean d;
     public final Executor e;
-    public final jk9 f;
+    public final pl9 f;
 
-    public h11(int i, TLRPC.InputGroupCall inputGroupCall, int i2, boolean z, Executor executor, jk9 jk9Var) {
+    public h11(int i, TLRPC.InputGroupCall inputGroupCall, int i2, boolean z, Executor executor, pl9 pl9Var) {
         this.a = i;
         this.b = inputGroupCall;
         this.c = i2;
         this.d = z;
         this.e = executor;
-        this.f = jk9Var;
+        this.f = pl9Var;
     }
 
     public final eh a(p01 p01Var, o01 o01Var) {

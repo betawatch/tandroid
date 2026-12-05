@@ -1,36 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
-public final class v1e extends kde {
-    private static final v1e zzb;
-    private int zzd;
-    private String zze = "";
+public final class v1e implements n3e {
+    public n3e[] a;
 
-    static {
-        v1e v1eVar = new v1e();
-        zzb = v1eVar;
-        kde.k(v1e.class, v1eVar);
+    @Override // n3e
+    public final boolean zza(Class cls) {
+        for (n3e n3eVar : this.a) {
+            if (n3eVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // kde
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    @Override // n3e
+    public final d7e zzb(Class cls) {
+        for (n3e n3eVar : this.a) {
+            if (n3eVar.zza(cls)) {
+                return n3eVar.zzb(cls);
+            }
         }
-        if (i2 == 2) {
-            return new cme(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
-        }
-        if (i2 == 3) {
-            return new v1e();
-        }
-        if (i2 == 4) {
-            return new m0e(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+        String name = cls.getName();
+        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
     }
 }

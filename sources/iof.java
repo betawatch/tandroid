@@ -1,31 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class iof {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final epd e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
+    public final jif a;
+    public final Long b;
+    public final kpf c;
 
-    public /* synthetic */ iof(w3f w3fVar) {
-        this.a = w3fVar.a;
-        this.b = w3fVar.b;
-        this.c = w3fVar.c;
-        this.d = w3fVar.d;
-        this.e = (epd) w3fVar.k;
-        this.f = w3fVar.e;
-        this.g = w3fVar.f;
-        this.h = w3fVar.g;
-        this.i = w3fVar.h;
-        this.j = w3fVar.i;
-        this.k = w3fVar.j;
+    public /* synthetic */ iof(c0e c0eVar) {
+        this.a = (jif) c0eVar.b;
+        this.b = (Long) c0eVar.c;
+        this.c = (kpf) c0eVar.d;
     }
 }

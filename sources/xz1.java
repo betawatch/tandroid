@@ -1,271 +1,96 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.res.Resources;
-import android.os.Bundle;
-import android.os.Handler;
-import android.text.TextUtils;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.android.gms.tasks.Tasks;
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class xz1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public Object b;
-    public Object c;
-    public Object d;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class xz1 extends ij8 {
+    public boolean a;
+    public final /* synthetic */ ws6 b;
+    public final /* synthetic */ File c;
+    public final /* synthetic */ yz1 d;
 
-    public /* synthetic */ xz1(ncf ncfVar, qib qibVar, String str) {
-        this.a = (byte) 9;
-        this.b = ncfVar;
-        this.c = qibVar;
-        this.d = str;
+    public xz1(yz1 yz1Var, ws6 ws6Var, File file) {
+        this.d = yz1Var;
+        this.b = ws6Var;
+        this.c = file;
     }
 
-    private final void a() {
-        ff9 ff9Var;
-        dqd dqdVar = (dqd) this.b;
-        HashMap hashMap = dqdVar.c.D;
-        String str = (String) this.c;
-        synchronized (hashMap) {
-            ff9Var = (ff9) dqdVar.c.D.get(str);
+    @Override // ij8, oj8
+    public final void F() {
+        if (this.a) {
+            return;
         }
-        if (ff9Var != null) {
-            ff9Var.o((String) this.d);
-        } else {
-            kqd.H.b("Discarded message for unknown namespace '%s'", str);
+        try {
+            this.c.delete();
+        } catch (Throwable unused) {
         }
     }
 
-    private final void b() {
-        int i;
-        Task u;
-        ml2 ml2Var = (ml2) this.c;
-        Intent intent = ml2Var.a;
-        String stringExtra = intent.getStringExtra("google.message_id");
-        if (stringExtra == null) {
-            stringExtra = intent.getStringExtra("message_id");
-        }
-        if (TextUtils.isEmpty(stringExtra)) {
-            u = Tasks.forResult(null);
-        } else {
-            Bundle bundle = new Bundle();
-            Intent intent2 = ml2Var.a;
-            String stringExtra2 = intent2.getStringExtra("google.message_id");
-            if (stringExtra2 == null) {
-                stringExtra2 = intent2.getStringExtra("message_id");
-            }
-            bundle.putString("google.message_id", stringExtra2);
-            Intent intent3 = ml2Var.a;
-            Integer valueOf = intent3.hasExtra("google.product_id") ? Integer.valueOf(intent3.getIntExtra("google.product_id", 0)) : null;
-            if (valueOf != null) {
-                bundle.putInt("google.product_id", valueOf.intValue());
-            }
-            Context context = (Context) this.b;
-            bundle.putBoolean("supports_message_handled", true);
-            prf t = prf.t(context);
-            synchronized (t) {
-                i = t.a;
-                t.a = i + 1;
-            }
-            u = t.u(new lmf(i, 2, bundle, (byte) 0));
-        }
-        u.addOnCompleteListener(pq3.e, new v59((CountDownLatch) this.d, (byte) 29));
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:6:0x0024, code lost:
-    
-        if (r2.isEmpty() == false) goto L9;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    private final void c() {
+    @Override // ij8, oj8
+    public final void L(int i, emc emcVar, boolean z, int i2, int i3, boolean z2) {
+        e97 threadMessage;
         String str;
-        rqf rqfVar;
-        ncf ncfVar = (ncf) this.b;
-        qib qibVar = (qib) this.c;
-        bxe bxeVar = bxe.b;
-        String str2 = (String) this.d;
-        myd mydVar = (myd) qibVar.b;
-        mydVar.c = bxeVar;
-        w7f w7fVar = (w7f) mydVar.b;
-        if (w7fVar != null) {
-            str = w7fVar.d;
-            int i = n4e.a;
-            if (str != null) {
+        bw1 bw1Var;
+        ChatActivityEnterView chatActivityEnterView = this.d.g2;
+        qv1 qv1Var = chatActivityEnterView.K3;
+        if (qv1Var != null && (bw1Var = chatActivityEnterView.E3) != null && qv1Var.f) {
+            bw1Var.uc();
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        jea jeaVar = new jea();
+        ws6 ws6Var = this.b;
+        if (ws6Var.b || (str = ws6Var.h) == null) {
+            String str2 = ws6Var.I;
+            if (str2 != null) {
+                jeaVar.c = str2;
             }
+        } else {
+            jeaVar.c = str;
         }
-        str = "NA";
-        w3f w3fVar = new w3f();
-        w3fVar.a = ncfVar.a;
-        w3fVar.b = ncfVar.b;
-        synchronized (ncf.class) {
-            rqfVar = ncf.j;
-            if (rqfVar == null) {
-                sf6 a = s5e.a(Resources.getSystem().getConfiguration());
-                Object[] objArr = new Object[4];
-                int i2 = 0;
-                int i3 = 0;
-                while (i2 < a.a.size()) {
-                    Locale locale = a.a.get(i2);
-                    x23 x23Var = yo2.a;
-                    String languageTag = locale.toLanguageTag();
-                    languageTag.getClass();
-                    int i4 = i3 + 1;
-                    int length = objArr.length;
-                    if (length < i4) {
-                        int i5 = length + (length >> 1) + 1;
-                        if (i5 < i4) {
-                            i5 = Integer.highestOneBit(i3) << 1;
-                        }
-                        if (i5 < 0) {
-                            i5 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                        }
-                        objArr = Arrays.copyOf(objArr, i5);
-                    }
-                    objArr[i3] = languageTag;
-                    i2++;
-                    i3 = i4;
-                }
-                bef befVar = nif.f;
-                rqfVar = i3 == 0 ? rqf.r : new rqf(i3, objArr);
-                ncf.j = rqfVar;
-            }
+        jeaVar.e = ws6Var.c;
+        jeaVar.p = ws6Var.d();
+        jeaVar.o = ws6Var.b;
+        jeaVar.q = ws6Var.i();
+        jeaVar.z = ws6Var.m;
+        jeaVar.A = ws6Var.P;
+        CharSequence charSequence = ws6Var.a;
+        jeaVar.d = charSequence != null ? charSequence.toString() : null;
+        jeaVar.i = ws6Var.n;
+        jeaVar.j = ws6Var.r;
+        jeaVar.h = ws6Var.x;
+        jeaVar.k = emcVar;
+        jeaVar.r = true;
+        arrayList.add(jeaVar);
+        ws6Var.e();
+        this.a = true;
+        boolean h = kea.h(jeaVar.d);
+        k5 k5Var = chatActivityEnterView.S;
+        qb7 qb7Var = null;
+        long j = chatActivityEnterView.F3;
+        e97 e97Var = chatActivityEnterView.I3;
+        threadMessage = chatActivityEnterView.getThreadMessage();
+        qv1 qv1Var2 = chatActivityEnterView.K3;
+        e97 e97Var2 = chatActivityEnterView.O2;
+        bw1 bw1Var2 = chatActivityEnterView.E3;
+        vba X6 = bw1Var2 != null ? bw1Var2.X6() : null;
+        long sendMonoForumPeerId = chatActivityEnterView.getSendMonoForumPeerId();
+        bw1 bw1Var3 = chatActivityEnterView.E3;
+        if (bw1Var3 != null) {
+            qb7Var = bw1Var3.y5;
         }
-        w3fVar.k = rqfVar;
-        w3fVar.g = Boolean.TRUE;
-        w3fVar.d = str;
-        w3fVar.c = str2;
-        w3fVar.e = ncfVar.f.isSuccessful() ? (String) ncfVar.f.getResult() : ncfVar.d.a();
-        w3fVar.i = 10;
-        w3fVar.j = Integer.valueOf(ncfVar.h);
-        qibVar.c = w3fVar;
-        ncfVar.c.a(qibVar);
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        ff9 ff9Var;
-        Object obj = null;
-        switch (this.a) {
-            case 0:
-                ((zz1) this.d).L((File) this.c, (ArrayList) this.b);
-                return;
-            case 1:
-                ch9 ch9Var = (ch9) this.d;
-                b90 b90Var = (b90) this.b;
-                ch9Var.b(b90Var, (TaskCompletionSource) this.c);
-                ((AtomicInteger) ch9Var.i.c).set(0);
-                double min = Math.min(3600000.0d, Math.pow(ch9Var.b, ch9Var.a()) * (60000.0d / ch9Var.a));
-                String str = "Delay for: " + String.format(Locale.US, "%.2f", Double.valueOf(min / 1000.0d)) + " s for report: " + b90Var.b;
-                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                    Log.d("FirebaseCrashlytics", str, null);
-                }
-                try {
-                    Thread.sleep((long) min);
-                    return;
-                } catch (InterruptedException unused) {
-                    return;
-                }
-            case 2:
-                try {
-                    obj = ((rq4) this.b).call();
-                } catch (Exception unused2) {
-                }
-                ((Handler) this.d).post(new qv4(this.c, obj, (byte) 10));
-                return;
-            case 3:
-                aqa aqaVar = (aqa) this.d;
-                aqaVar.d.c.remove((String) this.b);
-                dj9 dj9Var = (dj9) this.c;
-                if (dj9Var.a instanceof u3) {
-                    return;
-                }
-                try {
-                    dj9Var.get();
-                    return;
-                } catch (Exception e) {
-                    aqaVar.c.l(e);
-                    return;
-                }
-            case 4:
-                a76 a76Var = (a76) this.b;
-                vj8 vj8Var = (vj8) this.d;
-                if (vj8Var.a > 0) {
-                    Bundle bundle = (Bundle) vj8Var.c;
-                    a76Var.onCreate(bundle != null ? bundle.getBundle((String) this.c) : null);
-                }
-                if (vj8Var.a >= 2) {
-                    a76Var.onStart();
-                }
-                if (vj8Var.a >= 3) {
-                    a76Var.onResume();
-                }
-                if (vj8Var.a >= 4) {
-                    a76Var.onStop();
-                }
-                if (vj8Var.a >= 5) {
-                    a76Var.onDestroy();
-                    return;
-                }
-                return;
-            case 5:
-                a();
-                return;
-            case 6:
-                super/*ti0*/.c((v59) this.c, (bh0) this.d);
-                return;
-            case 7:
-                super/*ti0*/.a((jv2) this.c, (kv2) this.d);
-                return;
-            case 8:
-                b();
-                return;
-            case 9:
-                c();
-                return;
-            default:
-                synchronized (((fsf) this.b).I) {
-                    ff9Var = (ff9) ((fsf) this.b).I.get((String) this.c);
-                }
-                if (ff9Var != null) {
-                    ff9Var.o((String) this.d);
-                    return;
-                } else {
-                    fsf.X.b("Discarded message for unknown namespace '%s'", (String) this.c);
-                    return;
-                }
+        kea.W(k5Var, arrayList, j, e97Var, threadMessage, null, qv1Var2, false, false, e97Var2, null, z, i2, i3, h, null, X6, 0L, false, 0L, sendMonoForumPeerId, qb7Var, null, false);
+        zz1 zz1Var = chatActivityEnterView.O3;
+        if (zz1Var != null) {
+            zz1Var.w(null, true, i2, i3, 0L);
         }
     }
 
-    public /* synthetic */ xz1(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = obj2;
-        this.c = obj3;
-    }
-
-    public /* synthetic */ xz1(Object obj, Object obj2, Object obj3, boolean z, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-    }
-
-    public /* synthetic */ xz1() {
-        this.a = (byte) 2;
+    @Override // ij8, oj8
+    public final boolean h() {
+        return false;
     }
 }

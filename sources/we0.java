@@ -10,7 +10,7 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class we0 extends GradientDrawable {
     public final int[] a;
@@ -139,10 +139,10 @@ public final class we0 extends GradientDrawable {
                 if (ve0Var != null) {
                     ve0Var.dispose();
                 }
-                hv5 hv5Var = new hv5(width, height);
-                ctVar.put(hv5Var, null);
-                this.c.put(hv5Var, Boolean.TRUE);
-                final se0 g = g(new hv5[]{hv5Var}, new te0(this, viewGroup), 0L);
+                pv5 pv5Var = new pv5(width, height);
+                ctVar.put(pv5Var, null);
+                this.c.put(pv5Var, Boolean.TRUE);
+                final se0 g = g(new pv5[]{pv5Var}, new te0(this, viewGroup), 0L);
                 ve0 ve0Var2 = (ve0) ctVar2.put(viewGroup, new ve0() { // from class: qe0
                     @Override // ve0
                     public final void dispose() {
@@ -153,8 +153,8 @@ public final class we0 extends GradientDrawable {
                 super.draw(canvas);
                 return ve0Var2;
             }
-            hv5 hv5Var2 = (hv5) ctVar.f(i2);
-            if (hv5Var2.a == width && hv5Var2.b == height) {
+            pv5 pv5Var2 = (pv5) ctVar.f(i2);
+            if (pv5Var2.a == width && pv5Var2.b == height) {
                 Bitmap bitmap = (Bitmap) ctVar.i(i2);
                 if (bitmap != null) {
                     canvas.drawBitmap(bitmap, (Rect) null, bounds, this.f);
@@ -183,10 +183,10 @@ public final class we0 extends GradientDrawable {
         float f = Float.MAX_VALUE;
         Bitmap bitmap2 = null;
         for (int i2 = 0; i2 < i; i2++) {
-            hv5 hv5Var = (hv5) ctVar.f(i2);
+            pv5 pv5Var = (pv5) ctVar.f(i2);
             float f2 = f;
-            float sqrt = (float) Math.sqrt(Math.pow(height - hv5Var.b, 2.0d) + Math.pow(width - hv5Var.a, 2.0d));
-            if (sqrt >= f2 || (bitmap = (Bitmap) ctVar.i(i2)) == null || ((bool = (Boolean) this.c.get(hv5Var)) != null && bool.booleanValue())) {
+            float sqrt = (float) Math.sqrt(Math.pow(height - pv5Var.b, 2.0d) + Math.pow(width - pv5Var.a, 2.0d));
+            if (sqrt >= f2 || (bitmap = (Bitmap) ctVar.i(i2)) == null || ((bool = (Boolean) this.c.get(pv5Var)) != null && bool.booleanValue())) {
                 f = f2;
             } else {
                 bitmap2 = bitmap;
@@ -200,7 +200,7 @@ public final class we0 extends GradientDrawable {
         }
     }
 
-    public final /* synthetic */ void e(Runnable[] runnableArr, Bitmap bitmap, hv5 hv5Var, int i, jzd[] jzdVarArr) {
+    public final /* synthetic */ void e(Runnable[] runnableArr, Bitmap bitmap, pv5 pv5Var, int i, z0e[] z0eVarArr) {
         ArrayList arrayList = this.e;
         if (!arrayList.contains(runnableArr)) {
             if (bitmap != null) {
@@ -211,10 +211,10 @@ public final class we0 extends GradientDrawable {
         }
         ct ctVar = this.b;
         if (bitmap != null) {
-            ctVar.put(hv5Var, bitmap);
+            ctVar.put(pv5Var, bitmap);
         } else {
-            ctVar.remove(hv5Var);
-            this.c.remove(hv5Var);
+            ctVar.remove(pv5Var);
+            this.c.remove(pv5Var);
         }
         runnableArr[i] = null;
         boolean z = true;
@@ -229,30 +229,30 @@ public final class we0 extends GradientDrawable {
         if (!z) {
             arrayList.remove(runnableArr);
         }
-        jzd jzdVar = jzdVarArr[0];
-        if (jzdVar != null) {
-            jzdVar.b(hv5Var.a, hv5Var.b);
+        z0e z0eVar = z0eVarArr[0];
+        if (z0eVar != null) {
+            z0eVar.b(pv5Var.a, pv5Var.b);
             if (z) {
                 return;
             }
-            jzdVarArr[0].a();
-            jzdVarArr[0] = null;
+            z0eVarArr[0].a();
+            z0eVarArr[0] = null;
         }
     }
 
-    public final se0 f(if9 if9Var, jzd jzdVar, long j) {
-        hv5[] hv5VarArr = (hv5[]) if9Var.b;
+    public final se0 f(ng9 ng9Var, z0e z0eVar, long j) {
+        pv5[] pv5VarArr = (pv5[]) ng9Var.b;
         if (!this.g) {
-            ArrayList arrayList = new ArrayList(hv5VarArr.length);
-            for (hv5 hv5Var : hv5VarArr) {
+            ArrayList arrayList = new ArrayList(pv5VarArr.length);
+            for (pv5 pv5Var : pv5VarArr) {
                 ct ctVar = this.b;
-                if (!ctVar.containsKey(hv5Var)) {
-                    ctVar.put(hv5Var, null);
-                    arrayList.add(hv5Var);
+                if (!ctVar.containsKey(pv5Var)) {
+                    ctVar.put(pv5Var, null);
+                    arrayList.add(pv5Var);
                 }
             }
             if (!arrayList.isEmpty()) {
-                return g((hv5[]) arrayList.toArray(new hv5[0]), jzdVar, j);
+                return g((pv5[]) arrayList.toArray(new pv5[0]), z0eVar, j);
             }
         }
         return null;
@@ -266,30 +266,30 @@ public final class we0 extends GradientDrawable {
         }
     }
 
-    public final se0 g(hv5[] hv5VarArr, jzd jzdVar, long j) {
+    public final se0 g(pv5[] pv5VarArr, z0e z0eVar, long j) {
         we0 we0Var;
-        if (hv5VarArr.length == 0) {
+        if (pv5VarArr.length == 0) {
             return null;
         }
-        jzd[] jzdVarArr = {jzdVar};
-        Runnable[] runnableArr = new Runnable[hv5VarArr.length];
+        z0e[] z0eVarArr = {z0eVar};
+        Runnable[] runnableArr = new Runnable[pv5VarArr.length];
         this.e.add(runnableArr);
         int i = 0;
-        while (i < hv5VarArr.length) {
-            hv5 hv5Var = hv5VarArr[i];
-            if (hv5Var.a == 0 || hv5Var.b == 0) {
+        while (i < pv5VarArr.length) {
+            pv5 pv5Var = pv5VarArr[i];
+            if (pv5Var.a == 0 || pv5Var.b == 0) {
                 we0Var = this;
             } else {
                 vq3 vq3Var = Utilities.e;
                 we0Var = this;
-                re0 re0Var = new re0(we0Var, hv5Var, runnableArr, i, jzdVarArr);
+                re0 re0Var = new re0(we0Var, pv5Var, runnableArr, i, z0eVarArr);
                 runnableArr[i] = re0Var;
                 vq3Var.c(re0Var, j);
             }
             i++;
             this = we0Var;
         }
-        return new se0(this, jzdVarArr, runnableArr, hv5VarArr);
+        return new se0(this, z0eVarArr, runnableArr, pv5VarArr);
     }
 
     @Override // android.graphics.drawable.GradientDrawable, android.graphics.drawable.Drawable

@@ -1,21 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class jm4 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public int j;
-    public final /* synthetic */ km4 k;
+import android.app.Application;
+import android.content.Context;
+import android.util.Log;
 
-    public jm4(km4 km4Var) {
-        this.k = km4Var;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class jm4 {
+    public final ml4 a;
+    public final vha b;
+
+    public jm4(ml4 ml4Var, vha vhaVar, jz2 jz2Var, tha thaVar) {
+        ml4Var.getClass();
+        vhaVar.getClass();
+        jz2Var.getClass();
+        thaVar.getClass();
+        this.a = ml4Var;
+        this.b = vhaVar;
+        Log.d("FirebaseSessions", "Initializing Firebase Sessions 3.0.8.");
+        ml4Var.a();
+        Context applicationContext = ml4Var.a.getApplicationContext();
+        if (applicationContext instanceof Application) {
+            ((Application) applicationContext).registerActivityLifecycleCallbacks(thaVar);
+            z2e.b(wme.a(jz2Var), new im4(this, thaVar, null, (byte) 0));
+        } else {
+            Log.e("FirebaseSessions", "Failed to register lifecycle callbacks, unexpected context " + applicationContext.getClass() + '.');
+        }
     }
 }

@@ -1,15 +1,27 @@
 // default package
 
-import java.util.HashSet;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class r73 {
-    public final wr2 a;
-    public final HashSet b = new HashSet();
-    public final HashSet c = new HashSet();
+    public final c79 a;
+    public final boolean b;
 
-    public r73(wr2 wr2Var) {
-        this.a = wr2Var;
+    public r73(c79 c79Var, boolean z) {
+        this.a = c79Var;
+        this.b = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof r73) {
+            r73 r73Var = (r73) obj;
+            if (r73Var.a.equals(this.a) && r73Var.b == this.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Boolean.valueOf(this.b).hashCode();
     }
 }

@@ -1,48 +1,124 @@
 // default package
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
+import android.content.Context;
+import android.graphics.Point;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.Locale;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class j98 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeCallable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PeerConnection b;
-    public final /* synthetic */ MediaStream c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class j98 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final TextView c;
+    public final bf0 d;
 
-    public /* synthetic */ j98(PeerConnection peerConnection, MediaStream mediaStream, byte b) {
-        this.a = b;
-        this.b = peerConnection;
-        this.c = mediaStream;
+    public j98(Context context) {
+        super(context);
+        bf0 bf0Var = new bf0(context);
+        this.d = bf0Var;
+        bf0Var.getImageReceiver().q0(pl.M(8.0f));
+        addView(bf0Var, j0f.d(100, 100.0f, ag6.a0 ? 5 : 3, 10.0f, 10.0f, 10.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        int i = lvb.G6;
+        jwb.X(textView, i, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setLines(1);
+        textView.setTypeface(pl.o());
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setGravity((ag6.a0 ? 5 : 3) | 48);
+        boolean z = ag6.a0;
+        addView(textView, j0f.d(-1, -2.0f, (z ? 5 : 3) | 48, z ? 10.0f : 123.0f, 9.0f, z ? 123.0f : 10.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        jwb.X(textView2, i, null);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setMaxLines(3);
+        textView2.setEllipsize(truncateAt);
+        textView2.setGravity((ag6.a0 ? 5 : 3) | 48);
+        boolean z2 = ag6.a0;
+        addView(textView2, j0f.d(-1, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 10.0f : 123.0f, 33.0f, z2 ? 123.0f : 10.0f, 0.0f));
+        TextView textView3 = new TextView(context);
+        this.c = textView3;
+        jwb.X(textView3, lvb.z6, null);
+        xq8.w(textView3, 1, 14.0f, 1, 1);
+        textView3.setSingleLine(true);
+        textView3.setEllipsize(truncateAt);
+        textView3.setGravity((ag6.a0 ? 5 : 3) | 48);
+        boolean z3 = ag6.a0;
+        addView(textView3, j0f.d(-1, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 10.0f : 123.0f, 90.0f, z3 ? 123.0f : 10.0f, 9.0f));
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
-    public final Object call() {
-        Boolean lambda$addStream$17;
-        lambda$addStream$17 = this.b.lambda$addStream$17(this.c);
-        return lambda$addStream$17;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
-        byte b = this.a;
-        MediaStream mediaStream = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                peerConnection.lambda$removeStream$19(mediaStream);
-                break;
-            default:
-                peerConnection.lambda$dispose$47(mediaStream);
-                break;
+    public final void a(String str, String str2, TLRPC.WebDocument webDocument, String str3, Object obj) {
+        int min;
+        TextView textView = this.a;
+        textView.setText(str);
+        TextView textView2 = this.b;
+        textView2.setText(str2);
+        TextView textView3 = this.c;
+        textView3.setText(str3);
+        if (pl.Q1()) {
+            min = pl.Q0();
+        } else {
+            Point point = pl.q;
+            min = Math.min(point.x, point.y);
         }
+        float M = 640.0f / (((int) (min * 0.7f)) - pl.M(2.0f));
+        int i = (int) (640.0f / M);
+        int i2 = (int) (360.0f / M);
+        bf0 bf0Var = this.d;
+        if (webDocument == null || !webDocument.mime_type.startsWith("image/")) {
+            textView.setLayoutParams(j0f.d(-1, -2.0f, (ag6.a0 ? 5 : 3) | 48, 17.0f, 9.0f, 17.0f, 0.0f));
+            textView2.setLayoutParams(j0f.d(-1, -2.0f, (ag6.a0 ? 5 : 3) | 48, 17.0f, 33.0f, 17.0f, 0.0f));
+            textView3.setLayoutParams(j0f.d(-1, -2.0f, (ag6.a0 ? 5 : 3) | 48, 17.0f, 90.0f, 17.0f, 9.0f));
+            bf0Var.setVisibility(8);
+            return;
+        }
+        boolean z = ag6.a0;
+        textView.setLayoutParams(j0f.d(-1, -2.0f, (z ? 5 : 3) | 48, z ? 10.0f : 123.0f, 9.0f, z ? 123.0f : 10.0f, 0.0f));
+        boolean z2 = ag6.a0;
+        textView2.setLayoutParams(j0f.d(-1, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 10.0f : 123.0f, 33.0f, z2 ? 123.0f : 10.0f, 0.0f));
+        boolean z3 = ag6.a0;
+        textView3.setLayoutParams(j0f.d(-1, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 10.0f : 123.0f, 90.0f, z3 ? 123.0f : 10.0f, 0.0f));
+        bf0Var.setVisibility(0);
+        Locale locale = Locale.US;
+        bf0Var.getImageReceiver().Z(lr5.p(q5d.c(webDocument)), tg4.n(i, i2, "_"), null, null, null, -1L, null, obj, 1);
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$addStream$16;
-        lambda$addStream$16 = this.b.lambda$addStream$16(this.c, j);
-        return lambda$addStream$16;
+    public final void b(TLRPC.TL_messageMediaInvoice tL_messageMediaInvoice, String str) {
+        a(tL_messageMediaInvoice.title, tL_messageMediaInvoice.description, tL_messageMediaInvoice.webPhoto, str, tL_messageMediaInvoice);
+    }
+
+    public final void c(TLRPC.PaymentReceipt paymentReceipt, String str) {
+        a(paymentReceipt.title, paymentReceipt.description, paymentReceipt.photo, str, paymentReceipt);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        j98 j98Var;
+        int i3;
+        int i4;
+        if (this.d.getVisibility() != 8) {
+            i4 = View.MeasureSpec.makeMeasureSpec(pl.M(120.0f), TLObject.FLAG_30);
+            j98Var = this;
+            i3 = i;
+        } else {
+            TextView textView = this.b;
+            j98Var = this;
+            i3 = i;
+            j98Var.measureChildWithMargins(textView, i3, 0, i2, 0);
+            ((FrameLayout.LayoutParams) j98Var.c.getLayoutParams()).topMargin = pl.M(3.0f) + textView.getMeasuredHeight() + pl.M(33.0f);
+            i4 = 0;
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i3), TLObject.FLAG_30), i4);
     }
 }

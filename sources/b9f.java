@@ -1,44 +1,19 @@
 // default package
 
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class b9f {
-    public static zsf j;
-    public static final mhd k;
-    public final String a;
-    public final String b;
-    public final g8f c;
-    public final apa d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
+public final class b9f implements gx7 {
+    public static final b9f a = new b9f();
 
     static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        k = new mhd(objArr);
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
-    public b9f(Context context, apa apaVar, g8f g8fVar, String str) {
-        this.a = context.getPackageName();
-        this.b = yo2.a(context);
-        this.d = apaVar;
-        this.c = g8fVar;
-        qaf.n();
-        this.g = str;
-        if9.I0();
-        this.e = if9.O0(new yk7(this, (byte) 5));
-        if9.I0();
-        apaVar.getClass();
-        this.f = if9.O0(new q8f(apaVar, (byte) 0));
-        mhd mhdVar = k;
-        this.h = mhdVar.containsKey(str) ? yu3.d(context, (String) mhdVar.get(str), false) : -1;
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

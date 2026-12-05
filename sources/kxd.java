@@ -1,16 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class kxd {
-    public boolean a() {
-        return false;
-    }
+    public static final ab4 a;
+    public static final ab4[] b;
 
-    public abstract void c();
-
-    public abstract void d();
-
-    public void b() {
+    static {
+        ab4 ab4Var = new ab4("wallet", 1L);
+        ab4 ab4Var2 = new ab4("wallet_biometric_auth_keys", 1L);
+        ab4 ab4Var3 = new ab4("wallet_payment_dynamic_update", 2L);
+        a = ab4Var3;
+        b = new ab4[]{ab4Var, ab4Var2, ab4Var3, new ab4("wallet_1p_initialize_buyflow", 1L), new ab4("wallet_warm_up_ui_process", 1L), new ab4("wallet_get_setup_wizard_intent", 4L), new ab4("wallet_get_payment_card_recognition_intent", 1L)};
     }
 }

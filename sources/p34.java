@@ -4,17 +4,17 @@ import android.view.View;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class p34 implements View.OnClickListener {
     public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ rfd b;
+    public final /* synthetic */ ghd b;
     public final /* synthetic */ g6 c;
 
-    public p34(g6 g6Var, boolean[] zArr, rfd rfdVar) {
+    public p34(g6 g6Var, boolean[] zArr, ghd ghdVar) {
         this.c = g6Var;
         this.a = zArr;
-        this.b = rfdVar;
+        this.b = ghdVar;
     }
 
     @Override // android.view.View.OnClickListener
@@ -33,6 +33,6 @@ public final class p34 implements View.OnClickListener {
             str = s44Var.X0[0];
         }
         tL_messages_getEmojiURL.lang_code = str;
-        pl.f3(new fj7((Object) this, (Object) qdVarArr, ConnectionsManager.getInstance(s44Var.d1).sendRequest(tL_messages_getEmojiURL, new do0((Object) this, (Object) qdVarArr, (Object) this.b, (byte) 23)), (byte) 24), 1000L);
+        pl.f3(new qj7((Object) this, (Object) qdVarArr, ConnectionsManager.getInstance(s44Var.d1).sendRequest(tL_messages_getEmojiURL, new do0((Object) this, (Object) qdVarArr, (Object) this.b, (byte) 23)), (byte) 24), 1000L);
     }
 }

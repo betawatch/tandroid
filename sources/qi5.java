@@ -1,52 +1,39 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qi5 implements oic, pic {
-    public final /* synthetic */ ri5 a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class qi5 implements Executor {
+    public final /* synthetic */ byte a;
+    public final Object b;
 
-    public /* synthetic */ qi5(ri5 ri5Var) {
-        this.a = ri5Var;
+    public qi5(Looper looper) {
+        this.a = (byte) 0;
+        this.b = new qf9(looper, (byte) 4);
     }
 
-    @Override // pic
-    public final Boolean e(cec cecVar, View view, Integer num, Float f, Float f2) {
-        int i = cecVar.d;
-        boolean z = false;
-        if (i != 0) {
-            ri5 ri5Var = this.a;
-            String str = (String) ri5Var.c.get(i - 1);
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ri5Var.b, ri5Var.getContext());
-            String M0 = qf6.M0(2131752011, null);
-            qd qdVar = alertDialog$Builder.a;
-            qdVar.S = M0;
-            qdVar.U = qf6.a0(null, null, 2131752009, str);
-            alertDialog$Builder.j(qf6.M0(2131752012, null), new y54(ri5Var, str, (byte) 8));
-            alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-            qdVar.show();
-            z = true;
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((qf9) obj).post(runnable);
+                break;
+            case 1:
+                ((ExecutorService) obj).execute(new gz9(runnable, (byte) 0));
+                break;
+            default:
+                ((qf9) obj).post(runnable);
+                break;
         }
-        return Boolean.valueOf(z);
     }
 
-    @Override // oic
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        int i = ((cec) obj).d;
-        ri5 ri5Var = this.a;
-        if (i == 0) {
-            yi5 a = yi5.a(ri5Var.a);
-            a.f.clear();
-            a.d();
-            ri5Var.f.O(true);
-            return;
-        }
-        qic qicVar = ri5Var.h;
-        if (qicVar != null) {
-            qicVar.a((String) ri5Var.c.get(i - 1));
-        }
+    public /* synthetic */ qi5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

@@ -1,30 +1,14 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class ndb extends h55 {
+    public int n;
+    public int o;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ndb implements qic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ odb b;
-
-    public /* synthetic */ ndb(odb odbVar, byte b) {
-        this.a = b;
-        this.b = odbVar;
-    }
-
-    @Override // qic
-    public final void a(Object obj) {
-        byte b = this.a;
-        odb odbVar = this.b;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
-        switch (b) {
-            case 0:
-                odbVar.d(tL_messages_stickerSet);
-                break;
-            default:
-                odbVar.b(tL_messages_stickerSet);
-                break;
-        }
+    @Override // h55
+    public final void e() {
+        d(lvb.w0(null, this.n, false), lvb.w0(null, this.o, false), 0, 0);
+        super.e();
     }
 }

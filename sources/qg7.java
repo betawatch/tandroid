@@ -1,190 +1,101 @@
 // default package
 
 import java.util.ArrayList;
-import java.util.Arrays;
+import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
 public final class qg7 {
-    public boolean b;
-    public int c;
-    public boolean d;
-    public int e;
+    public static int q = 10;
+    public int a;
+    public String b;
+    public int d;
+    public volatile int e;
     public int f;
-    public int a = 0;
-    public final int[] g = new int[6];
-    public final int[] h = new int[6];
+    public int g;
+    public int m;
+    public boolean n;
+    public final int o;
+    public boolean p;
+    public ArrayList c = new ArrayList();
+    public ArrayList h = new ArrayList();
+    public ArrayList i = new ArrayList();
+    public final LongSparseIntArray j = new LongSparseIntArray();
+    public final ArrayList k = new ArrayList();
+    public final ArrayList l = new ArrayList();
 
-    public static qg7 a(TLRPC.EmojiStatus emojiStatus) {
-        if (!(emojiStatus instanceof TLRPC.TL_emojiStatusCollectible)) {
-            return null;
-        }
-        TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
-        qg7 qg7Var = new qg7();
-        qg7Var.c = -1;
-        qg7Var.d = true;
-        int i = tL_emojiStatusCollectible.edge_color | (-16777216);
-        int[] iArr = qg7Var.g;
-        iArr[0] = i;
-        int i2 = tL_emojiStatusCollectible.center_color | (-16777216);
-        iArr[1] = i2;
-        iArr[2] = i;
-        iArr[3] = i2;
-        int i3 = tL_emojiStatusCollectible.text_color | (-16777216);
-        iArr[4] = i3;
-        iArr[5] = i3;
-        System.arraycopy(iArr, 0, qg7Var.h, 0, 6);
-        qg7Var.a = tL_emojiStatusCollectible.pattern_color | (-16777216);
-        return qg7Var;
+    public qg7() {
+        int i = q;
+        q = i + 1;
+        this.o = i;
     }
 
-    public static qg7 b(TLRPC.TL_help_peerColorOption tL_help_peerColorOption) {
-        if (tL_help_peerColorOption == null) {
-            return null;
+    public final boolean a(k5 k5Var, long j) {
+        TLRPC.Dialog dialog = (TLRPC.Dialog) kh7.s1(k5Var.a).T.f(j);
+        if (dialog == null) {
+            return false;
         }
-        qg7 qg7Var = new qg7();
-        qg7Var.c = tL_help_peerColorOption.color_id;
-        qg7Var.d = tL_help_peerColorOption.hidden;
-        int i = tL_help_peerColorOption.flags;
-        if ((i & 8) != 0) {
-            qg7Var.e = tL_help_peerColorOption.channel_min_level;
-        }
-        if ((i & 16) != 0) {
-            qg7Var.f = tL_help_peerColorOption.group_min_level;
-        }
-        System.arraycopy(p(tL_help_peerColorOption.colors), 0, qg7Var.g, 0, 6);
-        System.arraycopy(p(tL_help_peerColorOption.dark_colors), 0, qg7Var.h, 0, 6);
-        return qg7Var;
+        return b(k5Var, j, dialog, false);
     }
 
-    public static int[] p(TLRPC.help_PeerColorSet help_peercolorset) {
-        ArrayList<Integer> arrayList;
-        int[] iArr = new int[6];
-        iArr[0] = 0;
-        iArr[1] = 0;
-        iArr[2] = 0;
-        iArr[3] = 0;
-        iArr[4] = 0;
-        iArr[5] = 0;
-        if (help_peercolorset instanceof TLRPC.TL_help_peerColorSet) {
-            arrayList = ((TLRPC.TL_help_peerColorSet) help_peercolorset).colors;
-        } else if (help_peercolorset instanceof TLRPC.TL_help_peerColorProfileSet) {
-            TLRPC.TL_help_peerColorProfileSet tL_help_peerColorProfileSet = (TLRPC.TL_help_peerColorProfileSet) help_peercolorset;
-            ArrayList<Integer> arrayList2 = tL_help_peerColorProfileSet.palette_colors;
-            ArrayList<Integer> arrayList3 = tL_help_peerColorProfileSet.bg_colors;
-            ArrayList<Integer> arrayList4 = tL_help_peerColorProfileSet.story_colors;
-            ArrayList<Integer> arrayList5 = new ArrayList<>();
-            if (arrayList2 != null) {
-                for (int i = 0; i < Math.min(2, arrayList2.size()); i++) {
-                    arrayList5.add(arrayList2.get(i));
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x0070, code lost:
+    
+        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogCommunity ? r3.V0(r13) == 0 && !r13.unread_mark && r13.unread_mentions_count == 0 : !r3.s2(r13)) == false) goto L33;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean b(k5 k5Var, long j, TLRPC.Dialog dialog, boolean z) {
+        TLRPC.Chat M0;
+        int i = k5Var.a;
+        if (!kh7.s1(i).D2(j) && !this.i.contains(Long.valueOf(j))) {
+            if (!this.h.contains(Long.valueOf(j))) {
+                if (dialog.folder_id == 0 || (this.g & 128) == 0) {
+                    kh7 s1 = kh7.s1(i);
+                    ix2 r = ix2.r(i);
+                    if ((this.g & 32) == 0 || !s1.p2(dialog.id, 0L, null) || dialog.unread_mentions_count != 0) {
+                        if (!z && (this.g & 64) != 0) {
+                        }
+                        if (j > 0) {
+                            TLRPC.User X1 = s1.X1(Long.valueOf(j));
+                            if (X1 != null) {
+                                if (!X1.bot) {
+                                }
+                            }
+                        } else if (j < 0 && (M0 = s1.M0(Long.valueOf(-j))) != null) {
+                            if (ne2.Y(M0)) {
+                                int i2 = this.g;
+                                int i3 = kh7.v5;
+                                if ((i2 & i3) == i3) {
+                                }
+                            } else if (ne2.X(i, M0) || (!ne2.T(M0) || M0.megagroup ? (this.g & 4) == 0 : (this.g & 8) == 0)) {
+                            }
+                        }
+                    }
                 }
             }
-            if (arrayList3 != null) {
-                for (int i2 = 0; i2 < Math.min(2, arrayList3.size()); i2++) {
-                    arrayList5.add(arrayList3.get(i2));
-                }
-            }
-            if (arrayList4 != null) {
-                for (int i3 = 0; i3 < Math.min(2, arrayList4.size()); i3++) {
-                    arrayList5.add(arrayList4.get(i3));
-                }
-            }
-            arrayList = arrayList5;
-        } else {
-            arrayList = null;
+            return true;
         }
-        if (arrayList != null) {
-            if (arrayList.size() > 0) {
-                Arrays.fill(iArr, arrayList.get(0).intValue() | (-16777216));
-            }
-            for (int i4 = 0; i4 < Math.min(6, arrayList.size()); i4++) {
-                iArr[i4] = arrayList.get(i4).intValue() | (-16777216);
-            }
+        return false;
+    }
+
+    public final boolean c() {
+        int i = this.g;
+        int i2 = kh7.u5;
+        return (i & 512) > 0;
+    }
+
+    public final boolean d() {
+        return this.a == 0;
+    }
+
+    public final boolean e() {
+        if (!c()) {
+            return false;
         }
-        return iArr;
-    }
-
-    public final int c(boolean z) {
-        return o(z) ? j(z) : h(z);
-    }
-
-    public final int d(boolean z) {
-        if (o(z)) {
-            return (z ? this.h : this.g)[3];
-        }
-        return h(z);
-    }
-
-    public final int e(int i, stb stbVar) {
-        int i2;
-        if (i < 0 || i > 5) {
-            return 0;
-        }
-        if (!this.b || (i2 = this.c) < 0 || i2 >= 7) {
-            return (stbVar != null ? stbVar.b() : wtb.I.o() ? this.h : this.g)[i];
-        }
-        return wtb.v0(wtb.r8[i2], stbVar);
-    }
-
-    public final int f() {
-        return (wtb.I.o() ? this.h : this.g)[0];
-    }
-
-    public final int g() {
-        return (wtb.I.o() ? this.h : this.g)[1];
-    }
-
-    public final int h(boolean z) {
-        return (z ? this.h : this.g)[1];
-    }
-
-    public final int i() {
-        return (wtb.I.o() ? this.h : this.g)[2];
-    }
-
-    public final int j(boolean z) {
-        return (z ? this.h : this.g)[2];
-    }
-
-    public final int k() {
-        return (wtb.I.o() ? this.h : this.g)[4];
-    }
-
-    public final int l(boolean z) {
-        return z ? this.f : this.e;
-    }
-
-    public final int m(boolean z) {
-        if (o(z)) {
-            return (z ? this.h : this.g)[4];
-        }
-        return j(z);
-    }
-
-    public final int n(boolean z) {
-        boolean o = o(z);
-        int[] iArr = this.g;
-        int[] iArr2 = this.h;
-        if (o) {
-            if (z) {
-                iArr = iArr2;
-            }
-            return iArr[5];
-        }
-        if (z) {
-            iArr = iArr2;
-        }
-        return iArr[3];
-    }
-
-    public final boolean o(boolean z) {
-        int[] iArr = this.g;
-        int[] iArr2 = this.h;
-        int i = (z ? iArr2 : iArr)[5];
-        if (z) {
-            iArr = iArr2;
-        }
-        return i != iArr[0];
+        int i = this.g;
+        int i2 = kh7.u5;
+        return (i & 1024) > 0;
     }
 }

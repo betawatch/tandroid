@@ -1,43 +1,39 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class gma extends fd9 {
-    public final /* synthetic */ wla a;
-    public final /* synthetic */ xla b;
-    public final /* synthetic */ uoa c;
+public final /* synthetic */ class gma implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bqa b;
+    public final /* synthetic */ int c;
 
-    public gma(uoa uoaVar, wla wlaVar, xla xlaVar) {
-        this.c = uoaVar;
-        this.a = wlaVar;
-        this.b = xlaVar;
+    public /* synthetic */ gma(bqa bqaVar, int i, byte b) {
+        this.a = b;
+        this.b = bqaVar;
+        this.c = i;
     }
 
-    @Override // fd9
-    public final void a(RecyclerView recyclerView, int i) {
-        this.c.e1 = i != 0;
-    }
-
-    @Override // fd9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        int i3;
-        int i4;
-        uoa uoaVar = this.c;
-        joa[] joaVarArr = uoaVar.w1;
-        xla xlaVar = this.b;
-        wla wlaVar = this.a;
-        uoaVar.A(wlaVar, (mc9) recyclerView, xlaVar);
-        if (i2 != 0 && ((i4 = uoaVar.n0[0].F) == 0 || i4 == 5)) {
-            joaVarArr[0].a.isEmpty();
-        }
-        if (i2 != 0 && ((i3 = wlaVar.F) == 0 || uoa.m0(i3))) {
-            uoa.q1(wlaVar, joaVarArr, true);
-        }
-        wlaVar.h.P0(true);
-        if (wlaVar.G != null) {
-            wlaVar.invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        bqa bqaVar = this.b;
+        switch (b) {
+            case 0:
+                bqaVar.Y0(i, bqaVar.m1, bqaVar.y1);
+                break;
+            case 1:
+                bqaVar.r1(i, false);
+                break;
+            case 2:
+                bqaVar.s1(i);
+                break;
+            case 3:
+                bqaVar.Z0(i, bqaVar.m1, bqaVar.y1);
+                break;
+            default:
+                bqaVar.s1(i);
+                break;
         }
     }
 }

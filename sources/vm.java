@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vm implements ToIntFunction {
     public final /* synthetic */ byte a;
@@ -26,16 +26,16 @@ public final /* synthetic */ class vm implements ToIntFunction {
             case 2:
                 return ((bl0) obj).a;
             case 3:
-                return ((u87) obj).f1();
+                return ((e97) obj).f1();
             case 4:
                 return -((TLRPC.TL_forumTopic) obj).top_message;
             case 5:
-                return ((uy4) obj).e.bid_date;
+                return ((cz4) obj).e.bid_date;
             case 6:
                 return ((String) ((Map.Entry) obj).getKey()).hashCode();
             case 7:
-                fm5 fm5Var = (fm5) obj;
-                return fm5Var.d - fm5Var.b;
+                mm5 mm5Var = (mm5) obj;
+                return mm5Var.d - mm5Var.b;
             case 8:
                 return Integer.parseInt((String) obj);
             case 9:

@@ -9,7 +9,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class d31 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -19,15 +19,15 @@ public final /* synthetic */ class d31 implements Runnable {
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
 
-    public /* synthetic */ d31(e31 e31Var, ga9 ga9Var, boolean z, int i, int i2) {
+    public /* synthetic */ d31(e31 e31Var, nb9 nb9Var, boolean z, int i, int i2) {
         this.e = e31Var;
-        this.f = ga9Var;
+        this.f = nb9Var;
         this.d = z;
         this.b = i;
         this.c = i2;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x00e4, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x00e7, code lost:
     
         if (android.text.TextUtils.isEmpty(r0) != false) goto L19;
      */
@@ -37,24 +37,26 @@ public final /* synthetic */ class d31 implements Runnable {
     */
     public final void run() {
         TLRPC.Document e;
+        boolean z;
         byte b = this.a;
+        ot otVar = null;
         r2 = null;
         TL_stars.TL_starGiftUnique tL_starGiftUnique = null;
-        boolean z = this.d;
+        byte b2 = 22;
+        boolean z2 = this.d;
         int i = this.c;
         int i2 = this.b;
         Object obj = this.f;
         Object obj2 = this.e;
-        byte b2 = 1;
         switch (b) {
             case 0:
                 e31 e31Var = (e31) obj2;
-                ga9 ga9Var = (ga9) obj;
+                nb9 nb9Var = (nb9) obj;
                 e Q = LaunchActivity.Q();
-                long j = ga9Var.g;
-                int i3 = ygc.t0;
+                long j = nb9Var.g;
+                int i3 = nic.t0;
                 if (j == 0) {
-                    TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) iw6.d0(i3).r.get(ga9Var.f);
+                    TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) sw6.d0(i3).r.get(nb9Var.f);
                     if (tL_availableReaction != null) {
                         e = tL_availableReaction.activate_animation;
                     }
@@ -62,24 +64,32 @@ public final /* synthetic */ class d31 implements Runnable {
                     e = em.e(i3, j);
                 }
                 if (e != null && Q != null) {
-                    c41.b0(Q).y(e31Var.a.h, e, z ? new ot(i2, i, Q, b2) : null).k(true);
+                    c41 b0 = c41.b0(Q);
+                    int i4 = e31Var.a.h;
+                    if (z2) {
+                        z = true;
+                        otVar = new ot(i2, i, (Object) Q, (byte) (1 == true ? 1 : 0));
+                    } else {
+                        z = true;
+                    }
+                    b0.y(i4, e, otVar).k(z);
                     break;
                 }
                 break;
             case 1:
-                cw1 cw1Var = (cw1) obj2;
-                s99 s99Var = (s99) obj;
-                m8 m8Var = cw1Var.i9;
-                if (m8Var != null && cw1Var.fragmentView != null && !m8Var.isShowing()) {
-                    Activity parentActivity = cw1Var.getParentActivity();
+                bw1 bw1Var = (bw1) obj2;
+                za9 za9Var = (za9) obj;
+                n8 n8Var = bw1Var.i9;
+                if (n8Var != null && bw1Var.fragmentView != null && !n8Var.isShowing()) {
+                    Activity parentActivity = bw1Var.getParentActivity();
                     Typeface typeface = pl.a;
                     if (parentActivity != null && !parentActivity.isDestroyed() && !parentActivity.isFinishing()) {
-                        cw1Var.i9.showAtLocation(cw1Var.A0, 51, i2, i);
-                        cw1Var.m8(cw1Var.i9);
-                        if (z && s99Var != null) {
-                            s99Var.p(true);
+                        bw1Var.i9.showAtLocation(bw1Var.A0, 51, i2, i);
+                        bw1Var.m8(bw1Var.i9);
+                        if (z2 && za9Var != null) {
+                            za9Var.p(true);
                         }
-                        pl.f3(new no1(cw1Var, (byte) 20), 420L);
+                        pl.f3(new ho1(bw1Var, b2), 420L);
                         break;
                     }
                 }
@@ -89,8 +99,8 @@ public final /* synthetic */ class d31 implements Runnable {
                 String str = (String) obj;
                 if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
                     TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
-                    ah7.s1(i2).k4(tL_payments_uniqueStarGift.users, false);
-                    ah7.s1(i2).d4(tL_payments_uniqueStarGift.chats, false);
+                    kh7.s1(i2).k4(tL_payments_uniqueStarGift.users, false);
+                    kh7.s1(i2).d4(tL_payments_uniqueStarGift.chats, false);
                     TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
                     if (starGift instanceof TL_stars.TL_starGiftUnique) {
                         tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift;
@@ -98,43 +108,43 @@ public final /* synthetic */ class d31 implements Runnable {
                 }
                 if (tL_starGiftUnique != null) {
                     String str2 = tL_starGiftUnique.owner_address;
-                    if (!z) {
+                    if (!z2) {
                         break;
                     } else if (c.b(str2, c.D(i2).y())) {
                         c.D(i2).B().i(tL_starGiftUnique);
-                        c3b.v(i2, false).b0(tL_starGiftUnique);
-                        c3b.v(i2, false).M(ygc.h(i2).e());
+                        o4b.v(i2, false).b0(tL_starGiftUnique);
+                        o4b.v(i2, false).M(nic.h(i2).e());
                         break;
                     }
                 }
-                int i4 = i + 1;
-                if (i4 < gy7.c.length) {
-                    pl.f3(new pp1(i2, i4, str, z), r0[i4]);
+                int i5 = i + 1;
+                if (i5 < pz7.c.length) {
+                    pl.f3(new np1(i2, i5, str, z2), r0[i5]);
                     break;
                 }
                 break;
             default:
-                dda ddaVar = (dda) obj2;
+                kea keaVar = (kea) obj2;
                 TLRPC.Message message = (TLRPC.Message) obj;
-                ddaVar.getMediaDataController().x0(message.dialog_id);
-                ddaVar.getNotificationCenter().k(21, Integer.valueOf(i2), Integer.valueOf(message.id), message, Long.valueOf(message.dialog_id), 0L, Integer.valueOf(i), Boolean.valueOf(z));
-                ddaVar.getNotificationCenter().k(22, Integer.valueOf(i2), Integer.valueOf(message.id), message, Long.valueOf(message.dialog_id), 0L, Integer.valueOf(i), Boolean.valueOf(z));
-                ddaVar.c0(i2);
-                ddaVar.h0(i2, z);
+                keaVar.getMediaDataController().x0(message.dialog_id);
+                keaVar.getNotificationCenter().k(21, Integer.valueOf(i2), Integer.valueOf(message.id), message, Long.valueOf(message.dialog_id), 0L, Integer.valueOf(i), Boolean.valueOf(z2));
+                keaVar.getNotificationCenter().k(22, Integer.valueOf(i2), Integer.valueOf(message.id), message, Long.valueOf(message.dialog_id), 0L, Integer.valueOf(i), Boolean.valueOf(z2));
+                keaVar.c0(i2);
+                keaVar.h0(i2, z2);
                 break;
         }
     }
 
-    public /* synthetic */ d31(cw1 cw1Var, int i, int i2, boolean z, s99 s99Var) {
-        this.e = cw1Var;
+    public /* synthetic */ d31(bw1 bw1Var, int i, int i2, boolean z, za9 za9Var) {
+        this.e = bw1Var;
         this.b = i;
         this.c = i2;
         this.d = z;
-        this.f = s99Var;
+        this.f = za9Var;
     }
 
-    public /* synthetic */ d31(dda ddaVar, TLRPC.Message message, int i, int i2, boolean z) {
-        this.e = ddaVar;
+    public /* synthetic */ d31(kea keaVar, TLRPC.Message message, int i, int i2, boolean z) {
+        this.e = keaVar;
         this.f = message;
         this.b = i;
         this.c = i2;

@@ -1,101 +1,166 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class iha extends ulb implements bv4 {
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class iha implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ kha c;
+    public final /* synthetic */ SessionsActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ iha(kha khaVar, xy2 xy2Var, byte b) {
-        super(2, xy2Var);
+    public /* synthetic */ iha(SessionsActivity sessionsActivity, byte b) {
         this.a = b;
-        this.c = khaVar;
+        this.b = sessionsActivity;
     }
 
-    @Override // og0
-    public final xy2 create(Object obj, xy2 xy2Var) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        kha khaVar = this.c;
+        final byte b2 = 0;
+        final SessionsActivity sessionsActivity = this.b;
         switch (b) {
             case 0:
-                return new iha(khaVar, xy2Var, (byte) 0);
-            default:
-                return new iha(khaVar, xy2Var, (byte) 1);
-        }
-    }
-
-    @Override // bv4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        gfc gfcVar = gfc.a;
-        sz2 sz2Var = (sz2) obj;
-        xy2 xy2Var = (xy2) obj2;
-        switch (b) {
-        }
-        return ((iha) create(sz2Var, xy2Var)).invokeSuspend(gfcVar);
-    }
-
-    @Override // og0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        kha khaVar = this.c;
-        tz2 tz2Var = tz2.a;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (!z) {
-                    j4f.b(obj);
-                    gp4 data = khaVar.b.getData();
-                    final AtomicReference atomicReference = khaVar.c;
-                    hp4 hp4Var = new hp4() { // from class: hha
-                        @Override // hp4
-                        public final Object c(Object obj2, xy2 xy2Var) {
-                            atomicReference.set((yea) obj2);
-                            return gfc.a;
+                pl.e3(new ax9(sessionsActivity, (byte) 26));
+                break;
+            case 1:
+                final byte b3 = 1;
+                pl.e3(new Runnable() { // from class: kha
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        SessionsActivity sessionsActivity2 = sessionsActivity;
+                        switch (b4) {
+                            case 0:
+                                if (sessionsActivity2.getParentActivity() != null) {
+                                    if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                        zt2.u(null, 2131754270, c41.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    } else {
+                                        zt2.u(null, 2131743475, c41.b0(sessionsActivity2), R.raw.error, 36);
+                                    }
+                                    sessionsActivity2.p0(false);
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    zt2.u(null, 2131754275, c41.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    sessionsActivity2.p0(false);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    zt2.u(null, 2131754275, c41.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    sessionsActivity2.p0(false);
+                                    break;
+                                }
+                                break;
                         }
-
-                        public final boolean equals(Object obj2) {
-                            if ((obj2 instanceof hp4) && (obj2 instanceof hha)) {
-                                return new ga(atomicReference).equals(new ga(atomicReference));
-                            }
-                            return false;
-                        }
-
-                        public final int hashCode() {
-                            return ((((((((((AtomicReference.class.hashCode() + ((atomicReference != null ? r1.hashCode() : 0) * 31)) * 31) + 113762) * 31) - 869290769) * 31) + 1237) * 31) + 2) * 31) + 2;
-                        }
-                    };
-                    this.b = true;
-                    if (data.k(hp4Var, this) == tz2Var) {
-                        return tz2Var;
                     }
-                } else {
-                    if (!z) {
-                        knb.g("call to 'resume' before 'invoke' with coroutine");
-                        return null;
+                });
+                for (int i = 0; i < 4; i++) {
+                    nic h = nic.h(i);
+                    if (h.o()) {
+                        h.d = false;
+                        h.u(false);
+                        kh7.s1(i).l4(tla.e, tla.f);
+                        ConnectionsManager.getInstance(i).setUserId(h.e());
                     }
-                    j4f.b(obj);
                 }
-                return gfc.a;
-            default:
-                boolean z2 = this.b;
-                if (z2) {
-                    if (z2) {
-                        j4f.b(obj);
-                        return obj;
+                break;
+            case 2:
+                final byte b4 = 2;
+                pl.e3(new Runnable() { // from class: kha
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b4;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        SessionsActivity sessionsActivity2 = sessionsActivity;
+                        switch (b42) {
+                            case 0:
+                                if (sessionsActivity2.getParentActivity() != null) {
+                                    if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                        zt2.u(null, 2131754270, c41.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    } else {
+                                        zt2.u(null, 2131743475, c41.b0(sessionsActivity2), R.raw.error, 36);
+                                    }
+                                    sessionsActivity2.p0(false);
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    zt2.u(null, 2131754275, c41.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    sessionsActivity2.p0(false);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    zt2.u(null, 2131754275, c41.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    sessionsActivity2.p0(false);
+                                    break;
+                                }
+                                break;
+                        }
                     }
-                    knb.g("call to 'resume' before 'invoke' with coroutine");
-                    return null;
+                });
+                for (int i2 = 0; i2 < 4; i2++) {
+                    nic h2 = nic.h(i2);
+                    if (h2.o()) {
+                        h2.d = false;
+                        h2.u(false);
+                        kh7.s1(i2).l4(tla.e, tla.f);
+                        ConnectionsManager.getInstance(i2).setUserId(h2.e());
+                    }
                 }
-                j4f.b(obj);
-                gp4 data2 = khaVar.b.getData();
-                this.b = true;
-                Object a = qte.a(data2, this);
-                return a == tz2Var ? tz2Var : a;
+                break;
+            default:
+                pl.e3(new Runnable() { // from class: kha
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        SessionsActivity sessionsActivity2 = sessionsActivity;
+                        switch (b42) {
+                            case 0:
+                                if (sessionsActivity2.getParentActivity() != null) {
+                                    if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                        zt2.u(null, 2131754270, c41.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    } else {
+                                        zt2.u(null, 2131743475, c41.b0(sessionsActivity2), R.raw.error, 36);
+                                    }
+                                    sessionsActivity2.p0(false);
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    zt2.u(null, 2131754275, c41.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    sessionsActivity2.p0(false);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
+                                    zt2.u(null, 2131754275, c41.b0(sessionsActivity2), R.raw.contact_check, 36);
+                                    sessionsActivity2.p0(false);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
         }
     }
 }

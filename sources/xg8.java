@@ -1,35 +1,62 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class xg8 extends ViewOutlineProvider {
+public final /* synthetic */ class xg8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ PhotoViewer b;
 
-    public /* synthetic */ xg8(Object obj, float f, byte b) {
+    public /* synthetic */ xg8(PhotoViewer photoViewer, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = f;
+        this.b = photoViewer;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        float f = this.b;
-        Object obj = this.c;
+        PhotoViewer photoViewer = this.b;
         switch (b) {
             case 0:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), (1.0f / f) * pl.M(10.0f) * ((Float) ((ValueAnimator) obj).getAnimatedValue()).floatValue());
+                Drawable[] drawableArr = PhotoViewer.e9;
+                this.b.F1(false, 0, 0, true, false, false);
+                break;
+            case 1:
+                Drawable[] drawableArr2 = PhotoViewer.e9;
+                photoViewer.i2();
+                break;
+            case 2:
+                Drawable[] drawableArr3 = PhotoViewer.e9;
+                this.b.F1(false, 0, 0, false, false, false);
+                break;
+            case 3:
+                Drawable[] drawableArr4 = PhotoViewer.e9;
+                photoViewer.B(false, false);
+                w22 w22Var = photoViewer.b2;
+                if (w22Var != null) {
+                    w22Var.W(true);
+                }
+                e eVar = photoViewer.l4;
+                if (eVar != null) {
+                    eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
+                    break;
+                }
+                break;
+            case 4:
+                Drawable[] drawableArr5 = PhotoViewer.e9;
+                photoViewer.t7 = null;
+                break;
+            case 5:
+                Drawable[] drawableArr6 = PhotoViewer.e9;
+                photoViewer.B(true, false);
                 break;
             default:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), (1.0f / f) * pl.M(10.0f) * (1.0f - ((PhotoViewer) obj).X));
+                Drawable[] drawableArr7 = PhotoViewer.e9;
+                photoViewer.F2();
                 break;
         }
     }

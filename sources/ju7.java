@@ -1,35 +1,16 @@
 // default package
 
-import java.util.function.ToDoubleFunction;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.app.Notification;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ju7 implements ToDoubleFunction {
-    public final /* synthetic */ byte a;
-
-    public /* synthetic */ ju7(byte b) {
-        this.a = b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public abstract class ju7 {
+    public static Notification.MessagingStyle.Message a(CharSequence charSequence, long j, CharSequence charSequence2) {
+        return new Notification.MessagingStyle.Message(charSequence, j, charSequence2);
     }
 
-    @Override // java.util.function.ToDoubleFunction
-    public final double applyAsDouble(Object obj) {
-        switch (this.a) {
-            case 0:
-                return ((TLRPC.TL_topPeer) obj).rating;
-            case 1:
-                return ((TLRPC.TL_topPeer) obj).rating;
-            case 2:
-                return ((TLRPC.TL_topPeer) obj).rating;
-            case 3:
-                return ywa.U0((TL_stars.starGiftAttributeBackdrop) obj);
-            case 4:
-                return ywa.U0((TL_stars.starGiftAttributePattern) obj);
-            case 5:
-                return ywa.U0((TL_stars.starGiftAttributeModel) obj);
-            default:
-                return ((dmc) obj).a;
-        }
+    public static Notification.MessagingStyle.Message b(Notification.MessagingStyle.Message message, String str, Uri uri) {
+        return message.setData(str, uri);
     }
 }

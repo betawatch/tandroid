@@ -1,14 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.content.Context;
+import java.util.concurrent.atomic.AtomicLong;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class waf {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                h7d.j(ep9.j(i2, "at index "));
-                return;
-            }
+public final class waf {
+    public final sd4 a;
+    public final AtomicLong b;
+
+    public waf(Context context, byte b) {
+        switch (b) {
+            case 1:
+                this.b = new AtomicLong(-1L);
+                this.a = new sd4(context, sd4.o, new urb("mlkit:vision"), z35.c);
+                break;
+            default:
+                this.b = new AtomicLong(-1L);
+                this.a = new sd4(context, sd4.o, new urb("mlkit:natural_language"), z35.c);
+                break;
         }
     }
 }

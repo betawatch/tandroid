@@ -1,27 +1,39 @@
 // default package
 
-import android.view.View;
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class d3c {
-    public static OnBackInvokedDispatcher a(View view) {
-        return view.findOnBackInvokedDispatcher();
+public enum d3c extends f4c {
+    public d3c() {
+        super("CommentStartDash", 45);
     }
 
-    public static OnBackInvokedCallback b(Runnable runnable) {
-        Objects.requireNonNull(runnable);
-        return new hp(runnable, (byte) 5);
-    }
-
-    public static void c(Object obj, Object obj2) {
-        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(1000000, (OnBackInvokedCallback) obj2);
-    }
-
-    public static void d(Object obj, Object obj2) {
-        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
+    @Override // f4c
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        f1c f1cVar = p1cVar.n;
+        char d = jl1Var.d();
+        e3c e3cVar = f4c.k0;
+        if (d == 0) {
+            p1cVar.m(this);
+            f1cVar.e.append((char) 65533);
+            p1cVar.c = e3cVar;
+            return;
+        }
+        if (d == '-') {
+            p1cVar.c = f4c.j0;
+            return;
+        }
+        a2c a2cVar = f4c.a;
+        if (d == '>') {
+            p1cVar.m(this);
+            p1cVar.i();
+            p1cVar.c = a2cVar;
+        } else if (d != 65535) {
+            f1cVar.e.append(d);
+            p1cVar.c = e3cVar;
+        } else {
+            p1cVar.l(this);
+            p1cVar.i();
+            p1cVar.c = a2cVar;
+        }
     }
 }

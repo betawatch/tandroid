@@ -1,37 +1,43 @@
 // default package
 
-import android.app.Activity;
-import android.widget.ImageView;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class eg9 extends bt5 {
+    public static final eg9 n;
+    public final transient dx7 e;
+    public final transient int f;
+    public transient at5 h;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class eg9 extends m31 {
-    public final fg9 c;
-
-    public eg9(Activity activity, String str) {
-        super(activity, null);
-        this.b.setText(str);
-        this.b.setTranslationY(-1.0f);
-        ImageView imageView = this.a;
-        fg9 fg9Var = new fg9();
-        this.c = fg9Var;
-        imageView.setImageDrawable(fg9Var);
+    static {
+        dx7 dx7Var = new dx7();
+        dx7Var.d(3);
+        n = new eg9(dx7Var);
     }
 
-    @Override // y21
-    public final void onEnterTransitionEnd() {
-        super.onEnterTransitionEnd();
-        fg9 fg9Var = this.c;
-        fg9Var.getClass();
-        fg9Var.g = System.currentTimeMillis();
-        fg9Var.invalidateSelf();
+    public eg9(dx7 dx7Var) {
+        this.e = dx7Var;
+        long j = 0;
+        int i = 0;
+        while (true) {
+            int i2 = dx7Var.c;
+            if (i >= i2) {
+                this.f = kye.d(j);
+                return;
+            } else {
+                q4f.j(i, i2);
+                j += dx7Var.b[i];
+                i++;
+            }
+        }
     }
 
-    @Override // y21
-    public final void onExitTransitionEnd() {
-        super.onExitTransitionEnd();
-        fg9 fg9Var = this.c;
-        fg9Var.g = -1L;
-        fg9Var.invalidateSelf();
+    @Override // ls5
+    public final boolean m() {
+        throw null;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final int size() {
+        return this.f;
     }
 }

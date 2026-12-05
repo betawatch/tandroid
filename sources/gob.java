@@ -1,56 +1,59 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.os.Handler;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
 public final class gob {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public float[] f;
-    public boolean g;
+    public static final ArrayList b = new ArrayList(50);
+    public final Handler a;
 
-    public final int a(int i) {
-        if (i <= 0) {
-            return ConnectionsManager.DEFAULT_DATACENTER_ID;
-        }
-        int i2 = 0;
-        for (float f : this.f) {
-            i2 = f <= i ? i2 + 1 : i2 + ((int) Math.ceil((r3 * 1.12f) / r4));
-        }
-        return Math.max(1, i2);
+    public gob(Handler handler) {
+        this.a = handler;
     }
 
-    public final int b(int i) {
-        int i2;
-        int i3;
-        if (!this.g && i > 1 && this.f != null) {
-            int i4 = this.d;
-            int i5 = this.e;
-            if (i4 < i5) {
-                if (a(i5) > i) {
-                    i2 = this.c;
-                    i3 = this.e;
-                    return i2 + i3;
-                }
-                int i6 = this.d;
-                int i7 = this.e;
-                while (i6 < i7) {
-                    int i8 = (i6 + i7) >>> 1;
-                    if (a(i8) <= i) {
-                        i7 = i8;
-                    } else {
-                        i6 = i8 + 1;
-                    }
-                }
-                return this.c + i6;
-            }
+    public static fob d() {
+        fob fobVar;
+        ArrayList arrayList = b;
+        synchronized (arrayList) {
+            fobVar = arrayList.isEmpty() ? new fob() : (fob) arrayList.remove(arrayList.size() - 1);
         }
-        i2 = this.c;
-        i3 = this.e;
-        return i2 + i3;
+        return fobVar;
+    }
+
+    public final fob a(int i) {
+        fob d = d();
+        d.a = this.a.obtainMessage(i);
+        return d;
+    }
+
+    public final fob b(int i, int i2, int i3) {
+        fob d = d();
+        d.a = this.a.obtainMessage(i, i2, i3);
+        return d;
+    }
+
+    public final fob c(int i, Object obj) {
+        fob d = d();
+        d.a = this.a.obtainMessage(i, obj);
+        return d;
+    }
+
+    public final void e(Runnable runnable) {
+        this.a.post(runnable);
+    }
+
+    public final void f() {
+        this.a.removeCallbacksAndMessages(null);
+    }
+
+    public final void g(int i) {
+        q4f.f(i != 0);
+        this.a.removeMessages(i);
+    }
+
+    public final void h(int i) {
+        this.a.sendEmptyMessage(i);
     }
 }

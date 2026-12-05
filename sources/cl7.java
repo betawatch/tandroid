@@ -1,27 +1,114 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.Collection;
+import java.util.Deque;
+import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class cl7 extends c4 {
-    public static final Parcelable.Creator<cl7> CREATOR = new jcd((byte) 5);
-    public final int a;
-    public final boolean b;
+public final class cl7 implements ExecutorService, AutoCloseable {
+    public static final ThreadLocal b = new ThreadLocal();
+    public final ThreadPoolExecutor a;
 
-    public cl7(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+    public cl7() {
+        ThreadFactory defaultThreadFactory = Executors.defaultThreadFactory();
+        int availableProcessors = Runtime.getRuntime().availableProcessors();
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(availableProcessors, availableProcessors, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new ve3(defaultThreadFactory, (byte) 2));
+        this.a = threadPoolExecutor;
+        threadPoolExecutor.allowCoreThreadTimeOut(true);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        v4f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        v4f.s(parcel, r);
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
+    }
+
+    @Override // java.lang.AutoCloseable
+    public final /* synthetic */ void close() {
+        a3.e(this);
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        Deque deque = (Deque) b.get();
+        if (deque == null || deque.size() > 1) {
+            this.a.execute(new gz9(runnable, (byte) 3));
+            return;
+        }
+        deque.add(runnable);
+        if (deque.size() <= 1) {
+            do {
+                runnable.run();
+                deque.removeFirst();
+                runnable = (Runnable) deque.peekFirst();
+            } while (runnable != null);
+        }
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final List invokeAll(Collection collection) {
+        return this.a.invokeAll(collection);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final Object invokeAny(Collection collection) {
+        return this.a.invokeAny(collection);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final void shutdown() {
+        this.a.shutdown();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final List shutdownNow() {
+        return this.a.shutdownNow();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final Future submit(Runnable runnable) {
+        return this.a.submit(runnable);
+    }
+
+    public final String toString() {
+        return this.a.toString();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final List invokeAll(Collection collection, long j, TimeUnit timeUnit) {
+        return this.a.invokeAll(collection, j, timeUnit);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final Object invokeAny(Collection collection, long j, TimeUnit timeUnit) {
+        return this.a.invokeAny(collection, j, timeUnit);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final Future submit(Runnable runnable, Object obj) {
+        return this.a.submit(runnable, obj);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final Future submit(Callable callable) {
+        return this.a.submit(callable);
     }
 }

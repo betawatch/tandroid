@@ -7,10 +7,10 @@ import j$.util.DesugarCollections;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class js extends c4 {
-    public static final Parcelable.Creator<js> CREATOR = new rrd(27);
+    public static final Parcelable.Creator<js> CREATOR = new htd(27);
     public final String a;
     public final String b;
     public final ArrayList c;
@@ -52,28 +52,28 @@ public final class js extends c4 {
         ArrayList arrayList = this.c;
         int size = arrayList == null ? 0 : arrayList.size();
         String valueOf = String.valueOf(this.e);
-        StringBuilder l = zzb.l("applicationId: ", this.a, ", name: ", this.b, ", namespaces.count: ");
-        l.append(size);
-        l.append(", senderAppIdentifier: ");
-        l.append(this.d);
-        l.append(", senderAppLaunchUrl: ");
-        x07.u(l, valueOf, ", iconUrl: ", this.f, ", type: ");
-        l.append(this.h);
-        return l.toString();
+        StringBuilder m = wub.m("applicationId: ", this.a, ", name: ", this.b, ", namespaces.count: ");
+        m.append(size);
+        m.append(", senderAppIdentifier: ");
+        m.append(this.d);
+        m.append(", senderAppLaunchUrl: ");
+        wx6.v(m, valueOf, ", iconUrl: ", this.f, ", type: ");
+        m.append(this.h);
+        return m.toString();
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.l(parcel, 2, this.a);
-        v4f.l(parcel, 3, this.b);
-        v4f.n(parcel, 5, DesugarCollections.unmodifiableList(this.c));
-        v4f.l(parcel, 6, this.d);
-        v4f.k(parcel, 7, this.e, i);
-        v4f.l(parcel, 8, this.f);
-        v4f.l(parcel, 9, this.h);
-        v4f.a(parcel, 10, this.n);
-        v4f.a(parcel, 11, this.r);
-        v4f.s(parcel, r);
+        int r = q6f.r(parcel, 20293);
+        q6f.l(parcel, 2, this.a);
+        q6f.l(parcel, 3, this.b);
+        q6f.n(parcel, 5, DesugarCollections.unmodifiableList(this.c));
+        q6f.l(parcel, 6, this.d);
+        q6f.k(parcel, 7, this.e, i);
+        q6f.l(parcel, 8, this.f);
+        q6f.l(parcel, 9, this.h);
+        q6f.a(parcel, 10, this.n);
+        q6f.a(parcel, 11, this.r);
+        q6f.s(parcel, r);
     }
 }

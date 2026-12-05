@@ -1,141 +1,150 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Outline;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.Gravity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class hw9 extends d6 {
-    public final /* synthetic */ ow9 a;
+public final class hw9 extends Drawable {
+    public final Bitmap a;
+    public final BitmapShader d;
+    public float f;
+    public final int j;
+    public final int k;
+    public final byte b = 119;
+    public final Paint c = new Paint(3);
+    public final Matrix e = new Matrix();
+    public final Rect g = new Rect();
+    public final RectF h = new RectF();
+    public boolean i = true;
 
-    public hw9(ow9 ow9Var) {
-        this.a = ow9Var;
+    public hw9(Resources resources, Bitmap bitmap) {
+        int i = resources != null ? resources.getDisplayMetrics().densityDpi : rt7.p2;
+        this.a = bitmap;
+        if (bitmap == null) {
+            this.k = -1;
+            this.j = -1;
+            this.d = null;
+        } else {
+            this.j = bitmap.getScaledWidth(i);
+            this.k = bitmap.getScaledHeight(i);
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            this.d = new BitmapShader(bitmap, tileMode, tileMode);
+        }
     }
 
-    @Override // d6
-    public final void b(int i) {
-        final ow9 ow9Var = this.a;
-        me2 me2Var = ow9Var.c;
-        ow9Var.j();
-        if (i == -1) {
-            ow9Var.onBackPressed();
-            return;
-        }
-        final byte b = 1;
-        if (i == 1) {
-            tw9.f(ow9Var.a);
-            return;
-        }
-        if (i == 9) {
-            ow9Var.f();
-            return;
-        }
-        final byte b2 = 0;
-        if (i == 10) {
-            AlertDialog$Builder c = ow9Var.c();
-            qd qdVar = c.a;
-            qdVar.S = qf6.M0(oe2.W(ow9Var.d) ? 2131743088 : 2131742955, null);
-            TLRPC.Chat chat = ow9Var.d;
-            final EditTextBoldCursor d = ow9Var.d(c, chat != null ? chat.title : "");
-            d.setFilters(new InputFilter[]{new InputFilter.LengthFilter(40)});
-            if (!TextUtils.isEmpty(me2Var.b.title)) {
-                d.setText(me2Var.b.title);
-                d.setSelection(d.length());
+    public final void a() {
+        if (this.i) {
+            Gravity.apply(this.b, this.j, this.k, getBounds(), this.g, 0);
+            Rect rect = this.g;
+            RectF rectF = this.h;
+            rectF.set(rect);
+            BitmapShader bitmapShader = this.d;
+            if (bitmapShader != null) {
+                float f = rectF.left;
+                float f2 = rectF.top;
+                Matrix matrix = this.e;
+                matrix.setTranslate(f, f2);
+                float width = rectF.width();
+                Bitmap bitmap = this.a;
+                matrix.preScale(width / bitmap.getWidth(), rectF.height() / bitmap.getHeight());
+                bitmapShader.setLocalMatrix(matrix);
+                this.c.setShader(bitmapShader);
             }
-            c.j(qf6.M0(2131745658, null), new nd() { // from class: aw9
-                @Override // nd
-                public final void n(qd qdVar2, int i2) {
-                    byte b3 = b;
-                    EditTextBoldCursor editTextBoldCursor = d;
-                    ow9 ow9Var2 = ow9Var;
-                    switch (b3) {
-                        case 0:
-                            pl.v1(editTextBoldCursor);
-                            ow9Var2.c.C(2, editTextBoldCursor.getText().toString());
-                            ow9Var2.J.j(100, 0L, null);
-                            if (VoIPService.getSharedInstance() != null) {
-                                VoIPService.getSharedInstance().playStartRecordSound();
-                                break;
-                            }
-                            break;
-                        default:
-                            pl.v1(editTextBoldCursor);
-                            ow9Var2.c.z(editTextBoldCursor.getText().toString());
-                            break;
-                    }
-                }
-            });
-            c.g(qf6.M0(2131752562, null), new wg4(d, (byte) 4));
-            qdVar.setOnShowListener(new yg4(d, (byte) 2));
-            d.setOnEditorActionListener(new cw9(qdVar, (byte) 0));
-            ow9.o(qdVar);
+            this.i = false;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Bitmap bitmap = this.a;
+        if (bitmap == null) {
             return;
         }
-        if (i != 11) {
-            if (i == 12) {
-                AlertDialog$Builder c2 = ow9Var.c();
-                qd qdVar2 = c2.a;
-                boolean W = oe2.W(ow9Var.d);
-                qdVar2.S = qf6.M0(W ? 2131743117 : 2131743016, null);
-                qdVar2.U = qf6.M0(W ? 2131743118 : 2131743017, null);
-                c2.j(qf6.M0(2131743018, null), new bw9(ow9Var));
-                c2.g(qf6.M0(2131752562, null), null);
-                ow9.o(qdVar2);
-                View c3 = qdVar2.c(-1);
-                if (c3 instanceof TextView) {
-                    ((TextView) c3).setTextColor(wtb.w0(null, wtb.mh, false));
-                    return;
-                }
-                return;
-            }
+        a();
+        Paint paint = this.c;
+        if (paint.getShader() == null) {
+            canvas.drawBitmap(bitmap, (Rect) null, this.g, paint);
             return;
         }
-        AlertDialog$Builder c4 = ow9Var.c();
-        qd qdVar3 = c4.a;
-        if (me2Var.w) {
-            boolean z = me2Var.b.record_video_active;
-            qdVar3.S = qf6.M0(2131742956, null);
-            qdVar3.U = qf6.M0(oe2.W(ow9Var.d) ? 2131743089 : 2131742957, null);
-            c4.j(qf6.M0(2131744481, null), new s51((byte) 13, ow9Var, z));
-            c4.g(qf6.M0(2131752562, null), null);
-            ow9.o(qdVar3);
-            return;
+        RectF rectF = this.h;
+        float f = this.f;
+        canvas.drawRoundRect(rectF, f, f, paint);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        return this.c.getAlpha();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final ColorFilter getColorFilter() {
+        return this.c.getColorFilter();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.k;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.j;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        Bitmap bitmap;
+        return (this.b != 119 || (bitmap = this.a) == null || bitmap.hasAlpha() || this.c.getAlpha() < 255 || this.f > 0.05f) ? -3 : -1;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void getOutline(Outline outline) {
+        a();
+        outline.setRoundRect(this.g, this.f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.i = true;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        Paint paint = this.c;
+        if (i != paint.getAlpha()) {
+            paint.setAlpha(i);
+            invalidateSelf();
         }
-        qdVar3.S = qf6.M0(2131742961, null);
-        qdVar3.U = qf6.M0(2131742963, null);
-        final EditTextBoldCursor d2 = ow9Var.d(c4, qf6.M0(2131742978, null));
-        c4.j(qf6.M0(2131744555, null), new nd() { // from class: aw9
-            @Override // nd
-            public final void n(qd qdVar22, int i2) {
-                byte b3 = b2;
-                EditTextBoldCursor editTextBoldCursor = d2;
-                ow9 ow9Var2 = ow9Var;
-                switch (b3) {
-                    case 0:
-                        pl.v1(editTextBoldCursor);
-                        ow9Var2.c.C(2, editTextBoldCursor.getText().toString());
-                        ow9Var2.J.j(100, 0L, null);
-                        if (VoIPService.getSharedInstance() != null) {
-                            VoIPService.getSharedInstance().playStartRecordSound();
-                            break;
-                        }
-                        break;
-                    default:
-                        pl.v1(editTextBoldCursor);
-                        ow9Var2.c.z(editTextBoldCursor.getText().toString());
-                        break;
-                }
-            }
-        });
-        c4.g(qf6.M0(2131752562, null), new wg4(d2, (byte) 3));
-        qdVar3.setOnShowListener(new yg4(d2, (byte) 2));
-        d2.setOnEditorActionListener(new cw9(qdVar3, (byte) 0));
-        ow9.o(qdVar3);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.setColorFilter(colorFilter);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setDither(boolean z) {
+        this.c.setDither(z);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setFilterBitmap(boolean z) {
+        this.c.setFilterBitmap(z);
+        invalidateSelf();
     }
 }

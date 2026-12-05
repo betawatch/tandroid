@@ -1,21 +1,15 @@
 // default package
 
-import java.util.ArrayList;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class kwe {
-    public static final Object a(Object obj, Object obj2) {
-        if (obj == null) {
-            return obj2;
-        }
-        if (obj instanceof ArrayList) {
-            ((ArrayList) obj).add(obj2);
-            return obj;
-        }
-        ArrayList arrayList = new ArrayList(4);
-        arrayList.add(obj);
-        arrayList.add(obj2);
-        return arrayList;
+public final class kwe extends IOException {
+    public kwe(String str, IndexOutOfBoundsException indexOutOfBoundsException) {
+        super(str.length() != 0 ? "CodedOutputStream was writing to a flat byte array and ran out of space.: ".concat(str) : new String("CodedOutputStream was writing to a flat byte array and ran out of space.: "), indexOutOfBoundsException);
+    }
+
+    public kwe(IndexOutOfBoundsException indexOutOfBoundsException) {
+        super("CodedOutputStream was writing to a flat byte array and ran out of space.", indexOutOfBoundsException);
     }
 }

@@ -1,34 +1,21 @@
 // default package
 
-import android.util.SparseArray;
-import j$.util.Comparator$-CC;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class wf6 {
-    public SparseArray a;
+    public boolean a;
+    public long b;
+    public int c;
+    public int d;
+    public ArrayList e;
 
-    public final void a(HashMap hashMap) {
-        if (this.a != null) {
-            for (Map.Entry entry : hashMap.entrySet()) {
-                this.a.put(((String) entry.getKey()).hashCode(), (String) entry.getValue());
-            }
-            return;
-        }
-        this.a = new SparseArray(hashMap.size());
-        ArrayList arrayList = new ArrayList(hashMap.entrySet());
-        Collections.sort(arrayList, Comparator$-CC.comparingInt(new vm((byte) 6)));
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Map.Entry entry2 = (Map.Entry) obj;
-            this.a.append(((String) entry2.getKey()).hashCode(), (String) entry2.getValue());
+    public final void a() {
+        ArrayList arrayList = this.e;
+        this.e = new ArrayList();
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((Runnable) arrayList.get(i)).run();
         }
     }
 }

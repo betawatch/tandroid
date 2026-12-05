@@ -1,31 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class dpe extends c4 {
-    public static final Parcelable.Creator<dpe> CREATOR = new y9e((byte) 28);
-    public final int a;
-    public final long b;
-    public final ArrayList c;
+public final class dpe implements IInterface {
+    public final IBinder a;
 
-    public dpe(int i, long j, ArrayList arrayList) {
-        this.a = i;
-        this.b = j;
-        this.c = arrayList;
+    public dpe(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        v4f.q(parcel, 3, 8);
-        parcel.writeLong(this.b);
-        v4f.p(parcel, 4, this.c);
-        v4f.s(parcel, r);
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

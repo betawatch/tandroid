@@ -1,86 +1,40 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class tgf {
-    public static faf a;
+public final class tgf extends rrf {
+    private static final tgf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private boolean zzh;
+    private int zzi;
 
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String sb;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
-            }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                sb = "null";
-            } else {
-                try {
-                    sb = obj.toString();
-                } catch (Exception e) {
-                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(str2), (Throwable) e);
-                    StringBuilder p = op8.p("<", str2, " threw ");
-                    p.append(e.getClass().getName());
-                    p.append(">");
-                    sb = p.toString();
-                }
-            }
-            objArr[i2] = sb;
-            i2++;
-        }
-        StringBuilder sb2 = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
-            }
-            sb2.append((CharSequence) str, i3, indexOf);
-            sb2.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
-        }
-        sb2.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb2.append(" [");
-            sb2.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb2.append(", ");
-                sb2.append(objArr[i4]);
-            }
-            sb2.append(']');
-        }
-        return sb2.toString();
+    static {
+        tgf tgfVar = new tgf();
+        zzb = tgfVar;
+        rrf.e(tgf.class, tgfVar);
     }
 
-    public static synchronized hff b(pef pefVar) {
-        hff hffVar;
-        synchronized (tgf.class) {
-            faf fafVar = a;
-            if (fafVar == null) {
-                fafVar = new faf((byte) 2);
-                a = fafVar;
-            }
-            hffVar = (hff) fafVar.c(pefVar);
+    @Override // rrf
+    public final Object h(int i, rrf rrfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return hffVar;
-    }
-
-    public static synchronized hff c() {
-        hff b;
-        synchronized (tgf.class) {
-            b = b(new pef());
+        if (i2 == 2) {
+            return new otf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", tj5.w, "zzf", yrf.x, "zzg", gl2.w, "zzh", "zzi"});
         }
-        return b;
+        if (i2 == 3) {
+            return new tgf();
+        }
+        if (i2 == 4) {
+            return new rle(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

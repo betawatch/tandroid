@@ -1,59 +1,91 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class be8 extends mc9 {
-    public final Paint f3;
-    public final Paint g3;
-    public boolean h3;
-    public boolean i3;
-    public final um j3;
-    public final um k3;
+public final class be8 implements qf8 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ HashMap b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ ee8 d;
 
-    public be8(Context context) {
-        super(context, null);
-        Paint paint = new Paint(1);
-        this.f3 = paint;
-        Paint paint2 = new Paint(1);
-        this.g3 = paint2;
-        this.j3 = new um(this);
-        this.k3 = new um(this);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, pl.M(8.0f), new int[]{-16777216, 0}, new float[]{0.0f, 1.0f}, tileMode));
-        paint2.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, pl.M(8.0f), new int[]{0, -16777216}, new float[]{0.0f, 1.0f}, tileMode));
+    public /* synthetic */ be8(ee8 ee8Var, HashMap hashMap, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.d = ee8Var;
+        this.b = hashMap;
+        this.c = arrayList;
     }
 
-    @Override // mc9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int e = (int) (this.j3.e(false, this.h3 ? 1.0f : 0.0f) * 255.0f);
-        Paint paint = this.f3;
-        paint.setAlpha(e);
-        canvas.drawRect(0.0f, 0.0f, getWidth(), pl.M(8.0f), paint);
-        int e2 = (int) (this.k3.e(false, this.i3 ? 1.0f : 0.0f) * 255.0f);
-        Paint paint2 = this.g3;
-        paint2.setAlpha(e2);
-        canvas.save();
-        canvas.translate(0.0f, getHeight() - pl.M(8.0f));
-        canvas.drawRect(0.0f, 0.0f, getWidth(), pl.M(8.0f), paint2);
-        canvas.restore();
+    @Override // qf8
+    public final boolean d() {
+        byte b = this.a;
+        return true;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void o0(int i) {
-        boolean canScrollVertically = canScrollVertically(-1);
-        boolean canScrollVertically2 = canScrollVertically(1);
-        if (canScrollVertically == this.h3 && canScrollVertically2 == this.i3) {
-            return;
+    @Override // qf8
+    public final void h() {
+        byte b = this.a;
+    }
+
+    @Override // qf8
+    public final void l(Editable editable) {
+        byte b = this.a;
+        ee8 ee8Var = this.d;
+        switch (b) {
+            case 0:
+                pw3 pw3Var = ee8Var.P;
+                ee8Var.a = editable;
+                pw3Var.setText(editable);
+                break;
+            default:
+                pw3 pw3Var2 = ee8Var.P;
+                ee8Var.a = editable;
+                pw3Var2.setText(editable);
+                break;
         }
-        this.h3 = canScrollVertically;
-        this.i3 = canScrollVertically2;
-        invalidate();
+    }
+
+    @Override // qf8
+    public final void p() {
+        byte b = this.a;
+    }
+
+    @Override // qf8
+    public final void r(int i, boolean z, boolean z2) {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        HashMap hashMap = this.b;
+        ee8 ee8Var = this.d;
+        switch (b) {
+            case 0:
+                ee8Var.removeSelfFromStack();
+                if (!z) {
+                    ee8Var.a0(hashMap, arrayList, z2, i);
+                    break;
+                }
+                break;
+            default:
+                ee8Var.removeSelfFromStack();
+                if (!z) {
+                    ee8Var.a0(hashMap, arrayList, z2, i);
+                    break;
+                }
+                break;
+        }
+    }
+
+    private final void a() {
+    }
+
+    private final void b() {
+    }
+
+    private final void c() {
+    }
+
+    private final void e() {
     }
 }

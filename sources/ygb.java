@@ -1,62 +1,76 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.view.View;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class ygb extends View {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ Canvas b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ Paint f;
-    public final /* synthetic */ Bitmap h;
-    public final /* synthetic */ Paint n;
-    public final /* synthetic */ float r;
-    public final /* synthetic */ float s;
-    public final /* synthetic */ ohb w;
+public final class ygb extends LinearLayout {
+    public float a;
+    public float b;
+    public ValueAnimator c;
+    public ValueAnimator d;
+    public final Paint e;
+    public final um f;
+    public final /* synthetic */ ahb h;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ygb(ohb ohbVar, Context context, boolean z, Canvas canvas, float f, float f2, float f3, Paint paint, Bitmap bitmap, Paint paint2, float f4, float f5) {
+    public ygb(ahb ahbVar, Context context) {
         super(context);
-        this.w = ohbVar;
-        this.a = z;
-        this.b = canvas;
-        this.c = f;
-        this.d = f2;
-        this.e = f3;
-        this.f = paint;
-        this.h = bitmap;
-        this.n = paint2;
-        this.r = f4;
-        this.s = f5;
+        this.h = ahbVar;
+        this.e = new Paint(1);
+        this.f = new um(this);
+    }
+
+    public final void a(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.c;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        if (!z2) {
+            setVisibility(z ? 8 : 0);
+            float measuredHeight = z ? getMeasuredHeight() : 0.0f;
+            this.b = measuredHeight;
+            super.setTranslationY(measuredHeight + this.a);
+            return;
+        }
+        setVisibility(0);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.b, z ? getMeasuredHeight() : 0.0f);
+        this.c = ofFloat;
+        ofFloat.addUpdateListener(new xgb(this, (byte) 0));
+        this.c.addListener(new b8a((byte) 4, this, z));
+        this.c.setDuration(320L);
+        this.c.setInterpolator(j63.h);
+        this.c.start();
+    }
+
+    public final /* synthetic */ void b(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        this.b = floatValue;
+        super.setTranslationY(floatValue + this.a);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int i = lvb.a7;
+        ahb ahbVar = this.h;
+        fhb fhbVar = ahbVar.a0;
+        int i2 = fhb.T1;
+        int v0 = lvb.v0(i, fhbVar.H0);
+        Paint paint = this.e;
+        paint.setColor(v0);
+        paint.setAlpha((int) (this.f.e(false, ahbVar.f.canScrollVertically(1) ? 1.0f : 0.0f) * 255.0f));
+        canvas.drawRect(0.0f, 0.0f, getWidth(), 1.0f, paint);
     }
 
     @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        ohb ohbVar = this.w;
-        float f = ohbVar.F2;
-        Paint paint = this.n;
-        float f2 = this.e;
-        float f3 = this.d;
-        float f4 = this.c;
-        if (this.a) {
-            if (f > 0.0f) {
-                this.b.drawCircle(f4, f3, f2 * f, this.f);
-            }
-            canvas.drawBitmap(this.h, 0.0f, 0.0f, paint);
-        } else {
-            canvas.drawCircle(f4, f3, (1.0f - f) * f2, paint);
-        }
-        canvas.save();
-        canvas.translate(this.r, this.s);
-        ohbVar.j1.draw(canvas);
-        canvas.restore();
+    public final void setTranslationY(float f) {
+        float f2 = this.b;
+        this.a = f;
+        super.setTranslationY(f2 + f);
     }
 }

@@ -1,6 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class an5 extends Exception {
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public abstract class an5 {
+    public String G;
+    public int H;
+    public n8 I;
+    public ly0 J;
+    public za6 b;
+    public ow d;
+    public int e;
+    public View f;
+    public boolean h;
+    public TLRPC.Chat n;
+    public boolean r;
+    public View s;
+    public gf6 w;
+    public VideoPlayerHolderBase x;
+    public kw y;
+    public int a = 0;
+    public final va6 c = new va6();
+    public final lm6 E = new lm6();
+    public ArrayList F = new ArrayList();
+
+    public abstract void a(qx qxVar, atb atbVar);
+
+    public abstract boolean b(qx qxVar, TL_iv.PageBlock pageBlock);
 }

@@ -1,95 +1,12 @@
 // default package
 
 import android.content.Context;
-import android.os.Bundle;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseArray;
-import java.util.ArrayDeque;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class aye implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tif b;
-
-    public /* synthetic */ aye(tif tifVar, byte b) {
-        this.a = b;
-        this.b = tifVar;
-    }
-
-    private final void a() {
-        while (true) {
-            tif tifVar = this.b;
-            synchronized (tifVar) {
-                if (tifVar.a != 2) {
-                    return;
-                }
-                ArrayDeque arrayDeque = tifVar.d;
-                if (arrayDeque.isEmpty()) {
-                    tifVar.d();
-                    return;
-                }
-                lmf lmfVar = (lmf) arrayDeque.poll();
-                SparseArray sparseArray = tifVar.e;
-                int i = lmfVar.a;
-                sparseArray.put(i, lmfVar);
-                ((ScheduledExecutorService) tifVar.f.c).schedule(new qv4((Object) tifVar, (Object) lmfVar, (byte) 22), 30L, TimeUnit.SECONDS);
-                if (Log.isLoggable("MessengerIpcClient", 3)) {
-                    Log.d("MessengerIpcClient", "Sending ".concat(String.valueOf(lmfVar)));
-                }
-                prf prfVar = tifVar.f;
-                Messenger messenger = tifVar.b;
-                byte b = lmfVar.c;
-                Message obtain = Message.obtain();
-                obtain.what = b;
-                obtain.arg1 = i;
-                obtain.replyTo = messenger;
-                Bundle bundle = new Bundle();
-                bundle.putBoolean("oneWay", lmfVar.a());
-                bundle.putString("pkg", ((Context) prfVar.b).getPackageName());
-                bundle.putBundle("data", lmfVar.d);
-                obtain.setData(bundle);
-                try {
-                    qib qibVar = tifVar.c;
-                    Messenger messenger2 = (Messenger) qibVar.b;
-                    if (messenger2 != null) {
-                        messenger2.send(obtain);
-                    } else {
-                        ryd rydVar = (ryd) qibVar.c;
-                        if (rydVar == null) {
-                            throw new IllegalStateException("Both messengers are null");
-                        }
-                        rydVar.a.send(obtain);
-                    }
-                } catch (RemoteException e) {
-                    tifVar.b(e.getMessage());
-                }
-            }
-        }
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                tif tifVar = this.b;
-                synchronized (tifVar) {
-                    if (tifVar.a == 1) {
-                        tifVar.b("Timed out while binding");
-                    }
-                }
-                return;
-            case 1:
-                a();
-                return;
-            default:
-                this.b.b("Service disconnected");
-                return;
-        }
+public abstract class aye {
+    public static ogd a(Context context) {
+        n4f.h(context);
+        return new ogd(context, new ihd());
     }
 }

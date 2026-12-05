@@ -1,27 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import java.io.IOException;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class o48 implements xy2 {
-    public final /* synthetic */ oo1 a;
+public class o48 extends IOException {
+    public final boolean a;
+    public final byte b;
 
-    public o48(oo1 oo1Var) {
-        this.a = oo1Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public o48(String str, Exception exc, boolean z, int i) {
+        super(str, exc);
+        this.a = z;
+        this.b = i;
     }
 
-    @Override // xy2
-    public final kz2 getContext() {
-        return y44.a;
+    public static o48 a(String str, Exception exc) {
+        return new o48(str, exc, true, 1);
     }
 
-    @Override // xy2
-    public final void resumeWith(Object obj) {
-        boolean z = obj instanceof rj9;
-        oo1 oo1Var = this.a;
-        if (z) {
-            oo1Var.a(null, ((rj9) obj).a);
-        } else {
-            oo1Var.a(obj, null);
-        }
+    public static o48 b(String str, Exception exc) {
+        return new o48(str, exc, true, 4);
+    }
+
+    public static o48 c(String str) {
+        return new o48(str, null, true, 8);
+    }
+
+    public static o48 d(String str) {
+        return new o48(str, null, false, 1);
+    }
+
+    @Override // java.lang.Throwable
+    public String getMessage() {
+        String message = super.getMessage();
+        StringBuilder sb = new StringBuilder(message != null ? message.concat(" ") : "");
+        sb.append("{contentIsMalformed=");
+        sb.append(this.a);
+        sb.append(", dataType=");
+        return io9.k(sb, this.b, "}");
     }
 }

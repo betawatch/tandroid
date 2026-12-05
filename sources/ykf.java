@@ -1,44 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ykf extends cqf {
+public final class ykf extends rrf {
     private static final ykf zzb;
     private int zzd;
-    private kqf zze;
-    private kqf zzf;
-    private nlf zzg;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private byte zzh = 2;
 
     static {
         ykf ykfVar = new ykf();
         zzb = ykfVar;
-        cqf.e(ykf.class, ykfVar);
+        rrf.e(ykf.class, ykfVar);
     }
 
-    public ykf() {
-        yrf yrfVar = yrf.d;
-        this.zze = yrfVar;
-        this.zzf = yrfVar;
-    }
-
-    @Override // cqf
-    public final Object h(int i, cqf cqfVar) {
+    @Override // rrf
+    public final Object h(int i, rrf rrfVar) {
         int i2 = i - 1;
         if (i2 == 0) {
-            return (byte) 1;
+            return Byte.valueOf(this.zzh);
         }
         if (i2 == 2) {
-            return new zrf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001\u001b\u0002\u001b\u0003ဉ\u0000", new Object[]{"zzd", "zze", wlf.class, "zzf", khf.class, "zzg"});
+            return new otf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0001\u0001ᴌ\u0000\u0002င\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", tj5.s, "zzf", "zzg", yrf.F});
         }
         if (i2 == 3) {
             return new ykf();
         }
         if (i2 == 4) {
-            return new dkf(zzb);
+            return new rle(zzb);
         }
-        if (i2 != 5) {
-            return null;
+        if (i2 == 5) {
+            return zzb;
         }
-        return zzb;
+        this.zzh = rrfVar == null ? (byte) 0 : (byte) 1;
+        return null;
     }
 }

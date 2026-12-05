@@ -1,35 +1,41 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bf7 implements ij7 {
-    public final /* synthetic */ ah7 a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ TLRPC.InputPeer e;
-    public final /* synthetic */ long f;
+public final /* synthetic */ class bf7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kh7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Runnable d;
 
-    public /* synthetic */ bf7(ah7 ah7Var, long j, int i, boolean z, TLRPC.InputPeer inputPeer, long j2) {
-        this.a = ah7Var;
-        this.b = j;
-        this.c = i;
-        this.d = z;
-        this.e = inputPeer;
-        this.f = j2;
+    public /* synthetic */ bf7(kh7 kh7Var, long j, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = kh7Var;
+        this.c = j;
+        this.d = runnable;
     }
 
-    @Override // ij7
-    public final void a(int i) {
-        ah7 ah7Var = this.a;
-        long e = ah7Var.getUserConfig().e();
-        long j = this.b;
-        if (j == e) {
-            ah7Var.F1().b();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.d;
+        long j = this.c;
+        kh7 kh7Var = this.b;
+        switch (b) {
+            case 0:
+                kh7Var.e3(0, j, true);
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            default:
+                kh7Var.e3(0, j, true);
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
         }
-        ah7Var.W(j, 2, this.c, Math.max(0, i), this.d, this.e, this.f);
-        ah7Var.H(1);
     }
 }

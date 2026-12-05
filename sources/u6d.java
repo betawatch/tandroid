@@ -1,34 +1,24 @@
 // default package
 
-import android.graphics.Canvas;
+import j$.util.function.IntUnaryOperator$-CC;
+import java.util.function.IntUnaryOperator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public abstract class u6d {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-
-    public u6d(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+public final /* synthetic */ class u6d implements IntUnaryOperator {
+    public final /* synthetic */ IntUnaryOperator andThen(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$-CC.$default$andThen(this, intUnaryOperator);
     }
 
-    public abstract Canvas a();
-
-    public abstract void b();
-
-    public abstract void c(Canvas canvas, float f);
-
-    public abstract void d();
-
-    public boolean e() {
-        return true;
+    @Override // java.util.function.IntUnaryOperator
+    public final int applyAsInt(int i) {
+        if (i >= 16777215) {
+            return 1;
+        }
+        return i + 1;
     }
 
-    public void f() {
+    public final /* synthetic */ IntUnaryOperator compose(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$-CC.$default$compose(this, intUnaryOperator);
     }
 }

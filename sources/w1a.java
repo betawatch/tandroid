@@ -1,33 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class w1a extends rpe {
-    public final /* synthetic */ a2a a;
+import j$.util.Objects;
 
-    public w1a(a2a a2aVar) {
-        this.a = a2aVar;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class w1a {
+    public static final w1a b;
+    public final dt5 a;
+
+    static {
+        ct8 ct8Var = new ct8((byte) 11);
+        ct8Var.b = dt5.p(2, 1, 5);
+        b = new w1a(ct8Var);
     }
 
-    @Override // rpe
-    public final boolean a(int i, int i2) {
-        a2a a2aVar = this.a;
-        return ((x1a) a2aVar.n.get(i)).equals(a2aVar.r.get(i2));
+    public w1a(ct8 ct8Var) {
+        this.a = (dt5) ct8Var.b;
     }
 
-    @Override // rpe
-    public final boolean b(int i, int i2) {
-        a2a a2aVar = this.a;
-        return ((x1a) a2aVar.n.get(i)).a.h == ((x1a) a2aVar.r.get(i2)).a.h;
+    public final boolean equals(Object obj) {
+        return (obj instanceof w1a) && this.a.equals(((w1a) obj).a);
     }
 
-    @Override // rpe
-    public final int c() {
-        return this.a.r.size();
-    }
-
-    @Override // rpe
-    public final int d() {
-        return this.a.n.size();
+    public final int hashCode() {
+        Boolean bool = Boolean.TRUE;
+        return Objects.hash(this.a, null, null, bool, bool, bool, bool, bool);
     }
 }

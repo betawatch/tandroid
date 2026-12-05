@@ -1,182 +1,94 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.UsersSelectActivity;
-import org.telegram.ui.WallpapersListActivity;
+import android.content.Context;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class q6b extends fd9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class q6b extends FrameLayout implements nt7 {
+    public final fhc a;
+    public final hvb b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public final long f;
+    public final n6b h;
+    public w9c n;
+    public String r;
 
-    public /* synthetic */ q6b(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public q6b(Context context, boolean z, long j, int i, int i2, int i3, hvb hvbVar) {
+        super(context);
+        this.d = i;
+        this.e = z;
+        this.c = i2;
+        this.f = j;
+        this.b = hvbVar;
+        this.h = new n6b(i2, i, j, z);
+        byte b = 0;
+        fhc fhcVar = new fhc(context, i2, i3, true, new o6b(this, b), new eqa(this, (byte) 10), null, hvbVar);
+        this.a = fhcVar;
+        addView(fhcVar, j0f.c(-1.0f, -1));
+        fhcVar.setOnScrollListener(new p6b(this, b));
     }
 
-    @Override // fd9
-    public final void a(RecyclerView recyclerView, int i) {
-        wb9 wb9Var;
-        tzc tzcVar;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 3:
-                if (i == 0) {
-                    ((mwb) obj).t0 = false;
-                    break;
-                }
-                break;
-            case 4:
-                if (i == 1) {
-                    pl.v1(((syb) obj).getParentActivity().getCurrentFocus());
-                    break;
-                }
-                break;
-            case 5:
-                if (i == 1) {
-                    pl.v1(((a3c) obj).getParentActivity().getCurrentFocus());
-                    break;
-                }
-                break;
-            case 7:
-                if (i == 1) {
-                    pl.v1(((thc) obj).Q1.getEditText());
-                    break;
-                }
-                break;
-            case 8:
-                yhc yhcVar = (yhc) obj;
-                s1a s1aVar = yhcVar.j1;
-                if (i == 0 && yhcVar.w1) {
-                    if (pl.M(13.0f) + yhcVar.t1 + yhcVar.r0 < (pl.m << 1) && s1aVar.canScrollVertically(1) && (wb9Var = (wb9) s1aVar.L(0)) != null) {
-                        View view = wb9Var.a;
-                        if (view.getTop() > 0) {
-                            s1aVar.A0(0, view.getTop(), null);
-                            break;
-                        }
+    @Override // nt7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = rt7.C3;
+        fhc fhcVar = this.a;
+        if (i == i3) {
+            fhcVar.g3.O(true);
+            if (fhcVar.canScrollVertically(1)) {
+                for (int i4 = 0; i4 < fhcVar.getChildCount(); i4++) {
+                    if (!(fhcVar.getChildAt(i4) instanceof vn4)) {
                     }
                 }
-                break;
-            case 9:
-                if (i == 1) {
-                    pl.v1(((UsersSelectActivity) obj).c);
-                    break;
-                }
-                break;
-            case 11:
-                if (i == 1 && (tzcVar = ((ywc) obj).o0) != null) {
-                    tzcVar.a();
-                    break;
-                }
-                break;
-            case 14:
-                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
-                if (i == 1) {
-                    pl.v1(wallpapersListActivity.getParentActivity().getCurrentFocus());
-                }
-                wallpapersListActivity.g0 = i != 0;
-                break;
+                return;
+            }
+            this.h.run();
+            return;
+        }
+        if (i == rt7.G3) {
+            if (((Long) objArr[0]).longValue() == this.f) {
+                fhcVar.g3.O(true);
+            }
+        } else {
+            if (i != rt7.e4 || this.n == null || TextUtils.equals(this.r, c.D(this.c).y())) {
+                return;
+            }
+            fhcVar.g3.O(true);
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:67:0x00d0, code lost:
-    
-        if (r4.M() != false) goto L59;
-     */
-    @Override // fd9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        bra braVar;
-        uwc uwcVar;
-        byte b = this.a;
-        boolean z = false;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                p7b p7bVar = (p7b) obj;
-                if (p7bVar.v0.size() != p7bVar.w0.size() && !p7bVar.A0 && p7bVar.U.M0() > p7bVar.X.d0 - 20) {
-                    p7bVar.k0();
-                    break;
-                }
-                break;
-            case 1:
-                ((nab) obj).P0();
-                break;
-            case 2:
-                pnb pnbVar = (pnb) obj;
-                dn0 dn0Var = pnbVar.Y;
-                if (!pnbVar.c.canScrollVertically(-1)) {
-                    braVar = ((e) pnbVar).simpleActionBar;
-                    break;
-                }
-                z = true;
-                dn0Var.a(z, true);
-                break;
-            case 3:
-                mwb mwbVar = (mwb) obj;
-                mwbVar.w0.m1();
-                mwbVar.t0 = true;
-                break;
-            case 6:
-                n5c n5cVar = (n5c) obj;
-                if (n5cVar.p0 && n5cVar.b0.M0() + 5 >= n5cVar.n0) {
-                    n5cVar.K(n5cVar.e0);
-                }
-                r5c r5cVar = n5cVar.w0;
-                if (r5cVar.t0) {
-                    if (i != 0 || i2 != 0) {
-                        pl.v1(r5cVar.q0.getSearchField());
-                        break;
-                    }
-                }
-                break;
-            case 8:
-                ((yhc) obj).G0();
-                break;
-            case 10:
-                ((voc) obj).invalidate();
-                break;
-            case 11:
-                ywc ywcVar = (ywc) obj;
-                if (i2 != 0 && recyclerView.getScrollState() == 1 && (uwcVar = ywcVar.y0) != null && uwcVar.f) {
-                    uwcVar.d = true;
-                }
-                ywcVar.b1();
-                break;
-            case 12:
-                int[] iArr = (int[]) obj;
-                iArr[0] = iArr[0] + i2;
-                break;
-            case 13:
-                s0d s0dVar = (s0d) obj;
-                if (s0dVar.a.J1) {
-                    pl.v1(s0dVar.O);
-                    break;
-                }
-                break;
-            case 14:
-                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
-                if (wallpapersListActivity.G.getAdapter() == wallpapersListActivity.I) {
-                    int K0 = wallpapersListActivity.J.K0();
-                    int abs = K0 != -1 ? Math.abs(wallpapersListActivity.J.M0() - K0) + 1 : 0;
-                    if (abs > 0) {
-                        int A = wallpapersListActivity.J.A();
-                        if (abs != 0 && K0 + abs > A - 2) {
-                            s2d s2dVar = wallpapersListActivity.I;
-                            if (!s2dVar.f && s2dVar.s == 0) {
-                                s2dVar.F(s2dVar.h, s2dVar.r, true);
-                                break;
-                            }
-                        }
-                    }
-                }
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        long j = this.f;
+        int i = this.c;
+        if (j != 0) {
+            rt7.f(i).b(this, rt7.G3);
+        } else {
+            rt7.f(i).b(this, rt7.C3);
+            if (this.e) {
+                rt7.f(i).b(this, rt7.e4);
+            }
+        }
+        this.a.g3.O(false);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        long j = this.f;
+        int i = this.c;
+        if (j != 0) {
+            rt7.f(i).n(this, rt7.G3);
+            return;
+        }
+        rt7.f(i).n(this, rt7.C3);
+        if (this.e) {
+            rt7.f(i).n(this, rt7.e4);
         }
     }
 }

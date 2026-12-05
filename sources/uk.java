@@ -9,7 +9,7 @@ import org.chromium.support_lib_boundary.JsReplyProxyBoundaryInterface;
 import org.webrtc.TextureBufferImpl;
 import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class uk implements Callable {
     public final /* synthetic */ byte a;
@@ -31,50 +31,50 @@ public final /* synthetic */ class uk implements Callable {
                 try {
                     return (Boolean) ((zk) obj).run();
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ef4.g(e, true);
                     return Boolean.FALSE;
                 }
             case 1:
-                v03 v03Var = (v03) ((ae1) obj).f;
-                v03Var.getClass();
-                p17.y();
-                o17 o17Var = v03Var.c;
-                ag4 ag4Var = (ag4) o17Var.c;
-                String str = (String) o17Var.b;
-                if (new File((File) ag4Var.c, str).exists()) {
+                u03 u03Var = (u03) ((ae1) obj).f;
+                u03Var.getClass();
+                z17.y();
+                y17 y17Var = u03Var.c;
+                jg4 jg4Var = (jg4) y17Var.c;
+                String str = (String) y17Var.b;
+                if (new File((File) jg4Var.c, str).exists()) {
                     if (Log.isLoggable("FirebaseCrashlytics", 2)) {
                         Log.v("FirebaseCrashlytics", "Found previous crash marker.", null);
                     }
-                    new File((File) ((ag4) o17Var.c).c, str).delete();
-                } else if (v03Var.e() == null || !v03Var.j.c()) {
+                    new File((File) ((jg4) y17Var.c).c, str).delete();
+                } else if (u03Var.e() == null || !u03Var.j.c()) {
                     z = false;
                 }
                 return Boolean.valueOf(z);
             case 2:
-                return new az5((JsReplyProxyBoundaryInterface) obj);
+                return new kz5((JsReplyProxyBoundaryInterface) obj);
             case 3:
-                hd1 hd1Var = (hd1) ((up4) obj).c;
-                se3 se3Var = (se3) hd1Var.a;
-                oha ohaVar = (oha) hd1Var.c;
-                String str2 = se3Var.a;
-                p17.z();
+                hd1 hd1Var = (hd1) ((cq4) obj).c;
+                re3 re3Var = (re3) hd1Var.a;
+                via viaVar = (via) hd1Var.c;
+                String str2 = re3Var.b;
+                z17.z();
                 try {
-                    HashMap c = se3.c(ohaVar);
-                    oo3 oo3Var = new oo3(str2, c);
+                    HashMap e2 = re3.e(viaVar);
+                    oo3 oo3Var = new oo3(str2, e2);
                     oo3Var.A("User-Agent", "Crashlytics Android SDK/20.1.1");
                     oo3Var.A("X-CRASHLYTICS-DEVELOPER-TOKEN", "470fa2b4ae81cd56ecbcda9735803434cec591fa");
-                    se3.b(oo3Var, ohaVar);
+                    re3.d(oo3Var, viaVar);
                     String concat = "Requesting settings from ".concat(str2);
                     if (Log.isLoggable("FirebaseCrashlytics", 3)) {
                         Log.d("FirebaseCrashlytics", concat, null);
                     }
-                    String str3 = "Settings query params were: " + c;
+                    String str3 = "Settings query params were: " + e2;
                     if (Log.isLoggable("FirebaseCrashlytics", 2)) {
                         Log.v("FirebaseCrashlytics", str3, null);
                     }
-                    return se3Var.d(oo3Var.s());
-                } catch (IOException e2) {
-                    Log.e("FirebaseCrashlytics", "Settings request failed.", e2);
+                    return re3Var.f(oo3Var.s());
+                } catch (IOException e3) {
+                    Log.e("FirebaseCrashlytics", "Settings request failed.", e3);
                     return null;
                 }
             default:

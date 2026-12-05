@@ -1,50 +1,25 @@
 // default package
 
-import j$.util.Objects;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class kp6 extends rr4 {
-    public static final Object h = new Object();
-    public final Object f;
-    public final Object g;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class kp6 extends yt5 {
+    public static final Pattern e = Pattern.compile("\\$([^\\s\\$][^\\$]*?)(?<!\\s)\\$(?![0-9])");
 
-    public kp6(wxb wxbVar, Object obj, Object obj2) {
-        super(wxbVar);
-        this.f = obj;
-        this.g = obj2;
-    }
-
-    @Override // rr4, wxb
-    public final int b(Object obj) {
-        Object obj2;
-        if (h == obj && (obj2 = this.g) != null) {
-            obj = obj2;
+    @Override // yt5
+    public final jn6 b() {
+        String a = a(e);
+        if (a == null) {
+            return null;
         }
-        return this.e.b(obj);
+        ez5 ez5Var = new ez5();
+        ez5Var.g = zt2.m(1, 1, a);
+        return ez5Var;
     }
 
-    @Override // rr4, wxb
-    public final txb f(int i, txb txbVar, boolean z) {
-        this.e.f(i, txbVar, z);
-        if (Objects.equals(txbVar.b, this.g) && z) {
-            txbVar.b = h;
-        }
-        return txbVar;
-    }
-
-    @Override // rr4, wxb
-    public final Object l(int i) {
-        Object l = this.e.l(i);
-        return Objects.equals(l, this.g) ? h : l;
-    }
-
-    @Override // rr4, wxb
-    public final vxb m(int i, vxb vxbVar, long j) {
-        this.e.m(i, vxbVar, j);
-        if (Objects.equals(vxbVar.a, this.f)) {
-            vxbVar.a = vxb.p;
-        }
-        return vxbVar;
+    @Override // yt5
+    public final char c() {
+        return '$';
     }
 }

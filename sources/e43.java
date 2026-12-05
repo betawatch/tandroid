@@ -1,31 +1,47 @@
 // default package
 
-import android.os.CancellationSignal;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class e43 implements nu4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class e43 implements f43, OnCompleteListener {
+    public final /* synthetic */ wb1 a;
 
-    public /* synthetic */ e43(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public /* synthetic */ e43(wb1 wb1Var) {
+        this.a = wb1Var;
     }
 
-    @Override // nu4
-    public final Object invoke(Object obj) {
-        byte b = this.a;
-        gfc gfcVar = gfc.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                ((CancellationSignal) obj2).cancel();
-                break;
-            default:
-                ((wb1) obj2).resumeWith(gfcVar);
-                break;
+    @Override // f43
+    public final void a(Object obj) {
+        s23 s23Var = (s23) obj;
+        s23Var.getClass();
+        wb1 wb1Var = this.a;
+        if (wb1Var.r() instanceof at7) {
+            wb1Var.resumeWith(new xk9(s23Var));
         }
-        return gfcVar;
+    }
+
+    @Override // com.google.android.gms.tasks.OnCompleteListener
+    public final void onComplete(Task task) {
+        Exception exception = task.getException();
+        wb1 wb1Var = this.a;
+        if (exception != null) {
+            wb1Var.resumeWith(new xk9(exception));
+        } else if (task.isCanceled()) {
+            wb1Var.m(null);
+        } else {
+            wb1Var.resumeWith(task.getResult());
+        }
+    }
+
+    @Override // f43
+    public final void onResult(Object obj) {
+        a33 a33Var = (a33) obj;
+        a33Var.getClass();
+        wb1 wb1Var = this.a;
+        if (wb1Var.r() instanceof at7) {
+            wb1Var.resumeWith(a33Var);
+        }
     }
 }

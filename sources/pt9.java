@@ -1,6 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class pt9 extends ot9 {
+import org.json.JSONObject;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public abstract class pt9 {
+    public static final yi4 a;
+
+    static {
+        b16 b16Var = new b16();
+        m80 m80Var = m80.a;
+        b16Var.a(pt9.class, m80Var);
+        b16Var.a(ib0.class, m80Var);
+        a = new yi4((Object) b16Var, (byte) 12);
+    }
+
+    public static ib0 a(String str) {
+        JSONObject jSONObject = new JSONObject(str);
+        String string = jSONObject.getString("rolloutId");
+        String string2 = jSONObject.getString("parameterKey");
+        String string3 = jSONObject.getString("parameterValue");
+        String string4 = jSONObject.getString("variantId");
+        long j = jSONObject.getLong("templateVersion");
+        if (string3.length() > 256) {
+            string3 = string3.substring(0, 256);
+        }
+        return new ib0(string, string2, string3, string4, j);
+    }
 }

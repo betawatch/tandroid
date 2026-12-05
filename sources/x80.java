@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class x80 extends xk2 {
+public final class x80 extends wk2 {
     public final u80 a;
 
     public x80(u80 u80Var) {
@@ -13,22 +13,22 @@ public final class x80 extends xk2 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof xk2)) {
+        if (!(obj instanceof wk2)) {
             return false;
         }
-        xk2 xk2Var = (xk2) obj;
-        Object obj2 = wk2.a;
+        wk2 wk2Var = (wk2) obj;
+        Object obj2 = vk2.a;
         if (obj2.equals(obj2)) {
-            return this.a.equals(((x80) xk2Var).a);
+            return this.a.equals(((x80) wk2Var).a);
         }
         return false;
     }
 
     public final int hashCode() {
-        return ((wk2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
+        return ((vk2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
     }
 
     public final String toString() {
-        return "ClientInfo{clientType=" + wk2.a + ", androidClientInfo=" + this.a + "}";
+        return "ClientInfo{clientType=" + vk2.a + ", androidClientInfo=" + this.a + "}";
     }
 }

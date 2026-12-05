@@ -1,50 +1,37 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.FiltersSetupActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class hk4 extends rpe {
-    public final /* synthetic */ mk4 a;
+public final /* synthetic */ class hk4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ FiltersSetupActivity b;
 
-    public hk4(mk4 mk4Var) {
-        this.a = mk4Var;
+    public /* synthetic */ hk4(FiltersSetupActivity filtersSetupActivity, byte b) {
+        this.a = b;
+        this.b = filtersSetupActivity;
     }
 
-    @Override // rpe
-    public final boolean b(int i, int i2) {
-        mk4 mk4Var = this.a;
-        kk4 kk4Var = (kk4) mk4Var.g3.get(i);
-        kk4 kk4Var2 = (kk4) mk4Var.f3.get(i2);
-        if (!kk4Var.b(kk4Var2)) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        FiltersSetupActivity filtersSetupActivity = this.b;
+        switch (b) {
+            case 0:
+                filtersSetupActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                break;
+            case 1:
+                filtersSetupActivity.a.i1(new kw3(filtersSetupActivity, (byte) 20));
+                break;
+            case 2:
+                filtersSetupActivity.showDialog(new mr8((e) filtersSetupActivity, 9, true));
+                break;
+            default:
+                filtersSetupActivity.getMessagesController().k3(true, null);
+                break;
         }
-        byte b = kk4Var.d;
-        if (b != 4) {
-            return b == 6 ? kk4Var.c.equals(kk4Var2.c) : b == 7;
-        }
-        TLObject tLObject = kk4Var.f;
-        if (tLObject instanceof TLRPC.User) {
-            TLObject tLObject2 = kk4Var2.f;
-            if (tLObject2 instanceof TLRPC.User) {
-                return ((TLRPC.User) tLObject).id == ((TLRPC.User) tLObject2).id;
-            }
-        }
-        if (!(tLObject instanceof TLRPC.Chat)) {
-            return false;
-        }
-        TLObject tLObject3 = kk4Var2.f;
-        return (tLObject3 instanceof TLRPC.Chat) && ((TLRPC.Chat) tLObject).id == ((TLRPC.Chat) tLObject3).id;
-    }
-
-    @Override // rpe
-    public final int c() {
-        return this.a.f3.size();
-    }
-
-    @Override // rpe
-    public final int d() {
-        return this.a.g3.size();
     }
 }

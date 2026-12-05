@@ -1,21 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class z5f {
-    public static String a(String str, String str2) {
-        int length = str.length() - str2.length();
-        if (length < 0 || length > 1) {
-            pf6.i("Invalid input received");
-            return null;
-        }
-        StringBuilder sb = new StringBuilder(str2.length() + str.length());
-        for (int i = 0; i < str.length(); i++) {
-            sb.append(str.charAt(i));
-            if (str2.length() > i) {
-                sb.append(str2.charAt(i));
-            }
-        }
-        return sb.toString();
+public final class z5f {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final puf e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
+
+    public /* synthetic */ z5f(n5f n5fVar) {
+        this.a = n5fVar.a;
+        this.b = n5fVar.b;
+        this.c = n5fVar.c;
+        this.d = n5fVar.d;
+        this.e = (puf) n5fVar.k;
+        this.f = n5fVar.e;
+        this.g = n5fVar.f;
+        this.h = n5fVar.g;
+        this.i = n5fVar.h;
+        this.j = n5fVar.i;
+        this.k = n5fVar.j;
     }
 }

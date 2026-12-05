@@ -1,71 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.app.Activity;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class vw5 extends FrameLayout implements ptb {
-    public final ImageView a;
-    public final TextView b;
-    public final TextView c;
-    public int d;
-    public int e;
-    public final /* synthetic */ yw5 f;
+public final /* synthetic */ class vw5 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TLRPC.User b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ sd9 h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vw5(yw5 yw5Var, Context context) {
-        super(context);
-        this.f = yw5Var;
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setBackground(wtb.L(46, wtb.w0(null, wtb.R7, false), wtb.w0(null, wtb.Y7, false)));
-        imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        imageView.setImageResource(R.drawable.large_income);
-        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        addView(imageView, sye.d(46, 46.0f, 19, 13.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        zt2.s(textView, 1, 16.0f);
-        uub.X(textView, wtb.G6, null);
-        addView(textView, sye.d(-1, -2.0f, 51, 72.0f, 9.0f, 0.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        textView2.setTextSize(1, 14.0f);
-        uub.X(textView2, wtb.y6, null);
-        addView(textView2, sye.d(-1, -2.0f, 51, 72.0f, 32.0f, 0.0f, 0.0f));
+    public /* synthetic */ vw5(sd9 sd9Var, TLRPC.User user, String str, boolean z, boolean z2, boolean z3, byte b) {
+        this.a = b;
+        this.h = sd9Var;
+        this.b = user;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(58.0f), TLObject.FLAG_30));
-    }
-
-    @Override // ptb
-    public final void updateColors() {
-        int w0 = wtb.w0(null, wtb.R7, false);
-        int w02 = wtb.w0(null, wtb.Y7, false);
-        ImageView imageView = this.a;
-        if (imageView != null) {
-            if (w0 == this.d && w02 == this.e) {
-                return;
-            }
-            this.d = w0;
-            this.e = w02;
-            imageView.setBackground(wtb.L(46, w0, w02));
-            invalidate();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        int i;
+        hvb hvbVar;
+        byte b = this.a;
+        sd9 sd9Var = this.h;
+        switch (b) {
+            case 0:
+                gx5 gx5Var = ((bx5) sd9Var).c;
+                crb.b(gx5Var.getContext(), gx5Var.a, -gx5Var.W1, this.b, this.c, this.d, this.e, this.f, gx5Var.H0);
+                break;
+            case 1:
+                ProfileActivity profileActivity = ((my8) sd9Var).e;
+                Activity parentActivity = profileActivity.getParentActivity();
+                i = ((e) profileActivity).currentAccount;
+                long a = profileActivity.a();
+                hvbVar = ((e) profileActivity).resourceProvider;
+                crb.b(parentActivity, i, a, this.b, this.c, this.d, this.e, this.f, hvbVar);
+                break;
+            default:
+                bqa bqaVar = ((poa) sd9Var).f;
+                crb.b(bqaVar.getContext(), bqaVar.y1.getCurrentAccount(), bqaVar.m1, this.b, this.c, this.d, this.e, this.f, bqaVar.I1);
+                break;
         }
-    }
-
-    @Override // ptb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

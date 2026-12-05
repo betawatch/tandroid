@@ -6,7 +6,7 @@ import android.util.Log;
 import android.widget.ListAdapter;
 import androidx.appcompat.app.AlertController$RecycleListView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class lq implements rq, DialogInterface.OnClickListener {
     public rd a;
@@ -38,11 +38,6 @@ public final class lq implements rq, DialogInterface.OnClickListener {
     }
 
     @Override // rq
-    public final CharSequence d() {
-        return this.c;
-    }
-
-    @Override // rq
     public final void dismiss() {
         rd rdVar = this.a;
         if (rdVar != null) {
@@ -52,7 +47,12 @@ public final class lq implements rq, DialogInterface.OnClickListener {
     }
 
     @Override // rq
-    public final Drawable f() {
+    public final CharSequence f() {
+        return this.c;
+    }
+
+    @Override // rq
+    public final Drawable h() {
         return null;
     }
 

@@ -1,69 +1,172 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import java.nio.charset.StandardCharsets;
-import org.telegram.ui.Components.EditTextBoldCursor;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class cwc implements jk7 {
+    public final String a;
+    public final String b;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class cwc extends EditTextBoldCursor {
-    public int N1;
-    public final tl O1;
-    public final un P1;
-    public final /* synthetic */ stb Q1;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cwc(Context context, stb stbVar) {
-        super(context);
-        this.Q1 = stbVar;
-        this.N1 = 960;
-        this.O1 = new tl(this);
-        un unVar = new un(false, true, true);
-        this.P1 = unVar;
-        unVar.n(0.2f, 160L, k63.h);
-        unVar.w(pl.M(15.33f));
-        unVar.b = 5;
-        unVar.setCallback(this);
+    public cwc(String str, String str2) {
+        this.a = wzd.d(str);
+        this.b = str2;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int a = this.O1.a(wtb.v0(this.N1 <= 0 ? wtb.p7 : wtb.P5, this.Q1), false);
-        un unVar = this.P1;
-        unVar.u(a);
-        int M = pl.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
-        int height = getHeight() + getScrollY();
-        unVar.setBounds(M - pl.M(48.0f), height - Math.min(pl.M(44.0f), getHeight()), M, height);
-        unVar.draw(canvas);
+    @Override // jk7
+    public final mr4 a() {
+        return null;
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, ew3, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(getPaddingLeft() + getScrollX(), getScrollY(), (getWidth() + getScrollX()) - getPaddingRight(), getHeight() + getScrollY());
-        super.onDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, ew3, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        un unVar = this.P1;
-        if (unVar == null) {
-            return;
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
+    @Override // jk7
+    public final void b(tx6 tx6Var) {
+        String str = this.a;
+        str.getClass();
+        char c = 65535;
+        switch (str.hashCode()) {
+            case -1935137620:
+                if (str.equals("TOTALTRACKS")) {
+                    c = 0;
+                    break;
+                }
+                break;
+            case -215998278:
+                if (str.equals("TOTALDISCS")) {
+                    c = 1;
+                    break;
+                }
+                break;
+            case -113312716:
+                if (str.equals("TRACKNUMBER")) {
+                    c = 2;
+                    break;
+                }
+                break;
+            case 62359119:
+                if (str.equals("ALBUM")) {
+                    c = 3;
+                    break;
+                }
+                break;
+            case 67703139:
+                if (str.equals("GENRE")) {
+                    c = 4;
+                    break;
+                }
+                break;
+            case 79833656:
+                if (str.equals("TITLE")) {
+                    c = 5;
+                    break;
+                }
+                break;
+            case 428414940:
+                if (str.equals("DESCRIPTION")) {
+                    c = 6;
+                    break;
+                }
+                break;
+            case 905239725:
+                if (str.equals("DISCSUBTITLE")) {
+                    c = 7;
+                    break;
+                }
+                break;
+            case 993300766:
+                if (str.equals("DISCNUMBER")) {
+                    c = '\b';
+                    break;
+                }
+                break;
+            case 1746739798:
+                if (str.equals("ALBUMARTIST")) {
+                    c = '\t';
+                    break;
+                }
+                break;
+            case 1939198791:
+                if (str.equals("ARTIST")) {
+                    c = '\n';
+                    break;
+                }
+                break;
         }
-        this.N1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-        unVar.a();
-        int i4 = this.N1;
-        unVar.t(i4 <= 100 ? Integer.toString(i4) : "", isAttachedToWindow(), true);
-        invalidate();
+        String str2 = this.b;
+        switch (c) {
+            case 0:
+                Integer f = kye.f(str2);
+                if (f != null) {
+                    tx6Var.p = f;
+                    break;
+                }
+                break;
+            case 1:
+                Integer f2 = kye.f(str2);
+                if (f2 != null) {
+                    tx6Var.E = f2;
+                    break;
+                }
+                break;
+            case 2:
+                Integer f3 = kye.f(str2);
+                if (f3 != null) {
+                    tx6Var.o = f3;
+                    break;
+                }
+                break;
+            case 3:
+                tx6Var.c = str2;
+                break;
+            case 4:
+                tx6Var.F = str2;
+                break;
+            case 5:
+                tx6Var.a = str2;
+                break;
+            case 6:
+                tx6Var.g = str2;
+                break;
+            case 7:
+                tx6Var.C = str2;
+                break;
+            case '\b':
+                Integer f4 = kye.f(str2);
+                if (f4 != null) {
+                    tx6Var.D = f4;
+                    break;
+                }
+                break;
+            case '\t':
+                tx6Var.d = str2;
+                break;
+            case '\n':
+                tx6Var.b = str2;
+                break;
+        }
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.P1 || super.verifyDrawable(drawable);
+    @Override // jk7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && cwc.class == obj.getClass()) {
+            cwc cwcVar = (cwc) obj;
+            if (this.a.equals(cwcVar.a) && this.b.equals(cwcVar.b)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + zt2.j(527, 31, this.a);
+    }
+
+    public final String toString() {
+        return "VC: " + this.a + "=" + this.b;
     }
 }

@@ -26,7 +26,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.web.BotWebViewContainer$BotWebViewProxy;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class x30 implements Runnable {
     public final /* synthetic */ byte a;
@@ -114,20 +114,20 @@ public final /* synthetic */ class x30 implements Runnable {
                 }
                 return;
             case 1:
-                bj2 bj2Var = (bj2) this.b;
+                aj2 aj2Var = (aj2) this.b;
                 String str = (String) this.c;
-                m40 m40Var = (m40) bj2Var.c;
-                String str2 = hic.a;
-                ec3 ec3Var = ((p84) m40Var).a.s;
-                ck U = ec3Var.U();
-                ec3Var.V(U, 1012, new dc3(U, str, (byte) 1));
+                m40 m40Var = (m40) aj2Var.c;
+                String str2 = wjc.a;
+                dc3 dc3Var = ((o84) m40Var).a.s;
+                ck U = dc3Var.U();
+                dc3Var.V(U, 1012, new cc3(U, str, (byte) 1));
                 return;
             case 2:
-                bj2 bj2Var2 = (bj2) this.b;
-                hm2 hm2Var = (hm2) this.c;
-                m40 m40Var2 = (m40) bj2Var2.c;
-                String str3 = hic.a;
-                ((p84) m40Var2).a.F.K(hm2Var);
+                aj2 aj2Var2 = (aj2) this.b;
+                gm2 gm2Var = (gm2) this.c;
+                m40 m40Var2 = (m40) aj2Var2.c;
+                String str3 = wjc.a;
+                ((o84) m40Var2).a.F.M(gm2Var);
                 return;
             case 3:
                 d50 d50Var = (d50) this.b;
@@ -139,7 +139,7 @@ public final /* synthetic */ class x30 implements Runnable {
                 Context context = (Context) u00Var.b;
                 o00 o00Var = (o00) u00Var.w;
                 List m = u00Var.m();
-                te9 te9Var = r00.e;
+                yf9 yf9Var = r00.e;
                 u00Var.n(r00.b(context, context.registerReceiver(null, new IntentFilter("android.media.action.HDMI_AUDIO_PLUG")), o00Var, audioDeviceInfo, m));
                 return;
             case 4:
@@ -153,20 +153,20 @@ public final /* synthetic */ class x30 implements Runnable {
                     u70Var.getMessagesController().W4(u70Var.Z() * 60, ((Long) arrayList2.get(i10)).longValue());
                 }
                 if (u70Var.Z() > 0) {
-                    a10.v(qf6.a0("AutodeleteTimerEnabledForChats", null, 2131753763, qf6.c0(u70Var.Z() * 60), qf6.G(arrayList2.size(), "Chats", Integer.valueOf(arrayList2.size()))), c41.b0(u70Var), R.raw.fire_on, 36);
+                    a10.v(ag6.a0("AutodeleteTimerEnabledForChats", null, 2131753763, ag6.c0(u70Var.Z() * 60), ag6.G(arrayList2.size(), "Chats", Integer.valueOf(arrayList2.size()))), c41.b0(u70Var), R.raw.fire_on, 36);
                     return;
                 } else {
-                    c41.b0(u70Var).Q(R.raw.fire_off, 36, qf6.a0("AutodeleteTimerDisabledForChats", null, 2131753764, qf6.G(arrayList2.size(), "Chats", Integer.valueOf(arrayList2.size())))).j();
+                    c41.b0(u70Var).Q(R.raw.fire_off, 36, ag6.a0("AutodeleteTimerDisabledForChats", null, 2131753764, ag6.G(arrayList2.size(), "Chats", Integer.valueOf(arrayList2.size())))).j();
                     return;
                 }
             case 5:
-                kx4 kx4Var = (kx4) this.b;
-                Object apply = ((o84) this.c).apply(kx4Var.f);
-                kx4Var.f = apply;
-                xe0 xe0Var = new xe0(kx4Var, apply, (byte) 1);
-                tmb tmbVar = (tmb) kx4Var.c;
-                if (tmbVar.a.getLooper().getThread().isAlive()) {
-                    tmbVar.e(xe0Var);
+                sx4 sx4Var = (sx4) this.b;
+                Object apply = ((n84) this.c).apply(sx4Var.f);
+                sx4Var.f = apply;
+                xe0 xe0Var = new xe0(sx4Var, apply, (byte) 1);
+                gob gobVar = (gob) sx4Var.c;
+                if (gobVar.a.getLooper().getThread().isAlive()) {
+                    gobVar.e(xe0Var);
                     return;
                 }
                 return;
@@ -175,21 +175,21 @@ public final /* synthetic */ class x30 implements Runnable {
                 File file3 = (File) this.c;
                 if (file3 == null) {
                     ni0Var.j = false;
-                    es7.e().k(es7.T4, new Object[0]);
+                    rt7.e().k(rt7.V4, new Object[0]);
                     return;
                 }
                 if (!TextUtils.isEmpty(ni0Var.d)) {
                     try {
                         new File(ni0Var.d).delete();
                     } catch (Exception e) {
-                        ve4.g(e, true);
+                        ef4.g(e, true);
                     }
                 }
                 ni0Var.d = file3.getAbsolutePath();
                 ni0Var.f();
                 ni0Var.k = 1.0f;
                 ni0Var.j = false;
-                es7.e().k(es7.T4, new Object[0]);
+                rt7.e().k(rt7.V4, new Object[0]);
                 return;
             case 7:
                 ok0 ok0Var = (ok0) this.b;
@@ -199,9 +199,9 @@ public final /* synthetic */ class x30 implements Runnable {
                     ok0Var.b = System.currentTimeMillis();
                     TL_account.contactBirthdays contactbirthdays = (TL_account.contactBirthdays) tLObject;
                     ok0Var.c = mk0.b(contactbirthdays);
-                    ah7.s1(i11).k4(contactbirthdays.users, false);
-                    pj7.a0(i11).o1(contactbirthdays.users, null, true, true);
-                    SharedPreferences.Editor edit = ah7.s1(i11).a4.edit();
+                    kh7.s1(i11).k4(contactbirthdays.users, false);
+                    ak7.a0(i11).o1(contactbirthdays.users, null, true, true);
+                    SharedPreferences.Editor edit = kh7.s1(i11).a4.edit();
                     edit.putLong("bday_check", ok0Var.b);
                     nk0 nk0Var = new nk0();
                     nk0Var.a = contactbirthdays.contacts;
@@ -209,36 +209,36 @@ public final /* synthetic */ class x30 implements Runnable {
                     nk0Var.serializeToStream(serializedData);
                     edit.putString("bday_contacts", Utilities.f(serializedData.toByteArray()));
                     edit.apply();
-                    es7.f(i11).k(es7.j5, new Object[0]);
+                    rt7.f(i11).k(rt7.l5, new Object[0]);
                     ok0Var.e = false;
                     return;
                 }
                 return;
             case 8:
-                pj7 pj7Var = (pj7) this.b;
-                qic qicVar = (qic) this.c;
-                HashMap h0 = pj7Var.h0();
+                ak7 ak7Var = (ak7) this.b;
+                fkc fkcVar = (fkc) this.c;
+                HashMap h0 = ak7Var.h0();
                 if (h0.isEmpty()) {
                     return;
                 }
-                pl.e3(new hg(qicVar, h0, (byte) 1));
+                pl.e3(new hg(fkcVar, h0, (byte) 1));
                 return;
             case 9:
-                ((b8a) this.b).a((ArrayList) this.c);
+                ((i9a) this.b).a((ArrayList) this.c);
                 return;
             case 10:
                 ((ro0) this.b).a((TLRPC.TL_error) this.c);
                 return;
             case 11:
-                ((v65) this.b).a((ArrayList) this.c);
+                ((d75) this.b).a((ArrayList) this.c);
                 return;
             case 12:
-                u31 I = c41.b0((cw1) this.b).I(R.raw.stars_send, qf6.M0(2131744732, null), pl.U2(qf6.H(',', "StarsGiveawaySentPopupInfo", (int) ((TL_stars.TL_starsGiveawayOption) this.c).stars)));
+                u31 I = c41.b0((bw1) this.b).I(R.raw.stars_send, ag6.M0(2131744690, null), pl.U2(ag6.H(',', "StarsGiveawaySentPopupInfo", (int) ((TL_stars.TL_starsGiveawayOption) this.c).stars)));
                 I.j = 5000;
                 I.k(true);
                 return;
             case 13:
-                es7.f(ygc.t0).k(es7.W2, ((yo0) this.b).S1, Boolean.TRUE, (TL_stories.PrepaidGiveaway) this.c);
+                rt7.f(nic.t0).k(rt7.Y2, ((yo0) this.b).S1, Boolean.TRUE, (TL_stories.PrepaidGiveaway) this.c);
                 return;
             case 14:
                 jp0 jp0Var = (jp0) this.b;
@@ -261,7 +261,7 @@ public final /* synthetic */ class x30 implements Runnable {
                 while (true) {
                     if (i12 >= arrayList3.size()) {
                         i12 = -1;
-                    } else if (!TextUtils.equals(((kbb) arrayList3.get(i12)).E, str4)) {
+                    } else if (!TextUtils.equals(((zcb) arrayList3.get(i12)).E, str4)) {
                         i12++;
                     }
                 }
@@ -278,7 +278,7 @@ public final /* synthetic */ class x30 implements Runnable {
                 gu0Var.i = 0;
                 if (tLObject2 instanceof TL_payments.connectedStarRefBots) {
                     TL_payments.connectedStarRefBots connectedstarrefbots = (TL_payments.connectedStarRefBots) tLObject2;
-                    ah7.s1(i13).k4(connectedstarrefbots.users, false);
+                    kh7.s1(i13).k4(connectedstarrefbots.users, false);
                     if (gu0Var.c <= 0) {
                         arrayList4.clear();
                     }
@@ -292,10 +292,10 @@ public final /* synthetic */ class x30 implements Runnable {
                     gu0Var.d = true;
                 }
                 gu0Var.g = false;
-                es7 f = es7.f(i13);
+                rt7 f = rt7.f(i13);
                 Object[] objArr = new Object[i];
                 objArr[0] = Long.valueOf(gu0Var.b);
-                f.k(es7.N3, objArr);
+                f.k(rt7.P3, objArr);
                 return;
             case 17:
                 hu0 hu0Var = (hu0) this.b;
@@ -304,7 +304,7 @@ public final /* synthetic */ class x30 implements Runnable {
                 ArrayList arrayList5 = hu0Var.e;
                 if (tLObject3 instanceof TL_payments.suggestedStarRefBots) {
                     TL_payments.suggestedStarRefBots suggestedstarrefbots = (TL_payments.suggestedStarRefBots) tLObject3;
-                    ah7.s1(i14).k4(suggestedstarrefbots.users, false);
+                    kh7.s1(i14).k4(suggestedstarrefbots.users, false);
                     if (hu0Var.c <= 0) {
                         arrayList5.clear();
                     }
@@ -319,10 +319,10 @@ public final /* synthetic */ class x30 implements Runnable {
                     hu0Var.d = true;
                 }
                 hu0Var.h = false;
-                es7 f2 = es7.f(i14);
+                rt7 f2 = rt7.f(i14);
                 Object[] objArr2 = new Object[i2];
                 objArr2[0] = Long.valueOf(hu0Var.b);
-                f2.k(es7.M3, objArr2);
+                f2.k(rt7.O3, objArr2);
                 return;
             case 18:
                 pw0 pw0Var2 = (pw0) this.b;
@@ -509,11 +509,11 @@ public final /* synthetic */ class x30 implements Runnable {
                                     i8 = size5;
                                     hashMap = hashMap2;
                                     z = z2;
-                                    StringBuilder p = op8.p("ceiling raised for ", str8, ": re-fetching ");
+                                    StringBuilder p = xq8.p("ceiling raised for ", str8, ": re-fetching ");
                                     p.append(arrayList11.size());
                                     p.append(" parts at q");
                                     p.append(i16);
-                                    l01Var.c(p.toString());
+                                    l01Var.a(p.toString());
                                     size5 = i8;
                                     z2 = z;
                                     hashMap2 = hashMap;
@@ -605,21 +605,21 @@ public final /* synthetic */ class x30 implements Runnable {
             case 28:
                 ArrayList arrayList15 = (ArrayList) this.b;
                 LongSparseArray longSparseArray = (LongSparseArray) this.c;
-                x0e.c.addAll(0, arrayList15);
+                n2e.c.addAll(0, arrayList15);
                 for (int i20 = 0; i20 < longSparseArray.size(); i20++) {
-                    x0e.d.put(longSparseArray.keyAt(i20), (m11) longSparseArray.valueAt(i20));
+                    n2e.d.put(longSparseArray.keyAt(i20), (m11) longSparseArray.valueAt(i20));
                 }
-                x0e.b = true;
-                x0e.a = false;
-                ArrayList arrayList16 = x0e.e;
+                n2e.b = true;
+                n2e.a = false;
+                ArrayList arrayList16 = n2e.e;
                 if (arrayList16 != null) {
                     int size11 = arrayList16.size();
                     while (i9 < size11) {
                         Object obj9 = arrayList16.get(i9);
                         i9++;
-                        ((qic) obj9).a(arrayList15);
+                        ((fkc) obj9).a(arrayList15);
                     }
-                    x0e.e = null;
+                    n2e.e = null;
                     return;
                 }
                 return;

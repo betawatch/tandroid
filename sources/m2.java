@@ -2,9 +2,9 @@
 
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class m2 extends iwd {
+public final class m2 extends yxd {
     public final AtomicReferenceFieldUpdater a;
     public final AtomicReferenceFieldUpdater b;
     public final AtomicReferenceFieldUpdater c;
@@ -19,7 +19,7 @@ public final class m2 extends iwd {
         this.e = atomicReferenceFieldUpdater5;
     }
 
-    @Override // iwd
+    @Override // yxd
     public final boolean a(u2 u2Var, l2 l2Var, l2 l2Var2) {
         AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
         do {
@@ -31,7 +31,7 @@ public final class m2 extends iwd {
         return false;
     }
 
-    @Override // iwd
+    @Override // yxd
     public final boolean b(u2 u2Var, Object obj, Object obj2) {
         AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
         do {
@@ -43,7 +43,7 @@ public final class m2 extends iwd {
         return false;
     }
 
-    @Override // iwd
+    @Override // yxd
     public final boolean c(u2 u2Var, t2 t2Var, t2 t2Var2) {
         AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
         do {
@@ -55,22 +55,22 @@ public final class m2 extends iwd {
         return false;
     }
 
-    @Override // iwd
+    @Override // yxd
     public final l2 d(u2 u2Var) {
         return (l2) this.d.getAndSet(u2Var, l2.d);
     }
 
-    @Override // iwd
+    @Override // yxd
     public final t2 e(u2 u2Var) {
         return (t2) this.c.getAndSet(u2Var, t2.c);
     }
 
-    @Override // iwd
+    @Override // yxd
     public final void f(t2 t2Var, t2 t2Var2) {
         this.b.lazySet(t2Var, t2Var2);
     }
 
-    @Override // iwd
+    @Override // yxd
     public final void g(t2 t2Var, Thread thread) {
         this.a.lazySet(t2Var, thread);
     }

@@ -1,10 +1,8 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class it8 implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class it8 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ nt8 b;
 
@@ -13,34 +11,20 @@ public final /* synthetic */ class it8 implements ValueAnimator.AnimatorUpdateLi
         this.b = nt8Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
         nt8 nt8Var = this.b;
         switch (b) {
             case 0:
-                nt8Var.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nt8Var.invalidate();
-                break;
-            case 1:
-                nt8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float M = nt8Var.J + pl.M(28.0f);
-                float M2 = nt8Var.K + pl.M(52.0f);
-                float f = nt8Var.E;
-                nt8Var.H = M - (M * f);
-                nt8Var.I = M2 - (f * M2);
-                nt8Var.invalidate();
-                break;
-            case 2:
-                nt8Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int M3 = (pl.q.x - pl.M(36.0f)) - pl.M(52.0f);
-                lt8 lt8Var = nt8Var.c;
-                lt8Var.getLayoutParams().width = pl.M(52.0f) + ((int) (M3 * nt8Var.F));
-                lt8Var.requestLayout();
+                tl2 tl2Var = nt8Var.h;
+                if (tl2Var != null) {
+                    tl2Var.close();
+                    break;
+                }
                 break;
             default:
-                nt8Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nt8Var.e();
+                nt8Var.a();
                 break;
         }
     }

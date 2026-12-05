@@ -1,44 +1,48 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class l8b extends a81 {
-    @Override // a81
-    public final void e(int i, Object obj, jic jicVar) {
-        pj7.a0(i).a.b(new q49(i, obj, jicVar, (byte) 17));
-    }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class l8b {
+    public final un4 a;
+    public x86 b;
+    public final int c;
+    public final /* synthetic */ m8b d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // a81
-    public final void f(int i, Object obj, long j, z71 z71Var) {
-        TLRPC.TL_messages_getEmojiGroups tL_messages_getEmojiGroups;
-        Integer num = (Integer) obj;
-        byte b = 2;
-        if (num.intValue() == 1) {
-            TLRPC.TL_messages_getEmojiStatusGroups tL_messages_getEmojiStatusGroups = new TLRPC.TL_messages_getEmojiStatusGroups();
-            tL_messages_getEmojiStatusGroups.hash = (int) j;
-            tL_messages_getEmojiGroups = tL_messages_getEmojiStatusGroups;
-        } else if (num.intValue() == 2) {
-            TLRPC.TL_messages_getEmojiProfilePhotoGroups tL_messages_getEmojiProfilePhotoGroups = new TLRPC.TL_messages_getEmojiProfilePhotoGroups();
-            tL_messages_getEmojiProfilePhotoGroups.hash = (int) j;
-            tL_messages_getEmojiGroups = tL_messages_getEmojiProfilePhotoGroups;
-        } else if (num.intValue() == 3) {
-            TLRPC.TL_messages_getEmojiStickerGroups tL_messages_getEmojiStickerGroups = new TLRPC.TL_messages_getEmojiStickerGroups();
-            tL_messages_getEmojiStickerGroups.hash = (int) j;
-            tL_messages_getEmojiGroups = tL_messages_getEmojiStickerGroups;
-        } else {
-            TLRPC.TL_messages_getEmojiGroups tL_messages_getEmojiGroups2 = new TLRPC.TL_messages_getEmojiGroups();
-            tL_messages_getEmojiGroups2.hash = (int) j;
-            tL_messages_getEmojiGroups = tL_messages_getEmojiGroups2;
-        }
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getEmojiGroups, new xf7(z71Var, b));
-    }
-
-    @Override // a81
-    public final void g(int i, Object obj, Object obj2) {
-        pj7.a0(i).a.b(new q49(i, obj2, obj, (byte) 18));
+    public l8b(m8b m8bVar, int i) {
+        this.d = m8bVar;
+        this.c = i;
+        un4 un4Var = new un4(m8bVar.getContext());
+        un4Var.c = true;
+        TextPaint textPaint = new TextPaint(1);
+        un4Var.e = textPaint;
+        un4Var.f = new Paint(1);
+        Paint paint = new Paint(1);
+        un4Var.h = paint;
+        Paint paint2 = new Paint(1);
+        un4Var.n = paint2;
+        un4Var.x = pl.M(35.0f);
+        un4Var.y = pl.M(22.0f);
+        un4Var.E = pl.M(8.0f);
+        un4Var.F = pl.M(3.5f);
+        un4Var.G = new RectF();
+        un4Var.H = 0.0f;
+        textPaint.setTextSize(pl.M(14.0f));
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        textPaint.setTypeface(Typeface.create("sans-serif-medium", 0));
+        paint.setStrokeWidth(pl.O(1.5f));
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint2.setStyle(style);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setStrokeWidth(pl.M(2.0f));
+        this.a = un4Var;
+        un4Var.setPadding(pl.M(16.0f), 0, pl.M(16.0f), 0);
+        m8bVar.h.addView(un4Var);
+        m8bVar.n.add(this);
     }
 }

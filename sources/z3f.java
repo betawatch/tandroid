@@ -1,19 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class z3f implements xv7 {
-    public static final z3f a = new z3f();
+import android.app.AppOpsManager;
+import android.content.Context;
+import android.os.Binder;
+import android.os.Build;
+import android.os.Process;
+import j$.util.Objects;
 
-    static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)), 3)), 4)), 5)), 6)));
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public abstract class z3f {
+    public static int a(Context context, String str, int i, int i2, String str2) {
+        int noteProxyOpNoThrow;
+        if (context.checkPermission(str, i, i2) != -1) {
+            String permissionToOp = AppOpsManager.permissionToOp(str);
+            if (permissionToOp != null) {
+                if (str2 == null) {
+                    String[] packagesForUid = context.getPackageManager().getPackagesForUid(i2);
+                    if (packagesForUid != null && packagesForUid.length > 0) {
+                        str2 = packagesForUid[0];
+                    }
+                }
+                int myUid = Process.myUid();
+                String packageName = context.getPackageName();
+                if (myUid != i2 || !Objects.equals(packageName, str2)) {
+                    noteProxyOpNoThrow = ((AppOpsManager) context.getSystemService(AppOpsManager.class)).noteProxyOpNoThrow(permissionToOp, str2);
+                } else if (Build.VERSION.SDK_INT >= 29) {
+                    AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService(AppOpsManager.class);
+                    noteProxyOpNoThrow = appOpsManager == null ? 1 : appOpsManager.checkOpNoThrow(permissionToOp, Binder.getCallingUid(), str2);
+                    if (noteProxyOpNoThrow == 0) {
+                        noteProxyOpNoThrow = appOpsManager != null ? appOpsManager.checkOpNoThrow(permissionToOp, i2, es.i(context)) : 1;
+                    }
+                } else {
+                    noteProxyOpNoThrow = ((AppOpsManager) context.getSystemService(AppOpsManager.class)).noteProxyOpNoThrow(permissionToOp, str2);
+                }
+                if (noteProxyOpNoThrow != 0) {
+                    return -2;
+                }
+            }
+            return 0;
+        }
+        return -1;
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static int b(Context context, String str) {
+        return a(context, str, Process.myPid(), Process.myUid(), context.getPackageName());
     }
 }

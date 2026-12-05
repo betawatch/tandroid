@@ -2,7 +2,7 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class j30 {
     public static final j30 e = new j30(-1, -1, -1);
@@ -15,7 +15,7 @@ public final class j30 {
         this.a = i;
         this.b = i2;
         this.c = i3;
-        this.d = hic.N(i3) ? hic.u(i3) * i2 : -1;
+        this.d = wjc.N(i3) ? wjc.u(i3) * i2 : -1;
     }
 
     public final boolean equals(Object obj) {

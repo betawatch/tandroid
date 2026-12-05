@@ -1,110 +1,38 @@
 // default package
 
-import android.os.Build;
-import android.text.Spannable;
-import android.text.SpannableString;
-import j$.util.stream.IntStream;
-import java.util.stream.IntStream;
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class xfc implements Spannable {
-    public boolean a = false;
-    public Spannable b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class xfc extends URLSpan {
+    public final cub a;
+    public boolean b;
 
-    public xfc(CharSequence charSequence) {
-        this.b = new SpannableString(charSequence);
+    public xfc(String str, cub cubVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = cubVar;
     }
 
-    public final void a() {
-        Spannable spannable = this.b;
-        if (!this.a) {
-            byte b = 28;
-            if ((Build.VERSION.SDK_INT < 28 ? new xk7(b) : new wfc(b)).c(spannable)) {
-                this.b = new SpannableString(spannable);
-            }
+    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        if (this.b && (view.getContext() instanceof LaunchActivity)) {
+            ((LaunchActivity) view.getContext()).X0 = true;
         }
-        this.a = true;
+        l11.r(view.getContext(), Uri.parse(getURL()), true, true);
     }
 
-    @Override // java.lang.CharSequence
-    public final char charAt(int i) {
-        return this.b.charAt(i);
-    }
-
-    @Override // java.lang.CharSequence
-    public final /* synthetic */ IntStream chars() {
-        return IntStream.Wrapper.convert(chars());
-    }
-
-    @Override // java.lang.CharSequence
-    public final /* synthetic */ java.util.stream.IntStream codePoints() {
-        return IntStream.Wrapper.convert(codePoints());
-    }
-
-    @Override // android.text.Spanned
-    public final int getSpanEnd(Object obj) {
-        return this.b.getSpanEnd(obj);
-    }
-
-    @Override // android.text.Spanned
-    public final int getSpanFlags(Object obj) {
-        return this.b.getSpanFlags(obj);
-    }
-
-    @Override // android.text.Spanned
-    public final int getSpanStart(Object obj) {
-        return this.b.getSpanStart(obj);
-    }
-
-    @Override // android.text.Spanned
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        return this.b.getSpans(i, i2, cls);
-    }
-
-    @Override // java.lang.CharSequence
-    public final int length() {
-        return this.b.length();
-    }
-
-    @Override // android.text.Spanned
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        return this.b.nextSpanTransition(i, i2, cls);
-    }
-
-    @Override // android.text.Spannable
-    public final void removeSpan(Object obj) {
-        a();
-        this.b.removeSpan(obj);
-    }
-
-    @Override // android.text.Spannable
-    public final void setSpan(Object obj, int i, int i2, int i3) {
-        a();
-        this.b.setSpan(obj, i, i2, i3);
-    }
-
-    @Override // java.lang.CharSequence
-    public final CharSequence subSequence(int i, int i2) {
-        return this.b.subSequence(i, i2);
-    }
-
-    @Override // java.lang.CharSequence
-    public final String toString() {
-        return this.b.toString();
-    }
-
-    @Override // java.lang.CharSequence
-    public final j$.util.stream.IntStream chars() {
-        return ji0.b(this.b);
-    }
-
-    @Override // java.lang.CharSequence
-    public final j$.util.stream.IntStream codePoints() {
-        return ji0.c(this.b);
-    }
-
-    public xfc(Spannable spannable) {
-        this.b = spannable;
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        cub cubVar = this.a;
+        if (cubVar != null) {
+            cubVar.a(textPaint);
+            textPaint.setUnderlineText(textPaint.linkColor == color);
+        }
     }
 }

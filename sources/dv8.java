@@ -1,54 +1,36 @@
 // default package
 
-import android.graphics.RectF;
-import j$.util.function.Consumer$-CC;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.function.Consumer;
-import org.telegram.ui.ProfileActivity;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class dv8 {
+    public final String a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dv8 implements Consumer {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-
-    public /* synthetic */ dv8(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public dv8(int i, int i2, String str, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 
-    @Override // java.util.function.Consumer
-    /* renamed from: accept */
-    public final void x(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = (ProfileActivity) obj2;
-                RectF rectF = ProfileActivity.a7;
-                HashSet hashSet = profileActivity.n5;
-                ArrayList arrayList = new ArrayList((HashSet) obj);
-                int i = 0;
-                while (i < arrayList.size()) {
-                    if (profileActivity.getMessagesController().j4.f(profileActivity.f1, ((Integer) arrayList.get(i)).intValue()) == null) {
-                        arrayList.remove(i);
-                        i--;
-                    }
-                    i++;
-                }
-                hashSet.clear();
-                hashSet.addAll(arrayList);
-                profileActivity.b4(true);
-                break;
-            default:
-                pl.e3(new p2b(obj2, obj, (byte) 11));
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof dv8)) {
+            return false;
+        }
+        dv8 dv8Var = (dv8) obj;
+        return this.a.equals(dv8Var.a) && this.b == dv8Var.b && this.c == dv8Var.c && this.d == dv8Var.d;
     }
 
-    public final /* synthetic */ Consumer andThen(Consumer consumer) {
-        byte b = this.a;
-        return Consumer$-CC.$default$andThen(this, consumer);
+    public final int hashCode() {
+        return (((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31) + (this.d ? 1231 : 1237);
+    }
+
+    public final String toString() {
+        return "ProcessDetails(processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", isDefaultProcess=" + this.d + ')';
     }
 }

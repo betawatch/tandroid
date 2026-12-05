@@ -1,120 +1,54 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.Arrays;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
 import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
+import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class h4f extends LinkedHashMap {
-    public static final h4f b;
-    public boolean a = true;
+public final class h4f extends x3f {
+    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
 
-    static {
-        h4f h4fVar = new h4f();
-        b = h4fVar;
-        h4fVar.a = false;
-    }
-
-    public static int b(Object obj) {
-        if (!(obj instanceof byte[])) {
-            if (!(obj instanceof ize)) {
-                return obj.hashCode();
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // x3f
+    public final void a(l0f l0fVar, l0f l0fVar2, long j) {
+        ArrayList arrayList;
+        List list = (List) gdf.l(l0fVar2, j);
+        int size = list.size();
+        List list2 = (List) gdf.l(l0fVar, j);
+        if (list2.isEmpty()) {
+            list2 = list2 instanceof c4f ? new n3f(size) : ((list2 instanceof v8f) && (list2 instanceof i2f)) ? ((i2f) list2).zza(size) : new ArrayList(size);
+            gdf.d(j, l0fVar, list2);
+        } else {
+            if (c.isAssignableFrom(list2.getClass())) {
+                ArrayList arrayList2 = new ArrayList(list2.size() + size);
+                arrayList2.addAll(list2);
+                gdf.d(j, l0fVar, arrayList2);
+                arrayList = arrayList2;
+            } else if (list2 instanceof rcf) {
+                rcf rcfVar = (rcf) list2;
+                n3f n3fVar = new n3f(rcfVar.a.size() + size);
+                n3fVar.addAll(rcfVar);
+                gdf.d(j, l0fVar, n3fVar);
+                arrayList = n3fVar;
+            } else if ((list2 instanceof v8f) && (list2 instanceof i2f)) {
+                i2f i2fVar = (i2f) list2;
+                if (!i2fVar.zza()) {
+                    list2 = i2fVar.zza(list2.size() + size);
+                    gdf.d(j, l0fVar, list2);
+                }
             }
-            h7d.b();
-            return 0;
+            list2 = arrayList;
         }
-        byte[] bArr = (byte[]) obj;
-        int length = bArr.length;
-        Charset charset = nze.a;
-        int i = length;
-        for (byte b2 : bArr) {
-            i = (i * 31) + b2;
+        int size2 = list2.size();
+        int size3 = list.size();
+        if (size2 > 0 && size3 > 0) {
+            list2.addAll(list);
         }
-        if (i == 0) {
-            return 1;
+        if (size2 > 0) {
+            list = list2;
         }
-        return i;
-    }
-
-    public final void c() {
-        if (this.a) {
-            return;
-        }
-        h7d.b();
-    }
-
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final void clear() {
-        c();
-        super.clear();
-    }
-
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Set entrySet() {
-        return isEmpty() ? Collections.EMPTY_SET : super.entrySet();
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof Map)) {
-            return false;
-        }
-        Map map = (Map) obj;
-        if (this == map) {
-            return true;
-        }
-        if (size() != map.size()) {
-            return false;
-        }
-        for (Map.Entry entry : entrySet()) {
-            if (!map.containsKey(entry.getKey())) {
-                return false;
-            }
-            Object value = entry.getValue();
-            Object obj2 = map.get(entry.getKey());
-            if (!(((value instanceof byte[]) && (obj2 instanceof byte[])) ? Arrays.equals((byte[]) value, (byte[]) obj2) : value.equals(obj2))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final int hashCode() {
-        int i = 0;
-        for (Map.Entry entry : entrySet()) {
-            i += b(entry.getKey()) ^ b(entry.getValue());
-        }
-        return i;
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object put(Object obj, Object obj2) {
-        c();
-        Charset charset = nze.a;
-        obj.getClass();
-        obj2.getClass();
-        return super.put(obj, obj2);
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final void putAll(Map map) {
-        c();
-        for (Object obj : map.keySet()) {
-            Charset charset = nze.a;
-            obj.getClass();
-            map.get(obj).getClass();
-        }
-        super.putAll(map);
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object remove(Object obj) {
-        c();
-        return super.remove(obj);
+        gdf.d(j, l0fVar, list);
     }
 }

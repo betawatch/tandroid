@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ih3 {
-    public String a;
-    public String b;
-    public byte c;
-    public byte d;
-    public boolean e;
-    public boolean f;
-    public byte g;
-    public int h;
-    public boolean i;
-    public boolean j;
-    public int k = -1;
+public interface ih3 {
+    void k(mh3 mh3Var);
+
+    boolean l();
+
+    void o(mh3 mh3Var);
+
+    void r();
+
+    void u(mh3 mh3Var);
+
+    void v(mh3 mh3Var);
 }

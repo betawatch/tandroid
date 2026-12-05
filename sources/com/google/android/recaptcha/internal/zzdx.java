@@ -2,36 +2,36 @@ package com.google.android.recaptcha.internal;
 
 import android.app.Application;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-final class zzdx extends ulb implements bv4 {
+final class zzdx extends hnb implements jv4 {
     int zza;
     final /* synthetic */ Application zzb;
     final /* synthetic */ String zzc;
     final /* synthetic */ long zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzdx(Application application, String str, long j, xy2 xy2Var) {
-        super(2, xy2Var);
+    public zzdx(Application application, String str, long j, wy2 wy2Var) {
+        super(2, wy2Var);
         this.zzb = application;
         this.zzc = str;
         this.zzd = j;
     }
 
     @Override // og0
-    public final xy2 create(Object obj, xy2 xy2Var) {
-        return new zzdx(this.zzb, this.zzc, this.zzd, xy2Var);
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        return new zzdx(this.zzb, this.zzc, this.zzd, wy2Var);
     }
 
-    @Override // bv4
+    @Override // jv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzdx) create((sz2) obj, (xy2) obj2)).invokeSuspend(gfc.a);
+        return ((zzdx) create((rz2) obj, (wy2) obj2)).invokeSuspend(vgc.a);
     }
 
     @Override // og0
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        j4f.b(obj);
+        e6f.b(obj);
         if (i != 0) {
             return obj;
         }
@@ -40,7 +40,7 @@ final class zzdx extends ulb implements bv4 {
         long j = this.zzd;
         this.zza = 1;
         Object zzb = zzdz.zzb(application, str, j, this);
-        tz2 tz2Var = tz2.a;
-        return zzb == tz2Var ? tz2Var : zzb;
+        sz2 sz2Var = sz2.a;
+        return zzb == sz2Var ? sz2Var : zzb;
     }
 }

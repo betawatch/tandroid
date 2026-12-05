@@ -1,11 +1,19 @@
 // default package
 
-import android.media.MediaRouter;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class o07 {
-    public static MediaRouter.VolumeCallback a(m07 m07Var) {
-        return new n07(m07Var);
+public final /* synthetic */ class o07 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p07 b;
+
+    public /* synthetic */ o07(p07 p07Var, byte b) {
+        this.a = b;
+        this.b = p07Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        this.b.m();
     }
 }

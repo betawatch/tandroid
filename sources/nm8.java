@@ -1,56 +1,25 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class nm8 {
+    public final nn4 a;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class nm8 extends fm8 {
-    public final u87 b;
-    public final RadialProgress2 c;
+    public nm8(nn4 nn4Var) {
+        this.a = nn4Var;
+    }
 
-    public nm8(u87 u87Var) {
-        this.b = u87Var;
-        RadialProgress2 radialProgress2 = new RadialProgress2(null, null);
-        this.c = radialProgress2;
-        TLRPC.Document F0 = u87Var.F0();
-        if (u87.X2(F0)) {
-            TLRPC.PhotoSize x = qe4.x(F0.thumbs, pl.M(22.0f), true, null, false);
-            radialProgress2.j(qe4.x(F0.thumbs, pl.M(44.0f), true, x, true), x, F0, u87Var);
-        } else {
-            String t0 = u87.t0(F0, true);
-            if (TextUtils.isEmpty(t0)) {
-                radialProgress2.i(null, null, null);
-            } else {
-                radialProgress2.h(t0);
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        radialProgress2.g(wtb.Ze, wtb.af, wtb.ld, wtb.md);
+        if (obj instanceof nm8) {
+            return this.a.equals(((nm8) obj).a);
+        }
+        return false;
     }
 
-    @Override // fm8
-    public final void a(View view) {
-        super.a(view);
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.m(view);
-        radialProgress2.e();
-        radialProgress2.setIcon(0, false, false);
-    }
-
-    @Override // fm8
-    public final void b() {
-        super.b();
-        this.c.f();
-    }
-
-    @Override // fm8
-    public final void c(Canvas canvas, int i, int i2) {
-        RadialProgress2 radialProgress2 = this.c;
-        radialProgress2.setCircleRadius(i / 2);
-        radialProgress2.p(0, 0, i, i2);
-        radialProgress2.draw(canvas);
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

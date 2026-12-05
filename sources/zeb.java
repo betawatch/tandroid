@@ -1,109 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import android.media.MediaDataSource;
+import android.net.Uri;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class zeb extends FrameLayout {
-    public final um a;
-    public float b;
-    private final Path c;
-    public final /* synthetic */ sfb d;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class zeb extends MediaDataSource {
+    public final Uri a;
+    public final long b;
+    public volatile kg4 c;
+    public long d = -1;
+    public volatile boolean e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zeb(sfb sfbVar, Context context) {
-        super(context);
-        this.d = sfbVar;
-        this.a = new um(250L, this, k63.h);
-        this.c = new Path();
+    public zeb(long j, Uri uri) {
+        this.a = uri;
+        this.b = j;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float paddingTop;
-        float y;
-        sfb sfbVar = this.d;
-        View[] viewPages = sfbVar.h1.getViewPages();
-        float f = 0.0f;
-        this.b = 0.0f;
-        int i = 0;
-        while (i < viewPages.length) {
-            View view = viewPages[i];
-            if (view != null) {
-                nfb nfbVar = (nfb) view;
-                float i2 = Utilities.i(1.0f - Math.abs(nfbVar.getTranslationX() / nfbVar.getMeasuredWidth()), 1.0f, f);
-                float f2 = this.b;
-                mc9 mc9Var = nfbVar.f;
-                FrameLayout frameLayout = nfbVar.e;
-                w86 w86Var = nfbVar.h;
-                float f3 = (w86Var.t || nfbVar.a == 0) ? pl.q.y : f;
-                for (int i3 = 0; i3 < mc9Var.getChildCount(); i3++) {
-                    View childAt = mc9Var.getChildAt(i3);
-                    if (!w86Var.t) {
-                        if (nfbVar.a != 0) {
-                            if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 33) {
-                                paddingTop = childAt.getBottom() + frameLayout.getPaddingTop();
-                                y = childAt.getTranslationY();
-                            } else if ((childAt.getTag() instanceof Integer) && ((Integer) childAt.getTag()).intValue() == 35) {
-                                paddingTop = frameLayout.getPaddingTop();
-                                y = childAt.getY();
-                            }
-                            f3 = y + paddingTop;
-                            break;
-                        }
-                        if (!(childAt instanceof mfb)) {
-                            f3 = Math.min(childAt.getY() + frameLayout.getPaddingTop(), f3);
-                        }
-                    } else {
-                        float y2 = childAt.getY() + frameLayout.getPaddingTop();
-                        float alpha = childAt.getAlpha();
-                        if (y2 < f3) {
-                            f3 = pl.T1(f3, y2, alpha);
-                        }
-                    }
-                }
-                this.b = (f3 * i2) + f2;
-                if (nfbVar.getVisibility() == 0) {
-                    nfbVar.k();
-                }
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        this.e = true;
+        kg4 kg4Var = this.c;
+        if (kg4Var != null) {
+            try {
+                kg4Var.close();
+            } catch (Throwable unused) {
             }
-            i++;
-            f = 0.0f;
         }
-        float e = this.a.e(false, this.b <= ((float) pl.m) ? 1.0f : 0.0f);
-        float max = Math.max(pl.m, this.b) - (pl.m * e);
-        this.b = max;
-        RectF rectF = pl.P;
-        rectF.set(sfbVar.s0, max, getWidth() - sfbVar.s0, pl.M(8.0f) + getHeight());
-        float W1 = pl.W1(e, pl.M(14.0f), 0);
-        canvas.drawRoundRect(rectF, W1, W1, sfbVar.H1);
-        canvas.save();
-        this.c.rewind();
-        this.c.addRoundRect(rectF, W1, W1, Path.Direction.CW);
-        canvas.clipPath(this.c);
-        super.dispatchDraw(canvas);
-        canvas.restore();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.b) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        this.d.dismiss();
-        return true;
+    @Override // android.media.MediaDataSource
+    public final long getSize() {
+        return this.b;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+    @Override // android.media.MediaDataSource
+    public final synchronized int readAt(long j, byte[] bArr, int i, int i2) {
+        if (this.e) {
+            throw new IOException("closed");
+        }
+        if (j >= this.b) {
+            return -1;
+        }
+        if (i2 == 0) {
+            return 0;
+        }
+        if (this.c == null || j != this.d) {
+            kg4 kg4Var = this.c;
+            this.c = null;
+            if (kg4Var != null) {
+                kg4Var.close();
+            }
+            kg4 kg4Var2 = new kg4();
+            kg4Var2.open(new m93(j, this.a));
+            this.c = kg4Var2;
+            this.d = j;
+        }
+        int read = this.c.read(bArr, i, i2);
+        if (this.e) {
+            throw new IOException("closed");
+        }
+        if (read <= 0) {
+            return read == 0 ? 0 : -1;
+        }
+        this.d += read;
+        return read;
     }
 }

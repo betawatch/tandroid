@@ -1,29 +1,34 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class g7b extends hf2 {
-    public final /* synthetic */ boolean[] d1;
-    public final /* synthetic */ p7b e1;
-    public final /* synthetic */ i7b f1;
+public final class g7b extends AnimatorListenerAdapter {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ h7b e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g7b(i7b i7bVar, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z, boolean[] zArr, p7b p7bVar) {
-        super(j, j2, tL_chatAdminRights, null, tL_chatBannedRights, str, 0, true, z, null);
-        this.f1 = i7bVar;
-        this.d1 = zArr;
-        this.e1 = p7bVar;
+    public g7b(h7b h7bVar, int i, int i2, int i3, int i4) {
+        this.e = h7bVar;
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (!z && z2 && this.d1[0]) {
-            p7b p7bVar = this.e1;
-            if (c41.a(p7bVar)) {
-                c41.C(this.f1.a.first_name, p7bVar).j();
-            }
-        }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int f = mo2.f(1.0f, this.a, this.b);
+        h7b h7bVar = this.e;
+        h7bVar.r = f;
+        h7bVar.s = mo2.f(1.0f, this.c, this.d);
+        h7bVar.E = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{h7bVar.r, h7bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        h7bVar.invalidate();
     }
 }

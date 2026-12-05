@@ -1,29 +1,49 @@
 // default package
 
-import android.media.session.MediaSessionManager;
-import android.text.TextUtils;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public class f17 extends e17 {
-    @Override // e17
-    public final p27 c() {
-        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
-        p27 p27Var = new p27();
-        String packageName = currentControllerInfo.getPackageName();
-        if (packageName == null) {
-            h7d.j("package shouldn't be null");
-            return null;
-        }
-        if (TextUtils.isEmpty(packageName)) {
-            pf6.i("packageName should be nonempty");
-            return null;
-        }
-        p27Var.a = new r27(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
-        return p27Var;
+public final class f17 {
+    public final z27 a;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public final e17 e;
+    public final Bundle f;
+
+    public f17(z27 z27Var, int i, int i2, boolean z, e17 e17Var, Bundle bundle) {
+        this.a = z27Var;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
+        this.e = e17Var;
+        this.f = bundle;
     }
 
-    @Override // e17
-    public final void d(p27 p27Var) {
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof f17)) {
+            return false;
+        }
+        if (this == obj) {
+            return true;
+        }
+        f17 f17Var = (f17) obj;
+        e17 e17Var = f17Var.e;
+        e17 e17Var2 = this.e;
+        return (e17Var2 == null && e17Var == null) ? this.a.equals(f17Var.a) : Objects.equals(e17Var2, e17Var);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.e, this.a);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("ControllerInfo {pkg=");
+        z27 z27Var = this.a;
+        sb.append(z27Var.a.a);
+        sb.append(", uid=");
+        return io9.k(sb, z27Var.a.c, "}");
     }
 }

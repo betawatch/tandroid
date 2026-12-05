@@ -1,199 +1,147 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.net.Uri;
-import android.os.AsyncTask;
-import android.os.SystemClock;
-import android.support.v4.media.MediaDescriptionCompat;
-import android.util.Log;
+import android.widget.SeekBar;
 import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.net.URL;
-import java.net.URLConnection;
-import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class uy6 extends AsyncTask {
-    public final Bitmap a;
-    public final Uri b;
-    public int c;
-    public long d;
-    public final /* synthetic */ yy6 e;
+public final class uy6 extends m07 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qp b;
 
-    public uy6(yy6 yy6Var) {
-        this.e = yy6Var;
-        MediaDescriptionCompat mediaDescriptionCompat = yy6Var.m0;
-        Bitmap bitmap = mediaDescriptionCompat == null ? null : mediaDescriptionCompat.e;
-        if (bitmap != null && bitmap.isRecycled()) {
-            Log.w("MediaRouteCtrlDialog", "Can't fetch the given art bitmap because it's already recycled.");
-            bitmap = null;
-        }
-        this.a = bitmap;
-        MediaDescriptionCompat mediaDescriptionCompat2 = yy6Var.m0;
-        this.b = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.f : null;
+    public /* synthetic */ uy6(qp qpVar, byte b) {
+        this.a = b;
+        this.b = qpVar;
     }
 
-    public final BufferedInputStream a(Uri uri) {
-        InputStream openInputStream;
-        String lowerCase = uri.getScheme().toLowerCase();
-        if ("android.resource".equals(lowerCase) || "content".equals(lowerCase) || "file".equals(lowerCase)) {
-            openInputStream = this.e.s.getContentResolver().openInputStream(uri);
-        } else {
-            URLConnection openConnection = new URL(uri.toString()).openConnection();
-            short s = yy6.G0;
-            openConnection.setConnectTimeout(s);
-            openConnection.setReadTimeout(s);
-            openInputStream = openConnection.getInputStream();
+    @Override // m07
+    public final void d(r07 r07Var) {
+        byte b = this.a;
+        qp qpVar = this.b;
+        switch (b) {
+            case 0:
+                ((xy6) qpVar).f();
+                break;
+            case 2:
+                ((tz6) qpVar).e();
+                break;
+            case 3:
+                ((e07) qpVar).n();
+                break;
         }
-        if (openInputStream == null) {
-            return null;
-        }
-        return new BufferedInputStream(openInputStream);
     }
 
-    /* JADX WARN: Not initialized variable reg: 5, insn: 0x00a6: MOVE (r3 I:??[OBJECT, ARRAY]) = (r5 I:??[OBJECT, ARRAY]) (LINE:167), block:B:61:0x00a6 */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x00ed  */
-    @Override // android.os.AsyncTask
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object doInBackground(Object[] objArr) {
-        InputStream inputStream;
-        BufferedInputStream bufferedInputStream;
-        InputStream inputStream2 = null;
-        Bitmap bitmap = this.a;
-        if (bitmap == null) {
-            Uri uri = this.b;
-            try {
-                if (uri != null) {
-                    try {
-                        bufferedInputStream = a(uri);
-                        try {
-                            try {
-                                if (bufferedInputStream == null) {
-                                    Log.w("MediaRouteCtrlDialog", "Unable to open: " + uri);
-                                    if (bufferedInputStream == null) {
-                                        return null;
-                                    }
-                                } else {
-                                    BitmapFactory.Options options = new BitmapFactory.Options();
-                                    options.inJustDecodeBounds = true;
-                                    BitmapFactory.decodeStream(bufferedInputStream, null, options);
-                                    if (options.outWidth != 0 && options.outHeight != 0) {
-                                        try {
-                                            bufferedInputStream.reset();
-                                        } catch (IOException unused) {
-                                            bufferedInputStream.close();
-                                            bufferedInputStream = a(uri);
-                                            if (bufferedInputStream == null) {
-                                                Log.w("MediaRouteCtrlDialog", "Unable to open: " + uri);
-                                                if (bufferedInputStream == null) {
-                                                    return null;
-                                                }
-                                            }
-                                        }
-                                        options.inJustDecodeBounds = false;
-                                        options.inSampleSize = Math.max(1, Integer.highestOneBit(options.outHeight / this.e.k(options.outWidth, options.outHeight)));
-                                        if (!isCancelled()) {
-                                            bitmap = BitmapFactory.decodeStream(bufferedInputStream, null, options);
-                                            try {
-                                                bufferedInputStream.close();
-                                            } catch (IOException unused2) {
-                                            }
-                                        }
-                                        bufferedInputStream.close();
-                                        return null;
-                                    }
-                                }
-                                bufferedInputStream.close();
-                                return null;
-                            } catch (IOException e) {
-                                e = e;
-                                Log.w("MediaRouteCtrlDialog", "Unable to open: " + uri, e);
-                                if (bufferedInputStream != null) {
-                                    try {
-                                        bufferedInputStream.close();
-                                    } catch (IOException unused3) {
-                                    }
-                                }
-                                bitmap = null;
-                                if (bitmap == null) {
-                                }
-                                if (bitmap != null) {
-                                    t28 t28Var = new t28(bitmap);
-                                    t28Var.a = (byte) 1;
-                                    ArrayList arrayList = (ArrayList) t28Var.a().b;
-                                    this.c = DesugarCollections.unmodifiableList(arrayList).isEmpty() ? 0 : ((u28) DesugarCollections.unmodifiableList(arrayList).get(0)).d;
-                                }
-                                return bitmap;
-                            }
-                        } catch (IOException unused4) {
-                            return null;
+    @Override // m07
+    public final void e(r07 r07Var) {
+        or3 b;
+        g07 g07Var;
+        byte b2 = this.a;
+        qp qpVar = this.b;
+        switch (b2) {
+            case 0:
+                ((xy6) qpVar).f();
+                break;
+            case 1:
+                ((jz6) qpVar).q(true);
+                break;
+            case 2:
+                ((tz6) qpVar).e();
+                break;
+            default:
+                e07 e07Var = (e07) qpVar;
+                if (r07Var == e07Var.r && r07.a() != null) {
+                    q07 q07Var = r07Var.a;
+                    t07.b();
+                    for (r07 r07Var2 : DesugarCollections.unmodifiableList(q07Var.b)) {
+                        if (!DesugarCollections.unmodifiableList(e07Var.r.v).contains(r07Var2) && (b = e07Var.r.b(r07Var2)) != null && (g07Var = (g07) b.a) != null && g07Var.d && !e07Var.w.contains(r07Var2)) {
+                            e07Var.o();
+                            e07Var.l();
+                            break;
                         }
-                    } catch (IOException e2) {
-                        e = e2;
-                        bufferedInputStream = null;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (inputStream2 != null) {
-                            try {
-                                inputStream2.close();
-                            } catch (IOException unused5) {
-                            }
-                        }
-                        throw th;
                     }
                 }
-                bitmap = null;
-            } catch (Throwable th2) {
-                th = th2;
-                inputStream2 = inputStream;
-            }
+                e07Var.n();
+                break;
         }
-        if (bitmap == null && bitmap.isRecycled()) {
-            Log.w("MediaRouteCtrlDialog", "Can't use recycled bitmap: " + bitmap);
-            return null;
-        }
-        if (bitmap != null && bitmap.getWidth() < bitmap.getHeight()) {
-            t28 t28Var2 = new t28(bitmap);
-            t28Var2.a = (byte) 1;
-            ArrayList arrayList2 = (ArrayList) t28Var2.a().b;
-            this.c = DesugarCollections.unmodifiableList(arrayList2).isEmpty() ? 0 : ((u28) DesugarCollections.unmodifiableList(arrayList2).get(0)).d;
-        }
-        return bitmap;
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        yy6 yy6Var = this.e;
-        yy6Var.n0 = null;
-        Bitmap bitmap2 = yy6Var.o0;
-        Bitmap bitmap3 = this.a;
-        boolean equals = Objects.equals(bitmap2, bitmap3);
-        Uri uri = this.b;
-        if (equals && Objects.equals(yy6Var.p0, uri)) {
-            return;
+    @Override // m07
+    public final void f(r07 r07Var) {
+        byte b = this.a;
+        qp qpVar = this.b;
+        switch (b) {
+            case 0:
+                ((xy6) qpVar).f();
+                break;
+            case 2:
+                ((tz6) qpVar).e();
+                break;
+            case 3:
+                ((e07) qpVar).n();
+                break;
         }
-        yy6Var.o0 = bitmap3;
-        yy6Var.r0 = bitmap;
-        yy6Var.p0 = uri;
-        yy6Var.s0 = this.c;
-        yy6Var.q0 = true;
-        yy6Var.q(SystemClock.uptimeMillis() - this.d > 120);
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPreExecute() {
-        this.d = SystemClock.uptimeMillis();
-        yy6 yy6Var = this.e;
-        yy6Var.q0 = false;
-        yy6Var.r0 = null;
-        yy6Var.s0 = 0;
+    @Override // m07
+    public final void g(r07 r07Var) {
+        byte b = this.a;
+        qp qpVar = this.b;
+        switch (b) {
+            case 0:
+                ((xy6) qpVar).dismiss();
+                break;
+            case 2:
+                ((tz6) qpVar).dismiss();
+                break;
+            case 3:
+                e07 e07Var = (e07) qpVar;
+                e07Var.r = r07Var;
+                e07Var.o();
+                e07Var.l();
+                break;
+        }
+    }
+
+    @Override // m07
+    public final void i() {
+        byte b = this.a;
+        qp qpVar = this.b;
+        switch (b) {
+            case 1:
+                ((jz6) qpVar).q(false);
+                break;
+            case 3:
+                ((e07) qpVar).n();
+                break;
+        }
+    }
+
+    @Override // m07
+    public final void k(r07 r07Var) {
+        wz6 wz6Var;
+        byte b = this.a;
+        qp qpVar = this.b;
+        switch (b) {
+            case 1:
+                jz6 jz6Var = (jz6) qpVar;
+                SeekBar seekBar = (SeekBar) jz6Var.i0.get(r07Var);
+                int i = r07Var.p;
+                short s = jz6.G0;
+                if (seekBar != null && jz6Var.d0 != r07Var) {
+                    seekBar.setProgress(i);
+                    break;
+                }
+                break;
+            case 3:
+                int i2 = e07.k0;
+                e07 e07Var = (e07) qpVar;
+                if (e07Var.N != r07Var && (wz6Var = (wz6) e07Var.M.get(r07Var.c)) != null) {
+                    int i3 = wz6Var.v.p;
+                    wz6Var.u(i3 == 0);
+                    wz6Var.x.setProgress(i3);
+                    break;
+                }
+                break;
+        }
     }
 }

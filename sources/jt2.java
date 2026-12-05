@@ -2,7 +2,7 @@
 
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class jt2 {
     public static final /* synthetic */ long a;
@@ -17,8 +17,8 @@ public abstract class jt2 {
         b = unsafe.objectFieldOffset(jt2.class.getDeclaredField("_prev$volatile"));
     }
 
-    public jt2(s4a s4aVar) {
-        this._prev$volatile = s4aVar;
+    public jt2(a6a a6aVar) {
+        this._prev$volatile = a6aVar;
     }
 
     public final void b() {
@@ -27,7 +27,7 @@ public abstract class jt2 {
 
     public final jt2 c() {
         Object objectVolatile = rx.a.getObjectVolatile(this, a);
-        if (objectVolatile == uf3.a) {
+        if (objectVolatile == tf3.a) {
             return null;
         }
         return (jt2) objectVolatile;

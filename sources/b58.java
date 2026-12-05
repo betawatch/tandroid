@@ -1,57 +1,42 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.animation.ValueAnimator;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class b58 implements TextWatcher {
-    public boolean a;
-    public final /* synthetic */ EditTextBoldCursor b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ b68 d;
+public final /* synthetic */ class b58 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n58 b;
 
-    public b58(b68 b68Var, EditTextBoldCursor editTextBoldCursor, String str) {
-        this.d = b68Var;
-        this.b = editTextBoldCursor;
-        this.c = str;
+    public /* synthetic */ b58(n58 n58Var, byte b) {
+        this.a = b;
+        this.b = n58Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        if (this.a) {
-            return;
-        }
-        boolean z = true;
-        this.a = true;
-        int i = 0;
-        while (true) {
-            if (i >= editable.length()) {
-                z = false;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        n58 n58Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                n58Var.b0 = floatValue;
+                n58Var.h(floatValue);
+                n58Var.setAlpha(n58Var.b0);
                 break;
-            }
-            char charAt = editable.charAt(i);
-            if ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && !((charAt >= '0' && charAt <= '9') || charAt == '-' || charAt == ' '))) {
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                b6 b6Var = n58Var.e;
+                b6Var.setScaleX(pl.T1(0.8f, 1.0f, floatValue2));
+                b6Var.setScaleY(pl.T1(0.8f, 1.0f, floatValue2));
+                b6Var.setAlpha(pl.T1(0.0f, 1.0f, floatValue2));
+                TextView textView = n58Var.x;
+                textView.setScaleX(pl.T1(1.0f, 0.9f, floatValue2));
+                textView.setScaleY(pl.T1(1.0f, 0.9f, floatValue2));
+                textView.setAlpha(pl.T1(1.0f, 0.0f, floatValue2));
+                n58Var.s.setAlpha(pl.T1(0.0f, 1.0f, floatValue2));
                 break;
-            } else {
-                i++;
-            }
         }
-        this.a = false;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        if (z) {
-            editTextBoldCursor.setErrorText(qf6.M0(2131747163, null));
-        } else {
-            this.d.P0(editTextBoldCursor, this.c, editable, false);
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

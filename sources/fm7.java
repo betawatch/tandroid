@@ -1,69 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class fm7 {
-    public int a;
-    public String b;
-    public int c;
-    public int d;
-    public byte e;
-    public int f;
-    public int g;
+    public final byte a;
+    public final byte b;
+    public final float c;
 
-    public final boolean a(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        if ((i & (-2097152)) != -2097152 || (i2 = (i >>> 19) & 3) == 1 || (i3 = (i >>> 17) & 3) == 0 || (i4 = (i >>> 12) & 15) == 0 || i4 == 15 || (i5 = (i >>> 10) & 3) == 3) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public fm7(float f, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f;
+    }
+
+    public static fm7 a(int i) {
+        int i2 = (i >> 13) & 7;
+        if (i2 == 0) {
+            return null;
+        }
+        return new fm7(((i & 511) * ((i & 512) != 0 ? -1 : 1)) / 10.0f, i2, (i >> 10) & 7);
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof fm7)) {
             return false;
         }
-        this.a = i2;
-        this.b = hmd.a[3 - i3];
-        int i6 = hmd.b[i5];
-        this.d = i6;
-        if (i2 == 2) {
-            i6 /= 2;
-            this.d = i6;
-        } else if (i2 == 0) {
-            i6 /= 4;
-            this.d = i6;
-        }
-        int i7 = (i >>> 9) & 1;
-        int i8 = 1152;
-        if (i3 != 1) {
-            if (i3 != 2) {
-                if (i3 != 3) {
-                    zf8.d();
-                    return false;
-                }
-                i8 = 384;
-            }
-        } else if (i2 != 3) {
-            i8 = 576;
-        }
-        this.g = i8;
-        if (i3 == 3) {
-            int i9 = i2 == 3 ? hmd.c[i4 - 1] : hmd.d[i4 - 1];
-            this.f = i9;
-            this.c = x07.y(i9, 12, i6, i7) << 2;
-        } else {
-            int i10 = es7.Z1;
-            if (i2 == 3) {
-                int i11 = i3 == 2 ? hmd.e[i4 - 1] : hmd.f[i4 - 1];
-                this.f = i11;
-                this.c = x07.y(i11, es7.Z1, i6, i7);
-            } else {
-                int i12 = hmd.g[i4 - 1];
-                this.f = i12;
-                if (i3 == 1) {
-                    i10 = 72;
-                }
-                this.c = x07.y(i10, i12, i6, i7);
-            }
-        }
-        this.e = ((i >> 6) & 3) == 3 ? (byte) 1 : (byte) 2;
-        return true;
+        fm7 fm7Var = (fm7) obj;
+        return this.a == fm7Var.a && this.b == fm7Var.b && Float.compare(this.c, fm7Var.c) == 0;
+    }
+
+    public final int hashCode() {
+        return Float.floatToIntBits(this.c) + (((this.a * 31) + this.b) * 31);
+    }
+
+    public final String toString() {
+        return "GainField{name=" + ((int) this.a) + ", originator=" + ((int) this.b) + ", gain=" + this.c + '}';
     }
 }

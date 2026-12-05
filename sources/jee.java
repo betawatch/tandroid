@@ -1,212 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class jee {
-    public static final jee b = new jee(0);
-    public static final jee c = new jee(1);
-    public static final jee d = new jee(2);
-    public static final jee e = new jee(3);
-    public static final jee f = new jee(4);
-    public static final jee g = new jee(5);
-    public static final jee h = new jee(6);
-    public static final jee i = new jee(7);
-    public final /* synthetic */ byte a;
+public final class jee extends l0f {
+    private static final jee zzj;
+    private static volatile a9f zzk;
+    private int zzc;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private boolean zzg;
+    private boolean zzh;
+    private float zzi;
 
-    public /* synthetic */ jee(byte b2) {
-        this.a = b2;
+    static {
+        jee jeeVar = new jee();
+        zzj = jeeVar;
+        l0f.g(jee.class, jeeVar);
     }
 
-    public final boolean a(int i2) {
-        Enum r4 = null;
-        switch (this.a) {
-            case 0:
-                if (i2 == 0) {
-                    r4 = lce.b;
-                } else if (i2 == 1) {
-                    r4 = lce.c;
-                } else if (i2 == 2) {
-                    r4 = lce.d;
-                } else if (i2 == 3) {
-                    r4 = lce.e;
-                }
-                if (r4 != null) {
-                    break;
-                }
-                break;
+    /* JADX WARN: Type inference failed for: r2v12, types: [a9f, java.lang.Object] */
+    @Override // l0f
+    public final Object d(int i) {
+        a9f a9fVar;
+        switch (jfe.a[i - 1]) {
             case 1:
-                if (i2 == 0) {
-                    r4 = nce.b;
-                } else if (i2 == 1) {
-                    r4 = nce.c;
-                } else if (i2 == 2) {
-                    r4 = nce.d;
-                } else if (i2 == 3) {
-                    r4 = nce.e;
-                }
-                if (r4 != null) {
-                    break;
-                }
-                break;
+                return new jee();
             case 2:
-                if (i2 == 0) {
-                    r4 = qce.b;
-                } else if (i2 == 1) {
-                    r4 = qce.c;
-                } else if (i2 == 2) {
-                    r4 = qce.d;
-                }
-                if (r4 != null) {
-                    break;
-                }
-                break;
+                return new xde(zzj);
             case 3:
-                if (i2 == 0) {
-                    r4 = rce.b;
-                } else if (i2 == 1) {
-                    r4 = rce.c;
-                } else if (i2 == 2) {
-                    r4 = rce.d;
-                } else if (i2 == 3) {
-                    r4 = rce.e;
-                }
-                if (r4 != null) {
-                    break;
-                }
-                break;
+                return new p9f(zzj, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဌ\u0001\u0003ဌ\u0002\u0004ဇ\u0003\u0005ဇ\u0004\u0006ခ\u0005", new Object[]{"zzc", "zzd", zfe.f, "zze", zfe.e, "zzf", zfe.d, "zzg", "zzh", "zzi"});
             case 4:
-                if (i2 == 0) {
-                    r4 = sce.b;
-                } else if (i2 == 1) {
-                    r4 = sce.c;
-                } else if (i2 == 2) {
-                    r4 = sce.d;
-                } else if (i2 == 3) {
-                    r4 = sce.e;
-                }
-                if (r4 != null) {
-                    break;
-                }
-                break;
+                return zzj;
             case 5:
-                if (i2 == 0) {
-                    r4 = xce.b;
-                } else if (i2 == 1) {
-                    r4 = xce.c;
-                } else if (i2 == 2) {
-                    r4 = xce.d;
-                } else if (i2 == 3) {
-                    r4 = xce.e;
+                a9f a9fVar2 = zzk;
+                if (a9fVar2 != null) {
+                    return a9fVar2;
                 }
-                if (r4 != null) {
-                    break;
+                synchronized (jee.class) {
+                    a9f a9fVar3 = zzk;
+                    a9fVar = a9fVar3;
+                    if (a9fVar3 == null) {
+                        ?? g0fVar = new g0f();
+                        zzk = g0fVar;
+                        a9fVar = g0fVar;
+                    }
                 }
-                break;
+                return a9fVar;
             case 6:
-                switch (i2) {
-                    case 0:
-                        r4 = hne.b;
-                        break;
-                    case 1:
-                        r4 = hne.c;
-                        break;
-                    case 2:
-                        r4 = hne.d;
-                        break;
-                    case 3:
-                        r4 = hne.e;
-                        break;
-                    case 4:
-                        r4 = hne.f;
-                        break;
-                    case 5:
-                        r4 = hne.h;
-                        break;
-                    case 6:
-                        r4 = hne.n;
-                        break;
-                    case 7:
-                        r4 = hne.r;
-                        break;
-                    case 8:
-                        r4 = hne.s;
-                        break;
-                    case 9:
-                        r4 = hne.w;
-                        break;
-                    case 10:
-                        r4 = hne.x;
-                        break;
-                    case 11:
-                        r4 = hne.y;
-                        break;
-                    case 12:
-                        r4 = hne.E;
-                        break;
-                    case 13:
-                        r4 = hne.F;
-                        break;
-                    case 14:
-                        r4 = hne.G;
-                        break;
-                    case 16:
-                        r4 = hne.H;
-                        break;
-                }
-                if (r4 != null) {
-                    break;
-                }
-                break;
+                return (byte) 1;
             default:
-                switch (i2) {
-                    case 0:
-                        r4 = yne.b;
-                        break;
-                    case 1:
-                        r4 = yne.c;
-                        break;
-                    case 2:
-                        r4 = yne.d;
-                        break;
-                    case 3:
-                        r4 = yne.e;
-                        break;
-                    case 4:
-                        r4 = yne.f;
-                        break;
-                    case 5:
-                        r4 = yne.h;
-                        break;
-                    case 6:
-                        r4 = yne.n;
-                        break;
-                    case 7:
-                        r4 = yne.r;
-                        break;
-                    case 8:
-                        r4 = yne.s;
-                        break;
-                    case 9:
-                        r4 = yne.w;
-                        break;
-                    case 10:
-                        r4 = yne.x;
-                        break;
-                    case 11:
-                        r4 = yne.y;
-                        break;
-                    case 12:
-                        r4 = yne.E;
-                        break;
-                    case 13:
-                        r4 = yne.F;
-                        break;
-                }
-                if (r4 != null) {
-                    break;
-                }
-                break;
+                b8d.b();
+            case 7:
+                return null;
         }
-        return true;
     }
 }

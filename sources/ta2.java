@@ -1,42 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ta2 extends qqb {
-    public final /* synthetic */ byte a0 = 0;
+public final class ta2 extends ClickableSpan {
+    public final /* synthetic */ byte a;
 
-    public ta2(gx8 gx8Var, Context context, stb stbVar) {
-        super(18, stbVar, context, false, false);
+    public /* synthetic */ ta2(byte b) {
+        this.a = b;
     }
 
-    @Override // qqb
-    public final int e(int i) {
-        switch (this.a0) {
-            case 1:
-                RectF rectF = ProfileActivity.a7;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        switch (this.a) {
+            case 0:
+                l11.u(view.getContext(), "https://t.me/BotFather");
                 break;
         }
-        return i;
     }
 
-    @Override // qqb, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a0) {
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
             case 0:
-                canvas.drawLine(qf6.a0 ? 0.0f : pl.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qf6.a0 ? pl.M(20.0f) : 0), getMeasuredHeight() - 1, wtb.j0);
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
                 break;
             default:
-                super.onDraw(canvas);
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(-1);
                 break;
         }
     }
 
-    public /* synthetic */ ta2(Context context) {
-        super(context);
+    private final void a(View view) {
     }
 }

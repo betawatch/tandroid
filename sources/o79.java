@@ -1,304 +1,115 @@
 // default package
 
-import android.widget.ImageView;
-import java.util.HashMap;
-import java.util.Map;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public class o79 extends ImageView {
-    public HashMap a;
-    public l79 b;
-    public m79 c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public Integer h;
-    public boolean n;
+public final class o79 extends FrameLayout implements evb {
+    public final pc0 a;
+    public final ImageReceiver b;
+    public final TextView c;
+    public final TextView d;
+    public final di2 e;
+    private final Path f;
+    public final Paint h;
+    public final hvb n;
+    public final int[] r;
+    public boolean s;
 
-    public final void a() {
-        l79 l79Var = this.b;
-        if (l79Var != null) {
-            l79Var.stop();
-        }
-        m79 m79Var = this.c;
-        if (m79Var != null) {
-            m79Var.K();
-            this.c = null;
-        }
-        this.b = null;
-        setImageDrawable(null);
+    public o79(Context context, hvb hvbVar) {
+        super(context);
+        this.a = new pc0((hvb) null);
+        this.b = new ImageReceiver(this);
+        this.f = new Path();
+        this.h = new Paint(1);
+        this.r = new int[1];
+        this.n = hvbVar;
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setSingleLine();
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        jwb.X(textView, lvb.G6, hvbVar);
+        textView.setTypeface(pl.o());
+        textView.setTextSize(1, 16.0f);
+        boolean z = ag6.a0;
+        addView(textView, j0f.d(-1, -2.0f, 7, z ? 40.0f : 78.0f, 10.33f, z ? 78.0f : 40.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setLines(2);
+        textView2.setEllipsize(truncateAt);
+        jwb.X(textView2, lvb.z6, hvbVar);
+        textView2.setTextSize(1, 15.0f);
+        boolean z2 = ag6.a0;
+        addView(textView2, j0f.d(-1, -2.0f, 7, z2 ? 40.0f : 78.0f, 32.0f, z2 ? 78.0f : 40.0f, 0.0f));
+        di2 di2Var = new di2(21, hvbVar, getContext());
+        this.e = di2Var;
+        di2Var.b(-1, lvb.d6, lvb.k7);
+        di2Var.setDrawUnchecked(false);
+        di2Var.setDrawBackgroundAsArc(3);
+        addView(di2Var, j0f.i(24.0f, 24.0f, 8388659, 33.0f, 25.0f, 0.0f, 0.0f));
     }
 
-    public final boolean b() {
-        l79 l79Var = this.b;
-        return l79Var != null && l79Var.l0;
-    }
-
-    public final void d() {
-        l79 l79Var = this.b;
-        if (l79Var == null && this.c == null) {
-            return;
-        }
-        this.f = true;
-        if (this.e) {
-            if (l79Var != null) {
-                l79Var.start();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = ag6.a0 ? getMeasuredWidth() - pl.M(65.0f) : pl.M(9.0f);
+        float M = pl.M(11.33f);
+        float M2 = pl.M(56.0f);
+        float M3 = pl.M(56.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.i0(measuredWidth, M, M2, M3);
+        imageReceiver.h(canvas, null);
+        super.onDraw(canvas);
+        canvas.drawPath(this.f, this.h);
+        if (this.s) {
+            Paint U0 = lvb.U0("paintDivider", this.n);
+            if (U0 == null) {
+                U0 = lvb.j0;
             }
-            m79 m79Var = this.c;
-            if (m79Var != null) {
-                m79Var.w0(false);
-            }
+            canvas.drawRect(pl.M(ag6.a0 ? 0.0f : 78.0f), getMeasuredHeight() - 1, getWidth() - pl.M(ag6.a0 ? 78.0f : 0.0f), getMeasuredHeight(), U0);
         }
     }
 
-    public final void e(int i, int i2, int i3) {
-        f(i, i2, i3, null);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(78.0f) + (this.s ? 1 : 0), TLObject.FLAG_30));
+        Paint.Style style = Paint.Style.STROKE;
+        Paint paint = this.h;
+        paint.setStyle(style);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(pl.O(1.66f));
+        paint.setColor(lvb.p1(0.85f, lvb.v0(lvb.z6, this.n)));
+        this.f.rewind();
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        float O = ag6.a0 ? pl.O(29.66f) : getMeasuredWidth() - pl.O(24.33f);
+        this.f.moveTo(O, measuredHeight - pl.O(5.66f));
+        this.f.lineTo((pl.O(5.33f) * (ag6.a0 ? -1 : 1)) + O, measuredHeight);
+        this.f.lineTo(O, pl.O(5.66f) + measuredHeight);
     }
 
-    public final void f(int i, int i2, int i3, int[] iArr) {
-        setAnimation(new l79(i, pl.M(i2), pl.M(i3), false, iArr));
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0109  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x011c  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0137  */
-    /* JADX WARN: Removed duplicated region for block: B:23:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0121  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0113  */
-    /* JADX WARN: Type inference failed for: r1v2 */
-    /* JADX WARN: Type inference failed for: r1v3, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r1v6 */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(int i, int i2, TLRPC.Document document) {
-        er5 er5Var;
-        String str;
-        ?? r1;
-        boolean z;
-        m79 m79Var = this.c;
-        if (m79Var != null) {
-            m79Var.K();
-            this.c = null;
-        }
-        if (document == null) {
-            return;
-        }
-        m79 m79Var2 = new m79(this);
-        this.c = m79Var2;
-        m79Var2.A1 = true;
-        String str2 = document.localThumbPath;
-        if (str2 != null) {
-            er5Var = er5.g(str2);
-            str = en4.m(i, i2, "_");
-        } else {
-            er5Var = null;
-            str = null;
-        }
-        TLRPC.PhotoSize x = qe4.x(document.thumbs, 90, false, null, false);
-        if (this.n) {
-            this.c.Y(er5.b(document), i + "_" + i2 + "_lastframe", er5.c(x, document), en4.m(i, i2, "_"), er5Var, str, null, 0L, null, document, 1);
-        } else {
-            if (!"video/webm".equals(document.mime_type)) {
-                cmb d = nr3.d(document.thumbs, wtb.m6, 0.2f, false);
-                if (d != null) {
-                    d.e = 512;
-                    d.f = 512;
-                }
-                r1 = 0;
-                this.c.Y(er5.b(document), i + "_" + i2 + "", er5.c(x, document), en4.m(i, i2, "_"), er5Var, str, d, 0L, null, document, 1);
-                m79 m79Var3 = this.c;
-                m79Var3.S0 = true;
-                m79Var3.p0(this);
-                z = this.d;
-                m79 m79Var4 = this.c;
-                if (z) {
-                    m79Var4.M(r1);
-                } else {
-                    m79Var4.M(1);
-                    m79 m79Var5 = this.c;
-                    m79Var5.v0 = true;
-                    m79Var5.u0 = true;
-                }
-                m79 m79Var6 = this.c;
-                Integer num = this.h;
-                m79Var6.m0(num == null ? num.intValue() : 7);
-                this.c.C1 = r1;
-                setImageDrawable(new n79(this, i, i2));
-                if (this.e) {
-                    return;
-                }
-                this.c.I();
-                return;
-            }
-            m79 m79Var7 = this.c;
-            er5 b = er5.b(document);
-            String str3 = i + "_" + i2 + "_g";
-            if (er5Var == null) {
-                er5Var = er5.c(x, document);
-            }
-            m79Var7.Z(b, str3, er5Var, str, null, document.size, null, document, 1);
-        }
-        r1 = 0;
-        m79 m79Var32 = this.c;
-        m79Var32.S0 = true;
-        m79Var32.p0(this);
-        z = this.d;
-        m79 m79Var42 = this.c;
-        if (z) {
-        }
-        m79 m79Var62 = this.c;
-        Integer num2 = this.h;
-        m79Var62.m0(num2 == null ? num2.intValue() : 7);
-        this.c.C1 = r1;
-        setImageDrawable(new n79(this, i, i2));
-        if (this.e) {
+    @Override // evb
+    public final void updateColors() {
+        try {
+            this.h.setColor(lvb.p1(0.85f, lvb.v0(lvb.z6, this.n)));
+            invalidate();
+        } catch (Exception e) {
+            ef4.g(e, true);
         }
     }
 
-    public l79 getAnimatedDrawable() {
-        return this.b;
-    }
-
-    public ImageReceiver getImageReceiver() {
-        return this.c;
-    }
-
-    public final void h(int i, String str) {
-        HashMap hashMap = this.a;
-        if (hashMap == null) {
-            hashMap = new HashMap();
-            this.a = hashMap;
-        }
-        hashMap.put(str, Integer.valueOf(i));
-        l79 l79Var = this.b;
-        if (l79Var != null) {
-            l79Var.M(i, str);
-        }
-    }
-
-    public final void i() {
-        l79 l79Var = this.b;
-        if (l79Var == null && this.c == null) {
-            return;
-        }
-        this.f = false;
-        if (this.e) {
-            if (l79Var != null) {
-                l79Var.stop();
-            }
-            m79 m79Var = this.c;
-            if (m79Var != null) {
-                m79Var.x0();
-            }
-        }
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = true;
-        m79 m79Var = this.c;
-        if (m79Var != null) {
-            m79Var.I();
-            if (this.f) {
-                this.c.w0(false);
-            }
-        }
-        l79 l79Var = this.b;
-        if (l79Var != null) {
-            l79Var.setCallback(this);
-            if (this.f) {
-                this.b.start();
-            }
-        }
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e = false;
-        l79 l79Var = this.b;
-        if (l79Var != null) {
-            l79Var.stop();
-        }
-        m79 m79Var = this.c;
-        if (m79Var != null) {
-            m79Var.K();
-        }
-    }
-
-    public void setAnimation(l79 l79Var) {
-        if (this.b == l79Var) {
-            return;
-        }
-        m79 m79Var = this.c;
-        if (m79Var != null) {
-            m79Var.K();
-            this.c = null;
-        }
-        this.b = l79Var;
-        l79Var.N(this);
-        if (this.d) {
-            this.b.G(1);
-        }
-        HashMap hashMap = this.a;
-        if (hashMap != null) {
-            this.b.a0 = true;
-            for (Map.Entry entry : hashMap.entrySet()) {
-                l79 l79Var2 = this.b;
-                String str = (String) entry.getKey();
-                Integer num = (Integer) entry.getValue();
-                num.getClass();
-                l79Var2.s.put(str, num);
-                l79Var2.C();
-            }
-            this.b.j();
-        }
-        this.b.F(true);
-        setImageDrawable(this.b);
-    }
-
-    public void setAutoRepeat(boolean z) {
-        this.d = z;
-    }
-
-    @Override // android.widget.ImageView
-    public void setImageResource(int i) {
-        super.setImageResource(i);
-        this.b = null;
-    }
-
-    public void setLayerNum(Integer num) {
-        this.h = num;
-        m79 m79Var = this.c;
-        if (m79Var != null) {
-            m79Var.m0(num.intValue());
-        }
-    }
-
-    public void setOnAnimationEndListener(Runnable runnable) {
-        l79 l79Var = this.b;
-        if (l79Var != null) {
-            l79Var.u0 = runnable;
-        }
-    }
-
-    public void setOnlyLastFrame(boolean z) {
-        this.n = z;
-    }
-
-    public void setProgress(float f) {
-        l79 l79Var = this.b;
-        if (l79Var != null) {
-            l79Var.P(true, f);
-        }
-    }
-
-    public void c() {
+    @Override // evb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

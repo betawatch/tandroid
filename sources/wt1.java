@@ -1,28 +1,48 @@
 // default package
 
-import android.graphics.Bitmap;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class wt1 extends bi8 {
-    public final /* synthetic */ Bitmap a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ cw1 c;
+public final class wt1 extends ij8 {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ bw1 c;
 
-    public wt1(cw1 cw1Var, Bitmap bitmap, ArrayList arrayList) {
-        this.c = cw1Var;
-        this.a = bitmap;
-        this.b = arrayList;
+    public wt1(bw1 bw1Var, ArrayList arrayList, boolean[] zArr) {
+        this.c = bw1Var;
+        this.a = arrayList;
+        this.b = zArr;
     }
 
-    @Override // bi8, hi8
-    public final void L(int i, pkc pkcVar, boolean z, int i2, int i3, boolean z2) {
-        this.c.I((ms6) this.b.get(0), pkcVar, z, i2, z2, 0L);
+    @Override // ij8, oj8
+    public final void L(int i, emc emcVar, boolean z, int i2, int i3, boolean z2) {
+        ArrayList arrayList = this.a;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (!this.b[size]) {
+                arrayList.remove(size);
+            }
+        }
+        this.c.Cb(i2, arrayList, z, z2);
     }
 
-    @Override // bi8, hi8
-    public final hr5 k(int i) {
-        return new hr5(this.a, null, 0);
+    @Override // ij8, oj8
+    public final boolean T() {
+        return false;
+    }
+
+    @Override // ij8, oj8
+    public final or5 k(int i) {
+        return null;
+    }
+
+    @Override // ij8, oj8
+    public final boolean w(int i) {
+        return this.b[i];
+    }
+
+    @Override // ij8, oj8
+    public final int D(int i, emc emcVar) {
+        return i;
     }
 }

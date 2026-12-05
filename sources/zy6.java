@@ -1,55 +1,68 @@
 // default package
 
-import android.app.Dialog;
-import android.content.res.Configuration;
+import android.view.animation.Animation;
+import androidx.mediarouter.app.OverlayListView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public class zy6 extends sh3 {
-    public boolean B0 = false;
-    public qp C0;
-    public a07 D0;
+public final class zy6 implements Animation.AnimationListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jz6 b;
 
-    public zy6() {
-        this.r0 = true;
-        Dialog dialog = this.w0;
-        if (dialog != null) {
-            dialog.setCancelable(true);
+    public /* synthetic */ zy6(jz6 jz6Var, byte b) {
+        this.a = b;
+        this.b = jz6Var;
+    }
+
+    @Override // android.view.animation.Animation.AnimationListener
+    public final void onAnimationEnd(Animation animation) {
+        switch (this.a) {
+            case 0:
+                this.b.j(true);
+                break;
         }
     }
 
-    @Override // sh3, as4
-    public final void I() {
-        super.I();
-        qp qpVar = this.C0;
-        if (qpVar == null || this.B0) {
-            return;
-        }
-        ((yy6) qpVar).i(false);
+    @Override // android.view.animation.Animation.AnimationListener
+    public final void onAnimationRepeat(Animation animation) {
+        byte b = this.a;
     }
 
-    @Override // sh3
-    public final Dialog P() {
-        if (this.B0) {
-            tz6 tz6Var = new tz6(n());
-            this.C0 = tz6Var;
-            tz6Var.i(this.D0);
-        } else {
-            this.C0 = new yy6(n());
+    @Override // android.view.animation.Animation.AnimationListener
+    public final void onAnimationStart(Animation animation) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                jz6 jz6Var = this.b;
+                OverlayListView overlayListView = jz6Var.V;
+                ArrayList arrayList = overlayListView.a;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    s08 s08Var = (s08) obj;
+                    if (!s08Var.j) {
+                        s08Var.i = overlayListView.getDrawingTime();
+                        s08Var.j = true;
+                    }
+                }
+                jz6Var.V.postDelayed(jz6Var.F0, jz6Var.y0);
+                break;
         }
-        return this.C0;
     }
 
-    @Override // as4, android.content.ComponentCallbacks
-    public final void onConfigurationChanged(Configuration configuration) {
-        this.V = true;
-        qp qpVar = this.C0;
-        if (qpVar != null) {
-            if (this.B0) {
-                ((tz6) qpVar).j();
-            } else {
-                ((yy6) qpVar).s();
-            }
-        }
+    private final void a(Animation animation) {
+    }
+
+    private final void b(Animation animation) {
+    }
+
+    private final void c(Animation animation) {
+    }
+
+    private final void d(Animation animation) {
     }
 }

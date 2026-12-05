@@ -1,33 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public enum p0c extends q2c {
-    public p0c() {
-        super("ScriptDataEscapedDash", 22);
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class p0c implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y0c b;
+
+    public /* synthetic */ p0c(y0c y0cVar, byte b) {
+        this.a = b;
+        this.b = y0cVar;
     }
 
-    @Override // q2c
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        if (kl1Var.j()) {
-            a0cVar.l(this);
-            a0cVar.c = q2c.a;
-            return;
-        }
-        char d = kl1Var.d();
-        o0c o0cVar = q2c.L;
-        if (d == 0) {
-            a0cVar.m(this);
-            a0cVar.f((char) 65533);
-            a0cVar.c = o0cVar;
-        } else if (d == '-') {
-            a0cVar.f(d);
-            a0cVar.c = q2c.N;
-        } else if (d == '<') {
-            a0cVar.c = q2c.O;
-        } else {
-            a0cVar.f(d);
-            a0cVar.c = o0cVar;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        y0c y0cVar = this.b;
+        switch (b) {
+            case 0:
+                y0cVar.b(false);
+                break;
+            case 1:
+                y0cVar.c();
+                break;
+            default:
+                y0cVar.b(false);
+                break;
         }
     }
 }

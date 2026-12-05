@@ -1,92 +1,254 @@
 // default package
 
-import java.util.List;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class bsa implements fa4 {
-    public final int a;
-    public final int b;
-    public final String c;
-    public int d;
-    public byte e;
-    public ha4 f;
-    public v7c g;
+public final class bsa extends cg0 {
+    public int i;
+    public boolean j;
+    public boolean k;
+    public long l;
+    public int m;
+    public byte[] n;
+    public int o;
+    public int p;
+    public byte[] q;
 
-    public bsa(int i, int i2, String str) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-    }
-
-    @Override // fa4
-    public final int b(ga4 ga4Var, u21 u21Var) {
-        byte b = this.e;
-        if (b != 1) {
-            if (b == 2) {
-                return -1;
+    @Override // n30
+    public final void d(ByteBuffer byteBuffer) {
+        int limit;
+        int position;
+        while (byteBuffer.hasRemaining() && !this.g.hasRemaining()) {
+            boolean z = this.k;
+            if (!z) {
+                int limit2 = byteBuffer.limit();
+                byteBuffer.limit(Math.min(limit2, byteBuffer.position() + this.n.length));
+                int limit3 = byteBuffer.limit() - 1;
+                while (true) {
+                    if (limit3 < byteBuffer.position()) {
+                        position = byteBuffer.position();
+                        break;
+                    }
+                    if (Math.abs((byteBuffer.get(limit3 - 1) & 255) | (byteBuffer.get(limit3) << 8)) > 1024) {
+                        int i = this.i;
+                        position = ((limit3 / i) * i) + i;
+                        break;
+                    }
+                    limit3 -= 2;
+                }
+                if (position == byteBuffer.position()) {
+                    this.k = true;
+                } else {
+                    byteBuffer.limit(Math.min(position, byteBuffer.capacity()));
+                    l(byteBuffer.remaining()).put(byteBuffer).flip();
+                }
+                byteBuffer.limit(limit2);
+            } else {
+                if (!z) {
+                    xob.b();
+                    return;
+                }
+                q4f.p(this.o < this.n.length);
+                int limit4 = byteBuffer.limit();
+                int position2 = byteBuffer.position() + 1;
+                while (true) {
+                    if (position2 >= byteBuffer.limit()) {
+                        limit = byteBuffer.limit();
+                        break;
+                    }
+                    if (Math.abs((byteBuffer.get(position2 - 1) & 255) | (byteBuffer.get(position2) << 8)) > 1024) {
+                        int i2 = this.i;
+                        limit = (position2 / i2) * i2;
+                        break;
+                    }
+                    position2 += 2;
+                }
+                int position3 = limit - byteBuffer.position();
+                int i3 = this.o;
+                int i4 = this.p;
+                int i5 = i3 + i4;
+                byte[] bArr = this.n;
+                if (i5 < bArr.length) {
+                    i3 = bArr.length;
+                } else {
+                    i5 = i4 - (bArr.length - i3);
+                }
+                int i6 = i3 - i5;
+                boolean z2 = limit < limit4;
+                int min = Math.min(position3, i6);
+                byteBuffer.limit(byteBuffer.position() + min);
+                byteBuffer.get(this.n, i5, min);
+                int i7 = this.p + min;
+                this.p = i7;
+                q4f.p(i7 <= this.n.length);
+                boolean z3 = z2 && position3 < i6;
+                n(z3);
+                if (z3) {
+                    this.k = false;
+                    this.m = 0;
+                }
+                byteBuffer.limit(limit4);
             }
-            knb.c();
-            return 0;
-        }
-        v7c v7cVar = this.g;
-        v7cVar.getClass();
-        int f = v7cVar.f(ga4Var, 1024, true);
-        if (f != -1) {
-            this.d += f;
-            return 0;
-        }
-        this.e = (byte) 2;
-        this.g.a(0L, 1, this.d, 0, null);
-        this.d = 0;
-        return 0;
-    }
-
-    @Override // fa4
-    public final boolean c(ga4 ga4Var) {
-        int i = this.b;
-        int i2 = this.a;
-        v2f.p((i2 == -1 || i == -1) ? false : true);
-        d38 d38Var = new d38(i);
-        ((cd3) ga4Var).d(d38Var.a, 0, i, false);
-        return d38Var.H() == i2;
-    }
-
-    @Override // fa4
-    public final void d(long j, long j2) {
-        if (j == 0 || this.e == 1) {
-            this.e = (byte) 1;
-            this.d = 0;
         }
     }
 
-    @Override // fa4
-    public final List e() {
-        is5 is5Var = ks5.b;
-        return te9.e;
+    @Override // cg0
+    public final void i() {
+        if (isActive()) {
+            int i = this.b.b << 1;
+            this.i = i;
+            int i2 = ((((((int) ((100000 * r0.a) / 1000000)) * i) / 2) / i) * i) << 1;
+            if (this.n.length != i2) {
+                this.n = new byte[i2];
+                this.q = new byte[i2];
+            }
+        }
+        this.k = false;
+        this.l = 0L;
+        this.m = 0;
+        this.o = 0;
+        this.p = 0;
     }
 
-    @Override // fa4
-    public final void f(ha4 ha4Var) {
-        this.f = ha4Var;
-        v7c e0 = ha4Var.e0(1024, 4);
-        this.g = e0;
-        dr4 dr4Var = new dr4();
-        String str = this.c;
-        dr4Var.r = jk7.n(str);
-        dr4Var.s = jk7.n(str);
-        zzb.v(dr4Var, e0);
-        this.f.B();
-        this.f.m0(new dsa());
-        this.e = (byte) 1;
+    @Override // cg0, n30
+    public final boolean isActive() {
+        return super.isActive() && this.j;
     }
 
-    @Override // fa4
-    public final fa4 a() {
-        return this;
+    @Override // cg0
+    public final void j() {
+        if (this.p > 0) {
+            n(true);
+            this.m = 0;
+        }
     }
 
-    @Override // fa4
-    public final void release() {
+    @Override // cg0
+    public final void k() {
+        this.j = false;
+        byte[] bArr = wjc.b;
+        this.n = bArr;
+        this.q = bArr;
+    }
+
+    public final int m(int i) {
+        int length = ((((int) ((2000000 * this.b.a) / 1000000)) - this.m) * this.i) - (this.n.length / 2);
+        q4f.p(length >= 0);
+        int min = (int) Math.min((i * 0.2f) + 0.5f, length);
+        int i2 = this.i;
+        return (min / i2) * i2;
+    }
+
+    public final void n(boolean z) {
+        int length;
+        int m;
+        int i = this.p;
+        byte[] bArr = this.n;
+        if (i == bArr.length || z) {
+            if (this.m == 0) {
+                if (z) {
+                    o(i, 3);
+                    length = i;
+                } else {
+                    q4f.p(i >= bArr.length / 2);
+                    length = this.n.length / 2;
+                    o(length, 0);
+                }
+                m = length;
+            } else if (z) {
+                int length2 = i - (bArr.length / 2);
+                int length3 = (bArr.length / 2) + length2;
+                int m2 = m(length2) + (this.n.length / 2);
+                o(m2, 2);
+                m = m2;
+                length = length3;
+            } else {
+                length = i - (bArr.length / 2);
+                m = m(length);
+                o(m, 1);
+            }
+            if (!(length % this.i == 0)) {
+                xob.c(t7f.a("bytesConsumed is not aligned to frame size: %s", Integer.valueOf(length)));
+                return;
+            }
+            q4f.p(i >= m);
+            this.p -= length;
+            int i2 = this.o + length;
+            this.o = i2;
+            this.o = i2 % this.n.length;
+            this.m = (m / this.i) + this.m;
+            this.l += (length - m) / r2;
+        }
+    }
+
+    public final void o(int i, int i2) {
+        if (i == 0) {
+            return;
+        }
+        q4f.f(this.p >= i);
+        int i3 = this.o;
+        if (i2 == 2) {
+            int i4 = this.p;
+            int i5 = i3 + i4;
+            byte[] bArr = this.n;
+            if (i5 <= bArr.length) {
+                System.arraycopy(bArr, i5 - i, this.q, 0, i);
+            } else {
+                int length = i4 - (bArr.length - i3);
+                byte[] bArr2 = this.q;
+                if (length >= i) {
+                    System.arraycopy(bArr, length - i, bArr2, 0, i);
+                } else {
+                    int i6 = i - length;
+                    System.arraycopy(bArr, bArr.length - i6, bArr2, 0, i6);
+                    System.arraycopy(this.n, 0, this.q, i6, length);
+                }
+            }
+        } else {
+            int i7 = i3 + i;
+            byte[] bArr3 = this.n;
+            int length2 = bArr3.length;
+            byte[] bArr4 = this.q;
+            if (i7 <= length2) {
+                System.arraycopy(bArr3, i3, bArr4, 0, i);
+            } else {
+                int length3 = bArr3.length - i3;
+                System.arraycopy(bArr3, i3, bArr4, 0, length3);
+                System.arraycopy(this.n, 0, this.q, length3, i - length3);
+            }
+        }
+        q4f.c(i, "sizeToOutput is not aligned to frame size: %s", i % this.i == 0);
+        q4f.p(this.o < this.n.length);
+        byte[] bArr5 = this.q;
+        q4f.c(i, "byteOutput size is not aligned to frame size %s", i % this.i == 0);
+        if (i2 != 3) {
+            int i8 = (i / this.i) - 1;
+            for (int i9 = 0; i9 < i; i9 += 2) {
+                int i10 = i9 + 1;
+                int i11 = (bArr5[i9] & 255) | (bArr5[i10] << 8);
+                int i12 = 10;
+                if (i2 == 0) {
+                    int i13 = i9 / this.i;
+                    if (i8 != 0) {
+                        i12 = ((((i13 * 1000) / i8) * (-90)) / 1000) + 100;
+                    }
+                } else if (i2 == 2) {
+                    i12 = i8 == 0 ? 100 : ((((i9 / this.i) * 90000) / i8) / 1000) + 10;
+                }
+                int i14 = (i11 * i12) / 100;
+                if (i14 >= 32767) {
+                    bArr5[i9] = -1;
+                    bArr5[i10] = Byte.MAX_VALUE;
+                } else if (i14 <= -32768) {
+                    bArr5[i9] = 0;
+                    bArr5[i10] = Byte.MIN_VALUE;
+                } else {
+                    bArr5[i9] = (byte) (i14 & rt7.d4);
+                    bArr5[i10] = (byte) (i14 >> 8);
+                }
+            }
+        }
+        l(i).put(bArr5, 0, i).flip();
     }
 }

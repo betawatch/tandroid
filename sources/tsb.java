@@ -1,57 +1,224 @@
 // default package
 
-import android.content.ClipData;
+import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.text.Editable;
-import android.text.Selection;
-import android.text.Spanned;
-import android.util.Log;
+import android.content.res.ColorStateList;
+import android.graphics.Canvas;
+import android.text.SpannableString;
+import android.text.TextUtils;
+import android.text.method.LinkMovementMethod;
+import android.text.style.AbsoluteSizeSpan;
+import android.util.Property;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
 import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class tsb {
-    public static zx2 a(View view, zx2 zx2Var) {
-        CharSequence coerceToStyledText;
-        if (Log.isLoggable("ReceiveContent", 3)) {
-            Log.d("ReceiveContent", "onReceive: " + zx2Var);
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public class tsb extends FrameLayout implements evb {
+    public final uf1 a;
+    public final va6 b;
+    public int c;
+    public Integer d;
+    public int e;
+    public int f;
+    public int h;
+    public boolean n;
+    public CharSequence r;
+    public final hvb s;
+    public int w;
+
+    public tsb(int i, hvb hvbVar, Context context) {
+        super(context);
+        this.c = lvb.J6;
+        this.e = 10;
+        this.f = 17;
+        this.s = hvbVar;
+        va6 va6Var = new va6(this);
+        this.b = va6Var;
+        uf1 uf1Var = new uf1(this, context, va6Var, hvbVar);
+        this.a = uf1Var;
+        uf1Var.setTextSize(1, 14.0f);
+        uf1Var.setGravity(ag6.a0 ? 5 : 3);
+        uf1Var.setPadding(0, pl.M(10.0f), 0, pl.M(17.0f));
+        uf1Var.setMovementMethod(LinkMovementMethod.getInstance());
+        int i2 = lvb.B6;
+        jwb.X(uf1Var, i2, hvbVar);
+        int v0 = lvb.v0(i2, hvbVar);
+        this.w = v0;
+        uf1Var.setEmojiColor(v0);
+        jwb.G(uf1Var, this.c, hvbVar);
+        uf1Var.setImportantForAccessibility(2);
+        float f = i;
+        addView(uf1Var, j0f.d(-1, -2.0f, (ag6.a0 ? 5 : 3) | 48, f, 0.0f, f, 0.0f));
+        this.n = ag6.a0;
+        setWillNotDraw(false);
+    }
+
+    public final void c(ArrayList arrayList, boolean z) {
+        uf1 uf1Var = this.a;
+        if (arrayList != null) {
+            arrayList.add(ObjectAnimator.ofFloat(uf1Var, (Property<uf1, Float>) View.ALPHA, z ? 1.0f : 0.5f));
+        } else {
+            uf1Var.setAlpha(z ? 1.0f : 0.5f);
         }
-        yx2 yx2Var = zx2Var.a;
-        if (yx2Var.f() == 2) {
-            return zx2Var;
-        }
-        ClipData b = yx2Var.b();
-        int a = yx2Var.a();
-        TextView textView = (TextView) view;
-        Editable editable = (Editable) textView.getText();
-        Context context = textView.getContext();
-        boolean z = false;
-        for (int i = 0; i < b.getItemCount(); i++) {
-            ClipData.Item itemAt = b.getItemAt(i);
-            if ((a & 1) != 0) {
-                coerceToStyledText = itemAt.coerceToText(context);
-                if (coerceToStyledText instanceof Spanned) {
-                    coerceToStyledText = coerceToStyledText.toString();
-                }
-            } else {
-                coerceToStyledText = itemAt.coerceToStyledText(context);
+    }
+
+    public int getFixedSize() {
+        return this.h;
+    }
+
+    public CharSequence getText() {
+        return this.a.getText();
+    }
+
+    public ya6 getTextView() {
+        return this.a;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        va6 va6Var = this.b;
+        if (va6Var != null) {
+            canvas.save();
+            uf1 uf1Var = this.a;
+            canvas.translate(uf1Var.getLeft(), uf1Var.getTop());
+            if (va6Var.g(canvas)) {
+                invalidate();
             }
-            if (coerceToStyledText != null) {
-                if (z) {
-                    editable.insert(Selection.getSelectionEnd(editable), "\n");
-                    editable.insert(Selection.getSelectionEnd(editable), coerceToStyledText);
-                } else {
-                    int selectionStart = Selection.getSelectionStart(editable);
-                    int selectionEnd = Selection.getSelectionEnd(editable);
-                    int max = Math.max(0, Math.min(selectionStart, selectionEnd));
-                    int max2 = Math.max(0, Math.max(selectionStart, selectionEnd));
-                    Selection.setSelection(editable, max2);
-                    editable.replace(max, max2, coerceToStyledText);
-                    z = true;
+            canvas.restore();
+        }
+        super.onDraw(canvas);
+    }
+
+    @Override // android.view.View
+    public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName(TextView.class.getName());
+        accessibilityNodeInfo.setText(this.r);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3 = this.h;
+        if (i3 == -1) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), TLObject.FLAG_30);
+        } else if (i3 != 0) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(this.h), TLObject.FLAG_30));
+        } else {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), 0);
+        }
+    }
+
+    public void setBottomPadding(int i) {
+        this.f = i;
+    }
+
+    public void setFixedSize(int i) {
+        this.h = i;
+    }
+
+    public void setLinkTextColorKey(int i) {
+        this.c = i;
+    }
+
+    public void setLinkTextRippleColor(Integer num) {
+        this.d = num;
+    }
+
+    public void setText(CharSequence charSequence) {
+        if (TextUtils.equals(charSequence, this.r)) {
+            return;
+        }
+        this.r = charSequence;
+        uf1 uf1Var = this.a;
+        if (charSequence == null) {
+            uf1Var.setPadding(0, pl.M(2.0f), 0, 0);
+        } else {
+            uf1Var.setPadding(0, pl.M(this.e), 0, pl.M(this.f));
+        }
+        SpannableString spannableString = null;
+        if (charSequence != null) {
+            int length = charSequence.length();
+            for (int i = 0; i < length - 1; i++) {
+                if (charSequence.charAt(i) == '\n') {
+                    int i2 = i + 1;
+                    if (charSequence.charAt(i2) == '\n') {
+                        if (spannableString == null) {
+                            spannableString = new SpannableString(charSequence);
+                        }
+                        spannableString.setSpan(new AbsoluteSizeSpan(10, true), i2, i + 2, 33);
+                    }
                 }
             }
         }
-        return null;
+        if (spannableString != null) {
+            charSequence = spannableString;
+        }
+        uf1Var.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        uf1 uf1Var = this.a;
+        ColorStateList linkTextColors = uf1Var.getLinkTextColors();
+        iwb iwbVar = jwb.a;
+        uf1Var.setTag(R.id.theme_bind, null);
+        jwb.G(uf1Var, this.c, this.s);
+        if (linkTextColors != null) {
+            uf1Var.setLinkTextColor(linkTextColors);
+        }
+        uf1Var.setTextColor(i);
+    }
+
+    public void setTextColorByKey(int i) {
+        hvb hvbVar = this.s;
+        uf1 uf1Var = this.a;
+        jwb.X(uf1Var, i, hvbVar);
+        uf1Var.setTag(Integer.valueOf(i));
+    }
+
+    public void setTextGravity(int i) {
+        this.a.setGravity(i);
+    }
+
+    public void setTopPadding(int i) {
+        this.e = i;
+    }
+
+    public void updateColors() {
+        try {
+            int v0 = lvb.v0(lvb.B6, this.s);
+            uf1 uf1Var = this.a;
+            if (uf1Var == null || v0 == this.w) {
+                return;
+            }
+            this.w = v0;
+            uf1Var.setEmojiColor(v0);
+        } catch (Exception e) {
+            ef4.g(e, true);
+        }
+    }
+
+    public void a() {
+    }
+
+    @Override // evb
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public void b() {
+    }
+
+    public tsb(Context context, hvb hvbVar) {
+        this(24, hvbVar, context);
+    }
+
+    public tsb(Context context) {
+        this(24, null, context);
     }
 }

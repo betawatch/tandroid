@@ -1,154 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class v97 extends View implements ptb {
-    public final un a;
-    public final stb b;
-    public final r97 c;
-    public boolean d;
-    public boolean e;
-    public final String f;
-    public final String h;
-    public final int n;
+public final /* synthetic */ class v97 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w97 b;
 
-    public v97(Context context, int i, String str, int i2, String str2, stb stbVar) {
-        super(context);
-        this.d = true;
-        this.f = str;
-        this.h = str2;
-        this.b = stbVar;
-        int i3 = wtb.i6;
-        fg0 f0 = wtb.f0(wtb.v0(i3, stbVar), 2, -1);
-        qub M = uub.M(i3);
-        setBackground(f0);
-        uub.j(this, f0, null, M, stbVar);
-        un unVar = new un(true, true, true);
-        this.a = unVar;
-        unVar.n(0.35f, 300L, k63.h);
-        unVar.w(pl.M(16.0f));
-        unVar.u(wtb.v0(wtb.E8, stbVar));
-        unVar.setCallback(this);
-        unVar.q(!qf6.a0);
-        if (qf6.a0) {
-            unVar.b = 5;
-        }
-        float M2 = pl.M(77.0f);
-        TextPaint textPaint = unVar.a;
-        int max = (int) (Math.max(textPaint.measureText(str), textPaint.measureText(str2)) + M2);
-        this.n = max;
-        unVar.N = max;
-        r97 r97Var = new r97((byte) 0);
-        l79 l79Var = new l79(i, pl.M(24.0f), pl.M(24.0f));
-        r97Var.c = l79Var;
-        l79Var.N(this);
-        l79Var.F(true);
-        l79Var.h = true;
-        l79Var.G(0);
-        l79 l79Var2 = new l79(i2, pl.M(24.0f), pl.M(24.0f));
-        r97Var.d = l79Var2;
-        l79Var2.N(this);
-        l79Var2.F(true);
-        l79Var2.h = true;
-        l79Var2.G(0);
-        r97Var.e = l79Var;
-        this.c = r97Var;
-        uub.x(this, r97Var, wtb.F8, stbVar, PorterDuff.Mode.SRC_IN);
+    public /* synthetic */ v97(w97 w97Var, byte b) {
+        this.a = b;
+        this.b = w97Var;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.d || z != this.e) {
-            this.e = z;
-            String str = z ? this.f : this.h;
-            boolean z3 = z2 && !qf6.a0;
-            un unVar = this.a;
-            unVar.t(str, z3, true);
-            r97 r97Var = this.c;
-            l79 l79Var = (l79) r97Var.d;
-            l79 l79Var2 = (l79) r97Var.c;
-            r97Var.b = z;
-            if (z2) {
-                r97Var.e = z ? l79Var2 : l79Var;
-                l79Var2.I(0);
-                l79Var.I(0);
-                ((l79) r97Var.e).start();
-            } else {
-                if (z) {
-                    l79Var = l79Var2;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        w97 w97Var = this.b;
+        switch (b) {
+            case 0:
+                if (w97Var.W != -1) {
+                    rt7.f(w97Var.Y.d0.x).j(w97Var.W);
+                    w97Var.W = -1;
+                    break;
                 }
-                r97Var.e = l79Var;
-                l79Var.I(l79Var.e[0] - 1);
-            }
-            this.d = false;
-            setContentDescription(unVar.i);
+                break;
+            case 1:
+                w97Var.Y.i();
+                break;
+            default:
+                if (w97Var.W != -1) {
+                    rt7.f(w97Var.Y.d0.x).j(w97Var.W);
+                    w97Var.W = -1;
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // ptb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(wtb.E8));
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z = qf6.a0;
-        un unVar = this.a;
-        r97 r97Var = this.c;
-        if (z) {
-            r97Var.setBounds(getMeasuredWidth() - pl.M(41.0f), op8.D(24.0f, getMeasuredHeight(), 2), getMeasuredWidth() - pl.M(17.0f), (pl.M(24.0f) + getMeasuredHeight()) / 2);
-            unVar.setBounds(0, 0, getMeasuredWidth() - pl.M(59.0f), getMeasuredHeight());
-        } else {
-            r97Var.setBounds(pl.M(17.0f), op8.D(24.0f, getMeasuredHeight(), 2), pl.M(41.0f), (pl.M(24.0f) + getMeasuredHeight()) / 2);
-            unVar.setBounds(pl.M(59.0f), 0, getMeasuredWidth(), getMeasuredHeight());
-        }
-        unVar.draw(canvas);
-        r97Var.draw(canvas);
-    }
-
-    public boolean getState() {
-        return this.e;
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int mode = View.MeasureSpec.getMode(i);
-        int i3 = this.n;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(mode == 1073741824 ? Math.max(View.MeasureSpec.getSize(i), i3) : Math.min(View.MeasureSpec.getSize(i), i3), mode), View.MeasureSpec.makeMeasureSpec(pl.M(48.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (getVisibility() != 0 || getAlpha() < 0.5f) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // ptb
-    public final void updateColors() {
-        try {
-            un unVar = this.a;
-            if (unVar != null) {
-                unVar.u(wtb.v0(wtb.E8, this.b));
-                invalidate();
-            }
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.a || super.verifyDrawable(drawable);
     }
 }

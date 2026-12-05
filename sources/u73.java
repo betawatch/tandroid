@@ -1,19 +1,16 @@
 // default package
 
-import java.io.Closeable;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class u73 implements Closeable {
-    public e29 a;
-    public oz3 b;
-    public e29 c;
-    public yc9 d;
-    public e29 e;
-    public e29 f;
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        ((nx9) this.e.get()).close();
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class u73 extends qd {
+    @Override // qd
+    public final int e(int i) {
+        if (i == lvb.h5) {
+            return -14277082;
+        }
+        if (i == lvb.j5 || i == lvb.H5 || i == lvb.A5) {
+            return -1;
+        }
+        return lvb.v0(i, this.S0);
     }
 }

@@ -1,93 +1,65 @@
 // default package
 
-import java.lang.reflect.Method;
-import java.util.HashMap;
-import java.util.Map;
+import java.io.FilterInputStream;
+import java.io.IOException;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class dk2 {
-    public static final dk2 c = new dk2();
-    public final HashMap a = new HashMap();
-    public final HashMap b = new HashMap();
+public final class dk2 extends FilterInputStream {
+    public int a;
+    public int b;
 
-    public static void b(HashMap hashMap, ck2 ck2Var, w66 w66Var, Class cls) {
-        w66 w66Var2 = (w66) hashMap.get(ck2Var);
-        if (w66Var2 == null) {
-            hashMap.put(ck2Var, w66Var);
-            return;
-        }
-        if (w66Var == w66Var2) {
-            return;
-        }
-        throw new IllegalArgumentException("Method " + ck2Var.b.getName() + " in " + cls.getName() + " already declared with different @OnLifecycleEvent value: previous value " + w66Var2 + ", new value " + w66Var);
+    public dk2(InputStream inputStream) {
+        super(inputStream);
+        this.a = -1;
+        this.b = -1;
     }
 
-    public final bk2 a(Class cls, Method[] methodArr) {
-        int i;
-        Class superclass = cls.getSuperclass();
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = this.a;
-        if (superclass != null) {
-            bk2 bk2Var = (bk2) hashMap2.get(superclass);
-            if (bk2Var == null) {
-                bk2Var = a(superclass, null);
-            }
-            hashMap.putAll(bk2Var.b);
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final boolean markSupported() {
+        return false;
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        bArr.getClass();
+        if (i < 0 || i2 < 0 || i2 > bArr.length - i) {
+            throw new IndexOutOfBoundsException();
         }
-        for (Class<?> cls2 : cls.getInterfaces()) {
-            bk2 bk2Var2 = (bk2) hashMap2.get(cls2);
-            if (bk2Var2 == null) {
-                bk2Var2 = a(cls2, null);
-            }
-            for (Map.Entry entry : bk2Var2.b.entrySet()) {
-                b(hashMap, (ck2) entry.getKey(), (w66) entry.getValue(), cls);
-            }
+        if (i2 == 0) {
+            return 0;
         }
-        if (methodArr == null) {
+        int read = read();
+        if (read == -1) {
+            return -1;
+        }
+        bArr[i] = (byte) read;
+        int i3 = 1;
+        while (i3 < i2) {
             try {
-                methodArr = cls.getDeclaredMethods();
-            } catch (NoClassDefFoundError e) {
-                throw new IllegalArgumentException("The observer class has some methods that use newer APIs which are not available in the current OS version. Lifecycles cannot access even other methods so you should make sure that your observer classes only access framework classes that are available in your min API level OR use lifecycle:compiler annotation processor.", e);
+                int read2 = read();
+                if (read2 == -1) {
+                    break;
+                }
+                bArr[i + i3] = (byte) read2;
+                i3++;
+            } catch (IOException unused) {
             }
         }
-        boolean z = false;
-        for (Method method : methodArr) {
-            cx7 cx7Var = (cx7) method.getAnnotation(cx7.class);
-            if (cx7Var != null) {
-                Class<?>[] parameterTypes = method.getParameterTypes();
-                if (parameterTypes.length <= 0) {
-                    i = 0;
-                } else {
-                    if (!g76.class.isAssignableFrom(parameterTypes[0])) {
-                        pf6.i("invalid parameter type. Must be one and instanceof LifecycleOwner");
-                        return null;
-                    }
-                    i = 1;
-                }
-                w66 value = cx7Var.value();
-                if (parameterTypes.length > 1) {
-                    if (!w66.class.isAssignableFrom(parameterTypes[1])) {
-                        pf6.i("invalid parameter type. second arg must be an event");
-                        return null;
-                    }
-                    if (value != w66.ON_ANY) {
-                        pf6.i("Second arg is supported only for ON_ANY value");
-                        return null;
-                    }
-                    i = 2;
-                }
-                if (parameterTypes.length > 2) {
-                    pf6.i("cannot have more than 2 params");
-                    return null;
-                }
-                b(hashMap, new ck2(i, method), value, cls);
-                z = true;
-            }
+        return i3;
+    }
+
+    @Override // java.io.FilterInputStream, java.io.InputStream
+    public final int read() {
+        int read = super.read();
+        if (read == 3 && this.a == 0 && this.b == 0) {
+            this.a = -1;
+            this.b = -1;
+            read = super.read();
         }
-        bk2 bk2Var3 = new bk2(hashMap);
-        hashMap2.put(cls, bk2Var3);
-        this.b.put(cls, Boolean.valueOf(z));
-        return bk2Var3;
+        this.a = this.b;
+        this.b = read;
+        return read;
     }
 }

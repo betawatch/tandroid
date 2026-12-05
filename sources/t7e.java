@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
-public final class t7e implements xv7 {
-    public static final t7e a = new t7e();
+public interface t7e {
+    Object a();
 
-    static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
-    }
+    void b(Object obj);
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, tnd tndVar);
+
+    void d(uvd uvdVar, uvd uvdVar2);
+
+    int e(uvd uvdVar);
+
+    boolean f(uvd uvdVar, uvd uvdVar2);
+
+    boolean g(Object obj);
 }

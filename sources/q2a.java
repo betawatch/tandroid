@@ -1,24 +1,30 @@
 // default package
 
-import android.app.Activity;
+import android.view.View;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class q2a extends zi5 {
-    public final /* synthetic */ zk3 f0;
+public final class q2a implements View.OnClickListener {
+    public final /* synthetic */ my0 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q2a(zk3 zk3Var, mc9 mc9Var, Activity activity, int i) {
-        super(mc9Var, activity, i);
-        this.f0 = zk3Var;
+    public q2a(my0 my0Var) {
+        this.a = my0Var;
     }
 
-    @Override // lfc
-    public final void O(boolean z) {
-        super.O(z);
-        m2a m2aVar = this.f0.v0;
-        m2aVar.e(false, z);
-        m2aVar.d.setText(qf6.M0(2131747885, null));
-        m2aVar.e.setVisibility(8);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        r2a r2aVar = (r2a) this.a.d;
+        for (int i = 0; i < r2aVar.e.size(); i++) {
+            e97 e97Var = (e97) r2aVar.e.get(i);
+            boolean z = r2aVar.I;
+            int i2 = nic.t0;
+            if (z) {
+                ze4.H(k5.a(i2).a).g(e97Var.F0());
+            } else {
+                ze4.H(k5.a(i2).a).Z(e97Var.F0(), e97Var, 0, 0);
+                os3.q(r2aVar.d).y();
+            }
+        }
+        r2aVar.d(true);
     }
 }

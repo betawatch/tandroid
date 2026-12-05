@@ -1,165 +1,52 @@
 // default package
 
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
+import android.util.SparseIntArray;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public class mg4 extends w86 {
-    public final SparseArray I;
-    public int J;
-    public int K;
-    public int L;
-    public int M;
-    public final mc9 N;
-    public boolean O;
-    public boolean P;
-    public final boolean Q;
-    public boolean R;
-    public int S;
-    public final boolean T;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class mg4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qg4 b;
 
-    public mg4(int i, int i2, mc9 mc9Var) {
-        super(1, false);
-        this.I = new SparseArray();
-        this.J = -1;
-        this.P = true;
-        this.Q = true;
-        this.T = true;
-        this.N = mc9Var;
-        this.M = i;
+    public /* synthetic */ mg4(qg4 qg4Var, byte b) {
+        this.a = b;
+        this.b = qg4Var;
     }
 
-    @Override // ad9
-    public final void O(View view) {
-        if (this.T) {
-            mc9 mc9Var = this.N;
-            View G = mc9Var.G(view);
-            if ((G == null ? null : mc9Var.U(G)).b() == A() - 1) {
-                ((ViewGroup.MarginLayoutParams) ((bd9) view.getLayoutParams())).height = Math.max(this.J, 0);
-            }
-        }
-        super.O(view);
-    }
-
-    @Override // ad9
-    public final void P() {
-        this.I.clear();
-        o1();
-    }
-
-    @Override // ad9
-    public final void U(RecyclerView recyclerView, int i, int i2) {
-        o1();
-    }
-
-    @Override // ad9
-    public final void V(RecyclerView recyclerView) {
-        this.I.clear();
-        o1();
-    }
-
-    @Override // ad9
-    public final void W(RecyclerView recyclerView, int i, int i2) {
-        o1();
-    }
-
-    @Override // ad9
-    public final void X(RecyclerView recyclerView, int i, int i2) {
-        o1();
-    }
-
-    @Override // ad9
-    public final void Y() {
-        o1();
-    }
-
-    @Override // ad9
-    public final void Z(RecyclerView recyclerView, int i, int i2, Object obj) {
-        o1();
-        o1();
-    }
-
-    @Override // ad9
-    public final void c0(ej2 ej2Var, md9 md9Var, int i, int i2) {
-        int i3 = this.K;
-        this.L = View.MeasureSpec.getSize(i);
-        int size = View.MeasureSpec.getSize(i2);
-        this.K = size;
-        if (i3 != size) {
-            o1();
-        }
-        super.c0(ej2Var, md9Var, i, i2);
-    }
-
-    @Override // w86, ad9
-    public final boolean e() {
-        return this.Q;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void o1() {
-        mc9 mc9Var;
-        sc9 adapter;
-        if (this.K <= 0 || (adapter = (mc9Var = this.N).getAdapter()) == null) {
-            return;
-        }
-        int b = adapter.b() - 1;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
         int i = 0;
-        int i2 = 0;
-        for (int i3 = this.O; i3 < b; i3++) {
-            int d = adapter.d(i3);
-            SparseArray sparseArray = this.I;
-            pd9 pd9Var = (pd9) sparseArray.get(d, null);
-            if (pd9Var == null) {
-                pd9Var = adapter.a(mc9Var, d);
-                View view = pd9Var.a;
-                sparseArray.put(d, pd9Var);
-                if (view.getLayoutParams() == null) {
-                    view.setLayoutParams(n());
+        qg4 qg4Var = this.b;
+        switch (b) {
+            case 0:
+                qg4Var.L = a.b.getSharedPreferences("uploadinfo", 0);
+                qg4Var.i = a.p();
+                if (e21.a) {
+                    ef4.b("start upload on slow network = " + qg4Var.i);
                 }
-            }
-            View view2 = pd9Var.a;
-            if (this.P) {
-                adapter.t(pd9Var, i3);
-            }
-            bd9 bd9Var = (bd9) view2.getLayoutParams();
-            view2.measure(ad9.s(d(), this.L, this.k, D() + C() + ((ViewGroup.MarginLayoutParams) bd9Var).leftMargin + ((ViewGroup.MarginLayoutParams) bd9Var).rightMargin, ((ViewGroup.MarginLayoutParams) bd9Var).width), ad9.s(this.Q, this.K, this.l, B() + E() + ((ViewGroup.MarginLayoutParams) bd9Var).topMargin + ((ViewGroup.MarginLayoutParams) bd9Var).bottomMargin, ((ViewGroup.MarginLayoutParams) bd9Var).height));
-            i += view2.getMeasuredHeight();
-            if (i3 == 0) {
-                i2 = view2.getMeasuredHeight();
-            }
-            boolean z = this.R;
-            int i4 = this.K;
-            if (!z) {
-                if (i >= i4) {
-                    break;
+                int i2 = qg4Var.i ? 1 : 8;
+                while (i < i2) {
+                    qg4Var.d();
+                    i++;
                 }
-            } else {
-                if (i >= i4 + i2) {
-                    break;
+                qg4Var.e();
+                break;
+            case 1:
+                SparseIntArray sparseIntArray = qg4Var.p;
+                while (i < sparseIntArray.size()) {
+                    ConnectionsManager.getInstance(qg4Var.a).cancelRequest(sparseIntArray.valueAt(i), true);
+                    i++;
                 }
-            }
+                break;
+            case 2:
+                qg4Var.q.clear();
+                break;
+            default:
+                qg4Var.e();
+                break;
         }
-        boolean z2 = this.R;
-        int i5 = this.S;
-        int i6 = this.K - i;
-        if (z2) {
-            this.J = Math.max(i5, ((i6 - this.M) - mc9Var.getPaddingBottom()) + i2);
-        } else {
-            this.J = Math.max(i5, (i6 - this.M) - mc9Var.getPaddingBottom());
-        }
-    }
-
-    public mg4(int i, mc9 mc9Var) {
-        this.I = new SparseArray();
-        this.J = -1;
-        this.P = true;
-        this.Q = true;
-        this.T = true;
-        this.N = mc9Var;
-        this.M = i;
     }
 }

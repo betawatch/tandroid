@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.voip.NativeInstance;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class f11 implements l01 {
     public final HandlerThread a;
@@ -33,14 +33,21 @@ public final class f11 implements l01 {
     }
 
     @Override // l01
-    public final void b(s01 s01Var) {
+    public final void a(String str) {
+        if (e21.a) {
+            ef4.b("[BroadcastListener] ".concat(str));
+        }
+    }
+
+    @Override // l01
+    public final void c(s01 s01Var) {
         synchronized (this.g) {
             if (this.h) {
                 return;
             }
             int i = s01Var.d;
             if (i > 0 && !this.e.deliverListenerAudio(s01Var.a, s01Var.c, i)) {
-                c("segment " + s01Var.a + " was not queued");
+                a("segment " + s01Var.a + " was not queued");
             }
             ArrayList arrayList = s01Var.f;
             int size = arrayList.size();
@@ -53,13 +60,6 @@ public final class f11 implements l01 {
                     this.e.deliverListenerVideo(s01Var.a, v01Var.d, v01Var.e);
                 }
             }
-        }
-    }
-
-    @Override // l01
-    public final void c(String str) {
-        if (e21.a) {
-            ve4.b("[BroadcastListener] ".concat(str));
         }
     }
 
@@ -128,7 +128,7 @@ public final class f11 implements l01 {
     }
 
     @Override // l01
-    public final void a(float f) {
+    public final void b(float f) {
     }
 
     @Override // l01

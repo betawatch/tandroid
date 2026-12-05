@@ -1,60 +1,21 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class zna extends bi8 {
-    public final /* synthetic */ aoa a;
+public final class zna extends ScrollSlidingTextTabStrip {
+    public final /* synthetic */ bqa q0;
 
-    public zna(aoa aoaVar) {
-        this.a = aoaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zna(bqa bqaVar, Context context, hvb hvbVar) {
+        super(context, hvbVar);
+        this.q0 = bqaVar;
     }
 
-    @Override // bi8, hi8
-    public final boolean K() {
-        return true;
-    }
-
-    @Override // bi8, hi8
-    public final ii8 M(u87 u87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ImageReceiver imageReceiver;
-        md2 md2Var;
-        u87 messageObject;
-        coa coaVar = this.a.c;
-        zla zlaVar = coaVar.r;
-        if (zlaVar != null) {
-            int childCount = zlaVar.getChildCount();
-            for (int i2 = 0; i2 < childCount; i2++) {
-                View childAt = coaVar.r.getChildAt(i2);
-                if (!(childAt instanceof md2) || u87Var == null || (messageObject = (md2Var = (md2) childAt).getMessageObject()) == null || messageObject.f1() != u87Var.f1()) {
-                    imageReceiver = null;
-                } else {
-                    ArrayList arrayList = messageObject.s0;
-                    imageReceiver = (arrayList == null || i < 0 || i >= arrayList.size()) ? md2Var.V1(i) : md2Var.V1(((Integer) messageObject.s0.get(i)).intValue());
-                }
-                if (imageReceiver != null) {
-                    int[] iArr = new int[2];
-                    childAt.getLocationInWindow(iArr);
-                    ii8 ii8Var = new ii8();
-                    ii8Var.b = iArr[0];
-                    ii8Var.c = childAt.getPaddingTop() + iArr[1];
-                    ii8Var.d = coaVar.r;
-                    ii8Var.m = null;
-                    ii8Var.a = imageReceiver;
-                    if (z) {
-                        ii8Var.e = imageReceiver.p();
-                    }
-                    ii8Var.h = imageReceiver.z();
-                    ii8Var.j = 0;
-                    ii8Var.i = 0;
-                    return ii8Var;
-                }
-            }
-        }
-        return null;
+    @Override // org.telegram.ui.Components.ScrollSlidingTextTabStrip
+    public final int e(int i) {
+        return this.q0.g1(i);
     }
 }

@@ -1,24 +1,12 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public enum w0f {
-    b(Void.class, null),
-    c(Integer.class, 0),
-    d(Long.class, 0L),
-    e(Float.class, Float.valueOf(0.0f)),
-    f(Double.class, Double.valueOf(0.0d)),
-    h(Boolean.class, Boolean.FALSE),
-    n(String.class, ""),
-    r(zte.class, zte.c),
-    s(Integer.class, null),
-    w(Object.class, null);
-
-    public final Class a;
-
-    w0f(Class cls, Serializable serializable) {
-        this.a = cls;
+public abstract class w0f {
+    public static final void a(int i) {
+        if (i >= 1) {
+            return;
+        }
+        rla.j(io9.j(i, "Expected positive parallelism level, but got "));
     }
 }

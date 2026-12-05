@@ -1,42 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class klb implements ilb {
-    public static final j50 d = new j50(7);
-    public final Object a = new Object();
-    public volatile ilb b;
-    public Object c;
+import android.graphics.Bitmap;
 
-    public klb(ilb ilbVar) {
-        this.b = ilbVar;
-    }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class klb {
+    public final Bitmap a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
 
-    @Override // ilb
-    public final Object get() {
-        ilb ilbVar = this.b;
-        j50 j50Var = d;
-        if (ilbVar != j50Var) {
-            synchronized (this.a) {
-                if (this.b != j50Var) {
-                    Object obj = this.b.get();
-                    this.c = obj;
-                    this.b = j50Var;
-                    return obj;
-                }
-            }
-        }
-        return this.c;
-    }
-
-    public final String toString() {
-        Object obj = this.b;
-        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (obj == d) {
-            obj = "<supplier that returned " + this.c + ">";
-        }
-        sb.append(obj);
-        sb.append(")");
-        return sb.toString();
+    public klb(Bitmap bitmap, int i, int i2, int i3, int i4) {
+        this.a = bitmap;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 }

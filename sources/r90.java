@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class r90 extends v13 {
+public final class r90 extends u13 {
     public final long a;
     public final String b;
     public final t90 c;
@@ -35,10 +35,10 @@ public final class r90 extends v13 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof v13)) {
+        if (!(obj instanceof u13)) {
             return false;
         }
-        r90 r90Var = (r90) ((v13) obj);
+        r90 r90Var = (r90) ((u13) obj);
         if (this.a != r90Var.a || !this.b.equals(r90Var.b) || !this.c.equals(r90Var.c) || !this.d.equals(r90Var.d)) {
             return false;
         }

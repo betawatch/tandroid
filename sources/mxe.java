@@ -1,15 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class mxe {
-    public final w7f a;
-    public final bxe b;
-    public final ewe c;
+public enum mxe implements vjd {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    b(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF23(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF31(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF39(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF47(5);
 
-    public /* synthetic */ mxe(myd mydVar) {
-        this.a = (w7f) mydVar.b;
-        this.b = (bxe) mydVar.c;
-        this.c = (ewe) mydVar.d;
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    mxe(int i) {
+        this.a = i;
+    }
+
+    @Override // vjd
+    public final int zza() {
+        return this.a;
     }
 }

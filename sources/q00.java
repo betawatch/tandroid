@@ -4,22 +4,22 @@ import android.os.Build;
 import j$.util.Objects;
 import java.util.Set;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class q00 {
     public static final q00 d;
     public final int a;
     public final int b;
-    public final ws5 c;
+    public final dt5 c;
 
     static {
         q00 q00Var;
         if (Build.VERSION.SDK_INT >= 33) {
-            vs5 vs5Var = new vs5(4);
+            ct5 ct5Var = new ct5(4);
             for (int i = 1; i <= 10; i++) {
-                vs5Var.c(Integer.valueOf(hic.t(i)));
+                ct5Var.c(Integer.valueOf(wjc.t(i)));
             }
-            q00Var = new q00(2, vs5Var.g());
+            q00Var = new q00(2, ct5Var.g());
         } else {
             q00Var = new q00(2, 10);
         }
@@ -28,9 +28,9 @@ public final class q00 {
 
     public q00(int i, Set set) {
         this.a = i;
-        ws5 q = ws5.q(set);
+        dt5 q = dt5.q(set);
         this.c = q;
-        vfc it = q.iterator();
+        khc it = q.iterator();
         int i2 = 0;
         while (it.hasNext()) {
             i2 = Math.max(i2, Integer.bitCount(((Integer) it.next()).intValue()));
@@ -51,8 +51,8 @@ public final class q00 {
 
     public final int hashCode() {
         int i = ((this.a * 31) + this.b) * 31;
-        ws5 ws5Var = this.c;
-        return i + (ws5Var == null ? 0 : ws5Var.hashCode());
+        dt5 dt5Var = this.c;
+        return i + (dt5Var == null ? 0 : dt5Var.hashCode());
     }
 
     public final String toString() {

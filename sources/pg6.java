@@ -1,36 +1,66 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_stories;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class pg6 extends uoa {
-    public final /* synthetic */ wg6 z2;
+public final /* synthetic */ class pg6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gh6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pg6(wg6 wg6Var, Context context, moa moaVar, wg6 wg6Var2, og6 og6Var, stb stbVar) {
-        super(context, 0L, moaVar, 0, null, null, null, 8, 0, wg6Var2, og6Var, 0, stbVar, null);
-        this.z2 = wg6Var;
+    public /* synthetic */ pg6(gh6 gh6Var, byte b) {
+        this.a = b;
+        this.b = gh6Var;
     }
 
-    @Override // uoa
-    public final boolean I() {
-        return true;
-    }
-
-    @Override // uoa
-    public final int M0() {
-        return 32;
-    }
-
-    @Override // uoa
-    public final int d1() {
-        return 3;
-    }
-
-    @Override // uoa
-    public final TL_stories.MediaArea getStoriesArea() {
-        return this.z2.T0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        gh6 gh6Var = this.b;
+        switch (b) {
+            case 0:
+                gh6Var.u0();
+                break;
+            case 1:
+                vn5 vn5Var = gh6Var.G;
+                if (vn5Var != null) {
+                    gh6Var.F.h(vn5Var);
+                    gh6Var.G = null;
+                    break;
+                }
+                break;
+            case 2:
+                gh6Var.x0();
+                break;
+            case 3:
+                gh6Var.getLocationController().o(0, gh6Var.m0, true);
+                gh6Var.y = false;
+                break;
+            case 4:
+                q45 q45Var = gh6Var.F;
+                if (q45Var != null) {
+                    q45Var.n(pl.M(70.0f), 0, pl.M(70.0f), gh6Var.o0());
+                }
+                if (!gh6Var.O.getRadiusSet()) {
+                    double d = gh6Var.M;
+                    nm4 nm4Var = gh6Var.L;
+                    if (d > 0.0d) {
+                        nm4Var.C(d);
+                    } else if (nm4Var != null) {
+                        nm4Var.A();
+                        gh6Var.L = null;
+                    }
+                }
+                gh6Var.O = null;
+                break;
+            case 5:
+                gh6Var.D0();
+                break;
+            case 6:
+                gh6Var.D0();
+                break;
+            default:
+                pl.e3(new pg6(gh6Var, b2));
+                break;
+        }
     }
 }

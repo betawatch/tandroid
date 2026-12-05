@@ -8,7 +8,7 @@ import org.telegram.tgnet.tl.TL_update;
 import org.telegram.ui.WallpapersListActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class r91 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -50,71 +50,71 @@ public final /* synthetic */ class r91 implements RequestDelegate {
                 }
                 break;
             case 1:
-                pl.e3(new ie7(obj, (Object) tLObject, z, (byte) 10));
+                pl.e3(new re7(obj, (Object) tLObject, z, (byte) 10));
                 break;
             case 2:
-                va2 va2Var = (va2) obj;
+                ua2 ua2Var = (ua2) obj;
                 if (tLObject instanceof TLRPC.Updates) {
-                    va2Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
-                    pl.e3(new xgc(b2, va2Var, z));
+                    ua2Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    pl.e3(new mic(b2, ua2Var, z));
                     break;
                 } else {
-                    pl.e3(new qa2(va2Var, (byte) 3));
+                    pl.e3(new pa2(ua2Var, (byte) 3));
                     break;
                 }
             case 3:
                 pl.e3(new tg(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 9));
                 break;
             case 4:
-                pl.e3(new ie7(obj, (Object) tLObject, z, (byte) 21));
+                pl.e3(new re7(obj, (Object) tLObject, z, (byte) 21));
                 break;
             case 5:
                 pl.e3(new tg(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 21));
                 break;
             case 6:
-                ah7 ah7Var = (ah7) obj;
+                kh7 kh7Var = (kh7) obj;
                 if (tL_error == null) {
                     TLRPC.Updates updates = (TLRPC.Updates) tLObject;
                     if (z) {
                         for (int i = 0; i < updates.updates.size(); i++) {
                             TLRPC.Update update = updates.updates.get(i);
                             if ((update instanceof TL_update.TL_updateMessagePoll) && (poll = ((TL_update.TL_updateMessagePoll) update).poll) != null && !poll.closed) {
-                                ah7Var.F0 = System.currentTimeMillis() - 4000;
+                                kh7Var.F0 = System.currentTimeMillis() - 4000;
                             }
                         }
                     }
-                    ah7Var.Z3(updates, false);
+                    kh7Var.Z3(updates, false);
                     break;
                 }
                 break;
             case 7:
-                pl.e3(new rf7(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 7));
+                pl.e3(new ag7(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 9));
                 break;
             case 8:
                 p pVar = (p) obj;
                 pVar.getClass();
-                pl.e3(new rf7((Object) pVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 9));
+                pl.e3(new ag7((Object) pVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 11));
                 break;
             case 9:
-                pl.e3(new bb8((wb8) obj, tL_error, tLObject, z));
+                pl.e3(new bc8((ed8) obj, tL_error, tLObject, z));
                 break;
             case 10:
-                ke8 ke8Var = (ke8) obj;
+                sf8 sf8Var = (sf8) obj;
                 if (tLObject != null) {
-                    pl.e3(new tv6(ke8Var, tLObject, z, b2));
+                    pl.e3(new dw6(sf8Var, tLObject, z, b2));
                     break;
                 }
                 break;
             case 11:
-                pdc pdcVar = (pdc) obj;
-                pdcVar.getClass();
-                pl.e3(new rf7((Object) pdcVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 19));
+                efc efcVar = (efc) obj;
+                efcVar.getClass();
+                pl.e3(new ag7((Object) efcVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 21));
                 break;
             case 12:
                 ((VoIPService) obj).lambda$acknowledgeCall$13(z, tLObject, tL_error);
                 break;
             default:
-                pl.e3(new i2d((WallpapersListActivity) obj, tLObject, z, b3));
+                pl.e3(new htc((WallpapersListActivity) obj, tLObject, z, (byte) 1));
                 break;
         }
     }

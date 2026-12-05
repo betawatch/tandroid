@@ -1,60 +1,44 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.RectF;
-import android.view.View;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qi4 implements bc9, cc9 {
-    public final /* synthetic */ aj4 a;
+public final class qi4 extends ReplacementSpan {
+    public final hvb a;
+    public final Paint b;
+    public final int c;
+    public final asb d;
 
-    public /* synthetic */ qi4(aj4 aj4Var) {
-        this.a = aj4Var;
+    public qi4(String str, int i, hvb hvbVar) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.a = hvbVar;
+        this.c = i;
+        this.d = new asb(str, 9.33f, pl.o());
+        paint.setStyle(Paint.Style.FILL);
     }
 
-    @Override // cc9
-    public final boolean c(int i, View view) {
-        aj4 aj4Var = this.a;
-        if (!aj4Var.K.b() || aj4Var.n || !aj4Var.K.k((yi4) view)) {
-            return false;
-        }
-        aj4Var.G.i1(true);
-        return true;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int v0 = lvb.v0(this.c, this.a);
+        int p1 = lvb.p1(0.15f, v0);
+        Paint paint2 = this.b;
+        paint2.setColor(p1);
+        float f2 = (i5 + i3) / 2.0f;
+        float M = pl.M(14.66f);
+        RectF rectF = pl.P;
+        float f3 = M / 2.0f;
+        rectF.set(f, f2 - f3, this.d.j() + f + pl.M(9.33f), f3 + f2);
+        canvas.drawRoundRect(rectF, pl.M(4.0f), pl.M(4.0f), paint2);
+        this.d.c(f + pl.M(4.66f), f2, 1.0f, v0, canvas);
     }
 
-    @Override // bc9
-    public final boolean f0(View view) {
-        return false;
-    }
-
-    @Override // bc9
-    public final void h(float f, float f2, int i, View view) {
-        vi4 vi4Var;
-        aj4 aj4Var = this.a;
-        if (aj4Var.K.b()) {
-            yi4 yi4Var = (yi4) view;
-            if (!aj4Var.n) {
-                if (i != aj4Var.L || (vi4Var = aj4Var.K) == null) {
-                    aj4Var.i(yi4Var.b, i);
-                    return;
-                } else {
-                    vi4Var.e();
-                    return;
-                }
-            }
-            if (i != 0) {
-                int M = pl.M(6.0f);
-                RectF rectF = yi4Var.f;
-                float f3 = M;
-                if (rectF.left - f3 >= f || rectF.right + f3 <= f) {
-                    return;
-                }
-                aj4Var.K.p(yi4Var.b.a);
-            }
-        }
-    }
-
-    @Override // bc9
-    public final void J(View view, float f, float f2) {
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) (this.d.j() + pl.M(9.33f));
     }
 }

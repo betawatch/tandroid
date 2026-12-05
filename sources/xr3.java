@@ -1,44 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import java.math.RoundingMode;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class xr3 implements e16 {
-    public static final xr3 a = new xr3();
-    public static final vr8 b = new vr8("kotlin.Double", ur8.c);
+public abstract /* synthetic */ class xr3 {
+    public static final /* synthetic */ int[] a;
 
-    @Override // e16
-    public final void b(a40 a40Var, Object obj) {
-        double doubleValue = ((Number) obj).doubleValue();
-        yk1 yk1Var = (yk1) ((m41) a40Var.b).c;
-        if (a40Var.a) {
-            a40Var.k(String.valueOf(doubleValue));
-        } else {
-            yk1Var.c(String.valueOf(doubleValue));
-        }
-        if (Double.isInfinite(doubleValue) || Double.isNaN(doubleValue)) {
-            throw new t06("Unexpected special floating-point value " + Double.valueOf(doubleValue) + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification. It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'\nCurrent output: " + ((Object) hxe.b(-1, yk1Var.toString())));
-        }
-    }
-
-    @Override // e16
-    public final Object c(prf prfVar) {
-        b8c b8cVar = (b8c) prfVar.d;
-        String k = b8cVar.k();
+    static {
+        int[] iArr = new int[RoundingMode.values().length];
+        a = iArr;
         try {
-            double parseDouble = Double.parseDouble(k);
-            if (!Double.isInfinite(parseDouble) && !Double.isNaN(parseDouble)) {
-                return Double.valueOf(parseDouble);
-            }
-            b8c.m(b8cVar, "Unexpected special floating-point value " + Double.valueOf(parseDouble) + ". By default, non-finite floating point values are prohibited because they do not conform JSON specification", 0, 2);
-            throw null;
-        } catch (IllegalArgumentException unused) {
-            b8c.m(b8cVar, "Failed to parse type 'double' for input '" + k + '\'', 0, 6);
-            throw null;
+            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-    }
-
-    @Override // e16
-    public final bea d() {
-        return b;
+        try {
+            a[RoundingMode.FLOOR.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[RoundingMode.CEILING.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[RoundingMode.DOWN.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[RoundingMode.UP.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[RoundingMode.HALF_EVEN.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[RoundingMode.HALF_UP.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        try {
+            a[RoundingMode.HALF_DOWN.ordinal()] = 8;
+        } catch (NoSuchFieldError unused8) {
+        }
     }
 }

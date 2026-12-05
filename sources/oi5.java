@@ -1,52 +1,102 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class oi5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ pi5 c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class oi5 extends mz2 implements vf3 {
+    public final Handler c;
+    public final boolean d;
+    public final oi5 e;
 
-    public /* synthetic */ oi5(pi5 pi5Var, boolean z, byte b) {
-        this.a = b;
-        this.c = pi5Var;
-        this.b = z;
+    public oi5(Handler handler, boolean z) {
+        this.c = handler;
+        this.d = z;
+        this.e = z ? this : new oi5(handler, true);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        float f;
-        jw1 jw1Var;
-        su suVar;
-        byte b = this.a;
-        boolean z = this.b;
-        pi5 pi5Var = this.c;
-        switch (b) {
-            case 0:
-                f = z ? 1.0f : 0.0f;
-                pi5Var.x = f;
-                pi5Var.e.setTranslationY(f * pl.M(48.0f));
-                pi5Var.e.setPadding(0, 0, 0, (int) (pi5Var.x * pl.M(48.0f)));
-                break;
-            default:
-                f = z ? 1.0f : 0.0f;
-                pi5Var.F = f;
-                pi5Var.n.setScaleX(pl.T1(0.95f, 1.0f, f));
-                pi5Var.n.setScaleY(pl.T1(0.95f, 1.0f, pi5Var.F));
-                ks1 ks1Var = pi5Var.f;
-                if (ks1Var != null && (jw1Var = ks1Var.a) != null && (suVar = jw1Var.a4) != null) {
-                    suVar.setScaleX(pl.T1(1.0f, 0.95f, pi5Var.F));
-                    pi5Var.f.a.a4.setScaleY(pl.T1(1.0f, 0.95f, pi5Var.F));
-                }
-                pi5Var.h.setAlpha(pi5Var.F);
-                if (!z) {
-                    pi5Var.h.setVisibility(8);
-                    break;
-                }
-                break;
+    @Override // vf3
+    public final gr3 a(long j, a0c a0cVar, jz2 jz2Var) {
+        if (j > 4611686018427387903L) {
+            j = 4611686018427387903L;
         }
+        if (this.c.postDelayed(a0cVar, j)) {
+            return new ni5(this, a0cVar, (byte) 0);
+        }
+        f(jz2Var, a0cVar);
+        return zs7.a;
+    }
+
+    @Override // vf3
+    public final void b(long j, wb1 wb1Var) {
+        syd sydVar = new syd(wb1Var, this, (byte) 5);
+        if (j > 4611686018427387903L) {
+            j = 4611686018427387903L;
+        }
+        if (this.c.postDelayed(sydVar, j)) {
+            wb1Var.u(new l43(this, sydVar, (byte) 3));
+        } else {
+            f(wb1Var.e, sydVar);
+        }
+    }
+
+    @Override // mz2
+    public final void c(jz2 jz2Var, Runnable runnable) {
+        if (this.c.post(runnable)) {
+            return;
+        }
+        f(jz2Var, runnable);
+    }
+
+    @Override // mz2
+    public final boolean d(jz2 jz2Var) {
+        return (this.d && yv5.a(Looper.myLooper(), this.c.getLooper())) ? false : true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof oi5)) {
+            return false;
+        }
+        oi5 oi5Var = (oi5) obj;
+        return oi5Var.c == this.c && oi5Var.d == this.d;
+    }
+
+    public final void f(jz2 jz2Var, Runnable runnable) {
+        CancellationException cancellationException = new CancellationException("The task was rejected, the handler underlying the dispatcher '" + this + "' was closed");
+        mz5 mz5Var = (mz5) jz2Var.get(tj5.c);
+        if (mz5Var != null) {
+            mz5Var.cancel(cancellationException);
+        }
+        pe3 pe3Var = dr3.a;
+        pd3.c.c(jz2Var, runnable);
+    }
+
+    public final int hashCode() {
+        return System.identityHashCode(this.c) ^ (this.d ? 1231 : 1237);
+    }
+
+    @Override // mz2
+    public final String toString() {
+        oi5 oi5Var;
+        String str;
+        pe3 pe3Var = dr3.a;
+        oi5 oi5Var2 = kn6.a;
+        if (this == oi5Var2) {
+            str = "Dispatchers.Main";
+        } else {
+            try {
+                oi5Var = oi5Var2.e;
+            } catch (UnsupportedOperationException unused) {
+                oi5Var = null;
+            }
+            str = this == oi5Var ? "Dispatchers.Main.immediate" : null;
+        }
+        if (str != null) {
+            return str;
+        }
+        String handler = this.c.toString();
+        return this.d ? tg4.p(handler, ".immediate") : handler;
     }
 }

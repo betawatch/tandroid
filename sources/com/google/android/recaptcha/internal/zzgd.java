@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-final class zzgd extends ulb implements bv4 {
+final class zzgd extends hnb implements jv4 {
     Object zza;
     double zzb;
     int zzc;
@@ -11,22 +11,22 @@ final class zzgd extends ulb implements bv4 {
     private /* synthetic */ Object zzf;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzgd(zzge zzgeVar, long j, xy2 xy2Var) {
-        super(2, xy2Var);
+    public zzgd(zzge zzgeVar, long j, wy2 wy2Var) {
+        super(2, wy2Var);
         this.zzd = zzgeVar;
         this.zze = j;
     }
 
     @Override // og0
-    public final xy2 create(Object obj, xy2 xy2Var) {
-        zzgd zzgdVar = new zzgd(this.zzd, this.zze, xy2Var);
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        zzgd zzgdVar = new zzgd(this.zzd, this.zze, wy2Var);
         zzgdVar.zzf = obj;
         return zzgdVar;
     }
 
-    @Override // bv4
+    @Override // jv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzgd) create((zzhk) obj, (xy2) obj2)).invokeSuspend(gfc.a);
+        return ((zzgd) create((zzhk) obj, (wy2) obj2)).invokeSuspend(vgc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:15:0x00bb, code lost:
@@ -57,19 +57,19 @@ final class zzgd extends ulb implements bv4 {
         zzfp zzfpVar2;
         zzds zzdsVar2;
         int i = this.zzc;
-        gfc gfcVar = gfc.a;
-        tz2 tz2Var = tz2.a;
+        vgc vgcVar = vgc.a;
+        sz2 sz2Var = sz2.a;
         try {
             if (i == 0) {
-                j4f.b(obj);
+                e6f.b(obj);
                 zzhkVar = (zzhk) this.zzf;
                 zzge zzgeVar = this.zzd;
                 zzdvVar = zzgeVar.zzb;
                 zzdsVar = zzdv.zzb;
-                if (!qv5.a(zzdvVar, zzdsVar)) {
+                if (!yv5.a(zzdvVar, zzdsVar)) {
                     zzdvVar2 = zzgeVar.zzb;
                     zzdrVar2 = zzdv.zzd;
-                    if (!qv5.a(zzdvVar2, zzdrVar2)) {
+                    if (!yv5.a(zzdvVar2, zzdrVar2)) {
                         zzdtVar = zzdv.zzc;
                         zzgeVar.zzb = zzdtVar;
                         double d3 = this.zze;
@@ -81,23 +81,23 @@ final class zzgd extends ulb implements bv4 {
                         this.zzb = d;
                         this.zzc = 1;
                         obj = zzfpVar.zzp((long) d4, this);
-                        if (obj != tz2Var) {
+                        if (obj != sz2Var) {
                             zzhkVar2 = zzhkVar;
                         }
-                        return tz2Var;
+                        return sz2Var;
                     }
                 }
-                return gfcVar;
+                return vgcVar;
             }
             if (i == 1) {
                 d = this.zzb;
                 zzhkVar = (zzhk) this.zza;
                 zzhkVar2 = (zzhk) this.zzf;
-                j4f.b(obj);
+                e6f.b(obj);
             } else if (i == 2) {
                 d2 = this.zzb;
                 zzhkVar3 = (zzhk) this.zzf;
-                j4f.b(obj);
+                e6f.b(obj);
                 zzxn zzxnVar = (zzxn) obj;
                 zzge zzgeVar2 = this.zzd;
                 zzgeVar2.zzc = zzxnVar;
@@ -107,14 +107,14 @@ final class zzgd extends ulb implements bv4 {
                 obj = zzfpVar2.zzn(zzxnVar, (long) d2, this);
             } else {
                 if (i != 3) {
-                    j4f.b(obj);
+                    e6f.b(obj);
                     zzge zzgeVar3 = this.zzd;
                     zzdsVar2 = zzdv.zzb;
                     zzgeVar3.zzb = zzdsVar2;
-                    return gfcVar;
+                    return vgcVar;
                 }
                 zzhkVar3 = (zzhk) this.zzf;
-                j4f.b(obj);
+                e6f.b(obj);
                 this.zzf = null;
                 this.zzc = 4;
             }
@@ -123,7 +123,7 @@ final class zzgd extends ulb implements bv4 {
             this.zzb = d;
             this.zzc = 2;
             obj = ((zzhf) obj).zza(zzhkVar, this);
-            if (obj != tz2Var) {
+            if (obj != sz2Var) {
                 zzhkVar3 = zzhkVar2;
                 d2 = d;
                 zzxn zzxnVar2 = (zzxn) obj;
@@ -134,7 +134,7 @@ final class zzgd extends ulb implements bv4 {
                 this.zzc = 3;
                 obj = zzfpVar2.zzn(zzxnVar2, (long) d2, this);
             }
-            return tz2Var;
+            return sz2Var;
         } catch (zzcg e) {
             zzge zzgeVar4 = this.zzd;
             zzdrVar = zzdv.zzd;

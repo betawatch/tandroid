@@ -1,42 +1,61 @@
 // default package
 
-import java.io.File;
-import java.io.FileInputStream;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class om6 extends FileInputStream {
-    public final long a;
+public final class om6 extends zr4 {
+    public final /* synthetic */ byte f;
 
-    public om6(long j, long j2, File file) {
-        super(file);
-        this.a = j2;
-        if (j <= 0 || skip(j) == j) {
-            return;
-        }
-        el4.i("BoundedInputStream failed to skip");
-        throw null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ om6(nzb nzbVar, byte b) {
+        super(nzbVar);
+        this.f = b;
     }
 
-    @Override // java.io.FileInputStream, java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        long position = getChannel().position();
-        long j = this.a;
-        if (position >= j) {
-            return -1;
+    @Override // zr4, nzb
+    public final int e(int i, int i2, boolean z) {
+        switch (this.f) {
+            case 0:
+                nzb nzbVar = this.e;
+                int e = nzbVar.e(i, i2, z);
+                return e == -1 ? nzbVar.a(z) : e;
+            default:
+                return super.e(i, i2, z);
         }
-        long position2 = j - getChannel().position();
-        if (i2 > position2) {
-            i2 = (int) position2;
-        }
-        return super.read(bArr, i, i2);
     }
 
-    @Override // java.io.FileInputStream, java.io.InputStream
-    public final int read() {
-        if (getChannel().position() >= this.a) {
-            return -1;
+    @Override // zr4, nzb
+    public final kzb f(int i, kzb kzbVar, boolean z) {
+        switch (this.f) {
+            case 1:
+                super.f(i, kzbVar, z);
+                kzbVar.f = true;
+                return kzbVar;
+            default:
+                return super.f(i, kzbVar, z);
         }
-        return super.read();
+    }
+
+    @Override // zr4, nzb
+    public final int k(int i, int i2, boolean z) {
+        switch (this.f) {
+            case 0:
+                nzb nzbVar = this.e;
+                int k = nzbVar.k(i, i2, z);
+                return k == -1 ? nzbVar.c(z) : k;
+            default:
+                return super.k(i, i2, z);
+        }
+    }
+
+    @Override // zr4, nzb
+    public final mzb m(int i, mzb mzbVar, long j) {
+        switch (this.f) {
+            case 1:
+                super.m(i, mzbVar, j);
+                mzbVar.j = true;
+                return mzbVar;
+            default:
+                return super.m(i, mzbVar, j);
+        }
     }
 }

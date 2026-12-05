@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class xq0 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -9,11 +9,11 @@ public final /* synthetic */ class xq0 implements Runnable {
     public final /* synthetic */ long d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ xq0(long j, long j2, long j3, ca2 ca2Var) {
+    public /* synthetic */ xq0(long j, long j2, long j3, ba2 ba2Var) {
         this.b = j;
         this.c = j2;
         this.d = j3;
-        this.e = ca2Var;
+        this.e = ba2Var;
     }
 
     @Override // java.lang.Runnable
@@ -27,7 +27,7 @@ public final /* synthetic */ class xq0 implements Runnable {
                 long j2 = this.b;
                 long j3 = this.c;
                 zq0Var.c(j2, j3, j, true);
-                p5f.c(zq0Var.currentAccount, j3);
+                j7f.c(zq0Var.currentAccount, j3);
                 break;
             default:
                 long j4 = this.b;
@@ -35,7 +35,7 @@ public final /* synthetic */ class xq0 implements Runnable {
                 y71.l0 = Long.valueOf(j4 * j5);
                 Long valueOf = Long.valueOf(this.d * j5);
                 y71.m0 = valueOf;
-                ((ca2) obj).a(y71.l0, valueOf);
+                ((ba2) obj).a(y71.l0, valueOf);
                 break;
         }
     }

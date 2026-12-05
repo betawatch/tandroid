@@ -11,7 +11,7 @@ import android.webkit.WebView;
 import java.net.URLDecoder;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
 public final class xv0 implements View.OnLongClickListener {
     public final /* synthetic */ lw0 a;
@@ -57,21 +57,21 @@ public final class xv0 implements View.OnLongClickListener {
                     switch (b3) {
                         case 0:
                             lw0 lw0Var = xv0Var.a;
-                            ly0 g = ep9.g(1, null, lw0Var.getContext(), false);
+                            ly0 h = io9.h(1, null, lw0Var.getContext(), false);
                             try {
                                 parse = Uri.parse(str5);
                             } catch (Exception e) {
                                 try {
-                                    ve4.g(e, false);
+                                    ef4.g(e, false);
                                 } catch (Exception e2) {
                                     e = e2;
                                     str = str5;
-                                    ve4.g(e, true);
+                                    ef4.g(e, true);
                                     str2 = str;
-                                    g.Q = true;
-                                    g.O = str2;
-                                    g.P = false;
-                                    CharSequence[] charSequenceArr = {qf6.M0(2131747506, null), qf6.M0(2131747508, null), qf6.M0(2131751724, null)};
+                                    h.Q = true;
+                                    h.O = str2;
+                                    h.P = false;
+                                    CharSequence[] charSequenceArr = {ag6.M0(2131747466, null), ag6.M0(2131747468, null), ag6.M0(2131751724, null)};
                                     DialogInterface.OnClickListener onClickListener = new DialogInterface.OnClickListener() { // from class: wv0
                                         @Override // android.content.DialogInterface.OnClickListener
                                         public final void onClick(DialogInterface dialogInterface, int i) {
@@ -99,7 +99,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                                 }
                                                                 DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
                                                                 request.setMimeType("image/*");
-                                                                request.setDescription(qf6.M0(2131742469, null));
+                                                                request.setDescription(ag6.M0(2131742427, null));
                                                                 request.setNotificationVisibility(1);
                                                                 request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
                                                                 DownloadManager downloadManager = (DownloadManager) lw0Var2.getContext().getSystemService("download");
@@ -108,11 +108,11 @@ public final class xv0 implements View.OnLongClickListener {
                                                                 }
                                                                 pw0 pw0Var2 = lw0Var2.R;
                                                                 if (pw0Var2 != null) {
-                                                                    new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742468, guessFileName))).k(true);
+                                                                    new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(ag6.a0(null, null, 2131742426, guessFileName))).k(true);
                                                                     break;
                                                                 }
                                                             } catch (Exception e3) {
-                                                                ve4.g(e3, true);
+                                                                ef4.g(e3, true);
                                                                 return;
                                                             }
                                                         }
@@ -124,7 +124,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                             lw0Var2.getContext().startActivity(intent);
                                                             break;
                                                         } catch (Exception e4) {
-                                                            ve4.g(e4, true);
+                                                            ef4.g(e4, true);
                                                             lw0Var2.loadUrl(str6);
                                                             return;
                                                         }
@@ -150,7 +150,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                                 lw0Var3.getContext().startActivity(intent2);
                                                                 break;
                                                             } catch (Exception e5) {
-                                                                ve4.g(e5, true);
+                                                                ef4.g(e5, true);
                                                                 lw0Var3.loadUrl(str6);
                                                                 return;
                                                             }
@@ -163,20 +163,20 @@ public final class xv0 implements View.OnLongClickListener {
                                             }
                                         }
                                     };
-                                    g.L = charSequenceArr;
-                                    g.K = onClickListener;
-                                    g.show();
-                                    lw0Var.G = g;
+                                    h.L = charSequenceArr;
+                                    h.K = onClickListener;
+                                    h.show();
+                                    lw0Var.G = h;
                                     return;
                                 }
                             }
                             if (parse != null && !parse.getScheme().equalsIgnoreCase("data")) {
                                 str = l11.x(parse, null, null, l11.a(parse.getHost()), null);
                                 str2 = URLDecoder.decode(str.replaceAll("\\+", "%2b"), "UTF-8");
-                                g.Q = true;
-                                g.O = str2;
-                                g.P = false;
-                                CharSequence[] charSequenceArr2 = {qf6.M0(2131747506, null), qf6.M0(2131747508, null), qf6.M0(2131751724, null)};
+                                h.Q = true;
+                                h.O = str2;
+                                h.P = false;
+                                CharSequence[] charSequenceArr2 = {ag6.M0(2131747466, null), ag6.M0(2131747468, null), ag6.M0(2131751724, null)};
                                 DialogInterface.OnClickListener onClickListener2 = new DialogInterface.OnClickListener() { // from class: wv0
                                     @Override // android.content.DialogInterface.OnClickListener
                                     public final void onClick(DialogInterface dialogInterface, int i) {
@@ -204,7 +204,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                             }
                                                             DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
                                                             request.setMimeType("image/*");
-                                                            request.setDescription(qf6.M0(2131742469, null));
+                                                            request.setDescription(ag6.M0(2131742427, null));
                                                             request.setNotificationVisibility(1);
                                                             request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
                                                             DownloadManager downloadManager = (DownloadManager) lw0Var2.getContext().getSystemService("download");
@@ -213,11 +213,11 @@ public final class xv0 implements View.OnLongClickListener {
                                                             }
                                                             pw0 pw0Var2 = lw0Var2.R;
                                                             if (pw0Var2 != null) {
-                                                                new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742468, guessFileName))).k(true);
+                                                                new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(ag6.a0(null, null, 2131742426, guessFileName))).k(true);
                                                                 break;
                                                             }
                                                         } catch (Exception e3) {
-                                                            ve4.g(e3, true);
+                                                            ef4.g(e3, true);
                                                             return;
                                                         }
                                                     }
@@ -229,7 +229,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                         lw0Var2.getContext().startActivity(intent);
                                                         break;
                                                     } catch (Exception e4) {
-                                                        ve4.g(e4, true);
+                                                        ef4.g(e4, true);
                                                         lw0Var2.loadUrl(str6);
                                                         return;
                                                     }
@@ -255,7 +255,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                             lw0Var3.getContext().startActivity(intent2);
                                                             break;
                                                         } catch (Exception e5) {
-                                                            ve4.g(e5, true);
+                                                            ef4.g(e5, true);
                                                             lw0Var3.loadUrl(str6);
                                                             return;
                                                         }
@@ -268,17 +268,17 @@ public final class xv0 implements View.OnLongClickListener {
                                         }
                                     }
                                 };
-                                g.L = charSequenceArr2;
-                                g.K = onClickListener2;
-                                g.show();
-                                lw0Var.G = g;
+                                h.L = charSequenceArr2;
+                                h.K = onClickListener2;
+                                h.show();
+                                lw0Var.G = h;
                             }
                             str = str5;
                             str2 = URLDecoder.decode(str.replaceAll("\\+", "%2b"), "UTF-8");
-                            g.Q = true;
-                            g.O = str2;
-                            g.P = false;
-                            CharSequence[] charSequenceArr22 = {qf6.M0(2131747506, null), qf6.M0(2131747508, null), qf6.M0(2131751724, null)};
+                            h.Q = true;
+                            h.O = str2;
+                            h.P = false;
+                            CharSequence[] charSequenceArr22 = {ag6.M0(2131747466, null), ag6.M0(2131747468, null), ag6.M0(2131751724, null)};
                             DialogInterface.OnClickListener onClickListener22 = new DialogInterface.OnClickListener() { // from class: wv0
                                 @Override // android.content.DialogInterface.OnClickListener
                                 public final void onClick(DialogInterface dialogInterface, int i) {
@@ -306,7 +306,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                         }
                                                         DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
                                                         request.setMimeType("image/*");
-                                                        request.setDescription(qf6.M0(2131742469, null));
+                                                        request.setDescription(ag6.M0(2131742427, null));
                                                         request.setNotificationVisibility(1);
                                                         request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
                                                         DownloadManager downloadManager = (DownloadManager) lw0Var2.getContext().getSystemService("download");
@@ -315,11 +315,11 @@ public final class xv0 implements View.OnLongClickListener {
                                                         }
                                                         pw0 pw0Var2 = lw0Var2.R;
                                                         if (pw0Var2 != null) {
-                                                            new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742468, guessFileName))).k(true);
+                                                            new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(ag6.a0(null, null, 2131742426, guessFileName))).k(true);
                                                             break;
                                                         }
                                                     } catch (Exception e3) {
-                                                        ve4.g(e3, true);
+                                                        ef4.g(e3, true);
                                                         return;
                                                     }
                                                 }
@@ -331,7 +331,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                     lw0Var2.getContext().startActivity(intent);
                                                     break;
                                                 } catch (Exception e4) {
-                                                    ve4.g(e4, true);
+                                                    ef4.g(e4, true);
                                                     lw0Var2.loadUrl(str6);
                                                     return;
                                                 }
@@ -357,7 +357,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                         lw0Var3.getContext().startActivity(intent2);
                                                         break;
                                                     } catch (Exception e5) {
-                                                        ve4.g(e5, true);
+                                                        ef4.g(e5, true);
                                                         lw0Var3.loadUrl(str6);
                                                         return;
                                                     }
@@ -370,30 +370,30 @@ public final class xv0 implements View.OnLongClickListener {
                                     }
                                 }
                             };
-                            g.L = charSequenceArr22;
-                            g.K = onClickListener22;
-                            g.show();
-                            lw0Var.G = g;
+                            h.L = charSequenceArr22;
+                            h.K = onClickListener22;
+                            h.show();
+                            lw0Var.G = h;
                             break;
                         default:
                             lw0 lw0Var2 = xv0Var.a;
-                            ly0 g2 = ep9.g(1, null, lw0Var2.getContext(), false);
+                            ly0 h2 = io9.h(1, null, lw0Var2.getContext(), false);
                             try {
                                 Uri parse2 = Uri.parse(str5);
                                 str3 = l11.x(parse2, null, null, l11.a(parse2.getHost()), null);
                             } catch (Exception e3) {
                                 try {
-                                    ve4.g(e3, false);
+                                    ef4.g(e3, false);
                                     str3 = str5;
                                 } catch (Exception e4) {
                                     e = e4;
                                     str3 = str5;
-                                    ve4.g(e, true);
+                                    ef4.g(e, true);
                                     str4 = str3;
-                                    g2.Q = true;
-                                    g2.O = str4;
-                                    g2.P = false;
-                                    CharSequence[] charSequenceArr3 = {qf6.M0(2131747508, null), qf6.M0(2131754934, null), qf6.M0(2131751719, null)};
+                                    h2.Q = true;
+                                    h2.O = str4;
+                                    h2.P = false;
+                                    CharSequence[] charSequenceArr3 = {ag6.M0(2131747468, null), ag6.M0(2131754934, null), ag6.M0(2131751719, null)};
                                     DialogInterface.OnClickListener onClickListener3 = new DialogInterface.OnClickListener() { // from class: wv0
                                         @Override // android.content.DialogInterface.OnClickListener
                                         public final void onClick(DialogInterface dialogInterface, int i) {
@@ -421,7 +421,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                                 }
                                                                 DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
                                                                 request.setMimeType("image/*");
-                                                                request.setDescription(qf6.M0(2131742469, null));
+                                                                request.setDescription(ag6.M0(2131742427, null));
                                                                 request.setNotificationVisibility(1);
                                                                 request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
                                                                 DownloadManager downloadManager = (DownloadManager) lw0Var22.getContext().getSystemService("download");
@@ -430,11 +430,11 @@ public final class xv0 implements View.OnLongClickListener {
                                                                 }
                                                                 pw0 pw0Var2 = lw0Var22.R;
                                                                 if (pw0Var2 != null) {
-                                                                    new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742468, guessFileName))).k(true);
+                                                                    new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(ag6.a0(null, null, 2131742426, guessFileName))).k(true);
                                                                     break;
                                                                 }
                                                             } catch (Exception e32) {
-                                                                ve4.g(e32, true);
+                                                                ef4.g(e32, true);
                                                                 return;
                                                             }
                                                         }
@@ -446,7 +446,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                             lw0Var22.getContext().startActivity(intent);
                                                             break;
                                                         } catch (Exception e42) {
-                                                            ve4.g(e42, true);
+                                                            ef4.g(e42, true);
                                                             lw0Var22.loadUrl(str6);
                                                             return;
                                                         }
@@ -472,7 +472,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                                 lw0Var3.getContext().startActivity(intent2);
                                                                 break;
                                                             } catch (Exception e5) {
-                                                                ve4.g(e5, true);
+                                                                ef4.g(e5, true);
                                                                 lw0Var3.loadUrl(str6);
                                                                 return;
                                                             }
@@ -485,22 +485,22 @@ public final class xv0 implements View.OnLongClickListener {
                                             }
                                         }
                                     };
-                                    g2.L = charSequenceArr3;
-                                    g2.K = onClickListener3;
-                                    g2.show();
-                                    lw0Var2.G = g2;
+                                    h2.L = charSequenceArr3;
+                                    h2.K = onClickListener3;
+                                    h2.show();
+                                    lw0Var2.G = h2;
                                 }
                             }
                             try {
                                 str4 = URLDecoder.decode(str3.replaceAll("\\+", "%2b"), "UTF-8");
                             } catch (Exception e5) {
                                 e = e5;
-                                ve4.g(e, true);
+                                ef4.g(e, true);
                                 str4 = str3;
-                                g2.Q = true;
-                                g2.O = str4;
-                                g2.P = false;
-                                CharSequence[] charSequenceArr32 = {qf6.M0(2131747508, null), qf6.M0(2131754934, null), qf6.M0(2131751719, null)};
+                                h2.Q = true;
+                                h2.O = str4;
+                                h2.P = false;
+                                CharSequence[] charSequenceArr32 = {ag6.M0(2131747468, null), ag6.M0(2131754934, null), ag6.M0(2131751719, null)};
                                 DialogInterface.OnClickListener onClickListener32 = new DialogInterface.OnClickListener() { // from class: wv0
                                     @Override // android.content.DialogInterface.OnClickListener
                                     public final void onClick(DialogInterface dialogInterface, int i) {
@@ -528,7 +528,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                             }
                                                             DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
                                                             request.setMimeType("image/*");
-                                                            request.setDescription(qf6.M0(2131742469, null));
+                                                            request.setDescription(ag6.M0(2131742427, null));
                                                             request.setNotificationVisibility(1);
                                                             request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
                                                             DownloadManager downloadManager = (DownloadManager) lw0Var22.getContext().getSystemService("download");
@@ -537,11 +537,11 @@ public final class xv0 implements View.OnLongClickListener {
                                                             }
                                                             pw0 pw0Var2 = lw0Var22.R;
                                                             if (pw0Var2 != null) {
-                                                                new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742468, guessFileName))).k(true);
+                                                                new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(ag6.a0(null, null, 2131742426, guessFileName))).k(true);
                                                                 break;
                                                             }
                                                         } catch (Exception e32) {
-                                                            ve4.g(e32, true);
+                                                            ef4.g(e32, true);
                                                             return;
                                                         }
                                                     }
@@ -553,7 +553,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                         lw0Var22.getContext().startActivity(intent);
                                                         break;
                                                     } catch (Exception e42) {
-                                                        ve4.g(e42, true);
+                                                        ef4.g(e42, true);
                                                         lw0Var22.loadUrl(str6);
                                                         return;
                                                     }
@@ -579,7 +579,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                             lw0Var3.getContext().startActivity(intent2);
                                                             break;
                                                         } catch (Exception e52) {
-                                                            ve4.g(e52, true);
+                                                            ef4.g(e52, true);
                                                             lw0Var3.loadUrl(str6);
                                                             return;
                                                         }
@@ -592,15 +592,15 @@ public final class xv0 implements View.OnLongClickListener {
                                         }
                                     }
                                 };
-                                g2.L = charSequenceArr32;
-                                g2.K = onClickListener32;
-                                g2.show();
-                                lw0Var2.G = g2;
+                                h2.L = charSequenceArr32;
+                                h2.K = onClickListener32;
+                                h2.show();
+                                lw0Var2.G = h2;
                             }
-                            g2.Q = true;
-                            g2.O = str4;
-                            g2.P = false;
-                            CharSequence[] charSequenceArr322 = {qf6.M0(2131747508, null), qf6.M0(2131754934, null), qf6.M0(2131751719, null)};
+                            h2.Q = true;
+                            h2.O = str4;
+                            h2.P = false;
+                            CharSequence[] charSequenceArr322 = {ag6.M0(2131747468, null), ag6.M0(2131754934, null), ag6.M0(2131751719, null)};
                             DialogInterface.OnClickListener onClickListener322 = new DialogInterface.OnClickListener() { // from class: wv0
                                 @Override // android.content.DialogInterface.OnClickListener
                                 public final void onClick(DialogInterface dialogInterface, int i) {
@@ -628,7 +628,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                         }
                                                         DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
                                                         request.setMimeType("image/*");
-                                                        request.setDescription(qf6.M0(2131742469, null));
+                                                        request.setDescription(ag6.M0(2131742427, null));
                                                         request.setNotificationVisibility(1);
                                                         request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
                                                         DownloadManager downloadManager = (DownloadManager) lw0Var22.getContext().getSystemService("download");
@@ -637,11 +637,11 @@ public final class xv0 implements View.OnLongClickListener {
                                                         }
                                                         pw0 pw0Var2 = lw0Var22.R;
                                                         if (pw0Var2 != null) {
-                                                            new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742468, guessFileName))).k(true);
+                                                            new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(ag6.a0(null, null, 2131742426, guessFileName))).k(true);
                                                             break;
                                                         }
                                                     } catch (Exception e32) {
-                                                        ve4.g(e32, true);
+                                                        ef4.g(e32, true);
                                                         return;
                                                     }
                                                 }
@@ -653,7 +653,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                     lw0Var22.getContext().startActivity(intent);
                                                     break;
                                                 } catch (Exception e42) {
-                                                    ve4.g(e42, true);
+                                                    ef4.g(e42, true);
                                                     lw0Var22.loadUrl(str6);
                                                     return;
                                                 }
@@ -679,7 +679,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                         lw0Var3.getContext().startActivity(intent2);
                                                         break;
                                                     } catch (Exception e52) {
-                                                        ve4.g(e52, true);
+                                                        ef4.g(e52, true);
                                                         lw0Var3.loadUrl(str6);
                                                         return;
                                                     }
@@ -692,10 +692,10 @@ public final class xv0 implements View.OnLongClickListener {
                                     }
                                 }
                             };
-                            g2.L = charSequenceArr322;
-                            g2.K = onClickListener322;
-                            g2.show();
-                            lw0Var2.G = g2;
+                            h2.L = charSequenceArr322;
+                            h2.K = onClickListener322;
+                            h2.show();
+                            lw0Var2.G = h2;
                     }
                 }
             });
@@ -735,21 +735,21 @@ public final class xv0 implements View.OnLongClickListener {
                 switch (b3) {
                     case 0:
                         lw0 lw0Var = xv0Var.a;
-                        ly0 g = ep9.g(1, null, lw0Var.getContext(), false);
+                        ly0 h = io9.h(1, null, lw0Var.getContext(), false);
                         try {
                             parse = Uri.parse(str5);
                         } catch (Exception e) {
                             try {
-                                ve4.g(e, false);
+                                ef4.g(e, false);
                             } catch (Exception e2) {
                                 e = e2;
                                 str = str5;
-                                ve4.g(e, true);
+                                ef4.g(e, true);
                                 str2 = str;
-                                g.Q = true;
-                                g.O = str2;
-                                g.P = false;
-                                CharSequence[] charSequenceArr22 = {qf6.M0(2131747506, null), qf6.M0(2131747508, null), qf6.M0(2131751724, null)};
+                                h.Q = true;
+                                h.O = str2;
+                                h.P = false;
+                                CharSequence[] charSequenceArr22 = {ag6.M0(2131747466, null), ag6.M0(2131747468, null), ag6.M0(2131751724, null)};
                                 DialogInterface.OnClickListener onClickListener22 = new DialogInterface.OnClickListener() { // from class: wv0
                                     @Override // android.content.DialogInterface.OnClickListener
                                     public final void onClick(DialogInterface dialogInterface, int i) {
@@ -777,7 +777,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                             }
                                                             DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
                                                             request.setMimeType("image/*");
-                                                            request.setDescription(qf6.M0(2131742469, null));
+                                                            request.setDescription(ag6.M0(2131742427, null));
                                                             request.setNotificationVisibility(1);
                                                             request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
                                                             DownloadManager downloadManager = (DownloadManager) lw0Var22.getContext().getSystemService("download");
@@ -786,11 +786,11 @@ public final class xv0 implements View.OnLongClickListener {
                                                             }
                                                             pw0 pw0Var2 = lw0Var22.R;
                                                             if (pw0Var2 != null) {
-                                                                new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742468, guessFileName))).k(true);
+                                                                new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(ag6.a0(null, null, 2131742426, guessFileName))).k(true);
                                                                 break;
                                                             }
                                                         } catch (Exception e32) {
-                                                            ve4.g(e32, true);
+                                                            ef4.g(e32, true);
                                                             return;
                                                         }
                                                     }
@@ -802,7 +802,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                         lw0Var22.getContext().startActivity(intent);
                                                         break;
                                                     } catch (Exception e42) {
-                                                        ve4.g(e42, true);
+                                                        ef4.g(e42, true);
                                                         lw0Var22.loadUrl(str6);
                                                         return;
                                                     }
@@ -828,7 +828,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                             lw0Var3.getContext().startActivity(intent2);
                                                             break;
                                                         } catch (Exception e52) {
-                                                            ve4.g(e52, true);
+                                                            ef4.g(e52, true);
                                                             lw0Var3.loadUrl(str6);
                                                             return;
                                                         }
@@ -841,20 +841,20 @@ public final class xv0 implements View.OnLongClickListener {
                                         }
                                     }
                                 };
-                                g.L = charSequenceArr22;
-                                g.K = onClickListener22;
-                                g.show();
-                                lw0Var.G = g;
+                                h.L = charSequenceArr22;
+                                h.K = onClickListener22;
+                                h.show();
+                                lw0Var.G = h;
                                 return;
                             }
                         }
                         if (parse != null && !parse.getScheme().equalsIgnoreCase("data")) {
                             str = l11.x(parse, null, null, l11.a(parse.getHost()), null);
                             str2 = URLDecoder.decode(str.replaceAll("\\+", "%2b"), "UTF-8");
-                            g.Q = true;
-                            g.O = str2;
-                            g.P = false;
-                            CharSequence[] charSequenceArr222 = {qf6.M0(2131747506, null), qf6.M0(2131747508, null), qf6.M0(2131751724, null)};
+                            h.Q = true;
+                            h.O = str2;
+                            h.P = false;
+                            CharSequence[] charSequenceArr222 = {ag6.M0(2131747466, null), ag6.M0(2131747468, null), ag6.M0(2131751724, null)};
                             DialogInterface.OnClickListener onClickListener222 = new DialogInterface.OnClickListener() { // from class: wv0
                                 @Override // android.content.DialogInterface.OnClickListener
                                 public final void onClick(DialogInterface dialogInterface, int i) {
@@ -882,7 +882,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                         }
                                                         DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
                                                         request.setMimeType("image/*");
-                                                        request.setDescription(qf6.M0(2131742469, null));
+                                                        request.setDescription(ag6.M0(2131742427, null));
                                                         request.setNotificationVisibility(1);
                                                         request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
                                                         DownloadManager downloadManager = (DownloadManager) lw0Var22.getContext().getSystemService("download");
@@ -891,11 +891,11 @@ public final class xv0 implements View.OnLongClickListener {
                                                         }
                                                         pw0 pw0Var2 = lw0Var22.R;
                                                         if (pw0Var2 != null) {
-                                                            new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742468, guessFileName))).k(true);
+                                                            new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(ag6.a0(null, null, 2131742426, guessFileName))).k(true);
                                                             break;
                                                         }
                                                     } catch (Exception e32) {
-                                                        ve4.g(e32, true);
+                                                        ef4.g(e32, true);
                                                         return;
                                                     }
                                                 }
@@ -907,7 +907,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                     lw0Var22.getContext().startActivity(intent);
                                                     break;
                                                 } catch (Exception e42) {
-                                                    ve4.g(e42, true);
+                                                    ef4.g(e42, true);
                                                     lw0Var22.loadUrl(str6);
                                                     return;
                                                 }
@@ -933,7 +933,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                         lw0Var3.getContext().startActivity(intent2);
                                                         break;
                                                     } catch (Exception e52) {
-                                                        ve4.g(e52, true);
+                                                        ef4.g(e52, true);
                                                         lw0Var3.loadUrl(str6);
                                                         return;
                                                     }
@@ -946,17 +946,17 @@ public final class xv0 implements View.OnLongClickListener {
                                     }
                                 }
                             };
-                            g.L = charSequenceArr222;
-                            g.K = onClickListener222;
-                            g.show();
-                            lw0Var.G = g;
+                            h.L = charSequenceArr222;
+                            h.K = onClickListener222;
+                            h.show();
+                            lw0Var.G = h;
                         }
                         str = str5;
                         str2 = URLDecoder.decode(str.replaceAll("\\+", "%2b"), "UTF-8");
-                        g.Q = true;
-                        g.O = str2;
-                        g.P = false;
-                        CharSequence[] charSequenceArr2222 = {qf6.M0(2131747506, null), qf6.M0(2131747508, null), qf6.M0(2131751724, null)};
+                        h.Q = true;
+                        h.O = str2;
+                        h.P = false;
+                        CharSequence[] charSequenceArr2222 = {ag6.M0(2131747466, null), ag6.M0(2131747468, null), ag6.M0(2131751724, null)};
                         DialogInterface.OnClickListener onClickListener2222 = new DialogInterface.OnClickListener() { // from class: wv0
                             @Override // android.content.DialogInterface.OnClickListener
                             public final void onClick(DialogInterface dialogInterface, int i) {
@@ -984,7 +984,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                     }
                                                     DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
                                                     request.setMimeType("image/*");
-                                                    request.setDescription(qf6.M0(2131742469, null));
+                                                    request.setDescription(ag6.M0(2131742427, null));
                                                     request.setNotificationVisibility(1);
                                                     request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
                                                     DownloadManager downloadManager = (DownloadManager) lw0Var22.getContext().getSystemService("download");
@@ -993,11 +993,11 @@ public final class xv0 implements View.OnLongClickListener {
                                                     }
                                                     pw0 pw0Var2 = lw0Var22.R;
                                                     if (pw0Var2 != null) {
-                                                        new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742468, guessFileName))).k(true);
+                                                        new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(ag6.a0(null, null, 2131742426, guessFileName))).k(true);
                                                         break;
                                                     }
                                                 } catch (Exception e32) {
-                                                    ve4.g(e32, true);
+                                                    ef4.g(e32, true);
                                                     return;
                                                 }
                                             }
@@ -1009,7 +1009,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                 lw0Var22.getContext().startActivity(intent);
                                                 break;
                                             } catch (Exception e42) {
-                                                ve4.g(e42, true);
+                                                ef4.g(e42, true);
                                                 lw0Var22.loadUrl(str6);
                                                 return;
                                             }
@@ -1035,7 +1035,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                     lw0Var3.getContext().startActivity(intent2);
                                                     break;
                                                 } catch (Exception e52) {
-                                                    ve4.g(e52, true);
+                                                    ef4.g(e52, true);
                                                     lw0Var3.loadUrl(str6);
                                                     return;
                                                 }
@@ -1048,30 +1048,30 @@ public final class xv0 implements View.OnLongClickListener {
                                 }
                             }
                         };
-                        g.L = charSequenceArr2222;
-                        g.K = onClickListener2222;
-                        g.show();
-                        lw0Var.G = g;
+                        h.L = charSequenceArr2222;
+                        h.K = onClickListener2222;
+                        h.show();
+                        lw0Var.G = h;
                         break;
                     default:
                         lw0 lw0Var2 = xv0Var.a;
-                        ly0 g2 = ep9.g(1, null, lw0Var2.getContext(), false);
+                        ly0 h2 = io9.h(1, null, lw0Var2.getContext(), false);
                         try {
                             Uri parse2 = Uri.parse(str5);
                             str3 = l11.x(parse2, null, null, l11.a(parse2.getHost()), null);
                         } catch (Exception e3) {
                             try {
-                                ve4.g(e3, false);
+                                ef4.g(e3, false);
                                 str3 = str5;
                             } catch (Exception e4) {
                                 e = e4;
                                 str3 = str5;
-                                ve4.g(e, true);
+                                ef4.g(e, true);
                                 str4 = str3;
-                                g2.Q = true;
-                                g2.O = str4;
-                                g2.P = false;
-                                CharSequence[] charSequenceArr322 = {qf6.M0(2131747508, null), qf6.M0(2131754934, null), qf6.M0(2131751719, null)};
+                                h2.Q = true;
+                                h2.O = str4;
+                                h2.P = false;
+                                CharSequence[] charSequenceArr322 = {ag6.M0(2131747468, null), ag6.M0(2131754934, null), ag6.M0(2131751719, null)};
                                 DialogInterface.OnClickListener onClickListener322 = new DialogInterface.OnClickListener() { // from class: wv0
                                     @Override // android.content.DialogInterface.OnClickListener
                                     public final void onClick(DialogInterface dialogInterface, int i) {
@@ -1099,7 +1099,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                             }
                                                             DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
                                                             request.setMimeType("image/*");
-                                                            request.setDescription(qf6.M0(2131742469, null));
+                                                            request.setDescription(ag6.M0(2131742427, null));
                                                             request.setNotificationVisibility(1);
                                                             request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
                                                             DownloadManager downloadManager = (DownloadManager) lw0Var22.getContext().getSystemService("download");
@@ -1108,11 +1108,11 @@ public final class xv0 implements View.OnLongClickListener {
                                                             }
                                                             pw0 pw0Var2 = lw0Var22.R;
                                                             if (pw0Var2 != null) {
-                                                                new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742468, guessFileName))).k(true);
+                                                                new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(ag6.a0(null, null, 2131742426, guessFileName))).k(true);
                                                                 break;
                                                             }
                                                         } catch (Exception e32) {
-                                                            ve4.g(e32, true);
+                                                            ef4.g(e32, true);
                                                             return;
                                                         }
                                                     }
@@ -1124,7 +1124,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                         lw0Var22.getContext().startActivity(intent);
                                                         break;
                                                     } catch (Exception e42) {
-                                                        ve4.g(e42, true);
+                                                        ef4.g(e42, true);
                                                         lw0Var22.loadUrl(str6);
                                                         return;
                                                     }
@@ -1150,7 +1150,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                             lw0Var3.getContext().startActivity(intent2);
                                                             break;
                                                         } catch (Exception e52) {
-                                                            ve4.g(e52, true);
+                                                            ef4.g(e52, true);
                                                             lw0Var3.loadUrl(str6);
                                                             return;
                                                         }
@@ -1163,22 +1163,22 @@ public final class xv0 implements View.OnLongClickListener {
                                         }
                                     }
                                 };
-                                g2.L = charSequenceArr322;
-                                g2.K = onClickListener322;
-                                g2.show();
-                                lw0Var2.G = g2;
+                                h2.L = charSequenceArr322;
+                                h2.K = onClickListener322;
+                                h2.show();
+                                lw0Var2.G = h2;
                             }
                         }
                         try {
                             str4 = URLDecoder.decode(str3.replaceAll("\\+", "%2b"), "UTF-8");
                         } catch (Exception e5) {
                             e = e5;
-                            ve4.g(e, true);
+                            ef4.g(e, true);
                             str4 = str3;
-                            g2.Q = true;
-                            g2.O = str4;
-                            g2.P = false;
-                            CharSequence[] charSequenceArr3222 = {qf6.M0(2131747508, null), qf6.M0(2131754934, null), qf6.M0(2131751719, null)};
+                            h2.Q = true;
+                            h2.O = str4;
+                            h2.P = false;
+                            CharSequence[] charSequenceArr3222 = {ag6.M0(2131747468, null), ag6.M0(2131754934, null), ag6.M0(2131751719, null)};
                             DialogInterface.OnClickListener onClickListener3222 = new DialogInterface.OnClickListener() { // from class: wv0
                                 @Override // android.content.DialogInterface.OnClickListener
                                 public final void onClick(DialogInterface dialogInterface, int i) {
@@ -1206,7 +1206,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                         }
                                                         DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
                                                         request.setMimeType("image/*");
-                                                        request.setDescription(qf6.M0(2131742469, null));
+                                                        request.setDescription(ag6.M0(2131742427, null));
                                                         request.setNotificationVisibility(1);
                                                         request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
                                                         DownloadManager downloadManager = (DownloadManager) lw0Var22.getContext().getSystemService("download");
@@ -1215,11 +1215,11 @@ public final class xv0 implements View.OnLongClickListener {
                                                         }
                                                         pw0 pw0Var2 = lw0Var22.R;
                                                         if (pw0Var2 != null) {
-                                                            new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742468, guessFileName))).k(true);
+                                                            new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(ag6.a0(null, null, 2131742426, guessFileName))).k(true);
                                                             break;
                                                         }
                                                     } catch (Exception e32) {
-                                                        ve4.g(e32, true);
+                                                        ef4.g(e32, true);
                                                         return;
                                                     }
                                                 }
@@ -1231,7 +1231,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                     lw0Var22.getContext().startActivity(intent);
                                                     break;
                                                 } catch (Exception e42) {
-                                                    ve4.g(e42, true);
+                                                    ef4.g(e42, true);
                                                     lw0Var22.loadUrl(str6);
                                                     return;
                                                 }
@@ -1257,7 +1257,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                         lw0Var3.getContext().startActivity(intent2);
                                                         break;
                                                     } catch (Exception e52) {
-                                                        ve4.g(e52, true);
+                                                        ef4.g(e52, true);
                                                         lw0Var3.loadUrl(str6);
                                                         return;
                                                     }
@@ -1270,15 +1270,15 @@ public final class xv0 implements View.OnLongClickListener {
                                     }
                                 }
                             };
-                            g2.L = charSequenceArr3222;
-                            g2.K = onClickListener3222;
-                            g2.show();
-                            lw0Var2.G = g2;
+                            h2.L = charSequenceArr3222;
+                            h2.K = onClickListener3222;
+                            h2.show();
+                            lw0Var2.G = h2;
                         }
-                        g2.Q = true;
-                        g2.O = str4;
-                        g2.P = false;
-                        CharSequence[] charSequenceArr32222 = {qf6.M0(2131747508, null), qf6.M0(2131754934, null), qf6.M0(2131751719, null)};
+                        h2.Q = true;
+                        h2.O = str4;
+                        h2.P = false;
+                        CharSequence[] charSequenceArr32222 = {ag6.M0(2131747468, null), ag6.M0(2131754934, null), ag6.M0(2131751719, null)};
                         DialogInterface.OnClickListener onClickListener32222 = new DialogInterface.OnClickListener() { // from class: wv0
                             @Override // android.content.DialogInterface.OnClickListener
                             public final void onClick(DialogInterface dialogInterface, int i) {
@@ -1306,7 +1306,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                     }
                                                     DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str6));
                                                     request.setMimeType("image/*");
-                                                    request.setDescription(qf6.M0(2131742469, null));
+                                                    request.setDescription(ag6.M0(2131742427, null));
                                                     request.setNotificationVisibility(1);
                                                     request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, guessFileName);
                                                     DownloadManager downloadManager = (DownloadManager) lw0Var22.getContext().getSystemService("download");
@@ -1315,11 +1315,11 @@ public final class xv0 implements View.OnLongClickListener {
                                                     }
                                                     pw0 pw0Var2 = lw0Var22.R;
                                                     if (pw0Var2 != null) {
-                                                        new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(qf6.a0(null, null, 2131742468, guessFileName))).k(true);
+                                                        new c41(pw0Var2, pw0Var2.e).Q(R.raw.ic_download, 36, pl.U2(ag6.a0(null, null, 2131742426, guessFileName))).k(true);
                                                         break;
                                                     }
                                                 } catch (Exception e32) {
-                                                    ve4.g(e32, true);
+                                                    ef4.g(e32, true);
                                                     return;
                                                 }
                                             }
@@ -1331,7 +1331,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                 lw0Var22.getContext().startActivity(intent);
                                                 break;
                                             } catch (Exception e42) {
-                                                ve4.g(e42, true);
+                                                ef4.g(e42, true);
                                                 lw0Var22.loadUrl(str6);
                                                 return;
                                             }
@@ -1357,7 +1357,7 @@ public final class xv0 implements View.OnLongClickListener {
                                                     lw0Var3.getContext().startActivity(intent2);
                                                     break;
                                                 } catch (Exception e52) {
-                                                    ve4.g(e52, true);
+                                                    ef4.g(e52, true);
                                                     lw0Var3.loadUrl(str6);
                                                     return;
                                                 }
@@ -1370,10 +1370,10 @@ public final class xv0 implements View.OnLongClickListener {
                                 }
                             }
                         };
-                        g2.L = charSequenceArr32222;
-                        g2.K = onClickListener32222;
-                        g2.show();
-                        lw0Var2.G = g2;
+                        h2.L = charSequenceArr32222;
+                        h2.K = onClickListener32222;
+                        h2.show();
+                        lw0Var2.G = h2;
                 }
             }
         });

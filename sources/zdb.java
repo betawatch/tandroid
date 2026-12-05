@@ -1,38 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zdb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ feb b;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-    public /* synthetic */ zdb(feb febVar, byte b) {
-        this.a = b;
-        this.b = febVar;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class zdb extends ImageReceiver {
+    public final /* synthetic */ Runnable[] K1;
+    public final /* synthetic */ nw0 L1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zdb(Runnable[] runnableArr, nw0 nw0Var) {
+        super(null);
+        this.K1 = runnableArr;
+        this.L1 = nw0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        feb febVar = this.b;
-        switch (b) {
-            case 0:
-                febVar.b();
-                break;
-            case 1:
-                pl.e3(new zdb(febVar, (byte) 0));
-                break;
-            case 2:
-                febVar.dismiss();
-                break;
-            default:
-                bn9 bn9Var = febVar.I;
-                if (bn9Var != null) {
-                    bn9Var.a(null);
-                    febVar.I = null;
-                }
-                febVar.dismiss();
-                break;
+    @Override // org.telegram.messenger.ImageReceiver
+    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
+        boolean h0 = super.h0(drawable, str, i, z, i2);
+        Runnable runnable = this.K1[0];
+        if (runnable != null) {
+            pl.r(runnable);
+            ((xdb) this.L1.d).run();
         }
+        pl.e3(new icb(this, (byte) 5));
+        return h0;
     }
 }

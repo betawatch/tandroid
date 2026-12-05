@@ -1,7 +1,96 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.net.Uri;
+import android.util.Base64;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public interface z83 {
-    int read(byte[] bArr, int i, int i2);
+public final class z83 extends qg0 {
+    public m93 a;
+    public byte[] b;
+    public int c;
+    public int d;
+
+    @Override // g93
+    public final void close() {
+        if (this.b != null) {
+            this.b = null;
+            transferEnded();
+        }
+        this.a = null;
+    }
+
+    @Override // g93
+    public final Uri getUri() {
+        m93 m93Var = this.a;
+        if (m93Var != null) {
+            return m93Var.a;
+        }
+        return null;
+    }
+
+    @Override // g93
+    public final long open(m93 m93Var) {
+        byte[] decode;
+        transferInitializing(m93Var);
+        this.a = m93Var;
+        Uri uri = m93Var.a;
+        long j = m93Var.f;
+        Uri normalizeScheme = uri.normalizeScheme();
+        String scheme = normalizeScheme.getScheme();
+        q4f.h("data".equals(scheme), "Unsupported scheme: %s", scheme);
+        String schemeSpecificPart = normalizeScheme.getSchemeSpecificPart();
+        String str = wjc.a;
+        String[] split = schemeSpecificPart.split(",", -1);
+        if (split.length != 2) {
+            throw new o48("Unexpected URI format: " + normalizeScheme, null, true, 0);
+        }
+        String str2 = split[1];
+        if (split[0].contains(";base64")) {
+            try {
+                decode = Base64.decode(str2, 0);
+                this.b = decode;
+            } catch (IllegalArgumentException e) {
+                throw new o48(a10.i("Error while parsing Base64 encoded string: ", str2), e, true, 0);
+            }
+        } else {
+            decode = URLDecoder.decode(str2, StandardCharsets.US_ASCII.name()).getBytes(StandardCharsets.UTF_8);
+            this.b = decode;
+        }
+        long j2 = m93Var.e;
+        if (j2 > decode.length) {
+            this.b = null;
+            throw new j93(2008);
+        }
+        int i = (int) j2;
+        this.c = i;
+        int length = decode.length - i;
+        this.d = length;
+        if (j != -1) {
+            this.d = (int) Math.min(length, j);
+        }
+        transferStarted(m93Var);
+        return j != -1 ? j : this.d;
+    }
+
+    @Override // y83
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        int i3 = this.d;
+        if (i3 == 0) {
+            return -1;
+        }
+        int min = Math.min(i2, i3);
+        byte[] bArr2 = this.b;
+        String str = wjc.a;
+        System.arraycopy(bArr2, this.c, bArr, i, min);
+        this.c += min;
+        this.d -= min;
+        bytesTransferred(min);
+        return min;
+    }
 }

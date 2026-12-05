@@ -1,303 +1,106 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.RecordingCanvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class t15 {
-    public static final ColorMatrixColorFilter v = new ColorMatrixColorFilter(new ColorMatrix());
-    public int b;
-    public um5 c;
-    public FrameLayout d;
-    public boolean j;
-    public ColorMatrixColorFilter k;
-    public boolean l;
-    public int p;
-    public int q;
-    public int r;
-    public int s;
-    public int t;
-    public int u;
-    public final ArrayList a = new ArrayList();
-    public final RenderNode e = xl1.m();
-    public final s15 f = new s15(this, 1);
-    public final s15 g = new s15(this, 2);
-    public final s15 h = new s15(this, 3);
-    public final s15 i = new s15(this, 4);
-    public byte m = 1;
-    public byte n = 1;
-    public int o = 1;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public abstract class t15 extends ly0 {
+    public static final /* synthetic */ int h1 = 0;
 
-    public static int a(int i, int i2) {
-        int i3 = i % i2;
-        return i3 > i2 / 2 ? i3 - i2 : i3 < (-i2) / 2 ? i3 + i2 : i3;
-    }
-
-    public final void b(int i, Canvas canvas, RectF rectF, int i2, float f, float f2) {
-        for (int i3 = 0; i3 < this.b; i3++) {
-            r15 r15Var = (r15) this.a.get(i3);
-            if (RectF.intersects(r15Var.a, rectF)) {
-                RectF rectF2 = en4.c(i) ? r15Var.d : r15Var.c;
-                byte b = en4.c(i) ? r15Var.p : r15Var.o;
-                canvas.save();
-                float f3 = i2 << 1;
-                RectF rectF3 = r15Var.a;
-                float f4 = i2;
-                canvas.clipRect(((rectF3.left - f3) - f) / f4, ((rectF3.top - f3) - f2) / f4, ((rectF3.right + f3) - f) / f4, ((rectF3.bottom + f3) - f2) / f4);
-                canvas.translate((rectF2.left - f) / f4, (rectF2.top - f2) / f4);
-                if (b != i2) {
-                    float f5 = b / f4;
-                    canvas.scale(f5, f5);
-                }
-                canvas.drawRenderNode(r15Var.a(i));
-                canvas.restore();
-            }
-        }
-    }
-
-    public final void c(Canvas canvas, int i, float f, float f2, float f3, float f4) {
-        for (int i2 = 0; i2 < this.b; i2++) {
-            r15 r15Var = (r15) this.a.get(i2);
-            if (r15Var.a.intersects(f, f2, f3, f4)) {
-                RectF rectF = en4.c(i) ? r15Var.d : r15Var.c;
-                byte b = en4.c(i) ? r15Var.p : r15Var.o;
-                RenderNode a = r15Var.a(i);
-                canvas.save();
-                canvas.clipRect(r15Var.a);
-                canvas.translate(rectF.left, rectF.top);
-                float f5 = b;
-                canvas.scale(f5, f5);
-                canvas.drawRenderNode(a);
-                canvas.restore();
-            }
-        }
-    }
-
-    public final s15 d(int i) {
-        int F = op8.F(i);
-        if (F == 0) {
-            return this.f;
-        }
-        if (F == 1) {
-            return this.g;
-        }
-        if (F == 2) {
-            return this.h;
-        }
-        if (F == 3) {
-            this.j = true;
-            return this.i;
-        }
-        pf6.i("Unknown source index: ".concat(en4.B(i)));
-        return null;
-    }
-
-    public final void e() {
-        int i;
-        int ceil;
-        r15 r15Var;
+    public t15(Activity activity, e eVar) {
+        super(activity, true);
+        int i = 0;
+        this.u0 = false;
+        this.t0 = false;
+        LinearLayout l = tg4.l(activity, 1);
+        this.N = l;
+        x89 x89Var = new x89(activity);
+        x89Var.setAutoRepeat(true);
+        x89Var.f(R.raw.utyan_gigagroup, rt7.E1, rt7.E1, null);
+        x89Var.d();
+        l.addView(x89Var, j0f.t(rt7.p2, rt7.p2, 49, 17, 30, 17, 0));
+        TextView textView = new TextView(activity);
+        xq8.v(textView, 1, 24.0f);
+        xq8.x(textView, lvb.j5, null, null, 2131749317);
+        l.addView(textView, j0f.t(-2, -2, 49, 17, 18, 17, 0));
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(1);
+        l.addView(linearLayout, j0f.t(-2, -2, 1, 0, 12, 0, 0));
         int i2 = 0;
         while (true) {
-            int i3 = this.b;
-            ArrayList arrayList = this.a;
-            if (i2 >= i3) {
-                this.e.setPosition(0, 0, this.d.getWidth(), this.d.getHeight());
-                RecordingCanvas beginRecording = this.e.beginRecording();
-                for (int i4 = 0; i4 < this.b; i4++) {
-                    r15 r15Var2 = (r15) arrayList.get(i4);
-                    beginRecording.save();
-                    RectF rectF = r15Var2.a;
-                    RectF rectF2 = r15Var2.c;
-                    beginRecording.clipRect(rectF);
-                    beginRecording.translate(rectF2.left, rectF2.top);
-                    float f = r15Var2.o;
-                    beginRecording.scale(f, f);
-                    beginRecording.drawRenderNode(r15Var2.e);
-                    beginRecording.restore();
-                    beginRecording.drawRect(r15Var2.a, wtb.Jm);
-                    beginRecording.drawRect(rectF2, wtb.Im);
-                }
-                this.e.endRecording();
+            byte b = 2;
+            if (i2 >= 3) {
+                int i3 = i;
+                s15 s15Var = new s15(activity);
+                View view = new View(activity);
+                s15Var.a = view;
+                int i4 = lvb.Fi;
+                float[] fArr = new float[1];
+                fArr[i3] = 4.0f;
+                view.setBackground(dvb.f(i4, fArr));
+                s15Var.addView(view, j0f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+                TextView textView2 = new TextView(activity);
+                s15Var.b = textView2;
+                textView2.setLines(1);
+                textView2.setSingleLine(true);
+                textView2.setGravity(1);
+                textView2.setEllipsize(TextUtils.TruncateAt.END);
+                textView2.setGravity(17);
+                tg4.x(textView2, lvb.Ji, null, 1, 14.0f);
+                s15Var.addView(textView2, j0f.e(-2, -2, 17));
+                s15Var.setBackground(null);
+                s15Var.setText(ag6.M0(2131749318, null));
+                view.setOnClickListener(new d05(this, activity, eVar, b));
+                l.addView(s15Var, j0f.t(-1, 50, 51, 0, 29, 0, 0));
+                TextView textView3 = new TextView(activity);
+                textView3.setTextSize(1, 14.0f);
+                xq8.x(textView3, lvb.n5, null, null, 2131749323);
+                textView3.setGravity(17);
+                l.addView(textView3, j0f.t(-2, 48, 49, 17, 0, 17, 16));
+                textView3.setOnClickListener(new kj3(this, (byte) 26));
                 return;
             }
-            r15 r15Var3 = (r15) arrayList.get(i2);
-            um5 um5Var = this.c;
-            boolean z = this.j;
-            int width = this.d.getWidth();
-            int height = this.d.getHeight();
-            RectF rectF3 = r15Var3.c;
-            RectF rectF4 = r15Var3.d;
-            float f2 = r15Var3.s;
-            byte b = r15Var3.o;
-            if (f2 <= 0.0f) {
-                i = i2;
-                ceil = 0;
+            LinearLayout l2 = tg4.l(activity, i);
+            linearLayout.addView(l2, j0f.t(-2, -2, ag6.a0 ? 5 : 3, 0, 8, 0, 0));
+            ImageView imageView = new ImageView(activity);
+            int i5 = lvb.r5;
+            jwb.s(imageView, i5, null, PorterDuff.Mode.MULTIPLY);
+            imageView.setImageResource(R.drawable.list_circle);
+            TextView textView4 = new TextView(activity);
+            int i6 = i;
+            textView4.setTextSize(1, 15.0f);
+            jwb.X(textView4, i5, null);
+            textView4.setGravity((ag6.a0 ? 5 : 3) | 16);
+            textView4.setMaxWidth(pl.M(260.0f));
+            if (i2 == 0) {
+                textView4.setText(ag6.M0(2131749321, null));
+            } else if (i2 == 1) {
+                textView4.setText(ag6.M0(2131749320, null));
+            } else if (i2 == 2) {
+                textView4.setText(ag6.M0(2131749319, null));
+            }
+            if (ag6.a0) {
+                l2.addView(textView4, j0f.o(-2, -2));
+                l2.addView(imageView, j0f.k(8.0f, 7.0f, 0.0f, 0.0f, -2, -2));
             } else {
-                i = i2;
-                ceil = ((int) Math.ceil(zzb.f(f2, 0.57735f, 0.5f, 3.0f))) * b;
+                l2.addView(imageView, j0f.k(0.0f, 8.0f, 8.0f, 0.0f, -2, -2));
+                l2.addView(textView4, j0f.o(-2, -2));
             }
-            int ceil2 = (r15Var3.q / 2) + (r15Var3.t <= 0.0f ? 0 : ((int) Math.ceil(zzb.f(r2, 0.57735f, 0.5f, 3.0f))) * r15Var3.p) + ceil + 1;
-            RectF rectF5 = r15Var3.r;
-            rectF5.set(r15Var3.a);
-            float f3 = -ceil2;
-            rectF5.inset(f3, f3);
-            Rect rect = r15Var3.b;
-            int i5 = r15Var3.q;
-            if (i5 <= 0) {
-                pf6.i("n must be positive");
-                return;
-            }
-            float f4 = i5;
-            rect.left = ((int) Math.floor(rectF5.left / f4)) * i5;
-            rect.top = ((int) Math.floor(rectF5.top / f4)) * i5;
-            rect.right = ((int) Math.ceil(rectF5.right / f4)) * i5;
-            rect.bottom = ((int) Math.ceil(rectF5.bottom / f4)) * i5;
-            rectF3.set(rect);
-            rectF3.offset(r15Var3.u, r15Var3.v);
-            rectF4.set(rect);
-            rectF4.offset(r15Var3.w, r15Var3.x);
-            byte b2 = r15Var3.p;
-            float f5 = rectF4.left;
-            if (f5 < 0.0f) {
-                r15Var = r15Var3;
-                rectF4.left = (((float) Math.ceil((-f5) / r13)) * b2) + f5;
-            } else {
-                r15Var = r15Var3;
-            }
-            float f6 = rectF4.top;
-            if (f6 < 0.0f) {
-                rectF4.top = (((float) Math.ceil((-f6) / r11)) * b2) + f6;
-            }
-            if (width > 0) {
-                float f7 = rectF4.right;
-                if (f7 > width) {
-                    rectF4.right = f7 - (((float) Math.ceil((f7 - r3) / r6)) * b2);
-                }
-            }
-            if (height > 0) {
-                float f8 = rectF4.bottom;
-                if (f8 > height) {
-                    rectF4.bottom = f8 - (((float) Math.ceil((f8 - r3) / r6)) * b2);
-                }
-            }
-            r15Var.k = rect.width() / r15Var.o;
-            r15Var.l = rect.height() / r15Var.o;
-            r15Var.m = Math.max(1, Math.round(rectF4.width() / r15Var.p));
-            r15Var.n = Math.max(1, Math.round(rectF4.height() / r15Var.p));
-            r15Var.e.setPosition(0, 0, r15Var.k, r15Var.l);
-            RecordingCanvas beginRecording2 = r15Var.e.beginRecording();
-            beginRecording2.save();
-            float f9 = 1.0f / r15Var.o;
-            beginRecording2.scale(f9, f9, 0.0f, 0.0f);
-            beginRecording2.translate(-rectF3.left, -rectF3.top);
-            um5Var.e(beginRecording2, rectF3);
-            beginRecording2.restore();
-            r15Var.e.endRecording();
-            r15Var.f.setPosition(0, 0, r15Var.k, r15Var.l);
-            r15Var.f.beginRecording().drawRenderNode(r15Var.e);
-            r15Var.f.endRecording();
-            r15Var.g.setPosition(0, 0, r15Var.m, r15Var.n);
-            RecordingCanvas beginRecording3 = r15Var.g.beginRecording();
-            float f10 = rectF3.left - rectF4.left;
-            float f11 = r15Var.p;
-            beginRecording3.translate(f10 / f11, (rectF3.top - rectF4.top) / f11);
-            byte b3 = r15Var.o;
-            byte b4 = r15Var.p;
-            if (b3 != b4) {
-                float f12 = b3 / b4;
-                beginRecording3.scale(f12, f12);
-            }
-            beginRecording3.drawRenderNode(r15Var.f);
-            r15Var.g.endRecording();
-            if (z) {
-                r15Var.h.setPosition(0, 0, r15Var.k, r15Var.l);
-                r15Var.h.beginRecording().drawRenderNode(r15Var.e);
-                r15Var.h.endRecording();
-                r15Var.i.setPosition(0, 0, r15Var.m, r15Var.n);
-                RecordingCanvas beginRecording4 = r15Var.i.beginRecording();
-                float f13 = rectF3.left - rectF4.left;
-                float f14 = r15Var.p;
-                beginRecording4.translate(f13 / f14, (rectF3.top - rectF4.top) / f14);
-                byte b5 = r15Var.o;
-                byte b6 = r15Var.p;
-                if (b5 != b6) {
-                    float f15 = b5 / b6;
-                    beginRecording4.scale(f15, f15);
-                }
-                beginRecording4.drawRenderNode(r15Var.h);
-                r15Var.i.endRecording();
-            }
-            i2 = i + 1;
+            i2++;
+            i = i6;
         }
     }
 
-    public final void f(boolean z) {
-        if (this.l == z) {
-            return;
-        }
-        this.l = z;
-        byte b = z ? (byte) 5 : (byte) 1;
-        this.m = b;
-        byte b2 = z ? (byte) 10 : (byte) 1;
-        this.n = b2;
-        this.o = Math.max((int) b, (int) b2);
-        for (int i = 0; i < this.b; i++) {
-            ((r15) this.a.get(i)).b(this.m, this.n, this.o);
-        }
-        h();
-    }
+    public abstract void z0();
 
-    public final void g(p25 p25Var) {
-        ArrayList arrayList;
-        this.b = p25Var.b;
-        while (true) {
-            int i = this.b;
-            arrayList = this.a;
-            if (i <= arrayList.size()) {
-                break;
-            } else {
-                arrayList.add(new r15(arrayList.size()));
-            }
-        }
-        for (int i2 = 0; i2 < this.b; i2++) {
-            r15 r15Var = (r15) arrayList.get(i2);
-            r15Var.a.set(p25Var.c(i2));
-            r15Var.b(this.m, this.n, this.o);
-            r15Var.c(this.k);
-            int i3 = this.p;
-            int i4 = this.q;
-            int i5 = this.r;
-            int i6 = this.s;
-            r15Var.u = i3;
-            r15Var.v = i4;
-            r15Var.w = i5;
-            r15Var.x = i6;
-        }
-    }
-
-    public final void h() {
-        this.p = -a(this.t, this.m);
-        this.q = -a(this.u, this.m);
-        this.r = -a(this.t, this.n);
-        this.s = -a(this.u, this.n);
-        for (int i = 0; i < this.b; i++) {
-            r15 r15Var = (r15) this.a.get(i);
-            int i2 = this.p;
-            int i3 = this.q;
-            int i4 = this.r;
-            int i5 = this.s;
-            r15Var.u = i2;
-            r15Var.v = i3;
-            r15Var.w = i4;
-            r15Var.x = i5;
-        }
+    public void y0() {
     }
 }

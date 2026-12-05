@@ -1,42 +1,19 @@
 // default package
 
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicReference;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class dm1 {
-    public float a;
-    public float b;
-    public int c;
-    public StaticLayout d;
-    public TextPaint e;
-    public final ArrayList f = new ArrayList();
-    public final AtomicReference g = new AtomicReference();
-    public lm h;
-    public final /* synthetic */ fm1 i;
+    public boolean a;
+    public boolean b;
+    public float c = 1.0f;
+    public final /* synthetic */ em1 d;
 
-    public dm1(fm1 fm1Var) {
-        this.i = fm1Var;
+    public dm1(em1 em1Var) {
+        this.d = em1Var;
     }
 
-    public final void a(int i, TextPaint textPaint, CharSequence charSequence) {
-        this.e = textPaint;
-        this.c = i;
-        StaticLayout staticLayout = new StaticLayout(charSequence, textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.1f, 0.0f, false);
-        this.d = staticLayout;
-        fm1 fm1Var = this.i;
-        u87 u87Var = fm1Var.Q0;
-        ArrayList arrayList = this.f;
-        if (u87Var == null || !u87Var.N0) {
-            fva.b(fm1Var, staticLayout, -1, i, null, arrayList);
-        } else {
-            arrayList.clear();
-        }
-        this.h = pm.update(0, (View) fm1Var, false, this.h, this.d);
+    public final void a() {
+        this.a = true;
+        this.d.F0.q();
     }
 }

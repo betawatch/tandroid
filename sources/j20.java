@@ -6,7 +6,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class j20 extends FrameLayout {
     public final /* synthetic */ byte a;
@@ -27,7 +27,7 @@ public final class j20 extends FrameLayout {
         switch (b) {
             case 0:
                 View[] viewArr = g30Var.c2;
-                int D = op8.D(248.0f, i3 - i, 4);
+                int D = xq8.D(248.0f, i3 - i, 4);
                 for (int i5 = 0; i5 < 5; i5++) {
                     int M = (D * i5) + pl.M((i5 * 48) + 4);
                     int M2 = pl.M(9.0f);
@@ -41,10 +41,10 @@ public final class j20 extends FrameLayout {
                 break;
             case 2:
                 super.onLayout(z, i, i2, i3, i4);
-                r7 r7Var = g30Var.K1;
-                if (r7Var != null && (textView = g30Var.P1) != null) {
-                    int left = (textView.getLeft() - pl.M(4.0f)) - r7Var.getMeasuredWidth();
-                    r7Var.layout(left, r7Var.getTop(), r7Var.getMeasuredWidth() + left, r7Var.getBottom());
+                s7 s7Var = g30Var.K1;
+                if (s7Var != null && (textView = g30Var.P1) != null) {
+                    int left = (textView.getLeft() - pl.M(4.0f)) - s7Var.getMeasuredWidth();
+                    s7Var.layout(left, s7Var.getTop(), s7Var.getMeasuredWidth() + left, s7Var.getBottom());
                     break;
                 }
                 break;

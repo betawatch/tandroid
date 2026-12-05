@@ -1,27 +1,66 @@
 // default package
 
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
+import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class ow7 {
-    public static final ow7 a = new ow7();
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class ow7 implements Runnable {
+    public byte a;
+    public byte b;
+    public final /* synthetic */ pw7 c;
 
-    public final OnBackInvokedCallback a(lu4 lu4Var) {
-        lu4Var.getClass();
-        return new hp(lu4Var, (byte) 1);
+    public ow7(pw7 pw7Var) {
+        this.c = pw7Var;
     }
 
-    public final void b(Object obj, int i, Object obj2) {
-        obj.getClass();
-        obj2.getClass();
-        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(i, (OnBackInvokedCallback) obj2);
+    public final void a() {
+        this.b = (byte) 0;
+        this.a = (byte) 0;
+        pw7 pw7Var = this.c;
+        pw7Var.removeCallbacks(this);
+        if (pw7Var.p0) {
+            pw7Var.p0 = false;
+            pw7Var.invalidate(0, pw7Var.o0, pw7Var.getRight(), pw7Var.getBottom());
+        }
+        pw7Var.q0 = false;
     }
 
-    public final void c(Object obj, Object obj2) {
-        obj.getClass();
-        obj2.getClass();
-        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.b;
+        pw7 pw7Var = this.c;
+        if (b == 1) {
+            byte b2 = this.a;
+            if (b2 == 1) {
+                pw7Var.p0 = true;
+                pw7Var.invalidate(0, pw7Var.o0, pw7Var.getRight(), pw7Var.getBottom());
+                return;
+            } else {
+                if (b2 != 2) {
+                    return;
+                }
+                pw7Var.q0 = true;
+                pw7Var.invalidate(0, 0, pw7Var.getRight(), pw7Var.n0);
+                return;
+            }
+        }
+        if (b == 2) {
+            byte b3 = this.a;
+            if (b3 == 1) {
+                if (!pw7Var.p0) {
+                    pw7Var.postDelayed(this, ViewConfiguration.getPressedStateDuration());
+                }
+                pw7Var.p0 = !pw7Var.p0;
+                pw7Var.invalidate(0, pw7Var.o0, pw7Var.getRight(), pw7Var.getBottom());
+                return;
+            }
+            if (b3 == 2) {
+                if (!pw7Var.q0) {
+                    pw7Var.postDelayed(this, ViewConfiguration.getPressedStateDuration());
+                }
+                pw7Var.q0 = !pw7Var.q0;
+                pw7Var.invalidate(0, 0, pw7Var.getRight(), pw7Var.n0);
+            }
+        }
     }
 }

@@ -1,67 +1,19 @@
 // default package
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import android.util.Log;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class cae extends wfd {
-    public final IBinder g;
-    public final /* synthetic */ gh0 h;
+public final class cae implements gx7 {
+    public static final cae a = new cae();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cae(gh0 gh0Var, int i, IBinder iBinder, Bundle bundle) {
-        super(gh0Var, i, bundle);
-        this.h = gh0Var;
-        this.g = iBinder;
+    static {
+        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)), 3)));
     }
 
-    @Override // wfd
-    public final boolean a() {
-        IBinder iBinder = this.g;
-        try {
-            u2f.h(iBinder);
-            String interfaceDescriptor = iBinder.getInterfaceDescriptor();
-            gh0 gh0Var = this.h;
-            String l = gh0Var.l();
-            gw8 gw8Var = gh0Var.t;
-            if (!l.equals(interfaceDescriptor)) {
-                String l2 = gh0Var.l();
-                StringBuilder sb = new StringBuilder(l2.length() + 34 + String.valueOf(interfaceDescriptor).length());
-                sb.append("service descriptor mismatch: ");
-                sb.append(l2);
-                sb.append(" vs. ");
-                sb.append(interfaceDescriptor);
-                Log.w("GmsClient", sb.toString());
-                return false;
-            }
-            IInterface b = gh0Var.b(iBinder);
-            if (b == null || !(gh0Var.y(2, 4, b) || gh0Var.y(3, 4, b))) {
-                return false;
-            }
-            gh0Var.z = null;
-            Bundle g = gh0Var.g();
-            if (gw8Var == null) {
-                return true;
-            }
-            ((v35) gw8Var.b).onConnected(g);
-            return true;
-        } catch (RemoteException unused) {
-            Log.w("GmsClient", "service probably died");
-            return false;
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    @Override // wfd
-    public final void b(su2 su2Var) {
-        gh0 gh0Var = this.h;
-        v59 v59Var = gh0Var.u;
-        if (v59Var != null) {
-            ((w35) v59Var.b).onConnectionFailed(su2Var);
-        }
-        gh0Var.s(su2Var);
+        throw null;
     }
 }

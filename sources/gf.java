@@ -18,7 +18,7 @@ import org.telegram.tgnet.Vector;
 import org.telegram.ui.DataSettingsActivity;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gf implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -51,21 +51,21 @@ public final /* synthetic */ class gf implements RequestDelegate {
             case 0:
                 k5 k5Var = (k5) obj;
                 if (tLObject instanceof TLRPC.Updates) {
-                    ah7.s1(k5Var.a).Z3((TLRPC.Updates) tLObject, false);
+                    kh7.s1(k5Var.a).Z3((TLRPC.Updates) tLObject, false);
                     return;
                 }
                 return;
             case 1:
-                pl.e3(new bw6((us) obj, tL_error, tLObject, b6));
+                pl.e3(new lw6(obj, (Object) tL_error, (Object) tLObject, b6));
                 return;
             case 2:
-                pl.e3(new bw6(obj, (Object) tL_error, (Object) tLObject, (byte) 15));
+                pl.e3(new lw6(obj, (Object) tL_error, (Object) tLObject, (byte) 15));
                 return;
             case 3:
                 pl.e3(new x30((ok0) obj, tLObject, b3));
                 return;
             case 4:
-                c8a c8aVar = (c8a) obj;
+                j9a j9aVar = (j9a) obj;
                 if (tLObject != null) {
                     TLRPC.TL_help_countriesList tL_help_countriesList = (TLRPC.TL_help_countriesList) tLObject;
                     HashMap hashMap = new HashMap();
@@ -88,7 +88,7 @@ public final /* synthetic */ class gf implements RequestDelegate {
                         }
                     }
                     if (Build.VERSION.SDK_INT >= 24) {
-                        Collator collator = Collator.getInstance(qf6.D0().y != null ? qf6.D0().y : Locale.getDefault());
+                        Collator collator = Collator.getInstance(ag6.D0().y != null ? ag6.D0().y : Locale.getDefault());
                         Objects.requireNonNull(collator);
                         taVar = new io0(collator, (byte) 0);
                     } else {
@@ -99,12 +99,12 @@ public final /* synthetic */ class gf implements RequestDelegate {
                     while (it.hasNext()) {
                         Collections.sort((List) it.next(), new jo0(taVar, (byte) 0));
                     }
-                    pl.e3(new bw6((Object) c8aVar, (Object) hashMap, (Object) arrayList, (byte) 21));
+                    pl.e3(new lw6((Object) j9aVar, (Object) hashMap, (Object) arrayList, (byte) 21));
                     return;
                 }
                 return;
             case 5:
-                kg2 kg2Var = (kg2) obj;
+                jg2 jg2Var = (jg2) obj;
                 if (tLObject != null) {
                     TLRPC.TL_help_countriesList tL_help_countriesList2 = (TLRPC.TL_help_countriesList) tLObject;
                     HashMap hashMap2 = new HashMap();
@@ -118,7 +118,7 @@ public final /* synthetic */ class gf implements RequestDelegate {
                         }
                         if (!tL_help_country2.hidden || equalsIgnoreCase) {
                             if (equalsIgnoreCase) {
-                                String M0 = qf6.M0(2131750473, null);
+                                String M0 = ag6.M0(2131750473, null);
                                 tL_help_country2.default_name = M0;
                                 tL_help_country2.name = M0;
                             }
@@ -133,7 +133,7 @@ public final /* synthetic */ class gf implements RequestDelegate {
                         }
                     }
                     if (Build.VERSION.SDK_INT >= 24) {
-                        Collator collator2 = Collator.getInstance(qf6.D0().y != null ? qf6.D0().y : Locale.getDefault());
+                        Collator collator2 = Collator.getInstance(ag6.D0().y != null ? ag6.D0().y : Locale.getDefault());
                         Objects.requireNonNull(collator2);
                         taVar2 = new io0(collator2, (byte) 0);
                     } else {
@@ -144,7 +144,7 @@ public final /* synthetic */ class gf implements RequestDelegate {
                     while (it2.hasNext()) {
                         Collections.sort((List) it2.next(), new jo0(taVar2, (byte) 1));
                     }
-                    pl.e3(new bw6((Object) kg2Var, (Object) hashMap2, (Object) arrayList2, (byte) 23));
+                    pl.e3(new lw6((Object) jg2Var, (Object) hashMap2, (Object) arrayList2, (byte) 23));
                     return;
                 }
                 return;
@@ -166,46 +166,46 @@ public final /* synthetic */ class gf implements RequestDelegate {
                 pl.e3(new sv0((ja1) obj, tL_error, tLObject, b2));
                 return;
             case 11:
-                pl.e3(new gz1((s32) obj, tL_error, (byte) 10));
+                pl.e3(new fz1((r32) obj, tL_error, (byte) 10));
                 return;
             case 12:
-                pl.e3(new cp1((sa2) obj, b5));
+                pl.e3(new bp1((ra2) obj, b5));
                 return;
             case 13:
-                pl.e3(new gz1((dc2) obj, tLObject, (byte) 29));
+                pl.e3(new fz1((cc2) obj, tLObject, (byte) 29));
                 return;
             case 14:
-                sh2 sh2Var = (sh2) obj;
+                rh2 rh2Var = (rh2) obj;
                 if (tLObject != null) {
                     TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    sh2Var.getMessagesController().Z3(updates, false);
+                    rh2Var.getMessagesController().Z3(updates, false);
                     if (updates.chats.isEmpty()) {
                         return;
                     }
-                    pl.f3(new yb2(sh2Var, updates, (byte) 14), 1000L);
+                    pl.f3(new xb2(rh2Var, updates, (byte) 14), 1000L);
                     return;
                 }
                 return;
             case 15:
-                zv2 zv2Var = (zv2) obj;
-                zv2Var.getClass();
-                pl.e3(new nv2(zv2Var, b4));
+                yv2 yv2Var = (yv2) obj;
+                yv2Var.getClass();
+                pl.e3(new mv2(yv2Var, b4));
                 return;
             case 16:
-                pl.e3(new zw2((w33) obj, tLObject, (byte) 13));
+                pl.e3(new yw2((v33) obj, tLObject, (byte) 13));
                 return;
             case 17:
                 DataSettingsActivity dataSettingsActivity = (DataSettingsActivity) obj;
                 dataSettingsActivity.getClass();
-                pl.e3(new b93(dataSettingsActivity, objArr == true ? 1 : 0));
+                pl.e3(new a93(dataSettingsActivity, objArr == true ? 1 : 0));
                 return;
             case 18:
-                pl.e3(new vi3((jm3) obj, tLObject, b3));
+                pl.e3(new ui3((im3) obj, tLObject, b3));
                 return;
             case 19:
-                s2a s2aVar = (s2a) obj;
-                s2aVar.getClass();
-                pl.e3(new vi3(s2aVar, tLObject, b6));
+                z3a z3aVar = (z3a) obj;
+                z3aVar.getClass();
+                pl.e3(new ui3(z3aVar, tLObject, b6));
                 return;
             case 20:
                 CountDownLatch countDownLatch = (CountDownLatch) obj;
@@ -225,13 +225,13 @@ public final /* synthetic */ class gf implements RequestDelegate {
                     }
                     synchronized (rp3.class) {
                         rp3.a = arrayList3;
-                        rp3.k(arrayList3);
+                        rp3.l(arrayList3);
                     }
-                    ve4.b("Dictation: speech models: " + arrayList3.size() + " from the server");
-                    DictationAsr.Z();
-                    DictationAsr.o();
+                    ef4.b("Dictation: speech models: " + arrayList3.size() + " from the server");
+                    DictationAsr.c0();
+                    DictationAsr.p();
                 } else {
-                    ep9.r(tL_error != null ? tL_error.text : null, new StringBuilder("Dictation: speech models: list failed: "));
+                    io9.r(tL_error != null ? tL_error.text : null, new StringBuilder("Dictation: speech models: list failed: "));
                 }
                 synchronized (rp3.class) {
                     rp3.c = null;
@@ -239,10 +239,10 @@ public final /* synthetic */ class gf implements RequestDelegate {
                 countDownLatch.countDown();
                 return;
             case 21:
-                pl.e3(new mg2((ns3) obj, tLObject, b4));
+                pl.e3(new lg2((os3) obj, tLObject, b4));
                 return;
             case 22:
-                pl.e3(new vi3((ky3) obj, tLObject, b5));
+                pl.e3(new ui3((ly3) obj, tLObject, b5));
                 return;
             case 23:
                 pl.e3(new d24((o24) obj, tLObject, b7));
@@ -281,46 +281,46 @@ public final /* synthetic */ class gf implements RequestDelegate {
                         i5 = -4;
                     }
                 }
-                wc4.e.postRunnable(new fn3((Object) kfVar, i5, (byte) 8), 0L);
+                gd4.e.postRunnable(new en3((Object) kfVar, i5, (byte) 8), 0L);
                 return;
             case 26:
-                ae4 ae4Var = (ae4) obj;
+                je4 je4Var = (je4) obj;
                 if (tL_error != null) {
-                    ae4Var.h(0, false);
+                    je4Var.h(0, false);
                     return;
                 }
                 if (tLObject instanceof Vector) {
-                    ae4Var.E0 = false;
+                    je4Var.E0 = false;
                     Vector vector = (Vector) tLObject;
                     if (!vector.objects.isEmpty()) {
-                        if (ae4Var.q0 == null) {
-                            ae4Var.q0 = new HashMap();
+                        if (je4Var.q0 == null) {
+                            je4Var.q0 = new HashMap();
                         }
                         for (int i6 = 0; i6 < vector.objects.size(); i6++) {
                             TLRPC.TL_fileHash tL_fileHash = (TLRPC.TL_fileHash) vector.objects.get(i6);
-                            ae4Var.q0.put(Long.valueOf(tL_fileHash.offset), tL_fileHash);
+                            je4Var.q0.put(Long.valueOf(tL_fileHash.offset), tL_fileHash);
                         }
                     }
-                    for (int i7 = 0; i7 < ae4Var.I0.size(); i7++) {
-                        zd4 zd4Var = (zd4) ae4Var.I0.get(i7);
-                        if (ae4Var.M != null || ae4Var.a0 == zd4Var.e) {
-                            ae4Var.I0.remove(i7);
-                            if (ae4Var.k(zd4Var, null)) {
+                    for (int i7 = 0; i7 < je4Var.I0.size(); i7++) {
+                        ie4 ie4Var = (ie4) je4Var.I0.get(i7);
+                        if (je4Var.M != null || je4Var.a0 == ie4Var.e) {
+                            je4Var.I0.remove(i7);
+                            if (je4Var.k(ie4Var, null)) {
                                 return;
                             }
-                            TLRPC.TL_upload_file tL_upload_file = zd4Var.f;
+                            TLRPC.TL_upload_file tL_upload_file = ie4Var.f;
                             if (tL_upload_file != null) {
                                 tL_upload_file.disableFree = false;
                                 tL_upload_file.freeResources();
                                 return;
                             }
-                            TLRPC.TL_upload_webFile tL_upload_webFile = zd4Var.g;
+                            TLRPC.TL_upload_webFile tL_upload_webFile = ie4Var.g;
                             if (tL_upload_webFile != null) {
                                 tL_upload_webFile.disableFree = false;
                                 tL_upload_webFile.freeResources();
                                 return;
                             }
-                            TLRPC.TL_upload_cdnFile tL_upload_cdnFile = zd4Var.h;
+                            TLRPC.TL_upload_cdnFile tL_upload_cdnFile = ie4Var.h;
                             if (tL_upload_cdnFile != null) {
                                 tL_upload_cdnFile.disableFree = false;
                                 tL_upload_cdnFile.freeResources();
@@ -333,17 +333,14 @@ public final /* synthetic */ class gf implements RequestDelegate {
                 }
                 return;
             case 27:
-                pl.e3(new ph4(obj, (Object) tL_error, (Object) tLObject, (byte) (objArr2 == true ? 1 : 0)));
-                return;
-            case 28:
-                xj4 xj4Var = (xj4) obj;
-                if (xj4Var != null) {
-                    pl.e3(xj4Var);
-                    return;
-                }
+                pl.e3(new ai4(obj, (Object) tL_error, (Object) tLObject, (byte) (objArr2 == true ? 1 : 0)));
                 return;
             default:
-                pl.e3(new dv2((jic) obj, tLObject, tL_error, (byte) 1));
+                hk4 hk4Var = (hk4) obj;
+                if (hk4Var != null) {
+                    pl.e3(hk4Var);
+                    return;
+                }
                 return;
         }
     }

@@ -15,7 +15,7 @@ import android.os.Build;
 import android.os.SystemClock;
 import java.util.Random;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class hp3 {
     public static float V;
@@ -77,16 +77,16 @@ public final class hp3 {
         this.g = new RectF();
         this.h = true;
         this.i = SystemClock.uptimeMillis();
-        this.j = new float[es7.V1];
-        this.k = new float[es7.V1];
-        this.l = new float[es7.V1];
-        this.m = new float[es7.V1];
-        this.n = new float[es7.V1];
-        this.o = new float[es7.V1];
-        this.p = new float[es7.V1];
-        this.q = new float[es7.V1];
-        this.r = new int[es7.V1];
-        this.s = new boolean[es7.V1];
+        this.j = new float[rt7.V1];
+        this.k = new float[rt7.V1];
+        this.l = new float[rt7.V1];
+        this.m = new float[rt7.V1];
+        this.n = new float[rt7.V1];
+        this.o = new float[rt7.V1];
+        this.p = new float[rt7.V1];
+        this.q = new float[rt7.V1];
+        this.r = new int[rt7.V1];
+        this.s = new boolean[rt7.V1];
         this.t = new Random();
         this.x = new Path();
         this.y = new RectF();
@@ -98,17 +98,17 @@ public final class hp3 {
         this.F = 1.0f;
         this.G = 1.0f;
         this.H = 1.0f;
-        this.J = new float[es7.V1];
-        this.K = new float[es7.V1];
-        this.L = new float[es7.V1];
-        this.M = new float[es7.V1];
-        this.N = new float[es7.V1];
-        this.O = new float[es7.V1];
-        this.P = new float[es7.V1];
-        this.Q = new float[es7.V1];
-        this.R = new int[es7.V1];
-        this.S = new boolean[es7.V1];
-        this.T = new boolean[es7.V1];
+        this.J = new float[rt7.V1];
+        this.K = new float[rt7.V1];
+        this.L = new float[rt7.V1];
+        this.M = new float[rt7.V1];
+        this.N = new float[rt7.V1];
+        this.O = new float[rt7.V1];
+        this.P = new float[rt7.V1];
+        this.Q = new float[rt7.V1];
+        this.R = new int[rt7.V1];
+        this.S = new boolean[rt7.V1];
+        this.T = new boolean[rt7.V1];
         if (Build.VERSION.SDK_INT >= 33) {
             try {
                 dc.c();
@@ -173,7 +173,7 @@ public final class hp3 {
         if (V == 0.0f) {
             return null;
         }
-        int[] iArr = z ? (int[]) f1b.V.clone() : (int[]) f1b.W.clone();
+        int[] iArr = z ? (int[]) s2b.V.clone() : (int[]) s2b.W.clone();
         for (int i = 0; i < iArr.length; i++) {
             iArr[i] = e(iArr[i]);
         }
@@ -223,10 +223,10 @@ public final class hp3 {
         }
         float sin = (((float) Math.sin((0.9f * uptimeMillis) + atan2)) * 0.5f) + 0.5f;
         float sin2 = (((float) Math.sin((1.3f * max) + ((atan2 * 2.0f) - (uptimeMillis * 0.6f)))) * 0.5f) + 0.5f;
-        float z = en4.z(f10, f9, sin, f9);
-        float z2 = en4.z(f5, f3, sin, f3);
-        float z3 = en4.z(f6, f4, sin, f4);
-        int rgb = Color.rgb(Math.round(Math.min(1.0f, en4.z(f7, z, sin2, z)) * 255.0f), Math.round(Math.min(1.0f, en4.z(f11, z2, sin2, z2)) * 255.0f), Math.round(Math.min(1.0f, en4.z(f8, z3, sin2, z3)) * 255.0f));
+        float A = tg4.A(f10, f9, sin, f9);
+        float A2 = tg4.A(f5, f3, sin, f3);
+        float A3 = tg4.A(f6, f4, sin, f4);
+        int rgb = Color.rgb(Math.round(Math.min(1.0f, tg4.A(f7, A, sin2, A)) * 255.0f), Math.round(Math.min(1.0f, tg4.A(f11, A2, sin2, A2)) * 255.0f), Math.round(Math.min(1.0f, tg4.A(f8, A3, sin2, A3)) * 255.0f));
         return this.h ? e(rgb) : rgb;
     }
 
@@ -316,12 +316,12 @@ public final class hp3 {
                 runtimeShader.setFloatUniform("uIntensity", f2);
                 runtimeShader.setFloatUniform("uSweep", f3);
                 runtimeShader.setFloatUniform("uDark", this.h ? 1.0f : 0.0f);
-                float d2 = x07.d(rectF.height() - pl.M(52.0f), pl.M(70.0f) - pl.M(52.0f), 1.0f, 0.0f);
+                float x = wx6.x(rectF.height() - pl.M(52.0f), pl.M(70.0f) - pl.M(52.0f), 1.0f, 0.0f);
                 runtimeShader.setFloatUniform("uHue", V / 360.0f);
                 runtimeShader.setFloatUniform("uNStroke", this.E);
                 runtimeShader.setFloatUniform("uNGlow", this.F);
                 runtimeShader.setFloatUniform("uNSat", this.G);
-                runtimeShader.setFloatUniform("uThin", 1.0f - ((3.0f - (d2 * 2.0f)) * (d2 * d2)));
+                runtimeShader.setFloatUniform("uThin", 1.0f - ((3.0f - (x * 2.0f)) * (x * x)));
                 runtimeShader.setFloatUniform("uHalo", max);
                 runtimeShader.setFloatUniform("uDp", pl.p);
                 runtimeShader.setFloatUniform("uLevel", f4);
@@ -367,10 +367,10 @@ public final class hp3 {
                                 break;
                             }
                             this.v = f36 - f32;
-                            float z4 = en4.z(rectF.height(), pl.M(8.0f), random.nextFloat(), rectF.top + pl.M(f5));
-                            float width = ((((rectF.width() * ((1.7f * f3) - 0.35f)) + rectF.left) - ((z4 - rectF.centerY()) * f33)) - (random.nextFloat() * pl.M(70.0f))) + pl.M(f11);
+                            float A = tg4.A(rectF.height(), pl.M(8.0f), random.nextFloat(), rectF.top + pl.M(f5));
+                            float width = ((((rectF.width() * ((1.7f * f3) - 0.35f)) + rectF.left) - ((A - rectF.centerY()) * f33)) - (random.nextFloat() * pl.M(70.0f))) + pl.M(f11);
                             float M = pl.M((random.nextFloat() * 6.0f) + 2.0f);
-                            j(width, z4, (random.nextFloat() - f35) * M, M * (random.nextFloat() - 0.5f), op8.e(random, f30, f34), op8.e(random, f30, 0.32f));
+                            j(width, A, (random.nextFloat() - f35) * M, M * (random.nextFloat() - 0.5f), xq8.e(random, f30, f34), xq8.e(random, f30, 0.32f));
                             canvas2 = canvas;
                             min = min;
                             f34 = 0.35f;
@@ -399,7 +399,7 @@ public final class hp3 {
                             float max3 = Math.max(rectF.left + pl.M(6.0f), Math.min(rectF.right - pl.M(6.0f), width2));
                             float max4 = Math.max(rectF.top + pl.M(f32), Math.min(rectF.bottom - pl.M(f32), height));
                             float M2 = pl.M((random.nextFloat() * 8.0f) + f5);
-                            j(max3, max4, zzb.f(sin, f10, cos * 0.6f, M2), zzb.z(cos, f10, sin * 0.6f, M2), op8.e(random, 0.3f, 0.4f), op8.e(random, 0.35f, 0.3f));
+                            j(max3, max4, wub.A(sin, f10, cos * 0.6f, M2), wub.B(cos, f10, sin * 0.6f, M2), xq8.e(random, 0.3f, 0.4f), xq8.e(random, 0.35f, 0.3f));
                         }
                     }
                     f13 = 0.3f;
@@ -439,7 +439,7 @@ public final class hp3 {
                         float max6 = Math.max(rectF.top + pl.M(2.0f), Math.min(rectF.bottom - pl.M(2.0f), f29));
                         float M3 = pl.M((random.nextFloat() * 3.5f) + 1.5f);
                         double nextFloat4 = random.nextFloat() * 3.141592653589793d * 2.0d;
-                        j(max5, max6, ((float) Math.cos(nextFloat4)) * M3, (((float) Math.sin(nextFloat4)) * M3) - pl.M(f32), op8.e(random, 1.1f, f33), op8.e(random, 0.38f, 0.3f));
+                        j(max5, max6, ((float) Math.cos(nextFloat4)) * M3, (((float) Math.sin(nextFloat4)) * M3) - pl.M(f32), xq8.e(random, 1.1f, f33), xq8.e(random, 0.38f, 0.3f));
                         f10 = f10;
                         f37 = f37;
                     }
@@ -481,7 +481,7 @@ public final class hp3 {
                         iArr2 = iArr5;
                         fArr2 = fArr6;
                         float f46 = f12;
-                        this.U = dq1.h(f4, 55.0f, 30.0f, f46, this.U);
+                        this.U = cq1.h(f4, 55.0f, 30.0f, f46, this.U);
                         while (true) {
                             float f47 = this.U;
                             if (f47 < f32) {
@@ -521,12 +521,12 @@ public final class hp3 {
                                         i5 = i9;
                                         f23 = f32;
                                     } else {
-                                        double d3 = (f48 - max7) / min2;
-                                        if (d3 < 3.141592653589793d) {
-                                            d = d3 - 1.5707963267948966d;
+                                        double d2 = (f48 - max7) / min2;
+                                        if (d2 < 3.141592653589793d) {
+                                            d = d2 - 1.5707963267948966d;
                                             f20 = rectF.right - min2;
                                         } else {
-                                            d = (d3 - 3.141592653589793d) + 1.5707963267948966d;
+                                            d = (d2 - 3.141592653589793d) + 1.5707963267948966d;
                                             f20 = rectF.left + min2;
                                         }
                                         float centerY = rectF.centerY();
@@ -543,12 +543,12 @@ public final class hp3 {
                                             z3 = z2;
                                             f25 = f22;
                                             f26 = f15;
-                                            e = op8.e(random, f11, f26);
+                                            e = xq8.e(random, f11, f26);
                                         } else {
                                             float f50 = f7;
                                             f25 = f22;
                                             z3 = z2;
-                                            e = op8.e(random, f5, f50);
+                                            e = xq8.e(random, f5, f50);
                                             f26 = f15;
                                         }
                                         float M4 = pl.M(e);
@@ -564,7 +564,7 @@ public final class hp3 {
                                         fArr2[i5] = (f24 * nextFloat6) + (f23 * M4);
                                         f8 = 0.0f;
                                         fArr[i5] = 0.0f;
-                                        fArr8[i5] = op8.e(random, 1.2f, 1.1f);
+                                        fArr8[i5] = xq8.e(random, 1.2f, 1.1f);
                                         fArr5[i5] = pl.O((random.nextFloat() * 0.6f) + 0.55f);
                                         fArr4[i5] = random.nextFloat() * 6.28f;
                                         i6 = i8;
@@ -590,7 +590,7 @@ public final class hp3 {
                                 fArr2[i5] = (f24 * nextFloat62) + (f23 * M42);
                                 f8 = 0.0f;
                                 fArr[i5] = 0.0f;
-                                fArr8[i5] = op8.e(random, 1.2f, 1.1f);
+                                fArr8[i5] = xq8.e(random, 1.2f, 1.1f);
                                 fArr5[i5] = pl.O((random.nextFloat() * 0.6f) + 0.55f);
                                 fArr4[i5] = random.nextFloat() * 6.28f;
                                 i6 = i8;
@@ -643,10 +643,10 @@ public final class hp3 {
                                     float f56 = f55 - f54;
                                     f17 = f31;
                                     f18 = f45;
-                                    float f57 = zzb.f((float) Math.sin((fArr[i13] * 9.0f) + fArr4[i13]), f18, f17, zzb.B(min3, f56, f56, f2));
-                                    if (f57 > 0.02f) {
+                                    float A2 = wub.A((float) Math.sin((fArr[i13] * 9.0f) + fArr4[i13]), f18, f17, wub.C(min3, f56, f56, f2));
+                                    if (A2 > 0.02f) {
                                         paint2.setColor(zArr2[i13] ? mo2.f(f18, iArr[iArr2[i13]], -1) : mo2.f(0.82f, iArr[iArr2[i13]], -1));
-                                        paint2.setAlpha((int) (Math.min(1.0f, f57 * (zArr2[i13] ? f44 : 1.0f)) * 255.0f));
+                                        paint2.setAlpha((int) (Math.min(1.0f, A2 * (zArr2[i13] ? f44 : 1.0f)) * 255.0f));
                                         canvas3.drawCircle(fArr10[i13], fArr9[i13], fArr5[i13], paint2);
                                     }
                                     i13++;
@@ -664,14 +664,14 @@ public final class hp3 {
                             i12 = 1;
                             f32 = 1.0f;
                         }
-                        float f58 = f31;
-                        float f59 = f45;
+                        float f57 = f31;
+                        float f58 = f45;
                         if (i10 == i12) {
                             canvas3.restore();
                         }
                         i10++;
-                        f31 = f58;
-                        f45 = f59;
+                        f31 = f57;
+                        f45 = f58;
                         i11 = 2;
                         i7 = 1;
                         f32 = 1.0f;
@@ -679,16 +679,16 @@ public final class hp3 {
                     i = -1;
                     for (int i14 = 0; i14 < 140; i14++) {
                         if (zArr[i14] && zArr2[i14]) {
-                            float f60 = fArr[i14] + f12;
-                            fArr[i14] = f60;
-                            if (f60 >= fArr8[i14]) {
+                            float f59 = fArr[i14] + f12;
+                            fArr[i14] = f59;
+                            if (f59 >= fArr8[i14]) {
                                 zArr[i14] = false;
                             } else {
                                 fArr10[i14] = (fArr7[i14] * f12) + fArr10[i14];
                                 fArr9[i14] = (fArr2[i14] * f12) + fArr9[i14];
-                                float f61 = 1.0f - (f12 * 0.6f);
-                                fArr7[i14] = fArr7[i14] * f61;
-                                fArr2[i14] = fArr2[i14] * f61;
+                                float f60 = 1.0f - (f12 * 0.6f);
+                                fArr7[i14] = fArr7[i14] * f60;
+                                fArr2[i14] = fArr2[i14] * f60;
                             }
                         }
                     }
@@ -703,29 +703,29 @@ public final class hp3 {
                     boolean[] zArr3 = this.s;
                     if (zArr3[i2]) {
                         float[] fArr12 = this.o;
-                        float f62 = fArr12[i2] + f12;
-                        fArr12[i2] = f62;
+                        float f61 = fArr12[i2] + f12;
+                        fArr12[i2] = f61;
                         float[] fArr13 = this.n;
-                        if (f62 >= fArr13[i2]) {
+                        if (f61 >= fArr13[i2]) {
                             zArr3[i2] = false;
                         } else {
                             float[] fArr14 = this.j;
-                            float f63 = fArr14[i2];
+                            float f62 = fArr14[i2];
                             float[] fArr15 = this.l;
-                            fArr14[i2] = (fArr15[i2] * f12) + f63;
+                            fArr14[i2] = (fArr15[i2] * f12) + f62;
                             float[] fArr16 = this.k;
-                            float f64 = fArr16[i2];
+                            float f63 = fArr16[i2];
                             float[] fArr17 = this.m;
-                            fArr16[i2] = (fArr17[i2] * f12) + f64;
-                            float f65 = 1.0f - (f12 * f44);
-                            fArr15[i2] = fArr15[i2] * f65;
-                            fArr17[i2] = fArr17[i2] * f65;
-                            float f66 = fArr12[i2] / fArr13[i2];
-                            float sin3 = ((((float) Math.sin((fArr12[i2] * 14.0f) + this.q[i2])) * f14) + 0.6f) * zzb.z(f66, f66, 1.0f, Math.min(1.0f, f66 / 0.12f)) * f2;
+                            fArr16[i2] = (fArr17[i2] * f12) + f63;
+                            float f64 = 1.0f - (f12 * f44);
+                            fArr15[i2] = fArr15[i2] * f64;
+                            fArr17[i2] = fArr17[i2] * f64;
+                            float f65 = fArr12[i2] / fArr13[i2];
+                            float sin3 = ((((float) Math.sin((fArr12[i2] * 14.0f) + this.q[i2])) * f14) + 0.6f) * wub.B(f65, f65, 1.0f, Math.min(1.0f, f65 / 0.12f)) * f2;
                             if (sin3 > f16) {
-                                boolean z5 = this.h;
+                                boolean z4 = this.h;
                                 int[] iArr6 = this.r;
-                                if (z5) {
+                                if (z4) {
                                     int i15 = iArr6[i2];
                                     i3 = e(i15 == 0 ? i : i15 == 1 ? -4200705 : -2964225);
                                     i4 = e(iArr6[i2] == 2 ? -6652929 : -9455873);
@@ -735,10 +735,10 @@ public final class hp3 {
                                 }
                                 paint2.setColor(i4);
                                 paint2.setAlpha((int) (sin3 * 255.0f * (this.h ? 0.22f : 0.18f)));
-                                float f67 = fArr14[i2];
-                                float f68 = fArr16[i2];
+                                float f66 = fArr14[i2];
+                                float f67 = fArr16[i2];
                                 float[] fArr18 = this.p;
-                                canvas3.drawCircle(f67, f68, fArr18[i2] * 2.4f, paint2);
+                                canvas3.drawCircle(f66, f67, fArr18[i2] * 2.4f, paint2);
                                 paint2.setColor(i3);
                                 paint2.setAlpha((int) (Math.min(1.0f, sin3 * (this.h ? 1.0f : 0.85f)) * 255.0f));
                                 canvas3.drawCircle(fArr14[i2], fArr16[i2], fArr18[i2], paint2);
@@ -846,7 +846,7 @@ public final class hp3 {
                     f6 = ip3.d(f12);
                     f3 = ip3.d(f13);
                     c = 1;
-                    f7 = ep9.y(f9, 0.16f, 0.95f, f7);
+                    f7 = wub.f(f9, 0.16f, 0.95f, f7);
                 } else {
                     c = 1;
                     f6 = h2 - 28.0f;

@@ -1,43 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class lsa extends FrameLayout {
-    public final jsa a;
-    public float b;
-    public float c;
-    public boolean d;
-    public final /* synthetic */ psa e;
+public final /* synthetic */ class lsa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gta b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lsa(psa psaVar, Context context) {
-        super(context);
-        this.e = psaVar;
-        setVisibility(4);
-        jsa jsaVar = new jsa(psaVar, context, (byte) 1);
-        this.a = jsaVar;
-        addView(jsaVar, new FrameLayout.LayoutParams(0, 0, 51));
+    public /* synthetic */ lsa(gta gtaVar, byte b) {
+        this.a = b;
+        this.b = gtaVar;
     }
 
-    public final void a() {
-        if (this.e.M == null) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        gta gtaVar = this.b;
+        switch (b) {
+            case 0:
+                gtaVar.setVisibility(8);
+                break;
+            default:
+                gtaVar.setVisibility(8);
+                break;
         }
-        setTranslationX((r1.getLeft() + this.b) - ((getWidth() / 2.0f) + getLeft()));
-        setTranslationY((r0.M.getTop() + this.c) - ((getHeight() / 2.0f) + getTop()));
-    }
-
-    public final void b() {
-        jsa jsaVar;
-        setVisibility(((!this.d || (jsaVar = this.e.M) == null) ? 4 : jsaVar.getVisibility()) == 0 ? 0 : 4);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a();
     }
 }

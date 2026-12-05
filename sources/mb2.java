@@ -1,45 +1,9 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class mb2 implements jr5 {
-    public boolean a;
-    public final /* synthetic */ y41 b;
-    public final /* synthetic */ a51 c;
-
-    public mb2(a51 a51Var, y41 y41Var) {
-        this.c = a51Var;
-        this.b = y41Var;
-    }
-
-    @Override // jr5
-    public final void H(int i, Drawable drawable) {
-        l79 l79Var;
-        cl0 cl0Var;
-        if (this.a) {
-            return;
-        }
-        if ((i == 0 || i == 3) && drawable != null) {
-            this.a = true;
-            boolean z = drawable instanceof l79;
-            y41 y41Var = this.b;
-            if (z && (cl0Var = (l79Var = (l79) drawable).C0) != null && cl0Var.h()) {
-                l79Var.B0 = new gz1(this, y41Var, (byte) 27);
-            } else {
-                this.c.d();
-                y41Var.run();
-            }
-        }
-    }
-
-    @Override // jr5
-    public final void w(ImageReceiver imageReceiver) {
-    }
-
-    @Override // jr5
-    public final void E(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-    }
+public interface mb2 {
+    void a(TLRPC.Document document);
 }

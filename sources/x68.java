@@ -1,51 +1,119 @@
 // default package
 
-import org.telegram.ui.p;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x68 implements Runnable {
+public final /* synthetic */ class x68 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
+    public final /* synthetic */ a78 b;
 
-    public /* synthetic */ x68(p pVar, byte b) {
+    public /* synthetic */ x68(a78 a78Var, byte b) {
         this.a = b;
-        this.b = pVar;
+        this.b = a78Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        p pVar = this.b;
+        final byte b2 = 1;
+        final a78 a78Var = this.b;
         switch (b) {
             case 0:
-                pVar.f[0].requestFocus();
-                pl.G3(pVar.f[0]);
+                pl.e3(new Runnable() { // from class: z68
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        int i;
+                        int i2;
+                        switch (b2) {
+                            case 0:
+                                a78 a78Var2 = a78Var;
+                                TLRPC.TL_error tL_error2 = tL_error;
+                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
+                                    TL_account.getPassword getpassword = new TL_account.getPassword();
+                                    i = ((e) a78Var2.e).currentAccount;
+                                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new x68(a78Var2, (byte) 3), 8);
+                                    break;
+                                } else {
+                                    Utilities.e.b(new wh7((Object) a78Var2, (Object) a78Var2.b, (Object) a78Var2.d, (byte) 25));
+                                    break;
+                                }
+                                break;
+                            default:
+                                a78 a78Var3 = a78Var;
+                                TLRPC.TL_error tL_error3 = tL_error;
+                                k78 k78Var = a78Var3.e;
+                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
+                                    TL_account.getPassword getpassword2 = new TL_account.getPassword();
+                                    i2 = ((e) k78Var).currentAccount;
+                                    ConnectionsManager.getInstance(i2).sendRequest(getpassword2, new x68(a78Var3, (byte) 4), 8);
+                                    break;
+                                } else {
+                                    if (k78Var.E == null) {
+                                        k78Var.E = new TL_account.authorizationForm();
+                                    }
+                                    a78Var3.a();
+                                    break;
+                                }
+                        }
+                    }
+                });
                 break;
             case 1:
-                if (pVar.e0 != null) {
-                    pVar.A0();
-                    pVar.e0 = null;
-                    break;
-                }
+                pl.e3(new y68(a78Var, tLObject, tL_error));
                 break;
             case 2:
-                pVar.i0();
+                final byte b3 = 0;
+                pl.e3(new Runnable() { // from class: z68
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        int i;
+                        int i2;
+                        switch (b3) {
+                            case 0:
+                                a78 a78Var2 = a78Var;
+                                TLRPC.TL_error tL_error2 = tL_error;
+                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
+                                    TL_account.getPassword getpassword = new TL_account.getPassword();
+                                    i = ((e) a78Var2.e).currentAccount;
+                                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new x68(a78Var2, (byte) 3), 8);
+                                    break;
+                                } else {
+                                    Utilities.e.b(new wh7((Object) a78Var2, (Object) a78Var2.b, (Object) a78Var2.d, (byte) 25));
+                                    break;
+                                }
+                                break;
+                            default:
+                                a78 a78Var3 = a78Var;
+                                TLRPC.TL_error tL_error3 = tL_error;
+                                k78 k78Var = a78Var3.e;
+                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
+                                    TL_account.getPassword getpassword2 = new TL_account.getPassword();
+                                    i2 = ((e) k78Var).currentAccount;
+                                    ConnectionsManager.getInstance(i2).sendRequest(getpassword2, new x68(a78Var3, (byte) 4), 8);
+                                    break;
+                                } else {
+                                    if (k78Var.E == null) {
+                                        k78Var.E = new TL_account.authorizationForm();
+                                    }
+                                    a78Var3.a();
+                                    break;
+                                }
+                        }
+                    }
+                });
+                break;
+            case 3:
+                pl.e3(new y68(a78Var, tL_error, tLObject, (byte) 1));
                 break;
             default:
-                pVar.getMessagesController().e4 = null;
-                if (pVar.g1 == 3 && !pVar.isFinishing()) {
-                    pVar.g1 = 4;
-                    a88 a88Var = pVar.a1;
-                    if (a88Var != null) {
-                        a88Var.c(4);
-                    }
-                    pVar.finishFragment();
-                    break;
-                } else if (pVar.g1 == 1 && !pVar.isFinishing()) {
-                    pVar.finishFragment();
-                    break;
-                }
+                pl.e3(new y68(a78Var, tL_error, tLObject, (byte) 2));
                 break;
         }
     }

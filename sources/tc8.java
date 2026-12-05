@@ -1,91 +1,176 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class tc8 implements ie8 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ HashMap b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ wc8 d;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class tc8 extends FrameLayout {
+    public final kc0 a;
+    public final dg0 b;
+    public final TextView[] c;
+    public z89 d;
+    public final vc8 e;
+    public Paint f;
+    public float h;
+    public boolean n;
+    public boolean r;
+    public ValueAnimator s;
 
-    public /* synthetic */ tc8(wc8 wc8Var, HashMap hashMap, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.d = wc8Var;
-        this.b = hashMap;
-        this.c = arrayList;
+    public tc8(Context context, vc8 vc8Var) {
+        super(context);
+        this.c = new TextView[2];
+        this.e = vc8Var;
+        kc0 kc0Var = new kc0((byte) 8, context, this);
+        this.a = kc0Var;
+        kc0Var.setRoundRadius(pl.M(16.0f));
+        addView(kc0Var, j0f.d(32, 32.0f, 0, 12.0f, 2.0f, 0.0f, 0.0f));
+        setClipChildren(false);
+        dg0 dg0Var = new dg0(context, (byte) 3);
+        this.b = dg0Var;
+        dg0Var.setTextSize(14);
+        dg0Var.setTypeface(pl.o());
+        dg0Var.setMaxLines(1);
+        dg0Var.setEllipsizeByGradient(pl.M(4.0f));
+        dg0Var.setPivotX(0.0f);
+        rt7.i(dg0Var);
+        addView(dg0Var, j0f.d(-2, -2.0f, 0, 54.0f, 0.0f, 86.0f, 0.0f));
+        for (int i = 0; i < 2; i++) {
+            this.c[i] = new TextView(context);
+            this.c[i].setTextSize(1, 12.0f);
+            this.c[i].setMaxLines(1);
+            this.c[i].setSingleLine(true);
+            this.c[i].setEllipsize(TextUtils.TruncateAt.MIDDLE);
+            this.c[i].setTextColor(-1);
+            this.c[i].setPadding(pl.M(3.0f), 0, pl.M(3.0f), pl.M(1.0f));
+            addView(this.c[i], j0f.d(-2, -2.0f, 0, 51.0f, 18.0f, 83.0f, 0.0f));
+        }
+        this.b.setTextColor(-1);
     }
 
-    @Override // ie8
-    public final void b() {
-        byte b = this.a;
-    }
-
-    @Override // ie8
-    public final boolean d() {
-        byte b = this.a;
-        return true;
-    }
-
-    @Override // ie8
-    public final void j(Editable editable) {
-        byte b = this.a;
-        wc8 wc8Var = this.d;
-        switch (b) {
-            case 0:
-                ow3 ow3Var = wc8Var.P;
-                wc8Var.a = editable;
-                ow3Var.setText(editable);
-                break;
-            default:
-                ow3 ow3Var2 = wc8Var.P;
-                wc8Var.a = editable;
-                ow3Var2.setText(editable);
-                break;
+    public final void a(float f, Canvas canvas, RectF rectF, boolean z) {
+        boolean z2;
+        float f2;
+        ldb ldbVar;
+        vc8 vc8Var = this.e;
+        if ((vc8Var == null || vc8Var.b == null) && this.h == 0.0f) {
+            return;
+        }
+        if (vc8Var == null || (ldbVar = vc8Var.b) == null || ldbVar.J) {
+            if (this.n) {
+                this.n = false;
+                this.r = this.d.f < 0.2f;
+            }
+            if (!this.r) {
+                this.h = Utilities.i(this.h - ((1000.0f / pl.r) / 300.0f), 1.0f, 0.0f);
+            }
+            z2 = true;
+            f2 = 1.0f;
+        } else {
+            this.h = 1.0f;
+            f2 = ldbVar.h;
+            if (!this.n) {
+                this.n = true;
+            }
+            z2 = false;
+        }
+        z89 z89Var = this.d;
+        kc0 kc0Var = this.a;
+        if (z89Var == null) {
+            z89 z89Var2 = new z89(kc0Var);
+            this.d = z89Var2;
+            z89Var2.d(null, true, false);
+        }
+        this.d.q = 0;
+        ImageReceiver imageReceiver = kc0Var.getImageReceiver();
+        float B = wx6.B(1.0f, this.h, pl.M(6.0f), pl.M(3.0f));
+        this.d.f((int) (rectF.left - B), (int) (rectF.top - B), (int) (rectF.right + B), (int) (rectF.bottom + B));
+        this.d.e(true, z2 ? 1.0f : Utilities.i(f2, 1.0f, 0.0f));
+        if (this.r && z2 && this.d.f >= 0.9f) {
+            this.h = Utilities.i(this.h - ((1000.0f / pl.r) / 300.0f), 1.0f, 0.0f);
+        }
+        if (z) {
+            if (f != 1.0f) {
+                Paint t = deb.t(imageReceiver, false);
+                t.setAlpha((int) (this.h * 255.0f));
+                z89 z89Var3 = this.d;
+                z89Var3.r = t;
+                z89Var3.a(canvas);
+            }
+            if (this.f == null) {
+                Paint paint = new Paint(1);
+                this.f = paint;
+                paint.setColor(-1);
+                this.f.setStrokeWidth(pl.M(2.0f));
+                this.f.setStyle(Paint.Style.STROKE);
+                this.f.setStrokeCap(Paint.Cap.ROUND);
+            }
+            this.f.setAlpha((int) (255.0f * f * this.h));
+            z89 z89Var4 = this.d;
+            z89Var4.r = this.f;
+            z89Var4.a(canvas);
         }
     }
 
-    @Override // ie8
-    public final void q() {
-        byte b = this.a;
-    }
-
-    @Override // ie8
-    public final void s(int i, boolean z, boolean z2) {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        HashMap hashMap = this.b;
-        wc8 wc8Var = this.d;
-        switch (b) {
-            case 0:
-                wc8Var.removeSelfFromStack();
-                if (!z) {
-                    wc8Var.a0(hashMap, arrayList, z2, i);
-                    break;
-                }
-                break;
-            default:
-                wc8Var.removeSelfFromStack();
-                if (!z) {
-                    wc8Var.a0(hashMap, arrayList, z2, i);
-                    break;
-                }
-                break;
+    public final void b(CharSequence charSequence, boolean z) {
+        ValueAnimator valueAnimator = this.s;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.s = null;
         }
+        TextView[] textViewArr = this.c;
+        if (!z) {
+            textViewArr[0].setVisibility(0);
+            textViewArr[0].setAlpha(1.0f);
+            textViewArr[0].setText(charSequence);
+            textViewArr[1].setVisibility(8);
+            textViewArr[1].setAlpha(0.0f);
+            return;
+        }
+        textViewArr[1].setOnClickListener(null);
+        textViewArr[1].setText(textViewArr[0].getText());
+        textViewArr[1].setVisibility(0);
+        textViewArr[1].setAlpha(1.0f);
+        textViewArr[1].setTranslationY(0.0f);
+        textViewArr[0].setText(charSequence);
+        textViewArr[0].setVisibility(0);
+        textViewArr[0].setAlpha(0.0f);
+        textViewArr[0].setTranslationY(-pl.M(4.0f));
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.s = ofFloat;
+        ofFloat.addUpdateListener(new pd6(this, (byte) 9));
+        this.s.addListener(new e58(this, (byte) 4));
+        this.s.setInterpolator(j63.h);
+        this.s.setDuration(340L);
+        this.s.start();
     }
 
-    private final void a() {
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (isEnabled()) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        return false;
     }
 
-    private final void c() {
+    public void setOnSubtitleClick(View.OnClickListener onClickListener) {
+        TextView[] textViewArr = this.c;
+        textViewArr[0].setOnClickListener(onClickListener);
+        textViewArr[0].setClickable(onClickListener != null);
+        textViewArr[0].setBackground(onClickListener == null ? null : lvb.f0(822083583, 7, -1));
     }
 
-    private final void e() {
-    }
-
-    private final void f() {
+    public void setSubtitle(CharSequence charSequence) {
+        b(charSequence, false);
     }
 }

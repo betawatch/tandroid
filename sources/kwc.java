@@ -1,36 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class kwc extends View {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ywc b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class kwc implements ko {
+    public final byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ kwc(ywc ywcVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = ywcVar;
+    public kwc(c10 c10Var) {
+        this.a = c10Var.a;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        ywc ywcVar = this.b;
-        switch (b) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i);
-                ywcVar.f0.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - pl.M(24.0f)), TLObject.FLAG_30), 0);
-                setMeasuredDimension(size, pl.M(36.0f) + ywcVar.f0.getMeasuredHeight());
-                break;
-            default:
-                ywcVar.e.measure(i, 0);
-                setMeasuredDimension(View.MeasureSpec.getSize(i), ywcVar.e.getMeasuredHeight());
-                break;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof kwc) || !k3f.a(Integer.valueOf(this.a), Integer.valueOf(((kwc) obj).a)) || !k3f.a(1, 1) || !k3f.a(null, null)) {
+            return false;
         }
+        Boolean bool = Boolean.TRUE;
+        return k3f.a(bool, bool);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

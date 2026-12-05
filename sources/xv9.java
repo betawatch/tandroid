@@ -1,41 +1,24 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xv9 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ow9 b;
+public final class xv9 {
+    public final int a;
+    public final long b;
+    public final long c;
+    public final char d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
 
-    public /* synthetic */ xv9(ow9 ow9Var, byte b) {
-        this.a = b;
-        this.b = ow9Var;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ow9 ow9Var = this.b;
-        switch (b) {
-            case 0:
-                ow9Var.n(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                ow9Var.a(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 2:
-                ow9Var.X = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ow9Var.f.requestLayout();
-                break;
-            default:
-                ow9Var.x0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bra braVar = ow9Var.F;
-                if (braVar.getTitleTextView() != null) {
-                    braVar.getTitleTextView().invalidate();
-                    break;
-                }
-                break;
-        }
+    /* JADX WARN: Type inference failed for: r1v1, types: [char, int] */
+    public xv9(int i, long j, long j2, long j3, boolean z, boolean z2, boolean z3) {
+        this.a = i;
+        this.b = j;
+        this.c = j2;
+        this.d = (int) j3;
+        this.e = z;
+        this.f = z2;
+        this.g = z3;
     }
 }

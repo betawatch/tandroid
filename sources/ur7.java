@@ -1,193 +1,157 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ResolveInfo;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Bundle;
-import java.lang.reflect.Field;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import org.telegram.messenger.NotificationBadge$AdwHomeBadger;
-import org.telegram.messenger.NotificationBadge$ApexHomeBadger;
-import org.telegram.messenger.NotificationBadge$AsusHomeBadger;
-import org.telegram.messenger.NotificationBadge$DefaultBadger;
-import org.telegram.messenger.NotificationBadge$HuaweiHomeBadger;
-import org.telegram.messenger.NotificationBadge$NewHtcHomeBadger;
-import org.telegram.messenger.NotificationBadge$NovaHomeBadger;
-import org.telegram.messenger.NotificationBadge$OPPOHomeBader;
-import org.telegram.messenger.NotificationBadge$SamsungHomeBadger;
-import org.telegram.messenger.NotificationBadge$SonyHomeBadger;
-import org.telegram.messenger.NotificationBadge$VivoHomeBadger;
-import org.telegram.messenger.NotificationBadge$XiaomiHomeBadger;
-import org.telegram.messenger.NotificationBadge$ZukHomeBadger;
-import org.telegram.messenger.a;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.LinearLayout;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public abstract class ur7 {
-    public static final LinkedList a;
-    public static boolean b;
-    public static sr7 c;
-    public static ComponentName d;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class ur7 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final /* synthetic */ LinearLayout a;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ ValueAnimator[] e;
+    public final /* synthetic */ float[] f;
+    public final /* synthetic */ ny5 h;
 
-    static {
-        LinkedList linkedList = new LinkedList();
-        a = linkedList;
-        linkedList.add(NotificationBadge$AdwHomeBadger.class);
-        linkedList.add(NotificationBadge$ApexHomeBadger.class);
-        linkedList.add(NotificationBadge$NewHtcHomeBadger.class);
-        linkedList.add(NotificationBadge$NovaHomeBadger.class);
-        linkedList.add(NotificationBadge$SonyHomeBadger.class);
-        linkedList.add(NotificationBadge$XiaomiHomeBadger.class);
-        linkedList.add(NotificationBadge$AsusHomeBadger.class);
-        linkedList.add(NotificationBadge$HuaweiHomeBadger.class);
-        linkedList.add(NotificationBadge$OPPOHomeBader.class);
-        linkedList.add(NotificationBadge$SamsungHomeBadger.class);
-        linkedList.add(NotificationBadge$ZukHomeBadger.class);
-        linkedList.add(NotificationBadge$VivoHomeBadger.class);
+    public ur7(LinearLayout linearLayout, int[] iArr, int i, int i2, ValueAnimator[] valueAnimatorArr, float[] fArr, ny5 ny5Var) {
+        this.a = linearLayout;
+        this.b = iArr;
+        this.c = i;
+        this.d = i2;
+        this.e = valueAnimatorArr;
+        this.f = fArr;
+        this.h = ny5Var;
     }
 
-    public static boolean a(Intent intent) {
-        List<ResolveInfo> queryBroadcastReceivers = a.b.getPackageManager().queryBroadcastReceivers(intent, 0);
-        return queryBroadcastReceivers != null && queryBroadcastReceivers.size() > 0;
-    }
-
-    public static void b() {
-        sr7 sr7Var;
-        sr7 sr7Var2;
-        Context context = a.b;
-        Intent launchIntentForPackage = context.getPackageManager().getLaunchIntentForPackage(context.getPackageName());
-        if (launchIntentForPackage != null) {
-            d = launchIntentForPackage.getComponent();
-            Intent intent = new Intent("android.intent.action.MAIN");
-            intent.addCategory("android.intent.category.HOME");
-            ResolveInfo resolveActivity = context.getPackageManager().resolveActivity(intent, 65536);
-            if (resolveActivity != null) {
-                String str = resolveActivity.activityInfo.packageName;
-                Iterator it = a.iterator();
-                while (true) {
-                    if (!it.hasNext()) {
-                        break;
-                    }
-                    try {
-                        sr7Var2 = (sr7) ((Class) it.next()).newInstance();
-                    } catch (Exception unused) {
-                        sr7Var2 = null;
-                    }
-                    if (sr7Var2 != null && sr7Var2.b().contains(str)) {
-                        c = sr7Var2;
-                        break;
-                    }
-                }
-                if (c != null) {
-                    return;
-                }
+    /* JADX WARN: Removed duplicated region for block: B:37:0x00a9  */
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onGlobalLayout() {
+        final float f;
+        ValueAnimator valueAnimator;
+        final float f2;
+        final float f3;
+        int i;
+        int y;
+        int i2;
+        final LinearLayout linearLayout = this.a;
+        if (!linearLayout.isAttachedToWindow()) {
+            linearLayout.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+            return;
+        }
+        int[] iArr = this.b;
+        if (iArr[1] == 0) {
+            int[] iArr2 = new int[2];
+            linearLayout.getLocationOnScreen(iArr2);
+            iArr[1] = iArr2[1];
+        }
+        WeakHashMap weakHashMap = zoc.a;
+        tad a = soc.a(linearLayout);
+        boolean z = a != null && a.a.p(8);
+        int i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        if (z) {
+            int i4 = iArr[0];
+            if ((i4 != Integer.MAX_VALUE && i4 != Integer.MIN_VALUE) || (i2 = a.a.f(8).d) <= 0) {
+                return;
             }
-            List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 65536);
-            if (queryIntentActivities != null) {
-                for (int i = 0; i < queryIntentActivities.size(); i++) {
-                    String str2 = queryIntentActivities.get(i).activityInfo.packageName;
-                    Iterator it2 = a.iterator();
-                    while (true) {
-                        if (!it2.hasNext()) {
-                            break;
-                        }
-                        try {
-                            sr7Var = (sr7) ((Class) it2.next()).newInstance();
-                        } catch (Exception unused2) {
-                            sr7Var = null;
-                        }
-                        if (sr7Var != null && sr7Var.b().contains(str2)) {
-                            c = sr7Var;
-                            break;
-                        }
+            View rootView = linearLayout.getRootView();
+            int[] iArr3 = new int[2];
+            rootView.getLocationOnScreen(iArr3);
+            i3 = (rootView.getHeight() + iArr3[1]) - i2;
+        }
+        if (i3 != iArr[0]) {
+            iArr[0] = i3;
+            int i5 = this.c;
+            final float f4 = i5;
+            float f5 = 0.0f;
+            if (z && (y = wx6.y(8.0f, i3, (i = iArr[1]))) < i5) {
+                int i6 = this.d;
+                float max = Math.max(y, i6);
+                if (y >= i6) {
+                    f = 0.0f;
+                    f4 = max;
+                    ValueAnimator[] valueAnimatorArr = this.e;
+                    valueAnimator = valueAnimatorArr[0];
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
                     }
-                    if (c != null) {
-                        break;
-                    }
-                }
-            }
-            if (c == null) {
-                String str3 = Build.MANUFACTURER;
-                if (str3.equalsIgnoreCase("Xiaomi")) {
-                    c = new sr7() { // from class: org.telegram.messenger.NotificationBadge$XiaomiHomeBadger
-                        @Override // sr7
-                        public final void a(int i2) {
-                            try {
-                                Object newInstance = Class.forName("android.app.MiuiNotification").newInstance();
-                                Field declaredField = newInstance.getClass().getDeclaredField("messageCount");
-                                declaredField.setAccessible(true);
-                                declaredField.set(newInstance, String.valueOf(i2 == 0 ? "" : Integer.valueOf(i2)));
-                            } catch (Throwable unused3) {
-                                Intent intent2 = new Intent("android.intent.action.APPLICATION_MESSAGE_UPDATE");
-                                intent2.putExtra("android.intent.extra.update_application_component_name", ur7.d.getPackageName() + "/" + ur7.d.getClassName());
-                                intent2.putExtra("android.intent.extra.update_application_message_text", String.valueOf(i2 != 0 ? Integer.valueOf(i2) : ""));
-                                if (ur7.a(intent2)) {
-                                    pl.e3(new a97(intent2, (byte) 4));
-                                }
+                    final float[] fArr = this.f;
+                    f2 = fArr[0];
+                    f3 = fArr[1];
+                    if (f2 == f || f3 != f4) {
+                        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                        valueAnimatorArr[0] = ofFloat;
+                        final ny5 ny5Var = this.h;
+                        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: tr7
+                            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                                float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                float f6 = f;
+                                float f7 = f2;
+                                float A = tg4.A(f6, f7, floatValue, f7);
+                                float[] fArr2 = fArr;
+                                fArr2[0] = A;
+                                float f8 = f4;
+                                float f9 = f3;
+                                fArr2[1] = tg4.A(f8, f9, floatValue, f9);
+                                ny5Var.a0(A);
+                                LinearLayout linearLayout2 = linearLayout;
+                                linearLayout2.getLayoutParams().height = Math.round(fArr2[1]);
+                                linearLayout2.requestLayout();
                             }
-                        }
-
-                        @Override // sr7
-                        public final List b() {
-                            return Arrays.asList("com.miui.miuilite", "com.miui.home", "com.miui.miuihome", "com.miui.miuihome2", "com.miui.mihome", "com.miui.mihome2");
-                        }
-                    };
+                        });
+                        valueAnimatorArr[0].setDuration(250L);
+                        valueAnimatorArr[0].setInterpolator(new j63(0.2d, 0.0d, 0.0d, 1.0d));
+                        valueAnimatorArr[0].start();
+                    }
                     return;
                 }
-                if (str3.equalsIgnoreCase("ZUK")) {
-                    c = new NotificationBadge$ZukHomeBadger();
-                    return;
-                }
-                if (str3.equalsIgnoreCase("OPPO")) {
-                    c = new sr7() { // from class: org.telegram.messenger.NotificationBadge$OPPOHomeBader
-                        public int a = -1;
-
-                        @Override // sr7
-                        public final void a(int i2) {
-                            if (this.a != i2) {
-                                this.a = i2;
-                                try {
-                                    Bundle bundle = new Bundle();
-                                    bundle.putInt("app_badge_count", i2);
-                                    a.b.getContentResolver().call(Uri.parse("content://com.android.badge/badge"), "setAppBadgeCount", (String) null, bundle);
-                                } catch (Throwable unused3) {
-                                }
-                            }
-                        }
-
-                        @Override // sr7
-                        public final List b() {
-                            return Collections.singletonList("com.oppo.launcher");
-                        }
-                    };
-                } else if (str3.equalsIgnoreCase("VIVO")) {
-                    c = new sr7() { // from class: org.telegram.messenger.NotificationBadge$VivoHomeBadger
-                        @Override // sr7
-                        public final void a(int i2) {
-                            Intent intent2 = new Intent("launcher.action.CHANGE_APPLICATION_NOTIFICATION_NUM");
-                            intent2.setPackage("com.vivo.launcher");
-                            intent2.putExtra("packageName", a.b.getPackageName());
-                            intent2.putExtra("className", ur7.d.getClassName());
-                            intent2.putExtra("notificationNum", i2);
-                            a.b.sendBroadcast(intent2);
-                        }
-
-                        @Override // sr7
-                        public final List b() {
-                            return Arrays.asList("com.vivo.launcher");
-                        }
-                    };
-                } else {
-                    c = new NotificationBadge$DefaultBadger();
-                }
+                int max2 = Math.max(0, Math.min(i6 - y, i - (pl.M(8.0f) + (a.getCurrentActionBarHeight() + pl.m))));
+                f5 = -max2;
+                f4 = Math.min(i5, y + max2);
             }
+            f = f5;
+            ValueAnimator[] valueAnimatorArr2 = this.e;
+            valueAnimator = valueAnimatorArr2[0];
+            if (valueAnimator != null) {
+            }
+            final float[] fArr2 = this.f;
+            f2 = fArr2[0];
+            f3 = fArr2[1];
+            if (f2 == f) {
+            }
+            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+            valueAnimatorArr2[0] = ofFloat2;
+            final ny5 ny5Var2 = this.h;
+            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: tr7
+                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                    float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                    float f6 = f;
+                    float f7 = f2;
+                    float A = tg4.A(f6, f7, floatValue, f7);
+                    float[] fArr22 = fArr2;
+                    fArr22[0] = A;
+                    float f8 = f4;
+                    float f9 = f3;
+                    fArr22[1] = tg4.A(f8, f9, floatValue, f9);
+                    ny5Var2.a0(A);
+                    LinearLayout linearLayout2 = linearLayout;
+                    linearLayout2.getLayoutParams().height = Math.round(fArr22[1]);
+                    linearLayout2.requestLayout();
+                }
+            });
+            valueAnimatorArr2[0].setDuration(250L);
+            valueAnimatorArr2[0].setInterpolator(new j63(0.2d, 0.0d, 0.0d, 1.0d));
+            valueAnimatorArr2[0].start();
         }
     }
 }

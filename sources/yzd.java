@@ -1,19 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class yzd implements xv7 {
-    public static final yzd a = new yzd();
+import java.util.Iterator;
 
-    static {
-        zzb.y(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, new lid(1)), 2)), 3)));
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class yzd extends lvd {
+    public final transient Object s;
+
+    public yzd(Object obj) {
+        super((byte) 4);
+        this.s = obj;
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // lvd
+    public final wud A() {
+        Object[] objArr = {this.s};
+        for (int i = 0; i < 1; i++) {
+            ctd ctdVar = wud.n;
+            if (objArr[i] == null) {
+                b8d.i(io9.j(i, "at index "));
+                return null;
+            }
         }
-        throw null;
+        return wud.A(1, objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.s.equals(obj);
+    }
+
+    @Override // lvd, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.s.hashCode();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return new fxd(this.s);
+    }
+
+    @Override // hcd
+    public final int p(Object[] objArr) {
+        objArr[0] = this.s;
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        return wx6.o("[", this.s.toString(), "]");
+    }
+
+    @Override // hcd
+    public final khc u() {
+        return new fxd(this.s);
     }
 }

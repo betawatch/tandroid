@@ -1,74 +1,35 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.media.MediaDescription;
-import android.net.Uri;
-import android.os.Bundle;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class jw6 {
-    public static MediaDescription a(MediaDescription.Builder builder) {
-        return builder.build();
+public final /* synthetic */ class jw6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ pg0 d;
+
+    public /* synthetic */ jw6(pg0 pg0Var, boolean z, long j, byte b) {
+        this.a = b;
+        this.d = pg0Var;
+        this.b = z;
+        this.c = j;
     }
 
-    public static MediaDescription.Builder b() {
-        return new MediaDescription.Builder();
-    }
-
-    public static CharSequence c(MediaDescription mediaDescription) {
-        return mediaDescription.getDescription();
-    }
-
-    public static Bundle d(MediaDescription mediaDescription) {
-        return mediaDescription.getExtras();
-    }
-
-    public static Bitmap e(MediaDescription mediaDescription) {
-        return mediaDescription.getIconBitmap();
-    }
-
-    public static Uri f(MediaDescription mediaDescription) {
-        return mediaDescription.getIconUri();
-    }
-
-    public static String g(MediaDescription mediaDescription) {
-        return mediaDescription.getMediaId();
-    }
-
-    public static CharSequence h(MediaDescription mediaDescription) {
-        return mediaDescription.getSubtitle();
-    }
-
-    public static CharSequence i(MediaDescription mediaDescription) {
-        return mediaDescription.getTitle();
-    }
-
-    public static void j(MediaDescription.Builder builder, CharSequence charSequence) {
-        builder.setDescription(charSequence);
-    }
-
-    public static void k(MediaDescription.Builder builder, Bundle bundle) {
-        builder.setExtras(bundle);
-    }
-
-    public static void l(MediaDescription.Builder builder, Bitmap bitmap) {
-        builder.setIconBitmap(bitmap);
-    }
-
-    public static void m(MediaDescription.Builder builder, Uri uri) {
-        builder.setIconUri(uri);
-    }
-
-    public static void n(MediaDescription.Builder builder, String str) {
-        builder.setMediaId(str);
-    }
-
-    public static void o(MediaDescription.Builder builder, CharSequence charSequence) {
-        builder.setSubtitle(charSequence);
-    }
-
-    public static void p(MediaDescription.Builder builder, CharSequence charSequence) {
-        builder.setTitle(charSequence);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        pg0 pg0Var = this.d;
+        switch (b) {
+            case 0:
+                pl.e3(new i71(pg0Var, (Object) tLObject, this.b, this.c, (byte) 4));
+                break;
+            default:
+                pl.e3(new i71(pg0Var, (Object) tLObject, this.b, this.c, (byte) 6));
+                break;
+        }
     }
 }

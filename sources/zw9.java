@@ -1,15 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class zw9 extends br6 {
-    @Override // br6
-    public final boolean V0(nq6 nq6Var) {
-        return false;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class zw9 implements dy9 {
+    public final /* synthetic */ cx9 a;
+
+    public zw9(cx9 cx9Var) {
+        this.a = cx9Var;
     }
 
-    @Override // br6
-    public final boolean W0(nq6 nq6Var) {
-        return false;
+    @Override // dy9
+    public final void onRejoinRequested() {
+        pl.e3(new l79(this, (byte) 29));
+    }
+
+    @Override // dy9
+    public final void onStreamChannels(ArrayList arrayList) {
+        pl.e3(new hi9(this, arrayList, (byte) 25));
     }
 }

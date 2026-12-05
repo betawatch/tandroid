@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xb0 implements nd, zn2 {
+public final /* synthetic */ class xb0 implements nd, yn2 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ mc0 b;
 
@@ -11,7 +11,7 @@ public final /* synthetic */ class xb0 implements nd, zn2 {
         this.b = mc0Var;
     }
 
-    @Override // zn2
+    @Override // yn2
     public final void c(int i, int i2, boolean z) {
         mc0 mc0Var = this.b;
         if (i2 == 0) {
@@ -55,11 +55,11 @@ public final /* synthetic */ class xb0 implements nd, zn2 {
             }
             mc0Var.Z.f = i;
         }
-        es7.e().k(es7.u4, new Object[0]);
+        rt7.e().k(rt7.w4, new Object[0]);
         mc0Var.a.invalidate();
     }
 
-    @Override // zn2
+    @Override // yn2
     public final int d(int i) {
         return 0;
     }
@@ -78,11 +78,11 @@ public final /* synthetic */ class xb0 implements nd, zn2 {
         }
     }
 
-    @Override // zn2
+    @Override // yn2
     public final void a(boolean z) {
     }
 
-    @Override // zn2
+    @Override // yn2
     public final void b() {
     }
 }

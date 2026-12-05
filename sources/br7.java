@@ -1,65 +1,68 @@
 // default package
 
-import android.net.Uri;
 import android.text.TextUtils;
-import android.widget.FrameLayout;
-import org.telegram.ui.o;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class br7 implements Runnable {
-    public final /* synthetic */ byte a;
+public final class br7 extends ke9 {
+    public final /* synthetic */ int a;
     public final /* synthetic */ gr7 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ hr7 c;
+    public final /* synthetic */ lr7 d;
 
-    public /* synthetic */ br7(gr7 gr7Var, String str, byte b) {
-        this.a = b;
+    public br7(lr7 lr7Var, int i, gr7 gr7Var, hr7 hr7Var) {
+        this.d = lr7Var;
+        this.a = i;
         this.b = gr7Var;
-        this.c = str;
+        this.c = hr7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                l11.u(this.b.a.getParentActivity(), "tel:".concat(this.c));
-                break;
-            case 1:
-                gr7 gr7Var = this.b;
-                pl.g(this.c);
-                c41.b0(gr7Var.a).i(qf6.M0(2131747009, null)).j();
-                break;
-            case 2:
-                l11.u(this.b.a.getParentActivity(), "tel:".concat(this.c));
-                break;
-            case 3:
-                gr7 gr7Var2 = this.b;
-                pl.g(this.c);
-                c41.b0(gr7Var2.a).i(qf6.M0(2131747009, null)).j();
-                break;
-            case 4:
-                this.b.a.presentFragment(new k0d(this.c));
-                break;
-            case 5:
-                gr7 gr7Var3 = this.b;
-                String str = this.c;
-                String str2 = gr7Var3.a().n4.Q1.f;
-                if (TextUtils.isEmpty(str2)) {
-                    str2 = "https://tonviewer.com/";
-                } else if (!str2.endsWith("/")) {
-                    str2 = str2.concat("/");
+    @Override // ke9
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i == 1) {
+            lr7 lr7Var = this.d;
+            dr7[] dr7VarArr = lr7Var.Y;
+            int i2 = this.a;
+            dr7VarArr[i2] = null;
+            if (i2 == 2) {
+                if (lr7Var.getParentActivity() != null) {
+                    pl.v1(lr7Var.getParentActivity().getCurrentFocus());
                 }
-                l11.w(gr7Var3.a.getParentActivity(), str2 + Uri.encode(str), false);
-                break;
-            case 6:
-                l11.u(this.b.a.getParentActivity(), "https://fragment.com/username/".concat(this.c));
-                break;
-            default:
-                gr7 gr7Var4 = this.b;
-                String str3 = this.c;
-                xq7 xq7Var = gr7Var4.a;
-                o.c(str3, xq7Var.getCurrentAccount(), (FrameLayout) xq7Var.getFragmentView(), null, gr7Var4.b);
-                break;
+            } else if (lr7Var.N && TextUtils.isEmpty(lr7Var.R)) {
+                lr7Var.v0();
+            }
         }
+    }
+
+    @Override // ke9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        lr7 lr7Var = this.d;
+        ok5 ok5Var = lr7Var.z0;
+        if (ok5Var != null) {
+            ok5Var.invalidate();
+        }
+        int i3 = this.a;
+        if (i3 != 2) {
+            lr7Var.Z1();
+            lr7Var.P1(i3);
+            lr7Var.W1(i3, true);
+        }
+        hr7 hr7Var = this.c;
+        if (i2 >= 0) {
+            if (this.b.f3.M0() >= r2.g3.E.size() - 5 && !hr7Var.v) {
+                lr7Var.n1(i3, false);
+            }
+        }
+        if (i3 == 1) {
+            lr7Var.o1(hr7Var);
+        }
+        if (lr7Var.U0()) {
+            return;
+        }
+        lr7Var.R1(i3);
+        lr7Var.Y1(i3);
+        lr7Var.x1(i3);
+        lr7Var.v1(i3);
     }
 }

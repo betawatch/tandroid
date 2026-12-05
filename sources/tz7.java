@@ -1,51 +1,39 @@
 // default package
 
-import android.database.DataSetObservable;
-import android.database.DataSetObserver;
-import android.view.View;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public abstract class tz7 {
-    public final DataSetObservable a = new DataSetObservable();
-    public DataSetObserver b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class tz7 implements TextWatcher {
+    public final /* synthetic */ uz7 a;
 
-    public void a(goc gocVar, Object obj) {
-        gocVar.removeView(((zv) obj).b);
+    public tz7(uz7 uz7Var) {
+        this.a = uz7Var;
     }
 
-    public abstract int b();
-
-    public int c(Object obj) {
-        return -1;
-    }
-
-    public CharSequence d(int i) {
-        return null;
-    }
-
-    public abstract Object e(goc gocVar, int i);
-
-    public boolean f(View view, Object obj) {
-        return ((zv) obj).b == view;
-    }
-
-    public void g() {
-        synchronized (this) {
-            DataSetObserver dataSetObserver = this.b;
-            if (dataSetObserver != null) {
-                dataSetObserver.onChanged();
-            }
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        String obj = editable == null ? "" : editable.toString();
+        int indexOf = obj.indexOf(46);
+        if (indexOf >= 0 && (obj.length() - indexOf) - 1 > 2) {
+            editable.delete(indexOf + 3, obj.length());
+            return;
         }
-        this.a.notifyChanged();
-    }
-
-    public final void i(DataSetObserver dataSetObserver) {
-        synchronized (this) {
-            this.b = dataSetObserver;
+        boolean z = obj.isEmpty() || ".".equals(obj);
+        wj i = z ? null : wj.i(obj, xj.b);
+        if (z || i != null) {
+            this.a.z0(z ? 0L : i.b);
+        } else {
+            editable.delete(obj.length() - 1, obj.length());
         }
     }
 
-    public void h(int i) {
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,15 +1,473 @@
 // default package
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class b0b extends xza {
-    public final TL_stars.starGiftAttributePattern c;
+public final /* synthetic */ class b0b implements yjc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d2b b;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
 
-    public b0b(TL_stars.starGiftAttributePattern stargiftattributepattern) {
-        this.a = stargiftattributepattern.name;
-        this.b = stargiftattributepattern.getRarityPermille();
-        this.c = stargiftattributepattern;
+    public /* synthetic */ b0b(d2b d2bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
+        this.a = b;
+        this.b = d2bVar;
+        this.c = tL_starGiftUnique;
+    }
+
+    @Override // yjc
+    public final void a(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                final wj wjVar = (wj) obj;
+                final Runnable runnable = (Runnable) obj2;
+                TL_stars.StarsAmount q = wjVar.q();
+                TL_stars.updateStarGiftPrice updatestargiftprice = new TL_stars.updateStarGiftPrice();
+                final d2b d2bVar = this.b;
+                updatestargiftprice.stargift = d2bVar.p1();
+                updatestargiftprice.resell_amount = q;
+                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(d2bVar.a);
+                final byte b = 0;
+                final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+                connectionsManager.sendRequest(updatestargiftprice, new RequestDelegate() { // from class: aza
+                    @Override // org.telegram.tgnet.RequestDelegate
+                    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
+                        final byte b2 = 0;
+                        switch (b) {
+                            case 0:
+                                boolean z = tLObject instanceof TLRPC.Updates;
+                                final d2b d2bVar2 = d2bVar;
+                                final Runnable runnable2 = runnable;
+                                if (!z) {
+                                    if (tL_error != null) {
+                                        if (!tL_error.text.startsWith("STARGIFT_RESELL_TOO_EARLY_")) {
+                                            pl.e3(new Runnable() { // from class: jza
+                                                @Override // java.lang.Runnable
+                                                public final void run() {
+                                                    byte b3 = b2;
+                                                    Runnable runnable3 = runnable2;
+                                                    TLRPC.TL_error tL_error2 = tL_error;
+                                                    d2b d2bVar3 = d2bVar2;
+                                                    switch (b3) {
+                                                        case 0:
+                                                            d2bVar3.j().g0(tL_error2, false);
+                                                            if (runnable3 != null) {
+                                                                runnable3.run();
+                                                                break;
+                                                            }
+                                                            break;
+                                                        default:
+                                                            d2bVar3.j().g0(tL_error2, false);
+                                                            if (runnable3 != null) {
+                                                                runnable3.run();
+                                                                break;
+                                                            }
+                                                            break;
+                                                    }
+                                                }
+                                            });
+                                            break;
+                                        } else {
+                                            pl.e3(new ku6(d2bVar2, Long.parseLong(tL_error.text.substring(26)), runnable2, (byte) 26));
+                                            break;
+                                        }
+                                    }
+                                } else {
+                                    kh7.s1(d2bVar2.a).Z3((TLRPC.Updates) tLObject, false);
+                                    final byte b3 = 0;
+                                    final TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
+                                    final wj wjVar2 = wjVar;
+                                    pl.e3(new Runnable() { // from class: iza
+                                        @Override // java.lang.Runnable
+                                        public final void run() {
+                                            byte b4 = b3;
+                                            xj xjVar = xj.a;
+                                            xj xjVar2 = xj.b;
+                                            Runnable runnable3 = runnable2;
+                                            wj wjVar3 = wjVar2;
+                                            TL_stars.TL_starGiftUnique tL_starGiftUnique3 = tL_starGiftUnique2;
+                                            d2b d2bVar3 = d2bVar2;
+                                            switch (b4) {
+                                                case 0:
+                                                    tL_starGiftUnique3.flags |= 16;
+                                                    tL_starGiftUnique3.resale_ton_only = wjVar3.a == xjVar2;
+                                                    ArrayList<TL_stars.StarsAmount> arrayList = new ArrayList<>();
+                                                    tL_starGiftUnique3.resell_amount = arrayList;
+                                                    arrayList.add(wjVar3.e(xjVar).q());
+                                                    tL_starGiftUnique3.resell_amount.add(wjVar3.e(xjVar2).q());
+                                                    d2bVar3.W1.setResellPrice(wjVar3);
+                                                    i09 i09Var = d2bVar3.e3;
+                                                    if (i09Var != null) {
+                                                        i09Var.run();
+                                                    }
+                                                    if (runnable3 != null) {
+                                                        runnable3.run();
+                                                    }
+                                                    d2bVar3.j().Q(R.raw.contact_check, 36, ag6.a0(null, null, 2131749972, d2bVar3.n1())).j();
+                                                    break;
+                                                default:
+                                                    tL_starGiftUnique3.flags |= 16;
+                                                    tL_starGiftUnique3.resale_ton_only = wjVar3.a == xjVar2;
+                                                    ArrayList<TL_stars.StarsAmount> arrayList2 = new ArrayList<>();
+                                                    tL_starGiftUnique3.resell_amount = arrayList2;
+                                                    arrayList2.add(wjVar3.e(xjVar).q());
+                                                    tL_starGiftUnique3.resell_amount.add(wjVar3.e(xjVar2).q());
+                                                    d2bVar3.W1.setResellPrice(wjVar3);
+                                                    i09 i09Var2 = d2bVar3.e3;
+                                                    if (i09Var2 != null) {
+                                                        i09Var2.run();
+                                                    }
+                                                    if (runnable3 != null) {
+                                                        runnable3.run();
+                                                        break;
+                                                    }
+                                                    break;
+                                            }
+                                        }
+                                    });
+                                    break;
+                                }
+                                break;
+                            default:
+                                boolean z2 = tLObject instanceof TLRPC.Updates;
+                                final d2b d2bVar3 = d2bVar;
+                                final Runnable runnable3 = runnable;
+                                if (!z2) {
+                                    if (tL_error != null) {
+                                        final byte b4 = 1;
+                                        pl.e3(new Runnable() { // from class: jza
+                                            @Override // java.lang.Runnable
+                                            public final void run() {
+                                                byte b32 = b4;
+                                                Runnable runnable32 = runnable3;
+                                                TLRPC.TL_error tL_error2 = tL_error;
+                                                d2b d2bVar32 = d2bVar3;
+                                                switch (b32) {
+                                                    case 0:
+                                                        d2bVar32.j().g0(tL_error2, false);
+                                                        if (runnable32 != null) {
+                                                            runnable32.run();
+                                                            break;
+                                                        }
+                                                        break;
+                                                    default:
+                                                        d2bVar32.j().g0(tL_error2, false);
+                                                        if (runnable32 != null) {
+                                                            runnable32.run();
+                                                            break;
+                                                        }
+                                                        break;
+                                                }
+                                            }
+                                        });
+                                        break;
+                                    }
+                                } else {
+                                    kh7.s1(d2bVar3.a).Z3((TLRPC.Updates) tLObject, false);
+                                    final byte b5 = 1;
+                                    final TL_stars.TL_starGiftUnique tL_starGiftUnique3 = tL_starGiftUnique;
+                                    final wj wjVar3 = wjVar;
+                                    pl.e3(new Runnable() { // from class: iza
+                                        @Override // java.lang.Runnable
+                                        public final void run() {
+                                            byte b42 = b5;
+                                            xj xjVar = xj.a;
+                                            xj xjVar2 = xj.b;
+                                            Runnable runnable32 = runnable3;
+                                            wj wjVar32 = wjVar3;
+                                            TL_stars.TL_starGiftUnique tL_starGiftUnique32 = tL_starGiftUnique3;
+                                            d2b d2bVar32 = d2bVar3;
+                                            switch (b42) {
+                                                case 0:
+                                                    tL_starGiftUnique32.flags |= 16;
+                                                    tL_starGiftUnique32.resale_ton_only = wjVar32.a == xjVar2;
+                                                    ArrayList<TL_stars.StarsAmount> arrayList = new ArrayList<>();
+                                                    tL_starGiftUnique32.resell_amount = arrayList;
+                                                    arrayList.add(wjVar32.e(xjVar).q());
+                                                    tL_starGiftUnique32.resell_amount.add(wjVar32.e(xjVar2).q());
+                                                    d2bVar32.W1.setResellPrice(wjVar32);
+                                                    i09 i09Var = d2bVar32.e3;
+                                                    if (i09Var != null) {
+                                                        i09Var.run();
+                                                    }
+                                                    if (runnable32 != null) {
+                                                        runnable32.run();
+                                                    }
+                                                    d2bVar32.j().Q(R.raw.contact_check, 36, ag6.a0(null, null, 2131749972, d2bVar32.n1())).j();
+                                                    break;
+                                                default:
+                                                    tL_starGiftUnique32.flags |= 16;
+                                                    tL_starGiftUnique32.resale_ton_only = wjVar32.a == xjVar2;
+                                                    ArrayList<TL_stars.StarsAmount> arrayList2 = new ArrayList<>();
+                                                    tL_starGiftUnique32.resell_amount = arrayList2;
+                                                    arrayList2.add(wjVar32.e(xjVar).q());
+                                                    tL_starGiftUnique32.resell_amount.add(wjVar32.e(xjVar2).q());
+                                                    d2bVar32.W1.setResellPrice(wjVar32);
+                                                    i09 i09Var2 = d2bVar32.e3;
+                                                    if (i09Var2 != null) {
+                                                        i09Var2.run();
+                                                    }
+                                                    if (runnable32 != null) {
+                                                        runnable32.run();
+                                                        break;
+                                                    }
+                                                    break;
+                                            }
+                                        }
+                                    });
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 1:
+                fkc fkcVar = (fkc) obj;
+                Boolean bool = (Boolean) obj2;
+                d2b d2bVar2 = this.b;
+                ck9 ck9Var = d2bVar2.N2;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = this.c;
+                if (ck9Var == null) {
+                    ck9 ck9Var2 = new ck9(d2bVar2.a, tL_starGiftUnique2.gift_id);
+                    d2bVar2.N2 = ck9Var2;
+                    ck9Var2.a();
+                }
+                HashSet hashSet = new HashSet();
+                int i = 0;
+                while (true) {
+                    a1b[] a1bVarArr = d2bVar2.W1.N.n;
+                    if (i >= a1bVarArr.length) {
+                        dk9 dk9Var = new dk9(d2bVar2.getContext(), tL_starGiftUnique2.title, d2bVar2.N2);
+                        dk9Var.X1.addAll(hashSet);
+                        dk9Var.Z1.O(true);
+                        dk9Var.Y1 = bool.booleanValue();
+                        dk9Var.V1.set(pl.U2(ag6.G(4 - hashSet.size(), "GiftCraftSelect", new Object[0])));
+                        dk9Var.W1 = new a82(fkcVar, (byte) 4);
+                        dk9Var.show();
+                        break;
+                    } else {
+                        TL_stars.StarGift starGift = a1bVarArr[i].h;
+                        if ((starGift != null ? starGift : null) != null) {
+                            if (starGift == null) {
+                                starGift = null;
+                            }
+                            hashSet.add(Long.valueOf(starGift.id));
+                        }
+                        i++;
+                    }
+                }
+            default:
+                final wj wjVar2 = (wj) obj;
+                final Runnable runnable2 = (Runnable) obj2;
+                TL_stars.StarsAmount q2 = wjVar2.q();
+                TL_stars.updateStarGiftPrice updatestargiftprice2 = new TL_stars.updateStarGiftPrice();
+                final d2b d2bVar3 = this.b;
+                updatestargiftprice2.stargift = d2bVar3.p1();
+                updatestargiftprice2.resell_amount = q2;
+                ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(d2bVar3.a);
+                final byte b2 = 1;
+                final TL_stars.TL_starGiftUnique tL_starGiftUnique3 = this.c;
+                connectionsManager2.sendRequest(updatestargiftprice2, new RequestDelegate() { // from class: aza
+                    @Override // org.telegram.tgnet.RequestDelegate
+                    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
+                        final byte b22 = 0;
+                        switch (b2) {
+                            case 0:
+                                boolean z = tLObject instanceof TLRPC.Updates;
+                                final d2b d2bVar22 = d2bVar3;
+                                final Runnable runnable22 = runnable2;
+                                if (!z) {
+                                    if (tL_error != null) {
+                                        if (!tL_error.text.startsWith("STARGIFT_RESELL_TOO_EARLY_")) {
+                                            pl.e3(new Runnable() { // from class: jza
+                                                @Override // java.lang.Runnable
+                                                public final void run() {
+                                                    byte b32 = b22;
+                                                    Runnable runnable32 = runnable22;
+                                                    TLRPC.TL_error tL_error2 = tL_error;
+                                                    d2b d2bVar32 = d2bVar22;
+                                                    switch (b32) {
+                                                        case 0:
+                                                            d2bVar32.j().g0(tL_error2, false);
+                                                            if (runnable32 != null) {
+                                                                runnable32.run();
+                                                                break;
+                                                            }
+                                                            break;
+                                                        default:
+                                                            d2bVar32.j().g0(tL_error2, false);
+                                                            if (runnable32 != null) {
+                                                                runnable32.run();
+                                                                break;
+                                                            }
+                                                            break;
+                                                    }
+                                                }
+                                            });
+                                            break;
+                                        } else {
+                                            pl.e3(new ku6(d2bVar22, Long.parseLong(tL_error.text.substring(26)), runnable22, (byte) 26));
+                                            break;
+                                        }
+                                    }
+                                } else {
+                                    kh7.s1(d2bVar22.a).Z3((TLRPC.Updates) tLObject, false);
+                                    final byte b3 = 0;
+                                    final TL_stars.TL_starGiftUnique tL_starGiftUnique22 = tL_starGiftUnique3;
+                                    final wj wjVar22 = wjVar2;
+                                    pl.e3(new Runnable() { // from class: iza
+                                        @Override // java.lang.Runnable
+                                        public final void run() {
+                                            byte b42 = b3;
+                                            xj xjVar = xj.a;
+                                            xj xjVar2 = xj.b;
+                                            Runnable runnable32 = runnable22;
+                                            wj wjVar32 = wjVar22;
+                                            TL_stars.TL_starGiftUnique tL_starGiftUnique32 = tL_starGiftUnique22;
+                                            d2b d2bVar32 = d2bVar22;
+                                            switch (b42) {
+                                                case 0:
+                                                    tL_starGiftUnique32.flags |= 16;
+                                                    tL_starGiftUnique32.resale_ton_only = wjVar32.a == xjVar2;
+                                                    ArrayList<TL_stars.StarsAmount> arrayList = new ArrayList<>();
+                                                    tL_starGiftUnique32.resell_amount = arrayList;
+                                                    arrayList.add(wjVar32.e(xjVar).q());
+                                                    tL_starGiftUnique32.resell_amount.add(wjVar32.e(xjVar2).q());
+                                                    d2bVar32.W1.setResellPrice(wjVar32);
+                                                    i09 i09Var = d2bVar32.e3;
+                                                    if (i09Var != null) {
+                                                        i09Var.run();
+                                                    }
+                                                    if (runnable32 != null) {
+                                                        runnable32.run();
+                                                    }
+                                                    d2bVar32.j().Q(R.raw.contact_check, 36, ag6.a0(null, null, 2131749972, d2bVar32.n1())).j();
+                                                    break;
+                                                default:
+                                                    tL_starGiftUnique32.flags |= 16;
+                                                    tL_starGiftUnique32.resale_ton_only = wjVar32.a == xjVar2;
+                                                    ArrayList<TL_stars.StarsAmount> arrayList2 = new ArrayList<>();
+                                                    tL_starGiftUnique32.resell_amount = arrayList2;
+                                                    arrayList2.add(wjVar32.e(xjVar).q());
+                                                    tL_starGiftUnique32.resell_amount.add(wjVar32.e(xjVar2).q());
+                                                    d2bVar32.W1.setResellPrice(wjVar32);
+                                                    i09 i09Var2 = d2bVar32.e3;
+                                                    if (i09Var2 != null) {
+                                                        i09Var2.run();
+                                                    }
+                                                    if (runnable32 != null) {
+                                                        runnable32.run();
+                                                        break;
+                                                    }
+                                                    break;
+                                            }
+                                        }
+                                    });
+                                    break;
+                                }
+                                break;
+                            default:
+                                boolean z2 = tLObject instanceof TLRPC.Updates;
+                                final d2b d2bVar32 = d2bVar3;
+                                final Runnable runnable3 = runnable2;
+                                if (!z2) {
+                                    if (tL_error != null) {
+                                        final byte b4 = 1;
+                                        pl.e3(new Runnable() { // from class: jza
+                                            @Override // java.lang.Runnable
+                                            public final void run() {
+                                                byte b32 = b4;
+                                                Runnable runnable32 = runnable3;
+                                                TLRPC.TL_error tL_error2 = tL_error;
+                                                d2b d2bVar322 = d2bVar32;
+                                                switch (b32) {
+                                                    case 0:
+                                                        d2bVar322.j().g0(tL_error2, false);
+                                                        if (runnable32 != null) {
+                                                            runnable32.run();
+                                                            break;
+                                                        }
+                                                        break;
+                                                    default:
+                                                        d2bVar322.j().g0(tL_error2, false);
+                                                        if (runnable32 != null) {
+                                                            runnable32.run();
+                                                            break;
+                                                        }
+                                                        break;
+                                                }
+                                            }
+                                        });
+                                        break;
+                                    }
+                                } else {
+                                    kh7.s1(d2bVar32.a).Z3((TLRPC.Updates) tLObject, false);
+                                    final byte b5 = 1;
+                                    final TL_stars.TL_starGiftUnique tL_starGiftUnique32 = tL_starGiftUnique3;
+                                    final wj wjVar3 = wjVar2;
+                                    pl.e3(new Runnable() { // from class: iza
+                                        @Override // java.lang.Runnable
+                                        public final void run() {
+                                            byte b42 = b5;
+                                            xj xjVar = xj.a;
+                                            xj xjVar2 = xj.b;
+                                            Runnable runnable32 = runnable3;
+                                            wj wjVar32 = wjVar3;
+                                            TL_stars.TL_starGiftUnique tL_starGiftUnique322 = tL_starGiftUnique32;
+                                            d2b d2bVar322 = d2bVar32;
+                                            switch (b42) {
+                                                case 0:
+                                                    tL_starGiftUnique322.flags |= 16;
+                                                    tL_starGiftUnique322.resale_ton_only = wjVar32.a == xjVar2;
+                                                    ArrayList<TL_stars.StarsAmount> arrayList = new ArrayList<>();
+                                                    tL_starGiftUnique322.resell_amount = arrayList;
+                                                    arrayList.add(wjVar32.e(xjVar).q());
+                                                    tL_starGiftUnique322.resell_amount.add(wjVar32.e(xjVar2).q());
+                                                    d2bVar322.W1.setResellPrice(wjVar32);
+                                                    i09 i09Var = d2bVar322.e3;
+                                                    if (i09Var != null) {
+                                                        i09Var.run();
+                                                    }
+                                                    if (runnable32 != null) {
+                                                        runnable32.run();
+                                                    }
+                                                    d2bVar322.j().Q(R.raw.contact_check, 36, ag6.a0(null, null, 2131749972, d2bVar322.n1())).j();
+                                                    break;
+                                                default:
+                                                    tL_starGiftUnique322.flags |= 16;
+                                                    tL_starGiftUnique322.resale_ton_only = wjVar32.a == xjVar2;
+                                                    ArrayList<TL_stars.StarsAmount> arrayList2 = new ArrayList<>();
+                                                    tL_starGiftUnique322.resell_amount = arrayList2;
+                                                    arrayList2.add(wjVar32.e(xjVar).q());
+                                                    tL_starGiftUnique322.resell_amount.add(wjVar32.e(xjVar2).q());
+                                                    d2bVar322.W1.setResellPrice(wjVar32);
+                                                    i09 i09Var2 = d2bVar322.e3;
+                                                    if (i09Var2 != null) {
+                                                        i09Var2.run();
+                                                    }
+                                                    if (runnable32 != null) {
+                                                        runnable32.run();
+                                                        break;
+                                                    }
+                                                    break;
+                                            }
+                                        }
+                                    });
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+        }
     }
 }

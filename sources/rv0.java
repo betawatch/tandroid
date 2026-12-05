@@ -3,9 +3,9 @@
 import android.os.Bundle;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class rv0 extends sl3 {
+public final class rv0 extends rl3 {
     public final /* synthetic */ boolean[] J4;
     public final /* synthetic */ nw0 K4;
     public final /* synthetic */ pw0 L4;
@@ -18,7 +18,7 @@ public final class rv0 extends sl3 {
         this.K4 = nw0Var;
     }
 
-    @Override // sl3, org.telegram.ui.ActionBar.e
+    @Override // rl3, org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
         JSONObject jSONObject;
         super.onFragmentDestroy();

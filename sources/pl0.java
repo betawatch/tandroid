@@ -6,7 +6,7 @@ import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pl0 implements View.OnClickListener {
     public final /* synthetic */ byte a = 0;
@@ -26,8 +26,8 @@ public final /* synthetic */ class pl0 implements View.OnClickListener {
                 ql0Var.w = i;
                 if (i >= 10) {
                     ql0Var.setVisibility(8);
-                    mka.e1 = null;
-                    mka.x();
+                    tla.e1 = null;
+                    tla.x();
                     break;
                 }
                 break;
@@ -42,7 +42,7 @@ public final /* synthetic */ class pl0 implements View.OnClickListener {
                             break;
                         }
                     } else if (!a.a.u((Activity) ql0Var.getContext(), ql0Var.n.document)) {
-                        qe4.H(ql0Var.s).Z(ql0Var.n.document, "update", 3, 1);
+                        ze4.H(ql0Var.s).Z(ql0Var.n.document, "update", 3, 1);
                         ql0Var.a(true);
                         break;
                     }

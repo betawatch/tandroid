@@ -1,29 +1,17 @@
 // default package
 
-import android.content.Context;
-import java.lang.ref.WeakReference;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class qpf {
-    public static WeakReference b;
-    public final jd4 a;
+public final class qpf extends vhf {
+    public final /* synthetic */ erf n;
 
-    public qpf(Context context) {
-        this.a = new jd4(context, l4e.a, ko.g, new lpf((byte) 19));
+    public qpf(erf erfVar) {
+        this.n = erfVar;
     }
 
-    public static synchronized qpf a(LaunchActivity launchActivity) {
-        qpf qpfVar;
-        synchronized (qpf.class) {
-            WeakReference weakReference = b;
-            qpfVar = weakReference == null ? null : (qpf) weakReference.get();
-            if (qpfVar == null) {
-                qpfVar = new qpf(launchActivity.getApplicationContext());
-                b = new WeakReference(qpfVar);
-            }
-        }
-        return qpfVar;
+    @Override // vhf
+    public final String a() {
+        ekf ekfVar = (ekf) this.n.a.get();
+        return ekfVar == null ? "Completer object has been garbage collected, future will fail soon" : wx6.o("tag=[", String.valueOf(ekfVar.a), "]");
     }
 }

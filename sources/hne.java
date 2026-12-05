@@ -1,34 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.os.Bundle;
+import org.json.JSONObject;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public enum hne implements ize {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4),
-    h(5),
-    n(6),
-    r(7),
-    s(8),
-    w(9),
-    x(10),
-    y(11),
-    E(12),
-    F(13),
-    G(14),
-    H(16);
-
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    hne(int i) {
-        this.a = i;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + hne.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+public abstract class hne {
+    public static a33 a(String str, Bundle bundle) {
+        str.getClass();
+        bundle.getClass();
+        try {
+            int hashCode = str.hashCode();
+            if (hashCode != -1678407252) {
+                if (hashCode != -543568185) {
+                    if (hashCode == -95037569 && str.equals("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL")) {
+                        try {
+                            String string = bundle.getString("androidx.credentials.BUNDLE_KEY_REGISTRATION_RESPONSE_JSON");
+                            string.getClass();
+                            return new r33(string, bundle);
+                        } catch (Exception unused) {
+                            throw new ou4();
+                        }
+                    }
+                } else if (str.equals("android.credentials.TYPE_PASSWORD_CREDENTIAL")) {
+                    return new b33("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
+                }
+                throw new ou4();
+            }
+            if (str.equals("androidx.credentials.TYPE_DIGITAL_CREDENTIAL")) {
+                try {
+                    String string2 = bundle.getString("androidx.credentials.BUNDLE_KEY_RESPONSE_JSON");
+                    string2.getClass();
+                    Bundle bundle2 = new Bundle();
+                    bundle2.putString("androidx.credentials.BUNDLE_KEY_RESPONSE_JSON", string2);
+                    b33 b33Var = new b33("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle2);
+                    if (string2.length() != 0) {
+                        try {
+                            new JSONObject(string2);
+                            return b33Var;
+                        } catch (Exception unused2) {
+                        }
+                    }
+                    throw new IllegalArgumentException("responseJson must not be empty, and must be a valid JSON");
+                } catch (Exception unused3) {
+                    throw new ou4();
+                }
+            }
+            throw new ou4();
+        } catch (ou4 unused4) {
+            b33 b33Var2 = new b33(str, bundle);
+            if (str.length() > 0) {
+                return b33Var2;
+            }
+            zf6.i("type should not be empty");
+            return null;
+        }
     }
 }

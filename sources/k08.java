@@ -1,62 +1,11 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class k08 extends TextView {
-    public boolean a;
-    public Drawable b;
-
-    public k08(Context context) {
-        super(context);
-        setTextColor(-1);
-        setTextSize(1, 14.0f);
-        setCurrent(false);
-        setEllipsize(TextUtils.TruncateAt.END);
-        setSingleLine();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(0.0f, pl.M(-1.0f));
-        super.onDraw(canvas);
-        canvas.restore();
-        if (this.a) {
-            int D = op8.D(16.0f, getHeight(), 2);
-            boolean z = qf6.a0;
-            Drawable drawable = this.b;
-            if (z) {
-                drawable.setBounds(pl.M(7.0f), D, pl.M(23.0f), pl.M(16.0f) + D);
-            } else {
-                drawable.setBounds(getWidth() - pl.M(23.0f), D, getWidth() - pl.M(7.0f), pl.M(16.0f) + D);
-            }
-            this.b.draw(canvas);
-        }
-    }
-
-    public void setCurrent(boolean z) {
-        this.a = z;
-        if (z) {
-            setPadding(pl.M(qf6.a0 ? 27.0f : 12.0f), pl.M(6.0f), pl.M(qf6.a0 ? 12.0f : 27.0f), pl.M(6.0f));
-            setBackground(otb.d(0, otb.b(1090519039), pl.M(32.0f)));
-        } else {
-            setPadding(pl.M(24.0f), pl.M(14.0f), pl.M(24.0f), pl.M(14.0f));
-            setBackground(otb.d(0, otb.b(-14145495), 0.0f));
-        }
-        if (this.a && this.b == null) {
-            Drawable drawable = getContext().getDrawable(R.drawable.photo_expand);
-            this.b = drawable;
-            drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        }
-        invalidate();
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public abstract class k08 implements Comparator {
+    public k08 a() {
+        return new jl9(this);
     }
 }

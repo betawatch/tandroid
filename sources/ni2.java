@@ -1,9 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public interface ni2 extends gr3 {
-    boolean a(Throwable th);
+public final class ni2 extends qz5 implements mi2 {
+    public final pi2 e;
 
-    cz5 getParent();
+    public ni2(pi2 pi2Var) {
+        this.e = pi2Var;
+    }
+
+    @Override // mi2
+    public final boolean a(Throwable th) {
+        return j().m(th);
+    }
+
+    @Override // mi2
+    public final mz5 getParent() {
+        return j();
+    }
+
+    @Override // qz5
+    public final boolean k() {
+        return true;
+    }
+
+    @Override // qz5
+    public final void l(Throwable th) {
+        ((a06) this.e).i(j());
+    }
 }

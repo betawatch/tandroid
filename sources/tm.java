@@ -28,7 +28,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.AnimatedFileNative;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class tm extends BitmapDrawable implements Animatable, al0 {
     public static final float[] W0 = new float[8];
@@ -107,8 +107,8 @@ public final class tm extends BitmapDrawable implements Animatable, al0 {
     public final Paint[] r0;
     public qm s;
     public WeakReference s0;
-    public final be9 t0;
-    public final be9 u0;
+    public final gf9 t0;
+    public final gf9 u0;
     public AnimatedFileDrawableStream v0;
     public qm w;
     public boolean w0;
@@ -131,7 +131,7 @@ public final class tm extends BitmapDrawable implements Animatable, al0 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public tm(File file, boolean z, long j, int i, TLRPC.Document document, er5 er5Var, Object obj, long j2, int i2, boolean z2, int i3, int i4, zk0 zk0Var, int i5, boolean z3) {
+    public tm(File file, boolean z, long j, int i, TLRPC.Document document, lr5 lr5Var, Object obj, long j2, int i2, boolean z2, int i3, int i4, zk0 zk0Var, int i5, boolean z3) {
         ?? r1;
         boolean z4;
         ?? r13;
@@ -153,8 +153,8 @@ public final class tm extends BitmapDrawable implements Animatable, al0 {
         this.n0 = 1.0f;
         this.q0 = new RectF[2];
         this.r0 = new Paint[2];
-        this.t0 = new be9(0, true);
-        this.u0 = new be9(0, true);
+        this.t0 = new gf9(0, true);
+        this.u0 = new gf9(0, true);
         this.x0 = true;
         this.C0 = new rm(this, (byte) 4);
         this.F0 = new rm(this, (byte) 5);
@@ -164,7 +164,7 @@ public final class tm extends BitmapDrawable implements Animatable, al0 {
         this.J0 = new rm(this, (byte) 8);
         this.T0 = new sm(this, (byte) 0);
         this.H = file;
-        this.b = mka.o() >= 1;
+        this.b = tla.o() >= 1;
         this.I = j;
         this.J = i;
         this.K = i2;
@@ -175,13 +175,13 @@ public final class tm extends BitmapDrawable implements Animatable, al0 {
         this.m0 = z6;
         this.p0 = document;
         getPaint().setFlags(3);
-        if (j == 0 || (document == null && er5Var == null)) {
+        if (j == 0 || (document == null && lr5Var == null)) {
             r1 = 0;
             z4 = true;
         } else {
             z4 = true;
             r1 = 0;
-            this.v0 = new AnimatedFileDrawableStream(document, er5Var, obj, i2, z2, i, i5);
+            this.v0 = new AnimatedFileDrawableStream(document, lr5Var, obj, i2, z2, i, i5);
         }
         cl0 cl0Var = null;
         if (!z || z6) {
@@ -501,7 +501,7 @@ public final class tm extends BitmapDrawable implements Animatable, al0 {
             if (this.V0) {
                 this.V0 = false;
                 this.R0 = 0;
-                zi2.d().f(this.T0);
+                yi2.d().f(this.T0);
                 return;
             }
             return;
@@ -511,7 +511,7 @@ public final class tm extends BitmapDrawable implements Animatable, al0 {
         }
         this.V0 = true;
         this.R0 = 0;
-        zi2.d().b(this.T0, i);
+        yi2.d().b(this.T0, i);
     }
 
     @Override // android.graphics.drawable.Animatable
@@ -520,8 +520,8 @@ public final class tm extends BitmapDrawable implements Animatable, al0 {
     }
 
     public final void j() {
-        be9 be9Var = this.u0;
-        Iterator it = be9Var.iterator();
+        gf9 gf9Var = this.u0;
+        Iterator it = gf9Var.iterator();
         int i = 0;
         int i2 = 0;
         while (it.hasNext()) {
@@ -529,7 +529,7 @@ public final class tm extends BitmapDrawable implements Animatable, al0 {
             if (imageReceiver.y1) {
                 i++;
             } else {
-                be9Var.remove(imageReceiver);
+                gf9Var.remove(imageReceiver);
             }
             int i3 = imageReceiver.D1;
             if (i3 > 0 && this.z0 >= i3) {
@@ -944,7 +944,7 @@ public final class tm extends BitmapDrawable implements Animatable, al0 {
         }
         if (this.E0 != null) {
             cl0.d();
-            l79.U0.cancelRunnable(this.E0);
+            u89.U0.cancelRunnable(this.E0);
             this.E0 = null;
         }
         if (this.e == null) {
@@ -1008,18 +1008,18 @@ public final class tm extends BitmapDrawable implements Animatable, al0 {
     }
 
     public final void v(ImageReceiver imageReceiver) {
-        be9 be9Var = this.u0;
-        be9Var.remove(imageReceiver);
-        if (be9Var.isEmpty()) {
+        gf9 gf9Var = this.u0;
+        gf9Var.remove(imageReceiver);
+        if (gf9Var.isEmpty()) {
             this.z0 = 0;
         }
         h();
     }
 
     public final void w(View view) {
-        be9 be9Var = this.t0;
-        be9Var.remove(view);
-        if (be9Var.isEmpty()) {
+        gf9 gf9Var = this.t0;
+        gf9Var.remove(view);
+        if (gf9Var.isEmpty()) {
             if (this.L) {
                 u();
                 return;
@@ -1109,7 +1109,7 @@ public final class tm extends BitmapDrawable implements Animatable, al0 {
         this.x0 = true;
     }
 
-    public tm(File file, boolean z, long j, int i, TLRPC.Document document, er5 er5Var, Object obj, long j2, int i2, boolean z2) {
-        this(file, z, j, i, document, er5Var, obj, j2, i2, z2, 0, 0, null, document != null ? 1 : 0, true);
+    public tm(File file, boolean z, long j, int i, TLRPC.Document document, lr5 lr5Var, Object obj, long j2, int i2, boolean z2) {
+        this(file, z, j, i, document, lr5Var, obj, j2, i2, z2, 0, 0, null, document != null ? 1 : 0, true);
     }
 }

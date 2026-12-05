@@ -1,30 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class f05 extends bec {
-    public static final /* synthetic */ int b = 0;
+public final class f05 implements TextWatcher {
+    public final /* synthetic */ g05 a;
 
-    static {
-        bec.h(new f05());
+    public f05(g05 g05Var) {
+        this.a = g05Var;
     }
 
-    @Override // bec
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        p8a p8aVar = (p8a) view;
-        TLRPC.Chat chat = (TLRPC.Chat) cecVar.H;
-        p8aVar.h(chat.participants_count, chat);
-        p8aVar.setDivider(z);
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        String obj;
+        int indexOf;
+        boolean z = editable == null || editable.toString().isEmpty() || ".".equals(editable.toString());
+        if (!z && (indexOf = (obj = editable.toString()).indexOf(46)) >= 0 && (obj.length() - indexOf) - 1 > 2) {
+            editable.delete(indexOf + 3, obj.length());
+        }
+        g05 g05Var = this.a;
+        g05Var.z0(!z ? wj.i(editable.toString(), g05Var.w1.a) : wj.j(0L, g05Var.w1.a), false, false, true);
     }
 
-    @Override // bec
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        p8a p8aVar = new p8a(context, false, false, stbVar, false);
-        p8aVar.setCellBackgroundVisible(false);
-        return p8aVar;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

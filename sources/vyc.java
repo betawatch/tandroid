@@ -1,29 +1,38 @@
 // default package
 
-import android.view.animation.OvershootInterpolator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class vyc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ syc b;
+public final class vyc extends FrameLayout {
+    private final Path a;
 
-    public /* synthetic */ vyc(syc sycVar, byte b) {
-        this.a = b;
-        this.b = sycVar;
+    public vyc(Context context) {
+        super(context);
+        this.a = new Path();
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        syc sycVar = this.b;
-        switch (b) {
-            case 0:
-                sycVar.animate().rotation(0.0f).setDuration(120L).start();
-                break;
-            default:
-                sycVar.animate().scaleX(1.0f).scaleY(1.0f).setDuration(260L).setInterpolator(new OvershootInterpolator(2.0f)).start();
-                break;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int save = canvas.save();
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restoreToCount(save);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        Path path = this.a;
+        float paddingLeft = (i - getPaddingLeft()) - getPaddingRight();
+        float paddingTop = (i2 - getPaddingTop()) - getPaddingBottom();
+        path.rewind();
+        path.addRoundRect(0.0f, 0.0f, paddingLeft, paddingTop, (paddingLeft * 0.15f) / 2.0f, (0.15f * paddingTop) / 1.212122f, Path.Direction.CW);
+        this.a.offset(getPaddingLeft(), getPaddingTop());
     }
 }

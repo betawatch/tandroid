@@ -1,36 +1,20 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class xjd extends bjd {
-    public final transient fkd r;
-    public final transient ckd s;
+public final class xjd {
+    public static final xjd a;
+    public static final /* synthetic */ xjd[] b;
 
-    public xjd(fkd fkdVar, ckd ckdVar) {
-        super((byte) 2);
-        this.r = fkdVar;
-        this.s = ckdVar;
+    static {
+        xjd xjdVar = new xjd("DEFAULT", 0);
+        a = xjdVar;
+        b = new xjd[]{xjdVar, new xjd("SIGNED", 1), new xjd("FIXED", 2)};
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.r.get(obj) != null;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.s.listIterator(0);
-    }
-
-    @Override // sad
-    public final int p(Object[] objArr) {
-        return this.s.p(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.r.h;
+    public static xjd[] values() {
+        return (xjd[]) b.clone();
     }
 }

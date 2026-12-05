@@ -1,34 +1,31 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class xw5 extends grb {
-    public final /* synthetic */ yw5 E;
-    public final gw3 x;
-    public boolean y;
+public final /* synthetic */ class xw5 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ax5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xw5(yw5 yw5Var, Context context) {
-        super(context);
-        this.E = yw5Var;
-        this.x = new gw3(this, (byte) 18);
+    public /* synthetic */ xw5(ax5 ax5Var, byte b) {
+        this.a = b;
+        this.b = ax5Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        gw3 gw3Var = this.x;
-        pl.r(gw3Var);
-        if (this.y) {
-            pl.f3(gw3Var, 500L);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        ax5 ax5Var = this.b;
+        switch (b) {
+            case 0:
+                pl.e3(new yw5(ax5Var, tL_error, tLObject, (byte) 0));
+                break;
+            default:
+                pl.e3(new oh5(ax5Var, tL_error, (byte) 13));
+                break;
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        pl.r(this.x);
     }
 }

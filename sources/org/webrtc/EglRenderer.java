@@ -19,7 +19,7 @@ import org.webrtc.EglThread;
 import org.webrtc.GlUtil;
 import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
 public class EglRenderer implements VideoSink {
     private static final UUID EMPTY_UUID = new UUID(0, 0);
@@ -58,17 +58,17 @@ public class EglRenderer implements VideoSink {
     private final Object threadLock;
     private boolean usePresentationTimeStamp;
 
-    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+    /* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
     public interface ErrorCallback {
         void onGlOutOfMemory();
     }
 
-    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+    /* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
     public interface FrameListener {
         void onFrame(Bitmap bitmap);
     }
 
-    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+    /* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
     private static class FrameListenerAndParams {
         public final boolean applyFpsReduction;
         public final RendererCommon.GlDrawer drawer;
@@ -83,7 +83,7 @@ public class EglRenderer implements VideoSink {
         }
     }
 
-    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+    /* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
     public interface RenderListener {
         void onRender(long j);
     }
@@ -125,7 +125,7 @@ public class EglRenderer implements VideoSink {
     }
 
     private String averageTimeAsString(long j, int i) {
-        return i <= 0 ? "NA" : x07.p(new StringBuilder(), (j / i) / 1000, " us");
+        return i <= 0 ? "NA" : wx6.q(new StringBuilder(), (j / i) / 1000, " us");
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -422,7 +422,7 @@ public class EglRenderer implements VideoSink {
             if (this.eglThread == null) {
                 return;
             }
-            EglThread.RenderUpdate renderUpdate = new EglThread.RenderUpdate() { // from class: bx3
+            EglThread.RenderUpdate renderUpdate = new EglThread.RenderUpdate() { // from class: cx3
                 @Override // org.webrtc.EglThread.RenderUpdate
                 public final void update(boolean z) {
                     EglRenderer.this.lambda$swapBuffersOnRenderThread$6(videoFrame, j, z);
@@ -439,7 +439,7 @@ public class EglRenderer implements VideoSink {
     }
 
     public void addFrameListener(final FrameListener frameListener, final float f, final RendererCommon.GlDrawer glDrawer, final boolean z) {
-        postToRenderThread(new Runnable() { // from class: zw3
+        postToRenderThread(new Runnable() { // from class: ax3
             @Override // java.lang.Runnable
             public final void run() {
                 EglRenderer.this.lambda$addFrameListener$1(glDrawer, frameListener, f, z);
@@ -457,7 +457,7 @@ public class EglRenderer implements VideoSink {
             if (eglThread == null) {
                 return;
             }
-            eglThread.getHandler().postAtFrontOfQueue(new Runnable() { // from class: ax3
+            eglThread.getHandler().postAtFrontOfQueue(new Runnable() { // from class: bx3
                 @Override // java.lang.Runnable
                 public final void run() {
                     EglRenderer.this.lambda$clearImage$5(f, f2, f3, f4);
@@ -511,7 +511,7 @@ public class EglRenderer implements VideoSink {
                     }
                     this.pendingFrame = videoFrame;
                     videoFrame.retain();
-                    this.eglThread.getHandler().post(new cf3(this, (byte) 25));
+                    this.eglThread.getHandler().post(new bf3(this, (byte) 25));
                 } catch (Throwable th) {
                     throw th;
                 }
@@ -555,7 +555,7 @@ public class EglRenderer implements VideoSink {
             }
             eglThread.getHandler().removeCallbacks(this.logStatisticsRunnable);
             this.eglThread.removeExceptionCallback(this.eglExceptionCallback);
-            this.eglThread.getHandler().postAtFrontOfQueue(new vi3(this, countDownLatch, (byte) 26));
+            this.eglThread.getHandler().postAtFrontOfQueue(new ui3(this, countDownLatch, (byte) 26));
             this.eglThread.release();
             this.eglThread = null;
             ThreadUtils.awaitUninterruptibly(countDownLatch);
@@ -578,7 +578,7 @@ public class EglRenderer implements VideoSink {
                 runnable.run();
             } else {
                 eglThread.getHandler().removeCallbacks(this.eglSurfaceCreationRunnable);
-                this.eglThread.getHandler().postAtFrontOfQueue(new vi3(this, runnable, (byte) 25));
+                this.eglThread.getHandler().postAtFrontOfQueue(new ui3(this, runnable, (byte) 25));
             }
         }
     }
@@ -592,7 +592,7 @@ public class EglRenderer implements VideoSink {
             if (Thread.currentThread() == this.eglThread.getHandler().getLooper().getThread()) {
                 throw new RuntimeException("removeFrameListener must not be called on the render thread.");
             }
-            postToRenderThread(new ex2(this, countDownLatch, frameListener, (byte) 16));
+            postToRenderThread(new dx2(this, countDownLatch, frameListener, (byte) 16));
             ThreadUtils.awaitUninterruptibly(countDownLatch);
         }
     }
@@ -606,7 +606,7 @@ public class EglRenderer implements VideoSink {
             if (Thread.currentThread() == this.eglThread.getHandler().getLooper().getThread()) {
                 throw new RuntimeException("removeRenderListener must not be called on the render thread.");
             }
-            postToRenderThread(new ex2(this, countDownLatch, renderListener, (byte) 17));
+            postToRenderThread(new dx2(this, countDownLatch, renderListener, (byte) 17));
             ThreadUtils.awaitUninterruptibly(countDownLatch);
         }
     }
@@ -654,7 +654,7 @@ public class EglRenderer implements VideoSink {
         createEglSurfaceInternal(surfaceTexture);
     }
 
-    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+    /* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
     private class EglSurfaceCreation implements Runnable {
         private Object surface;
 

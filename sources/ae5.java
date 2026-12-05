@@ -1,48 +1,55 @@
 // default package
 
-import android.animation.ValueAnimator;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.messenger.voip.GroupCallMessagesController;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ae5 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ge5 b;
+public abstract class ae5 extends yd9 implements GroupCallMessagesController.CallMessageListener {
+    public List c;
+    public boolean d;
+    public int e;
+    public TLRPC.InputGroupCall f;
 
-    public /* synthetic */ ae5(ge5 ge5Var, byte b) {
-        this.a = b;
-        this.b = ge5Var;
+    @Override // yd9
+    public final int b() {
+        List list = this.c;
+        if (list != null) {
+            return list.size();
+        }
+        return 0;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        boolean z;
-        byte b = this.a;
-        ge5 ge5Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ge5Var.a0 = floatValue;
-                ge5Var.b0.setAlpha(floatValue);
-                ge5Var.a.invalidate();
-                break;
-            default:
-                ce5 ce5Var = ge5Var.a;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (floatValue2 < 0.5f) {
-                    z = false;
-                } else {
-                    floatValue2 -= 1.0f;
-                    z = true;
-                }
-                if (z && !ge5Var.I0) {
-                    ge5Var.x0.setAlpha(1.0f);
-                    ge5Var.I0 = true;
-                    ce5Var.d.a();
-                }
-                float f = floatValue2 * 180.0f;
-                ge5Var.x0.setRotationY(f);
-                ce5Var.d.setRotationY(f);
-                break;
+    @Override // org.telegram.messenger.voip.GroupCallMessagesController.CallMessageListener
+    public final void onNewGroupCallMessage(long j, GroupCallMessage groupCallMessage) {
+        if (this.c == null) {
+            this.c = new ArrayList();
         }
+        this.c.add(0, groupCallMessage);
+        i(0);
+    }
+
+    @Override // org.telegram.messenger.voip.GroupCallMessagesController.CallMessageListener
+    public final void onPopGroupCallMessage() {
+        List list = this.c;
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        int size = this.c.size() - 1;
+        this.c.remove(size);
+        s(size);
+    }
+
+    @Override // yd9
+    public final void t(ue9 ue9Var, int i) {
+        yd5 yd5Var = (yd5) ue9Var;
+        List list = this.c;
+        if (list == null || list.size() <= i) {
+            return;
+        }
+        ((zd5) yd5Var.a).set((GroupCallMessage) this.c.get(i));
     }
 }

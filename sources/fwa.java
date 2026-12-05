@@ -1,88 +1,37 @@
 // default package
 
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.ListIterator;
+import android.graphics.RectF;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class fwa implements pg3 {
-    public final char a;
-    public int b = 0;
-    public final LinkedList c = new LinkedList();
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class fwa {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public long e;
+    public float f;
+    public final /* synthetic */ gwa g;
 
-    public fwa(char c) {
-        this.a = c;
+    public fwa(gwa gwaVar) {
+        this.g = gwaVar;
     }
 
-    @Override // pg3
-    public final void a(oqb oqbVar, oqb oqbVar2, int i) {
-        pg3 pg3Var;
-        LinkedList linkedList = this.c;
-        Iterator it = linkedList.iterator();
-        while (true) {
-            if (!it.hasNext()) {
-                pg3Var = (pg3) linkedList.getFirst();
-                break;
-            } else {
-                pg3Var = (pg3) it.next();
-                if (pg3Var.c() <= i) {
-                    break;
-                }
-            }
-        }
-        pg3Var.a(oqbVar, oqbVar2, i);
-    }
-
-    @Override // pg3
-    public final char b() {
-        return this.a;
-    }
-
-    @Override // pg3
-    public final int c() {
-        return this.b;
-    }
-
-    @Override // pg3
-    public final int d(og3 og3Var, og3 og3Var2) {
-        pg3 pg3Var;
-        int i = og3Var.g;
-        LinkedList linkedList = this.c;
-        Iterator it = linkedList.iterator();
-        while (true) {
-            if (!it.hasNext()) {
-                pg3Var = (pg3) linkedList.getFirst();
-                break;
-            }
-            pg3Var = (pg3) it.next();
-            if (pg3Var.c() <= i) {
-                break;
-            }
-        }
-        return pg3Var.d(og3Var, og3Var2);
-    }
-
-    @Override // pg3
-    public final char e() {
-        return this.a;
-    }
-
-    public final void f(pg3 pg3Var) {
-        int c = pg3Var.c();
-        LinkedList linkedList = this.c;
-        ListIterator listIterator = linkedList.listIterator();
-        while (listIterator.hasNext()) {
-            int c2 = ((pg3) listIterator.next()).c();
-            if (c > c2) {
-                listIterator.previous();
-                listIterator.add(pg3Var);
-                return;
-            } else if (c == c2) {
-                throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
-            }
-        }
-        linkedList.add(pg3Var);
-        this.b = c;
+    public final void a(long j, boolean z) {
+        gwa gwaVar = this.g;
+        RectF rectF = gwaVar.a;
+        vbd vbdVar = Utilities.c;
+        this.e = j + 2000 + vbdVar.nextInt(1000);
+        RectF rectF2 = z ? gwaVar.b : rectF;
+        float abs = Math.abs(((int) vbdVar.nextLong()) % rectF2.width()) + rectF2.left;
+        float abs2 = Math.abs(((int) vbdVar.nextLong()) % rectF2.height()) + rectF2.top;
+        this.a = abs;
+        this.b = abs2;
+        double atan2 = Math.atan2(abs - rectF.centerX(), this.b - rectF.centerY());
+        this.c = (float) Math.sin(atan2);
+        this.d = (float) Math.cos(atan2);
+        vbdVar.nextInt(50);
+        this.f = 0.0f;
     }
 }

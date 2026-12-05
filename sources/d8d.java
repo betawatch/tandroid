@@ -1,14 +1,14 @@
 // default package
 
-import android.view.KeyboardShortcutGroup;
-import android.view.Menu;
-import android.view.Window;
-import java.util.List;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public abstract class d8d {
-    public static void a(Window.Callback callback, List<KeyboardShortcutGroup> list, Menu menu, int i) {
-        callback.onProvideKeyboardShortcuts(list, menu, i);
-    }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public interface d8d {
+    Bitmap canvasBitmap(int i);
+
+    Paint font(int i);
+
+    Bitmap image(int i);
 }

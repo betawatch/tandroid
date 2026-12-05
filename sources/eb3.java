@@ -1,50 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.Date;
-import org.telegram.tgnet.TLObject;
+import androidx.car.app.model.DateTimeWithZone;
+import j$.time.LocalDateTime;
+import j$.time.ZoneId;
+import j$.time.ZoneOffset;
+import j$.time.ZonedDateTime;
+import j$.time.format.TextStyle;
+import j$.util.Objects;
+import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class eb3 extends FrameLayout {
-    public final ura a;
-    public long b;
-
-    public eb3(Context context, stb stbVar) {
-        super(context);
-        ura uraVar = new ura(context);
-        uraVar.setTextSize(16);
-        uub.W(uraVar, wtb.j5, stbVar);
-        uraVar.setGravity(qf6.a0 ? 5 : 3);
-        addView(uraVar);
-        ura uraVar2 = new ura(context);
-        this.a = uraVar2;
-        uraVar2.setTextSize(16);
-        uub.W(uraVar2, wtb.L6, stbVar);
-        uraVar2.setGravity(qf6.a0 ? 3 : 5);
-        addView(uraVar2);
-        uraVar.l(qf6.a0("BoostingDateAndTime", null, 2131753524, new Object[0]), false);
-        boolean z = qf6.a0;
-        uraVar.setLayoutParams(sye.d(-1, -2.0f, (z ? 5 : 3) | 16, z ? 0.0f : 21.0f, 0.0f, z ? 21.0f : 0.0f, 0.0f));
-        boolean z2 = qf6.a0;
-        uraVar2.setLayoutParams(sye.d(-1, -2.0f, (z2 ? 3 : 5) | 16, z2 ? 21.0f : 0.0f, 0.0f, z2 ? 0.0f : 21.0f, 0.0f));
-        uub.h(wtb.h5, stbVar, this);
-    }
-
-    public long getSelectedTime() {
-        return this.b;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(50.0f), TLObject.FLAG_30));
-    }
-
-    public void setDate(long j) {
-        this.b = j;
-        Date date = new Date(j);
-        this.a.l(qf6.a0("formatDateAtTime", null, 2131742324, qf6.D0().p0().format(date), qf6.D0().o0().format(date)), false);
+public abstract class eb3 {
+    public static DateTimeWithZone a(ZonedDateTime zonedDateTime) {
+        Objects.requireNonNull(zonedDateTime);
+        LocalDateTime p = zonedDateTime.p();
+        ZoneId zone = zonedDateTime.getZone();
+        ZoneOffset offset = zone.getRules().getOffset(p);
+        return DateTimeWithZone.create(TimeUnit.SECONDS.toMillis(p.toEpochSecond(offset)), offset.getTotalSeconds(), zone.getDisplayName(TextStyle.SHORT, Locale.getDefault()));
     }
 }

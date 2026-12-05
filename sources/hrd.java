@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class hrd implements xv7 {
-    public static final hrd a = new hrd();
+public abstract class hrd {
+    public static final ab4 a;
+    public static final ab4[] b;
 
     static {
-        zzb.y(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, new lid(1)), 2)), 3)));
-    }
-
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+        ab4 ab4Var = new ab4("sms_code_autofill", 2L);
+        ab4 ab4Var2 = new ab4("sms_code_browser", 2L);
+        ab4 ab4Var3 = new ab4("sms_retrieve", 1L);
+        a = ab4Var3;
+        b = new ab4[]{ab4Var, ab4Var2, ab4Var3, new ab4("user_consent", 3L)};
     }
 }

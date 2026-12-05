@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class wr2 {
     public final String a;
@@ -27,8 +27,8 @@ public final class wr2 {
         this.g = DesugarCollections.unmodifiableSet(set3);
     }
 
-    public static vr2 a(t59 t59Var) {
-        return new vr2(t59Var, new t59[0]);
+    public static vr2 a(c79 c79Var) {
+        return new vr2(c79Var, new c79[0]);
     }
 
     public static vr2 b(Class cls) {
@@ -39,10 +39,10 @@ public final class wr2 {
         HashSet hashSet = new HashSet();
         HashSet hashSet2 = new HashSet();
         HashSet hashSet3 = new HashSet();
-        hashSet.add(t59.a(cls));
+        hashSet.add(c79.a(cls));
         for (Class cls2 : clsArr) {
-            w2f.a(cls2, "Null interface");
-            hashSet.add(t59.a(cls2));
+            r4f.a(cls2, "Null interface");
+            hashSet.add(c79.a(cls2));
         }
         return new wr2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new ur2(obj, (byte) 0), hashSet3);
     }

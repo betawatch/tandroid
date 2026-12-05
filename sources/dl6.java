@@ -1,32 +1,31 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dl6 implements View.OnClickListener {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ gl6 b;
+public final class dl6 extends ql2 {
+    public final /* synthetic */ byte h;
+    public final /* synthetic */ gl6 n;
 
-    public /* synthetic */ dl6(gl6 gl6Var) {
-        this.b = gl6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ dl6(gl6 gl6Var, Context context, byte b) {
+        super(context);
+        this.h = b;
+        this.n = gl6Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        gl6 gl6Var = this.b;
+    @Override // ql2
+    public final void a() {
+        byte b = this.h;
+        gl6 gl6Var = this.n;
         switch (b) {
             case 0:
-                gl6Var.a();
+                gl6Var.h(null);
                 break;
             default:
-                gl6Var.a();
+                gl6Var.h(null);
                 break;
         }
-    }
-
-    public /* synthetic */ dl6(gl6 gl6Var, oz3 oz3Var) {
-        this.b = gl6Var;
     }
 }

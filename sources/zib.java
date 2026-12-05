@@ -1,13 +1,55 @@
 // default package
 
-import java.util.regex.Pattern;
+import android.view.ScaleGestureDetector;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public abstract class zib {
-    public static final /* synthetic */ int a = 0;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class zib extends ScaleGestureDetector.SimpleOnScaleGestureListener {
+    public final /* synthetic */ ajb a;
 
-    static {
-        Pattern.compile("\\$\\{(.*?)\\}");
+    public zib(ajb ajbVar) {
+        this.a = ajbVar;
+    }
+
+    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
+    public final boolean onScale(ScaleGestureDetector scaleGestureDetector) {
+        gib gibVar;
+        ajb ajbVar = this.a;
+        bjb bjbVar = ajbVar.y0;
+        if (!ajbVar.u0 || (gibVar = bjbVar.C0) == null || bjbVar.g0 != 0 || gibVar.s || bjbVar.B0.getFilledProgress() >= 1.0f) {
+            return false;
+        }
+        float scaleFactor = bjbVar.U1 + ((scaleGestureDetector.getScaleFactor() - 1.0f) * 0.75f);
+        bjbVar.U1 = scaleFactor;
+        bjbVar.U1 = Utilities.i(scaleFactor, 1.0f, 0.0f);
+        bjbVar.C0.setZoom(bjbVar.U1);
+        xbd xbdVar = bjbVar.W0;
+        if (xbdVar != null) {
+            xbdVar.b(false, bjbVar.U1);
+        }
+        bjbVar.j0(true);
+        return true;
+    }
+
+    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
+    public final boolean onScaleBegin(ScaleGestureDetector scaleGestureDetector) {
+        ajb ajbVar = this.a;
+        bjb bjbVar = ajbVar.y0;
+        if (bjbVar.C0 == null || bjbVar.g0 != 0 || bjbVar.L0) {
+            return false;
+        }
+        ajbVar.u0 = true;
+        return super.onScaleBegin(scaleGestureDetector);
+    }
+
+    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
+    public final void onScaleEnd(ScaleGestureDetector scaleGestureDetector) {
+        ajb ajbVar = this.a;
+        ajbVar.u0 = false;
+        bjb bjbVar = ajbVar.y0;
+        bjbVar.d(false);
+        bjbVar.c();
+        super.onScaleEnd(scaleGestureDetector);
     }
 }

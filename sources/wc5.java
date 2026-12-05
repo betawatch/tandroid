@@ -1,17 +1,57 @@
 // default package
 
 import android.view.View;
-import org.telegram.tgnet.TLObject;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class wc5 extends pf5 {
-    @Override // pf5, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (pl.Q1()) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(pl.M(420.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
-        } else {
-            super.onMeasure(i, i2);
+public final class wc5 extends ke9 {
+    public final /* synthetic */ nd5 a;
+
+    public wc5(nd5 nd5Var) {
+        this.a = nd5Var;
+    }
+
+    @Override // ke9
+    public final void a(RecyclerView recyclerView, int i) {
+        dd9 dd9Var;
+        nd5 nd5Var = this.a;
+        vc5 vc5Var = nd5Var.F1;
+        if (i != 0) {
+            pk5 pk5Var = nd5Var.b2;
+            if (pk5Var != null) {
+                pk5Var.a();
+            }
+            pk5 pk5Var2 = nd5Var.c2;
+            if (pk5Var2 != null) {
+                pk5Var2.a();
+                return;
+            }
+            return;
         }
+        float M = nd5Var.o2 - pl.M(74.0f);
+        vc5Var.getChildAt(0);
+        if (M + nd5Var.r0 >= a.getCurrentActionBarHeight() || !vc5Var.canScrollVertically(1) || (dd9Var = (dd9) vc5Var.L(0)) == null) {
+            return;
+        }
+        View view = dd9Var.a;
+        if (view.getTop() > 0) {
+            vc5Var.A0(0, view.getTop(), null);
+        }
+    }
+
+    @Override // ke9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        le2 le2Var;
+        nd5 nd5Var = this.a;
+        if (nd5Var.F1.getChildCount() <= 0 || (le2Var = nd5Var.P2) == null) {
+            return;
+        }
+        if (!le2Var.u && !le2Var.t && nd5Var.N1.M0() > nd5Var.E1.G - 5) {
+            nd5Var.P2.l(false);
+        }
+        nd5Var.A1();
+        nd5Var.b.invalidate();
     }
 }

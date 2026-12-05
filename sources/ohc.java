@@ -1,31 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ohc implements qic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ thc b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class ohc extends o48 {
+    public final rs5 c;
 
-    public /* synthetic */ ohc(thc thcVar, byte b) {
-        this.a = b;
-        this.b = thcVar;
+    public ohc(String str, yf9 yf9Var) {
+        super(str, null, false, 1);
+        this.c = rs5.q(yf9Var);
     }
 
-    @Override // qic
-    public final void a(Object obj) {
-        byte b = this.a;
-        thc thcVar = this.b;
-        switch (b) {
-            case 0:
-                ((Boolean) obj).getClass();
-                thcVar.dismiss();
-                break;
-            default:
-                thcVar.e2 = (String) obj;
-                ppa ppaVar = thcVar.l2;
-                pl.r(ppaVar);
-                pl.f3(ppaVar, 350L);
-                break;
+    @Override // o48, java.lang.Throwable
+    public final String getMessage() {
+        String message = super.getMessage();
+        rs5 rs5Var = this.c;
+        if (rs5Var.isEmpty()) {
+            return message;
         }
+        return message + "\nsniff failures: " + rs5Var;
     }
 }

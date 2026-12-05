@@ -11,7 +11,7 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class p43 {
     public static final k43 a = new k43();
@@ -26,7 +26,7 @@ public abstract class p43 {
         if (length == 0) {
             set = e54.a;
         } else if (length != 1) {
-            set = new LinkedHashSet(vo6.b(numArr.length));
+            set = new LinkedHashSet(fp6.b(numArr.length));
             for (Integer num : numArr) {
                 set.add(num);
             }
@@ -46,18 +46,18 @@ public abstract class p43 {
         intent.setFlags(65536);
     }
 
-    public static boolean b(Bundle bundle, bv4 bv4Var, Executor executor, f43 f43Var, CancellationSignal cancellationSignal) {
+    public static boolean b(Bundle bundle, jv4 jv4Var, Executor executor, f43 f43Var, CancellationSignal cancellationSignal) {
         executor.getClass();
         f43Var.getClass();
         if (!bundle.getBoolean("FAILURE_RESPONSE")) {
             return false;
         }
-        Object invoke = bv4Var.invoke(bundle.getString("EXCEPTION_TYPE"), bundle.getString("EXCEPTION_MESSAGE"));
+        Object invoke = jv4Var.invoke(bundle.getString("EXCEPTION_TYPE"), bundle.getString("EXCEPTION_MESSAGE"));
         CredentialProviderPlayServicesImpl.Companion.getClass();
-        if (d53.a(cancellationSignal)) {
+        if (c53.a(cancellationSignal)) {
             return true;
         }
-        executor.execute(new zw2((Object) f43Var, invoke, (byte) 17));
+        executor.execute(new yw2((Object) f43Var, invoke, (byte) 17));
         return true;
     }
 

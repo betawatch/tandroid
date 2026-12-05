@@ -1,70 +1,38 @@
 // default package
 
-import android.os.Bundle;
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class m84 implements ac6, xx4, lv2, NativeLifecycleLock.NativePointerCallable, kv4 {
+public final /* synthetic */ class m84 implements kc6, w37 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ m84(byte b, boolean z) {
-        this.a = b;
-        this.b = z;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ m84(int i, pm8 pm8Var, pm8 pm8Var2) {
+        this.a = i;
+        this.b = pm8Var;
+        this.c = pm8Var2;
     }
 
-    @Override // kv4
-    public final u31 a(c41 c41Var) {
-        return c41Var.k(this.b);
+    @Override // w37
+    public final void a(f17 f17Var, int i) {
+        ((a47) this.b).S(f17Var, i, this.a, (x37) this.c);
     }
 
-    @Override // lv2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        boolean z = this.b;
-        ul8 ul8Var = (ul8) obj;
-        switch (b) {
-            case 3:
-                ul8Var.V(z);
-                break;
-            case 4:
-                ul8Var.o0(z);
-                break;
-            default:
-                ul8Var.v(z);
-                break;
-        }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$setEnabled$3;
-        lambda$setEnabled$3 = MediaStreamTrack.lambda$setEnabled$3(this.b, j);
-        return lambda$setEnabled$3;
-    }
-
-    @Override // ac6
+    @Override // kc6
     public final void invoke(Object obj) {
+        pm8 pm8Var = (pm8) this.b;
+        pm8 pm8Var2 = (pm8) this.c;
+        om8 om8Var = (om8) obj;
         byte b = this.a;
-        boolean z = this.b;
-        hl8 hl8Var = (hl8) obj;
-        switch (b) {
-            case 0:
-                hl8Var.v(z);
-                break;
-            default:
-                hl8Var.i(z);
-                break;
-        }
+        om8Var.h(b);
+        om8Var.A(b, pm8Var, pm8Var2);
     }
 
-    @Override // xx4
-    public final Object j(Object obj) {
-        Bundle k = zt2.k("afterSignup", this.b);
-        gn6 gn6Var = new gn6();
-        gn6Var.t0(k);
-        return gn6Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ m84(a47 a47Var, int i, x37 x37Var) {
+        this.b = a47Var;
+        this.a = i;
+        this.c = x37Var;
     }
 }

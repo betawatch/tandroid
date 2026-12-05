@@ -1,23 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class doe implements xv7 {
-    public static final doe a = new doe();
-    public static final ld4 b = new ld4("detectorOptions", a10.n(zzb.q(tvd.class, new lud(1))));
-    public static final ld4 c = new ld4("errorCodes", a10.n(zzb.q(tvd.class, new lud(2))));
-    public static final ld4 d = new ld4("totalInitializationMs", a10.n(zzb.q(tvd.class, new lud(3))));
-    public static final ld4 e = new ld4("loggingInitializationMs", a10.n(zzb.q(tvd.class, new lud(4))));
-    public static final ld4 f = new ld4("otherErrors", a10.n(zzb.q(tvd.class, new lud(5))));
-
-    @Override // p54
-    public final void a(Object obj, Object obj2) {
-        i8f i8fVar = (i8f) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, i8fVar.a);
-        yv7Var.a(c, i8fVar.b);
-        yv7Var.a(d, null);
-        yv7Var.a(e, null);
-        yv7Var.a(f, null);
+public abstract class doe {
+    public static String a(int i) {
+        return tg4.o(i, "activity with result code: ", " indicating not RESULT_OK");
     }
 }

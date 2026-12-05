@@ -1,33 +1,24 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class uha implements qic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xu0 b;
-    public final /* synthetic */ TLRPC.Document c;
+public final class uha extends xy2 {
+    public /* synthetic */ Object a;
+    public final /* synthetic */ vha b;
+    public int c;
 
-    public /* synthetic */ uha(xu0 xu0Var, TLRPC.Document document, byte b) {
-        this.a = b;
-        this.b = xu0Var;
-        this.c = document;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uha(vha vhaVar, xy2 xy2Var) {
+        super(xy2Var);
+        this.b = vhaVar;
     }
 
-    @Override // qic
-    public final void a(Object obj) {
-        byte b = this.a;
-        TLRPC.Document document = this.c;
-        xu0 xu0Var = this.b;
-        String str = (String) obj;
-        switch (b) {
-            case 0:
-                xu0Var.a(str, document);
-                break;
-            default:
-                xu0Var.a(str, document);
-                break;
-        }
+    @Override // og0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= TLObject.FLAG_31;
+        return this.b.b(this);
     }
 }

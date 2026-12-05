@@ -1,58 +1,54 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.NotificationsSettingsActivity;
+import android.app.Notification;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class su7 implements Runnable {
-    public final /* synthetic */ NotificationsSettingsActivity a;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ qt7 d;
-    public final /* synthetic */ int e;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class su7 {
+    public final String a;
+    public final int b;
+    public final String c;
+    public final Notification d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ su7(NotificationsSettingsActivity notificationsSettingsActivity, int i, boolean z, qt7 qt7Var, int i2) {
-        this.a = notificationsSettingsActivity;
+    public su7(String str, int i, String str2, Notification notification) {
+        this.a = str;
         this.b = i;
-        this.c = z;
-        this.d = qt7Var;
-        this.e = i2;
+        this.c = str2;
+        this.d = notification;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        NotificationsSettingsActivity notificationsSettingsActivity = this.a;
-        notificationsSettingsActivity.getClass();
-        byte b = this.b;
-        boolean z = this.c;
-        if (b == 3) {
-            SharedPreferences.Editor edit = notificationsSettingsActivity.getNotificationsSettings().edit();
-            if (z) {
-                edit.remove("EnableAllStories");
+    public final void a(cp5 cp5Var) {
+        String str = this.a;
+        int i = this.b;
+        String str2 = this.c;
+        ap5 ap5Var = (ap5) cp5Var;
+        ap5Var.getClass();
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken(cp5.g);
+            obtain.writeString(str);
+            obtain.writeInt(i);
+            obtain.writeString(str2);
+            Notification notification = this.d;
+            if (notification != null) {
+                obtain.writeInt(1);
+                notification.writeToParcel(obtain, 0);
             } else {
-                edit.putBoolean("EnableAllStories", true);
+                obtain.writeInt(0);
             }
-            edit.apply();
-            notificationsSettingsActivity.getNotificationsController().b0(b);
-        } else if (b == 4 || b == 5) {
-            SharedPreferences.Editor edit2 = notificationsSettingsActivity.getNotificationsSettings().edit();
-            if (z) {
-                edit2.putBoolean("EnableReactionsMessages", false);
-                edit2.putBoolean("EnableReactionsStories", false);
-            } else {
-                edit2.putBoolean("EnableReactionsMessages", true);
-                edit2.putBoolean("EnableReactionsStories", true);
-            }
-            edit2.apply();
-            notificationsSettingsActivity.getNotificationsController().b0(b);
-            notificationsSettingsActivity.getNotificationsController().g(b);
-        } else {
-            notificationsSettingsActivity.getNotificationsController().U(b, !z ? 0 : ConnectionsManager.DEFAULT_DATACENTER_ID);
+            ap5Var.a.transact(1, obtain, null, 1);
+        } finally {
+            obtain.recycle();
         }
-        this.d.e.b(0, !z, true);
-        notificationsSettingsActivity.c.g(this.e);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("NotifyTask[packageName:");
+        sb.append(this.a);
+        sb.append(", id:");
+        sb.append(this.b);
+        sb.append(", tag:");
+        return a10.k(sb, this.c, "]");
     }
 }

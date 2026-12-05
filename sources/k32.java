@@ -1,106 +1,177 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
+import android.view.View;
+import com.google.firebase.components.ComponentRegistrar;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.util.List;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.Components.CheckBoxBase;
+import org.telegram.utils.code.highlight.PrismaHighlighter;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k32 implements RequestDelegate {
+public final /* synthetic */ class k32 implements bta, cta, fy4, fx4, nd, zjc, e93, ekc, ls2 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
 
-    public /* synthetic */ k32(int i, qq2 qq2Var) {
-        this.a = (byte) 7;
-        this.b = i;
-        this.c = qq2Var;
+    public /* synthetic */ k32(byte b) {
+        this.a = b;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:39:0x00af  */
-    @Override // org.telegram.tgnet.RequestDelegate
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        u87 u87Var;
-        byte b = this.a;
-        int i = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                pl.e3(new fj7(obj, (Object) tLObject, i, (byte) 14));
-                break;
+    public static tl2 a() {
+        InputStream open = a.b.getAssets().open("grammars.dat");
+        try {
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            try {
+                byte[] bArr = new byte[TLObject.FLAG_13];
+                while (true) {
+                    int read = open.read(bArr);
+                    if (read == -1) {
+                        byte[] byteArray = byteArrayOutputStream.toByteArray();
+                        byteArrayOutputStream.close();
+                        open.close();
+                        return new tl2(new PrismaHighlighter(byteArray));
+                    }
+                    byteArrayOutputStream.write(bArr, 0, read);
+                }
+            } finally {
+            }
+        } catch (Throwable th) {
+            if (open != null) {
+                try {
+                    open.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+            }
+            throw th;
+        }
+    }
+
+    public static /* synthetic */ void b(Object obj, String str) {
+        throw new IllegalArgumentException(str + obj);
+    }
+
+    public static /* synthetic */ void h(String str, Object obj, Object obj2, Object obj3) {
+        throw new IllegalArgumentException(str + obj + obj2 + obj3);
+    }
+
+    @Override // fx4
+    public final boolean c(ws6 ws6Var) {
+        switch (this.a) {
+            case 5:
+                return false;
+            default:
+                return ChatAttachAlertPhotoLayout.L1.containsValue(ws6Var);
+        }
+    }
+
+    @Override // e93
+    public final g93 createDataSource() {
+        return new xx(a.b);
+    }
+
+    @Override // cta
+    public final void d(Object obj, float f) {
+        switch (this.a) {
             case 1:
-                pl.e3(new ft6(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 17));
-                break;
-            case 2:
-                pl.e3(new ft6(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 0));
+                ((l32) obj).setLoadProgress(f);
                 break;
             case 3:
-                pl.e3(new fa5(obj, (Object) tLObject, i, (byte) 9));
+                ((q32) obj).setSwipeOffsetY(f);
                 break;
-            case 4:
-                pl.e3(new q49(obj, (Object) tLObject, i, (byte) 11));
-                break;
-            case 5:
-                q0b q0bVar = (q0b) obj;
-                if (tLObject instanceof TLRPC.messages_Messages) {
-                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                    for (int i2 = 0; i2 < messages_messages.messages.size(); i2++) {
-                        TLRPC.Message message = messages_messages.messages.get(i2);
-                        if (message != null && message.id == i) {
-                            TLRPC.MessageAction messageAction = message.action;
-                            if ((messageAction instanceof TLRPC.TL_messageActionStarGift) || (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique)) {
-                                u87Var = new u87(q0bVar.a, message, false, false);
-                                u87Var.M5();
-                                if (u87Var == null) {
-                                    pl.e3(new is9((Object) q0bVar, (Object) tLObject, (Object) u87Var, (byte) 27));
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                }
-                u87Var = null;
-                if (u87Var == null) {
-                }
-                break;
-            case 6:
-                pl.e3(new q49(obj, i, (Object) tLObject, (byte) 15));
-                break;
-            case 7:
-                pl.e3(new q49((Object) tLObject, i, obj, (byte) 20));
-                break;
-            case 8:
-                qbb qbbVar = (qbb) obj;
-                if (tLObject instanceof TL_stories.TL_stories_stories) {
-                    ArrayList arrayList = new ArrayList();
-                    TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
-                    for (int i3 = 0; i3 < tL_stories_stories.stories.size(); i3++) {
-                        arrayList.add(qbbVar.y(tL_stories_stories.stories.get(i3)));
-                    }
-                    pl.e3(new tka((Object) qbbVar, (Object) arrayList, (Object) tL_stories_stories, this.b, (byte) 6));
-                    break;
-                } else {
-                    pl.e3(new nbb(qbbVar, (byte) 0));
+            case 18:
+                em2 em2Var = (em2) obj;
+                em2Var.N1 = f;
+                if (em2Var.getParent() != null) {
+                    ((View) em2Var.getParent()).invalidate();
                     break;
                 }
-            case 9:
-                ((VoIPService) obj).lambda$startScreenCapture$63(i, tLObject, tL_error);
+                break;
+            case 20:
+                em2 em2Var2 = (em2) obj;
+                em2Var2.O1 = f;
+                if (em2Var2.getParent() != null) {
+                    ((View) em2Var2.getParent()).invalidate();
+                    break;
+                }
+                break;
+            case 22:
+                em2 em2Var3 = (em2) obj;
+                em2Var3.P1 = f;
+                if (em2Var3.getParent() != null) {
+                    ((View) em2Var3.getParent()).invalidate();
+                    break;
+                }
                 break;
             default:
-                pl.e3(new jhc((s2d) obj, i, tLObject, (byte) 7));
+                em2 em2Var4 = (em2) obj;
+                em2Var4.Q1 = f;
+                if (em2Var4.getParent() != null) {
+                    ((View) em2Var4.getParent()).invalidate();
+                    break;
+                }
                 break;
         }
     }
 
-    public /* synthetic */ k32(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    @Override // ekc
+    public final Boolean e(rfc rfcVar, View view, Integer num, Float f, Float f2) {
+        byte b = this.a;
+        return Boolean.FALSE;
+    }
+
+    @Override // ls2
+    public final List f(ComponentRegistrar componentRegistrar) {
+        return componentRegistrar.getComponents();
+    }
+
+    @Override // zjc
+    public final Object g(Integer num, Object obj) {
+        Integer num2 = (Integer) obj;
+        return num.intValue() == 0 ? ag6.H(',', "Stars", num2.intValue()) : String.valueOf(num2);
+    }
+
+    @Override // bta
+    public final float get(Object obj) {
+        switch (this.a) {
+            case 0:
+                return ((l32) obj).c;
+            case 2:
+                return ((q32) obj).getSwipeOffsetY();
+            case 17:
+                return ((em2) obj).N1;
+            case 19:
+                return ((em2) obj).O1;
+            case 21:
+                return ((em2) obj).P1;
+            default:
+                return ((em2) obj).Q1;
+        }
+    }
+
+    @Override // fy4
+    public final Object m(Object obj) {
+        switch (this.a) {
+            case 4:
+                dta dtaVar = q32.c0;
+                return Boolean.FALSE;
+            default:
+                return CheckBoxBase.I;
+        }
+    }
+
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        switch (this.a) {
+            case 6:
+                qdVar.dismiss();
+                break;
+            default:
+                qdVar.dismiss();
+                break;
+        }
     }
 }

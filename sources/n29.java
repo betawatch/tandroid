@@ -1,29 +1,35 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ProxyListActivity;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class n29 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t29 b;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class n29 implements cc9, nd {
-    public final /* synthetic */ ProxyListActivity a;
-
-    public /* synthetic */ n29(ProxyListActivity proxyListActivity) {
-        this.a = proxyListActivity;
+    public /* synthetic */ n29(t29 t29Var, byte b) {
+        this.a = b;
+        this.b = t29Var;
     }
 
-    @Override // cc9
-    public final boolean c(int i, View view) {
-        ProxyListActivity proxyListActivity = this.a;
-        if (i < proxyListActivity.n || i >= proxyListActivity.r) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        t29 t29Var = this.b;
+        switch (b) {
+            case 0:
+                t29Var.e0 = true;
+                break;
+            case 1:
+                t29Var.u();
+                break;
+            default:
+                if (!t29Var.k0) {
+                    fy6 fy6Var = t29Var.J;
+                    fy6Var.getClass();
+                    fy6Var.g(t29Var);
+                    break;
+                }
+                break;
         }
-        proxyListActivity.a.P(i);
-        return true;
-    }
-
-    @Override // nd
-    public final void n(qd qdVar, int i) {
-        this.a.f0();
     }
 }

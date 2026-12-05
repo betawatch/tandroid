@@ -1,57 +1,120 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import android.widget.TextView;
+import android.text.TextUtils;
 import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class u5c implements ac9 {
-    public final /* synthetic */ x5c a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class u5c implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e6c b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ long f;
 
-    public u5c(x5c x5cVar) {
-        this.a = x5cVar;
+    public /* synthetic */ u5c(e6c e6cVar, long j, ArrayList arrayList, boolean z, long j2, byte b) {
+        this.a = b;
+        this.b = e6cVar;
+        this.c = j;
+        this.d = arrayList;
+        this.e = z;
+        this.f = j2;
     }
 
-    @Override // ac9
-    public final void c(int i, View view) {
-        x5c x5cVar = this.a;
-        ArrayList arrayList = x5cVar.d;
-        if (((w5c) arrayList.get(i)).a == 1) {
-            Bundle bundle = new Bundle();
-            bundle.putLong("chat_id", -x5cVar.c);
-            bundle.putBoolean("for_select", true);
-            r5c r5cVar = new r5c(bundle);
-            r5cVar.B0 = x5cVar.e;
-            r5cVar.w = new s5c(this);
-            x5cVar.presentFragment(r5cVar);
-        }
-        if (((w5c) arrayList.get(i)).a == 2) {
-            TLRPC.TL_forumTopic tL_forumTopic = ((w5c) arrayList.get(i)).c;
-            Bundle bundle2 = new Bundle();
-            bundle2.putLong("dialog_id", x5cVar.c);
-            bundle2.putLong("topic_id", tL_forumTopic.id);
-            bundle2.putBoolean("exception", false);
-            k09 k09Var = new k09(bundle2, null);
-            k09Var.s = new t5c(this, tL_forumTopic);
-            x5cVar.presentFragment(k09Var);
-        }
-        if (((w5c) arrayList.get(i)).a == 4) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(x5cVar.getParentActivity());
-            String M0 = qf6.M0(2131747627, null);
-            qd qdVar = alertDialog$Builder.a;
-            qdVar.S = M0;
-            qdVar.U = qf6.M0(2131747628, null);
-            alertDialog$Builder.j(qf6.M0(2131751555, null), new s5c(this));
-            alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-            x5cVar.showDialog(qdVar);
-            TextView textView = (TextView) qdVar.c(-1);
-            if (textView != null) {
-                uub.X(textView, wtb.q7, null);
-            }
+    /* JADX WARN: Removed duplicated region for block: B:46:0x0173  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        NativeByteBuffer byteBufferValue;
+        switch (this.a) {
+            case 0:
+                e6c e6cVar = this.b;
+                e6cVar.getMessagesStorage().a.b(new u5c(e6cVar, this.c, this.d, this.e, this.f, (byte) 1));
+                break;
+            default:
+                long j = this.c;
+                ArrayList arrayList3 = this.d;
+                long j2 = this.f;
+                e6c e6cVar2 = this.b;
+                lm6 lm6Var = e6cVar2.e;
+                try {
+                    SQLiteDatabase sQLiteDatabase = e6cVar2.getMessagesStorage().b;
+                    Locale locale = Locale.US;
+                    SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT topic_id, top_message FROM topics WHERE did = " + j + " AND top_message IN (" + TextUtils.join(",", arrayList3) + ")", new Object[0]);
+                    ArrayList arrayList4 = null;
+                    while (queryFinalized.next()) {
+                        try {
+                            if (arrayList4 == null) {
+                                arrayList4 = new ArrayList();
+                            }
+                            TLRPC.TL_forumTopic tL_forumTopic = new TLRPC.TL_forumTopic();
+                            tL_forumTopic.id = queryFinalized.intValue(0);
+                            tL_forumTopic.top_message = queryFinalized.intValue(1);
+                            if (this.e) {
+                                tL_forumTopic.from_id = e6cVar2.getMessagesController().y1(tL_forumTopic.id);
+                            } else {
+                                tL_forumTopic.from_id = e6cVar2.getMessagesController().y1(e6cVar2.getUserConfig().e());
+                            }
+                            tL_forumTopic.notify_settings = new TLRPC.TL_peerNotifySettings();
+                            arrayList4.add(tL_forumTopic);
+                        } catch (Exception e) {
+                            e = e;
+                            arrayList = arrayList4;
+                            e.printStackTrace();
+                            arrayList2 = arrayList;
+                            e6cVar2.getMessagesStorage().K0(arrayList2, j);
+                            if (arrayList2 == null) {
+                                return;
+                            }
+                        }
+                    }
+                    queryFinalized.dispose();
+                    if (arrayList4 != null) {
+                        for (int i = 0; i < arrayList4.size(); i++) {
+                            TLRPC.TL_forumTopic tL_forumTopic2 = (TLRPC.TL_forumTopic) arrayList4.get(i);
+                            SQLiteDatabase sQLiteDatabase2 = e6cVar2.getMessagesStorage().b;
+                            Locale locale2 = Locale.US;
+                            SQLiteCursor queryFinalized2 = sQLiteDatabase2.queryFinalized("SELECT mid, data FROM messages_topics WHERE uid = " + j + " AND topic_id = " + tL_forumTopic2.id + " ORDER BY mid DESC LIMIT 1", new Object[0]);
+                            if (queryFinalized2.next() && (byteBufferValue = queryFinalized2.byteBufferValue(1)) != null) {
+                                TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                                TLdeserialize.readAttachPath(byteBufferValue, e6cVar2.getUserConfig().n);
+                                byteBufferValue.reuse();
+                                lm6Var.l(e6c.p(tL_forumTopic2.top_message, j2));
+                                int i2 = TLdeserialize.id;
+                                tL_forumTopic2.top_message = i2;
+                                tL_forumTopic2.topMessage = TLdeserialize;
+                                tL_forumTopic2.groupedMessages = null;
+                                lm6Var.k(e6c.p(i2, j2), tL_forumTopic2);
+                            }
+                            queryFinalized2.dispose();
+                        }
+                        for (int i3 = 0; i3 < arrayList4.size(); i3++) {
+                            SQLiteDatabase sQLiteDatabase3 = e6cVar2.getMessagesStorage().b;
+                            Locale locale3 = Locale.US;
+                            sQLiteDatabase3.executeFast("UPDATE topics SET top_message = " + ((TLRPC.TL_forumTopic) arrayList4.get(i3)).top_message + " WHERE did = " + j + " AND topic_id = " + ((TLRPC.TL_forumTopic) arrayList4.get(i3)).id).stepThis().dispose();
+                        }
+                    }
+                    arrayList2 = arrayList4;
+                } catch (Exception e2) {
+                    e = e2;
+                    arrayList = null;
+                }
+                e6cVar2.getMessagesStorage().K0(arrayList2, j);
+                if (arrayList2 == null) {
+                    pl.e3(new tcb(e6cVar2, arrayList2, j2, (byte) 8));
+                    break;
+                }
+                break;
         }
     }
 }

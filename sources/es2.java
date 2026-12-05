@@ -6,7 +6,7 @@ import android.view.View;
 import android.view.ViewTreeObserver;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class es2 implements ViewTreeObserver.OnDrawListener, Runnable, Executor {
     public Runnable b;
@@ -31,7 +31,7 @@ public final class es2 implements ViewTreeObserver.OnDrawListener, Runnable, Exe
         this.b = runnable;
         View decorView = this.d.getWindow().getDecorView();
         if (!this.c) {
-            decorView.postOnAnimation(new ce2(this, (byte) 12));
+            decorView.postOnAnimation(new be2(this, (byte) 12));
         } else if (Looper.myLooper() == Looper.getMainLooper()) {
             decorView.invalidate();
         } else {

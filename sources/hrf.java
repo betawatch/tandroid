@@ -1,33 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class hrf implements krf {
-    public final krf[] a;
+public final class hrf extends fsf {
+    public final transient int h;
+    public final transient int n;
+    public final /* synthetic */ fsf r;
 
-    public hrf(krf... krfVarArr) {
-        this.a = krfVarArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hrf(fsf fsfVar, int i, int i2) {
+        super((byte) 3);
+        this.r = fsfVar;
+        this.h = i;
+        this.n = i2;
     }
 
-    @Override // krf
-    public final zrf zzb(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            krf krfVar = this.a[i];
-            if (krfVar.zzc(cls)) {
-                return krfVar.zzb(cls);
-            }
-        }
-        rkc.e("No factory is available for message type: ".concat(cls.getName()));
-        return null;
+    @Override // java.util.List
+    public final Object get(int i) {
+        hgf.a(i, this.n);
+        return this.r.get(i + this.h);
     }
 
-    @Override // krf
-    public final boolean zzc(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            if (this.a[i].zzc(cls)) {
-                return true;
-            }
-        }
-        return false;
+    @Override // yld
+    public final int i() {
+        return this.r.j() + this.h + this.n;
+    }
+
+    @Override // yld
+    public final int j() {
+        return this.r.j() + this.h;
+    }
+
+    @Override // yld
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override // fsf, java.util.List
+    /* renamed from: l */
+    public final fsf subList(int i, int i2) {
+        hgf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
     }
 }

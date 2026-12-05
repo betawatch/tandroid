@@ -9,24 +9,24 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pu0 implements qic {
+public final /* synthetic */ class pu0 implements fkc {
     public final /* synthetic */ byte a = 1;
     public final /* synthetic */ int b;
     public final /* synthetic */ long c;
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ pu0(int i, long j, qic qicVar, TLRPC.WallPaper wallPaper) {
-        this.d = qicVar;
+    public /* synthetic */ pu0(int i, long j, fkc fkcVar, TLRPC.WallPaper wallPaper) {
+        this.d = fkcVar;
         this.e = wallPaper;
         this.b = i;
         this.c = j;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // qic
+    @Override // fkc
     public final void a(Object obj) {
         String str;
         TLRPC.Chat chat;
@@ -37,23 +37,23 @@ public final /* synthetic */ class pu0 implements qic {
         Object obj3 = this.d;
         switch (b) {
             case 0:
-                r5c r5cVar = (r5c) obj3;
-                sl3 sl3Var = (sl3) obj2;
+                f7c f7cVar = (f7c) obj3;
+                rl3 rl3Var = (rl3) obj2;
                 Boolean bool = (Boolean) obj;
-                if (r5cVar != null) {
-                    r5cVar.finishFragment();
-                    sl3Var.removeSelfFromStack();
+                if (f7cVar != null) {
+                    f7cVar.finishFragment();
+                    rl3Var.removeSelfFromStack();
                 } else {
-                    sl3Var.finishFragment();
+                    rl3Var.finishFragment();
                 }
                 e S = LaunchActivity.S();
                 if (S != null) {
                     if (j >= 0) {
-                        TLRPC.User X1 = ah7.s1(i).X1(Long.valueOf(j));
-                        str = mhc.l(X1);
+                        TLRPC.User X1 = kh7.s1(i).X1(Long.valueOf(j));
+                        str = bjc.l(X1);
                         chat = X1;
                     } else {
-                        TLRPC.Chat M0 = ah7.s1(i).M0(Long.valueOf(-j));
+                        TLRPC.Chat M0 = kh7.s1(i).M0(Long.valueOf(-j));
                         if (M0 == null) {
                             str = "";
                             chat = M0;
@@ -63,40 +63,40 @@ public final /* synthetic */ class pu0 implements qic {
                         }
                     }
                     c41 b0 = c41.b0(S);
-                    SpannableStringBuilder U2 = pl.U2(qf6.a0(null, null, bool.booleanValue() ? 2131752961 : 2131752960, str));
+                    SpannableStringBuilder U2 = pl.U2(ag6.a0(null, null, bool.booleanValue() ? 2131752961 : 2131752960, str));
                     b0.getClass();
                     b0.V(Arrays.asList(chat), U2, null, null).k(false);
                     break;
                 }
                 break;
             case 1:
-                qic qicVar = (qic) obj3;
+                fkc fkcVar = (fkc) obj3;
                 TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) obj2;
-                m1d m1dVar = (m1d) obj;
-                if (m1dVar == null) {
-                    er5 b2 = er5.b(wallPaper.document);
+                c3d c3dVar = (c3d) obj;
+                if (c3dVar == null) {
+                    lr5 b2 = lr5.b(wallPaper.document);
                     ImageReceiver imageReceiver = new ImageReceiver(null);
                     imageReceiver.A1 = false;
                     Point point = pl.q;
                     imageReceiver.d0(b2, (Math.min(point.x, point.y) / pl.p) + "_" + (Math.max(point.x, point.y) / pl.p) + "_f", null, ".jpg", wallPaper, 1);
-                    imageReceiver.h1 = new tf((Object) qicVar, this.b, this.c, (byte) 3);
-                    dr5.z().J(imageReceiver, null);
+                    imageReceiver.h1 = new tf((Object) fkcVar, this.b, this.c, (byte) 3);
+                    kr5.z().J(imageReceiver, null);
                     break;
                 } else {
-                    qicVar.a(m1dVar);
+                    fkcVar.a(c3dVar);
                     break;
                 }
             default:
                 String str2 = (String) obj3;
                 TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer = (TLRPC.TL_messageActionStarGiftOnchainOffer) obj2;
                 if (!((Boolean) obj).booleanValue()) {
-                    tx7.g(j);
-                    tx7.d.remove(tx7.a(i, j));
-                    tx7.c();
-                    tx7.s(2131749524, tL_messageActionStarGiftOnchainOffer.gift);
+                    cz7.g(j);
+                    cz7.d.remove(cz7.a(i, j));
+                    cz7.c();
+                    cz7.s(2131749524, tL_messageActionStarGiftOnchainOffer.gift);
                     break;
                 } else {
-                    u31 G = tx7.h().G(R.raw.contact_check, 3, qf6.a0(null, null, 2131749564, str2));
+                    u31 G = cz7.h().G(R.raw.contact_check, 3, ag6.a0(null, null, 2131749564, str2));
                     G.u = true;
                     G.j();
                     break;
@@ -104,9 +104,9 @@ public final /* synthetic */ class pu0 implements qic {
         }
     }
 
-    public /* synthetic */ pu0(r5c r5cVar, sl3 sl3Var, long j, int i) {
-        this.d = r5cVar;
-        this.e = sl3Var;
+    public /* synthetic */ pu0(f7c f7cVar, rl3 rl3Var, long j, int i) {
+        this.d = f7cVar;
+        this.e = rl3Var;
         this.c = j;
         this.b = i;
     }

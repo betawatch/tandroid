@@ -1,71 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.CheckBoxSquare;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class kb9 extends FrameLayout {
-    public final la6 a;
-    public final oa6 b;
-    public final CheckBoxSquare c;
+public final class kb9 implements Comparator {
+    public long a;
 
-    public kb9(Context context, stb stbVar) {
-        super(context);
-        CheckBoxSquare checkBoxSquare = new CheckBoxSquare(null, context, false);
-        this.c = checkBoxSquare;
-        checkBoxSquare.setDuplicateParentStateEnabled(false);
-        checkBoxSquare.setFocusable(false);
-        checkBoxSquare.setFocusableInTouchMode(false);
-        checkBoxSquare.setClickable(false);
-        addView(checkBoxSquare, sye.d(18, 18.0f, (qf6.a0 ? 5 : 3) | 16, 21.0f, 0.0f, 21.0f, 0.0f));
-        la6 la6Var = new la6(this);
-        this.a = la6Var;
-        oa6 oa6Var = new oa6(context, la6Var, stbVar);
-        this.b = oa6Var;
-        uub.X(oa6Var, wtb.G6, stbVar);
-        uub.G(oa6Var, wtb.J6, stbVar);
-        oa6Var.setTextSize(1, 15.0f);
-        oa6Var.setMaxLines(2);
-        oa6Var.setGravity((qf6.a0 ? 5 : 3) | 16);
-        oa6Var.setEllipsize(TextUtils.TruncateAt.END);
-        boolean z = qf6.a0;
-        addView(oa6Var, sye.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 16.0f : 58.0f, 21.0f, z ? 58.0f : 16.0f, 21.0f));
-        setWillNotDraw(false);
-    }
-
-    public CheckBoxSquare getCheckBox() {
-        return this.c;
-    }
-
-    public TextView getTextView() {
-        return this.b;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        la6 la6Var = this.a;
-        if (la6Var != null) {
-            canvas.save();
-            oa6 oa6Var = this.b;
-            canvas.translate(oa6Var.getLeft(), oa6Var.getTop());
-            if (la6Var.g(canvas)) {
-                invalidate();
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        lb9 lb9Var = (lb9) obj;
+        lb9 lb9Var2 = (lb9) obj2;
+        if (this.a >= 0) {
+            boolean z = lb9Var.l;
+            if (z != lb9Var2.l) {
+                return z ? -1 : 1;
             }
-            canvas.restore();
+            boolean z2 = lb9Var.P;
+            if (z2 != lb9Var2.P) {
+                return z2 ? -1 : 1;
+            }
+            if (z2 && (i3 = lb9Var.j) != (i4 = lb9Var2.j)) {
+                return i3 - i4;
+            }
+            i = lb9Var.a.lastDrawnPosition;
+            i2 = lb9Var2.a.lastDrawnPosition;
+        } else {
+            boolean z3 = lb9Var.l;
+            if (z3 != lb9Var2.l) {
+                return z3 ? -1 : 1;
+            }
+            int i5 = lb9Var.i;
+            int i6 = lb9Var2.i;
+            if (i5 != i6) {
+                return i6 - i5;
+            }
+            i = lb9Var.a.lastDrawnPosition;
+            i2 = lb9Var2.a.lastDrawnPosition;
         }
-    }
-
-    public void setChecked(boolean z) {
-        this.c.a(z, true);
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+        return i - i2;
     }
 }

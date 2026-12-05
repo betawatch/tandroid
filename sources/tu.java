@@ -5,22 +5,22 @@ import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class tu extends zc9 {
+public final class tu extends ee9 {
     public final /* synthetic */ zu a;
 
     public tu(zu zuVar) {
         this.a = zuVar;
     }
 
-    @Override // zc9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, md9 md9Var) {
+    @Override // ee9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, re9 re9Var) {
         yu yuVar = this.a.w;
         int i = 0;
         rect.bottom = 0;
-        m87 m87Var = view instanceof pv ? (m87) yuVar.b.get(((pv) view).O) : view instanceof kw ? (m87) yuVar.b.get(((kw) view).M) : null;
-        if (m87Var == null || m87Var.m == null) {
+        w87 w87Var = view instanceof pv ? (w87) yuVar.b.get(((pv) view).O) : view instanceof kw ? (w87) yuVar.b.get(((kw) view).M) : null;
+        if (w87Var == null || w87Var.m == null) {
             return;
         }
         Point point = pl.q;
@@ -28,21 +28,21 @@ public final class tu extends zc9 {
         int i2 = 0;
         int i3 = 0;
         while (true) {
-            if (i2 >= m87Var.m.length) {
+            if (i2 >= w87Var.m.length) {
                 break;
             }
             i3 += (int) Math.ceil(r2[i2] * max);
             i2++;
         }
-        int N = (pl.N(11.0f) * (m87Var.d - m87Var.c)) + i3;
+        int N = (pl.N(11.0f) * (w87Var.d - w87Var.c)) + i3;
         int size = yuVar.a.size();
         while (true) {
             if (i < size) {
-                m87 m87Var2 = (m87) yuVar.a.get(i);
-                byte b = m87Var2.c;
-                byte b2 = m87Var.c;
-                if (b == b2 && ((m87Var2.a != m87Var.a || m87Var2.b != m87Var.b || b != b2 || m87Var2.d != m87Var.d) && b == b2)) {
-                    N = ep9.f(4.0f, (int) Math.ceil(max * m87Var2.f), N);
+                w87 w87Var2 = (w87) yuVar.a.get(i);
+                byte b = w87Var2.c;
+                byte b2 = w87Var.c;
+                if (b == b2 && ((w87Var2.a != w87Var.a || w87Var2.b != w87Var.b || b != b2 || w87Var2.d != w87Var.d) && b == b2)) {
+                    N = io9.f(4.0f, (int) Math.ceil(max * w87Var2.f), N);
                     break;
                 }
                 i++;

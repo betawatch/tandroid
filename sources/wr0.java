@@ -3,9 +3,9 @@
 import android.content.Context;
 import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class wr0 extends koa {
+public final class wr0 extends rpa {
     public final /* synthetic */ es0 v3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -14,12 +14,12 @@ public final class wr0 extends koa {
         this.v3 = es0Var;
     }
 
-    @Override // koa
-    public final boolean H1() {
+    @Override // rpa
+    public final boolean G1() {
         return this.v3.b;
     }
 
-    @Override // koa, mc9, android.view.ViewGroup, android.view.View
+    @Override // rpa, td9, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
         int i = 0;
@@ -33,10 +33,10 @@ public final class wr0 extends koa {
         es0 es0Var = this.v3;
         bs0 bs0Var = es0Var.K;
         if (es0Var.b) {
-            ona onaVar = es0Var.r;
+            woa woaVar = es0Var.r;
             int i3 = 0;
-            for (int i4 = 0; i4 < onaVar.getChildCount(); i4++) {
-                int bottom2 = onaVar.getChildAt(i4).getBottom() - onaVar.getPaddingTop();
+            for (int i4 = 0; i4 < woaVar.getChildCount(); i4++) {
+                int bottom2 = woaVar.getChildAt(i4).getBottom() - woaVar.getPaddingTop();
                 if (bottom2 > i3) {
                     i3 = bottom2;
                 }
@@ -47,23 +47,23 @@ public final class wr0 extends koa {
         bs0Var.setTranslationY(f);
     }
 
-    @Override // koa
+    @Override // rpa
     public final int getAnimateToColumnsCount() {
         return this.v3.e;
     }
 
-    @Override // koa
+    @Override // rpa
     public final float getChangeColumnsProgress() {
         return this.v3.c;
     }
 
-    @Override // koa
+    @Override // rpa
     public final int getColumnsCount() {
         return this.v3.d;
     }
 
-    @Override // koa
-    public final ub9 getMovingAdapter() {
+    @Override // rpa
+    public final bd9 getMovingAdapter() {
         es0 es0Var = this.v3;
         if (es0Var.H.E != 0 || es0Var.a0.H.F1) {
             return null;
@@ -71,13 +71,13 @@ public final class wr0 extends koa {
         return es0Var.w;
     }
 
-    @Override // koa
-    public final ub9 getSupportingAdapter() {
+    @Override // rpa
+    public final bd9 getSupportingAdapter() {
         return this.v3.x;
     }
 
-    @Override // koa
-    public final ona getSupportingListView() {
+    @Override // rpa
+    public final woa getSupportingListView() {
         return this.v3.r;
     }
 }

@@ -2,14 +2,14 @@ package com.google.android.recaptcha.internal;
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class zzif {
-    private final f66 zza;
+    private final o66 zza;
 
     public zzif() {
         int i = zzby.zza;
-        this.zza = vye.b(zzie.zza);
+        this.zza = m0f.b(zzie.zza);
     }
 
     public static final /* synthetic */ zzhm zza(zzif zzifVar) {
@@ -21,11 +21,11 @@ public final class zzif {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static Object zzc(zzif zzifVar, zzcy zzcyVar, zzye zzyeVar, xy2 xy2Var) {
+    public static Object zzc(zzif zzifVar, zzcy zzcyVar, zzye zzyeVar, wy2 wy2Var) {
         zzic zzicVar;
         int i;
-        if (xy2Var instanceof zzic) {
-            zzicVar = (zzic) xy2Var;
+        if (wy2Var instanceof zzic) {
+            zzicVar = (zzic) wy2Var;
             int i2 = zzicVar.zzc;
             if ((i2 & TLObject.FLAG_31) != 0) {
                 zzicVar.zzc = i2 - TLObject.FLAG_31;
@@ -33,28 +33,28 @@ public final class zzif {
                 i = zzicVar.zzc;
                 if (i == 0) {
                     if (i == 1) {
-                        j4f.b(obj);
+                        e6f.b(obj);
                         return obj;
                     }
-                    knb.g("call to 'resume' before 'invoke' with coroutine");
+                    xob.c("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                j4f.b(obj);
+                e6f.b(obj);
                 zzid zzidVar = new zzid(zzifVar, zzcyVar, zzyeVar, null);
                 zzicVar.zzc = 1;
-                Object b = hle.b(zzidVar, zzicVar);
-                tz2 tz2Var = tz2.a;
-                return b == tz2Var ? tz2Var : b;
+                Object b = wme.b(zzidVar, zzicVar);
+                sz2 sz2Var = sz2.a;
+                return b == sz2Var ? sz2Var : b;
             }
         }
-        zzicVar = new zzic(zzifVar, xy2Var);
+        zzicVar = new zzic(zzifVar, wy2Var);
         Object obj2 = zzicVar.zza;
         i = zzicVar.zzc;
         if (i == 0) {
         }
     }
 
-    public final Object zzb(zzcy zzcyVar, zzye zzyeVar, xy2 xy2Var) {
-        return zzc(this, zzcyVar, zzyeVar, xy2Var);
+    public final Object zzb(zzcy zzcyVar, zzye zzyeVar, wy2 wy2Var) {
+        return zzc(this, zzcyVar, zzyeVar, wy2Var);
     }
 }

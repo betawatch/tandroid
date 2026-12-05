@@ -7,7 +7,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.ForkJoinPool;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract /* synthetic */ class a3 {
     public static /* synthetic */ ULocale a(String str) {
@@ -18,9 +18,9 @@ public abstract /* synthetic */ class a3 {
         return new MediaCodec.CryptoInfo.Pattern(0, 0);
     }
 
-    public static void c(bg3 bg3Var) {
-        if ((Build.VERSION.SDK_INT <= 23 || bg3Var != ForkJoinPool.commonPool()) && !bg3Var.a.isTerminated()) {
-            bg3Var.shutdown();
+    public static void c(ag3 ag3Var) {
+        if ((Build.VERSION.SDK_INT <= 23 || ag3Var != ForkJoinPool.commonPool()) && !ag3Var.a.isTerminated()) {
+            ag3Var.shutdown();
             throw null;
         }
     }
@@ -46,17 +46,17 @@ public abstract /* synthetic */ class a3 {
         }
     }
 
-    public static /* synthetic */ void e(rk7 rk7Var) {
+    public static /* synthetic */ void e(cl7 cl7Var) {
         boolean isTerminated;
-        if ((Build.VERSION.SDK_INT <= 23 || rk7Var != ForkJoinPool.commonPool()) && !(isTerminated = rk7Var.isTerminated())) {
-            rk7Var.shutdown();
+        if ((Build.VERSION.SDK_INT <= 23 || cl7Var != ForkJoinPool.commonPool()) && !(isTerminated = cl7Var.isTerminated())) {
+            cl7Var.shutdown();
             boolean z = false;
             while (!isTerminated) {
                 try {
-                    isTerminated = rk7Var.awaitTermination(1L, TimeUnit.DAYS);
+                    isTerminated = cl7Var.awaitTermination(1L, TimeUnit.DAYS);
                 } catch (InterruptedException unused) {
                     if (!z) {
-                        rk7Var.shutdownNow();
+                        cl7Var.shutdownNow();
                         z = true;
                     }
                 }
@@ -67,18 +67,18 @@ public abstract /* synthetic */ class a3 {
         }
     }
 
-    public static void f(fl7 fl7Var) {
+    public static void f(ql7 ql7Var) {
         boolean isTerminated;
-        ExecutorService executorService = fl7Var.a;
-        if ((Build.VERSION.SDK_INT <= 23 || fl7Var != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
-            fl7Var.shutdown();
+        ExecutorService executorService = ql7Var.a;
+        if ((Build.VERSION.SDK_INT <= 23 || ql7Var != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
+            ql7Var.shutdown();
             boolean z = false;
             while (!isTerminated) {
                 try {
                     isTerminated = executorService.awaitTermination(1L, TimeUnit.DAYS);
                 } catch (InterruptedException unused) {
                     if (!z) {
-                        fl7Var.shutdownNow();
+                        ql7Var.shutdownNow();
                         z = true;
                     }
                 }
@@ -89,18 +89,18 @@ public abstract /* synthetic */ class a3 {
         }
     }
 
-    public static void g(il7 il7Var) {
+    public static void g(tl7 tl7Var) {
         boolean isTerminated;
-        ExecutorService executorService = il7Var.a;
-        if ((Build.VERSION.SDK_INT <= 23 || il7Var != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
-            il7Var.shutdown();
+        ExecutorService executorService = tl7Var.a;
+        if ((Build.VERSION.SDK_INT <= 23 || tl7Var != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
+            tl7Var.shutdown();
             boolean z = false;
             while (!isTerminated) {
                 try {
                     isTerminated = executorService.awaitTermination(1L, TimeUnit.DAYS);
                 } catch (InterruptedException unused) {
                     if (!z) {
-                        il7Var.shutdownNow();
+                        tl7Var.shutdownNow();
                         z = true;
                     }
                 }
@@ -132,18 +132,18 @@ public abstract /* synthetic */ class a3 {
         }
     }
 
-    public static void i(unf unfVar) {
+    public static void i(jpf jpfVar) {
         boolean isTerminated;
-        ExecutorService executorService = unfVar.a;
-        if ((Build.VERSION.SDK_INT <= 23 || unfVar != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
-            unfVar.shutdown();
+        ExecutorService executorService = jpfVar.a;
+        if ((Build.VERSION.SDK_INT <= 23 || jpfVar != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
+            jpfVar.shutdown();
             boolean z = false;
             while (!isTerminated) {
                 try {
                     isTerminated = executorService.awaitTermination(1L, TimeUnit.DAYS);
                 } catch (InterruptedException unused) {
                     if (!z) {
-                        unfVar.shutdownNow();
+                        jpfVar.shutdownNow();
                         z = true;
                     }
                 }
@@ -154,18 +154,18 @@ public abstract /* synthetic */ class a3 {
         }
     }
 
-    public static void j(hof hofVar) {
+    public static void j(wpf wpfVar) {
         boolean isTerminated;
-        ExecutorService executorService = hofVar.a;
-        if ((Build.VERSION.SDK_INT <= 23 || hofVar != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
-            hofVar.shutdown();
+        ExecutorService executorService = wpfVar.a;
+        if ((Build.VERSION.SDK_INT <= 23 || wpfVar != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
+            wpfVar.shutdown();
             boolean z = false;
             while (!isTerminated) {
                 try {
                     isTerminated = executorService.awaitTermination(1L, TimeUnit.DAYS);
                 } catch (InterruptedException unused) {
                     if (!z) {
-                        hofVar.shutdownNow();
+                        wpfVar.shutdownNow();
                         z = true;
                     }
                 }

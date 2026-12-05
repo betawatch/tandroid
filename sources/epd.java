@@ -1,51 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class epd extends lld {
-    public static final epd r = new epd(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+public final class epd implements Iterator {
+    public final /* synthetic */ byte a;
+    public Iterator b;
 
-    public epd(int i, Object[] objArr) {
-        super((byte) 0);
-        this.h = objArr;
-        this.n = i;
+    public epd(Iterator it, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                it.getClass();
+                this.b = it;
+                break;
+            default:
+                it.getClass();
+                this.b = it;
+                break;
+        }
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        zdf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        switch (this.a) {
+        }
+        return this.b.hasNext();
     }
 
-    @Override // lld, ikd
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    @Override // java.util.Iterator
+    public final Object next() {
+        switch (this.a) {
+        }
+        return (String) this.b.next();
     }
 
-    @Override // ikd
-    public final int i() {
-        return this.n;
+    @Override // java.util.Iterator
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                this.b.remove();
+                return;
+            case 1:
+                this.b.remove();
+                return;
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
     }
 
-    @Override // ikd
-    public final int j() {
-        return 0;
-    }
-
-    @Override // ikd
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    public epd(auf aufVar) {
+        this.a = (byte) 4;
+        this.b = aufVar.a.iterator();
     }
 }

@@ -10,7 +10,7 @@ import android.widget.FrameLayout;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
 public final class kq2 extends FrameLayout {
     public final um a;
@@ -22,7 +22,7 @@ public final class kq2 extends FrameLayout {
     public kq2(oq2 oq2Var, Context context) {
         super(context);
         this.d = oq2Var;
-        this.a = new um(250L, this, k63.h);
+        this.a = new um(250L, this, j63.h);
         this.c = new Path();
     }
 

@@ -1,70 +1,50 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class sw5 implements g96 {
-    public final /* synthetic */ tw5 a;
+public final class sw5 extends td9 {
+    public int f3;
+    public final /* synthetic */ gx5 g3;
 
-    public sw5(tw5 tw5Var) {
-        this.a = tw5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sw5(gx5 gx5Var, Context context) {
+        super(context, null);
+        this.g3 = gx5Var;
     }
 
-    @Override // g96
-    public final void b() {
-        yw5 yw5Var = this.a.c;
-        e eVar = yw5Var.K1;
-        if (eVar instanceof do6) {
-            do6 do6Var = (do6) eVar;
-            TLRPC.TL_chatInviteExported tL_chatInviteExported = yw5Var.h1;
-            u96 u96Var = new u96(1, do6Var.n);
-            u96Var.T = do6Var.t0;
-            u96Var.d0(tL_chatInviteExported);
-            do6Var.presentFragment(u96Var);
-        } else {
-            u96 u96Var2 = new u96(1, yw5Var.W1);
-            u96Var2.d0(yw5Var.h1);
-            u96Var2.T = new rw5(this);
-            yw5Var.K1.presentFragment(u96Var2);
+    @Override // td9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        gx5 gx5Var = this.g3;
+        sw5 sw5Var = gx5Var.L1;
+        if (this.f3 != View.MeasureSpec.getSize(i2)) {
+            this.f3 = View.MeasureSpec.getSize(i2);
+            gx5Var.Q1 = true;
+            sw5Var.setPadding(0, 0, 0, 0);
+            gx5Var.Q1 = false;
+            measure(i, View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
+            int measuredHeight = getMeasuredHeight();
+            int i3 = this.f3;
+            int i4 = (int) ((i3 / 5.0f) * 2.0f);
+            if (i4 < pl.M(60.0f) + (i3 - measuredHeight)) {
+                i4 = this.f3 - measuredHeight;
+            }
+            gx5Var.Q1 = true;
+            sw5Var.setPadding(0, i4, 0, 0);
+            gx5Var.Q1 = false;
+            measure(i, View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
         }
-        yw5Var.dismiss();
+        super.onMeasure(i, i2);
     }
 
-    @Override // g96
-    public final void e() {
-        yw5 yw5Var = this.a.c;
-        e eVar = yw5Var.K1;
-        if (eVar instanceof do6) {
-            ((do6) eVar).j0(yw5Var.h1);
-        } else {
-            TLRPC.TL_messages_editExportedChatInvite tL_messages_editExportedChatInvite = new TLRPC.TL_messages_editExportedChatInvite();
-            tL_messages_editExportedChatInvite.link = yw5Var.h1.link;
-            tL_messages_editExportedChatInvite.revoked = true;
-            tL_messages_editExportedChatInvite.peer = ah7.s1(yw5Var.a).j1(-yw5Var.W1);
-            ConnectionsManager.getInstance(yw5Var.a).sendRequest(tL_messages_editExportedChatInvite, new pw5(this, (byte) 0));
+    @Override // td9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.g3.Q1) {
+            return;
         }
-        yw5Var.dismiss();
-    }
-
-    @Override // g96
-    public final void i() {
-        yw5 yw5Var = this.a.c;
-        e eVar = yw5Var.K1;
-        if (eVar instanceof do6) {
-            ((do6) eVar).e0(yw5Var.h1);
-        } else {
-            TLRPC.TL_messages_deleteExportedChatInvite tL_messages_deleteExportedChatInvite = new TLRPC.TL_messages_deleteExportedChatInvite();
-            tL_messages_deleteExportedChatInvite.link = yw5Var.h1.link;
-            tL_messages_deleteExportedChatInvite.peer = ah7.s1(yw5Var.a).j1(-yw5Var.W1);
-            ConnectionsManager.getInstance(yw5Var.a).sendRequest(tL_messages_deleteExportedChatInvite, new pw5(this, (byte) 1));
-        }
-        yw5Var.dismiss();
-    }
-
-    @Override // g96
-    public final void h() {
+        super.requestLayout();
     }
 }

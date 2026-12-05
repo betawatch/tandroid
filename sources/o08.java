@@ -1,228 +1,303 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
+import android.text.TextPaint;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.LinearLayout;
-import java.util.List;
-import org.telegram.messenger.beta.R;
+import android.view.animation.DecelerateInterpolator;
+import java.io.File;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class o08 extends LinearLayout {
-    public final o79[] a;
-    public n08 b;
-    public final Paint c;
-    public final int d;
-    public boolean e;
-    public int f;
-    public int h;
-    public float n;
-    public ValueAnimator r;
+public final class o08 extends tc9 implements ms3 {
+    public static final Paint I;
+    public static final Paint J;
+    public static final TextPaint K;
+    public static final TextPaint L;
+    public static final TextPaint M;
+    public static final TextPaint N;
+    public static final TextPaint O;
+    public static final TextPaint P;
+    public static final DecelerateInterpolator Q;
+    public String E;
+    public String F;
+    public String G;
+    public String H;
+    public long a;
+    public float b;
+    public float c;
+    public long d;
+    public float e;
+    public float f;
+    public boolean h;
+    public View n;
+    public e97 r;
+    public int s;
+    public boolean w;
+    public boolean x;
+    public Drawable y;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public o08(Context context, boolean z) {
-        super(context);
-        List list = u11.a;
-        this.a = new o79[list.size() + 2];
-        final byte b = 1;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.f = 1;
-        this.h = -1;
-        this.n = 0.0f;
-        final byte b2 = 0;
-        setOrientation(0);
-        setGravity(16);
-        setWillNotDraw(false);
-        setClipToPadding(false);
-        paint.setColor(822083583);
-        this.d = list.size() - (!z ? 1 : 0);
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            List list2 = u11.a;
-            if (i >= list2.size() + 2) {
-                return;
-            }
-            o79[] o79VarArr = this.a;
-            Object[] objArr = i == 0;
-            Object[] objArr2 = i == list2.size() + 1;
-            o79 o79Var = new o79(getContext());
-            o79Var.setPadding(pl.M(objArr != false ? 0.0f : 8.0f), pl.M(8.0f), pl.M(objArr2 != false ? 0.0f : 8.0f), pl.M(8.0f));
-            o79Var.setLayoutParams(sye.l(1.0f, 0, 40));
-            o79Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            o79VarArr[i2] = o79Var;
-            if (i == 0) {
-                this.a[i2].setOnClickListener(new View.OnClickListener(this) { // from class: m08
-                    public final /* synthetic */ o08 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        byte b3 = b2;
-                        o08 o08Var = this.b;
-                        switch (b3) {
-                            case 0:
-                                o08Var.b.a();
-                                break;
-                            default:
-                                o08Var.b.z();
-                                break;
-                        }
-                    }
-                });
-            } else if (i > 0 && i <= list2.size()) {
-                u11 u11Var = (u11) list2.get(i - 1);
-                if (z || !(u11Var instanceof o11)) {
-                    this.a[i2].f(u11Var.d(), 28, 28, null);
-                    this.a[i2].setOnClickListener(new ie((Object) this, i2, (Object) u11Var, (byte) 11));
-                } else {
-                    i++;
-                }
-            } else if (i == list2.size() + 1) {
-                this.a[i2].setImageResource(R.drawable.msg_add);
-                this.a[i2].setOnClickListener(new View.OnClickListener(this) { // from class: m08
-                    public final /* synthetic */ o08 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        byte b3 = b;
-                        o08 o08Var = this.b;
-                        switch (b3) {
-                            case 0:
-                                o08Var.b.a();
-                                break;
-                            default:
-                                o08Var.b.z();
-                                break;
-                        }
-                    }
-                });
-            }
-            addView(this.a[i2]);
-            i2++;
-            i++;
-        }
+    static {
+        Paint paint = new Paint();
+        I = paint;
+        Paint paint2 = new Paint(1);
+        J = paint2;
+        TextPaint textPaint = new TextPaint(1);
+        K = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        L = textPaint2;
+        TextPaint textPaint3 = new TextPaint(1);
+        M = textPaint3;
+        TextPaint textPaint4 = new TextPaint(1);
+        N = textPaint4;
+        TextPaint textPaint5 = new TextPaint(1);
+        O = textPaint5;
+        TextPaint textPaint6 = new TextPaint(1);
+        P = textPaint6;
+        Q = new DecelerateInterpolator();
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        paint.setColor(-14209998);
+        textPaint.setColor(-1);
+        textPaint2.setColor(-1);
+        textPaint3.setColor(-10327179);
+        textPaint4.setColor(-10327179);
+        textPaint5.setColor(-1);
+        textPaint6.setColor(-1);
+        textPaint.setTypeface(pl.o());
+        textPaint2.setTypeface(pl.o());
+        textPaint4.setTypeface(pl.o());
+        textPaint5.setTypeface(pl.o());
+        textPaint6.setTypeface(pl.o());
     }
 
-    public final void a(int i) {
-        if (i >= 0) {
-            o79[] o79VarArr = this.a;
-            if (i < o79VarArr.length) {
-                if (this.r == null || this.h != i) {
-                    o79 o79Var = o79VarArr[i];
-                    if (o79Var != null) {
-                        Drawable drawable = o79Var.getDrawable();
-                        if (drawable instanceof l79) {
-                            l79 l79Var = (l79) drawable;
-                            l79Var.I(0);
-                            l79Var.start();
+    @Override // ms3
+    public final void C(boolean z) {
+        a();
+    }
+
+    @Override // ms3
+    public final void O(String str) {
+        b(true, 1.0f);
+        a();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:12:0x004a  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x005c  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a() {
+        String s;
+        e97 e97Var = this.r;
+        if (e97Var != null) {
+            TLRPC.Message message = e97Var.k;
+            if (message.media != null) {
+                if (TextUtils.isEmpty(message.attachPath) || !new File(this.r.k.attachPath).exists()) {
+                    ze4.H(nic.t0);
+                    if (!ze4.O(this.r.k, false, true).exists()) {
+                        s = ze4.s(null, this.r.F0());
+                        this.x = false;
+                        if (s != null) {
+                            this.h = false;
+                            this.w = false;
+                            this.x = true;
+                            os3.q(this.r.K1).v(this);
+                        } else {
+                            os3.q(this.r.K1).a(s, null, this);
+                            boolean U = ze4.H(this.r.K1).U(s);
+                            this.w = U;
+                            if (U) {
+                                this.h = true;
+                                Float s2 = kr5.z().s(s);
+                                if (s2 == null) {
+                                    s2 = Float.valueOf(0.0f);
+                                }
+                                b(false, s2.floatValue());
+                            } else {
+                                this.h = false;
+                            }
                         }
-                    }
-                    ValueAnimator valueAnimator = this.r;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                    }
-                    if (this.f != i) {
-                        if (this.e) {
-                            this.e = false;
-                            pl.N3(o79VarArr[this.d + 1], R.drawable.msg_add);
-                        }
-                        this.h = i;
-                        this.n = 0.0f;
-                        ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(250L);
-                        this.r = duration;
-                        duration.setInterpolator(k63.f);
-                        this.r.addUpdateListener(new mt7(this, (byte) 2));
-                        this.r.addListener(new be5((Object) this, (byte) 23));
-                        this.r.start();
+                        this.n.invalidate();
                     }
                 }
+                s = null;
+                this.x = false;
+                if (s != null) {
+                }
+                this.n.invalidate();
             }
         }
+        this.w = false;
+        this.x = true;
+        this.h = false;
+        b(false, 0.0f);
+        os3.q(this.r.K1).v(this);
+        this.n.invalidate();
     }
 
-    public final void b(int i) {
-        a(i);
-        this.b.w().i(i - 1, true);
+    public final void b(boolean z, float f) {
+        if (z) {
+            this.c = this.e;
+        } else {
+            this.e = f;
+            this.c = f;
+        }
+        this.H = String.format("%d%%", Integer.valueOf((int) (100.0f * f)));
+        if (f != 1.0f) {
+            this.f = 1.0f;
+        }
+        this.b = f;
+        this.d = 0L;
+        this.a = System.currentTimeMillis();
+        this.n.invalidate();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2 || motionEvent.getAction() == 1) {
-            float x = motionEvent.getX();
-            motionEvent.getY();
-            for (int i = 1; i < getChildCount() - 1; i++) {
-                View childAt = getChildAt(i);
-                if (x >= childAt.getLeft() && x <= childAt.getRight()) {
-                    if (this.r != null) {
-                        if (this.h != i) {
-                            a(i);
-                            post(new dd(childAt, (byte) 3));
-                            return true;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        String upperCase;
+        int M2;
+        TextPaint textPaint;
+        Rect bounds = getBounds();
+        int width = bounds.width();
+        int height = bounds.height();
+        canvas.save();
+        canvas.translate(bounds.left, bounds.top);
+        canvas.drawRect(0.0f, 0.0f, width, height, I);
+        int D = xq8.D(240.0f, height, 2);
+        int D2 = xq8.D(48.0f, width, 2);
+        Drawable drawable = this.y;
+        drawable.setBounds(D2, D, pl.M(48.0f) + D2, pl.M(48.0f) + D);
+        drawable.draw(canvas);
+        canvas.drawText(this.E, (width - ((int) Math.ceil(r5.measureText(r4)))) / 2, pl.M(31.0f) + D, K);
+        canvas.drawText(this.F, (width - ((int) Math.ceil(r5.measureText(r4)))) / 2, pl.M(96.0f) + D, L);
+        canvas.drawText(this.G, (width - ((int) Math.ceil(r5.measureText(r4)))) / 2, pl.M(125.0f) + D, M);
+        if (this.x) {
+            upperCase = ag6.M0(2131747480, null);
+            textPaint = P;
+            M2 = 0;
+        } else {
+            upperCase = this.w ? ag6.M0(2131752562, null).toUpperCase() : ag6.M0(2131743852, null);
+            M2 = pl.M(28.0f);
+            textPaint = N;
+        }
+        canvas.drawText(upperCase, (width - ((int) Math.ceil(textPaint.measureText(upperCase)))) / 2, io9.v(235.0f, D, M2), textPaint);
+        if (this.h) {
+            if (this.H != null) {
+                canvas.drawText(this.H, (width - ((int) Math.ceil(r5.measureText(r4)))) / 2, pl.M(210.0f) + D, O);
+            }
+            int D3 = xq8.D(240.0f, width, 2);
+            int M3 = pl.M(232.0f) + D;
+            Paint paint = J;
+            paint.setColor(-10327179);
+            paint.setAlpha((int) (this.f * 255.0f));
+            float f = M3;
+            canvas.drawRect(((int) (pl.M(240.0f) * this.e)) + D3, f, pl.M(240.0f) + D3, pl.M(2.0f) + M3, paint);
+            paint.setColor(-1);
+            paint.setAlpha((int) (this.f * 255.0f));
+            float f2 = D3;
+            canvas.drawRect(f2, f, (pl.M(240.0f) * this.e) + f2, pl.M(2.0f) + M3, paint);
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.a;
+            this.a = currentTimeMillis;
+            float f3 = this.e;
+            if (f3 != 1.0f) {
+                float f4 = this.b;
+                if (f3 != f4) {
+                    float f5 = this.c;
+                    float f6 = f4 - f5;
+                    if (f6 > 0.0f) {
+                        long j2 = this.d + j;
+                        this.d = j2;
+                        if (j2 >= 300) {
+                            this.e = f4;
+                            this.c = f4;
+                            this.d = 0L;
+                        } else {
+                            this.e = (Q.getInterpolation(j2 / 300.0f) * f6) + f5;
                         }
-                    } else if (this.f != i) {
-                        a(i);
-                        post(new dd(childAt, (byte) 3));
-                        return true;
                     }
+                    this.n.invalidate();
+                }
+            }
+            float f7 = this.e;
+            if (f7 >= 1.0f && f7 == 1.0f) {
+                float f8 = this.f;
+                if (f8 != 0.0f) {
+                    float f9 = f8 - (j / 200.0f);
+                    this.f = f9;
+                    if (f9 <= 0.0f) {
+                        this.f = 0.0f;
+                    }
+                    this.n.invalidate();
                 }
             }
         }
-        return super.dispatchTouchEvent(motionEvent);
+        canvas.restore();
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int i = this.f;
-        o79[] o79VarArr = this.a;
-        o79 o79Var = o79VarArr[i];
-        int i2 = this.h;
-        o79 o79Var2 = i2 != -1 ? o79VarArr[i2] : null;
-        float f = 0.0f;
-        float f2 = o79Var2 != null ? this.n : 0.0f;
-        float f3 = 1.0f;
-        if (f2 > 0.25f && f2 < 0.75f) {
-            f3 = (f2 <= 0.25f || f2 >= 0.5f) ? en4.w(0.75f, f2, 0.25f, 1.0f) : (0.5f - f2) / 0.25f;
-        }
-        float M = (pl.M(3.0f) * f3) + (Math.min((o79Var.getWidth() - o79Var.getPaddingLeft()) - o79Var.getPaddingRight(), (o79Var.getHeight() - o79Var.getPaddingTop()) - o79Var.getPaddingBottom()) / 2.0f) + pl.M(3.0f);
-        float width = (o79Var.getWidth() / 2.0f) + o79Var.getX();
-        int i3 = this.f;
-        int i4 = this.d;
-        float M2 = (i3 == i4 + 1 ? pl.M(4.0f) : 0.0f) + width;
-        float width2 = o79Var2 != null ? (o79Var2.getWidth() / 2.0f) + o79Var2.getX() : 0.0f;
-        int i5 = this.h;
-        if (i5 != -1 && i5 == i4 + 1) {
-            f = pl.M(4.0f);
-        }
-        canvas.drawCircle(pl.T1(M2, width2 + f, f2), (o79Var.getHeight() / 2.0f) + o79Var.getY(), M, this.c);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.n.getMeasuredHeight();
     }
 
-    public void setDelegate(n08 n08Var) {
-        this.b = n08Var;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.n.getMeasuredWidth();
     }
 
-    public void setSelectedIndex(int i) {
-        this.f = i;
-        if (this.e) {
-            this.e = false;
-            pl.N3(this.a[this.d + 1], R.drawable.msg_add);
+    @Override // android.graphics.drawable.Drawable
+    public final int getMinimumHeight() {
+        return this.n.getMeasuredHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getMinimumWidth() {
+        return this.n.getMeasuredWidth();
+    }
+
+    @Override // ms3
+    public final int getObserverTag() {
+        return this.s;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -1;
+    }
+
+    @Override // ms3
+    public final void i(long j, long j2) {
+        if (!this.h) {
+            a();
         }
-        invalidate();
+        b(true, Math.min(1.0f, j / j2));
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        Drawable drawable = this.y;
+        if (drawable != null) {
+            drawable.setAlpha(i);
+        }
+        I.setAlpha(i);
+        K.setAlpha(i);
+        L.setAlpha(i);
+        M.setAlpha(i);
+        N.setAlpha(i);
+        O.setAlpha(i);
+        P.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
+
+    @Override // ms3
+    public final void m(long j, long j2) {
     }
 }

@@ -1,373 +1,158 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.util.HashMap;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class rg7 {
-    public final boolean a;
-    public final int b;
-    public final ArrayList c = new ArrayList();
-    public final bm6 d = new bm6();
+public final /* synthetic */ class rg7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tg7 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public rg7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public /* synthetic */ rg7(tg7 tg7Var, byte b) {
+        this.a = b;
+        this.b = tg7Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x015e  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x017c A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x015e  */
+    @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static rg7 b(int i, String str) {
-        int i2;
-        int i3;
-        int i4;
-        qg7 qg7Var;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        qg7 qg7Var2;
-        int[] iArr;
-        int indexOf;
-        int i9;
-        int indexOf2;
-        String str2 = str;
-        qg7 qg7Var3 = null;
-        if (str2 == null) {
-            return null;
-        }
-        int i10 = 0;
-        int i11 = 1;
-        if (!str2.startsWith("@") || (indexOf2 = str2.indexOf("^")) < 0) {
-            i2 = 0;
-        } else {
-            i2 = Utilities.z(str2.substring(1, indexOf2)).intValue();
-            str2 = str2.substring(indexOf2 + 1);
-        }
-        rg7 rg7Var = new rg7(i, i2);
-        String[] split = str2.split(";");
-        int i12 = 0;
-        while (i12 < split.length) {
-            String str3 = split[i12];
-            if (str3 == null || str3.isEmpty() || str3.charAt(i10) != '#') {
-                i3 = i10;
-                i4 = i11;
-            } else {
-                boolean z = (str3.length() <= i11 || str3.charAt(i11) != 'H') ? i10 : i11;
-                int i13 = z != 0 ? 2 : i11;
-                if (str3.length() <= i13 || str3.charAt(i13) != '[' || (indexOf = str3.indexOf(93)) <= i13) {
-                    i6 = i10;
-                    i7 = i6;
-                } else {
-                    String substring = str3.substring(i13 + 1, indexOf);
-                    if (substring.contains(",")) {
-                        String[] split2 = substring.split(",");
-                        i7 = Utilities.z(split2[i10]).intValue();
-                        i9 = Utilities.z(split2[i11]).intValue();
-                    } else {
-                        i7 = Utilities.z(substring).intValue();
-                        i9 = i10;
-                    }
-                    int i14 = indexOf + 1;
-                    i6 = i9;
-                    i13 = i14;
-                }
-                int indexOf3 = str3.indexOf(es7.G1);
-                if (indexOf3 < 0) {
-                    qg7Var = qg7Var3;
-                    i3 = i10;
-                    i5 = i11;
-                } else {
-                    try {
-                        qg7Var2 = new qg7();
-                        i3 = i10;
-                    } catch (Exception e) {
-                        e = e;
-                        i3 = i10;
-                    }
-                    try {
-                        iArr = qg7Var2.h;
-                        i8 = i11;
-                    } catch (Exception e2) {
-                        e = e2;
-                        i8 = i11;
-                        boolean z2 = i8;
-                        ve4.g(e, z2);
-                        i4 = z2;
-                        qg7Var = null;
-                        i5 = i4;
-                        if (qg7Var != null) {
-                        }
-                        i12++;
-                        i11 = i5;
-                        i10 = i3;
-                        qg7Var3 = null;
-                    }
-                    try {
-                        int[] iArr2 = qg7Var2.g;
-                        qg7Var2.c = Utilities.z(str3.substring(i13, indexOf3)).intValue();
-                        qg7Var2.d = z;
-                        qg7Var2.e = i7;
-                        qg7Var2.f = i6;
-                        String[] split3 = str3.substring(indexOf3 + 1, str3.length() - 1).split("@");
-                        String[] split4 = split3[i3].split(",");
-                        int i15 = i3;
-                        while (i15 < 6) {
-                            int i16 = i15 + 1;
-                            iArr2[i15] = split4.length >= i16 ? Utilities.z(split4[i15]).intValue() : iArr2[i3];
-                            i15 = i16;
-                        }
-                        if (split3.length >= 2) {
-                            String[] split5 = split3[i8].split(",");
-                            int i17 = i3;
-                            while (i17 < 6) {
-                                int i18 = i17 + 1;
-                                iArr[i17] = split5.length >= i18 ? Utilities.z(split5[i17]).intValue() : iArr[i3];
-                                i17 = i18;
-                            }
-                        } else {
-                            for (int i19 = i3; i19 < 6; i19++) {
-                                iArr[i19] = iArr2[i19];
-                            }
-                        }
-                        qg7Var = qg7Var2;
-                        i5 = i8;
-                    } catch (Exception e3) {
-                        e = e3;
-                        boolean z22 = i8;
-                        ve4.g(e, z22);
-                        i4 = z22;
-                        qg7Var = null;
-                        i5 = i4;
-                        if (qg7Var != null) {
-                        }
-                        i12++;
-                        i11 = i5;
-                        i10 = i3;
-                        qg7Var3 = null;
-                    }
-                }
-                if (qg7Var != null) {
-                    qg7Var.b = (qg7Var.c >= 7 || i != 0) ? i3 : i5;
-                    if (!qg7Var.d) {
-                        rg7Var.c.add(qg7Var);
-                    }
-                    rg7Var.d.k(qg7Var.c, qg7Var);
-                }
-                i12++;
-                i11 = i5;
-                i10 = i3;
-                qg7Var3 = null;
-            }
-            qg7Var = null;
-            i5 = i4;
-            if (qg7Var != null) {
-            }
-            i12++;
-            i11 = i5;
-            i10 = i3;
-            qg7Var3 = null;
-        }
-        return rg7Var;
-    }
-
-    public static rg7 c(int i, TLRPC.TL_help_peerColors tL_help_peerColors) {
-        try {
-            rg7 rg7Var = new rg7(i, tL_help_peerColors.hash);
-            for (int i2 = 0; i2 < tL_help_peerColors.colors.size(); i2++) {
-                qg7 b = qg7.b(tL_help_peerColors.colors.get(i2));
-                if (b != null) {
-                    b.b = b.c < 7 && i == 0;
-                    if (!b.d) {
-                        rg7Var.c.add(b);
-                    }
-                    rg7Var.d.k(b.c, b);
-                }
-            }
-            return rg7Var;
-        } catch (Exception e) {
-            ve4.g(e, true);
-            return null;
-        }
-    }
-
-    public final int a(int i, boolean z) {
+    public final void run() {
+        int i;
+        int readInt32;
+        byte b = this.a;
+        SQLiteCursor sQLiteCursor = null;
+        r1 = null;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        r1 = null;
+        SQLiteCursor sQLiteCursor2 = null;
         int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 >= arrayList.size()) {
-                return i3;
-            }
-            qg7 qg7Var = (qg7) arrayList.get(i2);
-            if (!qg7Var.d && i >= qg7Var.l(z)) {
-                i3++;
-            }
-            i2++;
-        }
-    }
-
-    public final qg7 d(int i) {
-        return (qg7) this.d.f(i);
-    }
-
-    public final int e(boolean z) {
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i >= arrayList.size()) {
-                return i2;
-            }
-            qg7 qg7Var = (qg7) arrayList.get(i);
-            if (!qg7Var.d) {
-                i2 = Math.max(i2, qg7Var.l(z));
-            }
-            i++;
-        }
-    }
-
-    public final int f() {
-        int i = 0;
-        int e = e(false);
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i >= arrayList.size()) {
-                return e;
-            }
-            qg7 qg7Var = (qg7) arrayList.get(i);
-            if (!qg7Var.d) {
-                e = Math.min(e, qg7Var.e);
-            }
-            i++;
-        }
-    }
-
-    public final boolean g() {
-        ArrayList arrayList;
-        boolean z = true;
-        int i = 0;
-        boolean z2 = false;
-        while (true) {
-            arrayList = this.c;
-            if (i >= arrayList.size()) {
+        tg7 tg7Var = this.b;
+        switch (b) {
+            case 0:
+                long j = tg7Var.a;
+                SQLiteDatabase sQLiteDatabase = tg7Var.h.getMessagesStorage().b;
+                HashMap hashMap = new HashMap();
+                try {
+                    try {
+                        Locale locale = Locale.US;
+                        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT count FROM dialog_photos_count WHERE uid = " + j, new Object[0]);
+                        try {
+                            try {
+                                i = queryFinalized.next() ? queryFinalized.intValue(0) : 0;
+                                try {
+                                    queryFinalized.dispose();
+                                    try {
+                                        SQLiteCursor queryFinalized2 = sQLiteDatabase.queryFinalized("SELECT num, data FROM dialog_photos WHERE uid = " + j, new Object[0]);
+                                        while (queryFinalized2.next()) {
+                                            try {
+                                                try {
+                                                    int intValue = queryFinalized2.intValue(0);
+                                                    NativeByteBuffer byteBufferValue = queryFinalized2.byteBufferValue(1);
+                                                    TLRPC.Photo TLdeserialize = (byteBufferValue == null || (readInt32 = byteBufferValue.readInt32(false)) == 1450380236) ? null : TLRPC.Photo.TLdeserialize(byteBufferValue, readInt32, false);
+                                                    if (TLdeserialize != null) {
+                                                        int max = Math.max(intValue + 1, i);
+                                                        try {
+                                                            hashMap.put(Integer.valueOf(intValue), TLdeserialize);
+                                                            i = max;
+                                                        } catch (Exception unused) {
+                                                            sQLiteCursor2 = queryFinalized2;
+                                                            i2 = max;
+                                                            if (sQLiteCursor2 != null) {
+                                                            }
+                                                            i = i2;
+                                                            pl.e3(new na5((Object) tg7Var, Math.max(i, hashMap.size()), (Object) hashMap, (byte) 13));
+                                                            return;
+                                                        }
+                                                    }
+                                                } catch (Exception unused2) {
+                                                    sQLiteCursor2 = queryFinalized2;
+                                                    i2 = i;
+                                                    if (sQLiteCursor2 != null) {
+                                                        sQLiteCursor2.dispose();
+                                                    }
+                                                    i = i2;
+                                                    pl.e3(new na5((Object) tg7Var, Math.max(i, hashMap.size()), (Object) hashMap, (byte) 13));
+                                                    return;
+                                                }
+                                            } catch (Throwable th) {
+                                                th = th;
+                                                sQLiteCursor = queryFinalized2;
+                                                if (sQLiteCursor != null) {
+                                                    sQLiteCursor.dispose();
+                                                }
+                                                throw th;
+                                            }
+                                        }
+                                        queryFinalized2.dispose();
+                                    } catch (Exception unused3) {
+                                    }
+                                } catch (Exception unused4) {
+                                    sQLiteCursor2 = queryFinalized;
+                                }
+                            } catch (Throwable th2) {
+                                th = th2;
+                                sQLiteCursor = queryFinalized;
+                            }
+                        } catch (Exception unused5) {
+                            sQLiteCursor2 = queryFinalized;
+                        }
+                    } catch (Exception unused6) {
+                    }
+                    pl.e3(new na5((Object) tg7Var, Math.max(i, hashMap.size()), (Object) hashMap, (byte) 13));
+                    return;
+                } catch (Throwable th3) {
+                    th = th3;
+                }
                 break;
-            }
-            if (((qg7) arrayList.get(i)).e > 0) {
-                z = false;
-            }
-            if (((qg7) arrayList.get(i)).c < 7) {
-                z2 = true;
-            }
-            i++;
-        }
-        boolean z3 = this.a;
-        if (z3 && !z) {
-            int size = arrayList.size();
-            int i2 = 0;
-            while (true) {
-                if (i2 >= size) {
-                    z = true;
-                    break;
-                }
-                Object obj = arrayList.get(i2);
-                i2++;
-                if (((qg7) obj).f > 0) {
-                    z = false;
-                    break;
-                }
-            }
-        }
-        return z || !(z3 || z2);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        int i = this.b;
-        if (i != 0) {
-            sb.append("@");
-            sb.append(i);
-            sb.append("^");
-        }
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 >= arrayList.size()) {
-                return sb.toString();
-            }
-            qg7 qg7Var = (qg7) arrayList.get(i2);
-            if (i2 > 0) {
-                sb.append(";");
-            }
-            int[] iArr = qg7Var.h;
-            int[] iArr2 = qg7Var.g;
-            sb.append("#");
-            if (qg7Var.d) {
-                sb.append("H");
-            }
-            if (qg7Var.e != 0 || qg7Var.f != 0) {
-                sb.append("[");
-                sb.append(qg7Var.e);
-                sb.append(",");
-                sb.append(qg7Var.f);
-                sb.append("]");
-            }
-            sb.append(qg7Var.c);
-            sb.append("{");
-            sb.append(iArr2[0]);
-            if (iArr2[1] != iArr2[0]) {
-                sb.append(",");
-                sb.append(iArr2[1]);
-                int i3 = iArr2[2];
-                int i4 = iArr2[0];
-                if (i3 != i4 || iArr2[3] != i4) {
-                    sb.append(",");
-                    sb.append(iArr2[2]);
-                    sb.append(",");
-                    sb.append(iArr2[3]);
-                    int i5 = iArr2[4];
-                    int i6 = iArr2[0];
-                    if (i5 != i6 || iArr2[5] != i6) {
-                        sb.append(",");
-                        sb.append(iArr2[4]);
-                        sb.append(",");
-                        sb.append(iArr2[5]);
-                    }
-                }
-            }
-            if (iArr[0] != iArr2[0] || iArr[1] != iArr2[1] || iArr[2] != iArr2[2]) {
-                sb.append("@");
-                sb.append(iArr[0]);
-                if (iArr[1] != iArr[0]) {
-                    sb.append(",");
-                    sb.append(iArr[1]);
-                    int i7 = iArr[2];
-                    int i8 = iArr[0];
-                    if (i7 != i8 || iArr[3] != i8) {
-                        sb.append(",");
-                        sb.append(iArr[2]);
-                        sb.append(",");
-                        sb.append(iArr[3]);
-                        int i9 = iArr[4];
-                        int i10 = iArr[0];
-                        if (i9 != i10 || iArr[5] != i10) {
-                            sb.append(",");
-                            sb.append(iArr[4]);
-                            sb.append(",");
-                            sb.append(iArr[5]);
+            default:
+                ArrayList arrayList = tg7Var.b;
+                long j2 = tg7Var.a;
+                SQLiteDatabase sQLiteDatabase2 = tg7Var.h.getMessagesStorage().b;
+                try {
+                    sQLiteDatabase2.executeFast("DELETE FROM dialog_photos WHERE uid = " + j2).stepThis().dispose();
+                    sQLiteDatabase2.executeFast("DELETE FROM dialog_photos_count WHERE uid = " + j2).stepThis().dispose();
+                    sQLiteDatabase2.executeFast("REPLACE INTO dialog_photos_count VALUES(" + j2 + ", " + arrayList.size() + ")").stepThis().dispose();
+                    sQLitePreparedStatement = sQLiteDatabase2.executeFast("REPLACE INTO dialog_photos VALUES(?, ?, ?, ?)");
+                    for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                        TLRPC.Photo photo = (TLRPC.Photo) arrayList.get(i3);
+                        if (photo != null) {
+                            if (photo.file_reference == null) {
+                                photo.file_reference = new byte[0];
+                            }
+                            sQLitePreparedStatement.requery();
+                            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(photo.getObjectSize());
+                            photo.serializeToStream(nativeByteBuffer);
+                            sQLitePreparedStatement.bindLong(1, j2);
+                            sQLitePreparedStatement.bindLong(2, photo.id);
+                            sQLitePreparedStatement.bindInteger(3, i3);
+                            sQLitePreparedStatement.bindByteBuffer(4, nativeByteBuffer);
+                            sQLitePreparedStatement.step();
+                            nativeByteBuffer.reuse();
                         }
                     }
+                    sQLitePreparedStatement.dispose();
+                    return;
+                } catch (Exception unused7) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                        return;
+                    }
+                    return;
+                } catch (Throwable th4) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th4;
                 }
-            }
-            sb.append("}");
-            i2++;
         }
     }
 }

@@ -1,66 +1,56 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class z52 extends fd9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d62 b;
+public final class z52 extends ih6 {
+    public final /* synthetic */ byte E = 0;
+    public final /* synthetic */ nt7 F;
 
-    public /* synthetic */ z52(d62 d62Var, byte b) {
-        this.a = b;
-        this.b = d62Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z52(gh6 gh6Var, Context context, hvb hvbVar, boolean z) {
+        super(hvbVar, context, false, z);
+        this.F = gh6Var;
     }
 
-    @Override // fd9
-    public final void a(RecyclerView recyclerView, int i) {
-        wb9 wb9Var;
-        byte b = this.a;
-        d62 d62Var = this.b;
+    @Override // yd9
+    public final void f() {
+        byte b = this.E;
+        nt7 nt7Var = this.F;
         switch (b) {
             case 0:
-                su suVar = d62Var.g0;
-                x22 x22Var = d62Var.d;
-                boolean z = i != 0;
-                d62Var.c0 = z;
-                if (!z && d62Var.a0 != null) {
-                    d62Var.a0 = null;
+                c62 c62Var = (c62) nt7Var;
+                z52 z52Var = c62Var.i0;
+                usa usaVar = c62Var.N;
+                if (usaVar != null) {
+                    usaVar.setShowSearchProgress(z52Var.w);
                 }
-                if (i == 0) {
-                    int q0 = x22Var.q0();
-                    int i2 = x22Var.s;
-                    if (((x22Var.f3.b[0] - i2) - q0) + i2 < x22Var.N0() && (wb9Var = (wb9) suVar.L(0)) != null) {
-                        View view = wb9Var.a;
-                        if (view.getTop() > 0) {
-                            suVar.A0(0, view.getTop(), null);
-                            break;
-                        }
-                    }
+                TextView textView = c62Var.M;
+                if (textView != null) {
+                    textView.setText(ag6.a0(null, null, 2131747843, z52Var.h));
                 }
+                super.f();
                 break;
             default:
-                if (i == 1 && d62Var.u0 && d62Var.v0) {
-                    x22 x22Var2 = d62Var.d;
-                    x22Var2.j(x22Var2.getCurrentFocus());
-                    break;
+                gh6 gh6Var = (gh6) nt7Var;
+                usa usaVar2 = gh6Var.r;
+                if (usaVar2 != null) {
+                    usaVar2.setShowSearchProgress(gh6Var.T.w);
                 }
+                TextView textView2 = gh6Var.n;
+                if (textView2 != null) {
+                    textView2.setText(ag6.a0(null, null, 2131747843, gh6Var.T.h));
+                }
+                super.f();
                 break;
         }
     }
 
-    @Override // fd9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        switch (this.a) {
-            case 0:
-                d62 d62Var = this.b;
-                d62Var.w0();
-                if (d62Var.a0 != null) {
-                    d62Var.b0 += i2;
-                }
-                d62Var.d.q1(d62Var, i2);
-                break;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z52(c62 c62Var, Context context, hvb hvbVar, boolean z) {
+        super(hvbVar, context, z, false);
+        this.F = c62Var;
     }
 }

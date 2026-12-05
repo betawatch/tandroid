@@ -1,35 +1,39 @@
 // default package
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.VideoTrack;
+import android.util.Pair;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class k47 implements NativeLifecycleLock.NativePointerCallable {
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class k47 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ MediaStream b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ VideoTrack d;
+    public final /* synthetic */ n47 b;
+    public final /* synthetic */ Pair c;
+    public final /* synthetic */ rx6 d;
 
-    public /* synthetic */ k47(MediaStream mediaStream, long j, VideoTrack videoTrack, byte b) {
+    public /* synthetic */ k47(n47 n47Var, Pair pair, rx6 rx6Var, byte b) {
         this.a = b;
-        this.b = mediaStream;
-        this.c = j;
-        this.d = videoTrack;
+        this.b = n47Var;
+        this.c = pair;
+        this.d = rx6Var;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$addTrack$2;
-        Boolean lambda$addPreservedTrack$4;
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        rx6 rx6Var = this.d;
+        Pair pair = this.c;
+        n47 n47Var = this.b;
+        switch (b) {
             case 0:
-                lambda$addTrack$2 = this.b.lambda$addTrack$2(this.c, this.d, j);
-                return lambda$addTrack$2;
+                dc3 dc3Var = n47Var.b.i;
+                int intValue = ((Integer) pair.first).intValue();
+                d47 d47Var = (d47) pair.second;
+                d47Var.getClass();
+                dc3Var.k(intValue, d47Var, rx6Var);
+                break;
             default:
-                lambda$addPreservedTrack$4 = this.b.lambda$addPreservedTrack$4(this.c, this.d, j);
-                return lambda$addPreservedTrack$4;
+                n47Var.b.i.j(((Integer) pair.first).intValue(), (d47) pair.second, rx6Var);
+                break;
         }
     }
 }

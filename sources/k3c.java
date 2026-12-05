@@ -1,36 +1,44 @@
 // default package
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class k3c extends TextView {
-    public View a;
-    public ViewPropertyAnimator b;
-    public boolean c;
-    public byb d;
-
-    public final void a() {
-        if (this.a == null) {
-            return;
-        }
-        View view = (View) getParent();
-        int i = 0;
-        int i2 = 0;
-        for (View view2 = this.a; view2 != view; view2 = (View) view2.getParent()) {
-            i2 += view2.getTop();
-            i += view2.getLeft();
-        }
-        int width = ((this.a.getWidth() / 2) + i) - (getMeasuredWidth() / 2);
-        setTranslationX(width >= 0 ? getMeasuredWidth() + width > view.getMeasuredWidth() ? (view.getMeasuredWidth() - getMeasuredWidth()) - pl.M(16.0f) : width : 0);
-        setTranslationY(i2 - getMeasuredHeight());
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public enum k3c extends f4c {
+    public k3c() {
+        super("BeforeDoctypeName", 51);
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a();
+    @Override // f4c
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        g1c g1cVar = p1cVar.m;
+        boolean o = jl1Var.o();
+        l3c l3cVar = f4c.q0;
+        if (o) {
+            g1cVar.s();
+            p1cVar.c = l3cVar;
+            return;
+        }
+        char d = jl1Var.d();
+        if (d == 0) {
+            p1cVar.m(this);
+            g1cVar.s();
+            g1cVar.e.append((char) 65533);
+            p1cVar.c = l3cVar;
+            return;
+        }
+        if (d != ' ') {
+            if (d == 65535) {
+                p1cVar.l(this);
+                g1cVar.s();
+                p1cVar.j();
+                p1cVar.c = f4c.a;
+                return;
+            }
+            if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
+                return;
+            }
+            g1cVar.s();
+            g1cVar.e.append(d);
+            p1cVar.c = l3cVar;
+        }
     }
 }

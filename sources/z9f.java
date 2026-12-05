@@ -1,35 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class z9f {
-    public static final bea a(bea beaVar, jqf jqfVar) {
-        beaVar.getClass();
-        jqfVar.getClass();
-        if (!qv5.a(beaVar.e(), dea.b)) {
-            return beaVar.isInline() ? a(beaVar.i(0), jqfVar) : beaVar;
-        }
-        yae.a(beaVar);
-        return beaVar;
+public final class z9f implements gx7 {
+    public static final z9f a = new z9f();
+
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public static final cad b(n06 n06Var, bea beaVar) {
-        beaVar.getClass();
-        h5f e = beaVar.e();
-        if (e instanceof co8) {
-            return cad.f;
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (qv5.a(e, qjb.c)) {
-            return cad.d;
-        }
-        if (!qv5.a(e, qjb.d)) {
-            return cad.c;
-        }
-        bea a = a(beaVar.i(0), n06Var.b);
-        h5f e2 = a.e();
-        if ((e2 instanceof ur8) || qv5.a(e2, dea.c)) {
-            return cad.e;
-        }
-        throw new t06("Value of type '" + a.a() + "' can't be used in JSON as a key in the map. It should have either primitive or enum kind, but its kind is '" + a.e() + "'.\nUse 'allowStructuredMapKeys = true' in 'Json {}' builder to convert such maps to [key1, value1, key2, value2,...] arrays.");
+        throw null;
     }
 }

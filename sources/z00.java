@@ -2,9 +2,9 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class z00 implements ilb {
+public final /* synthetic */ class z00 implements vmb {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Context b;
 
@@ -13,7 +13,7 @@ public final /* synthetic */ class z00 implements ilb {
         this.b = context;
     }
 
-    @Override // ilb
+    @Override // vmb
     public final Object get() {
         byte b = this.a;
         Context context = this.b;
@@ -21,15 +21,15 @@ public final /* synthetic */ class z00 implements ilb {
             case 0:
                 return h10.e(context);
             case 1:
-                return new je3(context, new dd3());
+                return new ie3(context, new cd3());
             case 2:
-                return new oe3(context);
+                return new ne3(context);
             case 3:
-                return new je3(context, new dd3());
+                return new ie3(context, new cd3());
             case 4:
-                return new mf3(context, new wgf((byte) 13));
+                return new lf3(context, new lif((byte) 13));
             default:
-                return lc3.d(context);
+                return kc3.d(context);
         }
     }
 }

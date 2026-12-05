@@ -1,49 +1,19 @@
 // default package
 
-import android.app.AppOpsManager;
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.util.Log;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class u8f {
-    public static boolean a(Context context, int i) {
-        if (b(i, context, "com.google.android.gms")) {
-            try {
-                PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.google.android.gms", 64);
-                r45 a = r45.a(context);
-                if (packageInfo != null) {
-                    if (!r45.b(packageInfo, false)) {
-                        if (r45.b(packageInfo, true)) {
-                            if (!n45.b(a.a)) {
-                                Log.w("GoogleSignatureVerifier", "Test-keys aren't accepted on this build.");
-                                return false;
-                            }
-                        }
-                    }
-                    return true;
-                }
-            } catch (PackageManager.NameNotFoundException unused) {
-                if (Log.isLoggable("UidVerifier", 3)) {
-                    Log.d("UidVerifier", "Package manager can't find google play services package, defaulting to false");
-                }
-            }
-        }
-        return false;
+public final class u8f implements gx7 {
+    public static final u8f a = new u8f();
+
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)));
     }
 
-    public static boolean b(int i, Context context, String str) {
-        try {
-            AppOpsManager appOpsManager = (AppOpsManager) z9d.a(context).a.getSystemService("appops");
-            if (appOpsManager == null) {
-                throw new NullPointerException("context.getSystemService(Context.APP_OPS_SERVICE) is null");
-            }
-            appOpsManager.checkPackage(i, str);
-            return true;
-        } catch (SecurityException unused) {
-            return false;
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

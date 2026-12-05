@@ -1,29 +1,32 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class jx9 extends rg0 {
-    public int d;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jx9 implements nd, ux7 {
+    public final /* synthetic */ wx9 a;
 
-    @Override // rg0
-    public final void b(ByteBuffer byteBuffer) {
-        this.d = uwe.a(byteBuffer.get());
+    public /* synthetic */ jx9(wx9 wx9Var) {
+        this.a = wx9Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // ux7
+    public final tad A0(View view, tad tadVar) {
+        nu5 g = tadVar.a.g(647);
+        wx9 wx9Var = this.a;
+        wx9Var.R = g;
+        wx9Var.f.requestLayout();
+        return tad.b;
+    }
+
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().hangUp(1);
         }
-        return obj != null && jx9.class == obj.getClass() && this.d == ((jx9) obj).d;
-    }
-
-    public final int hashCode() {
-        return this.d;
-    }
-
-    public final String toString() {
-        return "SLConfigDescriptor{predefined=" + this.d + '}';
+        this.a.dismiss();
+        rt7.e().k(rt7.w2, new Object[0]);
     }
 }

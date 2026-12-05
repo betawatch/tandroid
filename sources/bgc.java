@@ -1,64 +1,35 @@
 // default package
 
-import java.lang.reflect.Field;
-import sun.misc.Unsafe;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class bgc extends cgc {
-    @Override // cgc
-    public final boolean h() {
-        if (!super.h()) {
-            return false;
-        }
-        try {
-            Class<?> cls = this.a.getClass();
-            Class<?> cls2 = Long.TYPE;
-            cls.getMethod("getByte", Object.class, cls2);
-            cls.getMethod("putByte", Object.class, cls2, Byte.TYPE);
-            cls.getMethod("getBoolean", Object.class, cls2);
-            cls.getMethod("putBoolean", Object.class, cls2, Boolean.TYPE);
-            cls.getMethod("getFloat", Object.class, cls2);
-            cls.getMethod("putFloat", Object.class, cls2, Float.TYPE);
-            cls.getMethod("getDouble", Object.class, cls2);
-            cls.getMethod("putDouble", Object.class, cls2, Double.TYPE);
-            return true;
-        } catch (Throwable th) {
-            dgc.i(th);
-            return false;
-        }
+public final class bgc implements Executor {
+    public static final bgc a;
+    public static final Handler b;
+    public static final /* synthetic */ bgc[] c;
+
+    static {
+        bgc bgcVar = new bgc("INSTANCE", 0);
+        a = bgcVar;
+        c = new bgc[]{bgcVar};
+        b = new Handler(Looper.getMainLooper());
     }
 
-    @Override // cgc
-    public final boolean i() {
-        Unsafe unsafe = this.a;
-        if (unsafe != null) {
-            try {
-                Class<?> cls = unsafe.getClass();
-                cls.getMethod("objectFieldOffset", Field.class);
-                Class<?> cls2 = Long.TYPE;
-                cls.getMethod("getLong", Object.class, cls2);
-                if (dgc.c() != null) {
-                    try {
-                        Class<?> cls3 = unsafe.getClass();
-                        cls3.getMethod("getByte", cls2);
-                        cls3.getMethod("putByte", cls2, Byte.TYPE);
-                        cls3.getMethod("getInt", cls2);
-                        cls3.getMethod("putInt", cls2, Integer.TYPE);
-                        cls3.getMethod("getLong", cls2);
-                        cls3.getMethod("putLong", cls2, cls2);
-                        cls3.getMethod("copyMemory", cls2, cls2, cls2);
-                        cls3.getMethod("copyMemory", Object.class, cls2, Object.class, cls2, cls2);
-                        return true;
-                    } catch (Throwable th) {
-                        dgc.i(th);
-                        return false;
-                    }
-                }
-            } catch (Throwable th2) {
-                dgc.i(th2);
-            }
-        }
-        return false;
+    public static bgc valueOf(String str) {
+        return (bgc) Enum.valueOf(bgc.class, str);
+    }
+
+    public static bgc[] values() {
+        return (bgc[]) c.clone();
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        b.post(runnable);
     }
 }

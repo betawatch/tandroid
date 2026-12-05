@@ -6,15 +6,15 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class xh0 implements ox2, Iterator, Closeable {
+public abstract class xh0 implements nx2, Iterator, Closeable {
     public static final wh0 c = new wh0("eof ");
     public pz0 a;
     public ArrayList b;
 
     static {
-        ji6.a(xh0.class);
+        ti6.a(xh0.class);
     }
 
     public final void a(pz0 pz0Var) {
@@ -81,7 +81,7 @@ public abstract class xh0 implements ox2, Iterator, Closeable {
             return pz0Var;
         }
         this.a = wh0Var;
-        w95.o();
+        ea5.o();
         return null;
     }
 

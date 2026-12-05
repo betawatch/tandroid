@@ -3,9 +3,9 @@
 import android.net.Uri;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cu implements iic {
+public final /* synthetic */ class cu implements xjc {
     public final /* synthetic */ o a;
     public final /* synthetic */ String b;
     public final /* synthetic */ boolean[] c;
@@ -18,7 +18,7 @@ public final /* synthetic */ class cu implements iic {
         this.d = iuVar;
     }
 
-    @Override // iic
+    @Override // xjc
     public final Object run() {
         String str = this.b;
         if (!l11.g(Uri.parse(str), false, this.c)) {
@@ -27,7 +27,7 @@ public final /* synthetic */ class cu implements iic {
         o oVar = this.a;
         iu iuVar = this.d;
         if (iuVar != null) {
-            iuVar.c = new mg2(oVar, iuVar, (byte) 25);
+            iuVar.c = new lg2(oVar, iuVar, (byte) 25);
         } else {
             fx fxVar = oVar.L;
             if (fxVar != null) {

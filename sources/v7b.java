@@ -1,71 +1,31 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class v7b {
-    public final cm a;
-    public qo2 b;
+public final /* synthetic */ class v7b implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c9b b;
 
-    public v7b(int i, View view) {
-        this.a = new cm(pl.M(i), view);
+    public /* synthetic */ v7b(c9b c9bVar, byte b) {
+        this.a = b;
+        this.b = c9bVar;
     }
 
-    public final cm a(TLObject tLObject, int i, boolean z) {
-        return tLObject instanceof TLRPC.User ? b((TLRPC.User) tLObject, null, i, z) : tLObject instanceof TLRPC.Chat ? b(null, (TLRPC.Chat) tLObject, i, z) : b(null, null, i, z);
-    }
-
-    public final cm b(TLRPC.User user, TLRPC.Chat chat, int i, boolean z) {
-        cm cmVar = this.a;
-        if (chat != null) {
-            if (chat.verified) {
-                qo2 qo2Var = this.b;
-                if (qo2Var == null) {
-                    qo2Var = new qo2(wtb.e1, wtb.i1);
-                }
-                this.b = qo2Var;
-                cmVar.g(qo2Var, z);
-                cmVar.k(null);
-                return cmVar;
-            }
-            if (vh3.f(chat.emoji_status) != 0) {
-                cmVar.j(vh3.f(chat.emoji_status), z);
-                cmVar.k(Integer.valueOf(i));
-                return cmVar;
-            }
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        c9b c9bVar = this.b;
+        switch (b) {
+            case 0:
+                c9bVar.i0(tLObject);
+                break;
+            default:
+                c9bVar.j0(tLObject);
+                break;
         }
-        if (user != null) {
-            if (user.verified) {
-                qo2 qo2Var2 = this.b;
-                if (qo2Var2 == null) {
-                    qo2Var2 = new qo2(wtb.e1, wtb.i1);
-                }
-                this.b = qo2Var2;
-                cmVar.g(qo2Var2, z);
-                cmVar.k(null);
-                return cmVar;
-            }
-            if (vh3.f(user.emoji_status) != 0) {
-                cmVar.j(vh3.f(user.emoji_status), z);
-                cmVar.k(Integer.valueOf(i));
-                return cmVar;
-            }
-            if (user.premium) {
-                cmVar.g(hq8.d().e, z);
-                cmVar.k(Integer.valueOf(i));
-                return cmVar;
-            }
-        }
-        cmVar.g(null, z);
-        cmVar.k(null);
-        return cmVar;
-    }
-
-    public v7b(FrameLayout frameLayout) {
-        this(18, frameLayout);
     }
 }

@@ -2,29 +2,29 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class ck {
     public final long a;
-    public final wxb b;
+    public final nzb b;
     public final int c;
-    public final t37 d;
+    public final d47 d;
     public final long e;
-    public final wxb f;
+    public final nzb f;
     public final int g;
-    public final t37 h;
+    public final d47 h;
     public final long i;
     public final long j;
 
-    public ck(long j, wxb wxbVar, int i, t37 t37Var, long j2, wxb wxbVar2, int i2, t37 t37Var2, long j3, long j4) {
+    public ck(long j, nzb nzbVar, int i, d47 d47Var, long j2, nzb nzbVar2, int i2, d47 d47Var2, long j3, long j4) {
         this.a = j;
-        this.b = wxbVar;
+        this.b = nzbVar;
         this.c = i;
-        this.d = t37Var;
+        this.d = d47Var;
         this.e = j2;
-        this.f = wxbVar2;
+        this.f = nzbVar2;
         this.g = i2;
-        this.h = t37Var2;
+        this.h = d47Var2;
         this.i = j3;
         this.j = j4;
     }

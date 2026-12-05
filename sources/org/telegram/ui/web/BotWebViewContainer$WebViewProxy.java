@@ -2,7 +2,7 @@ package org.telegram.ui.web;
 
 import android.webkit.JavascriptInterface;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
 public class BotWebViewContainer$WebViewProxy {
     public pw0 a;
@@ -23,6 +23,6 @@ public class BotWebViewContainer$WebViewProxy {
 
     @JavascriptInterface
     public void resolveShare(String str, byte[] bArr, String str2, String str3) {
-        pl.e3(new pe7((Object) this, (Object) str, (Object) bArr, (Object) str2, (Object) str3, (byte) 10));
+        pl.e3(new ze7((Object) this, (Object) str, (Object) bArr, (Object) str2, (Object) str3, (byte) 10));
     }
 }

@@ -1,33 +1,93 @@
 // default package
 
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.net.Uri;
+import android.os.Bundle;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class mz6 extends pd9 {
-    public g07 A;
-    public final /* synthetic */ rz6 B;
-    public final View v;
-    public final ImageView w;
-    public final ProgressBar x;
-    public final TextView y;
-    public final float z;
+public final class mz6 {
+    public final Bundle a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mz6(rz6 rz6Var, View view) {
-        super(view);
-        this.B = rz6Var;
-        this.v = view;
-        this.w = (ImageView) view.findViewById(R.id.mr_cast_group_icon);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_cast_group_progress_bar);
-        this.x = progressBar;
-        this.y = (TextView) view.findViewById(R.id.mr_cast_group_name);
-        tz6 tz6Var = rz6Var.x;
-        this.z = i0f.c(tz6Var.E);
-        i0f.i(tz6Var.E, progressBar);
+    public mz6(Bundle bundle) {
+        this.a = bundle;
+    }
+
+    public final HashSet a() {
+        Bundle bundle = this.a;
+        return !bundle.containsKey("allowedPackages") ? new HashSet() : new HashSet(bundle.getStringArrayList("allowedPackages"));
+    }
+
+    public final ArrayList b() {
+        Bundle bundle = this.a;
+        return !bundle.containsKey("controlFilters") ? new ArrayList() : new ArrayList(bundle.getParcelableArrayList("controlFilters"));
+    }
+
+    public final ArrayList c() {
+        Bundle bundle = this.a;
+        return !bundle.containsKey("groupMemberIds") ? new ArrayList() : new ArrayList(bundle.getStringArrayList("groupMemberIds"));
+    }
+
+    public final String d() {
+        return this.a.getString("id");
+    }
+
+    public final boolean e() {
+        return (TextUtils.isEmpty(d()) || TextUtils.isEmpty(this.a.getString("name")) || b().contains(null)) ? false : true;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("MediaRouteDescriptor{ id=");
+        sb.append(d());
+        sb.append(", groupMemberIds=");
+        sb.append(c());
+        sb.append(", name=");
+        Bundle bundle = this.a;
+        sb.append(bundle.getString("name"));
+        sb.append(", description=");
+        sb.append(bundle.getString("status"));
+        sb.append(", iconUri=");
+        String string = bundle.getString("iconUri");
+        sb.append(string == null ? null : Uri.parse(string));
+        sb.append(", isEnabled=");
+        sb.append(bundle.getBoolean("enabled", true));
+        sb.append(", isSystemRoute=");
+        sb.append(bundle.getBoolean("isSystemRoute", false));
+        sb.append(", connectionState=");
+        sb.append(bundle.getInt("connectionState", 0));
+        sb.append(", controlFilters=");
+        sb.append(Arrays.toString(b().toArray()));
+        sb.append(", playbackType=");
+        sb.append(bundle.getInt("playbackType", 1));
+        sb.append(", playbackStream=");
+        sb.append(bundle.getInt("playbackStream", -1));
+        sb.append(", deviceType=");
+        sb.append(bundle.getInt("deviceType"));
+        sb.append(", volume=");
+        sb.append(bundle.getInt("volume"));
+        sb.append(", volumeMax=");
+        sb.append(bundle.getInt("volumeMax"));
+        sb.append(", volumeHandling=");
+        sb.append(bundle.getInt("volumeHandling", 0));
+        sb.append(", presentationDisplayId=");
+        sb.append(bundle.getInt("presentationDisplayId", -1));
+        sb.append(", extras=");
+        sb.append(bundle.getBundle("extras"));
+        sb.append(", isValid=");
+        sb.append(e());
+        sb.append(", minClientVersion=");
+        sb.append(bundle.getInt("minClientVersion", 1));
+        sb.append(", maxClientVersion=");
+        sb.append(bundle.getInt("maxClientVersion", ConnectionsManager.DEFAULT_DATACENTER_ID));
+        sb.append(", isVisibilityPublic=");
+        sb.append(bundle.getBoolean("isVisibilityPublic", true));
+        sb.append(", allowedPackages=");
+        sb.append(Arrays.toString(a().toArray()));
+        sb.append(" }");
+        return sb.toString();
     }
 }

@@ -1,67 +1,11 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class de8 implements nd, pj, cc9, k8 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ke8 b;
+public interface de8 {
+    void G();
 
-    public /* synthetic */ de8(ke8 ke8Var, byte b) {
-        this.a = b;
-        this.b = ke8Var;
-    }
-
-    @Override // cc9
-    public final boolean c(int i, View view) {
-        ke8 ke8Var = this.b;
-        if (ke8Var.Z) {
-            ke8Var.f0(view, ke8Var.K.e.get(i));
-            return true;
-        }
-        if (!(view instanceof dd8)) {
-            return false;
-        }
-        td9 td9Var = ke8Var.W;
-        boolean z = !((dd8) view).b();
-        ke8Var.Y = z;
-        td9Var.d(i, view, z);
-        return false;
-    }
-
-    @Override // k8
-    public final void j(KeyEvent keyEvent) {
-        ke8 ke8Var;
-        m8 m8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (ke8Var = this.b).n0) != null && m8Var.isShowing()) {
-            ke8Var.n0.d(true);
-        }
-    }
-
-    @Override // nd
-    public final void n(qd qdVar, int i) {
-        ke8 ke8Var = this.b;
-        je8 je8Var = ke8Var.u0;
-        if (je8Var != null) {
-            je8Var.b();
-        } else {
-            ke8Var.c0();
-        }
-    }
-
-    @Override // pj
-    public final void y(int i, int i2, boolean z) {
-        byte b = this.a;
-        ke8 ke8Var = this.b;
-        switch (b) {
-            case 1:
-                ke8Var.j0(i, z);
-                break;
-            default:
-                ke8Var.j0(i, z);
-                break;
-        }
-    }
+    void i(ArrayList arrayList);
 }

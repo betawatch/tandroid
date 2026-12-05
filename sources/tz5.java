@@ -1,55 +1,116 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.LinearLayout;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class tz5 extends LinearLayout {
-    public boolean a;
-    public final /* synthetic */ zz5 b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class tz5 implements jt5 {
+    public static final /* synthetic */ long b;
+    public static final /* synthetic */ long c;
+    public static final /* synthetic */ long d;
+    private volatile /* synthetic */ Object _exceptionsHolder$volatile;
+    private volatile /* synthetic */ int _isCompleting$volatile = 0;
+    private volatile /* synthetic */ Object _rootCause$volatile;
+    public final ys7 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tz5(zz5 zz5Var, Context context) {
-        super(context);
-        this.b = zz5Var;
+    static {
+        Unsafe unsafe = rx.a;
+        c = unsafe.objectFieldOffset(tz5.class.getDeclaredField("_isCompleting$volatile"));
+        d = unsafe.objectFieldOffset(tz5.class.getDeclaredField("_rootCause$volatile"));
+        b = unsafe.objectFieldOffset(tz5.class.getDeclaredField("_exceptionsHolder$volatile"));
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        zz5 zz5Var = this.b;
-        ArrayList arrayList = zz5Var.o1;
-        if (zz5Var.r1 == 0) {
-            int size = View.MeasureSpec.getSize(i);
-            int M = pl.M(95.0f) * arrayList.size();
-            LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) zz5Var.l1.getLayoutParams();
-            if (M > size) {
-                layoutParams.width = -1;
-                layoutParams.gravity = 51;
-                if (!this.a) {
-                    TLRPC.Peer peer = zz5Var.s1;
-                    if (peer != null) {
-                        arrayList.remove(peer);
-                        arrayList.add(0, zz5Var.s1);
-                    }
-                    this.a = true;
-                }
-            } else {
-                layoutParams.width = -2;
-                layoutParams.gravity = 49;
-                if (!this.a) {
-                    if (zz5Var.s1 != null) {
-                        int max = arrayList.size() % 2 == 0 ? Math.max(0, (arrayList.size() / 2) - 1) : arrayList.size() / 2;
-                        arrayList.remove(zz5Var.s1);
-                        arrayList.add(max, zz5Var.s1);
-                    }
-                    this.a = true;
+    public tz5(ys7 ys7Var, Throwable th) {
+        this.a = ys7Var;
+        this._rootCause$volatile = th;
+    }
+
+    public final void a(Throwable th) {
+        Throwable c2 = c();
+        if (c2 == null) {
+            rx.a.putObjectVolatile(this, d, th);
+            return;
+        }
+        if (th != c2) {
+            Unsafe unsafe = rx.a;
+            long j = b;
+            Object objectVolatile = unsafe.getObjectVolatile(this, j);
+            if (objectVolatile == null) {
+                unsafe.putObjectVolatile(this, j, th);
+                return;
+            }
+            if (!(objectVolatile instanceof Throwable)) {
+                if (objectVolatile instanceof ArrayList) {
+                    ((ArrayList) objectVolatile).add(th);
+                    return;
+                } else {
+                    ea5.i(objectVolatile, "State is ");
+                    return;
                 }
             }
+            if (th == objectVolatile) {
+                return;
+            }
+            ArrayList arrayList = new ArrayList(4);
+            arrayList.add(objectVolatile);
+            arrayList.add(th);
+            unsafe.putObjectVolatile(this, j, arrayList);
         }
-        super.onMeasure(i, i2);
+    }
+
+    @Override // jt5
+    public final ys7 b() {
+        return this.a;
+    }
+
+    public final Throwable c() {
+        return (Throwable) rx.a.getObjectVolatile(this, d);
+    }
+
+    public final boolean d() {
+        return c() != null;
+    }
+
+    public final boolean e() {
+        return rx.a.getIntVolatile(this, c) != 0;
+    }
+
+    public final ArrayList f(Throwable th) {
+        ArrayList arrayList;
+        Unsafe unsafe = rx.a;
+        long j = b;
+        Object objectVolatile = unsafe.getObjectVolatile(this, j);
+        if (objectVolatile == null) {
+            arrayList = new ArrayList(4);
+        } else if (objectVolatile instanceof Throwable) {
+            ArrayList arrayList2 = new ArrayList(4);
+            arrayList2.add(objectVolatile);
+            arrayList = arrayList2;
+        } else {
+            if (!(objectVolatile instanceof ArrayList)) {
+                ea5.i(objectVolatile, "State is ");
+                return null;
+            }
+            arrayList = (ArrayList) objectVolatile;
+        }
+        Throwable c2 = c();
+        if (c2 != null) {
+            arrayList.add(0, c2);
+        }
+        if (th != null && !th.equals(c2)) {
+            arrayList.add(th);
+        }
+        unsafe.putObjectVolatile(this, j, lnd.e);
+        return arrayList;
+    }
+
+    @Override // jt5
+    public final boolean isActive() {
+        return c() == null;
+    }
+
+    public final String toString() {
+        return "Finishing[cancelling=" + d() + ", completing=" + e() + ", rootCause=" + c() + ", exceptions=" + rx.a.getObjectVolatile(this, b) + ", list=" + this.a + ']';
     }
 }

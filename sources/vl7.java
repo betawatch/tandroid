@@ -1,51 +1,18 @@
 // default package
 
-import j$.util.Objects;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class vl7 implements yj7 {
-    public final float a;
-    public final ul7 b;
-    public final ul7 c;
-
-    public vl7(float f, ul7 ul7Var, ul7 ul7Var2) {
-        this.a = f;
-        this.b = ul7Var;
-        this.c = ul7Var2;
-    }
-
-    @Override // yj7
-    public final er4 a() {
-        return null;
-    }
-
-    @Override // yj7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof vl7)) {
-            return false;
-        }
-        vl7 vl7Var = (vl7) obj;
-        return Float.compare(this.a, vl7Var.a) == 0 && Objects.equals(this.b, vl7Var.b) && Objects.equals(this.c, vl7Var.c);
-    }
-
-    public final int hashCode() {
-        int floatToIntBits = Float.floatToIntBits(this.a) * 31;
-        ul7 ul7Var = this.b;
-        int hashCode = (floatToIntBits + (ul7Var != null ? ul7Var.hashCode() : 0)) * 31;
-        ul7 ul7Var2 = this.c;
-        return hashCode + (ul7Var2 != null ? ul7Var2.hashCode() : 0);
-    }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class vl7 {
+    public float a;
+    public float[] b;
+    public int[] c;
+    public boolean d;
+    public int[] e;
+    public float f;
 
     public final String toString() {
-        return "ReplayGain Xing/Info: peak=" + this.a + ", field 1=" + this.b + ", field 2=" + this.c;
-    }
-
-    @Override // yj7
-    public final void b(jx6 jx6Var) {
+        return (this.d ? "columns " : "rows ") + Arrays.toString(this.e) + " aspect=" + this.a + " cost=" + this.f + " order=" + Arrays.toString(this.c);
     }
 }

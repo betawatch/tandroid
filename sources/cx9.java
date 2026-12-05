@@ -1,54 +1,183 @@
 // default package
 
-import android.view.Surface;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.telegram.messenger.voip.VoIPService;
-import org.webrtc.EglBase;
-import org.webrtc.SurfaceTextureHelper;
-import org.webrtc.VideoSink;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class cx9 implements ax9 {
-    public final CopyOnWriteArrayList a = new CopyOnWriteArrayList();
-    public SurfaceTextureHelper b;
-    public Surface c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class cx9 extends ie6 {
+    public static final ArrayList Z = new ArrayList();
+    public static final ArrayList a0 = new ArrayList();
+    public jy9 O;
+    public boolean P;
+    public ww9 Q;
+    public long R;
+    public long S;
+    public long T;
+    public iy9 U;
+    public bx9 V;
+    public volatile int W;
+    public volatile int X;
+    public ke6 Y;
 
-    public cx9() {
-        EglBase eglBase = VideoCapturerDevice.getEglBase();
-        SurfaceTextureHelper create = SurfaceTextureHelper.create("RtmpStreamTexture", eglBase != null ? eglBase.getEglBaseContext() : null);
-        this.b = create;
-        if (create != null) {
-            this.c = new Surface(this.b.getSurfaceTexture());
-            this.b.startListening(new b11(this, (byte) 1));
+    /* JADX WARN: Multi-variable type inference failed */
+    public static void I(iy9 iy9Var, Runnable runnable) {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        Object[] objArr = 0;
+        int i = 0;
+        while (true) {
+            ArrayList arrayList3 = Z;
+            if (i >= arrayList3.size()) {
+                break;
+            }
+            cx9 cx9Var = (cx9) arrayList3.get(i);
+            if (cx9Var.U == iy9Var) {
+                cx9Var.V = new bx9(cx9Var, iy9Var);
+            }
+            jy9 jy9Var = cx9Var.O;
+            if (jy9Var != null) {
+                arrayList.add(jy9Var);
+                arrayList2.add(cx9Var.V);
+            }
+            i++;
         }
-    }
-
-    @Override // ax9
-    public final void a(int i, int i2) {
-        SurfaceTextureHelper surfaceTextureHelper = this.b;
-        if (surfaceTextureHelper != null) {
-            surfaceTextureHelper.setTextureSize(i, i2);
-            this.b.setFrameRotation(0);
+        ArrayList arrayList4 = new ArrayList(a0);
+        int size = arrayList4.size() + arrayList.size();
+        if (size == 0) {
+            if (runnable != null) {
+                runnable.run();
+                return;
+            }
+            return;
         }
-    }
-
-    @Override // ax9
-    public final boolean b() {
-        Iterator it = this.a.iterator();
-        while (it.hasNext()) {
-            VideoSink videoSink = (VideoSink) it.next();
-            if (!(videoSink instanceof VoIPService.ProxyVideoSink) || !((VoIPService.ProxyVideoSink) videoSink).isUnused()) {
-                return true;
+        xw9 xw9Var = new xw9(new int[]{size}, runnable, objArr == true ? 1 : 0);
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            ((jy9) arrayList.get(i2)).l((iy9) arrayList2.get(i2), xw9Var);
+        }
+        for (int i3 = 0; i3 < arrayList4.size(); i3++) {
+            jy9 jy9Var2 = (jy9) arrayList4.get(i3);
+            jy9Var2.getClass();
+            if (!jy9Var2.b.post(new cy9(jy9Var2, xw9Var, (byte) 1))) {
+                xw9Var.run();
             }
         }
-        return false;
     }
 
-    @Override // ax9
-    public final Surface getSurface() {
-        return this.c;
+    public final void J() {
+        if (this.w) {
+            return;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = this.R;
+        long min = j == 0 ? 4000L : Math.min(j << 1, 60000L);
+        this.R = min;
+        this.S = min + elapsedRealtime;
+        this.T = elapsedRealtime;
+        n();
+    }
+
+    public final void K() {
+        if (this.w) {
+            return;
+        }
+        this.P = true;
+        if (this.Q != null || this.F) {
+            return;
+        }
+        long elapsedRealtime = this.S - SystemClock.elapsedRealtime();
+        if (elapsedRealtime <= 0) {
+            J();
+            return;
+        }
+        ef4.b("[LivePlayer] rejoin in " + elapsedRealtime + " ms");
+        ww9 ww9Var = new ww9(this, (byte) 0);
+        this.Q = ww9Var;
+        pl.f3(ww9Var, elapsedRealtime);
+    }
+
+    public final void L(iy9 iy9Var) {
+        if (this.U != iy9Var) {
+            this.U = iy9Var;
+            bx9 bx9Var = iy9Var != null ? new bx9(this, iy9Var) : null;
+            this.V = bx9Var;
+            jy9 jy9Var = this.O;
+            if (jy9Var != null) {
+                jy9Var.l(bx9Var, null);
+            }
+        }
+    }
+
+    @Override // ie6
+    public final void a() {
+        jy9 jy9Var = this.O;
+        if (jy9Var != null) {
+            jy9Var.b.post(new vt(jy9Var, this.H, (byte) 5));
+        }
+    }
+
+    @Override // ie6
+    public final void d() {
+        L(null);
+    }
+
+    @Override // ie6
+    public final boolean q() {
+        return true;
+    }
+
+    @Override // ie6
+    public final void t() {
+        ww9 ww9Var = this.Q;
+        if (ww9Var != null) {
+            pl.r(ww9Var);
+            this.Q = null;
+        }
+        byte b = 0;
+        this.P = false;
+        jy9 jy9Var = this.O;
+        if (jy9Var != null) {
+            this.O = null;
+            this.V = null;
+            a0.add(jy9Var);
+            yw9 yw9Var = new yw9(jy9Var, b);
+            if (!jy9Var.b.post(new cy9(jy9Var, yw9Var, (byte) 1))) {
+                yw9Var.run();
+            }
+        }
+        Z.remove(this);
+    }
+
+    @Override // ie6
+    public final void v() {
+        if (this.R == 0 || SystemClock.elapsedRealtime() - this.T < 60000) {
+            return;
+        }
+        this.R = 0L;
+        this.S = 0L;
+    }
+
+    @Override // ie6
+    public final void w(TLRPC.TL_error tL_error) {
+        pl.e3(new hi9(this, tL_error, (byte) 24));
+    }
+
+    @Override // ie6
+    public final void x() {
+        K();
+    }
+
+    @Override // ie6
+    public final void y(TLRPC.TL_dataJSON tL_dataJSON, boolean z) {
+        pl.e3(new ww9(this, (byte) 1));
+    }
+
+    @Override // ie6
+    public final void z(boolean z) {
+        jy9 jy9Var = this.O;
+        if (jy9Var != null) {
+            jy9Var.k(z);
+        }
     }
 }

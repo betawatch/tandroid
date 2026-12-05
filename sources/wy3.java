@@ -1,337 +1,53 @@
 // default package
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class wy3 extends FrameLayout implements ptb {
-    public final stb a;
-    public final FrameLayout b;
-    public final ImageView c;
-    public final o1a d;
-    public final l7 e;
-    public final int f;
-    public vy3 h;
-    public boolean n;
-    public final ImageView r;
-    public boolean s;
-    public boolean w;
-    public jic x;
+public final class wy3 extends aab {
+    public final /* synthetic */ boolean H3;
+    public final /* synthetic */ xy3 I3;
 
-    public wy3(Context context, stb stbVar) {
-        super(context);
-        this.f = -1;
-        this.a = stbVar;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        int M = pl.M(18.0f);
-        int i = wtb.Af;
-        Drawable b0 = wtb.b0(M, wtb.v0(i, stbVar));
-        qub M2 = uub.M(i);
-        frameLayout.setBackground(b0);
-        uub.j(frameLayout, b0, M2, null, stbVar);
-        final byte b = 1;
-        frameLayout.setClipToOutline(true);
-        frameLayout.setOutlineProvider(new gj((byte) 3));
-        addView(frameLayout, sye.d(-1, 36.0f, es7.D1, 10.0f, 6.0f, 10.0f, 8.0f));
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        frameLayout.addView(frameLayout2, sye.d(-1, 40.0f, 51, 38.0f, 0.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        o1a o1aVar = new o1a();
-        this.d = o1aVar;
-        final byte b2 = 0;
-        o1aVar.c(0, false, false);
-        int i2 = wtb.Bf;
-        o1aVar.a(wtb.v0(i2, stbVar));
-        imageView.setImageDrawable(o1aVar);
-        frameLayout.addView(imageView, sye.e(36, 36, 51));
-        l7 l7Var = new l7((byte) 2, context, this);
-        this.e = l7Var;
-        l7Var.setTextSize(1, 16.0f);
-        uub.D(l7Var, i2, stbVar);
-        uub.X(l7Var, wtb.G6, stbVar);
-        l7Var.setBackgroundDrawable(null);
-        l7Var.setPadding(0, 0, 0, 0);
-        l7Var.setMaxLines(1);
-        l7Var.setLines(1);
-        l7Var.setSingleLine(true);
-        l7Var.setImeOptions(268435459);
-        l7Var.setHint(qf6.M0(2131745548, null));
-        int i3 = wtb.Di;
-        uub.l(l7Var, 30, i3, stbVar);
-        uub.l(l7Var, 36, i3, stbVar);
-        l7Var.setCursorSize(pl.M(20.0f));
-        l7Var.setCursorWidth(1.5f);
-        l7Var.setTranslationY(pl.M(-2.0f));
-        frameLayout2.addView(l7Var, sye.d(-1, 40.0f, 51, 0.0f, 0.0f, 28.0f, 0.0f));
-        l7Var.addTextChangedListener(new b7(this, (byte) 20));
-        ImageView imageView2 = new ImageView(context);
-        this.r = imageView2;
-        imageView2.setScaleType(scaleType);
-        imageView2.setImageDrawable(new d7(stbVar));
-        int i4 = wtb.i6;
-        fg0 f0 = wtb.f0(wtb.v0(i4, stbVar), 1, pl.M(15.0f));
-        qub M3 = uub.M(i4);
-        imageView2.setBackground(f0);
-        uub.j(imageView2, f0, null, M3, stbVar);
-        imageView2.setAlpha(0.0f);
-        imageView2.setScaleX(0.7f);
-        imageView2.setScaleY(0.7f);
-        imageView2.setVisibility(8);
-        imageView2.setOnClickListener(new View.OnClickListener(this) { // from class: ty3
-            public final /* synthetic */ wy3 b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wy3(xy3 xy3Var, Context context, int i, hvb hvbVar, boolean z) {
+        super(i, hvbVar, context);
+        this.I3 = xy3Var;
+        this.H3 = z;
+    }
 
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                wy3 wy3Var = this.b;
-                switch (b3) {
-                    case 0:
-                        wy3Var.b();
-                        break;
-                    default:
-                        byte b4 = wy3Var.d.k;
-                        if (b4 != 1) {
-                            if (b4 == 0) {
-                                wy3Var.e.requestFocus();
-                                break;
-                            }
-                        } else {
-                            wy3Var.b();
-                            vy3 vy3Var = wy3Var.h;
-                            if (vy3Var != null) {
-                                vy3Var.N1();
-                                break;
-                            }
-                        }
-                        break;
+    @Override // aab
+    public final x9b[] K1(x9b[] x9bVarArr) {
+        if (x9bVarArr != null && this.H3) {
+            int i = 0;
+            while (true) {
+                if (i >= x9bVarArr.length) {
+                    i = -1;
+                    break;
                 }
-            }
-        });
-        frameLayout.addView(imageView2, sye.e(36, 36, 53));
-        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: ty3
-            public final /* synthetic */ wy3 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                wy3 wy3Var = this.b;
-                switch (b3) {
-                    case 0:
-                        wy3Var.b();
-                        break;
-                    default:
-                        byte b4 = wy3Var.d.k;
-                        if (b4 != 1) {
-                            if (b4 == 0) {
-                                wy3Var.e.requestFocus();
-                                break;
-                            }
-                        } else {
-                            wy3Var.b();
-                            vy3 vy3Var = wy3Var.h;
-                            if (vy3Var != null) {
-                                vy3Var.N1();
-                                break;
-                            }
-                        }
-                        break;
+                x9b x9bVar = x9bVarArr[i];
+                if (x9bVar != null && x9bVar.b) {
+                    break;
                 }
+                i++;
             }
-        });
-    }
-
-    public final void a(int i, boolean z) {
-        if (this.f != i || this.h == null) {
-            vy3 vy3Var = this.h;
-            FrameLayout frameLayout = this.b;
-            if (vy3Var != null) {
-                frameLayout.removeView(vy3Var);
-            }
-            final byte b = 0;
-            final byte b2 = 1;
-            vy3 vy3Var2 = new vy3(this, getContext(), i == 1 ? 3 : 0, this.a, z);
-            this.h = vy3Var2;
-            l7 l7Var = this.e;
-            vy3Var2.setDontOccupyWidth(pl.M(16.0f) + ((int) l7Var.getPaint().measureText(((Object) l7Var.getHint()) + "")));
-            this.h.setOnScrollIntoOccupiedWidth(new qic(this) { // from class: uy3
-                public final /* synthetic */ wy3 b;
-
-                {
-                    this.b = this;
+            if (i >= 0) {
+                int length = x9bVarArr.length;
+                x9b[] x9bVarArr2 = new x9b[length];
+                x9bVarArr2[0] = x9bVarArr[i];
+                int i2 = 1;
+                while (i2 < length) {
+                    x9bVarArr2[i2] = x9bVarArr[i2 <= i ? i2 - 1 : i2];
+                    i2++;
                 }
-
-                @Override // qic
-                public final void a(Object obj) {
-                    byte b3 = b;
-                    wy3 wy3Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            l7 l7Var2 = wy3Var.e;
-                            l7Var2.animate().cancel();
-                            l7Var2.setTranslationX(-Math.max(0, ((Integer) obj).intValue()));
-                            wy3Var.d(false);
-                            break;
-                        default:
-                            k8b k8bVar = (k8b) obj;
-                            vy3 vy3Var3 = wy3Var.h;
-                            if (vy3Var3 != null) {
-                                k8b selectedCategory = vy3Var3.getSelectedCategory();
-                                vy3 vy3Var4 = wy3Var.h;
-                                if (selectedCategory != k8bVar) {
-                                    vy3Var4.P1(k8bVar);
-                                    String str = k8bVar.a;
-                                    int categoryIndex = wy3Var.h.getCategoryIndex();
-                                    jic jicVar = wy3Var.x;
-                                    if (jicVar != null) {
-                                        jicVar.a(str, Integer.valueOf(categoryIndex));
-                                        break;
-                                    }
-                                } else {
-                                    vy3Var4.P1(null);
-                                    jic jicVar2 = wy3Var.x;
-                                    if (jicVar2 != null) {
-                                        jicVar2.a(null, -1);
-                                        break;
-                                    }
-                                }
-                            }
-                            break;
-                    }
-                }
-            });
-            this.h.setOnCategoryClick(new qic(this) { // from class: uy3
-                public final /* synthetic */ wy3 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // qic
-                public final void a(Object obj) {
-                    byte b3 = b2;
-                    wy3 wy3Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            l7 l7Var2 = wy3Var.e;
-                            l7Var2.animate().cancel();
-                            l7Var2.setTranslationX(-Math.max(0, ((Integer) obj).intValue()));
-                            wy3Var.d(false);
-                            break;
-                        default:
-                            k8b k8bVar = (k8b) obj;
-                            vy3 vy3Var3 = wy3Var.h;
-                            if (vy3Var3 != null) {
-                                k8b selectedCategory = vy3Var3.getSelectedCategory();
-                                vy3 vy3Var4 = wy3Var.h;
-                                if (selectedCategory != k8bVar) {
-                                    vy3Var4.P1(k8bVar);
-                                    String str = k8bVar.a;
-                                    int categoryIndex = wy3Var.h.getCategoryIndex();
-                                    jic jicVar = wy3Var.x;
-                                    if (jicVar != null) {
-                                        jicVar.a(str, Integer.valueOf(categoryIndex));
-                                        break;
-                                    }
-                                } else {
-                                    vy3Var4.P1(null);
-                                    jic jicVar2 = wy3Var.x;
-                                    if (jicVar2 != null) {
-                                        jicVar2.a(null, -1);
-                                        break;
-                                    }
-                                }
-                            }
-                            break;
-                    }
-                }
-            });
-            frameLayout.addView(this.h, Math.max(0, frameLayout.getChildCount() - 1), sye.d(-1, 36.0f, 51, 36.0f, 0.0f, 0.0f, 0.0f));
-        }
-    }
-
-    public final void b() {
-        this.e.setText("");
-        jic jicVar = this.x;
-        if (jicVar != null) {
-            jicVar.a(null, -1);
-        }
-        vy3 vy3Var = this.h;
-        if (vy3Var != null) {
-            vy3Var.P1(null);
-        }
-    }
-
-    public final void c(boolean z) {
-        this.w = z;
-        if (z) {
-            this.d.b(2);
-        } else {
-            d(true);
-        }
-    }
-
-    public final void d(boolean z) {
-        vy3 vy3Var;
-        vy3 vy3Var2;
-        boolean z2 = this.w;
-        l7 l7Var = this.e;
-        if (!z2 || ((l7Var.length() == 0 && ((vy3Var2 = this.h) == null || vy3Var2.getSelectedCategory() == null)) || z)) {
-            this.d.b((l7Var.length() > 0 || ((vy3Var = this.h) != null && vy3Var.w3 > 0.5f && ((vy3Var != null && vy3Var.r3) || vy3Var.getSelectedCategory() != null))) ? 1 : 0);
-            this.w = false;
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(50.0f), TLObject.FLAG_30));
-    }
-
-    @Override // ptb
-    public final void updateColors() {
-        try {
-            o1a o1aVar = this.d;
-            stb stbVar = this.a;
-            if (o1aVar != null) {
-                o1aVar.a(wtb.v0(wtb.Bf, stbVar));
+                return x9bVarArr2;
             }
-            ImageView imageView = this.c;
-            if (imageView != null) {
-                imageView.invalidate();
-            }
-            l7 l7Var = this.e;
-            if (l7Var != null) {
-                int i = wtb.Di;
-                l7Var.setCursorColor(wtb.v0(i, stbVar));
-                l7Var.setHandlesColor(wtb.v0(i, stbVar));
-            }
-            ImageView imageView2 = this.r;
-            if (imageView2 != null) {
-                imageView2.invalidate();
-            }
-        } catch (Exception e) {
-            ve4.g(e, true);
         }
+        return x9bVarArr;
     }
 
-    @Override // ptb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // aab
+    public final void N1(int i) {
+        super.N1(i);
+        this.I3.d(false);
     }
 }

@@ -1,33 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import java.util.concurrent.Executor;
+import java.util.logging.Logger;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class qe3 extends q74 {
-    public static final qe3 d;
-    public rz2 c;
+public final class qe3 {
+    public static final Logger f = Logger.getLogger(vcc.class.getName());
+    public final oo3 a;
+    public final Executor b;
+    public final mk7 c;
+    public final uy9 d;
+    public final uy9 e;
 
-    static {
-        int i = wpb.c;
-        int i2 = wpb.d;
-        long j = wpb.e;
-        String str = wpb.a;
-        qe3 qe3Var = new qe3();
-        qe3Var.c = new rz2(i, j, str, i2);
-        d = qe3Var;
-    }
-
-    @Override // nz2
-    public final void c(kz2 kz2Var, Runnable runnable) {
-        this.c.b(runnable, false);
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        throw new UnsupportedOperationException("Dispatchers.Default cannot be closed");
-    }
-
-    @Override // nz2
-    public final String toString() {
-        return "Dispatchers.Default";
+    public qe3(Executor executor, mk7 mk7Var, oo3 oo3Var, uy9 uy9Var, uy9 uy9Var2) {
+        this.b = executor;
+        this.c = mk7Var;
+        this.a = oo3Var;
+        this.d = uy9Var;
+        this.e = uy9Var2;
     }
 }

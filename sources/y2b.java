@@ -1,52 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y2b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a3b b;
+public final /* synthetic */ class y2b implements fkc {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ o4b b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ fkc d;
+    public final /* synthetic */ boolean[] e;
+    public final /* synthetic */ fkc f;
 
-    public /* synthetic */ y2b(a3b a3bVar, byte b) {
-        this.a = b;
-        this.b = a3bVar;
+    public /* synthetic */ y2b(o4b o4bVar, int i, fkc fkcVar, boolean[] zArr, fkc fkcVar2) {
+        this.b = o4bVar;
+        this.c = i;
+        this.d = fkcVar;
+        this.e = zArr;
+        this.f = fkcVar2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // fkc
+    public final void a(Object obj) {
         byte b = this.a;
-        a3b a3bVar = this.b;
+        fkc fkcVar = this.f;
+        boolean[] zArr = this.e;
+        fkc fkcVar2 = this.d;
+        int i = this.c;
+        o4b o4bVar = this.b;
+        Boolean bool = (Boolean) obj;
         switch (b) {
             case 0:
-                a3bVar.b();
-                break;
-            case 1:
-                a3bVar.a();
+                zArr[0] = true;
+                if (i > 0) {
+                    o4bVar.P();
+                }
+                if (fkcVar2 != null) {
+                    fkcVar2.a(bool.booleanValue() ? "paid" : "failed");
+                }
+                if (fkcVar != null) {
+                    fkcVar.a(Boolean.TRUE);
+                    break;
+                }
                 break;
             default:
-                u31 u31Var = a3bVar.d;
-                c3b c3bVar = a3bVar.q;
-                y2b y2bVar = a3bVar.p;
-                u87 u87Var = a3bVar.b;
-                if (!a3bVar.l) {
-                    a3bVar.l = true;
-                    u87Var.f((int) a3bVar.k, a3bVar.c(), true);
-                    long j = c3bVar.g;
-                    int i = c3bVar.a;
-                    c3bVar.g = j + a3bVar.k;
-                    es7.f(i).k(es7.z3, new Object[0]);
-                    a3bVar.k = 0L;
-                    es7.f(i).k(es7.o1, Long.valueOf(u87.B0(u87Var.k)), Integer.valueOf(u87Var.f1()), u87Var.k.reactions);
+                if (i > 0) {
+                    o4bVar.P();
                 }
-                if (!a3bVar.m) {
-                    a3bVar.m = true;
-                    a3bVar.f.b = 5000L;
-                    pl.r(y2bVar);
-                    pl.f3(y2bVar, 5000L);
-                    u31Var.k(true);
-                    u31Var.w = y2bVar;
+                if (fkcVar2 != null) {
+                    fkcVar2.a(Boolean.TRUE);
                 }
-                a3bVar.e.b.setText(a3bVar.d());
+                zArr[0] = true;
+                if (fkcVar != null) {
+                    fkcVar.a(bool.booleanValue() ? "paid" : "failed");
+                    break;
+                }
                 break;
         }
+    }
+
+    public /* synthetic */ y2b(o4b o4bVar, boolean[] zArr, int i, fkc fkcVar, fkc fkcVar2) {
+        this.b = o4bVar;
+        this.e = zArr;
+        this.c = i;
+        this.d = fkcVar;
+        this.f = fkcVar2;
     }
 }

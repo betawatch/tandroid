@@ -1,56 +1,29 @@
 // default package
 
-import android.os.Build;
-import android.util.SparseBooleanArray;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class dn4 {
-    public final SparseBooleanArray a;
+public final class dn4 extends vq {
+    public static final dn4 e;
 
-    public dn4(SparseBooleanArray sparseBooleanArray) {
-        this.a = sparseBooleanArray;
-    }
-
-    public final int a(int i) {
-        SparseBooleanArray sparseBooleanArray = this.a;
-        v2f.j(i, sparseBooleanArray.size());
-        return sparseBooleanArray.keyAt(i);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    static {
+        int[] iArr = new int[rt7.K4];
+        int i = 0;
+        while (i < 144) {
+            iArr[i] = 8;
+            i++;
         }
-        if (obj instanceof dn4) {
-            dn4 dn4Var = (dn4) obj;
-            SparseBooleanArray sparseBooleanArray = dn4Var.a;
-            int i = Build.VERSION.SDK_INT;
-            SparseBooleanArray sparseBooleanArray2 = this.a;
-            if (i >= 24) {
-                return sparseBooleanArray2.equals(sparseBooleanArray);
-            }
-            if (sparseBooleanArray2.size() == sparseBooleanArray.size()) {
-                for (int i2 = 0; i2 < sparseBooleanArray2.size(); i2++) {
-                    if (a(i2) == dn4Var.a(i2)) {
-                    }
-                }
-                return true;
-            }
+        while (i < 256) {
+            iArr[i] = 9;
+            i++;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = Build.VERSION.SDK_INT;
-        SparseBooleanArray sparseBooleanArray = this.a;
-        if (i >= 24) {
-            return sparseBooleanArray.hashCode();
+        while (i < 280) {
+            iArr[i] = 7;
+            i++;
         }
-        int size = sparseBooleanArray.size();
-        for (int i2 = 0; i2 < sparseBooleanArray.size(); i2++) {
-            size = (size * 31) + a(i2);
+        while (i < 288) {
+            iArr[i] = 8;
+            i++;
         }
-        return size;
+        e = new dn4(iArr);
     }
 }

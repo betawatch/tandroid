@@ -1,44 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class w05 extends q0b {
-    public final /* synthetic */ byte u3 = 0;
-    public final /* synthetic */ mz0 v3;
+public final /* synthetic */ class w05 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q15 b;
+    public final /* synthetic */ fkc c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w05(i15 i15Var, Context context, int i, long j, stb stbVar) {
-        super(context, i, j, stbVar, null);
-        this.v3 = i15Var;
+    public /* synthetic */ w05(q15 q15Var, fkc fkcVar, byte b) {
+        this.a = b;
+        this.b = q15Var;
+        this.c = fkcVar;
     }
 
-    @Override // ly0
-    public final int K() {
-        switch (this.u3) {
-            case 1:
-                return ((q0b) this.v3).K();
-            default:
-                return super.K();
-        }
-    }
-
-    @Override // q0b, ly0, yg0
-    public final c41 j() {
-        switch (this.u3) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        fkc fkcVar = this.c;
+        q15 q15Var = this.b;
+        switch (b) {
             case 0:
-                i15 i15Var = (i15) this.v3;
-                return new c41(i15Var.c, i15Var.H0);
+                if (fkcVar != null) {
+                    fkcVar.a(Boolean.FALSE);
+                }
+                q15Var.dismiss();
+                break;
+            case 1:
+                if (fkcVar != null) {
+                    fkcVar.a(Boolean.FALSE);
+                }
+                q15Var.dismiss();
+                break;
             default:
-                return super.j();
+                if (fkcVar != null) {
+                    fkcVar.a(Boolean.FALSE);
+                }
+                q15Var.dismiss();
+                break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w05(q0b q0bVar, Context context, int i, long j, stb stbVar, View view) {
-        super(context, i, j, stbVar, view);
-        this.v3 = q0bVar;
     }
 }

@@ -1,58 +1,51 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.text.TextPaint;
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class r8c extends Drawable {
-    public final l79 a;
-    public int b;
-    public final TextPaint c;
+public final class r8c extends qfc {
+    public static final /* synthetic */ int b = 0;
 
-    public r8c(TextPaint textPaint) {
-        wn wnVar = new wn(this, (byte) 12);
-        this.c = textPaint;
-        float textSize = textPaint.getTextSize() * 0.89f;
-        l79 l79Var = new l79(R.raw.dots_loading, (int) textSize, (int) (textSize * 1.25f));
-        this.a = l79Var;
-        l79Var.setCallback(wnVar);
-        l79Var.G(1);
-        l79Var.I((int) ((SystemClock.elapsedRealtime() / 16.0f) % 60.0f));
-        l79Var.F(true);
-        l79Var.start();
+    static {
+        qfc.h(new r8c());
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int color = this.c.getColor();
-        int i = this.b;
-        l79 l79Var = this.a;
-        if (color != i) {
-            l79Var.a0 = true;
-            l79Var.M(color, "Comp 1");
-            l79Var.j();
-            l79Var.F(true);
-            l79Var.R(0L);
-            this.b = color;
+    @Override // qfc
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+        s8c s8cVar = (s8c) view;
+        boolean z2 = false;
+        if (rfcVar.s) {
+            s8cVar.f();
+        } else {
+            Object obj = rfcVar.H;
+            if (obj == null) {
+                if (rfcVar.d == -2) {
+                    s8cVar.c();
+                } else {
+                    s8cVar.d((rfcVar.z & 1) != 0, rfcVar.r, rfcVar.e);
+                }
+            } else if (obj instanceof TLRPC.TL_forumTopic) {
+                boolean z3 = rfcVar.J;
+                long j = rfcVar.y;
+                if (z3) {
+                    s8cVar.b(j, (TLRPC.TL_forumTopic) obj, rfcVar.e);
+                } else {
+                    s8cVar.g(j, (TLRPC.TL_forumTopic) obj, rfcVar.e);
+                }
+            }
         }
-        l79Var.draw(canvas);
+        s8cVar.M = q1e.a(rfcVar.z, 8) ? pl.M(10.0f) : 0;
+        if (fhcVar != null && fhcVar.k3 && s8cVar.s) {
+            z2 = true;
+        }
+        s8cVar.setReorder(z2);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // qfc
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
+        return new s8c(i, hvbVar, context);
     }
 }

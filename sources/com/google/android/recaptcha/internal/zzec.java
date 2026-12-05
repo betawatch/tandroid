@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-final class zzec extends ulb implements bv4 {
+final class zzec extends hnb implements jv4 {
     int zza;
     final /* synthetic */ zzeh zzb;
     final /* synthetic */ String zzc;
@@ -13,8 +13,8 @@ final class zzec extends ulb implements bv4 {
     private /* synthetic */ Object zzh;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzec(zzeh zzehVar, String str, zzdw zzdwVar, zzdq zzdqVar, long j, zzhh zzhhVar, xy2 xy2Var) {
-        super(2, xy2Var);
+    public zzec(zzeh zzehVar, String str, zzdw zzdwVar, zzdq zzdqVar, long j, zzhh zzhhVar, wy2 wy2Var) {
+        super(2, wy2Var);
         this.zzb = zzehVar;
         this.zzc = str;
         this.zzd = zzdwVar;
@@ -24,31 +24,31 @@ final class zzec extends ulb implements bv4 {
     }
 
     @Override // og0
-    public final xy2 create(Object obj, xy2 xy2Var) {
-        zzec zzecVar = new zzec(this.zzb, this.zzc, this.zzd, this.zze, this.zzf, this.zzg, xy2Var);
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        zzec zzecVar = new zzec(this.zzb, this.zzc, this.zzd, this.zze, this.zzf, this.zzg, wy2Var);
         zzecVar.zzh = obj;
         return zzecVar;
     }
 
-    @Override // bv4
+    @Override // jv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzec) create((zzhk) obj, (xy2) obj2)).invokeSuspend(gfc.a);
+        return ((zzec) create((zzhk) obj, (wy2) obj2)).invokeSuspend(vgc.a);
     }
 
     @Override // og0
     public final Object invokeSuspend(Object obj) {
         try {
             if (this.zza != 0) {
-                j4f.b(obj);
+                e6f.b(obj);
             } else {
-                j4f.b(obj);
+                e6f.b(obj);
                 zzhk zzhkVar = (zzhk) this.zzh;
                 zzeb zzebVar = new zzeb(this.zzb, this.zzc, this.zzd, this.zze, this.zzf, this.zzg, null);
                 this.zza = 1;
                 obj = zzhj.zze(zzhkVar, 6, zzebVar, this);
-                tz2 tz2Var = tz2.a;
-                if (obj == tz2Var) {
-                    return tz2Var;
+                sz2 sz2Var = sz2.a;
+                if (obj == sz2Var) {
+                    return sz2Var;
                 }
             }
             return (zzeq) obj;

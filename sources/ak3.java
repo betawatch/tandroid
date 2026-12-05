@@ -1,71 +1,264 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.MotionEvent;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ak3 extends ChatActivityEnterView {
-    public final /* synthetic */ sl3 Z7;
+public final class ak3 implements zz1, sib {
+    public final /* synthetic */ rl3 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ak3(sl3 sl3Var, Activity activity, ll3 ll3Var) {
-        super(activity, ll3Var, null, false, null);
-        this.Z7 = sl3Var;
+    public /* synthetic */ ak3(rl3 rl3Var) {
+        this.a = rl3Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int i;
-        if (motionEvent.getAction() == 0) {
-            sl3 sl3Var = this.Z7;
-            Activity parentActivity = sl3Var.getParentActivity();
-            i = ((e) sl3Var).classGuid;
-            pl.X2(parentActivity, i);
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    @Override // zz1
+    public final int A0() {
+        return 0;
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final void e1(float f) {
-        sl3 sl3Var = this.Z7;
-        sl3Var.A1.setInputBubbleHeight(f);
-        sl3Var.O2();
-        sl3Var.P2();
+    @Override // zz1
+    public final TL_stories.StoryItem E0() {
+        return null;
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final int getMessagesCount() {
-        sl3 sl3Var = this.Z7;
-        int i = sl3Var.U0;
-        ak3 ak3Var = sl3Var.D1;
-        return Math.max(1, i + (!TextUtils.isEmpty(ak3Var == null ? "" : ak3Var.getFieldText()) ? 1 : 0));
+    @Override // zz1
+    public final boolean F0(long j) {
+        return false;
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final long getStarsPrice() {
-        sl3 sl3Var = this.Z7;
-        ArrayList arrayList = sl3Var.K2;
-        if (arrayList == null) {
-            return 0L;
-        }
-        int size = arrayList.size();
-        int i = 0;
-        long j = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            long longValue = ((Long) obj).longValue();
-            long M1 = sl3Var.getMessagesController().M1(longValue);
-            if (M1 <= 0 && longValue > 0) {
-                M1 = vh3.j(sl3Var.getMessagesController().P2(longValue));
+    @Override // zz1
+    public final boolean G0() {
+        return false;
+    }
+
+    @Override // zz1
+    public final void I0(CharSequence charSequence, boolean z, boolean z2) {
+        rl3 rl3Var = this.a;
+        pl.f3(new aj3(rl3Var, (byte) 18), 100L);
+        nla nlaVar = rl3Var.I2;
+        if (nlaVar != null) {
+            if (z) {
+                if (nlaVar.h) {
+                    nlaVar.e(charSequence, true);
+                }
+            } else {
+                ui3 ui3Var = rl3Var.J2;
+                if (ui3Var != null) {
+                    pl.r(ui3Var);
+                }
+                ui3 ui3Var2 = new ui3(this, charSequence, (byte) 3);
+                rl3Var.J2 = ui3Var2;
+                pl.f3(ui3Var2, 1000L);
             }
-            j += M1;
         }
-        return j;
+    }
+
+    @Override // zz1
+    public final qv1 J() {
+        return null;
+    }
+
+    @Override // zz1
+    public final boolean S0() {
+        return false;
+    }
+
+    @Override // sib
+    public final wib a(long j) {
+        gk3 gk3Var = this.a.F0;
+        return wib.c(gk3Var != null ? gk3Var.e(j) : null);
+    }
+
+    @Override // sib
+    public final void b(long j, uxa uxaVar) {
+        rl3 rl3Var = this.a;
+        if (rl3Var.F0 == null) {
+            uxaVar.run();
+            return;
+        }
+        rl3Var.R4(false, true);
+        rl3Var.R = true;
+        rl3Var.fragmentView.invalidate();
+        if (j == 0 || j == rl3Var.getUserConfig().e()) {
+            rl3Var.F0.T.g1(0, 0);
+        } else {
+            rl3Var.F0.k(j);
+        }
+        rl3Var.f0[0].a.getViewTreeObserver().addOnPreDrawListener(new z(this, uxaVar, (byte) 2));
+    }
+
+    @Override // zz1
+    public final boolean b0() {
+        return true;
+    }
+
+    @Override // zz1
+    public final boolean d1() {
+        return false;
+    }
+
+    @Override // zz1
+    public final boolean i() {
+        return false;
+    }
+
+    @Override // zz1
+    public final int j() {
+        return 0;
+    }
+
+    @Override // zz1
+    public final TLRPC.Peer k() {
+        return null;
+    }
+
+    @Override // zz1
+    public final void w(CharSequence charSequence, boolean z, int i, int i2, long j) {
+        rl3 rl3Var = this.a;
+        ArrayList arrayList = rl3Var.K2;
+        if (rl3Var.E2 == null || arrayList.isEmpty()) {
+            return;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            arrayList2.add(zj7.a(((Long) rl3Var.K2.get(i3)).longValue(), 0L));
+        }
+        rl3Var.E2.r(rl3Var, arrayList2, charSequence, false, z, i, i2, null);
+    }
+
+    @Override // zz1
+    public final TLRPC.TL_channels_sendAsPeers x() {
+        return null;
+    }
+
+    @Override // zz1
+    public final void B() {
+    }
+
+    @Override // zz1
+    public final void C(boolean z) {
+    }
+
+    @Override // zz1
+    public final void C1(int i) {
+    }
+
+    @Override // zz1
+    public final void D1() {
+    }
+
+    @Override // zz1
+    public final void E1(boolean z) {
+    }
+
+    @Override // zz1
+    public final void I() {
+    }
+
+    @Override // zz1
+    public final void I1() {
+    }
+
+    @Override // zz1
+    public final void L() {
+    }
+
+    @Override // zz1
+    public final void M0() {
+    }
+
+    @Override // zz1
+    public final void P1() {
+    }
+
+    @Override // zz1
+    public final void R1() {
+    }
+
+    @Override // zz1
+    public final void V0() {
+    }
+
+    @Override // zz1
+    public final void W0() {
+    }
+
+    @Override // zz1
+    public final void Y0() {
+    }
+
+    @Override // zz1
+    public final void c() {
+    }
+
+    @Override // zz1
+    public final void c1(CharSequence charSequence) {
+    }
+
+    @Override // zz1
+    public final void e() {
+    }
+
+    @Override // zz1
+    public final void e0() {
+    }
+
+    @Override // zz1
+    public final void e1() {
+    }
+
+    @Override // zz1
+    public final void f0() {
+    }
+
+    @Override // zz1
+    public final void h1() {
+    }
+
+    @Override // zz1
+    public final void m() {
+    }
+
+    @Override // zz1
+    public final void n(float f) {
+    }
+
+    @Override // zz1
+    public final void o(boolean z) {
+    }
+
+    @Override // zz1
+    public final void p0() {
+    }
+
+    @Override // zz1
+    public final void q() {
+    }
+
+    @Override // zz1
+    public final void v() {
+    }
+
+    @Override // zz1
+    public final void y1() {
+    }
+
+    @Override // zz1
+    public final void z0(int i) {
+    }
+
+    @Override // zz1
+    public final void y(float f, int i) {
+    }
+
+    @Override // zz1
+    public final void a1(View view, CharSequence charSequence, boolean z) {
+    }
+
+    @Override // zz1
+    public final void F1(int i, int i2, int i3, long j, long j2, boolean z) {
     }
 }

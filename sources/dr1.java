@@ -1,31 +1,62 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class dr1 implements as7 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ ft6 b;
-    public final /* synthetic */ cw1 c;
-    public final /* synthetic */ cw1 d;
+public final class dr1 extends k11 {
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ ld2 f;
+    public final /* synthetic */ bw1 g;
+    public final /* synthetic */ Object h;
 
-    public dr1(cw1 cw1Var, int i, ft6 ft6Var, cw1 cw1Var2) {
-        this.d = cw1Var;
-        this.a = i;
-        this.b = ft6Var;
-        this.c = cw1Var2;
+    public /* synthetic */ dr1(bw1 bw1Var, int i, Object obj, ld2 ld2Var, byte b) {
+        this.d = b;
+        this.g = bw1Var;
+        this.e = i;
+        this.h = obj;
+        this.f = ld2Var;
     }
 
-    @Override // as7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3;
-        int i4 = es7.C;
-        if (i == i4 && ((Integer) objArr[10]).intValue() == this.a) {
-            this.b.run();
-            pl.f3(new cr1(this.c, i, i2, objArr, (byte) 0), 50L);
-            i3 = ((e) this.d).currentAccount;
-            es7.f(i3).n(this, i4);
+    @Override // k11
+    public final void c(boolean z) {
+        switch (this.d) {
+            case 0:
+                if (!z) {
+                    pl.f3(new he((Object) this, this.e, (byte) 14), 240L);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    pl.f3(new he((Object) this, this.e, (byte) 17), 240L);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // k11
+    public final void d() {
+        byte b = this.d;
+        ld2 ld2Var = this.f;
+        Object obj = this.h;
+        int i = this.e;
+        bw1 bw1Var = this.g;
+        switch (b) {
+            case 0:
+                bw1Var.uc = i;
+                bw1Var.vc = 1;
+                bw1Var.wc = (CharacterStyle) obj;
+                ld2Var.invalidate();
+                break;
+            default:
+                bw1Var.uc = i;
+                bw1Var.vc = 3;
+                bw1Var.xc = (String) obj;
+                ld2Var.invalidate();
+                break;
         }
     }
 }

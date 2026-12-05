@@ -2,30 +2,30 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class f44 extends n8b {
+public final class f44 extends aab {
     public final /* synthetic */ byte H3;
     public final /* synthetic */ g44 I3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     /* JADX WARN: Multi-variable type inference failed */
-    public f44(g44 g44Var, Context context, int i, stb stbVar, int i2) {
-        super(i, stbVar, context);
+    public f44(g44 g44Var, Context context, int i, hvb hvbVar, int i2) {
+        super(i, hvbVar, context);
         this.I3 = g44Var;
         this.H3 = i2;
     }
 
-    @Override // n8b
-    public final boolean I1() {
-        return hc6.e(8200);
+    @Override // aab
+    public final boolean H1() {
+        return rc6.e(8200);
     }
 
-    @Override // n8b
-    public final void O1(int i) {
+    @Override // aab
+    public final void N1(int i) {
         f24 f24Var;
         x24 x24Var;
-        super.O1(i);
+        super.N1(i);
         g44 g44Var = this.I3;
         s44 s44Var = g44Var.H;
         f44 f44Var = g44Var.r;

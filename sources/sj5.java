@@ -1,189 +1,119 @@
 // default package
 
-import android.util.Pair;
-import java.util.List;
+import java.io.Serializable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class sj5 implements fa4 {
+public final class sj5 extends y1 {
     public final /* synthetic */ byte a;
-    public final bsa b;
-    public ha4 c;
-    public fa4 d;
-    public Pair e;
-    public final fa4 f;
+    public final fl0 b;
+    public final Serializable c;
 
-    public sj5(int i, byte b) {
-        this.a = b;
-        switch (b) {
+    public sj5() {
+        this.a = (byte) 1;
+        this.b = new mt5();
+        this.c = new ArrayList();
+    }
+
+    @Override // y1
+    public final void a(CharSequence charSequence) {
+        switch (this.a) {
             case 1:
-                this.b = new bsa(65496, 2, "image/jpeg");
-                this.f = (i & 1) == 0 ? new m06() : null;
-                break;
-            default:
-                this.b = new bsa(-1, -1, "image/heif");
-                this.f = (i & 1) != 0 ? null : new rj5();
+                ((ArrayList) this.c).add(charSequence);
                 break;
         }
     }
 
-    @Override // fa4
-    public final fa4 a() {
-        byte b = this.a;
-        return this;
+    /* JADX WARN: Removed duplicated region for block: B:21:0x003f A[LOOP:2: B:19:0x003b->B:21:0x003f, LOOP_END] */
+    @Override // y1
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void d() {
+        int i;
+        int i2;
+        switch (this.a) {
+            case 1:
+                ArrayList arrayList = (ArrayList) this.c;
+                int size = arrayList.size();
+                do {
+                    size--;
+                    if (size >= 0) {
+                        CharSequence charSequence = (CharSequence) arrayList.get(size);
+                        int length = charSequence.length();
+                        i2 = 0;
+                        while (true) {
+                            if (i2 < length) {
+                                char charAt = charSequence.charAt(i2);
+                                if (charAt != ' ') {
+                                    switch (charAt) {
+                                    }
+                                }
+                                i2++;
+                            } else {
+                                i2 = -1;
+                            }
+                        }
+                    }
+                    StringBuilder sb = new StringBuilder();
+                    for (i = 0; i < size + 1; i++) {
+                        sb.append((CharSequence) arrayList.get(i));
+                        sb.append('\n');
+                    }
+                    ((mt5) this.b).g = sb.toString();
+                    break;
+                } while (i2 == -1);
+                StringBuilder sb2 = new StringBuilder();
+                while (i < size + 1) {
+                }
+                ((mt5) this.b).g = sb2.toString();
+                break;
+        }
     }
 
-    @Override // fa4
-    public final int b(ga4 ga4Var, u21 u21Var) {
+    @Override // y1
+    public final fl0 e() {
         byte b = this.a;
-        fa4 fa4Var = this.b;
-        fa4 fa4Var2 = this.f;
+        fl0 fl0Var = this.b;
         switch (b) {
             case 0:
-                fa4 fa4Var3 = this.d;
-                if (fa4Var3 == null) {
-                    fa4 fa4Var4 = (rj5) fa4Var2;
-                    v2f.p(fa4Var3 == null);
-                    fa4Var4.getClass();
-                    if (fa4Var4.c(ga4Var)) {
-                        fa4Var = fa4Var4;
-                    }
-                    this.d = fa4Var;
-                    ((cd3) ga4Var).f = 0;
-                    Pair pair = this.e;
-                    if (pair != null) {
-                        fa4Var.d(((Long) pair.first).longValue(), ((Long) this.e.second).longValue());
-                        this.e = null;
-                    }
-                    fa4 fa4Var5 = this.d;
-                    ha4 ha4Var = this.c;
-                    ha4Var.getClass();
-                    fa4Var5.f(ha4Var);
-                }
-                break;
+                return (rj5) fl0Var;
             default:
-                fa4 fa4Var6 = this.d;
-                if (fa4Var6 == null) {
-                    fa4 fa4Var7 = (m06) fa4Var2;
-                    v2f.p(fa4Var6 == null);
-                    fa4Var7.getClass();
-                    if (fa4Var7.c(ga4Var)) {
-                        fa4Var = fa4Var7;
-                    }
-                    this.d = fa4Var;
-                    ((cd3) ga4Var).f = 0;
-                    Pair pair2 = this.e;
-                    if (pair2 != null) {
-                        fa4Var.d(((Long) pair2.first).longValue(), ((Long) this.e.second).longValue());
-                        this.e = null;
-                    }
-                    fa4 fa4Var8 = this.d;
-                    ha4 ha4Var2 = this.c;
-                    ha4Var2.getClass();
-                    fa4Var8.f(ha4Var2);
-                }
-                break;
-        }
-        return this.d.b(ga4Var, u21Var);
-    }
-
-    @Override // fa4
-    public final boolean c(ga4 ga4Var) {
-        byte b = this.a;
-        fa4 fa4Var = this.f;
-        switch (b) {
-            case 0:
-                if (((rj5) fa4Var) != null && zue.a((cd3) ga4Var, true)) {
-                    return true;
-                }
-                cd3 cd3Var = (cd3) ga4Var;
-                cd3Var.f = 0;
-                return zue.a(cd3Var, false);
-            default:
-                m06 m06Var = (m06) fa4Var;
-                if (m06Var != null && m06Var.c(ga4Var)) {
-                    return true;
-                }
-                ((cd3) ga4Var).f = 0;
-                return this.b.c(ga4Var);
+                return (mt5) fl0Var;
         }
     }
 
-    @Override // fa4
-    public final void d(long j, long j2) {
+    @Override // y1
+    public final void g(vt5 vt5Var) {
         switch (this.a) {
             case 0:
-                fa4 fa4Var = this.d;
-                if (fa4Var == null) {
-                    this.e = Pair.create(Long.valueOf(j), Long.valueOf(j2));
-                    break;
-                } else {
-                    fa4Var.d(j, j2);
-                    break;
-                }
-            default:
-                fa4 fa4Var2 = this.d;
-                if (fa4Var2 == null) {
-                    this.e = Pair.create(Long.valueOf(j), Long.valueOf(j2));
-                    break;
-                } else {
-                    fa4Var2.d(j, j2);
-                    break;
-                }
+                vt5Var.a((String) this.c, (rj5) this.b);
+                break;
         }
     }
 
-    @Override // fa4
-    public final List e() {
-        byte b = this.a;
-        is5 is5Var = ks5.b;
-        return te9.e;
-    }
-
-    @Override // fa4
-    public final void f(ha4 ha4Var) {
-        byte b = this.a;
-        bsa bsaVar = this.b;
-        fa4 fa4Var = this.f;
-        switch (b) {
+    @Override // y1
+    public final hm2 h(pr3 pr3Var) {
+        switch (this.a) {
             case 0:
-                this.c = ha4Var;
-                if (((rj5) fa4Var) == null) {
-                    this.d = bsaVar;
-                    bsaVar.f(ha4Var);
-                    break;
-                }
-                break;
+                return null;
             default:
-                this.c = ha4Var;
-                if (((m06) fa4Var) == null) {
-                    this.d = bsaVar;
-                    bsaVar.f(ha4Var);
-                    break;
+                if (pr3Var.g >= 4) {
+                    return new hm2(-1, pr3Var.c + 4, false);
                 }
-                break;
+                if (pr3Var.h) {
+                    return hm2.a(pr3Var.e);
+                }
+                return null;
         }
     }
 
-    @Override // fa4
-    public final void release() {
-        byte b = this.a;
-        fa4 fa4Var = this.f;
-        switch (b) {
-            case 0:
-                rj5 rj5Var = (rj5) fa4Var;
-                if (rj5Var != null) {
-                    rj5Var.release();
-                    break;
-                }
-                break;
-            default:
-                m06 m06Var = (m06) fa4Var;
-                if (m06Var != null) {
-                    m06Var.release();
-                    break;
-                }
-                break;
-        }
+    public sj5(int i, String str) {
+        this.a = (byte) 0;
+        rj5 rj5Var = new rj5();
+        this.b = rj5Var;
+        rj5Var.g = i;
+        this.c = str;
     }
 }

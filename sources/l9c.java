@@ -1,14 +1,48 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class l9c extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
-    @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (pl.q.y * 0.33f), View.MeasureSpec.getSize(i2)), TLObject.FLAG_30));
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class l9c {
+    public static final String c;
+    public static final String d;
+    public final f9c a;
+    public final rs5 b;
+
+    static {
+        String str = wjc.a;
+        c = "0";
+        d = "1";
+    }
+
+    public l9c(f9c f9cVar, List list) {
+        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= f9cVar.a)) {
+            throw new IndexOutOfBoundsException();
+        }
+        this.a = f9cVar;
+        this.b = rs5.q(list);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && l9c.class == obj.getClass()) {
+            l9c l9cVar = (l9c) obj;
+            if (this.a.equals(l9cVar.a) && this.b.equals(l9cVar.b)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (this.b.hashCode() * 31) + this.a.hashCode();
+    }
+
+    public l9c(f9c f9cVar, int i) {
+        this(f9cVar, rs5.u(Integer.valueOf(i)));
     }
 }

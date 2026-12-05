@@ -1,34 +1,39 @@
 // default package
 
-import androidx.appcompat.widget.Toolbar;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class c3c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Toolbar b;
-
-    public /* synthetic */ c3c(Toolbar toolbar, byte b) {
-        this.a = b;
-        this.b = toolbar;
+public enum c3c extends f4c {
+    public c3c() {
+        super("CommentStart", 44);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Toolbar toolbar = this.b;
-        switch (b) {
-            case 0:
-                e3c e3cVar = toolbar.f0;
-                i67 i67Var = e3cVar == null ? null : e3cVar.b;
-                if (i67Var != null) {
-                    i67Var.collapseActionView();
-                    break;
-                }
-                break;
-            default:
-                toolbar.m();
-                break;
+    @Override // f4c
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        f1c f1cVar = p1cVar.n;
+        char d = jl1Var.d();
+        e3c e3cVar = f4c.k0;
+        if (d == 0) {
+            p1cVar.m(this);
+            f1cVar.e.append((char) 65533);
+            p1cVar.c = e3cVar;
+            return;
+        }
+        if (d == '-') {
+            p1cVar.c = f4c.j0;
+            return;
+        }
+        a2c a2cVar = f4c.a;
+        if (d == '>') {
+            p1cVar.m(this);
+            p1cVar.i();
+            p1cVar.c = a2cVar;
+        } else if (d != 65535) {
+            f1cVar.e.append(d);
+            p1cVar.c = e3cVar;
+        } else {
+            p1cVar.l(this);
+            p1cVar.i();
+            p1cVar.c = a2cVar;
         }
     }
 }

@@ -1,81 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class xwa extends g35 implements ta4 {
-    public static final /* synthetic */ int w = 0;
-    public final ua4 f;
-    public final bn9 h;
-    public final f35[] n;
-    public final stb r;
-    public int s;
+public final /* synthetic */ class xwa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ywa b;
+    public final /* synthetic */ int c;
 
-    public xwa(Context context, stb stbVar, bn9 bn9Var) {
-        super(context);
-        this.f = new ua4(0, this, k63.h, 1600L);
-        this.h = bn9Var;
-        this.r = stbVar;
-        int i = wtb.Nl;
-        int p1 = wtb.p1(0.09411765f, wtb.v0(i, stbVar));
-        wtb.p1(0.1254902f, wtb.v0(i, stbVar));
-        this.e.setColor(p1);
-        this.n = new f35[]{f35.c(context, stbVar, e35.I, 2131749406), f35.c(context, stbVar, e35.x, 2131749423), f35.c(context, stbVar, e35.L, 2131749404)};
-        int i2 = 0;
-        while (true) {
-            f35[] f35VarArr = this.n;
-            if (i2 >= f35VarArr.length) {
-                f35VarArr[0].f(true, false);
-                return;
-            } else {
-                this.a.addView(f35VarArr[i2], sye.l(1.0f, 0, -1));
-                this.n[i2].setOnClickListener(new w0(this, i2, (byte) 26));
-                i2++;
-            }
+    public /* synthetic */ xwa(ywa ywaVar, int i, byte b) {
+        this.a = b;
+        this.b = ywaVar;
+        this.c = i;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        int i = this.c;
+        ywa ywaVar = this.b;
+        switch (b) {
+            case 0:
+                ywaVar.post(new xwa(ywaVar, i, b2));
+                break;
+            default:
+                if (i == ywaVar.h) {
+                    ywaVar.f = false;
+                    ywaVar.d = true;
+                    ywaVar.b();
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // ta4
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
-        b();
-        invalidate();
-    }
-
-    public final void a(int i) {
-        int i2 = this.s;
-        if (i2 != i) {
-            f35[] f35VarArr = this.n;
-            f35VarArr[i2].f(false, true);
-            f35VarArr[i].f(true, true);
-            this.s = i;
-            this.f.a(i);
-            this.h.a(Integer.valueOf(i));
-        }
-    }
-
-    public final void b() {
-        float f = this.f.f;
-        float W1 = pl.W1(f / 3.0f, pl.M(8.0f), getMeasuredWidth() - pl.M(8.0f));
-        float W12 = pl.W1((f + 1.0f) / 3.0f, pl.M(8.0f), getMeasuredWidth() - pl.M(8.0f));
-        int measuredHeight = getMeasuredHeight() - pl.M(8.0f);
-        Rect rect = this.c;
-        rect.set((int) W1, pl.M(8.0f), (int) W12, measuredHeight);
-        int M = pl.M(this.b * 7.0f);
-        Rect rect2 = this.d;
-        rect2.set(rect);
-        int i = -M;
-        rect2.inset(i, i);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        b();
-    }
-
-    @Override // ta4
-    public final void G(float f, int i) {
     }
 }

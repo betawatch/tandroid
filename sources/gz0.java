@@ -6,9 +6,9 @@ import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class gz0 extends gp7 {
+public final class gz0 extends rp7 {
     public final /* synthetic */ boolean w0;
     public final /* synthetic */ mz0 x0;
 
@@ -19,7 +19,7 @@ public final class gz0 extends gp7 {
         this.w0 = z;
     }
 
-    @Override // psa, android.view.ViewGroup, android.view.View
+    @Override // bua, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         mz0 mz0Var = this.x0;
         mz0Var.M0(canvas, this);
@@ -44,7 +44,7 @@ public final class gz0 extends gp7 {
         return super.drawChild(canvas, view, j);
     }
 
-    @Override // gp7, android.widget.FrameLayout, android.view.View
+    @Override // rp7, android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i2);
         mz0 mz0Var = this.x0;

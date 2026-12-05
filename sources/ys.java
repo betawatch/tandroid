@@ -4,7 +4,7 @@ import java.util.AbstractSet;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class ys extends AbstractSet {
     public final /* synthetic */ byte a;
@@ -23,7 +23,7 @@ public final class ys extends AbstractSet {
                 if (contains(entry)) {
                     return false;
                 }
-                ((hta) this.b).put((Comparable) entry.getKey(), entry.getValue());
+                ((tua) this.b).put((Comparable) entry.getKey(), entry.getValue());
                 return true;
             default:
                 return super.add(obj);
@@ -34,7 +34,7 @@ public final class ys extends AbstractSet {
     public final void clear() {
         switch (this.a) {
             case 1:
-                ((hta) this.b).clear();
+                ((tua) this.b).clear();
                 break;
             default:
                 super.clear();
@@ -47,7 +47,7 @@ public final class ys extends AbstractSet {
         switch (this.a) {
             case 1:
                 Map.Entry entry = (Map.Entry) obj;
-                Object obj2 = ((hta) this.b).get(entry.getKey());
+                Object obj2 = ((tua) this.b).get(entry.getKey());
                 Object value = entry.getValue();
                 return obj2 == value || (obj2 != null && obj2.equals(value));
             default:
@@ -63,7 +63,7 @@ public final class ys extends AbstractSet {
             case 0:
                 return new bt((ct) map);
             default:
-                return new jta((hta) map);
+                return new vua((tua) map);
         }
     }
 
@@ -75,7 +75,7 @@ public final class ys extends AbstractSet {
                 if (!contains(entry)) {
                     return false;
                 }
-                ((hta) this.b).remove(entry.getKey());
+                ((tua) this.b).remove(entry.getKey());
                 return true;
             default:
                 return super.remove(obj);
@@ -90,7 +90,7 @@ public final class ys extends AbstractSet {
             case 0:
                 return ((ct) map).c;
             default:
-                return ((hta) map).size();
+                return ((tua) map).size();
         }
     }
 }

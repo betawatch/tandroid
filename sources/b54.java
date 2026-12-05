@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class b54 implements List, Serializable, RandomAccess {
     public static final b54 a = new b54();
@@ -78,7 +78,7 @@ public final class b54 implements List, Serializable, RandomAccess {
         if (i == 0) {
             return a54.a;
         }
-        yt3.g(ep9.j(i, "Index: "));
+        zt3.g(io9.j(i, "Index: "));
         return null;
     }
 
@@ -112,14 +112,14 @@ public final class b54 implements List, Serializable, RandomAccess {
         if (i == 0 && i2 == 0) {
             return this;
         }
-        yt3.g(a10.h(i, i2, "fromIndex: ", ", toIndex: "));
+        zt3.g(a10.h(i, i2, "fromIndex: ", ", toIndex: "));
         return null;
     }
 
     @Override // java.util.List, java.util.Collection
     public final Object[] toArray(Object[] objArr) {
         objArr.getClass();
-        return lb3.c(this, objArr);
+        return kb3.c(this, objArr);
     }
 
     public final String toString() {
@@ -143,7 +143,7 @@ public final class b54 implements List, Serializable, RandomAccess {
 
     @Override // java.util.List, java.util.Collection
     public final Object[] toArray() {
-        return lb3.b(this);
+        return kb3.b(this);
     }
 
     @Override // java.util.List

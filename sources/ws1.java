@@ -1,39 +1,32 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.widget.FrameLayout;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ws1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cw1 b;
-
-    public /* synthetic */ ws1(cw1 cw1Var, byte b) {
-        this.a = b;
-        this.b = cw1Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        y02 y02Var;
-        FrameLayout frameLayout;
-        byte b = this.a;
-        cw1 cw1Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = cw1Var.ua;
-                if (animatorSet != null && !animatorSet.isRunning()) {
-                    cw1Var.ua.start();
-                    break;
+public final class ws1 extends qk8 {
+    @Override // qk8
+    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+        if (f > 0.0f) {
+            ViewGroup viewGroup = this.e;
+            if (viewGroup instanceof ld2) {
+                ld2 ld2Var = (ld2) viewGroup;
+                int max = (int) Math.max(f4, f3);
+                int min = (int) Math.min(f5, ld2Var.getMeasuredHeight() + f3);
+                RectF rectF = pl.P;
+                rectF.set(f2, max, ld2Var.getMeasuredWidth() + f2, min);
+                canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
+                canvas.translate(f2, f3 + ld2Var.getPaddingTop());
+                ld2Var.cc = true;
+                ld2Var.j1(canvas);
+                if (ld2Var.J3() && ld2Var.getCurrentMessagesGroup() == null) {
+                    ld2Var.A1(1.0f, canvas, false);
                 }
-                break;
-            default:
-                if (cw1Var.d3 == this && (y02Var = cw1Var.b1) != null && (frameLayout = cw1Var.c3) != null) {
-                    y02Var.j(frameLayout, false, true);
-                    break;
-                }
-                break;
+                ld2Var.cc = false;
+                canvas.restore();
+            }
         }
     }
 }

@@ -1,47 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class gle extends xle {
-    public final int d;
-    public final int e;
+public final class gle implements gx7 {
+    public static final gle a = new gle();
 
-    public gle(byte[] bArr, int i, int i2) {
-        super(bArr);
-        xle.n(i, i + i2, bArr.length);
-        this.d = i;
-        this.e = i2;
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)));
     }
 
-    @Override // xle
-    public final byte h(int i) {
-        int i2 = this.e;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[this.d + i];
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(ep9.j(i, "Index < 0: "));
-        }
-        throw new ArrayIndexOutOfBoundsException(a10.h(i, i2, "Index > length: ", ", "));
-    }
-
-    @Override // xle
-    public final byte i(int i) {
-        return this.b[this.d + i];
-    }
-
-    @Override // xle
-    public final int j() {
-        return this.d;
-    }
-
-    @Override // xle
-    public final int k() {
-        return this.e;
-    }
-
-    @Override // xle
-    public final void l(int i, byte[] bArr) {
-        System.arraycopy(this.b, this.d, bArr, 0, i);
+        throw null;
     }
 }

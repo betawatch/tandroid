@@ -1,51 +1,10 @@
 // default package
 
-import android.os.Looper;
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.ServiceConfigurationError;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class an6 {
-    public static final gi5 a;
-
-    static {
-        Object obj;
-        int i = ymb.a;
-        try {
-            System.getProperty("kotlinx.coroutines.fast.service.loader");
-        } catch (SecurityException unused) {
-        }
-        try {
-            byte b = 1;
-            Iterator it = Arrays.asList(new lk()).iterator();
-            it.getClass();
-            Iterator it2 = xda.a(new iv2(new yda(it, b))).iterator();
-            if (it2.hasNext()) {
-                Object next = it2.next();
-                if (it2.hasNext()) {
-                    ((lk) next).getClass();
-                    do {
-                        ((lk) it2.next()).getClass();
-                    } while (it2.hasNext());
-                }
-                obj = next;
-            } else {
-                obj = null;
-            }
-            if (((lk) obj) == null) {
-                knb.g("Module with the Main dispatcher is missing. Add dependency providing the Main dispatcher, e.g. 'kotlinx-coroutines-android' and ensure it has the same version as 'kotlinx-coroutines-core'");
-                return;
-            }
-            Looper mainLooper = Looper.getMainLooper();
-            if (mainLooper != null) {
-                a = new gi5(hi5.a(mainLooper), false);
-            } else {
-                knb.g("The main looper is not available");
-            }
-        } catch (Throwable th) {
-            throw new ServiceConfigurationError(th.getMessage(), th);
-        }
-    }
+public final class an6 {
+    public String a;
+    public final HashMap b = new HashMap();
 }

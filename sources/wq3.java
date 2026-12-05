@@ -7,7 +7,7 @@ import android.os.Process;
 import android.os.SystemClock;
 import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public class wq3 extends Thread {
     private static final int THREAD_PRIORITY_DEFAULT = -1000;
@@ -34,7 +34,7 @@ public class wq3 extends Thread {
             this.syncLatch.await();
             this.handler.removeCallbacks(runnable);
         } catch (Exception e) {
-            ve4.g(e, false);
+            ef4.g(e, false);
         }
     }
 
@@ -45,7 +45,7 @@ public class wq3 extends Thread {
                 this.handler.removeCallbacks(runnable);
             }
         } catch (Exception e) {
-            ve4.g(e, false);
+            ef4.g(e, false);
         }
     }
 
@@ -54,7 +54,7 @@ public class wq3 extends Thread {
             this.syncLatch.await();
             this.handler.removeCallbacksAndMessages(null);
         } catch (Exception e) {
-            ve4.g(e, false);
+            ef4.g(e, false);
         }
     }
 
@@ -74,7 +74,7 @@ public class wq3 extends Thread {
         try {
             this.syncLatch.await();
         } catch (Exception e) {
-            ve4.g(e, false);
+            ef4.g(e, false);
         }
         Handler handler = this.handler;
         return j <= 0 ? handler.post(runnable) : handler.postDelayed(runnable, j);
@@ -84,7 +84,7 @@ public class wq3 extends Thread {
         try {
             this.syncLatch.await();
         } catch (Exception e) {
-            ve4.g(e, false);
+            ef4.g(e, false);
         }
         return this.handler.postAtFrontOfQueue(runnable);
     }

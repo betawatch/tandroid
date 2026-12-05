@@ -1,55 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class cb7 extends LinearLayout {
-    public static final /* synthetic */ int d = 0;
-    public final TextView[] a;
-    public final TextView[] b;
-    public final /* synthetic */ db7 c;
+public final class cb7 extends pc2 {
+    public Runnable W;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cb7(db7 db7Var, Context context) {
-        super(context);
-        this.c = db7Var;
-        this.a = new TextView[4];
-        this.b = new TextView[4];
-        setOrientation(1);
-        setPadding(pl.M(16.0f), 0, pl.M(16.0f), pl.M(16.0f));
-        int i = 0;
-        while (i < 2) {
-            LinearLayout i2 = ep9.i(context, 0);
-            for (int i3 = 0; i3 < 2; i3++) {
-                LinearLayout i4 = ep9.i(context, 1);
-                LinearLayout i5 = ep9.i(context, 0);
-                int i6 = (i << 1) + i3;
-                this.a[i6] = new TextView(context);
-                this.b[i6] = new TextView(context);
-                this.a[i6].setTypeface(pl.o());
-                this.a[i6].setTextSize(1, 17.0f);
-                this.b[i6].setTextSize(1, 13.0f);
-                this.b[i6].setGravity(3);
-                i5.addView(this.a[i6]);
-                i4.addView(i5);
-                i4.addView(this.b[i6]);
-                i2.addView(i4, sye.l(1.0f, -1, -2));
-            }
-            addView(i2, sye.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, i == 0 ? 16.0f : 0.0f));
-            i++;
+    @Override // pc2, yd3
+    public final void N() {
+        super.N();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            pl.r(runnable);
+            this.W = null;
+        }
+        bb7 bb7Var = new bb7(this, (byte) 0);
+        this.W = bb7Var;
+        pl.e3(bb7Var);
+    }
+
+    @Override // pc2
+    public final void V() {
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            pl.r(runnable);
+            this.W = null;
+        }
+        if (e21.a) {
+            ef4.b("chatItemAnimator disable notifications");
         }
     }
 
-    public final void a() {
-        for (int i = 0; i < 4; i++) {
-            TextView textView = this.a[i];
-            int i2 = wtb.G6;
-            db7 db7Var = this.c;
-            textView.setTextColor(wtb.v0(i2, db7Var.getResourceProvider()));
-            this.b[i].setTextColor(wtb.v0(wtb.z6, db7Var.getResourceProvider()));
+    @Override // pc2, yd3, de9
+    public final void g() {
+        super.g();
+        Runnable runnable = this.W;
+        if (runnable != null) {
+            pl.r(runnable);
         }
+        bb7 bb7Var = new bb7(this, (byte) 1);
+        this.W = bb7Var;
+        pl.e3(bb7Var);
+    }
+
+    @Override // yd3
+    public final void F() {
     }
 }

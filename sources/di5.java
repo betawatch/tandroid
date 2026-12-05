@@ -1,6 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import java.io.Serializable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class di5 {
+public final class di5 {
+    public static final byte[] f = {0, 0, 1};
+    public int a;
+    public int b;
+    public boolean c;
+    public byte d;
+    public Serializable e;
+
+    public final ba0 a() {
+        String str;
+        if (this.d == 7 && (str = (String) this.e) != null) {
+            return new ba0(this.a, this.b, str, this.c);
+        }
+        StringBuilder sb = new StringBuilder();
+        if (((String) this.e) == null) {
+            sb.append(" processName");
+        }
+        if ((this.d & 1) == 0) {
+            sb.append(" pid");
+        }
+        if ((this.d & 2) == 0) {
+            sb.append(" importance");
+        }
+        if ((this.d & 4) == 0) {
+            sb.append(" defaultProcess");
+        }
+        xob.c(zt2.n("Missing required properties:", sb));
+        return null;
+    }
+
+    /* JADX WARN: Type inference failed for: r0v4, types: [byte[], java.io.Serializable] */
+    public final void b(int i, int i2, byte[] bArr) {
+        if (this.c) {
+            int i3 = i2 - i;
+            byte[] bArr2 = (byte[]) this.e;
+            int length = bArr2.length;
+            int i4 = this.a + i3;
+            byte[] bArr3 = bArr2;
+            if (length < i4) {
+                ?? copyOf = Arrays.copyOf(bArr2, i4 << 1);
+                this.e = copyOf;
+                bArr3 = copyOf;
+            }
+            System.arraycopy(bArr, i, bArr3, this.a, i3);
+            this.a += i3;
+        }
+    }
 }

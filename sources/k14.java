@@ -4,7 +4,7 @@ import android.os.Bundle;
 import android.util.SparseIntArray;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class k14 implements Runnable {
     public final /* synthetic */ byte a;
@@ -22,7 +22,7 @@ public final /* synthetic */ class k14 implements Runnable {
         switch (b) {
             case 0:
                 s44Var.Y(false);
-                s44Var.B();
+                s44Var.C();
                 break;
             case 1:
                 c34 c34Var = s44Var.S;
@@ -43,7 +43,7 @@ public final /* synthetic */ class k14 implements Runnable {
                 for (int i = 0; i < emojipacks.size(); i++) {
                     if (emojipacks.get(i).i) {
                         SparseIntArray sparseIntArray = s44Var.S.s;
-                        char[] cArr = nz3.a;
+                        char[] cArr = oz3.a;
                         int i2 = sparseIntArray.get(i + 8);
                         s44Var.Q.G0();
                         s44Var.V(i2);
@@ -62,7 +62,7 @@ public final /* synthetic */ class k14 implements Runnable {
             default:
                 s44Var.getClass();
                 Bundle bundle = new Bundle();
-                bundle.putLong("user_id", ygc.h(s44Var.d1).e());
+                bundle.putLong("user_id", nic.h(s44Var.d1).e());
                 s44Var.Z1.presentFragment(new r24(bundle));
                 break;
         }

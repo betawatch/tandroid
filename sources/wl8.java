@@ -1,30 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.media.MediaRouter;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class wl8 extends rr4 {
-    public final vxb f;
+public final class wl8 {
+    public final r07 a;
+    public final MediaRouter.UserRouteInfo b;
 
-    public wl8(wxb wxbVar) {
-        super(wxbVar);
-        this.f = new vxb();
-    }
-
-    @Override // rr4, wxb
-    public final txb f(int i, txb txbVar, boolean z) {
-        wxb wxbVar = this.e;
-        txb f = wxbVar.f(i, txbVar, z);
-        if (!wxbVar.m(f.c, this.f, 0L).a()) {
-            f.f = true;
-            return f;
-        }
-        Object obj = txbVar.a;
-        Object obj2 = txbVar.b;
-        int i2 = txbVar.c;
-        long j = txbVar.d;
-        long j2 = txbVar.e;
-        ea eaVar = ea.c;
-        f.h(obj, obj2, i2, j, j2, true);
-        return f;
+    public wl8(r07 r07Var, MediaRouter.UserRouteInfo userRouteInfo) {
+        this.a = r07Var;
+        this.b = userRouteInfo;
     }
 }

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class v9 {
     public final /* synthetic */ byte a;
@@ -24,7 +24,7 @@ public final class v9 {
             case 0:
                 Integer num = (Integer) as2Var.b.get(str);
                 if (num == null) {
-                    el4.k("Attempting to launch an unregistered ActivityResultLauncher with contract ", t9Var, " and input ", obj, ". You must ensure the ActivityResultLauncher is registered before calling launch().");
+                    ol4.j("Attempting to launch an unregistered ActivityResultLauncher with contract ", t9Var, " and input ", obj, ". You must ensure the ActivityResultLauncher is registered before calling launch().");
                     return;
                 }
                 as2Var.d.add(str);
@@ -38,7 +38,7 @@ public final class v9 {
             default:
                 Integer num2 = (Integer) as2Var.b.get(str);
                 if (num2 == null) {
-                    el4.k("Attempting to launch an unregistered ActivityResultLauncher with contract ", t9Var, " and input ", obj, ". You must ensure the ActivityResultLauncher is registered before calling launch().");
+                    ol4.j("Attempting to launch an unregistered ActivityResultLauncher with contract ", t9Var, " and input ", obj, ". You must ensure the ActivityResultLauncher is registered before calling launch().");
                     return;
                 }
                 as2Var.d.add(str);

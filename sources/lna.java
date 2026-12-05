@@ -1,82 +1,55 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lna implements b1a, ln6 {
-    public final /* synthetic */ nna a;
+public final class lna extends ee9 {
+    public final /* synthetic */ ena a;
+    public final /* synthetic */ bqa b;
 
-    public /* synthetic */ lna(nna nnaVar) {
-        this.a = nnaVar;
+    public lna(bqa bqaVar, ena enaVar) {
+        this.b = bqaVar;
+        this.a = enaVar;
     }
 
-    @Override // b1a
-    public final boolean C1(int i) {
-        return true;
-    }
-
-    @Override // b1a
-    public final bm6 D0() {
-        return null;
-    }
-
-    @Override // ln6
-    public final boolean a(mn6 mn6Var, boolean z) {
-        int intValue = ((Integer) mn6Var.getTag()).intValue();
-        nna nnaVar = this.a;
-        TLObject E = nnaVar.E(intValue);
-        if (!(E instanceof TLRPC.ChannelParticipant)) {
-            return false;
-        }
-        TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) E;
-        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
-        tL_chatChannelParticipant.channelParticipant = channelParticipant;
-        tL_chatChannelParticipant.user_id = u87.C1(channelParticipant.peer);
-        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
-        tL_chatChannelParticipant.date = channelParticipant.date;
-        return nnaVar.s.G1.g(tL_chatChannelParticipant, true, !z, mn6Var);
-    }
-
-    @Override // b1a
-    public final bm6 a1() {
-        return null;
-    }
-
-    @Override // b1a
-    public final void o(int i) {
-        nna nnaVar = this.a;
-        nnaVar.f();
-        if (i != 1) {
+    @Override // ee9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, re9 re9Var) {
+        ena enaVar = this.a;
+        if (enaVar.h.getAdapter() == this.b.R) {
+            int S = RecyclerView.S(view);
+            rect.left = 0;
+            rect.bottom = 0;
+            fna fnaVar = enaVar.x;
+            fnaVar.z1();
+            if (S <= fnaVar.U) {
+                rect.top = 0;
+            } else {
+                rect.top = pl.M(2.0f);
+            }
+            rect.right = enaVar.x.C1(S) ? 0 : pl.M(2.0f);
             return;
         }
-        int i2 = nnaVar.r - 1;
-        nnaVar.r = i2;
-        if (i2 != 0) {
+        if (!(view instanceof fqa)) {
+            rect.left = 0;
+            rect.top = 0;
+            rect.bottom = 0;
+            rect.right = 0;
             return;
         }
-        int i3 = 0;
-        while (true) {
-            uoa uoaVar = nnaVar.s;
-            pna[] pnaVarArr = uoaVar.n0;
-            if (i3 >= pnaVarArr.length) {
-                return;
-            }
-            pna pnaVar = pnaVarArr[i3];
-            if (pnaVar.F == 7) {
-                if (nnaVar.h == 0) {
-                    pnaVar.w.e(false, true);
-                } else {
-                    uoaVar.j(pnaVar.h, 0, null);
-                }
-            }
-            i3++;
-        }
-    }
-
-    @Override // b1a
-    public final void X1(ArrayList arrayList) {
+        fqa fqaVar = (fqa) view;
+        enaVar.h.getClass();
+        int S2 = RecyclerView.S(fqaVar);
+        int i = enaVar.x.J;
+        fqaVar.b0 = S2 < i;
+        int i2 = S2 % i;
+        fqaVar.W = i2 == 0;
+        fqaVar.a0 = i2 == i - 1;
+        rect.left = 0;
+        rect.top = 0;
+        rect.bottom = 0;
+        rect.right = 0;
     }
 }

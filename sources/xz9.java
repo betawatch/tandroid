@@ -1,80 +1,46 @@
 // default package
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashMap;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class xz9 extends c43 {
-    public long b;
-    public long[] c;
-    public long[] d;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class xz9 extends ka {
+    public final zz9 c;
+    public final String d;
 
-    public static Serializable h(int i, d38 d38Var) {
-        if (i == 0) {
-            return Double.valueOf(Double.longBitsToDouble(d38Var.u()));
-        }
-        if (i == 1) {
-            return Boolean.valueOf(d38Var.A() == 1);
-        }
-        if (i == 2) {
-            return j(d38Var);
-        }
-        if (i != 3) {
-            if (i == 8) {
-                return i(d38Var);
-            }
-            if (i != 10) {
-                if (i != 11) {
-                    return null;
-                }
-                Date date = new Date((long) Double.longBitsToDouble(d38Var.u()));
-                d38Var.O(2);
-                return date;
-            }
-            int E = d38Var.E();
-            ArrayList arrayList = new ArrayList(E);
-            for (int i2 = 0; i2 < E; i2++) {
-                Serializable h = h(d38Var.A(), d38Var);
-                if (h != null) {
-                    arrayList.add(h);
-                }
-            }
-            return arrayList;
-        }
-        HashMap hashMap = new HashMap();
-        while (true) {
-            String j = j(d38Var);
-            int A = d38Var.A();
-            if (A == 9) {
-                return hashMap;
-            }
-            Serializable h2 = h(A, d38Var);
-            if (h2 != null) {
-                hashMap.put(j, h2);
-            }
-        }
+    public xz9(int i, String str) {
+        super(i, false);
+        this.d = str;
+        this.c = null;
     }
 
-    public static HashMap i(d38 d38Var) {
-        int E = d38Var.E();
-        HashMap hashMap = new HashMap(E);
-        for (int i = 0; i < E; i++) {
-            String j = j(d38Var);
-            Serializable h = h(d38Var.A(), d38Var);
-            if (h != null) {
-                hashMap.put(j, h);
-            }
+    public final boolean equals(Object obj) {
+        zz9 zz9Var;
+        if (this == obj) {
+            return true;
         }
-        return hashMap;
+        if (obj == null || xz9.class != obj.getClass()) {
+            return false;
+        }
+        xz9 xz9Var = (xz9) obj;
+        if (this.a != xz9Var.a) {
+            return false;
+        }
+        String str = this.d;
+        if (str != null) {
+            return Objects.equals(str, xz9Var.d);
+        }
+        zz9 zz9Var2 = this.c;
+        return zz9Var2 == null || (zz9Var = xz9Var.c) == null || zz9Var2.d == zz9Var.d;
     }
 
-    public static String j(d38 d38Var) {
-        int H = d38Var.H();
-        int i = d38Var.b;
-        d38Var.O(H);
-        return new String(d38Var.a, i, H);
+    public xz9(zz9 zz9Var) {
+        super(2, false);
+        this.c = zz9Var;
+    }
+
+    public xz9(int i) {
+        super(i, false);
+        this.c = null;
     }
 }

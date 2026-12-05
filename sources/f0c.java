@@ -1,20 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public enum f0c extends q2c {
-    public f0c() {
-        super("RawtextLessthanSign", 13);
-    }
-
-    @Override // q2c
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        if (kl1Var.m('/')) {
-            a0cVar.e();
-            a0cVar.a(q2c.E);
-        } else {
-            a0cVar.f('<');
-            a0cVar.c = q2c.e;
-        }
-    }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class f0c {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
 }

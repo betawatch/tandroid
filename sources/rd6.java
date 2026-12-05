@@ -1,6 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class rd6 extends td6 {
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class rd6 extends CharacterStyle {
+    public final float a = 0.75f;
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setAlpha((int) (this.a * textPaint.getAlpha()));
+    }
 }

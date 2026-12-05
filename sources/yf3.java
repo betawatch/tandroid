@@ -1,37 +1,144 @@
 // default package
 
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yf3 implements cg3 {
+public final /* synthetic */ class yf3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bg3 b;
+    public final /* synthetic */ ag3 b;
     public final /* synthetic */ Runnable c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ TimeUnit f;
+    public final /* synthetic */ p35 d;
 
-    public /* synthetic */ yf3(bg3 bg3Var, Runnable runnable, long j, long j2, TimeUnit timeUnit, byte b) {
+    public /* synthetic */ yf3(ag3 ag3Var, Runnable runnable, p35 p35Var, byte b) {
         this.a = b;
-        this.b = bg3Var;
+        this.b = ag3Var;
         this.c = runnable;
-        this.d = j;
-        this.e = j2;
-        this.f = timeUnit;
+        this.d = p35Var;
     }
 
-    @Override // cg3
-    public final ScheduledFuture a(vu2 vu2Var) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Runnable runnable = this.c;
-        bg3 bg3Var = this.b;
+        final p35 p35Var = this.d;
+        final Runnable runnable = this.c;
+        ag3 ag3Var = this.b;
         switch (b) {
             case 0:
-                return bg3Var.b.scheduleAtFixedRate(new zf3(bg3Var, runnable, vu2Var, (byte) 0), this.d, this.e, this.f);
+                final byte b2 = 0;
+                ag3Var.a.execute(new Runnable() { // from class: wf3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        p35 p35Var2 = p35Var;
+                        Runnable runnable2 = runnable;
+                        switch (b3) {
+                            case 0:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e) {
+                                    ((cg3) p35Var2.a).l(e);
+                                    throw e;
+                                }
+                            case 1:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e2) {
+                                    ((cg3) p35Var2.a).l(e2);
+                                    return;
+                                }
+                            default:
+                                cg3 cg3Var = (cg3) p35Var2.a;
+                                try {
+                                    runnable2.run();
+                                    cg3Var.k(null);
+                                    return;
+                                } catch (Exception e3) {
+                                    cg3Var.l(e3);
+                                    return;
+                                }
+                        }
+                    }
+                });
+                break;
+            case 1:
+                final byte b3 = 2;
+                ag3Var.a.execute(new Runnable() { // from class: wf3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        p35 p35Var2 = p35Var;
+                        Runnable runnable2 = runnable;
+                        switch (b32) {
+                            case 0:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e) {
+                                    ((cg3) p35Var2.a).l(e);
+                                    throw e;
+                                }
+                            case 1:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e2) {
+                                    ((cg3) p35Var2.a).l(e2);
+                                    return;
+                                }
+                            default:
+                                cg3 cg3Var = (cg3) p35Var2.a;
+                                try {
+                                    runnable2.run();
+                                    cg3Var.k(null);
+                                    return;
+                                } catch (Exception e3) {
+                                    cg3Var.l(e3);
+                                    return;
+                                }
+                        }
+                    }
+                });
+                break;
             default:
-                return bg3Var.b.scheduleWithFixedDelay(new zf3(bg3Var, runnable, vu2Var, (byte) 2), this.d, this.e, this.f);
+                final byte b4 = 1;
+                ag3Var.a.execute(new Runnable() { // from class: wf3
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b4;
+                        p35 p35Var2 = p35Var;
+                        Runnable runnable2 = runnable;
+                        switch (b32) {
+                            case 0:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e) {
+                                    ((cg3) p35Var2.a).l(e);
+                                    throw e;
+                                }
+                            case 1:
+                                try {
+                                    runnable2.run();
+                                    return;
+                                } catch (Exception e2) {
+                                    ((cg3) p35Var2.a).l(e2);
+                                    return;
+                                }
+                            default:
+                                cg3 cg3Var = (cg3) p35Var2.a;
+                                try {
+                                    runnable2.run();
+                                    cg3Var.k(null);
+                                    return;
+                                } catch (Exception e3) {
+                                    cg3Var.l(e3);
+                                    return;
+                                }
+                        }
+                    }
+                });
+                break;
         }
     }
 }

@@ -1,78 +1,26 @@
 // default package
 
-import org.telegram.ui.Wallet.c;
+import java.lang.ref.WeakReference;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class r55 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jic b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class r55 {
+    public final int a;
+    public final long c;
+    public final int d;
+    public final WeakReference f;
+    public String g;
+    public boolean h;
+    public final long e = System.currentTimeMillis();
+    public final String b = Long.toHexString(Utilities.b.nextLong());
 
-    public /* synthetic */ r55(c cVar, jic jicVar) {
-        this.a = (byte) 0;
-        this.b = jicVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jic jicVar = this.b;
-        switch (b) {
-            case 0:
-                c.m("getSecretPhrase: password request closed without a result");
-                jicVar.a(null, "WALLET_SEND_CANCELLED");
-                break;
-            case 1:
-                jicVar.a(null, "CANCELLED");
-                break;
-            case 2:
-                jicVar.a(null, "EMPTY");
-                break;
-            case 3:
-                jicVar.a(Boolean.FALSE, null);
-                break;
-            case 4:
-                jicVar.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
-                break;
-            case 5:
-                jicVar.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
-                break;
-            case 6:
-                ve4.b("StarsController.buy onCanceled");
-                pl.e3(new r55(jicVar, (byte) 3));
-                break;
-            case 7:
-                jicVar.a(null, Boolean.FALSE);
-                break;
-            case 8:
-                jicVar.a(null, "Wallet engine is closed");
-                break;
-            case 9:
-                jicVar.a(null, "NO_WALLET_ENGINE");
-                break;
-            case 10:
-                jicVar.a(null, "NO_WALLET_ENGINE");
-                break;
-            case 11:
-                jicVar.a(null, "Recovery phrase is required");
-                break;
-            case 12:
-                jicVar.a(null, "Transaction hash is required");
-                break;
-            case 13:
-                jicVar.a(null, "NO_WALLET_ENGINE");
-                break;
-            case 14:
-                jicVar.a(null, "NO_WALLET_ENGINE");
-                break;
-            default:
-                jicVar.a(null, "NO_WALLET_ENGINE");
-                break;
-        }
-    }
-
-    public /* synthetic */ r55(jic jicVar, byte b) {
-        this.a = b;
-        this.b = jicVar;
+    public r55(int i, long j, e eVar) {
+        this.a = i;
+        this.c = j;
+        this.d = ConnectionsManager.getInstance(i).getCurrentTime();
+        this.f = new WeakReference(eVar);
     }
 }

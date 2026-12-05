@@ -1,17 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class ju3 {
-    public final int a;
-    public final int[] b;
-    public final int[] c;
-    public final int[] d;
+import java.util.concurrent.TimeUnit;
 
-    public ju3(int i, int[] iArr, int[] iArr2, int[] iArr3) {
-        this.a = i;
-        this.b = iArr;
-        this.c = iArr2;
-        this.d = iArr3;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public enum ju3 {
+    b(TimeUnit.NANOSECONDS),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(TimeUnit.MICROSECONDS),
+    c(TimeUnit.MILLISECONDS),
+    d(TimeUnit.SECONDS),
+    e(TimeUnit.MINUTES),
+    f(TimeUnit.HOURS),
+    h(TimeUnit.DAYS);
+
+    public final TimeUnit a;
+
+    ju3(TimeUnit timeUnit) {
+        this.a = timeUnit;
     }
 }

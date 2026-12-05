@@ -1,22 +1,42 @@
 // default package
 
-import org.webrtc.RendererCommon;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class gqc implements RendererCommon.RendererEvents {
-    public final /* synthetic */ qqc a;
+public final class gqc extends h96 {
+    public final /* synthetic */ eh2 r;
 
-    public gqc(qqc qqcVar) {
-        this.a = qqcVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gqc(eh2 eh2Var, Context context) {
+        super(context);
+        this.r = eh2Var;
     }
 
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        pl.e3(new byb(this, (byte) 29));
-    }
-
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
+    
+        if ((pl.M(21.0f) + r6.getRight()) > ((lqc) r5.r.J).getMeasuredWidth()) goto L12;
+     */
+    @Override // h96, qe9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, pe9 pe9Var) {
+        int j = j(o(), view);
+        if (j > 0 || (j == 0 && view.getLeft() - pl.M(21.0f) < 0)) {
+            j += pl.M(60.0f);
+        } else {
+            if (j >= 0) {
+                if (j == 0) {
+                }
+            }
+            j -= pl.M(60.0f);
+        }
+        int k = k(p(), view);
+        int max = Math.max(rt7.J2, m((int) Math.sqrt((k * k) + (j * j))));
+        if (max > 0) {
+            pe9Var.b(-j, -k, max, this.j);
+        }
     }
 }

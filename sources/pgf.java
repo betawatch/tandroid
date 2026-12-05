@@ -1,96 +1,36 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Build;
-import android.os.IBinder;
-import android.os.StrictMode;
-import java.util.HashMap;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class pgf implements ServiceConnection {
-    public final HashMap a = new HashMap();
-    public byte b = 2;
-    public boolean c;
-    public IBinder d;
-    public final fef e;
-    public ComponentName f;
-    public final /* synthetic */ rkf h;
+public final class pgf extends rrf {
+    private static final pgf zzb;
+    private int zzd;
+    private int zze;
 
-    public pgf(rkf rkfVar, fef fefVar) {
-        this.h = rkfVar;
-        this.e = fefVar;
+    static {
+        pgf pgfVar = new pgf();
+        zzb = pgfVar;
+        rrf.e(pgf.class, pgfVar);
     }
 
-    public final su2 a(String str) {
-        try {
-            Intent a = jid.a(this.h.b, this.e);
-            this.b = (byte) 3;
-            StrictMode.VmPolicy vmPolicy = StrictMode.getVmPolicy();
-            if (Build.VERSION.SDK_INT >= 31) {
-                StrictMode.setVmPolicy(qsd.a(new StrictMode.VmPolicy.Builder(vmPolicy)).build());
-            }
-            try {
-                rkf rkfVar = this.h;
-                vu2 vu2Var = rkfVar.d;
-                Context context = rkfVar.b;
-                fef fefVar = this.e;
-                boolean N = vu2Var.N(context, str, a, this, 4225);
-                this.c = N;
-                if (N) {
-                    rkfVar.c.sendMessageDelayed(rkfVar.c.obtainMessage(1, fefVar), rkfVar.f);
-                    return su2.f;
-                }
-                this.b = (byte) 2;
-                try {
-                    rkfVar.d.L(rkfVar.b, this);
-                } catch (IllegalArgumentException unused) {
-                }
-                return new su2(16, null, null);
-            } finally {
-                StrictMode.setVmPolicy(vmPolicy);
-            }
-        } catch (yhd e) {
-            return e.a;
+    @Override // rrf
+    public final Object h(int i, rrf rrfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onBindingDied(ComponentName componentName) {
-        onServiceDisconnected(componentName);
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        rkf rkfVar = this.h;
-        synchronized (rkfVar.a) {
-            rkfVar.c.removeMessages(1, this.e);
-            this.d = iBinder;
-            this.f = componentName;
-            Iterator it = this.a.values().iterator();
-            while (it.hasNext()) {
-                ((ServiceConnection) it.next()).onServiceConnected(componentName, iBinder);
-            }
-            this.b = (byte) 1;
+        if (i2 == 2) {
+            return new otf(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", yrf.r});
         }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        rkf rkfVar = this.h;
-        synchronized (rkfVar.a) {
-            rkfVar.c.removeMessages(1, this.e);
-            this.d = null;
-            this.f = componentName;
-            Iterator it = this.a.values().iterator();
-            while (it.hasNext()) {
-                ((ServiceConnection) it.next()).onServiceDisconnected(componentName);
-            }
-            this.b = (byte) 2;
+        if (i2 == 3) {
+            return new pgf();
         }
+        if (i2 == 4) {
+            return new rle(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

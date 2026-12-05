@@ -1,98 +1,61 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class fm9 extends Drawable {
-    public final Context a;
-    public final Drawable b;
-    public Drawable c;
-    public int d;
-    public int e;
-    public Drawable f;
-    public boolean g;
+public final class fm9 implements wtb {
+    public final /* synthetic */ Layout a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ hm9 d;
 
-    public fm9(Context context, int i) {
-        Drawable e = a10.e(context, i);
-        this.d = wtb.d6;
-        this.g = true;
-        this.a = context;
-        this.b = e;
+    public fm9(hm9 hm9Var, Layout layout, int i, int i2) {
+        this.d = hm9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
-    public final void a(boolean z) {
-        if (this.g == z) {
-            return;
+    @Override // wtb
+    public final Layout a() {
+        return this.a;
+    }
+
+    @Override // wtb
+    public final Rect c() {
+        return null;
+    }
+
+    @Override // wtb
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override // wtb
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override // wtb
+    public final CharSequence getText() {
+        kl0 kl0Var = this.d.f;
+        if (kl0Var == null) {
+            return "";
         }
-        this.g = z;
-        invalidateSelf();
+        TL_iv.PageBlock pageBlock = kl0Var.b;
+        return pageBlock instanceof TL_iv.pageBlockDetails ? bt9.r(((TL_iv.pageBlockDetails) pageBlock).title, null, true) : "";
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int centerX = bounds.centerX();
-        int centerY = bounds.centerY();
-        Drawable drawable = this.b;
-        drawable.setBounds(dq1.A(2, centerX, drawable), dq1.y(2, centerY, drawable), dq1.w(2, centerX, drawable), dq1.j(2, centerY, drawable));
-        drawable.draw(canvas);
-        if (this.g) {
-            int M = pl.M(9.0f) + centerX;
-            int M2 = pl.M(9.0f) + centerY;
-            int w0 = wtb.w0(null, this.d, false);
-            Drawable drawable2 = this.c;
-            Context context = this.a;
-            if (drawable2 == null) {
-                Drawable e = a10.e(context, R.drawable.star_premium_cutout);
-                this.c = e;
-                this.e = w0;
-                e.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
-            }
-            if (w0 != this.e) {
-                Drawable drawable3 = this.c;
-                this.e = w0;
-                drawable3.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
-            }
-            if (this.f == null) {
-                this.f = a10.e(context, R.drawable.star_premium);
-            }
-            this.c.setBounds(M - pl.M(9.0f), M2 - pl.M(9.0f), pl.M(9.0f) + M, pl.M(9.0f) + M2);
-            this.c.draw(canvas);
-            this.f.setBounds(M - pl.M(9.0f), M2 - pl.M(9.0f), pl.M(9.0f) + M, pl.M(9.0f) + M2);
-            this.f.draw(canvas);
-        }
+    @Override // wtb
+    public final int getX() {
+        return this.b;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return Math.max(pl.M(38.0f), this.b.getIntrinsicHeight());
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return Math.max(pl.M(38.0f), this.b.getIntrinsicWidth());
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return this.b.getOpacity();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.b.setColorFilter(colorFilter);
+    @Override // wtb
+    public final int getY() {
+        return this.c;
     }
 }

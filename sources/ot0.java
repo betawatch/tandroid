@@ -18,9 +18,9 @@ import org.webrtc.AudioTrack;
 import org.webrtc.MediaStream;
 import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ot0 implements bdc, rf3, nd, NativeLifecycleLock.NativePointerCallable, bc9, og7, lx9, omb {
+public final /* synthetic */ class ot0 implements qec, qf3, nd, NativeLifecycleLock.NativePointerCallable, id9, yg7, sy9, bob {
     public final /* synthetic */ byte a;
     public final /* synthetic */ long b;
     public final /* synthetic */ Object c;
@@ -33,23 +33,23 @@ public final /* synthetic */ class ot0 implements bdc, rf3, nd, NativeLifecycleL
         this.d = obj2;
     }
 
-    @Override // og7
+    @Override // yg7
     public final void a(boolean z, TLRPC.TL_chatAdminRights tL_chatAdminRights, String str) {
-        pl.e3(new tt0((mw8) this.c, this.b, tL_chatAdminRights, str, z, (sl3) this.d));
+        pl.e3(new tt0((sx8) this.c, this.b, tL_chatAdminRights, str, z, (rl3) this.d));
     }
 
-    @Override // lx9
+    @Override // sy9
     public final Object apply(Object obj) {
         String str = (String) this.c;
         SQLiteDatabase sQLiteDatabase = (SQLiteDatabase) obj;
-        byte b = ((ei6) this.d).a;
+        byte b = ((oi6) this.d).a;
         Cursor rawQuery = sQLiteDatabase.rawQuery("SELECT 1 FROM log_event_dropped WHERE log_source = ? AND reason = ?", new String[]{str, Integer.toString(b)});
         try {
             boolean z = rawQuery.getCount() > 0;
             rawQuery.close();
             long j = this.b;
             if (z) {
-                sQLiteDatabase.execSQL(op8.n(j, "UPDATE log_event_dropped SET events_dropped_count = events_dropped_count + ", " WHERE log_source = ? AND reason = ?"), new String[]{str, Integer.toString(b)});
+                sQLiteDatabase.execSQL(xq8.n(j, "UPDATE log_event_dropped SET events_dropped_count = events_dropped_count + ", " WHERE log_source = ? AND reason = ?"), new String[]{str, Integer.toString(b)});
                 return null;
             }
             ContentValues contentValues = new ContentValues();
@@ -71,38 +71,38 @@ public final /* synthetic */ class ot0 implements bdc, rf3, nd, NativeLifecycleL
         return lambda$addTrack$0;
     }
 
-    @Override // bc9
-    public final boolean f0(View view) {
+    @Override // id9
+    public final boolean e0(View view) {
         return false;
     }
 
-    @Override // bdc
-    public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        ((zt0) this.c).p0(true, this.b, tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.d);
-    }
-
-    @Override // bc9
-    public final void h(float f, float f2, int i, View view) {
+    @Override // id9
+    public final void f(float f, float f2, int i, View view) {
         ProfileActivity profileActivity = (ProfileActivity) this.c;
         Context context = (Context) this.d;
         RectF rectF = ProfileActivity.a7;
         profileActivity.y2(context, this.b, view, i, f, f2);
     }
 
-    @Override // rf3
-    public final void i(f29 f29Var) {
-        ((x03) f29Var.get()).d((String) this.c, this.b, (mb0) this.d);
+    @Override // qf3
+    public final void h(m39 m39Var) {
+        ((w03) m39Var.get()).d((String) this.c, this.b, (mb0) this.d);
     }
 
-    @Override // omb
-    public final Object m() {
+    @Override // bob
+    public final Object i() {
         za0 za0Var = (za0) this.c;
         rb0 rb0Var = (rb0) this.d;
-        nx9 nx9Var = (nx9) za0Var.c;
-        long e = ((fl2) za0Var.g).e() + this.b;
-        nx9Var.getClass();
-        nx9Var.c(new i12(e, rb0Var));
+        uy9 uy9Var = (uy9) za0Var.c;
+        long e = ((el2) za0Var.g).e() + this.b;
+        uy9Var.getClass();
+        uy9Var.c(new h12(e, rb0Var));
         return null;
+    }
+
+    @Override // qec
+    public final void j(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+        ((zt0) this.c).p0(true, this.b, tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.d);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -117,52 +117,52 @@ public final /* synthetic */ class ot0 implements bdc, rf3, nd, NativeLifecycleL
         Object obj2 = this.c;
         switch (b) {
             case 2:
-                w33 w33Var = (w33) obj2;
+                v33 v33Var = (v33) obj2;
                 b61 b61Var = (b61) obj;
                 if (!b61Var.R) {
                     b61Var.setLoading(true);
                     TL_phone.getGroupCallStreamRtmpUrl getgroupcallstreamrtmpurl = new TL_phone.getGroupCallStreamRtmpUrl();
-                    getgroupcallstreamrtmpurl.peer = ah7.s1(w33Var.a).j1(j);
+                    getgroupcallstreamrtmpurl.peer = kh7.s1(v33Var.a).j1(j);
                     getgroupcallstreamrtmpurl.revoke = true;
-                    ConnectionsManager.getInstance(w33Var.a).sendRequest(getgroupcallstreamrtmpurl, new u33(w33Var, b61Var, objArr == true ? 1 : 0));
+                    ConnectionsManager.getInstance(v33Var.a).sendRequest(getgroupcallstreamrtmpurl, new t33(v33Var, b61Var, objArr == true ? 1 : 0));
                     break;
                 }
                 break;
             case 3:
                 e eVar = (e) obj2;
                 TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                qo1 qo1Var = new qo1((Object) eVar, this.b, (e) twoStepVerificationActivity, obj, (byte) 3);
+                zo1 zo1Var = new zo1((Object) eVar, this.b, (e) twoStepVerificationActivity, obj, (byte) 3);
                 twoStepVerificationActivity.a0 = (byte) 1;
-                twoStepVerificationActivity.c0 = qo1Var;
-                twoStepVerificationActivity.x0(new a55(eVar, twoStepVerificationActivity, objArr2 == true ? 1 : 0));
+                twoStepVerificationActivity.c0 = zo1Var;
+                twoStepVerificationActivity.x0(new i55(eVar, twoStepVerificationActivity, objArr2 == true ? 1 : 0));
                 break;
             case 4:
-                fd5 fd5Var = (fd5) obj2;
-                ah7.s1(fd5Var.j1.a).k(fd5Var.U0(), (TLRPC.User) obj, null, (e) fd5Var.X1.N().getFragmentStack().get(fd5Var.X1.N().getFragmentStack().size() - 1), false, new wt((Object) fd5Var, j, (byte) 16), null);
+                nd5 nd5Var = (nd5) obj2;
+                kh7.s1(nd5Var.j1.a).k(nd5Var.U0(), (TLRPC.User) obj, null, (e) nd5Var.X1.N().getFragmentStack().get(nd5Var.X1.N().getFragmentStack().size() - 1), false, new wt((Object) nd5Var, j, (byte) 16), null);
                 break;
             case 9:
-                q0b q0bVar = (q0b) obj2;
+                d2b d2bVar = (d2b) obj2;
                 k11 g = qdVar.g(-1, true, true);
                 g.d();
                 TL_stars.deleteStarGift deletestargift = new TL_stars.deleteStarGift();
                 deletestargift.stargift = (TL_stars.InputSavedStarGift) obj;
-                ConnectionsManager.getInstance(q0bVar.a).sendRequest(deletestargift, new qc7((Object) q0bVar, (Object) g, this.b, (byte) 16));
+                ConnectionsManager.getInstance(d2bVar.a).sendRequest(deletestargift, new gd7((Object) d2bVar, (Object) g, this.b, (byte) 16));
                 break;
             default:
-                nfb nfbVar = (nfb) obj2;
+                ahb ahbVar = (ahb) obj2;
                 ArrayList arrayList = (ArrayList) obj;
-                nfbVar.d.put(Long.valueOf(j), arrayList);
+                ahbVar.d.put(Long.valueOf(j), arrayList);
                 int size = arrayList.size();
                 while (i2 < size) {
                     Object obj3 = arrayList.get(i2);
                     i2++;
-                    nfbVar.b.k(((Long) obj3).longValue(), Boolean.TRUE);
+                    ahbVar.b.k(((Long) obj3).longValue(), Boolean.TRUE);
                 }
-                nfbVar.j(true);
-                nfbVar.f(true);
-                nfbVar.g(true);
+                ahbVar.j(true);
+                ahbVar.f(true);
+                ahbVar.g(true);
                 qdVar.dismiss();
-                nfbVar.y.M = true;
+                ahbVar.y.M = true;
                 break;
         }
     }
@@ -174,7 +174,7 @@ public final /* synthetic */ class ot0 implements bdc, rf3, nd, NativeLifecycleL
         this.b = j;
     }
 
-    @Override // bc9
-    public final void J(View view, float f, float f2) {
+    @Override // id9
+    public final void H(View view, float f, float f2) {
     }
 }

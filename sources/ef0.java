@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.TimeZone;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class ef0 {
     public int a;
@@ -24,43 +24,43 @@ public final class ef0 {
     public final Object e;
     public Object f;
 
-    public ef0(rk2 rk2Var, byte[] bArr) {
-        this.f = rk2Var;
-        this.a = rk2Var.e;
-        this.c = rk2Var.d;
-        this.d = rk2Var.f;
-        aoe aoeVar = new aoe();
-        aoeVar.a = 0L;
-        aoeVar.b = 0L;
-        aoeVar.c = 0;
-        if (foe.a == null) {
-            synchronized (rge.a) {
-                if (foe.a == null) {
-                    foe.a = new foe[0];
+    public ef0(qk2 qk2Var, byte[] bArr) {
+        this.f = qk2Var;
+        this.a = qk2Var.e;
+        this.c = qk2Var.d;
+        this.d = qk2Var.f;
+        qpe qpeVar = new qpe();
+        qpeVar.a = 0L;
+        qpeVar.b = 0L;
+        qpeVar.c = 0;
+        if (vpe.a == null) {
+            synchronized (hie.a) {
+                if (vpe.a == null) {
+                    vpe.a = new vpe[0];
                 }
             }
         }
-        aoeVar.d = foe.a;
-        byte[] bArr2 = xsd.b;
-        aoeVar.e = bArr2;
-        aoeVar.f = bArr2;
-        aoeVar.h = "";
-        aoeVar.n = "";
-        aoeVar.r = "";
-        aoeVar.s = 180000L;
-        aoeVar.w = bArr2;
-        aoeVar.x = "";
-        aoeVar.y = xsd.a;
-        aoeVar.E = false;
-        this.e = aoeVar;
+        qpeVar.d = vpe.a;
+        byte[] bArr2 = nud.b;
+        qpeVar.e = bArr2;
+        qpeVar.f = bArr2;
+        qpeVar.h = "";
+        qpeVar.n = "";
+        qpeVar.r = "";
+        qpeVar.s = 180000L;
+        qpeVar.w = bArr2;
+        qpeVar.x = "";
+        qpeVar.y = nud.a;
+        qpeVar.E = false;
+        this.e = qpeVar;
         this.b = false;
-        aoeVar.E = qgd.a(rk2Var.a);
-        rk2Var.h.getClass();
-        aoeVar.a = System.currentTimeMillis();
-        rk2Var.h.getClass();
-        aoeVar.b = SystemClock.elapsedRealtime();
-        aoeVar.s = TimeZone.getDefault().getOffset(aoeVar.a) / 1000;
-        aoeVar.f = bArr;
+        qpeVar.E = fid.a(qk2Var.a);
+        qk2Var.h.getClass();
+        qpeVar.a = System.currentTimeMillis();
+        qk2Var.h.getClass();
+        qpeVar.b = SystemClock.elapsedRealtime();
+        qpeVar.s = TimeZone.getDefault().getOffset(qpeVar.a) / 1000;
+        qpeVar.f = bArr;
     }
 
     /* JADX WARN: Removed duplicated region for block: B:22:0x0165  */
@@ -75,10 +75,10 @@ public final class ef0 {
         long parseLong;
         long parseLong2;
         boolean g;
-        mme mmeVar;
-        rk2 rk2Var = (rk2) this.f;
+        boe boeVar;
+        qk2 qk2Var = (qk2) this.f;
         if (this.b) {
-            knb.g("do not reuse LogEventBuilder");
+            xob.c("do not reuse LogEventBuilder");
             return;
         }
         boolean z = true;
@@ -86,16 +86,16 @@ public final class ef0 {
         z = true;
         z = true;
         this.b = true;
-        mmf mmfVar = new mmf(rk2Var.b, rk2Var.c, this.a, (String) this.c, (oie) this.d);
-        aoe aoeVar = (aoe) this.e;
-        u4e u4eVar = new u4e(mmfVar, aoeVar);
-        Context context = rk2Var.i.a;
+        bof bofVar = new bof(qk2Var.b, qk2Var.c, this.a, (String) this.c, (dke) this.d);
+        qpe qpeVar = (qpe) this.e;
+        k6e k6eVar = new k6e(bofVar, qpeVar);
+        Context context = qk2Var.i.a;
         byte b = 0;
-        int i2 = aoeVar != null ? aoeVar.c : 0;
-        boolean booleanValue = ((Boolean) wif.i.a()).booleanValue();
-        fdd fddVar = null;
-        String str3 = mmfVar.h;
-        int i3 = mmfVar.c;
+        int i2 = qpeVar != null ? qpeVar.c : 0;
+        boolean booleanValue = ((Boolean) lkf.i.a()).booleanValue();
+        ued uedVar = null;
+        String str3 = bofVar.h;
+        int i3 = bofVar.c;
         if (booleanValue) {
             if (str3 == null || str3.isEmpty()) {
                 str3 = i3 >= 0 ? String.valueOf(i3) : null;
@@ -104,28 +104,28 @@ public final class ef0 {
                 if (context == null) {
                     e = Collections.EMPTY_LIST;
                 } else {
-                    ConcurrentHashMap concurrentHashMap = wif.e;
-                    qhd qhdVar = (qhd) concurrentHashMap.get(str3);
-                    if (qhdVar == null) {
-                        ys9 ys9Var = wif.c;
-                        nme f = nme.f();
-                        ys9Var.getClass();
-                        kjd kjdVar = new kjd(ys9Var, str3, f);
-                        qhdVar = (qhd) concurrentHashMap.putIfAbsent(str3, kjdVar);
-                        if (qhdVar == null) {
-                            qhdVar = kjdVar;
+                    ConcurrentHashMap concurrentHashMap = lkf.e;
+                    fjd fjdVar = (fjd) concurrentHashMap.get(str3);
+                    if (fjdVar == null) {
+                        du9 du9Var = lkf.c;
+                        coe f = coe.f();
+                        du9Var.getClass();
+                        ald aldVar = new ald(du9Var, str3, f);
+                        fjdVar = (fjd) concurrentHashMap.putIfAbsent(str3, aldVar);
+                        if (fjdVar == null) {
+                            fjdVar = aldVar;
                         }
                     }
-                    e = ((nme) qhdVar.a()).e();
+                    e = ((coe) fjdVar.a()).e();
                 }
                 Iterator it = e.iterator();
                 while (true) {
                     if (!it.hasNext()) {
                         break;
                     }
-                    mme mmeVar2 = (mme) it.next();
-                    if (!mmeVar2.f() || mmeVar2.e() == 0 || mmeVar2.e() == i2) {
-                        if (!wif.b(wif.a(wif.d(context), mmeVar2.g()), mmeVar2.h(), mmeVar2.i())) {
+                    boe boeVar2 = (boe) it.next();
+                    if (!boeVar2.f() || boeVar2.e() == 0 || boeVar2.e() == i2) {
+                        if (!lkf.b(lkf.a(lkf.d(context), boeVar2.g()), boeVar2.h(), boeVar2.i())) {
                             z = false;
                             break;
                         }
@@ -137,19 +137,19 @@ public final class ef0 {
                 str3 = i3 >= 0 ? String.valueOf(i3) : null;
             }
             if (str3 != null) {
-                if (context == null || !wif.c(context)) {
+                if (context == null || !lkf.c(context)) {
                     str = null;
                 } else {
-                    HashMap hashMap = wif.f;
-                    qhd qhdVar2 = (qhd) hashMap.get(str3);
-                    if (qhdVar2 == null) {
-                        ys9 ys9Var2 = wif.d;
-                        ys9Var2.getClass();
-                        zid zidVar = new zid(ys9Var2, str3, fddVar, z ? (byte) 1 : (byte) 0);
-                        hashMap.put(str3, zidVar);
-                        qhdVar2 = zidVar;
+                    HashMap hashMap = lkf.f;
+                    fjd fjdVar2 = (fjd) hashMap.get(str3);
+                    if (fjdVar2 == null) {
+                        du9 du9Var2 = lkf.d;
+                        du9Var2.getClass();
+                        pkd pkdVar = new pkd(du9Var2, str3, uedVar, z ? (byte) 1 : (byte) 0);
+                        hashMap.put(str3, pkdVar);
+                        fjdVar2 = pkdVar;
                     }
-                    str = (String) qhdVar2.a();
+                    str = (String) fjdVar2.a();
                 }
                 if (str != null) {
                     int indexOf = str.indexOf(44);
@@ -178,47 +178,47 @@ public final class ef0 {
                             sb.append(parseLong2);
                             Log.e("LogSamplerImpl", sb.toString());
                         } else {
-                            lme j = mme.j();
+                            aoe j = boe.j();
                             j.b();
-                            ((mme) j.b).k(str2);
+                            ((boe) j.b).k(str2);
                             j.b();
-                            ((mme) j.b).l(parseLong);
+                            ((boe) j.b).l(parseLong);
                             j.b();
-                            ((mme) j.b).m(parseLong2);
-                            eud c = j.c();
+                            ((boe) j.b).m(parseLong2);
+                            uvd c = j.c();
                             byte byteValue = ((Byte) c.a(1)).byteValue();
                             if (byteValue == 1) {
                                 g = true;
                             } else if (byteValue == 0) {
                                 g = false;
                             } else {
-                                b5e b5eVar = b5e.c;
-                                b5eVar.getClass();
-                                g = b5eVar.a(c.getClass()).g(c);
+                                r6e r6eVar = r6e.c;
+                                r6eVar.getClass();
+                                g = r6eVar.a(c.getClass()).g(c);
                                 c.a(2);
                             }
                             if (!g) {
                                 throw new qr2();
                             }
-                            mmeVar = (mme) c;
-                            if (mmeVar != null) {
-                                z = wif.b(wif.a(wif.d(context), mmeVar.g()), mmeVar.h(), mmeVar.i());
+                            boeVar = (boe) c;
+                            if (boeVar != null) {
+                                z = lkf.b(lkf.a(lkf.d(context), boeVar.g()), boeVar.h(), boeVar.i());
                             }
                         }
                     }
                 }
-                mmeVar = null;
-                if (mmeVar != null) {
+                boeVar = null;
+                if (boeVar != null) {
                 }
             }
         }
         if (!z) {
-            new x7b(fddVar, b).a(Status.e);
+            new k9b(uedVar, b).a(Status.e);
             return;
         }
-        jd4 jd4Var = rk2Var.g;
-        jd4Var.getClass();
-        jd4Var.d(2, new ine(u4eVar, jd4Var.i));
+        sd4 sd4Var = qk2Var.g;
+        sd4Var.getClass();
+        sd4Var.d(2, new xoe(k6eVar, sd4Var.i));
     }
 
     public final Object b() {

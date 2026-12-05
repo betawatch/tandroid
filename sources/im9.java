@@ -1,18 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class im9 {
-    public static final im9 e = new im9(-1, 0, 0, -1);
-    public final long a;
-    public final int b;
-    public final int c;
-    public final int d;
+import android.content.Context;
+import android.view.View;
 
-    public im9(int i, int i2, int i3, long j) {
-        this.a = j;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class im9 extends qfc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        qfc.h(new im9());
+    }
+
+    @Override // qfc
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+        ((jm9) view).c = (kl0) rfcVar.H;
+    }
+
+    @Override // qfc
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
+        return new jm9(context, hvbVar);
+    }
+
+    @Override // qfc
+    public final boolean f() {
+        return false;
     }
 }

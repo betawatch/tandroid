@@ -15,7 +15,7 @@ import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 import org.telegram.messenger.voip.NativeInstance;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class d11 {
     public final NativeInstance a;
@@ -102,7 +102,7 @@ public final class d11 {
                 c11 c11Var2 = c11Var;
                 byte[] bArr = v01Var.d;
                 int i = a.b;
-                c11Var2.c.post(new ub7((Object) c11Var2, j, (Object) Arrays.copyOfRange(bArr, i, a.c + i), a.a, (byte) 3));
+                c11Var2.c.post(new fc7((Object) c11Var2, j, (Object) Arrays.copyOfRange(bArr, i, a.c + i), a.a, (byte) 3));
                 return true;
             }
             Long l2 = (Long) this.h.get(str);
@@ -119,7 +119,7 @@ public final class d11 {
 
     public final void b(String str, Throwable th) {
         if (e21.a) {
-            ve4.e("[BroadcastHwVideo] " + str + " falls back to software", th);
+            ef4.e("[BroadcastHwVideo] " + str + " falls back to software", th);
         }
         this.c.add(str);
         HashSet hashSet = new HashSet(this.d);

@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class f extends AnimatorListenerAdapter {
     public final /* synthetic */ o a;
@@ -30,20 +30,20 @@ public final class f extends AnimatorListenerAdapter {
             if (fxVar != null) {
                 fxVar.z();
             }
-            Object l = en4.l(1, oVar.e0);
+            Object m = tg4.m(1, oVar.e0);
             oVar.Q0.Q(oVar.v0[0].b);
-            zrb zrbVar = oVar.Q0;
-            zrbVar.z0 = oVar.v0[0].d;
-            zrbVar.e(true);
+            mtb mtbVar = oVar.Q0;
+            mtbVar.z0 = oVar.v0[0].d;
+            mtbVar.e(true);
             oVar.g0(false);
             oVar.d0();
             oVar.v0[1].a();
             oVar.v0[1].setVisibility(8);
-            if (l instanceof mw) {
-                ((mw) l).a();
+            if (m instanceof mw) {
+                ((mw) m).a();
             }
-            if (l instanceof TLRPC.WebPage) {
-                j4d.o((TLRPC.WebPage) l);
+            if (m instanceof TLRPC.WebPage) {
+                y5d.o((TLRPC.WebPage) m);
             }
         } else if (fxVar != null) {
             fxVar.release();

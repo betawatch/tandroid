@@ -1,38 +1,55 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class tq5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uq5 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
 
-    public /* synthetic */ tq5(uq5 uq5Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = uq5Var;
-        this.c = j;
-        this.d = j2;
+    public /* synthetic */ tq5(int i, String str, boolean z) {
+        this.c = i;
+        this.b = str;
+        this.d = z;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        boolean z = this.d;
+        int i = this.c;
+        String str = this.b;
+        switch (b) {
             case 0:
-                uq5 uq5Var = this.b;
-                ConcurrentHashMap concurrentHashMap = uq5Var.i.u;
-                String str = uq5Var.a;
-                long j = this.c;
-                long j2 = this.d;
-                concurrentHashMap.put(str, new long[]{j, j2});
-                pl.e3(new tq5(uq5Var, j, j2, (byte) 1));
+                rt7.f(i).k(rt7.X1, str, Boolean.valueOf(z));
                 break;
             default:
-                uq5 uq5Var2 = this.b;
-                es7.f(uq5Var2.h).k(es7.X1, uq5Var2.a, Long.valueOf(this.c), Long.valueOf(this.d));
+                q8d q8dVar = (q8d) t8d.a.get(str);
+                if (q8dVar != null && q8dVar.v != null) {
+                    if (!t8d.g.contains(q8dVar)) {
+                        q8dVar.M = i;
+                        q8dVar.N = z;
+                        ArrayList arrayList = t8d.f;
+                        arrayList.remove(q8dVar);
+                        arrayList.add(q8dVar);
+                        t8d.o();
+                        break;
+                    } else {
+                        q8dVar.M = i;
+                        q8dVar.v.m(i);
+                        break;
+                    }
+                }
                 break;
         }
+    }
+
+    public /* synthetic */ tq5(String str, int i, boolean z) {
+        this.b = str;
+        this.c = i;
+        this.d = z;
     }
 }

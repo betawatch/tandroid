@@ -1,36 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class z7f {
-    public final xoe a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
+import java.util.concurrent.Executor;
 
-    public z7f(xoe xoeVar, String str, Object[] objArr) {
-        this.a = xoeVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 13;
-        int i3 = 1;
-        while (true) {
-            int i4 = i3 + 1;
-            char charAt2 = str.charAt(i3);
-            if (charAt2 < 55296) {
-                this.d = i | (charAt2 << i2);
-                return;
-            } else {
-                i |= (charAt2 & 8191) << i2;
-                i2 += 13;
-                i3 = i4;
-            }
-        }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public abstract class z7f {
+    public static k0e a(nlb nlbVar) {
+        fud fudVar = (fud) al7.c().a(fud.class);
+        tze tzeVar = (tze) fudVar.a.c(nlbVar);
+        Executor executor = (Executor) fudVar.b.a.get();
+        orf b = wrf.b();
+        k0e k0eVar = new k0e(tzeVar, executor);
+        jg4 jg4Var = new jg4();
+        jg4Var.c = shf.b;
+        wqb wqbVar = new wqb((byte) 18, false);
+        wqbVar.c = nlbVar.a();
+        wqbVar.b = jif.b;
+        jg4Var.d = new unf(wqbVar);
+        wub.c(1, new ee1(b, new ey(jg4Var, 1), mif.O4, b.c(), (byte) 5));
+        return k0eVar;
     }
 }

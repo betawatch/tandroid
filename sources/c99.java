@@ -1,195 +1,80 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Rect;
+import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
-import j$.util.Objects;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class c99 extends k64 {
-    public boolean A0;
-    public float B0;
-    public gsa s0;
-    public vfb t0;
-    public vfb u0;
-    public z89 v0;
-    public z89 w0;
-    public ga9 x0;
-    public um y0;
-    public um z0;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class c99 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final RadioButton c;
+    public byte d;
 
-    @Override // k64, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        gsa gsaVar = this.s0;
-        int padding = getPadding();
-        float e = this.z0.e(false, 1.0f);
-        if (e == 1.0f) {
-            this.u0 = null;
-        }
-        canvas.save();
-        float f = this.B0;
-        canvas.scale(f, f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        vfb vfbVar = this.u0;
-        if (vfbVar != null) {
-            vfbVar.e = (int) ((1.0f - e) * 255.0f);
-            vfbVar.setBounds(padding, padding, ((int) gsaVar.a) - padding, ((int) gsaVar.b) - padding);
-            this.u0.draw(canvas);
-        }
-        vfb vfbVar2 = this.t0;
-        vfbVar2.e = (int) (e * 255.0f);
-        vfbVar2.setBounds(padding, padding, ((int) gsaVar.a) - padding, ((int) gsaVar.b) - padding);
-        this.t0.draw(canvas);
-        Rect rect = pl.Q;
-        float width = (this.t0.getBounds().width() * 0.61f) / 2.0f;
-        rect.set((int) (this.t0.getBounds().centerX() - width), (int) (this.t0.getBounds().centerY() - width), (int) (this.t0.getBounds().centerX() + width), (int) (this.t0.getBounds().centerY() + width));
-        float e2 = this.y0.e(false, 1.0f);
-        this.v0.c(rect);
-        this.w0.c(rect);
-        this.v0.d(this.t0.a == 1 ? -1 : -16777216);
-        if (e2 == 1.0f) {
-            this.v0.a(canvas);
-        } else {
-            canvas.save();
-            float f2 = 1.0f - e2;
-            canvas.scale(f2, f2, rect.centerX(), rect.top);
-            z89 z89Var = this.w0;
-            z89Var.h = f2;
-            z89Var.a(canvas);
-            canvas.restore();
-            canvas.save();
-            canvas.scale(e2, e2, rect.centerX(), rect.bottom);
-            z89 z89Var2 = this.v0;
-            z89Var2.h = e2;
-            z89Var2.a(canvas);
-            canvas.restore();
-        }
-        canvas.restore();
+    public c99(Context context, hvb hvbVar) {
+        super(context);
+        this.d = (byte) 50;
+        RadioButton radioButton = new RadioButton(context);
+        this.c = radioButton;
+        radioButton.setSize(pl.M(20.0f));
+        jwb.O(radioButton, lvb.D5, lvb.E5, hvbVar);
+        boolean z = ag6.a0;
+        addView(radioButton, j0f.d(22, 22.0f, (z ? 5 : 3) | 48, z ? 0 : 18, 14.0f, z ? 18 : 0, 0.0f));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        jwb.X(textView, lvb.j5, hvbVar);
+        xq8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setGravity((ag6.a0 ? 5 : 3) | 16);
+        boolean z2 = ag6.a0;
+        addView(textView, j0f.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 21 : 51, 13.0f, z2 ? 51 : 21, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        jwb.X(textView2, lvb.y6, hvbVar);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity((ag6.a0 ? 5 : 3) | 16);
+        textView2.setVisibility(8);
+        boolean z3 = ag6.a0;
+        addView(textView2, j0f.d(-2, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 21 : 51, 37.0f, z3 ? 51 : 21, 0.0f));
     }
 
-    public ga9 getCurrentReaction() {
-        return this.x0;
+    public final void a(int i, int i2) {
+        this.c.b(i, i2);
     }
 
-    @Override // k64
-    public float getMaxScale() {
-        return 1.8f;
+    public final void b(CharSequence charSequence, boolean z) {
+        this.a.setText(charSequence);
+        this.b.setVisibility(8);
+        this.c.a(z, false);
     }
 
-    @Override // k64
-    public float getMinScale() {
-        return 0.5f;
-    }
-
-    public int getPadding() {
-        return (int) ((this.s0.b - pl.M(84.0f)) / 2.0f);
-    }
-
-    @Override // k64
-    public jb9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new jb9();
-        }
-        float scaleX = viewGroup.getScaleX();
-        float scale = (getScale() + 0.4f) * getMeasuredWidth();
-        float f = scale / 2.0f;
-        float f2 = scale * scaleX;
-        return new jb9((getPositionX() - f) * scaleX, (getPositionY() - f) * scaleX, f2, f2);
-    }
-
-    @Override // k64
-    public final void k() {
-        gsa gsaVar = this.s0;
-        float f = gsaVar.a / 2.0f;
-        float f2 = gsaVar.b / 2.0f;
-        setX(getPositionX() - f);
-        setY(getPositionY() - f2);
-        m();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.v0.b(true);
-        this.w0.b(true);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.v0.b(false);
-        this.w0.b(false);
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.c.f);
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        gsa gsaVar = this.s0;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) gsaVar.a, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) gsaVar.b, TLObject.FLAG_30));
-    }
-
-    public final void q(boolean z) {
-        vfb vfbVar = this.t0;
-        if (z) {
-            this.u0 = vfbVar;
-            vfb vfbVar2 = new vfb(this);
-            this.t0 = vfbVar2;
-            if (this.u0.a != 1) {
-                vfbVar2.a();
-            }
-            this.t0.b(this.A0, false);
-            this.t0.c(getScaleX());
-            this.z0.e(true, 0.0f);
+        int i3;
+        TextView textView = this.b;
+        if (textView.getVisibility() == 0) {
+            textView.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i) - pl.M(72.0f), TLObject.FLAG_30), i2);
+        }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
+        int M = pl.M(this.d);
+        if (textView.getVisibility() == 0) {
+            i3 = textView.getMeasuredHeight() + pl.M(4.0f);
         } else {
-            vfbVar.a();
+            i3 = 0;
         }
-        invalidate();
-    }
-
-    public final void r(boolean z) {
-        boolean z2 = !this.A0;
-        this.A0 = z2;
-        if (!z) {
-            this.t0.b(z2, z);
-            return;
-        }
-        boolean[] zArr = {false};
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat.addUpdateListener(new tk(this, zArr, (byte) 24));
-        ofFloat.addListener(new aj8((Object) this, (Object) zArr, (byte) 5));
-        ofFloat.setInterpolator(k63.g);
-        ofFloat.setDuration(350L);
-        ofFloat.start();
-    }
-
-    public final void s(ga9 ga9Var, boolean z) {
-        if (Objects.equals(this.x0, ga9Var)) {
-            return;
-        }
-        if (!z) {
-            this.x0 = ga9Var;
-            this.v0.e(ga9Var);
-            invalidate();
-            return;
-        }
-        this.x0 = ga9Var;
-        this.w0.e(ga9Var);
-        z89 z89Var = this.v0;
-        this.v0 = this.w0;
-        this.w0 = z89Var;
-        this.y0.e(true, 0.0f);
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public void setScaleX(float f) {
-        if (getScaleX() != f) {
-            super.setScaleX(f);
-            this.t0.c(f);
-            invalidate();
-        }
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(M + i3, TLObject.FLAG_30));
     }
 }

@@ -1,49 +1,40 @@
 // default package
 
-import android.util.LongSparseArray;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoTrack;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class t47 extends pg0 {
-    public static final t47[] b = new t47[4];
-    public final LongSparseArray a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class t47 implements NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ MediaStream b;
+    public final /* synthetic */ VideoTrack c;
 
-    public t47(int i) {
-        super(i);
-        this.a = new LongSparseArray();
+    public /* synthetic */ t47(MediaStream mediaStream, VideoTrack videoTrack, byte b) {
+        this.a = b;
+        this.b = mediaStream;
+        this.c = videoTrack;
     }
 
-    public static t47 a(int i) {
-        t47 t47Var;
-        t47[] t47VarArr = b;
-        t47 t47Var2 = t47VarArr[i];
-        if (t47Var2 != null) {
-            return t47Var2;
-        }
-        synchronized (t47.class) {
-            t47Var = t47VarArr[i];
-            if (t47Var == null) {
-                t47Var = new t47(i);
-                t47VarArr[i] = t47Var;
-            }
-        }
-        return t47Var;
-    }
-
-    public final void b(TL_update.TL_updatePendingJoinRequests tL_updatePendingJoinRequests) {
-        long j = -u87.C1(tL_updatePendingJoinRequests.peer);
-        this.a.put(j, null);
-        TLRPC.ChatFull N0 = getMessagesController().N0(j);
-        if (N0 != null) {
-            N0.requests_pending = tL_updatePendingJoinRequests.requests_pending;
-            N0.recent_requesters = tL_updatePendingJoinRequests.recent_requesters;
-            N0.flags |= 131072;
-            getMessagesStorage().Q1(N0, false);
-            es7 notificationCenter = getNotificationCenter();
-            Boolean bool = Boolean.FALSE;
-            notificationCenter.k(es7.T, N0, 0, bool, bool);
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$removeTrack$9;
+        Boolean lambda$addPreservedTrack$5;
+        Boolean lambda$addTrack$3;
+        byte b = this.a;
+        VideoTrack videoTrack = this.c;
+        MediaStream mediaStream = this.b;
+        switch (b) {
+            case 0:
+                lambda$removeTrack$9 = mediaStream.lambda$removeTrack$9(videoTrack, j);
+                return lambda$removeTrack$9;
+            case 1:
+                lambda$addPreservedTrack$5 = mediaStream.lambda$addPreservedTrack$5(videoTrack, j);
+                return lambda$addPreservedTrack$5;
+            default:
+                lambda$addTrack$3 = mediaStream.lambda$addTrack$3(videoTrack, j);
+                return lambda$addTrack$3;
         }
     }
 }

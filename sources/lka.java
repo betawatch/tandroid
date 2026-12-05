@@ -1,59 +1,79 @@
 // default package
 
+import android.text.Editable;
 import android.text.TextUtils;
-import org.telegram.tgnet.SerializedData;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class lka {
-    public t29 a;
-    public long b;
-    public boolean c;
-    public boolean d;
-    public long e;
+public final class lka implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fla b;
 
-    public lka(t29 t29Var) {
-        this.a = t29Var;
+    public /* synthetic */ lka(fla flaVar, byte b) {
+        this.a = b;
+        this.b = flaVar;
     }
 
-    public static lka a(int i, SerializedData serializedData) {
-        long j;
-        long j2;
-        la6 a = t29.a();
-        String readString = serializedData.readString(false);
-        if (readString == null) {
-            readString = "";
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        switch (this.a) {
+            case 0:
+                pl.e3(new ax9(this, (byte) 27));
+                break;
+            default:
+                fla flaVar = this.b;
+                yka ykaVar = flaVar.B1;
+                gab gabVar = flaVar.H1;
+                st4 st4Var = flaVar.p2;
+                if (!TextUtils.isEmpty(st4Var.r.getText())) {
+                    flaVar.y0(false);
+                }
+                if (flaVar.r2) {
+                    String obj = st4Var.r.getText().toString();
+                    if (obj.length() != 0) {
+                        if (gabVar != null) {
+                            gabVar.d.setText(ag6.M0(2131747845, null));
+                        }
+                    } else if (flaVar.w1.getAdapter() != ykaVar) {
+                        int C0 = flaVar.C0();
+                        gabVar.d.setText(ag6.M0(2131747845, null));
+                        gabVar.e(false, true);
+                        flaVar.y0(false);
+                        ykaVar.f();
+                        if (C0 > 0) {
+                            flaVar.y1.g1(0, -C0);
+                        }
+                    }
+                    cla claVar = flaVar.D1;
+                    if (claVar != null) {
+                        claVar.E(obj);
+                        break;
+                    }
+                }
+                break;
         }
-        a.c = readString;
-        a.b = serializedData.readInt32(false);
-        String readString2 = serializedData.readString(false);
-        if (readString2 == null) {
-            readString2 = "";
-        }
-        a.d = readString2;
-        String readString3 = serializedData.readString(false);
-        if (readString3 == null) {
-            readString3 = "";
-        }
-        a.e = readString3;
-        String readString4 = serializedData.readString(false);
-        a.f = readString4 != null ? readString4 : "";
-        if (i >= 2) {
-            j = serializedData.readInt64(false);
-            j2 = serializedData.readInt64(false);
-        } else {
-            j = 0;
-            j2 = 0;
-        }
-        if (i >= 3) {
-            a.o(t29.f(serializedData.readInt32(false)));
-        } else {
-            a.o(TextUtils.isEmpty(readString4) ? 1 : 2);
-        }
-        lka lkaVar = new lka(a.c());
-        lkaVar.e = j2;
-        lkaVar.b = j;
-        lkaVar.d = j > 0;
-        return lkaVar;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

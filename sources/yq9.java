@@ -1,48 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class yq9 extends bec {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class yq9 extends rq9 {
+    public final Paint Z;
 
-    static {
-        bec.h(new yq9());
+    public yq9(vr9 vr9Var, Rect rect, int i) {
+        super(vr9Var, rect, i);
+        this.Z = new Paint(1);
     }
 
-    @Override // bec
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        TL_iv.RichText richText;
-        zq9 zq9Var = (zq9) view;
-        kl0 kl0Var = (kl0) cecVar.H;
-        xq9 xq9Var = (xq9) cecVar.I;
-        nl9 nl9Var = zq9Var.r;
-        zq9Var.a = kl0Var;
-        zq9Var.s = xq9Var;
-        zq9Var.f(pl.M(16.0f), pl.M(1.0f), pl.M(16.0f), pl.M(8.0f));
-        zq9Var.c(kl0Var);
-        if (xq9Var != null) {
-            richText = (TL_iv.RichText) ((en9) xq9Var).a.u3.get(Long.valueOf(kl0Var.t));
-        } else {
-            richText = null;
+    @Override // rq9
+    public final int J() {
+        Rect rect = this.b;
+        return io9.v(6.0f, rect.top, 1) + rect.bottom;
+    }
+
+    @Override // rq9
+    public final int L() {
+        Rect rect = this.b;
+        return pl.M(32.0f) + rect.left + rect.right;
+    }
+
+    @Override // rq9
+    public final void X(Canvas canvas) {
+        vr9 vr9Var = this.a;
+        int v0 = lvb.v0(vr9Var.D() ? lvb.xl : lvb.wl, vr9Var.D);
+        Paint paint = this.Z;
+        paint.setColor(v0);
+        float f = -vr9Var.S;
+        int i = vr9Var.C + vr9Var.T;
+        Rect rect = this.b;
+        float f2 = (i - rect.left) - rect.right;
+        if (vr9Var.s) {
+            r2 = pl.T1(this.U ? 1.0f : 0.0f, this.T ? 1.0f : 0.0f, vr9Var.t);
+        } else if (this.T) {
+            r2 = 1.0f;
         }
-        if (String.valueOf(nl9Var.getText()).equals(wr9.l(richText))) {
-            return;
-        }
-        nl9Var.setTextSilently(tx3.m(wr9.r(richText, null, true), nl9Var.getPaint().getFontMetricsInt(), false, null, 0));
-        nl9Var.f();
-    }
-
-    @Override // bec
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new zq9(context, stbVar);
-    }
-
-    @Override // bec
-    public final boolean f() {
-        return false;
+        float T1 = pl.T1((-1.0f) - (this.O != null ? r8.b.bottom : 0), pl.M(6.0f), r2);
+        canvas.drawRect(f, T1, f2, T1 + 1.0f, paint);
     }
 }

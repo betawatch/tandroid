@@ -3,67 +3,67 @@
 import android.graphics.drawable.Drawable;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class a20 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dy5 b;
-    public final /* synthetic */ dy5 c;
+    public final /* synthetic */ ny5 b;
+    public final /* synthetic */ ny5 c;
 
-    public /* synthetic */ a20(dy5 dy5Var, dy5 dy5Var2, byte b) {
+    public /* synthetic */ a20(ny5 ny5Var, ny5 ny5Var2, byte b) {
         this.a = b;
-        this.b = dy5Var;
-        this.c = dy5Var2;
+        this.b = ny5Var;
+        this.c = ny5Var2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        dy5 dy5Var = this.c;
-        dy5 dy5Var2 = this.b;
+        ny5 ny5Var = this.c;
+        ny5 ny5Var2 = this.b;
         switch (b) {
             case 0:
-                dy5Var2.N(dy5Var);
+                ny5Var2.N(ny5Var);
                 break;
             case 1:
-                dy5Var2.N(dy5Var);
+                ny5Var2.N(ny5Var);
                 break;
             case 2:
-                dy5Var2.N(dy5Var);
+                ny5Var2.N(ny5Var);
                 break;
             case 3:
-                dy5Var2.N(dy5Var);
+                ny5Var2.N(ny5Var);
                 break;
             case 4:
-                dy5Var2.N(dy5Var);
+                ny5Var2.N(ny5Var);
                 break;
             case 5:
-                dy5Var2.N(dy5Var);
+                ny5Var2.N(ny5Var);
                 break;
             case 6:
-                dy5Var2.N(dy5Var);
+                ny5Var2.N(ny5Var);
                 break;
             case 7:
-                dy5Var2.N(dy5Var);
+                ny5Var2.N(ny5Var);
                 break;
             case 8:
                 Drawable[] drawableArr = PhotoViewer.e9;
-                dy5Var2.N(dy5Var);
+                ny5Var2.N(ny5Var);
                 break;
             case 9:
-                dy5Var2.N(dy5Var);
+                ny5Var2.N(ny5Var);
                 break;
             case 10:
-                dy5Var2.N(dy5Var);
+                ny5Var2.N(ny5Var);
                 break;
             case 11:
-                dy5Var2.N(dy5Var);
+                ny5Var2.N(ny5Var);
                 break;
             case 12:
-                dy5Var2.N(dy5Var);
+                ny5Var2.N(ny5Var);
                 break;
             default:
-                dy5Var2.N(dy5Var);
+                ny5Var2.N(ny5Var);
                 break;
         }
     }

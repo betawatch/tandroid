@@ -1,67 +1,47 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k96 implements pj, nd, rsa {
+public final /* synthetic */ class k96 implements nd, l8 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ u96 b;
+    public final /* synthetic */ r96 b;
 
-    public /* synthetic */ k96(u96 u96Var, byte b) {
+    public /* synthetic */ k96(r96 r96Var, byte b) {
         this.a = b;
-        this.b = u96Var;
+        this.b = r96Var;
     }
 
-    @Override // rsa
-    public final void k(int i) {
-        byte b = this.a;
-        u96 u96Var = this.b;
-        switch (b) {
-            case 2:
-                if (i >= u96Var.P.size()) {
-                    u96Var.x.setText("");
-                    break;
-                } else {
-                    u96Var.x.setText(qf6.s(u96Var.getConnectionsManager().getCurrentTime() + ((Integer) r0.get(i)).intValue(), false));
-                    break;
-                }
-            default:
-                u96Var.G.clearFocus();
-                u96Var.O = true;
-                ArrayList arrayList = u96Var.R;
-                int size = arrayList.size();
-                p96 p96Var = u96Var.G;
-                if (i < size) {
-                    p96Var.setText(((Integer) arrayList.get(i)).toString());
-                } else {
-                    p96Var.setText("");
-                }
-                u96Var.O = false;
-                break;
+    @Override // l8
+    public final void m(KeyEvent keyEvent) {
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
+            r96 r96Var = this.b;
+            if (r96Var.s.isShowing()) {
+                r96Var.s.d(true);
+            }
         }
     }
 
     @Override // nd
     public final void n(qd qdVar, int i) {
-        u96 u96Var = this.b;
-        u96Var.T.a(u96Var.e);
-        u96Var.finishFragment();
-    }
-
-    @Override // rsa
-    public final void p() {
         byte b = this.a;
-    }
-
-    @Override // pj
-    public final void y(int i, int i2, boolean z) {
-        this.b.a0(i);
-    }
-
-    private final void a() {
-    }
-
-    private final void b() {
+        r96 r96Var = this.b;
+        switch (b) {
+            case 0:
+                q96 q96Var = r96Var.r;
+                if (q96Var != null) {
+                    q96Var.h();
+                    break;
+                }
+                break;
+            default:
+                q96 q96Var2 = r96Var.r;
+                if (q96Var2 != null) {
+                    q96Var2.e();
+                    break;
+                }
+                break;
+        }
     }
 }

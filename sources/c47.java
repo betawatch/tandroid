@@ -1,32 +1,13 @@
 // default package
 
-import android.util.Pair;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class c47 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d47 b;
-    public final /* synthetic */ Pair c;
+public interface c47 {
+    c47 a();
 
-    public /* synthetic */ c47(d47 d47Var, Pair pair, byte b) {
-        this.a = b;
-        this.b = d47Var;
-        this.c = pair;
-    }
+    c47 b();
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Pair pair = this.c;
-        d47 d47Var = this.b;
-        switch (b) {
-            case 0:
-                d47Var.b.i.I(((Integer) pair.first).intValue(), (t37) pair.second);
-                break;
-            default:
-                d47Var.b.i.y(((Integer) pair.first).intValue(), (t37) pair.second);
-                break;
-        }
-    }
+    c47 c(arf arfVar);
+
+    qh0 d(nx6 nx6Var);
 }

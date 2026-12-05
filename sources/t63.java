@@ -1,60 +1,81 @@
 // default package
 
-import android.database.ContentObserver;
-import android.database.Cursor;
-import android.os.Handler;
+import android.database.DataSetObserver;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class t63 extends ContentObserver {
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class t63 extends DataSetObserver {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t63(clb clbVar) {
-        super(new Handler());
-        this.a = (byte) 0;
-        this.b = clbVar;
-    }
-
-    @Override // android.database.ContentObserver
-    public final boolean deliverSelfNotifications() {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return super.deliverSelfNotifications();
-        }
-    }
-
-    @Override // android.database.ContentObserver
-    public final void onChange(boolean z) {
-        Cursor cursor;
-        switch (this.a) {
-            case 0:
-                clb clbVar = (clb) this.b;
-                if (!clbVar.b || (cursor = clbVar.c) == null || cursor.isClosed()) {
-                    return;
-                }
-                clbVar.a = clbVar.c.requery();
-                return;
-            case 1:
-                pl.e3(new vl4(this, (byte) 13));
-                return;
-            default:
-                zgd zgdVar = (zgd) this.b;
-                synchronized (zgdVar.d) {
-                    zgdVar.e = null;
-                }
-                ((zgd) this.b).b();
-                return;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public /* synthetic */ t63(Object obj, byte b) {
-        super(null);
         this.a = b;
         this.b = obj;
+    }
+
+    @Override // android.database.DataSetObserver
+    public final void onChanged() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                pmb pmbVar = (pmb) obj;
+                pmbVar.a = true;
+                pmbVar.notifyDataSetChanged();
+                break;
+            case 1:
+                bc6 bc6Var = (bc6) obj;
+                if (bc6Var.P.isShowing()) {
+                    bc6Var.g();
+                    break;
+                }
+                break;
+            case 2:
+                oy8 oy8Var = (oy8) obj;
+                ProfileActivity profileActivity = oy8Var.n;
+                int realCount = profileActivity.o0.getRealCount();
+                if (profileActivity.B0 == 0 && realCount > 1 && realCount <= 20 && profileActivity.N.F) {
+                    profileActivity.B0 = (byte) 1;
+                }
+                oy8Var.a(false);
+                oy8Var.b(1.0f);
+                if (profileActivity.r0 != null) {
+                    if (!profileActivity.T0.y()) {
+                        oy8Var.c();
+                        break;
+                    } else {
+                        pl.f3(new vj8(oy8Var, (byte) 19), 500L);
+                        break;
+                    }
+                }
+                break;
+            default:
+                ((vpc) obj).f();
+                break;
+        }
+    }
+
+    @Override // android.database.DataSetObserver
+    public final void onInvalidated() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                pmb pmbVar = (pmb) obj;
+                pmbVar.a = false;
+                pmbVar.notifyDataSetInvalidated();
+                break;
+            case 1:
+                ((bc6) obj).dismiss();
+                break;
+            case 2:
+            default:
+                super.onInvalidated();
+                break;
+            case 3:
+                ((vpc) obj).f();
+                break;
+        }
     }
 }

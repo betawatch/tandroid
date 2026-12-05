@@ -1,63 +1,29 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class n6b extends ooc {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ FrameLayout d;
-    public final /* synthetic */ p7b e;
+public final /* synthetic */ class n6b implements Runnable {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
 
-    public n6b(p7b p7bVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
-        this.e = p7bVar;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = frameLayout;
+    public /* synthetic */ n6b(int i, int i2, long j, boolean z) {
+        this.a = j;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 
-    @Override // ooc
-    public final View d(int i) {
-        p7b p7bVar = this.e;
-        if (p7bVar.o0) {
-            return p7bVar.j0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        long j = this.a;
+        int i = this.b;
+        int i2 = this.c;
+        if (j != 0) {
+            ju0.g(i).p(i2, j);
+        } else {
+            o4b.v(i, this.d).W(i2);
         }
-        if (this.a) {
-            if (i != 0) {
-                i--;
-            }
-            return this.d;
-        }
-        if (this.b) {
-            if (i == 0) {
-                return p7bVar.j0;
-            }
-            i--;
-        }
-        if (this.c && i == 0) {
-            return p7bVar.k0;
-        }
-        return this.d;
-    }
-
-    @Override // ooc
-    public final int e() {
-        if (this.e.o0) {
-            return 1;
-        }
-        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
-    }
-
-    @Override // ooc
-    public final int h(int i) {
-        return i;
-    }
-
-    @Override // ooc
-    public final void b(View view, int i, int i2) {
     }
 }

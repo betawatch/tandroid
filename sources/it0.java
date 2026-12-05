@@ -2,9 +2,9 @@
 
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class it0 extends sl3 {
+public final class it0 extends rl3 {
     public final /* synthetic */ p J4;
     public final /* synthetic */ kt0 K4;
 
@@ -15,12 +15,12 @@ public final class it0 extends sl3 {
         this.J4 = pVar;
     }
 
-    @Override // sl3
+    @Override // rl3
     public final boolean e3() {
         return true;
     }
 
-    @Override // sl3, org.telegram.ui.ActionBar.e
+    @Override // rl3, org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
         kt0 kt0Var = this.K4;

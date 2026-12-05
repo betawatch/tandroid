@@ -1,38 +1,31 @@
 // default package
 
 import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class k94 extends lfc {
-    public final /* synthetic */ byte Q;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ k94(mc9 mc9Var, Context context, int i, int i2, boolean z, jic jicVar, stb stbVar, byte b) {
-        super(mc9Var, context, i, i2, z, jicVar, stbVar);
-        this.Q = b;
+public final class k94 extends qfc {
+    static {
+        qfc.h(new k94());
     }
 
-    @Override // lfc, lc9
-    public final boolean D(pd9 pd9Var) {
-        switch (this.Q) {
-            case 0:
-                return false;
-            default:
-                return super.D(pd9Var);
-        }
+    public static rfc i(String str, CharSequence charSequence, int i) {
+        rfc L = rfc.L(k94.class);
+        L.b = false;
+        L.A = i;
+        L.m = str;
+        L.n = charSequence;
+        return L;
     }
 
-    @Override // lfc
-    public final int I(int i) {
-        switch (this.Q) {
-            case 1:
-                if (i == wtb.i5) {
-                    return -15921907;
-                }
-                return wtb.v0(i, this.x);
-            default:
-                return super.I(i);
-        }
+    @Override // qfc
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+        ((l94) view).a(rfcVar.A, rfcVar.m, rfcVar.n);
+    }
+
+    @Override // qfc
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
+        return new l94(0, hvbVar, context);
     }
 }

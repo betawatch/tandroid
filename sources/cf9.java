@@ -1,7 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import java.io.Serializable;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public interface cf9 {
-    void accept(Object obj, Object obj2);
+public final class cf9 implements Serializable {
+    public int a;
+
+    public final String toString() {
+        return String.valueOf(this.a);
+    }
 }

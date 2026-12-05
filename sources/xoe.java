@@ -1,71 +1,44 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
+import android.os.Parcel;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
-public abstract class xoe {
-    protected int zza;
+public final class xoe extends ih0 {
+    public final k6e q;
 
-    public static void a(List list, List list2) {
-        Charset charset = nze.a;
-        list.getClass();
-        if (list instanceof l2f) {
-            List zzd = ((l2f) list).zzd();
-            l2f l2fVar = (l2f) list2;
-            int size = list2.size();
-            for (Object obj : zzd) {
-                if (obj == null) {
-                    int size2 = l2fVar.size() - size;
-                    StringBuilder sb = new StringBuilder(37);
-                    sb.append("Element at index ");
-                    sb.append(size2);
-                    sb.append(" is null.");
-                    String sb2 = sb.toString();
-                    for (int size3 = l2fVar.size() - 1; size3 >= size; size3--) {
-                        l2fVar.remove(size3);
-                    }
-                    h7d.j(sb2);
-                    return;
-                }
-                if (obj instanceof zte) {
-                    l2fVar.e((zte) obj);
-                } else {
-                    l2fVar.add((String) obj);
-                }
-            }
-            return;
-        }
-        if (list instanceof f7f) {
-            list2.addAll(list);
-            return;
-        }
-        if ((list2 instanceof ArrayList) && (list instanceof Collection)) {
-            ((ArrayList) list2).ensureCapacity(list.size() + list2.size());
-        }
-        int size4 = list2.size();
-        for (Object obj2 : list) {
-            if (obj2 == null) {
-                int size5 = list2.size() - size4;
-                StringBuilder sb3 = new StringBuilder(37);
-                sb3.append("Element at index ");
-                sb3.append(size5);
-                sb3.append(" is null.");
-                String sb4 = sb3.toString();
-                for (int size6 = list2.size() - 1; size6 >= size4; size6--) {
-                    list2.remove(size6);
-                }
-                h7d.j(sb4);
-                return;
-            }
-            list2.add(obj2);
-        }
+    public xoe(k6e k6eVar, ued uedVar) {
+        super(qk2.j, uedVar);
+        this.q = k6eVar;
     }
 
-    public abstract void b(int i);
-
-    public abstract int c();
+    @Override // ih0
+    public final void n(w35 w35Var) {
+        k6e k6eVar = this.q;
+        xze xzeVar = (xze) w35Var;
+        rue rueVar = new rue(this);
+        try {
+            qpe qpeVar = k6eVar.r;
+            int c = qpeVar.c();
+            byte[] bArr = new byte[c];
+            jhe.b(qpeVar, bArr, c);
+            k6eVar.b = bArr;
+            gif gifVar = (gif) xzeVar.k();
+            Parcel obtain = Parcel.obtain();
+            obtain.writeInterfaceToken("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
+            int i = jtd.a;
+            obtain.writeStrongBinder(rueVar);
+            obtain.writeInt(1);
+            k6eVar.writeToParcel(obtain, 0);
+            try {
+                gifVar.a.transact(1, obtain, null, 1);
+            } finally {
+                obtain.recycle();
+            }
+        } catch (RuntimeException e) {
+            Log.e("ClearcutLoggerApiImpl", "derived ClearcutLogger.MessageProducer ", e);
+            o(new Status(10, "MessageProducer", null, null));
+        }
+    }
 }

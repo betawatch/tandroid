@@ -2,46 +2,46 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class dg0 extends ura {
-    public final /* synthetic */ byte N0;
+public final class dg0 extends gta {
+    public final /* synthetic */ byte O0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public /* synthetic */ dg0(Context context, byte b) {
         super(context);
-        this.N0 = b;
+        this.O0 = b;
     }
 
-    @Override // ura
+    @Override // gta
     public final boolean k(CharSequence charSequence) {
-        switch (this.N0) {
+        switch (this.O0) {
             case 0:
-                return l(tx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                return l(ux3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
             case 4:
-                return l(tx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                return l(ux3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
             case 5:
-                return l(tx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                return l(ux3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
             default:
                 return super.k(charSequence);
         }
     }
 
-    @Override // ura
+    @Override // gta
     public final boolean l(CharSequence charSequence, boolean z) {
-        switch (this.N0) {
+        switch (this.O0) {
             case 1:
-                return super.l(tx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+                return super.l(ux3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
             case 2:
-                return super.l(tx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
+                return super.l(ux3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
             default:
                 return super.l(charSequence, z);
         }
     }
 
-    @Override // ura, android.view.View
+    @Override // gta, android.view.View
     public final void onMeasure(int i, int i2) {
-        switch (this.N0) {
+        switch (this.O0) {
             case 3:
                 super.onMeasure(i, i2);
                 setPivotY(getMeasuredHeight() / 2.0f);

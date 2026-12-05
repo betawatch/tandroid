@@ -6,9 +6,9 @@ import android.graphics.Paint;
 import android.view.View;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class py0 extends View implements ptb {
+public final class py0 extends View implements evb {
     public final /* synthetic */ ry0 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -28,14 +28,14 @@ public final class py0 extends View implements ptb {
         setTranslationY(pl.n);
     }
 
-    @Override // ptb
+    @Override // evb
     public final void updateColors() {
         ry0 ry0Var = this.a;
         Paint paint = ry0Var.d;
         try {
             cz0 cz0Var = ry0Var.a;
             if (cz0Var != null) {
-                int e = cz0Var.e(wtb.w0(null, wtb.a7, false));
+                int e = cz0Var.e(lvb.w0(null, lvb.a7, false));
                 if (paint.getColor() != e) {
                     paint.setColor(e);
                     invalidate();
@@ -44,11 +44,11 @@ public final class py0 extends View implements ptb {
                 }
             }
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ef4.g(e2, true);
         }
     }
 
-    @Override // ptb
+    @Override // evb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

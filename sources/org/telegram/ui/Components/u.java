@@ -10,7 +10,7 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class u extends FrameLayout {
     public boolean a;
@@ -63,26 +63,26 @@ public final class u extends FrameLayout {
         drawable.draw(canvas);
         RectF rectF = this.b;
         if (f != 1.0f) {
-            wtb.s0.setColor(-1);
+            lvb.s0.setColor(-1);
             rectF.set(editorAlert.s0, editorAlert.r0 + M2, getMeasuredWidth() - editorAlert.s0, pl.M(24.0f) + editorAlert.r0 + M2);
-            canvas.drawRoundRect(rectF, pl.M(12.0f) * f, pl.M(12.0f) * f, wtb.s0);
+            canvas.drawRoundRect(rectF, pl.M(12.0f) * f, pl.M(12.0f) * f, lvb.s0);
         }
         int M4 = pl.M(36.0f);
         rectF.set((getMeasuredWidth() - M4) / 2, M, (getMeasuredWidth() + M4) / 2, pl.M(4.0f) + M);
-        wtb.s0.setColor(-1973016);
-        wtb.s0.setAlpha((int) (editorAlert.i1.getAlpha() * 255.0f));
-        canvas.drawRoundRect(rectF, pl.M(2.0f), pl.M(2.0f), wtb.s0);
+        lvb.s0.setColor(-1973016);
+        lvb.s0.setAlpha((int) (editorAlert.i1.getAlpha() * 255.0f));
+        canvas.drawRoundRect(rectF, pl.M(2.0f), pl.M(2.0f), lvb.s0);
         if (i > 0) {
-            wtb.s0.setColor(wtb.w0(null, wtb.h5, false));
-            canvas.drawRect(editorAlert.s0, pl.m - i, getMeasuredWidth() - editorAlert.s0, pl.m, wtb.s0);
+            lvb.s0.setColor(lvb.w0(null, lvb.h5, false));
+            canvas.drawRect(editorAlert.s0, pl.m - i, getMeasuredWidth() - editorAlert.s0, pl.m, lvb.s0);
         }
         boolean z = i > pl.m / 2;
         Boolean bool = this.c;
         if (bool == null || bool.booleanValue() != z) {
-            int i9 = wtb.h5;
+            int i9 = lvb.h5;
             int i10 = ThemeEditorView.EditorAlert.C1;
-            boolean z2 = pl.B(wtb.v0(i9, editorAlert.H0)) > 0.721f;
-            boolean z3 = pl.B(wtb.v(wtb.v0(wtb.s8, editorAlert.H0), 855638016)) > 0.721f;
+            boolean z2 = pl.B(lvb.v0(i9, editorAlert.H0)) > 0.721f;
+            boolean z3 = pl.B(lvb.v(lvb.v0(lvb.s8, editorAlert.H0), 855638016)) > 0.721f;
             this.c = Boolean.valueOf(z);
             if (!z) {
                 z2 = z3;

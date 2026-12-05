@@ -12,23 +12,23 @@ import java.util.List;
 import java.util.Locale;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class yz0 {
     public static final byte[] a;
 
     static {
-        String str = hic.a;
+        String str = wjc.a;
         a = "OpusHead".getBytes(StandardCharsets.UTF_8);
     }
 
-    public static void a(d38 d38Var) {
-        int i = d38Var.b;
-        d38Var.O(4);
-        if (d38Var.m() != 1751411826) {
+    public static void a(l48 l48Var) {
+        int i = l48Var.b;
+        l48Var.O(4);
+        if (l48Var.m() != 1751411826) {
             i += 4;
         }
-        d38Var.N(i);
+        l48Var.N(i);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:310:0x0596, code lost:
@@ -49,7 +49,7 @@ public abstract class yz0 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static void b(d38 d38Var, int i, int i2, int i3, int i4, String str, boolean z, jt3 jt3Var, uz0 uz0Var, int i5) {
+    public static void b(l48 l48Var, int i, int i2, int i3, int i4, String str, boolean z, kt3 kt3Var, uz0 uz0Var, int i5) {
         int i6;
         int i7;
         int i8;
@@ -57,7 +57,7 @@ public abstract class yz0 {
         int i9;
         int i10;
         int i11;
-        jt3 jt3Var2;
+        kt3 kt3Var2;
         String str2;
         String str3;
         int i12;
@@ -95,27 +95,27 @@ public abstract class yz0 {
         String format;
         int i34 = i;
         int i35 = i3;
-        int[] iArr = vf3.e;
-        int[] iArr2 = vf3.c;
-        d38Var.N(i2 + 16);
+        int[] iArr = uf3.e;
+        int[] iArr2 = uf3.c;
+        l48Var.N(i2 + 16);
         if (z) {
-            i6 = d38Var.H();
-            d38Var.O(6);
+            i6 = l48Var.H();
+            l48Var.O(6);
         } else {
-            d38Var.O(8);
+            l48Var.O(8);
             i6 = 0;
         }
         int i36 = 0;
         if (i6 == 0 || i6 == 1) {
             i7 = 4;
             i8 = 2;
-            int H = d38Var.H();
-            d38Var.O(6);
-            int B = d38Var.B();
-            d38Var.N(d38Var.b - 4);
-            m = d38Var.m();
+            int H = l48Var.H();
+            l48Var.O(6);
+            int B = l48Var.B();
+            l48Var.N(l48Var.b - 4);
+            m = l48Var.m();
             if (i6 == 1) {
-                d38Var.O(16);
+                l48Var.O(16);
             }
             i9 = B;
             i10 = H;
@@ -124,26 +124,26 @@ public abstract class yz0 {
             if (i6 != 2) {
                 return;
             }
-            d38Var.O(16);
+            l48Var.O(16);
             i8 = 2;
-            i9 = (int) Math.round(Double.longBitsToDouble(d38Var.u()));
-            i10 = d38Var.E();
-            d38Var.O(4);
-            int E = d38Var.E();
-            int E2 = d38Var.E();
+            i9 = (int) Math.round(Double.longBitsToDouble(l48Var.u()));
+            i10 = l48Var.E();
+            l48Var.O(4);
+            int E = l48Var.E();
+            int E2 = l48Var.E();
             boolean z4 = (E2 & 1) != 0;
             boolean z5 = (E2 & 2) != 0;
             if (z4) {
                 i7 = 4;
-                i11 = hic.C(E, z5 ? ByteOrder.BIG_ENDIAN : ByteOrder.LITTLE_ENDIAN);
+                i11 = wjc.C(E, z5 ? ByteOrder.BIG_ENDIAN : ByteOrder.LITTLE_ENDIAN);
             } else {
                 i7 = 4;
-                i11 = hic.F(E, z5 ? ByteOrder.BIG_ENDIAN : ByteOrder.LITTLE_ENDIAN);
+                i11 = wjc.F(E, z5 ? ByteOrder.BIG_ENDIAN : ByteOrder.LITTLE_ENDIAN);
             }
             if (i11 == 0) {
                 i11 = -1;
             }
-            d38Var.O(8);
+            l48Var.O(8);
             m = 0;
         }
         if (i34 == 1767992678) {
@@ -155,19 +155,19 @@ public abstract class yz0 {
             }
             i10 = 1;
         }
-        int i37 = d38Var.b;
+        int i37 = l48Var.b;
         if (i34 == 1701733217) {
-            Pair h = h(d38Var, i2, i35);
+            Pair h = h(l48Var, i2, i35);
             if (h != null) {
                 i34 = ((Integer) h.first).intValue();
-                jt3Var2 = jt3Var == null ? null : jt3Var.a(((p7c) h.second).b);
-                ((p7c[]) uz0Var.c)[i5] = (p7c) h.second;
+                kt3Var2 = kt3Var == null ? null : kt3Var.a(((d9c) h.second).b);
+                ((d9c[]) uz0Var.c)[i5] = (d9c) h.second;
             } else {
-                jt3Var2 = jt3Var;
+                kt3Var2 = kt3Var;
             }
-            d38Var.N(i37);
+            l48Var.N(i37);
         } else {
-            jt3Var2 = jt3Var;
+            kt3Var2 = kt3Var;
         }
         String str8 = "audio/mhm1";
         if (i34 == 1633889587) {
@@ -205,17 +205,17 @@ public abstract class yz0 {
         List list2 = null;
         qz0 qz0Var = null;
         while (i37 - i2 < i35) {
-            d38Var.N(i37);
-            int m2 = d38Var.m();
+            l48Var.N(i37);
+            int m2 = l48Var.m();
             int i38 = i11;
-            pre.a("childAtomSize must be positive", m2 > 0 ? 1 : i36);
-            int m3 = d38Var.m();
+            fte.a("childAtomSize must be positive", m2 > 0 ? 1 : i36);
+            int m3 = l48Var.m();
             String str10 = str9;
             if (m3 == 1835557187) {
-                d38Var.N(i37 + 8);
-                d38Var.O(1);
-                int A = d38Var.A();
-                d38Var.O(1);
+                l48Var.N(i37 + 8);
+                l48Var.O(1);
+                int A = l48Var.A();
+                l48Var.O(1);
                 if (Objects.equals(str2, str8)) {
                     Object[] objArr = new Object[1];
                     objArr[i36] = Integer.valueOf(A);
@@ -225,19 +225,19 @@ public abstract class yz0 {
                     objArr2[i36] = Integer.valueOf(A);
                     format = String.format("mha1.%02X", objArr2);
                 }
-                int H2 = d38Var.H();
+                int H2 = l48Var.H();
                 byte[] bArr = new byte[H2];
                 str10 = format;
                 int i39 = i36;
-                d38Var.k(i39, H2, bArr);
-                list2 = list2 == null ? ks5.u(bArr) : ks5.v(bArr, (byte[]) list2.get(i39));
+                l48Var.k(i39, H2, bArr);
+                list2 = list2 == null ? rs5.u(bArr) : rs5.v(bArr, (byte[]) list2.get(i39));
             } else if (m3 == 1835557200) {
-                d38Var.N(i37 + 8);
-                int A2 = d38Var.A();
+                l48Var.N(i37 + 8);
+                int A2 = l48Var.A();
                 if (A2 > 0) {
                     byte[] bArr2 = new byte[A2];
-                    d38Var.k(0, A2, bArr2);
-                    list2 = list2 == null ? ks5.u(bArr2) : ks5.v((byte[]) list2.get(0), bArr2);
+                    l48Var.k(0, A2, bArr2);
+                    list2 = list2 == null ? rs5.u(bArr2) : rs5.v((byte[]) list2.get(0), bArr2);
                 }
             } else {
                 if (m3 == 1702061171) {
@@ -246,16 +246,16 @@ public abstract class yz0 {
                     i13 = i34;
                     i14 = i12;
                 } else if (z && m3 == 2002876005) {
-                    int i40 = d38Var.b;
-                    pre.a(null, i40 >= i37);
+                    int i40 = l48Var.b;
+                    fte.a(null, i40 >= i37);
                     int i41 = i40;
                     while (true) {
                         if (i41 - i37 < m2) {
-                            d38Var.N(i41);
-                            int m4 = d38Var.m();
+                            l48Var.N(i41);
+                            int m4 = l48Var.m();
                             i33 = i41;
-                            pre.a("childAtomSize must be positive", m4 > 0);
-                            if (d38Var.m() != 1702061171) {
+                            fte.a("childAtomSize must be positive", m4 > 0);
+                            if (l48Var.m() != 1702061171) {
                                 i41 = i33 + m4;
                             }
                         } else {
@@ -268,13 +268,13 @@ public abstract class yz0 {
                     str3 = str11;
                     i12 = i37;
                 } else if (m3 == 1651798644) {
-                    d38Var.N(i37 + 8);
-                    d38Var.O(i7);
+                    l48Var.N(i37 + 8);
+                    l48Var.O(i7);
                     i15 = m2;
                     str6 = str2;
                     sz0Var = sz0Var2;
                     str9 = str10;
-                    qz0Var = new qz0(d38Var.C(), d38Var.C());
+                    qz0Var = new qz0(l48Var.C(), l48Var.C());
                     i12 = i37;
                     str4 = str8;
                     i16 = 0;
@@ -294,39 +294,39 @@ public abstract class yz0 {
                     i15 = m2;
                     String str12 = str8;
                     if (m3 == 1684103987) {
-                        d38Var.N(i37 + 8);
+                        l48Var.N(i37 + 8);
                         String num = Integer.toString(i4);
                         af1 af1Var = new af1();
-                        af1Var.k(d38Var);
+                        af1Var.k(l48Var);
                         int i42 = iArr2[af1Var.f(i8)];
                         af1Var.n(8);
                         int i43 = iArr[af1Var.f(3)];
                         if (af1Var.f(1) != 0) {
                             i43++;
                         }
-                        int i44 = vf3.f[af1Var.f(5)] * 1000;
+                        int i44 = uf3.f[af1Var.f(5)] * 1000;
                         af1Var.c();
-                        d38Var.N(af1Var.d());
-                        dr4 dr4Var = new dr4();
-                        dr4Var.a = num;
-                        dr4Var.s = jk7.n("audio/ac3");
-                        dr4Var.M = i43;
-                        dr4Var.O = i42;
-                        dr4Var.w = jt3Var2;
-                        dr4Var.d = str;
-                        dr4Var.i = i44;
-                        dr4Var.j = i44;
-                        uz0Var.d = new er4(dr4Var);
+                        l48Var.N(af1Var.d());
+                        lr4 lr4Var = new lr4();
+                        lr4Var.a = num;
+                        lr4Var.s = uk7.n("audio/ac3");
+                        lr4Var.M = i43;
+                        lr4Var.O = i42;
+                        lr4Var.w = kt3Var2;
+                        lr4Var.d = str;
+                        lr4Var.i = i44;
+                        lr4Var.j = i44;
+                        uz0Var.d = new mr4(lr4Var);
                         i13 = i34;
                         list = list2;
                         i12 = i37;
                         i18 = i9;
                         str4 = str12;
                     } else if (m3 == 1684366131) {
-                        d38Var.N(i37 + 8);
+                        l48Var.N(i37 + 8);
                         String num2 = Integer.toString(i4);
                         af1 af1Var2 = new af1();
-                        af1Var2.k(d38Var);
+                        af1Var2.k(l48Var);
                         int f2 = af1Var2.f(13) * 1000;
                         af1Var2.n(3);
                         int i45 = iArr2[af1Var2.f(2)];
@@ -351,16 +351,16 @@ public abstract class yz0 {
                             if (af1Var2.f(1) != 0) {
                                 str7 = "audio/eac3-joc";
                                 af1Var2.c();
-                                d38Var.N(af1Var2.d());
-                                dr4 dr4Var2 = new dr4();
-                                dr4Var2.a = num2;
-                                dr4Var2.s = jk7.n(str7);
-                                dr4Var2.M = i46;
-                                dr4Var2.O = i45;
-                                dr4Var2.w = jt3Var2;
-                                dr4Var2.d = str;
-                                dr4Var2.j = f2;
-                                uz0Var.d = new er4(dr4Var2);
+                                l48Var.N(af1Var2.d());
+                                lr4 lr4Var2 = new lr4();
+                                lr4Var2.a = num2;
+                                lr4Var2.s = uk7.n(str7);
+                                lr4Var2.M = i46;
+                                lr4Var2.O = i45;
+                                lr4Var2.w = kt3Var2;
+                                lr4Var2.d = str;
+                                lr4Var2.j = f2;
+                                uz0Var.d = new mr4(lr4Var2);
                                 i13 = i34;
                                 list = list2;
                                 i18 = i9;
@@ -368,16 +368,16 @@ public abstract class yz0 {
                         }
                         str7 = "audio/eac3";
                         af1Var2.c();
-                        d38Var.N(af1Var2.d());
-                        dr4 dr4Var22 = new dr4();
-                        dr4Var22.a = num2;
-                        dr4Var22.s = jk7.n(str7);
-                        dr4Var22.M = i46;
-                        dr4Var22.O = i45;
-                        dr4Var22.w = jt3Var2;
-                        dr4Var22.d = str;
-                        dr4Var22.j = f2;
-                        uz0Var.d = new er4(dr4Var22);
+                        l48Var.N(af1Var2.d());
+                        lr4 lr4Var22 = new lr4();
+                        lr4Var22.a = num2;
+                        lr4Var22.s = uk7.n(str7);
+                        lr4Var22.M = i46;
+                        lr4Var22.O = i45;
+                        lr4Var22.w = kt3Var2;
+                        lr4Var22.d = str;
+                        lr4Var22.j = f2;
+                        uz0Var.d = new mr4(lr4Var22);
                         i13 = i34;
                         list = list2;
                         i18 = i9;
@@ -385,14 +385,14 @@ public abstract class yz0 {
                         i12 = i37;
                         str4 = str12;
                         if (m3 == 1684103988) {
-                            d38Var.N(i12 + 8);
+                            l48Var.N(i12 + 8);
                             String num3 = Integer.toString(i4);
                             af1 af1Var3 = new af1();
-                            af1Var3.k(d38Var);
+                            af1Var3.k(l48Var);
                             int b = af1Var3.b();
                             int f4 = af1Var3.f(3);
                             if (f4 > 1) {
-                                throw g38.d("Unsupported AC-4 DSI version: " + f4);
+                                throw o48.d("Unsupported AC-4 DSI version: " + f4);
                             }
                             int f5 = af1Var3.f(7);
                             int i48 = af1Var3.e() ? 48000 : 44100;
@@ -400,7 +400,7 @@ public abstract class yz0 {
                             int f6 = af1Var3.f(9);
                             if (f5 > 1) {
                                 if (f4 == 0) {
-                                    throw g38.d("Invalid AC-4 DSI version: " + f4);
+                                    throw o48.d("Invalid AC-4 DSI version: " + f4);
                                 }
                                 if (af1Var3.e()) {
                                     af1Var3.n(16);
@@ -412,7 +412,7 @@ public abstract class yz0 {
                             if (f4 == 1) {
                                 i20 = f5;
                                 if (af1Var3.b() < 66) {
-                                    throw g38.d("Invalid AC-4 DSI bitrate.");
+                                    throw o48.d("Invalid AC-4 DSI bitrate.");
                                 }
                                 af1Var3.n(66);
                                 af1Var3.c();
@@ -525,12 +525,12 @@ public abstract class yz0 {
                                                         int i55 = 0;
                                                         if (i31 == 0) {
                                                             while (i55 < 2) {
-                                                                ro7.f(af1Var3, i4Var);
+                                                                cp7.f(af1Var3, i4Var);
                                                                 i55++;
                                                             }
                                                         } else {
                                                             for (int i56 = 2; i55 < i56; i56 = 2) {
-                                                                ro7.g(af1Var3, i4Var);
+                                                                cp7.g(af1Var3, i4Var);
                                                                 i55++;
                                                             }
                                                         }
@@ -538,12 +538,12 @@ public abstract class yz0 {
                                                         int i57 = 0;
                                                         if (i31 == 0) {
                                                             while (i57 < 3) {
-                                                                ro7.f(af1Var3, i4Var);
+                                                                cp7.f(af1Var3, i4Var);
                                                                 i57++;
                                                             }
                                                         } else {
                                                             for (int i58 = 3; i57 < i58; i58 = 3) {
-                                                                ro7.g(af1Var3, i4Var);
+                                                                cp7.g(af1Var3, i4Var);
                                                                 i57++;
                                                             }
                                                         }
@@ -553,17 +553,17 @@ public abstract class yz0 {
                                                             af1Var3.n(8);
                                                         }
                                                     } else if (i31 == 0) {
-                                                        ro7.f(af1Var3, i4Var);
+                                                        cp7.f(af1Var3, i4Var);
                                                     } else {
                                                         int f14 = af1Var3.f(3);
                                                         for (int i60 = 0; i60 < f14 + 2; i60++) {
-                                                            ro7.g(af1Var3, i4Var);
+                                                            cp7.g(af1Var3, i4Var);
                                                         }
                                                     }
                                                 } else if (i31 != 0) {
-                                                    ro7.f(af1Var3, i4Var);
+                                                    cp7.f(af1Var3, i4Var);
                                                 } else {
-                                                    ro7.g(af1Var3, i4Var);
+                                                    cp7.g(af1Var3, i4Var);
                                                 }
                                                 af1Var3.m();
                                                 e = af1Var3.e();
@@ -591,7 +591,7 @@ public abstract class yz0 {
                                 if (i31 > 0) {
                                     if (af1Var3.e()) {
                                         if (af1Var3.b() < 66) {
-                                            throw g38.d("Can't parse bitrate DSI.");
+                                            throw o48.d("Can't parse bitrate DSI.");
                                         }
                                         af1Var3.n(66);
                                     }
@@ -610,12 +610,12 @@ public abstract class yz0 {
                                 if (f4 == 1) {
                                     int b3 = ((b - af1Var3.b()) / 8) - i30;
                                     if (i28 < b3) {
-                                        throw g38.d("pres_bytes is smaller than presentation bytes read.");
+                                        throw o48.d("pres_bytes is smaller than presentation bytes read.");
                                     }
                                     af1Var3.o(i28 - b3);
                                 }
                                 if (i4Var.a && i4Var.b == -1) {
-                                    throw g38.d("Can't determine channel mode of presentation " + i49);
+                                    throw o48.d("Can't determine channel mode of presentation " + i49);
                                 }
                                 i25 = 12;
                                 if (i4Var.a) {
@@ -636,7 +636,7 @@ public abstract class yz0 {
                                             } else if (i64 == 3) {
                                                 i25 = 10;
                                             } else if (i64 != 4) {
-                                                amd.f("Ac4Util", "AC-4 level " + i4Var.g + " has not been defined.");
+                                                qnd.f("Ac4Util", "AC-4 level " + i4Var.g + " has not been defined.");
                                             }
                                         }
                                         i25 = 2;
@@ -716,20 +716,20 @@ public abstract class yz0 {
                                     i25 = i27;
                                 }
                                 if (i25 > 0) {
-                                    throw g38.d("Cannot determine channel count of presentation.");
+                                    throw o48.d("Cannot determine channel count of presentation.");
                                 }
                                 Object[] objArr3 = {Integer.valueOf(i20), Integer.valueOf(i4Var.f), Integer.valueOf(i4Var.g)};
-                                String str13 = hic.a;
+                                String str13 = wjc.a;
                                 String format2 = String.format(Locale.US, "ac-4.%02d.%02d.%02d", objArr3);
-                                dr4 dr4Var3 = new dr4();
-                                dr4Var3.a = num3;
-                                dr4Var3.s = jk7.n("audio/ac4");
-                                dr4Var3.M = i25;
-                                dr4Var3.O = i48;
-                                dr4Var3.w = jt3Var2;
-                                dr4Var3.d = str;
-                                dr4Var3.k = format2;
-                                uz0Var.d = new er4(dr4Var3);
+                                lr4 lr4Var3 = new lr4();
+                                lr4Var3.a = num3;
+                                lr4Var3.s = uk7.n("audio/ac4");
+                                lr4Var3.M = i25;
+                                lr4Var3.O = i48;
+                                lr4Var3.w = kt3Var2;
+                                lr4Var3.d = str;
+                                lr4Var3.k = format2;
+                                uz0Var.d = new mr4(lr4Var3);
                                 i18 = i22;
                                 i17 = i23;
                                 i13 = i21;
@@ -750,7 +750,7 @@ public abstract class yz0 {
                             int i70 = i10;
                             if (m3 == 1684892784) {
                                 if (m <= 0) {
-                                    throw g38.a("Invalid sample rate for Dolby TrueHD MLP stream: " + m, null);
+                                    throw o48.a("Invalid sample rate for Dolby TrueHD MLP stream: " + m, null);
                                 }
                                 sz0Var = sz0Var2;
                                 str9 = str10;
@@ -761,51 +761,51 @@ public abstract class yz0 {
                                 i10 = 2;
                             } else if (m3 == 1684305011 || m3 == 1969517683) {
                                 i13 = i68;
-                                dr4 dr4Var4 = new dr4();
-                                dr4Var4.a = Integer.toString(i4);
-                                dr4Var4.s = jk7.n(str6);
+                                lr4 lr4Var4 = new lr4();
+                                lr4Var4.a = Integer.toString(i4);
+                                lr4Var4.s = uk7.n(str6);
                                 i17 = i70;
-                                dr4Var4.M = i17;
+                                lr4Var4.M = i17;
                                 i18 = i69;
-                                dr4Var4.O = i18;
-                                dr4Var4.w = jt3Var2;
-                                dr4Var4.d = str;
-                                uz0Var.d = new er4(dr4Var4);
+                                lr4Var4.O = i18;
+                                lr4Var4.w = kt3Var2;
+                                lr4Var4.d = str;
+                                uz0Var.d = new mr4(lr4Var4);
                             } else {
                                 if (m3 == 1682927731) {
                                     int i71 = i15 - 8;
                                     byte[] bArr3 = a;
                                     byte[] copyOf = Arrays.copyOf(bArr3, bArr3.length + i71);
-                                    d38Var.N(i12 + 8);
-                                    d38Var.k(bArr3.length, i71, copyOf);
-                                    list2 = x1f.a(copyOf);
+                                    l48Var.N(i12 + 8);
+                                    l48Var.k(bArr3.length, i71, copyOf);
+                                    list2 = q3f.a(copyOf);
                                 } else if (m3 == 1684425825) {
                                     byte[] bArr4 = new byte[i15 - 8];
                                     bArr4[0] = 102;
                                     bArr4[1] = 76;
                                     bArr4[2] = 97;
                                     bArr4[3] = 67;
-                                    d38Var.N(i12 + 12);
-                                    d38Var.k(4, i15 - 12, bArr4);
-                                    list2 = ks5.u(bArr4);
+                                    l48Var.N(i12 + 12);
+                                    l48Var.k(4, i15 - 12, bArr4);
+                                    list2 = rs5.u(bArr4);
                                 } else if (m3 == 1634492771) {
                                     int i72 = i15 - 12;
                                     byte[] bArr5 = new byte[i72];
-                                    d38Var.N(i12 + 12);
-                                    d38Var.k(0, i72, bArr5);
-                                    byte[] bArr6 = jm2.a;
-                                    d38 d38Var2 = new d38(bArr5);
-                                    d38Var2.N(5);
-                                    int A3 = d38Var2.A();
-                                    d38Var2.N(9);
-                                    int A4 = d38Var2.A();
-                                    d38Var2.N(20);
-                                    int[] iArr3 = {d38Var2.E(), A4, A3};
+                                    l48Var.N(i12 + 12);
+                                    l48Var.k(0, i72, bArr5);
+                                    byte[] bArr6 = im2.a;
+                                    l48 l48Var2 = new l48(bArr5);
+                                    l48Var2.N(5);
+                                    int A3 = l48Var2.A();
+                                    l48Var2.N(9);
+                                    int A4 = l48Var2.A();
+                                    l48Var2.N(20);
+                                    int[] iArr3 = {l48Var2.E(), A4, A3};
                                     int i73 = iArr3[0];
                                     int i74 = iArr3[1];
                                     int i75 = iArr3[2];
-                                    String str14 = hic.a;
-                                    int F = hic.F(i75, ByteOrder.LITTLE_ENDIAN);
+                                    String str14 = wjc.a;
+                                    int F = wjc.F(i75, ByteOrder.LITTLE_ENDIAN);
                                     if (F == 0) {
                                         F = -1;
                                     }
@@ -816,47 +816,47 @@ public abstract class yz0 {
                                     i13 = i68;
                                     i16 = 0;
                                     sz0Var = sz0Var2;
-                                    list2 = ks5.u(bArr5);
+                                    list2 = rs5.u(bArr5);
                                 } else if (m3 == 1767990114) {
-                                    d38Var.N(i12 + 9);
-                                    int F2 = d38Var.F();
+                                    l48Var.N(i12 + 9);
+                                    int F2 = l48Var.F();
                                     byte[] bArr7 = new byte[F2];
-                                    d38Var.k(0, F2, bArr7);
-                                    byte[] bArr8 = jm2.a;
-                                    d38 d38Var3 = new d38(bArr7);
+                                    l48Var.k(0, F2, bArr7);
+                                    byte[] bArr8 = im2.a;
+                                    l48 l48Var3 = new l48(bArr7);
                                     String str15 = null;
                                     String str16 = null;
-                                    while (d38Var3.a() > 0 && (str15 == null || str16 == null)) {
-                                        int A5 = d38Var3.A();
+                                    while (l48Var3.a() > 0 && (str15 == null || str16 == null)) {
+                                        int A5 = l48Var3.A();
                                         int i76 = A5 >> 3;
                                         boolean z7 = (A5 & 2) != 0;
                                         boolean z8 = (A5 & 1) != 0;
-                                        int F3 = d38Var3.F();
+                                        int F3 = l48Var3.F();
                                         if (i76 > 4 && i76 < 24 && z7) {
                                             do {
-                                            } while ((d38Var3.A() & 128) != 0);
-                                            for (i19 = 128; (d38Var3.A() & i19) != 0; i19 = 128) {
+                                            } while ((l48Var3.A() & 128) != 0);
+                                            for (i19 = 128; (l48Var3.A() & i19) != 0; i19 = 128) {
                                             }
                                         }
                                         if (z8) {
-                                            d38Var3.O(d38Var3.F());
+                                            l48Var3.O(l48Var3.F());
                                         }
-                                        int i77 = d38Var3.b + F3;
+                                        int i77 = l48Var3.b + F3;
                                         if (i76 == 31) {
-                                            d38Var3.O(4);
-                                            Object[] objArr4 = {Integer.valueOf(d38Var3.A()), Integer.valueOf(d38Var3.A())};
-                                            String str17 = hic.a;
+                                            l48Var3.O(4);
+                                            Object[] objArr4 = {Integer.valueOf(l48Var3.A()), Integer.valueOf(l48Var3.A())};
+                                            String str17 = wjc.a;
                                             str15 = String.format(Locale.US, "iamf.%03X.%03X", objArr4);
                                         } else if (i76 == 0) {
-                                            while ((d38Var3.A() & 128) != 0) {
+                                            while ((l48Var3.A() & 128) != 0) {
                                             }
-                                            str16 = d38Var3.y(4, StandardCharsets.UTF_8);
+                                            str16 = l48Var3.y(4, StandardCharsets.UTF_8);
                                             if (str16.equals("mp4a")) {
-                                                while ((d38Var3.A() & 128) != 0) {
+                                                while ((l48Var3.A() & 128) != 0) {
                                                 }
-                                                d38Var3.O(2);
+                                                l48Var3.O(2);
                                                 af1 af1Var4 = new af1();
-                                                af1Var4.k(d38Var3);
+                                                af1Var4.k(l48Var3);
                                                 int f17 = af1Var4.f(5);
                                                 if (f17 == 31) {
                                                     f17 = af1Var4.f(6) + 32;
@@ -864,21 +864,21 @@ public abstract class yz0 {
                                                 str16 = str16 + ".40." + f17;
                                             }
                                         }
-                                        d38Var3.N(i77);
+                                        l48Var3.N(i77);
                                     }
-                                    str9 = (str15 == null || str16 == null) ? null : en4.x(str15, ".", str16);
-                                    list2 = ks5.u(bArr7);
+                                    str9 = (str15 == null || str16 == null) ? null : wx6.o(str15, ".", str16);
+                                    list2 = rs5.u(bArr7);
                                     sz0Var = sz0Var2;
                                     i9 = i69;
                                     i10 = i70;
                                     i13 = i68;
                                     i16 = 0;
                                 } else if (m3 == 1885564227) {
-                                    d38Var.N(i12 + 12);
-                                    ByteOrder byteOrder = (d38Var.A() & 1) != 0 ? ByteOrder.LITTLE_ENDIAN : ByteOrder.BIG_ENDIAN;
-                                    int A6 = d38Var.A();
+                                    l48Var.N(i12 + 12);
+                                    ByteOrder byteOrder = (l48Var.A() & 1) != 0 ? ByteOrder.LITTLE_ENDIAN : ByteOrder.BIG_ENDIAN;
+                                    int A6 = l48Var.A();
                                     i13 = i68;
-                                    int F4 = i13 == 1768973165 ? hic.F(A6, byteOrder) : i13 == 1718641517 ? hic.C(A6, byteOrder) : i38;
+                                    int F4 = i13 == 1768973165 ? wjc.F(A6, byteOrder) : i13 == 1718641517 ? wjc.C(A6, byteOrder) : i38;
                                     if (F4 == 0) {
                                         F4 = -1;
                                     }
@@ -956,7 +956,7 @@ public abstract class yz0 {
                 int i78 = i9;
                 int i79 = i10;
                 if (i14 != -1) {
-                    sz0Var = c(i14, d38Var);
+                    sz0Var = c(i14, l48Var);
                     str5 = (String) sz0Var.c;
                     byte[] bArr9 = (byte[]) sz0Var.d;
                     if (bArr9 == null) {
@@ -964,30 +964,30 @@ public abstract class yz0 {
                         i10 = i79;
                         i9 = i78;
                     } else if ("audio/vorbis".equals(str5)) {
-                        gs5 gs5Var = quc.a;
-                        d38 d38Var4 = new d38(bArr9);
-                        d38Var4.O(1);
+                        ns5 ns5Var = fwc.a;
+                        l48 l48Var4 = new l48(bArr9);
+                        l48Var4.O(1);
                         int i80 = 0;
-                        while (d38Var4.a() > 0 && d38Var4.j() == 255) {
-                            i80 += es7.d4;
-                            d38Var4.O(1);
+                        while (l48Var4.a() > 0 && l48Var4.j() == 255) {
+                            i80 += rt7.d4;
+                            l48Var4.O(1);
                         }
-                        int A7 = d38Var4.A() + i80;
+                        int A7 = l48Var4.A() + i80;
                         int i81 = 0;
-                        while (d38Var4.a() > 0 && d38Var4.j() == 255) {
-                            i81 += es7.d4;
-                            d38Var4.O(1);
+                        while (l48Var4.a() > 0 && l48Var4.j() == 255) {
+                            i81 += rt7.d4;
+                            l48Var4.O(1);
                         }
-                        int A8 = d38Var4.A() + i81;
+                        int A8 = l48Var4.A() + i81;
                         byte[] bArr10 = new byte[A7];
-                        int i82 = d38Var4.b;
+                        int i82 = l48Var4.b;
                         i16 = 0;
                         System.arraycopy(bArr9, i82, bArr10, 0, A7);
                         int i83 = i82 + A7 + A8;
                         int length = bArr9.length - i83;
                         byte[] bArr11 = new byte[length];
                         System.arraycopy(bArr9, i83, bArr11, 0, length);
-                        list2 = ks5.v(bArr10, bArr11);
+                        list2 = rs5.v(bArr10, bArr11);
                         i10 = i79;
                         i9 = i78;
                         str9 = str10;
@@ -1014,7 +1014,7 @@ public abstract class yz0 {
                             i9 = i78;
                             str9 = str10;
                         }
-                        list2 = ks5.u(bArr9);
+                        list2 = rs5.u(bArr9);
                         str6 = str5;
                         i37 = i12 + i15;
                         i35 = i3;
@@ -1073,80 +1073,80 @@ public abstract class yz0 {
         int i84 = i9;
         int i85 = i11;
         int i86 = i10;
-        if (((er4) uz0Var.d) != null || str19 == null) {
+        if (((mr4) uz0Var.d) != null || str19 == null) {
             return;
         }
-        dr4 dr4Var5 = new dr4();
-        dr4Var5.a = Integer.toString(i4);
-        dr4Var5.s = jk7.n(str19);
-        dr4Var5.k = str18;
-        dr4Var5.M = i86;
-        dr4Var5.O = i84;
-        dr4Var5.P = i85;
-        dr4Var5.v = list4;
-        dr4Var5.w = jt3Var2;
-        dr4Var5.d = str;
+        lr4 lr4Var5 = new lr4();
+        lr4Var5.a = Integer.toString(i4);
+        lr4Var5.s = uk7.n(str19);
+        lr4Var5.k = str18;
+        lr4Var5.M = i86;
+        lr4Var5.O = i84;
+        lr4Var5.P = i85;
+        lr4Var5.v = list4;
+        lr4Var5.w = kt3Var2;
+        lr4Var5.d = str;
         if (sz0Var2 != null) {
             sz0 sz0Var3 = sz0Var2;
-            dr4Var5.i = twe.d(sz0Var3.a);
-            dr4Var5.j = twe.d(sz0Var3.b);
+            lr4Var5.i = kye.d(sz0Var3.a);
+            lr4Var5.j = kye.d(sz0Var3.b);
         } else {
             qz0 qz0Var2 = qz0Var;
             if (qz0Var2 != null) {
-                dr4Var5.i = twe.d(qz0Var2.a);
-                dr4Var5.j = twe.d(qz0Var2.b);
+                lr4Var5.i = kye.d(qz0Var2.a);
+                lr4Var5.j = kye.d(qz0Var2.b);
             }
         }
-        uz0Var.d = new er4(dr4Var5);
+        uz0Var.d = new mr4(lr4Var5);
     }
 
-    public static sz0 c(int i, d38 d38Var) {
-        d38Var.N(i + 12);
-        d38Var.O(1);
-        d(d38Var);
-        d38Var.O(2);
-        int A = d38Var.A();
+    public static sz0 c(int i, l48 l48Var) {
+        l48Var.N(i + 12);
+        l48Var.O(1);
+        d(l48Var);
+        l48Var.O(2);
+        int A = l48Var.A();
         if ((A & 128) != 0) {
-            d38Var.O(2);
+            l48Var.O(2);
         }
         if ((A & 64) != 0) {
-            d38Var.O(d38Var.A());
+            l48Var.O(l48Var.A());
         }
         if ((A & 32) != 0) {
-            d38Var.O(2);
+            l48Var.O(2);
         }
-        d38Var.O(1);
-        d(d38Var);
-        String e = jk7.e(d38Var.A());
+        l48Var.O(1);
+        d(l48Var);
+        String e = uk7.e(l48Var.A());
         if ("audio/mpeg".equals(e) || "audio/vnd.dts".equals(e) || "audio/vnd.dts.hd".equals(e)) {
             return new sz0(e, null, -1L, -1L);
         }
-        d38Var.O(4);
-        long C = d38Var.C();
-        long C2 = d38Var.C();
-        d38Var.O(1);
-        int d = d(d38Var);
+        l48Var.O(4);
+        long C = l48Var.C();
+        long C2 = l48Var.C();
+        l48Var.O(1);
+        int d = d(l48Var);
         long j = C2;
         byte[] bArr = new byte[d];
-        d38Var.k(0, d, bArr);
+        l48Var.k(0, d, bArr);
         if (j <= 0) {
             j = -1;
         }
         return new sz0(e, bArr, j, C > 0 ? C : -1L);
     }
 
-    public static int d(d38 d38Var) {
-        int A = d38Var.A();
-        int i = A & es7.K1;
+    public static int d(l48 l48Var) {
+        int A = l48Var.A();
+        int i = A & rt7.K1;
         while ((A & 128) == 128) {
-            A = d38Var.A();
-            i = (i << 7) | (A & es7.K1);
+            A = l48Var.A();
+            i = (i << 7) | (A & rt7.K1);
         }
         return i;
     }
 
     public static int e(int i) {
-        return (i >> 24) & es7.d4;
+        return (i >> 24) & rt7.d4;
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:25:0x0088, code lost:
@@ -1159,114 +1159,114 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:27:0x0097, code lost:
     
-        r11 = new xp6(r8, r12, r10, r9);
+        r11 = new hq6(r8, r12, r10, r9);
      */
     /* JADX WARN: Code restructure failed: missing block: B:34:0x009d, code lost:
     
-        dq1.s("Failed to parse metadata entry with key: ", r8, "MetadataUtil");
+        cq1.t("Failed to parse metadata entry with key: ", r8, "MetadataUtil");
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static ak7 f(xl7 xl7Var) {
-        yl7 v = xl7Var.v(1751411826);
-        yl7 v2 = xl7Var.v(1801812339);
-        yl7 v3 = xl7Var.v(1768715124);
+    public static lk7 f(im7 im7Var) {
+        jm7 v = im7Var.v(1751411826);
+        jm7 v2 = im7Var.v(1801812339);
+        jm7 v3 = im7Var.v(1768715124);
         if (v == null || v2 == null || v3 == null) {
             return null;
         }
-        d38 d38Var = v.e;
-        d38Var.N(16);
-        if (d38Var.m() != 1835299937) {
+        l48 l48Var = v.e;
+        l48Var.N(16);
+        if (l48Var.m() != 1835299937) {
             return null;
         }
-        d38 d38Var2 = v2.e;
-        d38Var2.N(12);
-        int m = d38Var2.m();
+        l48 l48Var2 = v2.e;
+        l48Var2.N(12);
+        int m = l48Var2.m();
         String[] strArr = new String[m];
         for (int i = 0; i < m; i++) {
-            int m2 = d38Var2.m();
-            d38Var2.O(4);
-            strArr[i] = d38Var2.y(m2 - 8, StandardCharsets.UTF_8);
+            int m2 = l48Var2.m();
+            l48Var2.O(4);
+            strArr[i] = l48Var2.y(m2 - 8, StandardCharsets.UTF_8);
         }
-        d38 d38Var3 = v3.e;
-        d38Var3.N(8);
+        l48 l48Var3 = v3.e;
+        l48Var3.N(8);
         ArrayList arrayList = new ArrayList();
-        while (d38Var3.a() > 8) {
-            int i2 = d38Var3.b;
-            int m3 = d38Var3.m();
-            int m4 = d38Var3.m() - 1;
+        while (l48Var3.a() > 8) {
+            int i2 = l48Var3.b;
+            int m3 = l48Var3.m();
+            int m4 = l48Var3.m() - 1;
             if (m4 < 0 || m4 >= m) {
                 a10.p(m4, "Skipped metadata with unknown key index: ", "BoxParsers");
             } else {
                 String str = strArr[m4];
                 int i3 = i2 + m3;
                 while (true) {
-                    int i4 = d38Var3.b;
+                    int i4 = l48Var3.b;
                     if (i4 >= i3) {
                         break;
                     }
-                    int m5 = d38Var3.m();
-                    if (d38Var3.m() == 1684108385) {
+                    int m5 = l48Var3.m();
+                    if (l48Var3.m() == 1684108385) {
                         break;
                     }
-                    d38Var3.N(i4 + m5);
+                    l48Var3.N(i4 + m5);
                 }
-                xp6 xp6Var = null;
-                if (xp6Var != null) {
-                    arrayList.add(xp6Var);
+                hq6 hq6Var = null;
+                if (hq6Var != null) {
+                    arrayList.add(hq6Var);
                 }
             }
-            d38Var3.N(i2 + m3);
+            l48Var3.N(i2 + m3);
         }
         if (arrayList.isEmpty()) {
             return null;
         }
-        return new ak7(arrayList);
+        return new lk7(arrayList);
     }
 
-    public static dm7 g(d38 d38Var) {
+    public static om7 g(l48 l48Var) {
         long u;
         long u2;
-        d38Var.N(8);
-        if (e(d38Var.m()) == 0) {
-            u = d38Var.C();
-            u2 = d38Var.C();
+        l48Var.N(8);
+        if (e(l48Var.m()) == 0) {
+            u = l48Var.C();
+            u2 = l48Var.C();
         } else {
-            u = d38Var.u();
-            u2 = d38Var.u();
+            u = l48Var.u();
+            u2 = l48Var.u();
         }
-        return new dm7(u, u2, d38Var.C());
+        return new om7(u, u2, l48Var.C());
     }
 
-    public static Pair h(d38 d38Var, int i, int i2) {
+    public static Pair h(l48 l48Var, int i, int i2) {
         Integer num;
-        p7c p7cVar;
+        d9c d9cVar;
         Pair create;
         int i3;
         int i4;
         Integer num2;
         boolean z;
-        int i5 = d38Var.b;
+        int i5 = l48Var.b;
         while (i5 - i < i2) {
-            d38Var.N(i5);
-            int m = d38Var.m();
-            pre.a("childAtomSize must be positive", m > 0);
-            if (d38Var.m() == 1936289382) {
+            l48Var.N(i5);
+            int m = l48Var.m();
+            fte.a("childAtomSize must be positive", m > 0);
+            if (l48Var.m() == 1936289382) {
                 int i6 = i5 + 8;
                 int i7 = 0;
                 int i8 = -1;
                 Integer num3 = null;
                 String str = null;
                 while (i6 - i5 < m) {
-                    d38Var.N(i6);
-                    int m2 = d38Var.m();
-                    int m3 = d38Var.m();
+                    l48Var.N(i6);
+                    int m2 = l48Var.m();
+                    int m3 = l48Var.m();
                     if (m3 == 1718775137) {
-                        num3 = Integer.valueOf(d38Var.m());
+                        num3 = Integer.valueOf(l48Var.m());
                     } else if (m3 == 1935894637) {
-                        d38Var.O(4);
-                        str = d38Var.y(4, StandardCharsets.UTF_8);
+                        l48Var.O(4);
+                        str = l48Var.y(4, StandardCharsets.UTF_8);
                     } else if (m3 == 1935894633) {
                         i8 = i6;
                         i7 = m2;
@@ -1275,54 +1275,54 @@ public abstract class yz0 {
                 }
                 byte[] bArr = null;
                 if ("cenc".equals(str) || "cbc1".equals(str) || "cens".equals(str) || "cbcs".equals(str)) {
-                    pre.a("frma atom is mandatory", num3 != null);
-                    pre.a("schi atom is mandatory", i8 != -1);
+                    fte.a("frma atom is mandatory", num3 != null);
+                    fte.a("schi atom is mandatory", i8 != -1);
                     int i9 = i8 + 8;
                     while (true) {
                         if (i9 - i8 >= i7) {
                             num = num3;
-                            p7cVar = null;
+                            d9cVar = null;
                             break;
                         }
-                        d38Var.N(i9);
-                        int m4 = d38Var.m();
-                        if (d38Var.m() == 1952804451) {
-                            int e = e(d38Var.m());
-                            d38Var.O(1);
+                        l48Var.N(i9);
+                        int m4 = l48Var.m();
+                        if (l48Var.m() == 1952804451) {
+                            int e = e(l48Var.m());
+                            l48Var.O(1);
                             if (e == 0) {
-                                d38Var.O(1);
+                                l48Var.O(1);
                                 i4 = 0;
                                 i3 = 0;
                             } else {
-                                int A = d38Var.A();
+                                int A = l48Var.A();
                                 i3 = A & 15;
-                                i4 = (A & es7.O3) >> 4;
+                                i4 = (A & rt7.O3) >> 4;
                             }
-                            if (d38Var.A() == 1) {
+                            if (l48Var.A() == 1) {
                                 num2 = num3;
                                 z = true;
                             } else {
                                 num2 = num3;
                                 z = false;
                             }
-                            int A2 = d38Var.A();
+                            int A2 = l48Var.A();
                             byte[] bArr2 = new byte[16];
-                            d38Var.k(0, 16, bArr2);
+                            l48Var.k(0, 16, bArr2);
                             if (z && A2 == 0) {
-                                int A3 = d38Var.A();
+                                int A3 = l48Var.A();
                                 byte[] bArr3 = new byte[A3];
-                                d38Var.k(0, A3, bArr3);
+                                l48Var.k(0, A3, bArr3);
                                 bArr = bArr3;
                             }
                             num = num2;
-                            p7cVar = new p7c(z, str, A2, bArr2, i4, i3, bArr);
+                            d9cVar = new d9c(z, str, A2, bArr2, i4, i3, bArr);
                         } else {
                             i9 += m4;
                         }
                     }
-                    pre.a("tenc atom is mandatory", p7cVar != null);
-                    String str2 = hic.a;
-                    create = Pair.create(num, p7cVar);
+                    fte.a("tenc atom is mandatory", d9cVar != null);
+                    String str2 = wjc.a;
+                    create = Pair.create(num, d9cVar);
                 } else {
                     create = null;
                 }
@@ -1335,18 +1335,18 @@ public abstract class yz0 {
         return null;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:144:0x033c  */
-    /* JADX WARN: Removed duplicated region for block: B:200:0x044d  */
-    /* JADX WARN: Removed duplicated region for block: B:207:0x0c4d  */
-    /* JADX WARN: Removed duplicated region for block: B:209:0x0c5a  */
-    /* JADX WARN: Removed duplicated region for block: B:211:0x0c60  */
-    /* JADX WARN: Removed duplicated region for block: B:223:0x0c54  */
+    /* JADX WARN: Removed duplicated region for block: B:144:0x033d  */
+    /* JADX WARN: Removed duplicated region for block: B:200:0x044e  */
+    /* JADX WARN: Removed duplicated region for block: B:207:0x0c4e  */
+    /* JADX WARN: Removed duplicated region for block: B:209:0x0c5b  */
+    /* JADX WARN: Removed duplicated region for block: B:211:0x0c61  */
+    /* JADX WARN: Removed duplicated region for block: B:223:0x0c55  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static uz0 i(d38 d38Var, wz0 wz0Var, String str, jt3 jt3Var, boolean z) {
+    public static uz0 i(l48 l48Var, wz0 wz0Var, String str, kt3 kt3Var, boolean z) {
         int i;
-        jt3 jt3Var2;
+        kt3 kt3Var2;
         int i2;
         String str2;
         String str3;
@@ -1354,7 +1354,7 @@ public abstract class yz0 {
         int i4;
         int i5;
         int i6;
-        jv2 jv2Var;
+        iv2 iv2Var;
         int i7;
         String str4;
         String str5;
@@ -1366,7 +1366,7 @@ public abstract class yz0 {
         int i10;
         int i11;
         int i12;
-        d5d d5dVar;
+        s6d s6dVar;
         int i13;
         byte[] bArr;
         int i14;
@@ -1377,55 +1377,55 @@ public abstract class yz0 {
         int i17;
         int i18;
         int i19;
-        jt3 jt3Var3;
+        kt3 kt3Var3;
         int i20;
         int i21;
         String str10;
-        te9 te9Var;
-        d38 d38Var2 = d38Var;
+        yf9 yf9Var;
+        l48 l48Var2 = l48Var;
         wz0 wz0Var3 = wz0Var;
         String str11 = str;
         int i22 = wz0Var3.a;
-        d38Var2.N(12);
-        int m = d38Var2.m();
+        l48Var2.N(12);
+        int m = l48Var2.m();
         uz0 uz0Var = new uz0();
-        uz0Var.c = new p7c[m];
+        uz0Var.c = new d9c[m];
         boolean z2 = false;
         uz0Var.b = false;
         int i23 = 0;
         while (i23 < m) {
-            int i24 = d38Var2.b;
-            int m2 = d38Var2.m();
+            int i24 = l48Var2.b;
+            int m2 = l48Var2.m();
             String str12 = "childAtomSize must be positive";
-            pre.a("childAtomSize must be positive", m2 > 0 ? true : z2);
-            int m3 = d38Var2.m();
+            fte.a("childAtomSize must be positive", m2 > 0 ? true : z2);
+            int m3 = l48Var2.m();
             byte b = 3;
             String str13 = null;
             int i25 = 8;
             if (m3 == 1635148593 || m3 == 1635148595 || m3 == 1701733238 || m3 == 1831958048 || m3 == 1836070006 || m3 == 1752589105 || m3 == 1751479857 || m3 == 1987470129 || m3 == 1987471665 || m3 == 1932670515 || m3 == 1211250227 || m3 == 1748121139 || m3 == 1987063864 || m3 == 1987063865 || m3 == 1635135537 || m3 == 1685479798 || m3 == 1685479729 || m3 == 1685481573 || m3 == 1685481521 || m3 == 1634760241 || m3 == 1684108849 || m3 == 1634743416 || m3 == 1634743400 || m3 == 1634755432 || m3 == 1634755438 || m3 == 1634755443 || m3 == 1634755439) {
                 int i26 = m3;
-                d38Var2.N(i24 + 16);
-                d38Var2.O(16);
-                int H = d38Var2.H();
-                int H2 = d38Var2.H();
-                d38Var2.O(50);
-                int i27 = d38Var2.b;
+                l48Var2.N(i24 + 16);
+                l48Var2.O(16);
+                int H = l48Var2.H();
+                int H2 = l48Var2.H();
+                l48Var2.O(50);
+                int i27 = l48Var2.b;
                 if (i26 == 1701733238) {
-                    Pair h = h(d38Var2, i24, m2);
+                    Pair h = h(l48Var2, i24, m2);
                     if (h != null) {
                         int intValue = ((Integer) h.first).intValue();
-                        jt3Var3 = jt3Var == null ? null : jt3Var.a(((p7c) h.second).b);
-                        ((p7c[]) uz0Var.c)[i23] = (p7c) h.second;
+                        kt3Var3 = kt3Var == null ? null : kt3Var.a(((d9c) h.second).b);
+                        ((d9c[]) uz0Var.c)[i23] = (d9c) h.second;
                         i26 = intValue;
                     } else {
-                        jt3Var3 = jt3Var;
+                        kt3Var3 = kt3Var;
                     }
-                    d38Var2.N(i27);
+                    l48Var2.N(i27);
                     i = i26;
-                    jt3Var2 = jt3Var3;
+                    kt3Var2 = kt3Var3;
                 } else {
                     i = i26;
-                    jt3Var2 = jt3Var;
+                    kt3Var2 = kt3Var;
                 }
                 i2 = i24;
                 if (i == 1831958048) {
@@ -1438,17 +1438,17 @@ public abstract class yz0 {
                     } else {
                         str3 = null;
                     }
-                    jt3 jt3Var4 = jt3Var2;
+                    kt3 kt3Var4 = kt3Var2;
                     i3 = i23;
                     i4 = i22;
                     i5 = i27;
                     i6 = m;
-                    d5d d5dVar2 = null;
+                    s6d s6dVar2 = null;
                     List list = null;
                     String str14 = null;
                     byte[] bArr2 = null;
                     ByteBuffer byteBuffer = null;
-                    jv2Var = null;
+                    iv2Var = null;
                     qz0 qz0Var = null;
                     sz0 sz0Var = null;
                     int i28 = 8;
@@ -1465,20 +1465,20 @@ public abstract class yz0 {
                     int i36 = -1;
                     int i37 = -1;
                     while (i5 - i2 < m2) {
-                        d38Var2.N(i5);
-                        int i38 = d38Var2.b;
+                        l48Var2.N(i5);
+                        int i38 = l48Var2.b;
                         int i39 = i5;
-                        int m4 = d38Var2.m();
-                        if (m4 == 0 && d38Var2.b - i2 == m2) {
+                        int m4 = l48Var2.m();
+                        if (m4 == 0 && l48Var2.b - i2 == m2) {
                             break;
                         }
-                        pre.a(str12, m4 > 0);
-                        int m5 = d38Var2.m();
+                        fte.a(str12, m4 > 0);
+                        int m5 = l48Var2.m();
                         int i40 = m2;
                         if (m5 == 1635148611) {
-                            pre.a(str13, str15 == null);
-                            d38Var2.N(i38 + 8);
-                            kd0 a2 = kd0.a(d38Var2);
+                            fte.a(str13, str15 == null);
+                            l48Var2.N(i38 + 8);
+                            kd0 a2 = kd0.a(l48Var2);
                             list = a2.a;
                             uz0Var.a = a2.b;
                             float f2 = !z3 ? a2.k : f;
@@ -1489,7 +1489,7 @@ public abstract class yz0 {
                             int i43 = a2.i;
                             int i44 = a2.e;
                             i10 = a2.f;
-                            d5dVar = d5dVar2;
+                            s6dVar = s6dVar2;
                             str6 = str12;
                             f = f2;
                             i8 = i43;
@@ -1503,9 +1503,9 @@ public abstract class yz0 {
                         } else {
                             int i45 = i;
                             if (m5 == 1752589123) {
-                                pre.a(null, str15 == null);
-                                d38Var2.N(i38 + 8);
-                                vj5 a3 = vj5.a(d38Var2, false, null);
+                                fte.a(null, str15 == null);
+                                l48Var2.N(i38 + 8);
+                                dk5 a3 = dk5.a(l48Var2, false, null);
                                 list = a3.a;
                                 uz0Var.a = a3.b;
                                 float f3 = !z3 ? a3.l : f;
@@ -1536,40 +1536,40 @@ public abstract class yz0 {
                                 i9 = i55;
                                 i11 = i45;
                                 i35 = i47;
-                                d5dVar = a3.o;
+                                s6dVar = a3.o;
                                 str14 = str17;
                                 i34 = i46;
                                 str15 = "video/hevc";
                             } else {
                                 int i56 = i30;
                                 if (m5 == 1818785347) {
-                                    pre.a("lhvC must follow hvcC atom", "video/hevc".equals(str15));
-                                    pre.a("must have at least two layers", d5dVar2 != null && ((ks5) d5dVar2.b).size() >= 2);
-                                    d38Var2.N(i38 + 8);
-                                    d5dVar2.getClass();
-                                    vj5 a4 = vj5.a(d38Var2, true, d5dVar2);
-                                    pre.a("nalUnitLengthFieldLength must be same for both hvcC and lhvC atoms", uz0Var.a == a4.b);
+                                    fte.a("lhvC must follow hvcC atom", "video/hevc".equals(str15));
+                                    fte.a("must have at least two layers", s6dVar2 != null && ((rs5) s6dVar2.b).size() >= 2);
+                                    l48Var2.N(i38 + 8);
+                                    s6dVar2.getClass();
+                                    dk5 a4 = dk5.a(l48Var2, true, s6dVar2);
+                                    fte.a("nalUnitLengthFieldLength must be same for both hvcC and lhvC atoms", uz0Var.a == a4.b);
                                     int i57 = a4.h;
                                     if (i57 != -1) {
-                                        pre.a("colorSpace must be the same for both views", i33 == i57);
+                                        fte.a("colorSpace must be the same for both views", i33 == i57);
                                     }
                                     int i58 = a4.i;
                                     if (i58 != -1) {
-                                        pre.a("colorRange must be the same for both views", i32 == i58);
+                                        fte.a("colorRange must be the same for both views", i32 == i58);
                                     }
                                     int i59 = a4.j;
                                     if (i59 != -1) {
-                                        pre.a("colorTransfer must be the same for both views", i31 == i59);
+                                        fte.a("colorTransfer must be the same for both views", i31 == i59);
                                     }
-                                    pre.a("bitdepthLuma must be the same for both views", i28 == a4.f);
-                                    pre.a("bitdepthChroma must be the same for both views", i29 == a4.g);
+                                    fte.a("bitdepthLuma must be the same for both views", i28 == a4.f);
+                                    fte.a("bitdepthChroma must be the same for both views", i29 == a4.g);
                                     if (list != null) {
-                                        hs5 p = ks5.p();
+                                        os5 p = rs5.p();
                                         p.d(list);
                                         p.d(a4.a);
                                         list = p.f();
                                     } else {
-                                        pre.a("initializationData must be already set from hvcC atom", false);
+                                        fte.a("initializationData must be already set from hvcC atom", false);
                                     }
                                     str14 = a4.n;
                                     str15 = "video/mv-hevc";
@@ -1581,49 +1581,49 @@ public abstract class yz0 {
                                     i30 = i56;
                                 } else {
                                     if (m5 == 1987470147) {
-                                        pre.a(null, str15 == null);
-                                        d38Var2.N(i38 + 8);
+                                        fte.a(null, str15 == null);
+                                        l48Var2.N(i38 + 8);
                                         try {
-                                            if (d38Var2.m() != 0) {
-                                                throw g38.a("Unsupported VVC version", null);
+                                            if (l48Var2.m() != 0) {
+                                                throw o48.a("Unsupported VVC version", null);
                                             }
-                                            int A = d38Var2.A();
+                                            int A = l48Var2.A();
                                             int i60 = (A >> 1) & 3;
                                             boolean z4 = (A & 1) != 0;
                                             int i61 = i60 + 1;
                                             str9 = "L";
                                             if (z4) {
-                                                d38Var2.O(1);
-                                                int A2 = (d38Var2.A() >> 4) & 7;
-                                                i17 = (d38Var2.A() >> 5) & 7;
-                                                int A3 = d38Var2.A() & 63;
-                                                int A4 = d38Var2.A();
-                                                int i62 = (A4 >> 1) & es7.K1;
+                                                l48Var2.O(1);
+                                                int A2 = (l48Var2.A() >> 4) & 7;
+                                                i17 = (l48Var2.A() >> 5) & 7;
+                                                int A3 = l48Var2.A() & 63;
+                                                int A4 = l48Var2.A();
+                                                int i62 = (A4 >> 1) & rt7.K1;
                                                 str9 = (A4 & 1) != 0 ? "H" : "L";
-                                                i18 = d38Var2.A();
-                                                d38Var2.O(A3);
+                                                i18 = l48Var2.A();
+                                                l48Var2.O(A3);
                                                 int i63 = 1;
                                                 if (A2 > 1) {
-                                                    int A5 = d38Var2.A();
+                                                    int A5 = l48Var2.A();
                                                     int i64 = 0;
                                                     while (i64 < A2 - 1) {
                                                         if (((A5 >> (7 - i64)) & i63) != 0) {
-                                                            d38Var2.O(i63);
+                                                            l48Var2.O(i63);
                                                         }
                                                         i64++;
                                                         i63 = 1;
                                                     }
                                                 }
-                                                d38Var2.O(d38Var2.A() << 2);
-                                                d38Var2.O(6);
+                                                l48Var2.O(l48Var2.A() << 2);
+                                                l48Var2.O(6);
                                                 i16 = i62;
                                             } else {
                                                 i16 = 0;
                                                 i17 = 0;
                                                 i18 = 0;
                                             }
-                                            int A6 = d38Var2.A();
-                                            int i65 = d38Var2.b;
+                                            int A6 = l48Var2.A();
+                                            int i65 = l48Var2.b;
                                             int i66 = i32;
                                             int i67 = i17;
                                             int i68 = 0;
@@ -1634,33 +1634,33 @@ public abstract class yz0 {
                                                     break;
                                                 }
                                                 int i70 = i69;
-                                                int A7 = d38Var2.A() & 31;
-                                                int H3 = (A7 == 13 || A7 == 12) ? 1 : d38Var2.H();
+                                                int A7 = l48Var2.A() & 31;
+                                                int H3 = (A7 == 13 || A7 == 12) ? 1 : l48Var2.H();
                                                 int i71 = 0;
                                                 while (i71 < H3) {
                                                     int i72 = i68;
-                                                    int H4 = d38Var2.H();
-                                                    d38Var2.O(H4);
+                                                    int H4 = l48Var2.H();
+                                                    l48Var2.O(H4);
                                                     i71++;
                                                     i68 = H4 + 4 + i72;
                                                 }
                                                 i69 = i70 + 1;
                                             }
-                                            d38Var2.N(i65);
+                                            l48Var2.N(i65);
                                             byte[] bArr3 = new byte[i68];
                                             int i73 = 0;
                                             int i74 = 0;
                                             while (i73 < A6) {
                                                 int i75 = A6;
-                                                int A8 = d38Var2.A() & 31;
-                                                int H5 = (A8 == i19 || A8 == 12) ? 1 : d38Var2.H();
+                                                int A8 = l48Var2.A() & 31;
+                                                int H5 = (A8 == i19 || A8 == 12) ? 1 : l48Var2.H();
                                                 int i76 = 0;
                                                 while (i76 < H5) {
                                                     int i77 = H5;
-                                                    int H6 = d38Var2.H();
-                                                    System.arraycopy(kmd.a, 0, bArr3, i74, 4);
+                                                    int H6 = l48Var2.H();
+                                                    System.arraycopy(aod.a, 0, bArr3, i74, 4);
                                                     int i78 = i74 + 4;
-                                                    d38Var2.k(i78, H6, bArr3);
+                                                    l48Var2.k(i78, H6, bArr3);
                                                     i74 = i78 + H6;
                                                     i76++;
                                                     H5 = i77;
@@ -1674,7 +1674,7 @@ public abstract class yz0 {
                                             i8 = i31;
                                             Locale locale = Locale.US;
                                             String str18 = "vvc1." + i16 + "." + str9 + i18;
-                                            list = ks5.u(bArr3);
+                                            list = rs5.u(bArr3);
                                             int i79 = i67 + 8;
                                             uz0Var.a = i61;
                                             str14 = str18;
@@ -1687,39 +1687,39 @@ public abstract class yz0 {
                                             i32 = i66;
                                             i34 = 16;
                                         } catch (ArrayIndexOutOfBoundsException e) {
-                                            throw g38.a("Error parsing VVC configuration", e);
+                                            throw o48.a("Error parsing VVC configuration", e);
                                         }
                                     } else {
                                         int i80 = 2;
                                         i8 = i31;
                                         int i81 = i32;
                                         if (m5 == 1986361461) {
-                                            d38Var2.N(i38 + 8);
-                                            int i82 = d38Var2.b;
-                                            ls9 ls9Var = null;
+                                            l48Var2.N(i38 + 8);
+                                            int i82 = l48Var2.b;
+                                            qt9 qt9Var = null;
                                             while (i82 - i38 < m4) {
-                                                d38Var2.N(i82);
-                                                int m6 = d38Var2.m();
-                                                pre.a(str12, m6 > 0);
-                                                if (d38Var2.m() == 1702454643) {
-                                                    d38Var2.N(i82 + 8);
-                                                    int i83 = d38Var2.b;
+                                                l48Var2.N(i82);
+                                                int m6 = l48Var2.m();
+                                                fte.a(str12, m6 > 0);
+                                                if (l48Var2.m() == 1702454643) {
+                                                    l48Var2.N(i82 + 8);
+                                                    int i83 = l48Var2.b;
                                                     while (true) {
                                                         if (i83 - i82 >= m6) {
                                                             i15 = i82;
                                                             str8 = str12;
-                                                            ls9Var = null;
+                                                            qt9Var = null;
                                                             break;
                                                         }
-                                                        d38Var2.N(i83);
-                                                        int m7 = d38Var2.m();
-                                                        pre.a(str12, m7 > 0);
-                                                        if (d38Var2.m() == 1937011305) {
-                                                            d38Var2.O(4);
-                                                            int A9 = d38Var2.A();
+                                                        l48Var2.N(i83);
+                                                        int m7 = l48Var2.m();
+                                                        fte.a(str12, m7 > 0);
+                                                        if (l48Var2.m() == 1937011305) {
+                                                            l48Var2.O(4);
+                                                            int A9 = l48Var2.A();
                                                             i15 = i82;
                                                             str8 = str12;
-                                                            ls9Var = new ls9((Object) new i10((A9 & 1) == 1, (A9 & 2) == i80, (A9 & 8) == i25), (byte) 11);
+                                                            qt9Var = new qt9((Object) new i10((A9 & 1) == 1, (A9 & 2) == i80, (A9 & 8) == i25), (byte) 11);
                                                         } else {
                                                             i83 += m7;
                                                             i25 = 8;
@@ -1736,11 +1736,11 @@ public abstract class yz0 {
                                                 i80 = 2;
                                             }
                                             str6 = str12;
-                                            vu2 vu2Var = ls9Var == null ? null : new vu2(ls9Var);
-                                            if (vu2Var != null) {
-                                                i10 i10Var = (i10) ((ls9) vu2Var.a).b;
+                                            p35 p35Var = qt9Var == null ? null : new p35(qt9Var);
+                                            if (p35Var != null) {
+                                                i10 i10Var = (i10) ((qt9) p35Var.a).b;
                                                 boolean z5 = i10Var.c;
-                                                if (d5dVar2 == null || ((ks5) d5dVar2.b).size() < 2) {
+                                                if (s6dVar2 == null || ((rs5) s6dVar2.b).size() < 2) {
                                                     i30 = i56;
                                                     if (i30 == -1) {
                                                         i30 = z5 ? 5 : 4;
@@ -1750,10 +1750,10 @@ public abstract class yz0 {
                                                     i11 = i45;
                                                     i32 = i81;
                                                     i12 = 8;
-                                                    d5dVar = d5dVar2;
+                                                    s6dVar = s6dVar2;
                                                 } else {
-                                                    pre.a("both eye views must be marked as available", i10Var.a && i10Var.b);
-                                                    pre.a("for MV-HEVC, eye_views_reversed must be set to false", !z5);
+                                                    fte.a("both eye views must be marked as available", i10Var.a && i10Var.b);
+                                                    fte.a("for MV-HEVC, eye_views_reversed must be set to false", !z5);
                                                 }
                                             }
                                             i30 = i56;
@@ -1762,7 +1762,7 @@ public abstract class yz0 {
                                             i11 = i45;
                                             i32 = i81;
                                             i12 = 8;
-                                            d5dVar = d5dVar2;
+                                            s6dVar = s6dVar2;
                                         } else {
                                             str6 = str12;
                                             i30 = i56;
@@ -1772,21 +1772,21 @@ public abstract class yz0 {
                                                 i10 = i29;
                                                 i11 = i45;
                                                 i12 = 8;
-                                                d5dVar = d5dVar2;
+                                                s6dVar = s6dVar2;
                                                 i8 = i8;
-                                                jv2Var = jv2.a(d38Var2);
+                                                iv2Var = iv2.a(l48Var2);
                                             } else {
                                                 if (m5 == 1987076931) {
-                                                    pre.a(null, str15 == null);
+                                                    fte.a(null, str15 == null);
                                                     String str19 = i45 == 1987063864 ? "video/x-vnd.on2.vp8" : "video/x-vnd.on2.vp9";
-                                                    d38Var2.N(i38 + 12);
-                                                    byte A10 = (byte) d38Var2.A();
-                                                    byte A11 = (byte) d38Var2.A();
-                                                    int A12 = d38Var2.A();
+                                                    l48Var2.N(i38 + 12);
+                                                    byte A10 = (byte) l48Var2.A();
+                                                    byte A11 = (byte) l48Var2.A();
+                                                    int A12 = l48Var2.A();
                                                     int i84 = A12 >> 4;
                                                     byte b2 = (byte) ((A12 >> 1) & 7);
                                                     if (str19.equals("video/x-vnd.on2.vp9")) {
-                                                        byte[] bArr4 = jm2.a;
+                                                        byte[] bArr4 = im2.a;
                                                         byte[] bArr5 = new byte[12];
                                                         bArr5[0] = 1;
                                                         bArr5[1] = 1;
@@ -1800,15 +1800,15 @@ public abstract class yz0 {
                                                         bArr5[9] = 4;
                                                         bArr5[10] = 1;
                                                         bArr5[11] = b2;
-                                                        list = ks5.u(bArr5);
+                                                        list = rs5.u(bArr5);
                                                     }
                                                     boolean z6 = (A12 & 1) != 0;
-                                                    int A13 = d38Var2.A();
-                                                    int A14 = d38Var2.A();
-                                                    int f4 = tn2.f(A13);
+                                                    int A13 = l48Var2.A();
+                                                    int A14 = l48Var2.A();
+                                                    int f4 = sn2.f(A13);
                                                     int i85 = z6 ? 1 : 2;
-                                                    i8 = tn2.g(A14);
-                                                    d5dVar = d5dVar2;
+                                                    i8 = sn2.g(A14);
+                                                    s6dVar = s6dVar2;
                                                     i11 = i45;
                                                     i33 = f4;
                                                     i9 = i84;
@@ -1818,8 +1818,8 @@ public abstract class yz0 {
                                                 } else if (m5 == 1635135811) {
                                                     int i86 = m4 - 8;
                                                     byte[] bArr6 = new byte[i86];
-                                                    d38Var2.k(0, i86, bArr6);
-                                                    list = ks5.u(bArr6);
+                                                    l48Var2.k(0, i86, bArr6);
+                                                    list = rs5.u(bArr6);
                                                     ub0 b3 = ub0.b(bArr6);
                                                     if (b3 != null) {
                                                         i28 = b3.a;
@@ -1833,7 +1833,7 @@ public abstract class yz0 {
                                                         i14 = i8;
                                                     }
                                                     str15 = "video/av01";
-                                                    d5dVar = d5dVar2;
+                                                    s6dVar = s6dVar2;
                                                     i11 = i45;
                                                     i9 = i28;
                                                     i8 = i14;
@@ -1842,30 +1842,30 @@ public abstract class yz0 {
                                                     if (m5 == 1668050025) {
                                                         ByteBuffer order = byteBuffer == null ? ByteBuffer.allocate(25).order(ByteOrder.LITTLE_ENDIAN) : byteBuffer;
                                                         order.position(21);
-                                                        order.putShort(d38Var2.x());
-                                                        order.putShort(d38Var2.x());
+                                                        order.putShort(l48Var2.x());
+                                                        order.putShort(l48Var2.x());
                                                         byteBuffer = order;
-                                                        d5dVar = d5dVar2;
+                                                        s6dVar = s6dVar2;
                                                         i11 = i45;
                                                         i9 = i28;
                                                         i10 = i29;
                                                     } else {
                                                         if (m5 == 1835295606) {
                                                             ByteBuffer order2 = byteBuffer == null ? ByteBuffer.allocate(25).order(ByteOrder.LITTLE_ENDIAN) : byteBuffer;
-                                                            short x = d38Var2.x();
-                                                            short x2 = d38Var2.x();
-                                                            short x3 = d38Var2.x();
-                                                            short x4 = d38Var2.x();
-                                                            d5dVar = d5dVar2;
-                                                            short x5 = d38Var2.x();
+                                                            short x = l48Var2.x();
+                                                            short x2 = l48Var2.x();
+                                                            short x3 = l48Var2.x();
+                                                            short x4 = l48Var2.x();
+                                                            s6dVar = s6dVar2;
+                                                            short x5 = l48Var2.x();
                                                             i11 = i45;
-                                                            short x6 = d38Var2.x();
+                                                            short x6 = l48Var2.x();
                                                             i9 = i28;
-                                                            short x7 = d38Var2.x();
+                                                            short x7 = l48Var2.x();
                                                             str7 = str15;
-                                                            short x8 = d38Var2.x();
-                                                            long C = d38Var2.C();
-                                                            long C2 = d38Var2.C();
+                                                            short x8 = l48Var2.x();
+                                                            long C = l48Var2.C();
+                                                            long C2 = l48Var2.C();
                                                             i10 = i29;
                                                             order2.position(1);
                                                             order2.putShort(x5);
@@ -1880,31 +1880,31 @@ public abstract class yz0 {
                                                             order2.putShort((short) (C2 / 10000));
                                                             byteBuffer = order2;
                                                         } else {
-                                                            d5dVar = d5dVar2;
+                                                            s6dVar = s6dVar2;
                                                             i11 = i45;
                                                             i9 = i28;
                                                             str7 = str15;
                                                             i10 = i29;
                                                             if (m5 == 1681012275) {
-                                                                pre.a(null, str7 == null);
+                                                                fte.a(null, str7 == null);
                                                                 str15 = "video/3gpp";
                                                             } else if (m5 == 1702061171) {
-                                                                pre.a(null, str7 == null);
-                                                                sz0 c = c(i38, d38Var2);
+                                                                fte.a(null, str7 == null);
+                                                                sz0 c = c(i38, l48Var2);
                                                                 String str20 = (String) c.c;
                                                                 byte[] bArr7 = (byte[]) c.d;
                                                                 if (bArr7 != null) {
-                                                                    list = ks5.u(bArr7);
+                                                                    list = rs5.u(bArr7);
                                                                 }
                                                                 sz0Var = c;
                                                                 str15 = str20;
                                                             } else if (m5 == 1651798644) {
-                                                                d38Var2.N(i38 + 8);
-                                                                d38Var2.O(4);
-                                                                qz0Var = new qz0(d38Var2.C(), d38Var2.C());
+                                                                l48Var2.N(i38 + 8);
+                                                                l48Var2.O(4);
+                                                                qz0Var = new qz0(l48Var2.C(), l48Var2.C());
                                                             } else if (m5 == 1885434736) {
-                                                                d38Var2.N(i38 + 8);
-                                                                f = d38Var2.E() / d38Var2.E();
+                                                                l48Var2.N(i38 + 8);
+                                                                f = l48Var2.E() / l48Var2.E();
                                                                 i32 = i81;
                                                                 str15 = str7;
                                                                 i12 = 8;
@@ -1916,21 +1916,21 @@ public abstract class yz0 {
                                                                         bArr = null;
                                                                         break;
                                                                     }
-                                                                    d38Var2.N(i87);
-                                                                    int m8 = d38Var2.m();
-                                                                    if (d38Var2.m() == 1886547818) {
-                                                                        bArr = Arrays.copyOfRange(d38Var2.a, i87, m8 + i87);
+                                                                    l48Var2.N(i87);
+                                                                    int m8 = l48Var2.m();
+                                                                    if (l48Var2.m() == 1886547818) {
+                                                                        bArr = Arrays.copyOfRange(l48Var2.a, i87, m8 + i87);
                                                                         break;
                                                                     }
                                                                     i87 += m8;
                                                                 }
                                                                 bArr2 = bArr;
                                                             } else if (m5 == 1936995172) {
-                                                                int A15 = d38Var2.A();
+                                                                int A15 = l48Var2.A();
                                                                 byte b4 = b;
-                                                                d38Var2.O(b4);
+                                                                l48Var2.O(b4);
                                                                 if (A15 == 0) {
-                                                                    int A16 = d38Var2.A();
+                                                                    int A16 = l48Var2.A();
                                                                     if (A16 == 0) {
                                                                         i30 = 0;
                                                                     } else if (A16 == 1) {
@@ -1948,25 +1948,25 @@ public abstract class yz0 {
                                                             } else if (m5 == 1634760259) {
                                                                 int i88 = m4 - 12;
                                                                 byte[] bArr8 = new byte[i88];
-                                                                d38Var2.N(i38 + 12);
-                                                                d38Var2.k(0, i88, bArr8);
-                                                                byte[] bArr9 = jm2.a;
-                                                                v2f.c(i88, "Invalid APV CSD length: %s", i88 >= 17);
+                                                                l48Var2.N(i38 + 12);
+                                                                l48Var2.k(0, i88, bArr8);
+                                                                byte[] bArr9 = im2.a;
+                                                                q4f.c(i88, "Invalid APV CSD length: %s", i88 >= 17);
                                                                 byte b5 = bArr8[0];
-                                                                v2f.c(b5, "Invalid APV CSD version: %s", b5 == 1);
+                                                                q4f.c(b5, "Invalid APV CSD version: %s", b5 == 1);
                                                                 int i89 = bArr8[5] & 255;
                                                                 int i90 = bArr8[6] & 255;
                                                                 int i91 = bArr8[7] & 255;
-                                                                String str21 = hic.a;
+                                                                String str21 = wjc.a;
                                                                 Locale locale2 = Locale.US;
                                                                 StringBuilder o = zt2.o("apv1.apvf", i89, ".apvl", i90, ".apvb");
                                                                 o.append(i91);
                                                                 str14 = o.toString();
-                                                                list = ks5.u(bArr8);
-                                                                d38 d38Var3 = new d38(bArr8);
+                                                                list = rs5.u(bArr8);
+                                                                l48 l48Var3 = new l48(bArr8);
                                                                 af1 af1Var = new af1(i88, bArr8);
                                                                 b = 3;
-                                                                af1Var.l(d38Var3.b << 3);
+                                                                af1Var.l(l48Var3.b << 3);
                                                                 af1Var.o(1);
                                                                 i12 = 8;
                                                                 int f5 = af1Var.f(8);
@@ -1998,10 +1998,10 @@ public abstract class yz0 {
                                                                             int f8 = af1Var.f(8);
                                                                             af1Var.o(1);
                                                                             boolean e3 = af1Var.e();
-                                                                            int f9 = tn2.f(f7);
+                                                                            int f9 = sn2.f(f7);
                                                                             i100 = e3 ? 1 : 2;
                                                                             i99 = f9;
-                                                                            i102 = tn2.g(f8);
+                                                                            i102 = sn2.g(f8);
                                                                         }
                                                                         i103++;
                                                                         i101 = i98;
@@ -2025,20 +2025,20 @@ public abstract class yz0 {
                                                                 if (m5 == 1668246642 && i33 == -1) {
                                                                     i13 = i8;
                                                                     if (i13 == -1) {
-                                                                        int m9 = d38Var2.m();
+                                                                        int m9 = l48Var2.m();
                                                                         if (m9 == 1852009592 || m9 == 1852009571) {
-                                                                            int H7 = d38Var2.H();
-                                                                            int H8 = d38Var2.H();
-                                                                            d38Var2.O(2);
-                                                                            boolean z7 = m4 == 19 && (d38Var2.A() & 128) != 0;
-                                                                            int f10 = tn2.f(H7);
+                                                                            int H7 = l48Var2.H();
+                                                                            int H8 = l48Var2.H();
+                                                                            l48Var2.O(2);
+                                                                            boolean z7 = m4 == 19 && (l48Var2.A() & 128) != 0;
+                                                                            int f10 = sn2.f(H7);
                                                                             int i104 = z7 ? 1 : 2;
-                                                                            i8 = tn2.g(H8);
+                                                                            i8 = sn2.g(H8);
                                                                             i32 = i104;
                                                                             str15 = str7;
                                                                             i33 = f10;
                                                                         } else {
-                                                                            amd.f("BoxParsers", "Unsupported color type: ".concat(gy5.e(m9)));
+                                                                            qnd.f("BoxParsers", "Unsupported color type: ".concat(qy5.e(m9)));
                                                                         }
                                                                     }
                                                                 } else {
@@ -2060,13 +2060,13 @@ public abstract class yz0 {
                                     }
                                 }
                                 i11 = i45;
-                                d5dVar = d5dVar2;
+                                s6dVar = s6dVar2;
                             }
                         }
                         i5 = i39 + m4;
                         i25 = i12;
                         m2 = i40;
-                        d5dVar2 = d5dVar;
+                        s6dVar2 = s6dVar;
                         i = i11;
                         i31 = i8;
                         str12 = str6;
@@ -2080,8 +2080,8 @@ public abstract class yz0 {
                     int i107 = i32;
                     String str22 = str15;
                     int i108 = i29;
-                    if (jv2Var == null) {
-                        str4 = jv2Var.a;
+                    if (iv2Var == null) {
+                        str4 = iv2Var.a;
                         str5 = "video/dolby-vision";
                     } else {
                         str4 = str14;
@@ -2091,53 +2091,53 @@ public abstract class yz0 {
                         wz0Var2 = wz0Var;
                         str11 = str;
                     } else {
-                        dr4 dr4Var = new dr4();
-                        dr4Var.a = Integer.toString(i4);
-                        dr4Var.s = jk7.n(str5);
-                        dr4Var.k = str4;
-                        dr4Var.z = H;
-                        dr4Var.A = H2;
-                        dr4Var.C = i37;
-                        dr4Var.D = i36;
-                        dr4Var.H = f;
+                        lr4 lr4Var = new lr4();
+                        lr4Var.a = Integer.toString(i4);
+                        lr4Var.s = uk7.n(str5);
+                        lr4Var.k = str4;
+                        lr4Var.z = H;
+                        lr4Var.A = H2;
+                        lr4Var.C = i37;
+                        lr4Var.D = i36;
+                        lr4Var.H = f;
                         wz0Var2 = wz0Var;
-                        dr4Var.F = wz0Var2.c;
-                        dr4Var.G = wz0Var2.d;
-                        dr4Var.I = bArr2;
-                        dr4Var.J = i30;
-                        dr4Var.v = list;
-                        dr4Var.u = i34;
-                        dr4Var.L = i35;
-                        dr4Var.w = jt3Var4;
+                        lr4Var.F = wz0Var2.c;
+                        lr4Var.G = wz0Var2.d;
+                        lr4Var.I = bArr2;
+                        lr4Var.J = i30;
+                        lr4Var.v = list;
+                        lr4Var.u = i34;
+                        lr4Var.L = i35;
+                        lr4Var.w = kt3Var4;
                         str11 = str;
-                        dr4Var.d = str11;
-                        dr4Var.K = new tn2(i33, i107, i105, byteBuffer != null ? byteBuffer.array() : null, i106, i108);
+                        lr4Var.d = str11;
+                        lr4Var.K = new sn2(i33, i107, i105, byteBuffer != null ? byteBuffer.array() : null, i106, i108);
                         qz0 qz0Var2 = qz0Var;
                         if (qz0Var2 != null) {
-                            dr4Var.i = twe.d(qz0Var2.a);
-                            dr4Var.j = twe.d(qz0Var2.b);
+                            lr4Var.i = kye.d(qz0Var2.a);
+                            lr4Var.j = kye.d(qz0Var2.b);
                         } else {
                             sz0 sz0Var2 = sz0Var;
                             if (sz0Var2 != null) {
-                                dr4Var.i = twe.d(sz0Var2.a);
-                                dr4Var.j = twe.d(sz0Var2.b);
+                                lr4Var.i = kye.d(sz0Var2.a);
+                                lr4Var.j = kye.d(sz0Var2.b);
                             }
                         }
-                        uz0Var.d = new er4(dr4Var);
+                        uz0Var.d = new mr4(lr4Var);
                     }
                 }
                 str3 = str2;
-                jt3 jt3Var42 = jt3Var2;
+                kt3 kt3Var42 = kt3Var2;
                 i3 = i23;
                 i4 = i22;
                 i5 = i27;
                 i6 = m;
-                d5d d5dVar22 = null;
+                s6d s6dVar22 = null;
                 List list2 = null;
                 String str142 = null;
                 byte[] bArr22 = null;
                 ByteBuffer byteBuffer2 = null;
-                jv2Var = null;
+                iv2Var = null;
                 qz0 qz0Var3 = null;
                 sz0 sz0Var3 = null;
                 int i282 = 8;
@@ -2161,27 +2161,27 @@ public abstract class yz0 {
                 int i1072 = i322;
                 String str222 = str152;
                 int i1082 = i292;
-                if (jv2Var == null) {
+                if (iv2Var == null) {
                 }
                 if (str5 != null) {
                 }
             } else {
                 if (m3 == 1836069985 || m3 == 1701733217 || m3 == 1633889587 || m3 == 1700998451 || m3 == 1633889588 || m3 == 1835823201 || m3 == 1685353315 || m3 == 1685353317 || m3 == 1685353320 || m3 == 1685353324 || m3 == 1685353336 || m3 == 1935764850 || m3 == 1935767394 || m3 == 1819304813 || m3 == 1936684916 || m3 == 1953984371 || m3 == 778924082 || m3 == 778924083 || m3 == 1835557169 || m3 == 1835560241 || m3 == 1634492771 || m3 == 1634492791 || m3 == 1970037111 || m3 == 1332770163 || m3 == 1716281667 || m3 == 1767992678 || m3 == 1768973165 || m3 == 1718641517) {
-                    d38Var2 = d38Var;
+                    l48Var2 = l48Var;
                     i24 = i24;
                     m2 = m2;
-                    b(d38Var2, m3, i24, m2, wz0Var3.a, str11, z, jt3Var, uz0Var, i23);
+                    b(l48Var2, m3, i24, m2, wz0Var3.a, str11, z, kt3Var, uz0Var, i23);
                     str11 = str;
                 } else if (m3 == 1414810956 || m3 == 1954034535 || m3 == 2004251764 || m3 == 1937010800 || m3 == 1664495672 || m3 == 1836070003 || m3 == 1952807028) {
-                    d38Var2.N(i24 + 16);
+                    l48Var2.N(i24 + 16);
                     String str23 = "application/ttml+xml";
                     long j = Long.MAX_VALUE;
                     if (m3 != 1414810956) {
                         if (m3 == 1954034535) {
                             int i109 = m2 - 16;
                             byte[] bArr10 = new byte[i109];
-                            d38Var2.k(0, i109, bArr10);
-                            te9Var = ks5.u(bArr10);
+                            l48Var2.k(0, i109, bArr10);
+                            yf9Var = rs5.u(bArr10);
                             str23 = "application/x-quicktime-tx3g";
                             i20 = i24;
                             i21 = m2;
@@ -2193,14 +2193,14 @@ public abstract class yz0 {
                             uz0Var.b = true;
                             str23 = "application/x-mp4-cea-608";
                         } else if (m3 == 1836070003) {
-                            int i110 = d38Var2.b;
-                            d38Var2.O(4);
-                            if (d38Var2.m() == 1702061171) {
-                                byte[] bArr11 = (byte[]) c(i110, d38Var2).d;
+                            int i110 = l48Var2.b;
+                            l48Var2.O(4);
+                            if (l48Var2.m() == 1702061171) {
+                                byte[] bArr11 = (byte[]) c(i110, l48Var2).d;
                                 if (bArr11 == null || bArr11.length != 64) {
                                     i20 = i24;
                                     i21 = m2;
-                                    d38Var2 = d38Var;
+                                    l48Var2 = l48Var;
                                     i3 = i23;
                                     wz0Var2 = wz0Var3;
                                     i4 = i22;
@@ -2210,16 +2210,16 @@ public abstract class yz0 {
                                 } else {
                                     int i111 = wz0Var3.e;
                                     int i112 = wz0Var3.f;
-                                    v2f.p(bArr11.length == 64);
+                                    q4f.p(bArr11.length == 64);
                                     ArrayList arrayList = new ArrayList(16);
                                     int i113 = 0;
                                     while (i113 < bArr11.length - 3) {
                                         byte[] bArr12 = bArr11;
-                                        int c2 = twe.c(bArr11[i113], bArr11[i113 + 1], bArr11[i113 + 2], bArr12[i113 + 3]);
-                                        int i114 = (c2 >> 16) & es7.d4;
-                                        int i115 = ((c2 >> 8) & es7.d4) - 128;
-                                        int i116 = (c2 & es7.d4) - 128;
-                                        arrayList.add(String.format("%06x", Integer.valueOf((hic.i(x07.y(i115, 14075, 10000, i114), 0, es7.d4) << 16) | (hic.i((i114 - ((i116 * 3455) / 10000)) - ((i115 * 7169) / 10000), 0, es7.d4) << 8) | hic.i(x07.y(i116, 17790, 10000, i114), 0, es7.d4))));
+                                        int c2 = kye.c(bArr11[i113], bArr11[i113 + 1], bArr11[i113 + 2], bArr12[i113 + 3]);
+                                        int i114 = (c2 >> 16) & rt7.d4;
+                                        int i115 = ((c2 >> 8) & rt7.d4) - 128;
+                                        int i116 = (c2 & rt7.d4) - 128;
+                                        arrayList.add(String.format("%06x", Integer.valueOf((wjc.i(wx6.z(i115, 14075, 10000, i114), 0, rt7.d4) << 16) | (wjc.i((i114 - ((i116 * 3455) / 10000)) - ((i115 * 7169) / 10000), 0, rt7.d4) << 8) | wjc.i(wx6.z(i116, 17790, 10000, i114), 0, rt7.d4))));
                                         i113 += 4;
                                         bArr11 = bArr12;
                                         i24 = i24;
@@ -2228,41 +2228,41 @@ public abstract class yz0 {
                                     i20 = i24;
                                     i21 = m2;
                                     StringBuilder o2 = zt2.o("size: ", i111, "x", i112, "\npalette: ");
-                                    o2.append(new se3(", ").e(arrayList));
+                                    o2.append(new re3(", ", (byte) 1).g(arrayList));
                                     o2.append("\n");
                                     String sb = o2.toString();
-                                    String str24 = hic.a;
-                                    te9Var = ks5.u(sb.getBytes(StandardCharsets.UTF_8));
+                                    String str24 = wjc.a;
+                                    yf9Var = rs5.u(sb.getBytes(StandardCharsets.UTF_8));
                                     str10 = "application/vobsub";
                                 }
                             } else {
                                 i20 = i24;
                                 i21 = m2;
                                 str10 = null;
-                                te9Var = null;
+                                yf9Var = null;
                             }
                             str23 = str10;
                         } else {
                             i20 = i24;
                             i21 = m2;
                             if (m3 != 1952807028) {
-                                knb.c();
+                                xob.b();
                                 return null;
                             }
                             str23 = "text/x-unknown";
-                            te9Var = null;
+                            yf9Var = null;
                         }
                         long j2 = j;
                         if (str23 != null) {
-                            dr4 dr4Var2 = new dr4();
-                            dr4Var2.a = Integer.toString(i22);
-                            dr4Var2.s = jk7.n(str23);
-                            dr4Var2.d = str11;
-                            dr4Var2.x = j2;
-                            dr4Var2.v = te9Var;
-                            uz0Var.d = new er4(dr4Var2);
+                            lr4 lr4Var2 = new lr4();
+                            lr4Var2.a = Integer.toString(i22);
+                            lr4Var2.s = uk7.n(str23);
+                            lr4Var2.d = str11;
+                            lr4Var2.x = j2;
+                            lr4Var2.v = yf9Var;
+                            uz0Var.d = new mr4(lr4Var2);
                         }
-                        d38Var2 = d38Var;
+                        l48Var2 = l48Var;
                         i3 = i23;
                         wz0Var2 = wz0Var3;
                         i4 = i22;
@@ -2272,11 +2272,11 @@ public abstract class yz0 {
                     }
                     i20 = i24;
                     i21 = m2;
-                    te9Var = null;
+                    yf9Var = null;
                     long j22 = j;
                     if (str23 != null) {
                     }
-                    d38Var2 = d38Var;
+                    l48Var2 = l48Var;
                     i3 = i23;
                     wz0Var2 = wz0Var3;
                     i4 = i22;
@@ -2284,31 +2284,31 @@ public abstract class yz0 {
                     i2 = i20;
                     i7 = i21;
                 } else if (m3 == 1835365492 || m3 == 1769222965) {
-                    d38Var2.N(i24 + 16);
+                    l48Var2.N(i24 + 16);
                     if (m3 == 1835365492) {
-                        d38Var2.v();
-                        String v = d38Var2.v();
+                        l48Var2.v();
+                        String v = l48Var2.v();
                         if (v != null) {
-                            dr4 dr4Var3 = new dr4();
-                            dr4Var3.a = Integer.toString(i22);
-                            dr4Var3.s = jk7.n(v);
-                            uz0Var.d = new er4(dr4Var3);
+                            lr4 lr4Var3 = new lr4();
+                            lr4Var3.a = Integer.toString(i22);
+                            lr4Var3.s = uk7.n(v);
+                            uz0Var.d = new mr4(lr4Var3);
                         }
                     } else if (m3 == 1769222965) {
-                        int A17 = d38Var2.A();
+                        int A17 = l48Var2.A();
                         byte[] bArr13 = new byte[A17];
-                        d38Var2.k(0, A17, bArr13);
-                        dr4 dr4Var4 = new dr4();
-                        dr4Var4.a = Integer.toString(i22);
-                        dr4Var4.s = jk7.n("application/x-itut-t35");
-                        dr4Var4.v = ks5.u(bArr13);
-                        uz0Var.d = new er4(dr4Var4);
+                        l48Var2.k(0, A17, bArr13);
+                        lr4 lr4Var4 = new lr4();
+                        lr4Var4.a = Integer.toString(i22);
+                        lr4Var4.s = uk7.n("application/x-itut-t35");
+                        lr4Var4.v = rs5.u(bArr13);
+                        uz0Var.d = new mr4(lr4Var4);
                     }
                 } else if (m3 == 1667329389) {
-                    dr4 dr4Var5 = new dr4();
-                    dr4Var5.a = Integer.toString(i22);
-                    dr4Var5.s = jk7.n("application/x-camera-motion");
-                    uz0Var.d = new er4(dr4Var5);
+                    lr4 lr4Var5 = new lr4();
+                    lr4Var5.a = Integer.toString(i22);
+                    lr4Var5.s = uk7.n("application/x-camera-motion");
+                    uz0Var.d = new mr4(lr4Var5);
                 }
                 i2 = i24;
                 i7 = m2;
@@ -2317,7 +2317,7 @@ public abstract class yz0 {
                 i4 = i22;
                 i6 = m;
             }
-            d38Var2.N(i2 + i7);
+            l48Var2.N(i2 + i7);
             i23 = i3 + 1;
             wz0Var3 = wz0Var2;
             i22 = i4;
@@ -2362,7 +2362,7 @@ public abstract class yz0 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static ArrayList j(xl7 xl7Var, nx4 nx4Var, long j, jt3 jt3Var, boolean z, boolean z2, xu4 xu4Var, boolean z3) {
+    public static ArrayList j(im7 im7Var, vx4 vx4Var, long j, kt3 kt3Var, boolean z, boolean z2, fv4 fv4Var, boolean z3) {
         int i;
         long j2;
         long j3;
@@ -2382,34 +2382,34 @@ public abstract class yz0 {
         int i6;
         int i7;
         String str;
-        yl7 v;
+        jm7 v;
         int i8;
         long j8;
-        xl7 xl7Var2;
+        im7 im7Var2;
         long j9;
         int i9;
         String str2;
-        ms5 ms5Var;
-        ms5 ms5Var2;
-        er4 er4Var;
-        n7c n7cVar;
-        xu4 xu4Var2;
-        xl7 u;
+        ts5 ts5Var;
+        ts5 ts5Var2;
+        mr4 mr4Var;
+        b9c b9cVar;
+        fv4 fv4Var2;
+        im7 u;
         Pair create;
         long[] jArr;
         int i10;
         long m;
-        yl7 v2;
+        jm7 v2;
         int i11;
         int i12;
         tz0 vz0Var;
         boolean z4;
         int i13;
-        d38 d38Var;
+        l48 l48Var;
         int i14;
         int i15;
         boolean z5;
-        d38 d38Var2;
+        l48 l48Var2;
         tz0 tz0Var;
         long[] jArr2;
         int[] iArr;
@@ -2432,7 +2432,7 @@ public abstract class yz0 {
         int i20;
         long[] jArr6;
         long j12;
-        ms5 ms5Var3;
+        ts5 ts5Var3;
         int i21;
         long j13;
         int i22;
@@ -2441,115 +2441,115 @@ public abstract class yz0 {
         ArrayList arrayList5;
         int i23;
         int[] iArr7;
-        w7c w7cVar;
+        k9c k9cVar;
         long[] jArr8;
         long[] jArr9;
         int[] iArr8;
         boolean z7;
-        ms5 ms5Var4;
+        ts5 ts5Var4;
         int i24;
         int i25;
         long b02;
         ArrayList arrayList6;
-        w7c w7cVar2;
-        xl7 xl7Var3 = xl7Var;
-        ArrayList arrayList7 = xl7Var3.g;
+        k9c k9cVar2;
+        im7 im7Var3 = im7Var;
+        ArrayList arrayList7 = im7Var3.g;
         ArrayList arrayList8 = new ArrayList();
         int i26 = 0;
         while (i26 < arrayList7.size()) {
-            xl7 xl7Var4 = (xl7) arrayList7.get(i26);
-            if (xl7Var4.b != 1953653099) {
+            im7 im7Var4 = (im7) arrayList7.get(i26);
+            if (im7Var4.b != 1953653099) {
                 arrayList = arrayList7;
                 arrayList6 = arrayList8;
                 i = i26;
             } else {
-                yl7 v3 = xl7Var3.v(1836476516);
+                jm7 v3 = im7Var3.v(1836476516);
                 v3.getClass();
-                xl7 u2 = xl7Var4.u(1835297121);
+                im7 u2 = im7Var4.u(1835297121);
                 u2.getClass();
-                yl7 v4 = u2.v(1751411826);
+                jm7 v4 = u2.v(1751411826);
                 v4.getClass();
-                d38 d38Var3 = v4.e;
-                d38Var3.N(16);
-                int m2 = d38Var3.m();
+                l48 l48Var3 = v4.e;
+                l48Var3.N(16);
+                int m2 = l48Var3.m();
                 int i27 = m2 == 1936684398 ? 1 : m2 == 1986618469 ? 2 : (m2 == 1952807028 || m2 == 1935832172 || m2 == 1937072756 || m2 == 1668047728 || m2 == 1937072752) ? 3 : m2 == 1835365473 ? 5 : -1;
                 int i28 = 1;
                 i = i26;
                 if (i27 == -1) {
-                    xu4Var2 = xu4Var;
+                    fv4Var2 = fv4Var;
                     arrayList = arrayList7;
                     arrayList3 = arrayList8;
-                    xl7Var2 = xl7Var4;
+                    im7Var2 = im7Var4;
                     str2 = "BoxParsers";
-                    n7cVar = null;
+                    b9cVar = null;
                     j2 = 0;
                 } else {
                     j2 = 0;
-                    yl7 v5 = xl7Var4.v(1953196132);
+                    jm7 v5 = im7Var4.v(1953196132);
                     v5.getClass();
-                    d38 d38Var4 = v5.e;
-                    d38Var4.N(8);
-                    int e2 = e(d38Var4.m());
-                    d38Var4.O(e2 != 0 ? 16 : 8);
-                    int m3 = d38Var4.m();
-                    d38Var4.O(4);
-                    int i29 = d38Var4.b;
+                    l48 l48Var4 = v5.e;
+                    l48Var4.N(8);
+                    int e2 = e(l48Var4.m());
+                    l48Var4.O(e2 != 0 ? 16 : 8);
+                    int m3 = l48Var4.m();
+                    l48Var4.O(4);
+                    int i29 = l48Var4.b;
                     int i30 = e2 == 0 ? 4 : 8;
                     int i31 = 0;
                     while (true) {
                         j3 = -9223372036854775807L;
                         if (i31 >= i30) {
-                            d38Var4.O(i30);
+                            l48Var4.O(i30);
                             break;
                         }
-                        if (d38Var4.a[i29 + i31] != -1) {
-                            j4 = e2 == 0 ? d38Var4.C() : d38Var4.G();
+                        if (l48Var4.a[i29 + i31] != -1) {
+                            j4 = e2 == 0 ? l48Var4.C() : l48Var4.G();
                         } else {
                             i31++;
                         }
                     }
-                    d38Var4.O(10);
-                    int H = d38Var4.H();
-                    d38Var4.O(4);
-                    int m4 = d38Var4.m();
-                    int m5 = d38Var4.m();
-                    d38Var4.O(4);
-                    int m6 = d38Var4.m();
-                    int m7 = d38Var4.m();
+                    l48Var4.O(10);
+                    int H = l48Var4.H();
+                    l48Var4.O(4);
+                    int m4 = l48Var4.m();
+                    int m5 = l48Var4.m();
+                    l48Var4.O(4);
+                    int m6 = l48Var4.m();
+                    int m7 = l48Var4.m();
                     if (m4 == 0 && m5 == 65536 && ((m6 == -65536 || m6 == 65536) && m7 == 0)) {
                         i2 = 90;
                     } else if (m4 == 0 && m5 == -65536 && ((m6 == 65536 || m6 == -65536) && m7 == 0)) {
-                        i2 = es7.s4;
+                        i2 = rt7.s4;
                     } else if ((m4 == -65536 || m4 == 65536) && m5 == 0 && m6 == 0 && m7 == -65536) {
-                        i2 = es7.J2;
+                        i2 = rt7.J2;
                     } else {
                         i3 = 0;
-                        d38Var4.O(16);
-                        short x = d38Var4.x();
-                        d38Var4.O(2);
-                        wz0 wz0Var = new wz0(m3, j4, H, i3, (((long) m4) * ((long) m7)) - (((long) m5) * ((long) m6)) >= 0, x, d38Var4.x());
+                        l48Var4.O(16);
+                        short x = l48Var4.x();
+                        l48Var4.O(2);
+                        wz0 wz0Var = new wz0(m3, j4, H, i3, (((long) m4) * ((long) m7)) - (((long) m5) * ((long) m6)) >= 0, x, l48Var4.x());
                         j5 = j != -9223372036854775807L ? j4 : j;
                         long j14 = g(v3.e).c;
                         if (j5 != -9223372036854775807L) {
                             j6 = j14;
                             b0 = -9223372036854775807L;
                         } else {
-                            String str4 = hic.a;
-                            b0 = hic.b0(j5, 1000000L, j14, RoundingMode.DOWN);
+                            String str4 = wjc.a;
+                            b0 = wjc.b0(j5, 1000000L, j14, RoundingMode.DOWN);
                             j6 = j14;
                         }
-                        xl7 u3 = u2.u(1835626086);
+                        im7 u3 = u2.u(1835626086);
                         u3.getClass();
-                        xl7 u4 = u3.u(1937007212);
+                        im7 u4 = u3.u(1937007212);
                         u4.getClass();
-                        yl7 v6 = u2.v(1835296868);
+                        jm7 v6 = u2.v(1835296868);
                         v6.getClass();
-                        d38 d38Var5 = v6.e;
-                        d38Var5.N(8);
-                        e = e(d38Var5.m());
-                        d38Var5.O(e != 0 ? 8 : 16);
-                        long C = d38Var5.C();
-                        int i32 = d38Var5.b;
+                        l48 l48Var5 = v6.e;
+                        l48Var5.N(8);
+                        e = e(l48Var5.m());
+                        l48Var5.O(e != 0 ? 8 : 16);
+                        long C = l48Var5.C();
+                        int i32 = l48Var5.b;
                         i4 = e != 0 ? 4 : 8;
                         arrayList = arrayList7;
                         i5 = 0;
@@ -2557,16 +2557,16 @@ public abstract class yz0 {
                             if (i5 < i4) {
                                 arrayList2 = arrayList8;
                                 j7 = C;
-                                d38Var5.O(i4);
+                                l48Var5.O(i4);
                                 break;
                             }
                             i11 = i5;
                             i12 = e;
-                            if (d38Var5.a[i32 + i11] != -1) {
-                                long C2 = i12 == 0 ? d38Var5.C() : d38Var5.G();
+                            if (l48Var5.a[i32 + i11] != -1) {
+                                long C2 = i12 == 0 ? l48Var5.C() : l48Var5.G();
                                 if (C2 != 0) {
-                                    String str5 = hic.a;
-                                    j3 = hic.b0(C2, 1000000L, C, RoundingMode.DOWN);
+                                    String str5 = wjc.a;
+                                    j3 = wjc.b0(C2, 1000000L, C, RoundingMode.DOWN);
                                 }
                                 arrayList2 = arrayList8;
                                 j7 = C;
@@ -2577,7 +2577,7 @@ public abstract class yz0 {
                             }
                         }
                         long j15 = j3;
-                        int H2 = d38Var5.H();
+                        int H2 = l48Var5.H();
                         char c = (char) (((H2 >> 10) & 31) + 96);
                         char c2 = (char) (((H2 >> 5) & 31) + 96);
                         char c3 = (char) ((H2 & 31) + 96);
@@ -2596,44 +2596,44 @@ public abstract class yz0 {
                         str = new String(cArr);
                         v = u4.v(1937011556);
                         if (v != null) {
-                            amd.f("BoxParsers", "Ignoring track where sample table (stbl) box is missing a sample description (stsd).");
-                            xu4Var2 = xu4Var;
-                            xl7Var2 = xl7Var4;
+                            qnd.f("BoxParsers", "Ignoring track where sample table (stbl) box is missing a sample description (stsd).");
+                            fv4Var2 = fv4Var;
+                            im7Var2 = im7Var4;
                             str2 = "BoxParsers";
                         } else {
-                            uz0 i34 = i(v.e, wz0Var, str, jt3Var, z2);
-                            xl7 u5 = xl7Var4.u(1953654118);
+                            uz0 i34 = i(v.e, wz0Var, str, kt3Var, z2);
+                            im7 u5 = im7Var4.u(1953654118);
                             if (u5 != null && (v2 = u5.v(1667785072)) != null) {
-                                d38 d38Var6 = v2.e;
-                                d38Var6.N(8);
-                                if (d38Var6.a() >= 4) {
-                                    i8 = d38Var6.m();
-                                    if (!z || (u = xl7Var4.u(1701082227)) == null) {
+                                l48 l48Var6 = v2.e;
+                                l48Var6.N(8);
+                                if (l48Var6.a() >= 4) {
+                                    i8 = l48Var6.m();
+                                    if (!z || (u = im7Var4.u(1701082227)) == null) {
                                         j8 = j15;
-                                        xl7Var2 = xl7Var4;
+                                        im7Var2 = im7Var4;
                                         j9 = b0;
                                         i9 = i8;
                                         str2 = "BoxParsers";
                                     } else {
-                                        yl7 v7 = u.v(1701606260);
+                                        jm7 v7 = u.v(1701606260);
                                         if (v7 == null) {
                                             j8 = j15;
-                                            xl7Var2 = xl7Var4;
+                                            im7Var2 = im7Var4;
                                             j9 = b0;
                                             i9 = i8;
                                             str2 = "BoxParsers";
                                             create = null;
                                         } else {
-                                            d38 d38Var7 = v7.e;
-                                            d38Var7.N(8);
-                                            int e3 = e(d38Var7.m());
+                                            l48 l48Var7 = v7.e;
+                                            l48Var7.N(8);
+                                            int e3 = e(l48Var7.m());
                                             str2 = "BoxParsers";
-                                            int E = d38Var7.E();
-                                            xl7Var2 = xl7Var4;
+                                            int E = l48Var7.E();
+                                            im7Var2 = im7Var4;
                                             i9 = i8;
-                                            v2f.c(E, "Invalid initialCapacity: %s", E >= 0);
+                                            q4f.c(E, "Invalid initialCapacity: %s", E >= 0);
                                             long[] jArr10 = new long[E];
-                                            v2f.c(E, "Invalid initialCapacity: %s", E >= 0);
+                                            q4f.c(E, "Invalid initialCapacity: %s", E >= 0);
                                             long[] jArr11 = new long[E];
                                             j9 = b0;
                                             int i35 = 0;
@@ -2642,13 +2642,13 @@ public abstract class yz0 {
                                             int i36 = 0;
                                             int i37 = 0;
                                             while (i36 < E) {
-                                                long G = e3 == i28 ? d38Var7.G() : d38Var7.C();
+                                                long G = e3 == i28 ? l48Var7.G() : l48Var7.C();
                                                 int i38 = i37 + 1;
                                                 int i39 = i36;
                                                 if (i38 > jArr12.length) {
                                                     int length = jArr12.length;
                                                     if (i38 < 0) {
-                                                        c37.c("cannot store more than MAX_VALUE elements");
+                                                        m37.b("cannot store more than MAX_VALUE elements");
                                                         return null;
                                                     }
                                                     int i40 = length + (length >> 1) + 1;
@@ -2666,18 +2666,18 @@ public abstract class yz0 {
                                                 if (e3 == 1) {
                                                     jArr = jArr13;
                                                     i10 = i41;
-                                                    m = d38Var7.u();
+                                                    m = l48Var7.u();
                                                 } else {
                                                     jArr = jArr13;
                                                     i10 = i41;
-                                                    m = d38Var7.m();
+                                                    m = l48Var7.m();
                                                 }
                                                 int i42 = i35 + 1;
                                                 long j16 = m;
                                                 if (i42 > jArr11.length) {
                                                     int length2 = jArr11.length;
                                                     if (i42 < 0) {
-                                                        c37.c("cannot store more than MAX_VALUE elements");
+                                                        m37.b("cannot store more than MAX_VALUE elements");
                                                         return null;
                                                     }
                                                     int i43 = length2 + (length2 >> 1) + 1;
@@ -2692,67 +2692,67 @@ public abstract class yz0 {
                                                 long[] jArr14 = jArr11;
                                                 jArr11[i35] = j16;
                                                 i35++;
-                                                if (d38Var7.x() != 1) {
-                                                    pf6.i("Unsupported media rate.");
+                                                if (l48Var7.x() != 1) {
+                                                    zf6.i("Unsupported media rate.");
                                                     return null;
                                                 }
-                                                d38Var7.O(2);
+                                                l48Var7.O(2);
                                                 jArr11 = jArr14;
                                                 i36 = i39 + 1;
                                                 jArr12 = jArr;
                                                 i37 = i10;
                                                 i28 = 1;
                                             }
-                                            ms5 ms5Var5 = ms5.c;
-                                            ms5 ms5Var6 = i37 == 0 ? ms5Var5 : new ms5(i37, jArr12);
+                                            ts5 ts5Var5 = ts5.c;
+                                            ts5 ts5Var6 = i37 == 0 ? ts5Var5 : new ts5(i37, jArr12);
                                             if (i35 != 0) {
-                                                ms5Var5 = new ms5(i35, jArr11);
+                                                ts5Var5 = new ts5(i35, jArr11);
                                             }
-                                            create = Pair.create(ms5Var6, ms5Var5);
+                                            create = Pair.create(ts5Var6, ts5Var5);
                                         }
                                         if (create != null) {
-                                            ms5Var2 = (ms5) create.first;
-                                            ms5Var = (ms5) create.second;
-                                            er4Var = (er4) i34.d;
-                                            if (er4Var == null) {
-                                                xu4Var2 = xu4Var;
+                                            ts5Var2 = (ts5) create.first;
+                                            ts5Var = (ts5) create.second;
+                                            mr4Var = (mr4) i34.d;
+                                            if (mr4Var == null) {
+                                                fv4Var2 = fv4Var;
                                             } else {
                                                 int i44 = wz0Var.b;
                                                 if (i44 != 0) {
-                                                    wl7 wl7Var = new wl7(i44);
-                                                    dr4 a2 = er4Var.a();
-                                                    ak7 ak7Var = ((er4) i34.d).m;
-                                                    a2.l = ak7Var != null ? ak7Var.a(wl7Var) : new ak7(wl7Var);
-                                                    er4Var = new er4(a2);
+                                                    hm7 hm7Var = new hm7(i44);
+                                                    lr4 a2 = mr4Var.a();
+                                                    lk7 lk7Var = ((mr4) i34.d).m;
+                                                    a2.l = lk7Var != null ? lk7Var.a(hm7Var) : new lk7(hm7Var);
+                                                    mr4Var = new mr4(a2);
                                                 }
-                                                boolean z8 = !Objects.equals(er4Var.t, "text/x-unknown");
-                                                m7c m7cVar = new m7c();
-                                                m7cVar.m = true;
-                                                m7cVar.n = -1;
-                                                m7cVar.a = wz0Var.a;
-                                                m7cVar.b = i27;
-                                                m7cVar.c = j7;
-                                                m7cVar.d = j6;
-                                                m7cVar.e = j9;
-                                                m7cVar.f = j8;
-                                                m7cVar.g = er4Var;
-                                                m7cVar.h = i34.b;
-                                                m7cVar.i = (p7c[]) ((p7c[]) i34.c).clone();
-                                                m7cVar.j = i34.a;
-                                                m7cVar.k = ms5Var2;
-                                                m7cVar.l = ms5Var;
-                                                m7cVar.m = z8;
-                                                m7cVar.n = i9;
-                                                m7cVar.g.getClass();
-                                                n7cVar = new n7c(m7cVar);
-                                                xu4Var2 = xu4Var;
+                                                boolean z8 = !Objects.equals(mr4Var.t, "text/x-unknown");
+                                                a9c a9cVar = new a9c();
+                                                a9cVar.m = true;
+                                                a9cVar.n = -1;
+                                                a9cVar.a = wz0Var.a;
+                                                a9cVar.b = i27;
+                                                a9cVar.c = j7;
+                                                a9cVar.d = j6;
+                                                a9cVar.e = j9;
+                                                a9cVar.f = j8;
+                                                a9cVar.g = mr4Var;
+                                                a9cVar.h = i34.b;
+                                                a9cVar.i = (d9c[]) ((d9c[]) i34.c).clone();
+                                                a9cVar.j = i34.a;
+                                                a9cVar.k = ts5Var2;
+                                                a9cVar.l = ts5Var;
+                                                a9cVar.m = z8;
+                                                a9cVar.n = i9;
+                                                a9cVar.g.getClass();
+                                                b9cVar = new b9c(a9cVar);
+                                                fv4Var2 = fv4Var;
                                             }
                                         }
                                     }
-                                    ms5Var = null;
-                                    ms5Var2 = null;
-                                    er4Var = (er4) i34.d;
-                                    if (er4Var == null) {
+                                    ts5Var = null;
+                                    ts5Var2 = null;
+                                    mr4Var = (mr4) i34.d;
+                                    if (mr4Var == null) {
                                     }
                                 }
                             }
@@ -2760,40 +2760,40 @@ public abstract class yz0 {
                             if (z) {
                             }
                             j8 = j15;
-                            xl7Var2 = xl7Var4;
+                            im7Var2 = im7Var4;
                             j9 = b0;
                             i9 = i8;
                             str2 = "BoxParsers";
-                            ms5Var = null;
-                            ms5Var2 = null;
-                            er4Var = (er4) i34.d;
-                            if (er4Var == null) {
+                            ts5Var = null;
+                            ts5Var2 = null;
+                            mr4Var = (mr4) i34.d;
+                            if (mr4Var == null) {
                             }
                         }
-                        n7cVar = null;
+                        b9cVar = null;
                     }
                     i3 = i2;
-                    d38Var4.O(16);
-                    short x2 = d38Var4.x();
-                    d38Var4.O(2);
-                    wz0 wz0Var2 = new wz0(m3, j4, H, i3, (((long) m4) * ((long) m7)) - (((long) m5) * ((long) m6)) >= 0, x2, d38Var4.x());
+                    l48Var4.O(16);
+                    short x2 = l48Var4.x();
+                    l48Var4.O(2);
+                    wz0 wz0Var2 = new wz0(m3, j4, H, i3, (((long) m4) * ((long) m7)) - (((long) m5) * ((long) m6)) >= 0, x2, l48Var4.x());
                     if (j != -9223372036854775807L) {
                     }
                     long j142 = g(v3.e).c;
                     if (j5 != -9223372036854775807L) {
                     }
-                    xl7 u32 = u2.u(1835626086);
+                    im7 u32 = u2.u(1835626086);
                     u32.getClass();
-                    xl7 u42 = u32.u(1937007212);
+                    im7 u42 = u32.u(1937007212);
                     u42.getClass();
-                    yl7 v62 = u2.v(1835296868);
+                    jm7 v62 = u2.v(1835296868);
                     v62.getClass();
-                    d38 d38Var52 = v62.e;
-                    d38Var52.N(8);
-                    e = e(d38Var52.m());
-                    d38Var52.O(e != 0 ? 8 : 16);
-                    long C3 = d38Var52.C();
-                    int i322 = d38Var52.b;
+                    l48 l48Var52 = v62.e;
+                    l48Var52.N(8);
+                    e = e(l48Var52.m());
+                    l48Var52.O(e != 0 ? 8 : 16);
+                    long C3 = l48Var52.C();
+                    int i322 = l48Var52.b;
                     if (e != 0) {
                     }
                     arrayList = arrayList7;
@@ -2806,7 +2806,7 @@ public abstract class yz0 {
                         e = i12;
                     }
                     long j152 = j3;
-                    int H22 = d38Var52.H();
+                    int H22 = l48Var52.H();
                     char c5 = (char) (((H22 >> 10) & 31) + 96);
                     char c22 = (char) (((H22 >> 5) & 31) + 96);
                     char c32 = (char) ((H22 & 31) + 96);
@@ -2819,47 +2819,47 @@ public abstract class yz0 {
                     v = u42.v(1937011556);
                     if (v != null) {
                     }
-                    n7cVar = null;
+                    b9cVar = null;
                 }
-                n7c n7cVar2 = (n7c) xu4Var2.apply(n7cVar);
-                if (n7cVar2 == null) {
+                b9c b9cVar2 = (b9c) fv4Var2.apply(b9cVar);
+                if (b9cVar2 == null) {
                     arrayList6 = arrayList3;
                 } else {
-                    er4 er4Var2 = n7cVar2.g;
-                    xl7 u6 = xl7Var2.u(1835297121);
+                    mr4 mr4Var2 = b9cVar2.g;
+                    im7 u6 = im7Var2.u(1835297121);
                     u6.getClass();
-                    xl7 u7 = u6.u(1835626086);
+                    im7 u7 = u6.u(1835626086);
                     u7.getClass();
-                    xl7 u8 = u7.u(1937007212);
+                    im7 u8 = u7.u(1937007212);
                     u8.getClass();
-                    yl7 v8 = u8.v(1937011578);
+                    jm7 v8 = u8.v(1937011578);
                     if (v8 != null) {
-                        vz0Var = new rk0(v8, er4Var2);
+                        vz0Var = new rk0(v8, mr4Var2);
                     } else {
-                        yl7 v9 = u8.v(1937013298);
+                        jm7 v9 = u8.v(1937013298);
                         if (v9 == null) {
-                            throw g38.a("Track has no sample table size information", null);
+                            throw o48.a("Track has no sample table size information", null);
                         }
                         vz0Var = new vz0(v9);
                     }
                     int b = vz0Var.b();
                     if (b == 0) {
-                        w7cVar2 = new w7c(n7cVar2, new long[0], new int[0], 0, new long[0], new int[0], new int[0], false, 0L, 0);
+                        k9cVar2 = new k9c(b9cVar2, new long[0], new int[0], 0, new long[0], new int[0], new int[0], false, 0L, 0);
                         arrayList6 = arrayList3;
                     } else {
-                        if (n7cVar2.b == 2) {
-                            long j17 = n7cVar2.f;
+                        if (b9cVar2.b == 2) {
+                            long j17 = b9cVar2.f;
                             if (j17 > j2) {
-                                dr4 a3 = er4Var2.a();
+                                lr4 a3 = mr4Var2.a();
                                 a3.a(b / (j17 / 1000000.0f));
-                                er4 er4Var3 = new er4(a3);
-                                m7c a4 = n7cVar2.a();
-                                a4.g = er4Var3;
-                                n7cVar2 = new n7c(a4);
+                                mr4 mr4Var3 = new mr4(a3);
+                                a9c a4 = b9cVar2.a();
+                                a4.g = mr4Var3;
+                                b9cVar2 = new b9c(a4);
                             }
                         }
-                        er4 er4Var4 = n7cVar2.g;
-                        yl7 v10 = u8.v(1937007471);
+                        mr4 mr4Var4 = b9cVar2.g;
+                        jm7 v10 = u8.v(1937007471);
                         if (v10 == null) {
                             v10 = u8.v(1668232756);
                             v10.getClass();
@@ -2867,49 +2867,49 @@ public abstract class yz0 {
                         } else {
                             z4 = false;
                         }
-                        d38 d38Var8 = v10.e;
-                        yl7 v11 = u8.v(1937011555);
+                        l48 l48Var8 = v10.e;
+                        jm7 v11 = u8.v(1937011555);
                         v11.getClass();
-                        d38 d38Var9 = v11.e;
-                        yl7 v12 = u8.v(1937011827);
+                        l48 l48Var9 = v11.e;
+                        jm7 v12 = u8.v(1937011827);
                         v12.getClass();
-                        d38 d38Var10 = v12.e;
-                        yl7 v13 = u8.v(1937011571);
-                        d38 d38Var11 = v13 != null ? v13.e : null;
-                        yl7 v14 = u8.v(1668576371);
-                        d38 d38Var12 = v14 != null ? v14.e : null;
-                        rz0 rz0Var = new rz0(d38Var9, d38Var8, z4);
-                        d38Var10.N(12);
-                        int E2 = d38Var10.E() - 1;
-                        int E3 = d38Var10.E();
-                        int E4 = d38Var10.E();
-                        if (d38Var12 != null) {
-                            d38Var12.N(12);
-                            i13 = d38Var12.E();
+                        l48 l48Var10 = v12.e;
+                        jm7 v13 = u8.v(1937011571);
+                        l48 l48Var11 = v13 != null ? v13.e : null;
+                        jm7 v14 = u8.v(1668576371);
+                        l48 l48Var12 = v14 != null ? v14.e : null;
+                        rz0 rz0Var = new rz0(l48Var9, l48Var8, z4);
+                        l48Var10.N(12);
+                        int E2 = l48Var10.E() - 1;
+                        int E3 = l48Var10.E();
+                        int E4 = l48Var10.E();
+                        if (l48Var12 != null) {
+                            l48Var12.N(12);
+                            i13 = l48Var12.E();
                         } else {
                             i13 = 0;
                         }
-                        if (d38Var11 != null) {
-                            d38Var11.N(12);
-                            i14 = d38Var11.E();
+                        if (l48Var11 != null) {
+                            l48Var11.N(12);
+                            i14 = l48Var11.E();
                             if (i14 > 0) {
-                                i15 = d38Var11.E() - 1;
-                                d38Var = d38Var11;
+                                i15 = l48Var11.E() - 1;
+                                l48Var = l48Var11;
                                 int a5 = vz0Var.a();
-                                String str6 = er4Var4.t;
+                                String str6 = mr4Var4.t;
                                 z5 = a5 == -1 && ("audio/raw".equals(str6) || "audio/g711-mlaw".equals(str6) || "audio/g711-alaw".equals(str6)) && E2 == 0 && i13 == 0 && i14 == 0;
                                 ArrayList arrayList9 = new ArrayList();
-                                boolean z9 = d38Var != null;
+                                boolean z9 = l48Var != null;
                                 if (z5) {
                                     if (z3) {
-                                        d38Var2 = d38Var12;
+                                        l48Var2 = l48Var12;
                                         iArr2 = new int[0];
                                         jArr3 = new long[0];
                                         tz0Var = vz0Var;
                                         jArr2 = new long[0];
                                         iArr = new int[0];
                                     } else {
-                                        d38Var2 = d38Var12;
+                                        l48Var2 = l48Var12;
                                         tz0Var = vz0Var;
                                         jArr2 = new long[b];
                                         iArr = new int[b];
@@ -2917,7 +2917,7 @@ public abstract class yz0 {
                                         jArr3 = new long[b];
                                     }
                                     int i45 = i13;
-                                    d38 d38Var13 = d38Var;
+                                    l48 l48Var13 = l48Var;
                                     long j18 = j2;
                                     long j19 = j18;
                                     long j20 = j19;
@@ -2957,12 +2957,12 @@ public abstract class yz0 {
                                         i17 = E3;
                                         if (z10) {
                                             String str7 = str2;
-                                            if (d38Var2 != null) {
+                                            if (l48Var2 != null) {
                                                 int i54 = i47;
                                                 int i55 = i45;
                                                 while (i50 == 0 && i55 > 0) {
-                                                    i50 = d38Var2.E();
-                                                    i54 = d38Var2.m();
+                                                    i50 = l48Var2.E();
+                                                    i54 = l48Var2.m();
                                                     i55--;
                                                 }
                                                 i50--;
@@ -2984,21 +2984,21 @@ public abstract class yz0 {
                                                 iArr9[i46] = c6;
                                                 jArr6 = jArr2;
                                                 jArr3[i46] = j18 + i47;
-                                                iArr2[i46] = d38Var13 == null ? 1 : 0;
+                                                iArr2[i46] = l48Var13 == null ? 1 : 0;
                                                 if (i46 == i15) {
                                                     iArr2[i46] = 1;
                                                     arrayList9.add(Integer.valueOf(i46));
                                                 }
                                             }
-                                            if (d38Var13 != null && i46 == i15 && i14 - 1 > 0) {
-                                                i15 = d38Var13.E() - 1;
+                                            if (l48Var13 != null && i46 == i15 && i14 - 1 > 0) {
+                                                i15 = l48Var13.E() - 1;
                                             }
                                             j18 += E4;
                                             int i56 = i17 - 1;
                                             if (i56 == 0 && i16 > 0) {
-                                                i56 = d38Var10.E();
+                                                i56 = l48Var10.E();
                                                 i16--;
-                                                E4 = d38Var10.m();
+                                                E4 = l48Var10.m();
                                             }
                                             j20 += j22;
                                             i49 = i51 - 1;
@@ -3012,7 +3012,7 @@ public abstract class yz0 {
                                             b = i53;
                                         } else {
                                             str3 = str2;
-                                            amd.f(str3, "Unexpected end of chunk data");
+                                            qnd.f(str3, "Unexpected end of chunk data");
                                             if (z3) {
                                                 jArr4 = jArr3;
                                                 jArr5 = jArr2;
@@ -3032,13 +3032,13 @@ public abstract class yz0 {
                                         }
                                     }
                                     long j23 = j18 + i47;
-                                    if (d38Var2 != null) {
+                                    if (l48Var2 != null) {
                                         for (int i57 = i45; i57 > 0; i57--) {
-                                            if (d38Var2.E() != 0) {
+                                            if (l48Var2.E() != 0) {
                                                 z6 = false;
                                                 break;
                                             }
-                                            d38Var2.m();
+                                            l48Var2.m();
                                         }
                                     }
                                     z6 = true;
@@ -3049,13 +3049,13 @@ public abstract class yz0 {
                                         StringBuilder sb = new StringBuilder("Inconsistent stbl box for track ");
                                         arrayList4 = arrayList9;
                                         iArr4 = iArr2;
-                                        zt2.w(sb, n7cVar2.a, ": remainingSynchronizationSamples ", i14, ", remainingSamplesAtTimestampDelta ");
-                                        zt2.w(sb, i17, ", remainingSamplesInChunk ", i18, ", remainingTimestampDeltaChanges ");
+                                        zt2.v(sb, b9cVar2.a, ": remainingSynchronizationSamples ", i14, ", remainingSamplesAtTimestampDelta ");
+                                        zt2.v(sb, i17, ", remainingSamplesInChunk ", i18, ", remainingTimestampDeltaChanges ");
                                         sb.append(i16);
                                         sb.append(", remainingSamplesAtTimestampOffset ");
                                         sb.append(i50);
                                         sb.append(!z6 ? ", ctts invalid" : "");
-                                        amd.f(str3, sb.toString());
+                                        qnd.f(str3, sb.toString());
                                     }
                                     j10 = j23;
                                     i19 = i48;
@@ -3075,7 +3075,7 @@ public abstract class yz0 {
                                     int max = Math.max(1, TLObject.FLAG_13 / a5);
                                     i20 = 0;
                                     for (int i60 = 0; i60 < i58; i60++) {
-                                        i20 += hic.g(iArr10[i60], max);
+                                        i20 += wjc.g(iArr10[i60], max);
                                     }
                                     jArr5 = new long[i20];
                                     iArr3 = new int[i20];
@@ -3135,66 +3135,66 @@ public abstract class yz0 {
                                 }
                                 long[] jArr16 = jArr5;
                                 int[] iArr12 = iArr3;
-                                j12 = n7cVar2.f;
+                                j12 = b9cVar2.f;
                                 if (j12 > j2) {
-                                    long b03 = hic.b0(j11 << 3, 1000000L, j12, RoundingMode.HALF_DOWN);
+                                    long b03 = wjc.b0(j11 << 3, 1000000L, j12, RoundingMode.HALF_DOWN);
                                     if (b03 > j2 && b03 < 2147483647L) {
-                                        dr4 a6 = er4Var4.a();
+                                        lr4 a6 = mr4Var4.a();
                                         a6.i = (int) b03;
-                                        er4 er4Var5 = new er4(a6);
-                                        m7c a7 = n7cVar2.a();
-                                        a7.g = er4Var5;
-                                        n7cVar2 = new n7c(a7);
+                                        mr4 mr4Var5 = new mr4(a6);
+                                        a9c a7 = b9cVar2.a();
+                                        a7.g = mr4Var5;
+                                        b9cVar2 = new b9c(a7);
                                     }
                                 }
-                                int i76 = n7cVar2.b;
-                                long j28 = n7cVar2.c;
-                                er4 er4Var6 = n7cVar2.g;
-                                ms5 ms5Var7 = n7cVar2.j;
-                                ms5Var3 = n7cVar2.i;
+                                int i76 = b9cVar2.b;
+                                long j28 = b9cVar2.c;
+                                mr4 mr4Var6 = b9cVar2.g;
+                                ts5 ts5Var7 = b9cVar2.j;
+                                ts5Var3 = b9cVar2.i;
                                 RoundingMode roundingMode = RoundingMode.DOWN;
-                                long b04 = hic.b0(j10, 1000000L, j28, roundingMode);
-                                int[] e4 = twe.e(arrayList4);
-                                if (ms5Var3 != null) {
+                                long b04 = wjc.b0(j10, 1000000L, j28, roundingMode);
+                                int[] e4 = kye.e(arrayList4);
+                                if (ts5Var3 != null) {
                                     if (!z3) {
-                                        hic.a0(jArr4, j28);
+                                        wjc.a0(jArr4, j28);
                                     }
-                                    w7cVar = new w7c(n7cVar2, jArr16, iArr12, i19, jArr4, iArr5, e4, z9, b04, i20);
+                                    k9cVar = new k9c(b9cVar2, jArr16, iArr12, i19, jArr4, iArr5, e4, z9, b04, i20);
                                 } else {
                                     long[] jArr17 = jArr4;
-                                    int i77 = ms5Var3.b;
+                                    int i77 = ts5Var3.b;
                                     if (z3) {
-                                        ms5Var7.getClass();
-                                        if (i77 == 1 && ms5Var3.a(0) == j2) {
-                                            b02 = hic.b0(j10 - ms5Var7.a(0), 1000000L, n7cVar2.c, roundingMode);
+                                        ts5Var7.getClass();
+                                        if (i77 == 1 && ts5Var3.a(0) == j2) {
+                                            b02 = wjc.b0(j10 - ts5Var7.a(0), 1000000L, b9cVar2.c, roundingMode);
                                         } else {
                                             long j29 = j2;
                                             for (int i78 = 0; i78 < i77; i78++) {
-                                                if (ms5Var7.a(i78) != -1) {
-                                                    j29 = ms5Var3.a(i78) + j29;
+                                                if (ts5Var7.a(i78) != -1) {
+                                                    j29 = ts5Var3.a(i78) + j29;
                                                 }
                                             }
-                                            b02 = hic.b0(j29, 1000000L, n7cVar2.d, RoundingMode.DOWN);
+                                            b02 = wjc.b0(j29, 1000000L, b9cVar2.d, RoundingMode.DOWN);
                                         }
-                                        w7cVar = new w7c(n7cVar2, jArr16, iArr12, i19, jArr17, iArr5, e4, z9, b02, i20);
+                                        k9cVar = new k9c(b9cVar2, jArr16, iArr12, i19, jArr17, iArr5, e4, z9, b02, i20);
                                     } else {
                                         if (i77 == 1 && i76 == 1 && jArr17.length >= 2) {
-                                            ms5Var7.getClass();
-                                            long a8 = ms5Var7.a(0);
+                                            ts5Var7.getClass();
+                                            long a8 = ts5Var7.a(0);
                                             j13 = -1;
-                                            long b05 = a8 + hic.b0(ms5Var3.a(0), n7cVar2.c, n7cVar2.d, roundingMode);
+                                            long b05 = a8 + wjc.b0(ts5Var3.a(0), b9cVar2.c, b9cVar2.d, roundingMode);
                                             int length3 = jArr17.length - 1;
-                                            int i79 = hic.i(4, 0, length3);
-                                            int i80 = hic.i(jArr17.length - 4, 0, length3);
+                                            int i79 = wjc.i(4, 0, length3);
+                                            int i80 = wjc.i(jArr17.length - 4, 0, length3);
                                             if (jArr17[0] <= a8 && a8 < jArr17[i79] && jArr17[i80] < b05 && b05 <= j10 + 2) {
                                                 long max2 = Math.max(j2, j10 - b05);
-                                                long b06 = hic.b0(a8 - jArr17[0], er4Var6.P, n7cVar2.c, roundingMode);
-                                                long b07 = hic.b0(max2, er4Var6.P, n7cVar2.c, roundingMode);
+                                                long b06 = wjc.b0(a8 - jArr17[0], mr4Var6.P, b9cVar2.c, roundingMode);
+                                                long b07 = wjc.b0(max2, mr4Var6.P, b9cVar2.c, roundingMode);
                                                 if ((b06 != j2 || b07 != j2) && b06 <= 2147483647L && b07 <= 2147483647L) {
-                                                    nx4Var.a = (int) b06;
-                                                    nx4Var.b = (int) b07;
-                                                    hic.a0(jArr17, j28);
-                                                    w7cVar = new w7c(n7cVar2, jArr16, iArr12, i19, jArr17, iArr5, e4, z9, hic.b0(ms5Var3.a(0), 1000000L, n7cVar2.d, roundingMode), i20);
+                                                    vx4Var.a = (int) b06;
+                                                    vx4Var.b = (int) b07;
+                                                    wjc.a0(jArr17, j28);
+                                                    k9cVar = new k9c(b9cVar2, jArr16, iArr12, i19, jArr17, iArr5, e4, z9, wjc.b0(ts5Var3.a(0), 1000000L, b9cVar2.d, roundingMode), i20);
                                                 }
                                             }
                                             i21 = i20;
@@ -3204,13 +3204,13 @@ public abstract class yz0 {
                                             j13 = -1;
                                             i22 = 1;
                                         }
-                                        if (i77 == i22 && ms5Var3.a(0) == 0) {
-                                            ms5Var7.getClass();
-                                            long a9 = ms5Var7.a(0);
+                                        if (i77 == i22 && ts5Var3.a(0) == 0) {
+                                            ts5Var7.getClass();
+                                            long a9 = ts5Var7.a(0);
                                             for (int i81 = 0; i81 < jArr17.length; i81++) {
-                                                jArr17[i81] = hic.b0(jArr17[i81] - a9, 1000000L, n7cVar2.c, RoundingMode.DOWN);
+                                                jArr17[i81] = wjc.b0(jArr17[i81] - a9, 1000000L, b9cVar2.c, RoundingMode.DOWN);
                                             }
-                                            w7cVar = new w7c(n7cVar2, jArr16, iArr12, i19, jArr17, iArr5, e4, z9, hic.b0(j10 - a9, 1000000L, n7cVar2.c, RoundingMode.DOWN), i21);
+                                            k9cVar = new k9c(b9cVar2, jArr16, iArr12, i19, jArr17, iArr5, e4, z9, wjc.b0(j10 - a9, 1000000L, b9cVar2.c, RoundingMode.DOWN), i21);
                                         } else {
                                             long[] jArr18 = jArr17;
                                             long[] jArr19 = jArr16;
@@ -3219,28 +3219,28 @@ public abstract class yz0 {
                                             boolean z11 = i76 == 1;
                                             int[] iArr14 = new int[i77];
                                             int[] iArr15 = new int[i77];
-                                            ms5Var7.getClass();
+                                            ts5Var7.getClass();
                                             int i83 = 0;
                                             int i84 = 0;
                                             int i85 = 0;
                                             boolean z12 = false;
                                             while (i85 < i77) {
                                                 int[] iArr16 = iArr13;
-                                                long a10 = ms5Var7.a(i85);
+                                                long a10 = ts5Var7.a(i85);
                                                 if (a10 != j13) {
                                                     i24 = i85;
                                                     boolean z13 = z12;
-                                                    long b08 = hic.b0(ms5Var3.a(i85), n7cVar2.c, n7cVar2.d, RoundingMode.DOWN) + a10;
-                                                    ms5Var4 = ms5Var3;
-                                                    iArr14[i24] = hic.f(jArr18, a10, true);
-                                                    int b2 = hic.b(jArr18, b08, z11);
+                                                    long b08 = wjc.b0(ts5Var3.a(i85), b9cVar2.c, b9cVar2.d, RoundingMode.DOWN) + a10;
+                                                    ts5Var4 = ts5Var3;
+                                                    iArr14[i24] = wjc.f(jArr18, a10, true);
+                                                    int b2 = wjc.b(jArr18, b08, z11);
                                                     z7 = z11;
                                                     int i86 = b2 - 1;
                                                     int i87 = 0;
                                                     for (int i88 = b2; i88 < jArr18.length; i88++) {
                                                         if (jArr18[i88] >= b08) {
                                                             i87++;
-                                                            if (i87 > er4Var6.v) {
+                                                            if (i87 > mr4Var6.v) {
                                                                 break;
                                                             }
                                                         } else {
@@ -3274,15 +3274,15 @@ public abstract class yz0 {
                                                     i83 = i93;
                                                 } else {
                                                     z7 = z11;
-                                                    ms5Var4 = ms5Var3;
+                                                    ts5Var4 = ts5Var3;
                                                     i24 = i85;
                                                 }
                                                 i85 = i24 + 1;
-                                                ms5Var3 = ms5Var4;
+                                                ts5Var3 = ts5Var4;
                                                 z11 = z7;
                                                 iArr13 = iArr16;
                                             }
-                                            ms5 ms5Var8 = ms5Var3;
+                                            ts5 ts5Var8 = ts5Var3;
                                             int[] iArr17 = iArr13;
                                             boolean z14 = z12 | (i83 != i82);
                                             if (z14) {
@@ -3305,7 +3305,7 @@ public abstract class yz0 {
                                             int i96 = 0;
                                             long j30 = 0;
                                             while (i95 < i77) {
-                                                long a11 = ms5Var7.a(i95);
+                                                long a11 = ts5Var7.a(i95);
                                                 int i97 = i77;
                                                 int i98 = iArr14[i95];
                                                 long[] jArr21 = jArr18;
@@ -3327,10 +3327,10 @@ public abstract class yz0 {
                                                 while (i98 < i99) {
                                                     int i102 = i98;
                                                     int[] iArr18 = iArr8;
-                                                    long j31 = n7cVar2.d;
+                                                    long j31 = b9cVar2.d;
                                                     RoundingMode roundingMode2 = RoundingMode.DOWN;
-                                                    long b09 = hic.b0(j30, 1000000L, j31, roundingMode2);
-                                                    long b010 = hic.b0(jArr21[i102] - a11, 1000000L, n7cVar2.c, roundingMode2);
+                                                    long b09 = wjc.b0(j30, 1000000L, j31, roundingMode2);
+                                                    long b010 = wjc.b0(jArr21[i102] - a11, 1000000L, b9cVar2.c, roundingMode2);
                                                     if (b010 < 0) {
                                                         z15 = true;
                                                     }
@@ -3346,10 +3346,10 @@ public abstract class yz0 {
                                                     iArr8 = iArr18;
                                                 }
                                                 iArr17 = iArr8;
-                                                ms5 ms5Var9 = ms5Var8;
-                                                j30 = ms5Var9.a(i95) + j30;
+                                                ts5 ts5Var9 = ts5Var8;
+                                                j30 = ts5Var9.a(i95) + j30;
                                                 i95++;
-                                                ms5Var8 = ms5Var9;
+                                                ts5Var8 = ts5Var9;
                                                 i94 = i101;
                                                 i77 = i97;
                                                 jArr20 = jArr9;
@@ -3357,61 +3357,61 @@ public abstract class yz0 {
                                                 jArr18 = jArr21;
                                             }
                                             long[] jArr22 = jArr20;
-                                            long b011 = hic.b0(j30, 1000000L, n7cVar2.d, RoundingMode.DOWN);
+                                            long b011 = wjc.b0(j30, 1000000L, b9cVar2.d, RoundingMode.DOWN);
                                             if (z15) {
-                                                dr4 a12 = er4Var6.a();
+                                                lr4 a12 = mr4Var6.a();
                                                 a12.y = true;
-                                                er4 er4Var7 = new er4(a12);
-                                                m7c a13 = n7cVar2.a();
-                                                a13.g = er4Var7;
-                                                n7cVar2 = new n7c(a13);
+                                                mr4 mr4Var7 = new mr4(a12);
+                                                a9c a13 = b9cVar2.a();
+                                                a13.g = mr4Var7;
+                                                b9cVar2 = new b9c(a13);
                                             }
-                                            w7cVar = new w7c(n7cVar2, jArr7, iArr6, i94, jArr22, iArr7, twe.e(arrayList5), z9, b011, jArr7.length);
+                                            k9cVar = new k9c(b9cVar2, jArr7, iArr6, i94, jArr22, iArr7, kye.e(arrayList5), z9, b011, jArr7.length);
                                         }
                                     }
                                 }
                                 arrayList6 = arrayList3;
-                                w7cVar2 = w7cVar;
+                                k9cVar2 = k9cVar;
                             } else {
-                                d38Var = null;
+                                l48Var = null;
                             }
                         } else {
-                            d38Var = d38Var11;
+                            l48Var = l48Var11;
                             i14 = 0;
                         }
                         i15 = -1;
                         int a52 = vz0Var.a();
-                        String str62 = er4Var4.t;
+                        String str62 = mr4Var4.t;
                         if (a52 == -1) {
                         }
                         ArrayList arrayList92 = new ArrayList();
-                        if (d38Var != null) {
+                        if (l48Var != null) {
                         }
                         if (z5) {
                         }
                         long[] jArr162 = jArr5;
                         int[] iArr122 = iArr3;
-                        j12 = n7cVar2.f;
+                        j12 = b9cVar2.f;
                         if (j12 > j2) {
                         }
-                        int i762 = n7cVar2.b;
-                        long j282 = n7cVar2.c;
-                        er4 er4Var62 = n7cVar2.g;
-                        ms5 ms5Var72 = n7cVar2.j;
-                        ms5Var3 = n7cVar2.i;
+                        int i762 = b9cVar2.b;
+                        long j282 = b9cVar2.c;
+                        mr4 mr4Var62 = b9cVar2.g;
+                        ts5 ts5Var72 = b9cVar2.j;
+                        ts5Var3 = b9cVar2.i;
                         RoundingMode roundingMode3 = RoundingMode.DOWN;
-                        long b042 = hic.b0(j10, 1000000L, j282, roundingMode3);
-                        int[] e42 = twe.e(arrayList4);
-                        if (ms5Var3 != null) {
+                        long b042 = wjc.b0(j10, 1000000L, j282, roundingMode3);
+                        int[] e42 = kye.e(arrayList4);
+                        if (ts5Var3 != null) {
                         }
                         arrayList6 = arrayList3;
-                        w7cVar2 = w7cVar;
+                        k9cVar2 = k9cVar;
                     }
-                    arrayList6.add(w7cVar2);
+                    arrayList6.add(k9cVar2);
                 }
             }
             i26 = i + 1;
-            xl7Var3 = xl7Var;
+            im7Var3 = im7Var;
             arrayList8 = arrayList6;
             arrayList7 = arrayList;
         }
@@ -3455,7 +3455,7 @@ public abstract class yz0 {
     
         r1.N(r8);
         r1.O(16);
-        r8 = new mv5(r0, r3, r1.w(r9 - 16));
+        r8 = new uv5(r0, r3, r1.w(r9 - 16));
      */
     /* JADX WARN: Code restructure failed: missing block: B:117:0x020c, code lost:
     
@@ -3463,7 +3463,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:118:0x0296, code lost:
     
-        amd.b("MetadataUtil", "Skipped unknown metadata entry: ".concat(gy5.e(r10)));
+        qnd.b("MetadataUtil", "Skipped unknown metadata entry: ".concat(qy5.e(r10)));
      */
     /* JADX WARN: Code restructure failed: missing block: B:119:0x02a1, code lost:
     
@@ -3494,7 +3494,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:125:0x01ff, code lost:
     
-        amd.f("MetadataUtil", "Failed to parse comment attribute: ".concat(gy5.e(r10)));
+        qnd.f("MetadataUtil", "Failed to parse comment attribute: ".concat(qy5.e(r10)));
      */
     /* JADX WARN: Code restructure failed: missing block: B:127:0x0212, code lost:
     
@@ -3518,7 +3518,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:136:0x0228, code lost:
     
-        r8 = s0f.e(r10, r1, "TDRC");
+        r8 = j2f.e(r10, r1, "TDRC");
      */
     /* JADX WARN: Code restructure failed: missing block: B:138:0x0233, code lost:
     
@@ -3526,7 +3526,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:139:0x0235, code lost:
     
-        r8 = s0f.e(r10, r1, "TPE1");
+        r8 = j2f.e(r10, r1, "TPE1");
      */
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0044, code lost:
     
@@ -3542,7 +3542,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:142:0x0242, code lost:
     
-        r8 = s0f.e(r10, r1, "TSSE");
+        r8 = j2f.e(r10, r1, "TSSE");
      */
     /* JADX WARN: Code restructure failed: missing block: B:144:0x024d, code lost:
     
@@ -3550,7 +3550,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:145:0x024f, code lost:
     
-        r8 = s0f.e(r10, r1, "TALB");
+        r8 = j2f.e(r10, r1, "TALB");
      */
     /* JADX WARN: Code restructure failed: missing block: B:147:0x0259, code lost:
     
@@ -3558,7 +3558,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:148:0x025b, code lost:
     
-        r8 = s0f.e(r10, r1, "USLT");
+        r8 = j2f.e(r10, r1, "USLT");
      */
     /* JADX WARN: Code restructure failed: missing block: B:14:0x0050, code lost:
     
@@ -3570,7 +3570,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:151:0x0267, code lost:
     
-        r8 = s0f.e(r10, r1, "TCON");
+        r8 = j2f.e(r10, r1, "TCON");
      */
     /* JADX WARN: Code restructure failed: missing block: B:153:0x026f, code lost:
     
@@ -3578,7 +3578,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:154:0x0271, code lost:
     
-        r8 = s0f.e(r10, r1, "TIT1");
+        r8 = j2f.e(r10, r1, "TIT1");
      */
     /* JADX WARN: Code restructure failed: missing block: B:156:0x027b, code lost:
     
@@ -3586,7 +3586,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:157:0x027d, code lost:
     
-        r8 = s0f.e(r10, r1, "MVNM");
+        r8 = j2f.e(r10, r1, "MVNM");
      */
     /* JADX WARN: Code restructure failed: missing block: B:159:0x0287, code lost:
     
@@ -3598,7 +3598,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:160:0x0289, code lost:
     
-        r0 = s0f.d(r10, "MVIN", r1, true, false);
+        r0 = j2f.d(r10, "MVIN", r1, true, false);
      */
     /* JADX WARN: Code restructure failed: missing block: B:161:0x0291, code lost:
     
@@ -3607,11 +3607,11 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:162:0x02a6, code lost:
     
-        r8 = s0f.e(r10, r1, "TCOM");
+        r8 = j2f.e(r10, r1, "TCOM");
      */
     /* JADX WARN: Code restructure failed: missing block: B:163:0x02ad, code lost:
     
-        r8 = s0f.e(r10, r1, "TIT2");
+        r8 = j2f.e(r10, r1, "TIT2");
      */
     /* JADX WARN: Code restructure failed: missing block: B:165:0x02c1, code lost:
     
@@ -3635,7 +3635,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:172:0x02cc, code lost:
     
-        r12 = new ak7(r6);
+        r12 = new lk7(r6);
      */
     /* JADX WARN: Code restructure failed: missing block: B:17:0x005e, code lost:
     
@@ -3643,7 +3643,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:18:0x0060, code lost:
     
-        amd.f("MetadataUtil", "Skipped empty metadata entry");
+        qnd.f("MetadataUtil", "Skipped empty metadata entry");
      */
     /* JADX WARN: Code restructure failed: missing block: B:19:0x0065, code lost:
     
@@ -3667,7 +3667,7 @@ public abstract class yz0 {
     
         r13 = r13 + r10;
         r10 = r1.m();
-        r8 = (r10 >> 24) & es7.d4;
+        r8 = (r10 >> 24) & rt7.d4;
      */
     /* JADX WARN: Code restructure failed: missing block: B:28:0x0075, code lost:
     
@@ -3675,7 +3675,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:29:0x0077, code lost:
     
-        amd.f("MetadataUtil", "Skipped empty metadata entry: ".concat(gy5.e(r10)));
+        qnd.f("MetadataUtil", "Skipped empty metadata entry: ".concat(qy5.e(r10)));
      */
     /* JADX WARN: Code restructure failed: missing block: B:30:0x0082, code lost:
     
@@ -3695,7 +3695,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:37:0x0098, code lost:
     
-        r3 = tp5.a(s0f.c(r1) - r11);
+        r3 = aq5.a(j2f.c(r1) - r11);
      */
     /* JADX WARN: Code restructure failed: missing block: B:38:0x00a1, code lost:
     
@@ -3703,7 +3703,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:39:0x00a3, code lost:
     
-        r8 = new hrb("TCON", r12, ks5.u(r3));
+        r8 = new usb("TCON", r12, rs5.u(r3));
      */
     /* JADX WARN: Code restructure failed: missing block: B:40:0x02b3, code lost:
     
@@ -3711,7 +3711,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:41:0x00ae, code lost:
     
-        amd.f("MetadataUtil", "Failed to parse standard genre code");
+        qnd.f("MetadataUtil", "Failed to parse standard genre code");
      */
     /* JADX WARN: Code restructure failed: missing block: B:42:0x00f0, code lost:
     
@@ -3723,7 +3723,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:45:0x00b9, code lost:
     
-        r8 = s0f.b(r10, r1, "TPOS");
+        r8 = j2f.b(r10, r1, "TPOS");
      */
     /* JADX WARN: Code restructure failed: missing block: B:47:0x00c4, code lost:
     
@@ -3731,7 +3731,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:48:0x00c6, code lost:
     
-        r8 = s0f.b(r10, r1, "TRCK");
+        r8 = j2f.b(r10, r1, "TRCK");
      */
     /* JADX WARN: Code restructure failed: missing block: B:50:0x00d1, code lost:
     
@@ -3739,7 +3739,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:51:0x00d3, code lost:
     
-        r8 = s0f.d(r10, "TBPM", r1, r11, false);
+        r8 = j2f.d(r10, "TBPM", r1, r11, false);
      */
     /* JADX WARN: Code restructure failed: missing block: B:53:0x00df, code lost:
     
@@ -3747,7 +3747,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:54:0x00e1, code lost:
     
-        r8 = s0f.d(r10, "TCMP", r1, r11, r11);
+        r8 = j2f.d(r10, "TCMP", r1, r11, r11);
      */
     /* JADX WARN: Code restructure failed: missing block: B:56:0x00ec, code lost:
     
@@ -3759,7 +3759,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:58:0x00f3, code lost:
     
-        r8 = s0f.a(r1);
+        r8 = j2f.a(r1);
      */
     /* JADX WARN: Code restructure failed: missing block: B:60:0x00fd, code lost:
     
@@ -3767,7 +3767,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:61:0x00ff, code lost:
     
-        r8 = s0f.e(r10, r1, "TPE2");
+        r8 = j2f.e(r10, r1, "TPE2");
      */
     /* JADX WARN: Code restructure failed: missing block: B:63:0x010a, code lost:
     
@@ -3775,7 +3775,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:64:0x010c, code lost:
     
-        r8 = s0f.e(r10, r1, "TSOT");
+        r8 = j2f.e(r10, r1, "TSOT");
      */
     /* JADX WARN: Code restructure failed: missing block: B:66:0x0117, code lost:
     
@@ -3783,7 +3783,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:67:0x0119, code lost:
     
-        r8 = s0f.e(r10, r1, "TSOA");
+        r8 = j2f.e(r10, r1, "TSOA");
      */
     /* JADX WARN: Code restructure failed: missing block: B:69:0x0124, code lost:
     
@@ -3791,7 +3791,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:70:0x0126, code lost:
     
-        r8 = s0f.e(r10, r1, "TSOP");
+        r8 = j2f.e(r10, r1, "TSOP");
      */
     /* JADX WARN: Code restructure failed: missing block: B:72:0x0131, code lost:
     
@@ -3799,7 +3799,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:73:0x0133, code lost:
     
-        r8 = s0f.e(r10, r1, "TSO2");
+        r8 = j2f.e(r10, r1, "TSO2");
      */
     /* JADX WARN: Code restructure failed: missing block: B:75:0x013e, code lost:
     
@@ -3807,7 +3807,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:76:0x0140, code lost:
     
-        r8 = s0f.e(r10, r1, "TSOC");
+        r8 = j2f.e(r10, r1, "TSOC");
      */
     /* JADX WARN: Code restructure failed: missing block: B:78:0x014b, code lost:
     
@@ -3815,7 +3815,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:79:0x014d, code lost:
     
-        r8 = s0f.d(r10, "ITUNESADVISORY", r1, false, false);
+        r8 = j2f.d(r10, "ITUNESADVISORY", r1, false, false);
      */
     /* JADX WARN: Code restructure failed: missing block: B:81:0x0159, code lost:
     
@@ -3823,7 +3823,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:82:0x015b, code lost:
     
-        r8 = s0f.d(r10, "ITUNESGAPLESS", r1, false, r11);
+        r8 = j2f.d(r10, "ITUNESGAPLESS", r1, false, r11);
      */
     /* JADX WARN: Code restructure failed: missing block: B:84:0x0167, code lost:
     
@@ -3831,7 +3831,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:85:0x0169, code lost:
     
-        r8 = s0f.e(r10, r1, "TVSHOWSORT");
+        r8 = j2f.e(r10, r1, "TVSHOWSORT");
      */
     /* JADX WARN: Code restructure failed: missing block: B:87:0x0174, code lost:
     
@@ -3839,7 +3839,7 @@ public abstract class yz0 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:88:0x0176, code lost:
     
-        r8 = s0f.e(r10, r1, "TVSHOW");
+        r8 = j2f.e(r10, r1, "TVSHOW");
      */
     /* JADX WARN: Code restructure failed: missing block: B:90:0x0181, code lost:
     
@@ -3882,69 +3882,69 @@ public abstract class yz0 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static ak7 k(yl7 yl7Var, boolean z) {
+    public static lk7 k(jm7 jm7Var, boolean z) {
         int i;
-        ak7 ak7Var;
-        ak7 b;
-        ak7 ak7Var2;
-        ak7 ak7Var3;
+        lk7 lk7Var;
+        lk7 b;
+        lk7 lk7Var2;
+        lk7 lk7Var3;
         int i2;
-        d38 d38Var = yl7Var.e;
+        l48 l48Var = jm7Var.e;
         int i3 = 8;
-        d38Var.N(8);
-        ak7 ak7Var4 = new ak7(new yj7[0]);
-        while (d38Var.a() >= i3) {
-            int i4 = d38Var.b;
-            int m = d38Var.m();
-            int m2 = d38Var.m();
+        l48Var.N(8);
+        lk7 lk7Var4 = new lk7(new jk7[0]);
+        while (l48Var.a() >= i3) {
+            int i4 = l48Var.b;
+            int m = l48Var.m();
+            int m2 = l48Var.m();
             boolean z2 = true;
             String str = null;
             if (m2 == 1835365473) {
-                d38Var.N(i4);
+                l48Var.N(i4);
                 int i5 = i4 + m;
-                d38Var.O(i3);
-                a(d38Var);
+                l48Var.O(i3);
+                a(l48Var);
                 while (true) {
-                    int i6 = d38Var.b;
+                    int i6 = l48Var.b;
                     if (i6 >= i5) {
                         break;
                     }
-                    int m3 = d38Var.m();
-                    if (d38Var.m() == 1768715124) {
+                    int m3 = l48Var.m();
+                    if (l48Var.m() == 1768715124) {
                         break;
                     }
-                    d38Var.N(i6 + m3);
+                    l48Var.N(i6 + m3);
                     i3 = 8;
                     z2 = true;
                     str = null;
                 }
-                ak7 ak7Var5 = null;
-                ak7Var4 = ak7Var4.b(ak7Var5);
+                lk7 lk7Var5 = null;
+                lk7Var4 = lk7Var4.b(lk7Var5);
                 i = 8;
             } else {
                 if (m2 == 1936553057) {
-                    d38Var.N(i4);
+                    l48Var.N(i4);
                     int i7 = i4 + m;
-                    d38Var.O(12);
+                    l48Var.O(12);
                     while (true) {
-                        int i8 = d38Var.b;
+                        int i8 = l48Var.b;
                         if (i8 >= i7) {
                             i = 8;
                             break;
                         }
-                        int m4 = d38Var.m();
-                        if (d38Var.m() != 1935766900) {
-                            d38Var.N(i8 + m4);
+                        int m4 = l48Var.m();
+                        if (l48Var.m() != 1935766900) {
+                            l48Var.N(i8 + m4);
                         } else if (m4 < 16) {
-                            ak7Var3 = null;
+                            lk7Var3 = null;
                             i = 8;
                         } else {
-                            d38Var.O(4);
+                            l48Var.O(4);
                             int i9 = -1;
                             int i10 = 0;
                             for (int i11 = 0; i11 < 2; i11++) {
-                                int A = d38Var.A();
-                                int A2 = d38Var.A();
+                                int A = l48Var.A();
+                                int A2 = l48Var.A();
                                 if (A == 0) {
                                     i9 = A2;
                                 } else if (A == 1) {
@@ -3952,20 +3952,20 @@ public abstract class yz0 {
                                 }
                             }
                             if (i9 == 12) {
-                                i2 = es7.O3;
+                                i2 = rt7.O3;
                             } else if (i9 == 13) {
-                                i2 = es7.E1;
+                                i2 = rt7.E1;
                             } else if (i9 != 21) {
                                 i2 = -2147483647;
                             } else {
                                 i = 8;
-                                if (d38Var.a() >= 8 && d38Var.b + 8 <= i7) {
-                                    int m5 = d38Var.m();
-                                    int m6 = d38Var.m();
+                                if (l48Var.a() >= 8 && l48Var.b + 8 <= i7) {
+                                    int m5 = l48Var.m();
+                                    int m6 = l48Var.m();
                                     if (m5 >= 12 && m6 == 1936877170) {
-                                        i2 = d38Var.B();
+                                        i2 = l48Var.B();
                                         if (i2 != -2147483647) {
-                                            ak7Var3 = new ak7(new lta(i2, i10));
+                                            lk7Var3 = new lk7(new yua(i2, i10));
                                         }
                                     }
                                 }
@@ -3978,52 +3978,52 @@ public abstract class yz0 {
                             }
                         }
                     }
-                    ak7Var3 = null;
-                    b = ak7Var4.b(ak7Var3);
+                    lk7Var3 = null;
+                    b = lk7Var4.b(lk7Var3);
                 } else {
                     i = 8;
                     if (m2 == -1451722374) {
-                        short x = d38Var.x();
-                        d38Var.O(2);
-                        String y = d38Var.y(x, StandardCharsets.UTF_8);
+                        short x = l48Var.x();
+                        l48Var.O(2);
+                        String y = l48Var.y(x, StandardCharsets.UTF_8);
                         int max = Math.max(y.lastIndexOf(43), y.lastIndexOf(45));
                         try {
-                            ak7Var2 = new ak7(new cm7(Float.parseFloat(y.substring(0, max)), Float.parseFloat(y.substring(max, y.length() - 1))));
+                            lk7Var2 = new lk7(new nm7(Float.parseFloat(y.substring(0, max)), Float.parseFloat(y.substring(max, y.length() - 1))));
                         } catch (IndexOutOfBoundsException | NumberFormatException unused) {
-                            ak7Var2 = null;
+                            lk7Var2 = null;
                         }
-                        b = ak7Var4.b(ak7Var2);
+                        b = lk7Var4.b(lk7Var2);
                     } else if (m2 == 1667788908) {
                         try {
-                            d38Var.O(5);
-                            int m7 = d38Var.m();
+                            l48Var.O(5);
+                            int m7 = l48Var.m();
                             ArrayList arrayList = new ArrayList();
                             for (int i12 = 0; i12 < m7; i12++) {
-                                long u = d38Var.u() / 10000;
+                                long u = l48Var.u() / 10000;
                                 if (u < 0) {
                                     u = -9223372036854775807L;
                                 }
-                                ak7Var = null;
+                                lk7Var = null;
                                 try {
-                                    arrayList.add(new vk1(u, -9223372036854775807L, false, new v26(null, d38Var.y(d38Var.A(), StandardCharsets.UTF_8))));
+                                    arrayList.add(new uk1(u, -9223372036854775807L, false, new e36(null, l48Var.y(l48Var.A(), StandardCharsets.UTF_8))));
                                 } catch (IndexOutOfBoundsException unused2) {
                                 }
                             }
-                            ak7Var = null;
+                            lk7Var = null;
                             if (!arrayList.isEmpty()) {
-                                ak7Var = new ak7(arrayList);
+                                lk7Var = new lk7(arrayList);
                             }
                         } catch (IndexOutOfBoundsException unused3) {
-                            ak7Var = null;
+                            lk7Var = null;
                         }
-                        b = ak7Var4.b(ak7Var);
+                        b = lk7Var4.b(lk7Var);
                     }
                 }
-                ak7Var4 = b;
+                lk7Var4 = b;
             }
-            d38Var.N(i4 + m);
+            l48Var.N(i4 + m);
             i3 = i;
         }
-        return ak7Var4;
+        return lk7Var4;
     }
 }

@@ -3,7 +3,7 @@
 import org.telegram.ui.o;
 import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vt implements Runnable {
     public final /* synthetic */ byte a;
@@ -36,33 +36,33 @@ public final /* synthetic */ class vt implements Runnable {
                 ((HttpGetFileTask) obj).lambda$doInBackground$0(f);
                 break;
             case 3:
-                kt8 kt8Var = (kt8) obj;
-                kqc kqcVar = kt8Var.c;
-                int i = kqcVar.x;
+                tu8 tu8Var = (tu8) obj;
+                yrc yrcVar = tu8Var.c;
+                int i = yrcVar.x;
                 if (f > 0.0f) {
                     if (i < 2) {
-                        kqcVar.c(i + 1, true);
+                        yrcVar.c(i + 1, true);
                     }
                 } else if (i > 0) {
-                    kqcVar.c(i - 1, true);
+                    yrcVar.c(i - 1, true);
                 }
-                kt8Var.b = false;
+                tu8Var.b = false;
                 break;
             case 4:
-                ow9 ow9Var = ((dw9) obj).a;
-                if (ow9Var.t0 != f) {
-                    ow9Var.t0 = f;
-                    ow9Var.r();
-                    ow9Var.f.requestLayout();
+                wx9 wx9Var = ((lx9) obj).a;
+                if (wx9Var.t0 != f) {
+                    wx9Var.t0 = f;
+                    wx9Var.r();
+                    wx9Var.f.requestLayout();
                     break;
                 }
                 break;
             default:
-                bx9 bx9Var = (bx9) obj;
-                bx9Var.i = f;
-                u84 u84Var = bx9Var.f;
-                if (u84Var != null) {
-                    u84Var.R(f);
+                jy9 jy9Var = (jy9) obj;
+                jy9Var.i = f;
+                t84 t84Var = jy9Var.f;
+                if (t84Var != null) {
+                    t84Var.R(f);
                     break;
                 }
                 break;

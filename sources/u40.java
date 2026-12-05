@@ -1,16 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class u40 extends Exception {
     public final int a;
     public final boolean b;
-    public final er4 c;
+    public final mr4 c;
 
-    public u40(int i, er4 er4Var, boolean z) {
-        super(ep9.j(i, "AudioTrack write failed: "));
+    public u40(int i, mr4 mr4Var, boolean z) {
+        super(io9.j(i, "AudioTrack write failed: "));
         this.b = z;
         this.a = i;
-        this.c = er4Var;
+        this.c = mr4Var;
     }
 }

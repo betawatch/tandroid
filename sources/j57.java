@@ -1,50 +1,14 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class j57 implements Runnable {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ ah7 c;
-    public final /* synthetic */ pj7 d;
-    public final /* synthetic */ q57 e;
-
-    public j57(q57 q57Var, String str, String str2, ah7 ah7Var, pj7 pj7Var) {
-        this.e = q57Var;
-        this.a = str;
-        this.b = str2;
-        this.c = ah7Var;
-        this.d = pj7Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        q57 q57Var = this.e;
-        if (q57Var.z0 == this) {
-            q57Var.z0 = null;
-            TLRPC.User user = q57Var.x0;
-            if (user != null || q57Var.w0) {
-                if (q57Var.w0) {
-                    return;
-                }
-                q57Var.T(true, user, this.a, "");
-                return;
-            }
-            String str = this.b;
-            q57Var.r0 = str;
-            ah7 ah7Var = this.c;
-            TLObject c2 = ah7Var.c2(str);
-            if (c2 instanceof TLRPC.User) {
-                q57Var.R((TLRPC.User) c2);
-                return;
-            }
-            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
-            tL_contacts_resolveUsername.username = q57Var.r0;
-            q57Var.u0 = ConnectionsManager.getInstance(q57Var.f).sendRequest(tL_contacts_resolveUsername, new zu0((Object) this, str, (Object) ah7Var, (Object) this.d, (byte) 9));
+public final class j57 extends qc0 {
+    @Override // qc0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.Q.getRealCount() > 1) {
+            super.onDraw(canvas);
         }
     }
 }

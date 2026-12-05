@@ -1,63 +1,62 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class g0d extends ReplacementSpan {
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public float d;
-    public int e;
-    public int f;
-    public i0d h;
-    public i0d n;
-    public final /* synthetic */ j0d r;
+public final class g0d extends qfc {
+    public static final /* synthetic */ int b = 0;
 
-    public g0d(j0d j0dVar, String str, boolean z, boolean z2) {
-        this.r = j0dVar;
-        this.a = str;
-        this.b = z ? j0dVar.Q : "";
-        this.c = z2;
+    static {
+        qfc.h(new g0d());
     }
 
-    public final int a() {
-        return Math.round((j0d.T.getInterpolation(this.r.J) * (this.f - r0)) + this.e);
+    @Override // qfc
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+        h0d h0dVar = (h0d) view;
+        t0d t0dVar = h0dVar.y0;
+        if (t0dVar != null) {
+            t0dVar.h.remove(h0dVar);
+        }
+        ValueAnimator valueAnimator = h0dVar.B0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        h0dVar.z0 = 1.0f;
+        h0dVar.E.setAlpha(1.0f);
+        h0dVar.x0 = (TL_wallet.nftItem) rfcVar.H;
+        h0dVar.y0 = (t0d) rfcVar.I;
+        TL_stars.SavedStarGift savedStarGift = new TL_stars.SavedStarGift();
+        savedStarGift.gift = h0dVar.x0.gift;
+        h0dVar.k(false, true, 0.0f);
+        h0dVar.i(savedStarGift, true, false);
+        t0d t0dVar2 = h0dVar.y0;
+        if (t0dVar2 != null) {
+            t0dVar2.i(h0dVar);
+        }
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        Canvas canvas2;
-        Paint paint2;
-        int i6;
-        float textSize = paint.getTextSize();
-        if (this.c) {
-            paint.setTextSize((28.0f * textSize) / 44.0f);
-        }
-        float f2 = f - this.d;
-        i0d i0dVar = this.n;
-        if (i0dVar != null) {
-            paint2 = paint;
-            i6 = i4;
-            canvas2 = canvas;
-            i0dVar.b(canvas2, paint2, this.b, f2, i6);
-        } else {
-            canvas2 = canvas;
-            paint2 = paint;
-            i6 = i4;
-        }
-        this.h.b(canvas2, paint2, this.a, f2, i6);
-        paint2.setTextSize(textSize);
+    @Override // qfc
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
+        h0d h0dVar = new h0d(i, hvbVar, context);
+        h0dVar.z0 = 1.0f;
+        h0dVar.setStateListAnimator(null);
+        h0dVar.setWillNotDraw(false);
+        return h0dVar;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (fontMetricsInt != null) {
-            paint.getFontMetricsInt(fontMetricsInt);
-        }
-        return a();
+    @Override // qfc
+    public final boolean e(rfc rfcVar, rfc rfcVar2) {
+        return TextUtils.equals(((TL_wallet.nftItem) rfcVar.H).address, ((TL_wallet.nftItem) rfcVar2.H).address);
+    }
+
+    @Override // qfc
+    public final boolean f() {
+        return true;
     }
 }

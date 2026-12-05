@@ -1,37 +1,21 @@
 // default package
 
-import android.util.Log;
+import java.util.concurrent.atomic.AtomicInteger;
 
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class zid extends qhd {
-    public final /* synthetic */ byte i;
+public final class zid {
+    public final long a;
+    public long b;
+    public long c;
+    public final AtomicInteger d;
+    public final byte e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zid(ys9 ys9Var, String str, Object obj, byte b) {
-        super(ys9Var, str, obj);
-        this.i = b;
-    }
-
-    @Override // qhd
-    public final /* synthetic */ Object d(String str) {
-        switch (this.i) {
-            case 0:
-                if (xsf.c.matcher(str).matches()) {
-                    return Boolean.TRUE;
-                }
-                if (xsf.d.matcher(str).matches()) {
-                    return Boolean.FALSE;
-                }
-                String str2 = this.b;
-                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
-                sb.append("Invalid boolean value for ");
-                sb.append(str2);
-                sb.append(": ");
-                sb.append(str);
-                Log.e("PhenotypeFlag", sb.toString());
-                return null;
-            default:
-                return str;
-        }
+    public zid(c10 c10Var) {
+        this.e = c10Var.a;
+        long currentTimeMillis = System.currentTimeMillis();
+        this.a = currentTimeMillis;
+        this.b = currentTimeMillis;
+        this.d = new AtomicInteger(1);
     }
 }

@@ -1,64 +1,66 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class csa extends oh0 {
-    public final int F;
-    public final er4 G;
-    public long H;
-    public boolean I;
+public final /* synthetic */ class csa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ esa b;
 
-    public csa(h93 h93Var, n93 n93Var, er4 er4Var, int i, Object obj, long j, long j2, long j3, int i2, er4 er4Var2) {
-        super(h93Var, n93Var, er4Var, i, obj, j, j2, -9223372036854775807L, -9223372036854775807L, j3);
-        this.F = i2;
-        this.G = er4Var2;
+    public /* synthetic */ csa(esa esaVar, byte b) {
+        this.a = b;
+        this.b = esaVar;
     }
 
-    @Override // pe6
-    public final void a() {
-        u7b u7bVar = this.r;
-        bj2 bj2Var = this.y;
-        bj2Var.getClass();
-        int i = 0;
-        for (iy9 iy9Var : (iy9[]) bj2Var.c) {
-            if (iy9Var.I != 0) {
-                iy9Var.I = 0L;
-                iy9Var.C = true;
-            }
-        }
-        v7c R = bj2Var.R(this.F);
-        R.g(this.G);
-        try {
-            long open = u7bVar.open(this.b.b(this.H));
-            if (open != -1) {
-                open += this.H;
-            }
-            cd3 cd3Var = new cd3(u7bVar, this.H, open);
-            while (true) {
-                long j = this.H;
-                if (i == -1) {
-                    R.a(this.h, 1, (int) j, 0, null);
-                    boe.a(u7bVar);
-                    this.I = true;
-                    return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        esa esaVar = this.b;
+        switch (b) {
+            case 0:
+                gsa gsaVar = esaVar.a;
+                if (gsaVar.e()) {
+                    TL_account.inputSimBindDiagnosticEvent a = esaVar.a("background");
+                    if (!gsaVar.g && gsaVar.e()) {
+                        gsaVar.c(a);
+                        gsaVar.j();
+                        break;
+                    }
                 }
-                this.H = j + i;
-                i = R.f(cd3Var, ConnectionsManager.DEFAULT_DATACENTER_ID, true);
-            }
-        } catch (Throwable th) {
-            boe.a(u7bVar);
-            throw th;
+                break;
+            case 1:
+                esaVar.b = null;
+                esaVar.c = 0;
+                if (esaVar.d != null) {
+                    Utilities.d.a(esaVar.d);
+                    esaVar.d = null;
+                }
+                gsa gsaVar2 = esaVar.a;
+                gsaVar2.i = null;
+                gsaVar2.f = 0;
+                gsaVar2.e = 0;
+                if (!gsaVar2.g) {
+                    gsaVar2.a();
+                    break;
+                }
+                break;
+            case 2:
+                esaVar.d = null;
+                gsa gsaVar3 = esaVar.a;
+                if (gsaVar3.e()) {
+                    TL_account.inputSimBindDiagnosticEvent a2 = esaVar.a("subscription_changed");
+                    if (!gsaVar3.g && gsaVar3.e()) {
+                        gsaVar3.c(a2);
+                        gsaVar3.j();
+                        break;
+                    }
+                }
+                break;
+            default:
+                esaVar.a.i = esaVar.a("login");
+                break;
         }
-    }
-
-    @Override // fq6
-    public final boolean c() {
-        return this.I;
-    }
-
-    @Override // pe6
-    public final void e() {
     }
 }

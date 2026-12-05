@@ -8,9 +8,9 @@ import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class hy implements lq6 {
+public final class hy implements wq6 {
     public static final ArrayDeque h = new ArrayDeque();
     public static final Object n = new Object();
     public final MediaCodec a;
@@ -45,8 +45,8 @@ public final class hy implements lq6 {
         }
     }
 
-    @Override // lq6
-    public final void a(int i, g63 g63Var, long j, int i2) {
+    @Override // wq6
+    public final void a(int i, f63 f63Var, long j, int i2) {
         c();
         gy d = d();
         d.a = i;
@@ -54,8 +54,8 @@ public final class hy implements lq6 {
         d.d = j;
         d.e = i2;
         MediaCodec.CryptoInfo cryptoInfo = d.c;
-        cryptoInfo.numSubSamples = g63Var.f;
-        int[] iArr = g63Var.d;
+        cryptoInfo.numSubSamples = f63Var.f;
+        int[] iArr = f63Var.d;
         int[] iArr2 = cryptoInfo.numBytesOfClearData;
         if (iArr != null) {
             if (iArr2 == null || iArr2.length < iArr.length) {
@@ -65,7 +65,7 @@ public final class hy implements lq6 {
             }
         }
         cryptoInfo.numBytesOfClearData = iArr2;
-        int[] iArr3 = g63Var.e;
+        int[] iArr3 = f63Var.e;
         int[] iArr4 = cryptoInfo.numBytesOfEncryptedData;
         if (iArr3 != null) {
             if (iArr4 == null || iArr4.length < iArr3.length) {
@@ -75,7 +75,7 @@ public final class hy implements lq6 {
             }
         }
         cryptoInfo.numBytesOfEncryptedData = iArr4;
-        byte[] bArr = g63Var.b;
+        byte[] bArr = f63Var.b;
         byte[] bArr2 = cryptoInfo.key;
         if (bArr != null) {
             if (bArr2 == null || bArr2.length < bArr.length) {
@@ -86,7 +86,7 @@ public final class hy implements lq6 {
         }
         bArr2.getClass();
         cryptoInfo.key = bArr2;
-        byte[] bArr3 = g63Var.a;
+        byte[] bArr3 = f63Var.a;
         byte[] bArr4 = cryptoInfo.iv;
         if (bArr3 != null) {
             if (bArr4 == null || bArr4.length < bArr3.length) {
@@ -97,16 +97,16 @@ public final class hy implements lq6 {
         }
         bArr4.getClass();
         cryptoInfo.iv = bArr4;
-        cryptoInfo.mode = g63Var.c;
+        cryptoInfo.mode = f63Var.c;
         if (Build.VERSION.SDK_INT >= 24) {
-            cryptoInfo.setPattern(new MediaCodec.CryptoInfo.Pattern(g63Var.g, g63Var.h));
+            cryptoInfo.setPattern(new MediaCodec.CryptoInfo.Pattern(f63Var.g, f63Var.h));
         }
         d1 d1Var = this.c;
-        String str = hic.a;
+        String str = wjc.a;
         d1Var.obtainMessage(2, d).sendToTarget();
     }
 
-    @Override // lq6
+    @Override // wq6
     public final void b(int i, int i2, int i3, long j) {
         c();
         gy d = d();
@@ -115,11 +115,11 @@ public final class hy implements lq6 {
         d.d = j;
         d.e = i3;
         d1 d1Var = this.c;
-        String str = hic.a;
+        String str = wjc.a;
         d1Var.obtainMessage(1, d).sendToTarget();
     }
 
-    @Override // lq6
+    @Override // wq6
     public final void c() {
         RuntimeException runtimeException = (RuntimeException) this.d.getAndSet(null);
         if (runtimeException != null) {
@@ -127,7 +127,7 @@ public final class hy implements lq6 {
         }
     }
 
-    @Override // lq6
+    @Override // wq6
     public final void flush() {
         if (this.f) {
             try {
@@ -144,20 +144,20 @@ public final class hy implements lq6 {
                 kt2Var.a();
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                cqa.k(e);
+                rla.l(e);
             }
         }
     }
 
-    @Override // lq6
+    @Override // wq6
     public final void setParameters(Bundle bundle) {
         c();
         d1 d1Var = this.c;
-        String str = hic.a;
+        String str = wjc.a;
         d1Var.obtainMessage(4, bundle).sendToTarget();
     }
 
-    @Override // lq6
+    @Override // wq6
     public final void shutdown() {
         if (this.f) {
             flush();
@@ -166,7 +166,7 @@ public final class hy implements lq6 {
         this.f = false;
     }
 
-    @Override // lq6
+    @Override // wq6
     public final void start() {
         if (this.f) {
             return;

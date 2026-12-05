@@ -2,7 +2,7 @@
 
 import android.opengl.GLES20;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public class pd0 {
     public int a;
@@ -10,9 +10,9 @@ public class pd0 {
     public int c;
 
     public pd0(String str, String str2) {
-        int l = tt9.l(35633, str);
+        int l = yu9.l(35633, str);
         this.b = l;
-        int l2 = tt9.l(35632, str2);
+        int l2 = yu9.l(35632, str2);
         this.c = l2;
         int glCreateProgram = GLES20.glCreateProgram();
         GLES20.glAttachShader(glCreateProgram, l);
@@ -25,7 +25,7 @@ public class pd0 {
         if (iArr[0] == 0) {
             String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
             GLES20.glDeleteProgram(glCreateProgram);
-            knb.g(a10.i("Unable to link program: ", glGetProgramInfoLog));
+            xob.c(a10.i("Unable to link program: ", glGetProgramInfoLog));
             throw null;
         }
         this.a = glCreateProgram;
@@ -35,26 +35,26 @@ public class pd0 {
     }
 
     public static pd0 a(int i, byte[] bArr) {
-        th5 th5Var = new th5();
-        th5Var.a = bArr;
-        th5Var.b = Math.min(i, bArr.length);
-        if (th5Var.b() != -1590787827) {
+        bi5 bi5Var = new bi5();
+        bi5Var.a = bArr;
+        bi5Var.b = Math.min(i, bArr.length);
+        if (bi5Var.b() != -1590787827) {
             return null;
         }
-        th5Var.c();
-        th5Var.b();
-        int b = th5Var.b();
-        if (th5Var.d || b <= 0) {
+        bi5Var.c();
+        bi5Var.b();
+        int b = bi5Var.b();
+        if (bi5Var.d || b <= 0) {
             return null;
         }
-        int b2 = th5Var.b();
-        th5Var.c();
-        int b3 = th5Var.b();
-        th5Var.b();
-        if (th5Var.d || b2 < 0) {
+        int b2 = bi5Var.b();
+        bi5Var.c();
+        int b3 = bi5Var.b();
+        bi5Var.b();
+        if (bi5Var.d || b2 < 0) {
             return null;
         }
-        long j = th5Var.c + b2;
+        long j = bi5Var.c + b2;
         if (j > i) {
             return null;
         }

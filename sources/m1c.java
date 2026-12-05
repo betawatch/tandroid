@@ -1,25 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public enum m1c extends q2c {
-    public m1c() {
-        super("MarkupDeclarationOpen", 43);
+public enum m1c implements Parcelable {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7("present"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF17("supported"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27("not-supported");
+
+    public static final Parcelable.Creator<m1c> CREATOR = new kmd((byte) 8);
+    public final String a;
+
+    m1c(String str) {
+        this.a = str;
     }
 
-    @Override // q2c
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        if (kl1Var.k("--")) {
-            a0cVar.n.s();
-            a0cVar.c = q2c.i0;
-        } else if (kl1Var.l("DOCTYPE")) {
-            a0cVar.c = q2c.o0;
-        } else if (kl1Var.k("[CDATA[")) {
-            a0cVar.e();
-            a0cVar.c = q2c.E0;
-        } else {
-            a0cVar.m(this);
-            a0cVar.a(q2c.g0);
+    public static m1c a(String str) {
+        for (m1c m1cVar : values()) {
+            if (str.equals(m1cVar.a)) {
+                return m1cVar;
+            }
         }
+        throw new n1c(wx6.o("TokenBindingStatus ", str, " not supported"));
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

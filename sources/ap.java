@@ -13,11 +13,11 @@ import android.view.inputmethod.InputConnection;
 import android.widget.CheckedTextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ap extends CheckedTextView implements xyb {
+public final class ap extends CheckedTextView implements m0c {
     public final bp a;
-    public final kx4 b;
+    public final sx4 b;
     public final cr c;
     public vp d;
 
@@ -31,47 +31,47 @@ public final class ap extends CheckedTextView implements xyb {
         super(context, attributeSet, R.attr.checkedTextViewStyle);
         int resourceId;
         int resourceId2;
-        vyb.a(context);
-        ywb.a(getContext(), this);
+        k0c.a(context);
+        pyb.a(getContext(), this);
         cr crVar = new cr(this);
         this.c = crVar;
         crVar.f(attributeSet, R.attr.checkedTextViewStyle);
         crVar.b();
-        kx4 kx4Var = new kx4(this);
-        this.b = kx4Var;
-        kx4Var.h(attributeSet, R.attr.checkedTextViewStyle);
+        sx4 sx4Var = new sx4(this);
+        this.b = sx4Var;
+        sx4Var.h(attributeSet, R.attr.checkedTextViewStyle);
         this.a = new bp(this);
         Context context2 = getContext();
-        int[] iArr = g79.l;
-        ys9 v = ys9.v(context2, attributeSet, iArr, R.attr.checkedTextViewStyle);
-        TypedArray typedArray = (TypedArray) v.c;
-        knc.k(this, getContext(), iArr, attributeSet, (TypedArray) v.c, R.attr.checkedTextViewStyle);
+        int[] iArr = p89.l;
+        du9 u = du9.u(context2, attributeSet, iArr, R.attr.checkedTextViewStyle);
+        TypedArray typedArray = (TypedArray) u.c;
+        zoc.k(this, getContext(), iArr, attributeSet, (TypedArray) u.c, R.attr.checkedTextViewStyle);
         try {
             if (typedArray.hasValue(1) && (resourceId2 = typedArray.getResourceId(1, 0)) != 0) {
                 try {
-                    setCheckMarkDrawable(vxd.a(getContext(), resourceId2));
+                    setCheckMarkDrawable(lzd.a(getContext(), resourceId2));
                 } catch (Resources.NotFoundException unused) {
                 }
                 if (typedArray.hasValue(2)) {
-                    setCheckMarkTintList(v.n(2));
+                    setCheckMarkTintList(u.j(2));
                 }
                 if (typedArray.hasValue(3)) {
-                    setCheckMarkTintMode(et3.b(typedArray.getInt(3, -1), null));
+                    setCheckMarkTintMode(ft3.b(typedArray.getInt(3, -1), null));
                 }
-                v.y();
+                u.x();
                 getEmojiTextViewHelper().a(attributeSet, R.attr.checkedTextViewStyle);
             }
             if (typedArray.hasValue(0) && (resourceId = typedArray.getResourceId(0, 0)) != 0) {
-                setCheckMarkDrawable(vxd.a(getContext(), resourceId));
+                setCheckMarkDrawable(lzd.a(getContext(), resourceId));
             }
             if (typedArray.hasValue(2)) {
             }
             if (typedArray.hasValue(3)) {
             }
-            v.y();
+            u.x();
             getEmojiTextViewHelper().a(attributeSet, R.attr.checkedTextViewStyle);
         } catch (Throwable th) {
-            v.y();
+            u.x();
             throw th;
         }
     }
@@ -93,9 +93,9 @@ public final class ap extends CheckedTextView implements xyb {
         if (crVar != null) {
             crVar.b();
         }
-        kx4 kx4Var = this.b;
-        if (kx4Var != null) {
-            kx4Var.b();
+        sx4 sx4Var = this.b;
+        if (sx4Var != null) {
+            sx4Var.b();
         }
         bp bpVar = this.a;
         if (bpVar != null) {
@@ -105,21 +105,21 @@ public final class ap extends CheckedTextView implements xyb {
 
     @Override // android.widget.TextView
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return x6f.d(super.getCustomSelectionActionModeCallback());
+        return r8f.d(super.getCustomSelectionActionModeCallback());
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        kx4 kx4Var = this.b;
-        if (kx4Var != null) {
-            return kx4Var.f();
+        sx4 sx4Var = this.b;
+        if (sx4Var != null) {
+            return sx4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        kx4 kx4Var = this.b;
-        if (kx4Var != null) {
-            return kx4Var.g();
+        sx4 sx4Var = this.b;
+        if (sx4Var != null) {
+            return sx4Var.g();
         }
         return null;
     }
@@ -151,7 +151,7 @@ public final class ap extends CheckedTextView implements xyb {
     @Override // android.widget.TextView, android.view.View
     public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
         InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
-        uxd.a(editorInfo, onCreateInputConnection, this);
+        kzd.a(editorInfo, onCreateInputConnection, this);
         return onCreateInputConnection;
     }
 
@@ -164,18 +164,18 @@ public final class ap extends CheckedTextView implements xyb {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        kx4 kx4Var = this.b;
-        if (kx4Var != null) {
-            kx4Var.i();
+        sx4 sx4Var = this.b;
+        if (sx4Var != null) {
+            sx4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        kx4 kx4Var = this.b;
-        if (kx4Var != null) {
-            kx4Var.j(i);
+        sx4 sx4Var = this.b;
+        if (sx4Var != null) {
+            sx4Var.j(i);
         }
     }
 
@@ -213,7 +213,7 @@ public final class ap extends CheckedTextView implements xyb {
 
     @Override // android.widget.TextView
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(x6f.e(callback, this));
+        super.setCustomSelectionActionModeCallback(r8f.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
@@ -221,16 +221,16 @@ public final class ap extends CheckedTextView implements xyb {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        kx4 kx4Var = this.b;
-        if (kx4Var != null) {
-            kx4Var.p(colorStateList);
+        sx4 sx4Var = this.b;
+        if (sx4Var != null) {
+            sx4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        kx4 kx4Var = this.b;
-        if (kx4Var != null) {
-            kx4Var.q(mode);
+        sx4 sx4Var = this.b;
+        if (sx4Var != null) {
+            sx4Var.q(mode);
         }
     }
 
@@ -252,14 +252,14 @@ public final class ap extends CheckedTextView implements xyb {
         }
     }
 
-    @Override // xyb
+    @Override // m0c
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         cr crVar = this.c;
         crVar.l(colorStateList);
         crVar.b();
     }
 
-    @Override // xyb
+    @Override // m0c
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         cr crVar = this.c;
         crVar.m(mode);
@@ -277,6 +277,6 @@ public final class ap extends CheckedTextView implements xyb {
 
     @Override // android.widget.CheckedTextView
     public void setCheckMarkDrawable(int i) {
-        setCheckMarkDrawable(vxd.a(getContext(), i));
+        setCheckMarkDrawable(lzd.a(getContext(), i));
     }
 }

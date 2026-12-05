@@ -1,339 +1,146 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.CornerPathEffect;
+import android.graphics.Path;
+import android.os.Build;
 import android.text.Layout;
-import android.text.SpannableString;
-import android.text.style.CharacterStyle;
-import android.text.style.ClickableSpan;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.widget.TextView;
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public class oa6 extends TextView {
-    public static Field J;
-    public static Class K;
-    public static Method L;
-    public Object E;
-    public boolean F;
-    public boolean G;
-    public PorterDuffColorFilter H;
-    public int I;
-    public final boolean a;
-    public final la6 b;
-    public final stb c;
-    public lm d;
-    public pa6 e;
-    public na6 f;
-    public na6 h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
-    public CharacterStyle w;
-    public int x;
-    public boolean y;
+public class oa6 extends gz2 {
+    public static CornerPathEffect w;
+    public static int x;
+    public Layout h;
+    public int i;
+    public float k;
+    public float l;
+    public final boolean m;
+    public int o;
+    public int p;
+    public float q;
+    public float r;
+    public float t;
+    public float v;
+    public float j = -1.0f;
+    public boolean n = true;
+    public float s = Float.MAX_VALUE;
+    public float u = Float.MAX_VALUE;
 
-    public oa6(Context context, stb stbVar) {
-        super(context);
-        this.F = false;
-        this.G = true;
-        this.a = false;
-        this.b = new la6(this);
-        this.c = stbVar;
+    public oa6(boolean z) {
+        this.m = z;
+        this.c = false;
     }
 
-    public int a() {
-        return 0;
+    public static CornerPathEffect c() {
+        if (w == null || x != pl.M(5.0f)) {
+            int M = pl.M(5.0f);
+            x = M;
+            w = new CornerPathEffect(M);
+        }
+        return w;
     }
 
-    public final ClickableSpan b(int i, int i2) {
-        Layout layout = getLayout();
+    @Override // gz2, android.graphics.Path
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        Layout layout = this.h;
         if (layout == null) {
-            return null;
-        }
-        int paddingLeft = i - getPaddingLeft();
-        int textPaddingTop = i2 - getTextPaddingTop();
-        int lineForVertical = layout.getLineForVertical(textPaddingTop);
-        float f = paddingLeft;
-        int offsetForHorizontal = layout.getOffsetForHorizontal(lineForVertical, f);
-        float lineLeft = layout.getLineLeft(lineForVertical);
-        if (lineLeft <= f && layout.getLineWidth(lineForVertical) + lineLeft >= f && textPaddingTop >= 0 && textPaddingTop <= layout.getHeight()) {
-            ClickableSpan[] clickableSpanArr = (ClickableSpan[]) new SpannableString(layout.getText()).getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
-            if (clickableSpanArr.length != 0 && !pl.C1()) {
-                return clickableSpanArr[0];
-            }
-        }
-        return null;
-    }
-
-    public int c() {
-        return wtb.v0(wtb.Ce, this.c);
-    }
-
-    public int getTextPaddingTop() {
-        int paddingTop = getPaddingTop();
-        return (getGravity() != 17 || getLayout() == null) ? paddingTop : Math.max(0, (((getHeight() - getPaddingTop()) - getPaddingBottom()) - getLayout().getHeight()) / 2) + paddingTop;
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        if (!this.y) {
-            this.y = true;
-            try {
-                if (K == null) {
-                    Field declaredField = TextView.class.getDeclaredField("mEditor");
-                    J = declaredField;
-                    declaredField.setAccessible(true);
-                    Class<?> cls = Class.forName("android.widget.Editor");
-                    K = cls;
-                    try {
-                        Method declaredMethod = cls.getDeclaredMethod("invalidateTextDisplayList", null);
-                        L = declaredMethod;
-                        declaredMethod.setAccessible(true);
-                    } catch (Exception unused) {
-                    }
-                }
-            } catch (Throwable th) {
-                ve4.g(th, true);
-            }
-        }
-        super.invalidate();
-        if (isHardwareAccelerated()) {
-            try {
-                if (L != null) {
-                    Object obj = this.E;
-                    if (obj == null) {
-                        obj = J.get(this);
-                        this.E = obj;
-                    }
-                    if (obj != null) {
-                        L.invoke(obj, null);
-                    }
-                }
-            } catch (Exception unused2) {
-            }
-        }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.d = pm.update(a(), this, this.d, getLayout());
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        pm.release(this, this.d);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:44:0x00de  */
-    /* JADX WARN: Removed duplicated region for block: B:47:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x00d6  */
-    @Override // android.widget.TextView, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        boolean z;
-        Layout layout;
-        if (!this.a) {
-            canvas.save();
-            if (!this.n) {
-                canvas.translate(this.r ? 0.0f : getPaddingLeft(), this.s ? 0.0f : getTextPaddingTop());
-            }
-            la6 la6Var = this.b;
-            if (la6Var != null && la6Var.g(canvas)) {
-                invalidate();
-            }
-            canvas.restore();
-        }
-        super.onDraw(canvas);
-        boolean z2 = false;
-        try {
-            layout = getLayout();
-            float height = ((getGravity() & 16) == 0 || layout == null) ? 0.0f : ((((getHeight() - getPaddingTop()) - getPaddingBottom()) - layout.getHeight()) / 2.0f) + getPaddingTop();
-            if (height == 0.0f && getPaddingLeft() == 0) {
-                z = false;
-            } else {
-                canvas.save();
-                try {
-                    canvas.translate(getPaddingLeft(), height);
-                    z = true;
-                } catch (Exception e) {
-                    e = e;
-                    canvas2 = canvas;
-                    z2 = true;
-                    if (!this.F) {
-                        ve4.g(e, true);
-                    }
-                    this.F = true;
-                    z = z2;
-                    if (z) {
-                    }
-                }
-            }
-            try {
-                this.d = pm.update(a(), this, this.d, getLayout());
-                if (this.G && (this.H == null || this.I != getPaint().linkColor)) {
-                    int i = getPaint().linkColor;
-                    this.I = i;
-                    this.H = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
-                }
-                canvas2 = canvas;
-            } catch (Exception e2) {
-                e = e2;
-                canvas2 = canvas;
-            }
-        } catch (Exception e3) {
-            e = e3;
-            canvas2 = canvas;
+            f(f, f2, f3, f4, direction);
+            return;
         }
         try {
-            pm.drawAnimatedEmojis(canvas2, layout, this.d, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, this.H);
-        } catch (Exception e4) {
-            e = e4;
-            z2 = z;
-            if (!this.F) {
+            float f5 = this.l;
+            float f6 = f2 + f5;
+            float f7 = f4 + f5;
+            float f8 = this.j;
+            if (f8 == -1.0f) {
+                this.j = f6;
+            } else if (f8 != f6) {
+                this.j = f6;
+                this.i++;
             }
-            this.F = true;
-            z = z2;
-            if (z) {
-            }
-        }
-        if (z) {
-            canvas2.restore();
-        }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public void onMeasure(int i, int i2) {
-        int i3 = this.x;
-        if (i3 > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(Math.min(i3, View.MeasureSpec.getSize(i)), View.MeasureSpec.getMode(i));
-        }
-        super.onMeasure(i, i2);
-        this.d = pm.update(a(), this, this.d, getLayout());
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        CharacterStyle characterStyle;
-        la6 la6Var = this.b;
-        if (la6Var != null) {
-            Layout layout = getLayout();
-            ClickableSpan b = b((int) motionEvent.getX(), (int) motionEvent.getY());
-            if (b != null && motionEvent.getAction() == 0) {
-                pa6 pa6Var = new pa6(b, this.c, motionEvent.getX(), motionEvent.getY(), 0);
-                pa6Var.d(c());
-                this.e = pa6Var;
-                la6Var.a(pa6Var, null);
-                SpannableString spannableString = new SpannableString(layout.getText());
-                int spanStart = spannableString.getSpanStart(this.e.i);
-                int spanEnd = spannableString.getSpanEnd(this.e.i);
-                ea6 b2 = this.e.b();
-                b2.d(layout, spanStart, getPaddingTop());
-                layout.getSelectionPath(spanStart, spanEnd, b2);
-                pl.f3(new qw5(this, pa6Var, b, (byte) 13), ViewConfiguration.getLongPressTimeout());
-                return true;
-            }
-            if (motionEvent.getAction() == 1) {
-                la6Var.e(true);
-                pa6 pa6Var2 = this.e;
-                if (pa6Var2 != null && (characterStyle = pa6Var2.i) == b) {
-                    na6 na6Var = this.f;
-                    if (na6Var != null) {
-                        na6Var.a((ClickableSpan) characterStyle);
-                    } else if (characterStyle != null) {
-                        ((ClickableSpan) characterStyle).onClick(this);
+            float lineRight = layout.getLineRight(this.i);
+            float lineLeft = this.h.getLineLeft(this.i);
+            if (f < lineRight) {
+                if (f > lineLeft || f3 > lineLeft) {
+                    if (f3 > lineRight) {
+                        f3 = lineRight;
                     }
-                    this.e = null;
-                    return true;
+                    if (f < lineLeft) {
+                        f = lineLeft;
+                    }
+                    float f9 = this.k;
+                    float f10 = f + f9;
+                    float f11 = f3 + f9;
+                    if (Build.VERSION.SDK_INT < 28) {
+                        f7 -= f7 != ((float) this.h.getHeight()) ? this.h.getSpacingAdd() : 0.0f;
+                    } else if (f7 - f6 > this.p) {
+                        f7 = this.l + (f7 != ((float) this.h.getHeight()) ? this.h.getLineBottom(this.i) - this.h.getSpacingAdd() : 0.0f);
+                    }
+                    int i = this.o;
+                    if (i < 0) {
+                        f7 += i;
+                    } else if (i > 0) {
+                        f6 += i;
+                    }
+                    if (this.m) {
+                        f(f10 - (pl.M(5.0f) / 2.0f), f6, f11 + (pl.M(5.0f) / 2.0f), f7, direction);
+                    } else {
+                        f(f10, f6, f11, f7, direction);
+                    }
                 }
-                this.e = null;
             }
-            if (motionEvent.getAction() == 3) {
-                la6Var.e(true);
-                this.e = null;
-            }
-        }
-        return this.e != null || super.onTouchEvent(motionEvent);
-    }
-
-    public void setDisablePaddingsOffset(boolean z) {
-        this.n = z;
-    }
-
-    public void setDisablePaddingsOffsetX(boolean z) {
-        this.r = z;
-    }
-
-    public void setDisablePaddingsOffsetY(boolean z) {
-        this.s = z;
-    }
-
-    public void setEmojiColor(int i) {
-        this.G = false;
-        this.H = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
-        invalidate();
-    }
-
-    public void setLoading(CharacterStyle characterStyle) {
-        if (this.w != characterStyle) {
-            la6 la6Var = this.b;
-            la6Var.f();
-            this.w = characterStyle;
-            we6 j = la6.j(getLayout(), characterStyle, getPaddingTop());
-            if (j != null) {
-                int d = d(wtb.v0(wtb.Ce, this.c));
-                j.g(wtb.p1(0.8f, d), wtb.p1(1.3f, d), wtb.p1(1.0f, d), wtb.p1(4.0f, d));
-                j.x.setStrokeWidth(pl.O(1.25f));
-                la6Var.b(j, null);
-            }
+        } catch (Exception unused) {
         }
     }
 
-    @Override // android.widget.TextView
-    public void setMaxWidth(int i) {
-        this.x = i;
+    public final void d(Layout layout, int i, float f) {
+        e(layout, i, 0.0f, f);
     }
 
-    public void setOnLinkLongPressListener(na6 na6Var) {
-        this.h = na6Var;
+    public final void e(Layout layout, int i, float f, float f2) {
+        int lineCount;
+        if (layout == null) {
+            this.h = null;
+            this.i = 0;
+            this.j = -1.0f;
+            this.k = f;
+            this.l = f2;
+            return;
+        }
+        this.h = layout;
+        this.i = layout.getLineForOffset(i);
+        this.j = -1.0f;
+        this.k = f;
+        this.l = f2;
+        if (Build.VERSION.SDK_INT < 28 || (lineCount = layout.getLineCount()) <= 0) {
+            return;
+        }
+        int i2 = lineCount - 1;
+        this.p = layout.getLineBottom(i2) - layout.getLineTop(i2);
     }
 
-    public void setOnLinkPressListener(na6 na6Var) {
-        this.f = na6Var;
+    public final void f(float f, float f2, float f3, float f4, Path.Direction direction) {
+        float f5 = this.r;
+        float f6 = f - f5;
+        float f7 = this.q;
+        float f8 = f2 - f7;
+        float f9 = f3 + f5;
+        float f10 = f4 + f7;
+        this.s = Math.min(this.s, Math.min(f6, f9));
+        this.u = Math.min(this.u, Math.min(f8, f10));
+        this.t = Math.max(this.t, Math.max(f6, f9));
+        this.v = Math.max(this.v, Math.max(f8, f10));
+        super.addRect(f6, f8, f9, f10, direction);
     }
 
-    @Override // android.widget.TextView
-    public void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(charSequence, bufferType);
-        this.d = pm.update(a(), this, this.d, getLayout());
+    @Override // gz2, android.graphics.Path
+    public final void reset() {
+        if (this.n) {
+            super.reset();
+        }
     }
 
-    public oa6(Context context) {
-        this(context, null);
-    }
-
-    public oa6(Context context, la6 la6Var, stb stbVar) {
-        super(context);
-        this.F = false;
-        this.G = true;
-        this.a = true;
-        this.b = la6Var;
-        this.c = stbVar;
-    }
-
-    public int d(int i) {
-        return i;
+    public oa6() {
+        this.c = false;
     }
 }

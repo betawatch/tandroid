@@ -1,47 +1,26 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class bc3 implements kc6 {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ ync b;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bc3 implements ac6, cc9, xb9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ bc3(ck ckVar, int i, il8 il8Var, il8 il8Var2) {
-        this.b = ckVar;
-        this.a = i;
-    }
-
-    @Override // cc9
-    public final boolean c(int i, View view) {
-        r99 r99Var;
-        s99 s99Var = (s99) this.b;
-        if (this.a == 5 || (r99Var = s99Var.h0) == null || !(view instanceof q99)) {
-            return false;
-        }
-        r99Var.k(s99Var, ((q99) view).e, true, false);
-        return true;
-    }
-
-    @Override // ac6
+    @Override // kc6
     public final void invoke(Object obj) {
-        ck ckVar = (ck) this.b;
-        dk dkVar = (dk) obj;
-        dkVar.getClass();
-        dkVar.y(ckVar, this.a);
+        switch (this.a) {
+            case 0:
+                ync yncVar = this.b;
+                ((dk) obj).s(yncVar);
+                int i = yncVar.a;
+                break;
+            default:
+                ((om8) obj).b(this.b);
+                break;
+        }
     }
 
-    @Override // xb9
-    public final int run() {
-        oua ouaVar = (oua) this.b;
-        return ouaVar.a.H1(this.a);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ bc3(Object obj, int i) {
-        this.b = obj;
-        this.a = i;
+    public /* synthetic */ bc3(ync yncVar) {
+        this.b = yncVar;
     }
 }

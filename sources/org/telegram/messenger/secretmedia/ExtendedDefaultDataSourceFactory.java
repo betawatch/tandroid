@@ -4,22 +4,22 @@ import android.content.Context;
 import android.net.Uri;
 import android.util.LongSparseArray;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ExtendedDefaultDataSourceFactory implements f93 {
-    private final f93 baseDataSourceFactory;
+public final class ExtendedDefaultDataSourceFactory implements e93 {
+    private final e93 baseDataSourceFactory;
     private final Context context;
-    private final t8c listener;
+    private final hac listener;
     private final LongSparseArray<Uri> mtprotoUris;
 
-    public ExtendedDefaultDataSourceFactory(Context context, t8c t8cVar, f93 f93Var) {
+    public ExtendedDefaultDataSourceFactory(Context context, hac hacVar, e93 e93Var) {
         this.mtprotoUris = new LongSparseArray<>();
         this.context = context.getApplicationContext();
-        this.listener = t8cVar;
-        this.baseDataSourceFactory = f93Var;
+        this.listener = hacVar;
+        this.baseDataSourceFactory = e93Var;
     }
 
-    @Override // f93
+    @Override // e93
     public ExtendedDefaultDataSource createDataSource() {
         return new ExtendedDefaultDataSource(this.context, this.listener, this.baseDataSourceFactory.createDataSource(), this.mtprotoUris);
     }
@@ -32,15 +32,15 @@ public final class ExtendedDefaultDataSourceFactory implements f93 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public ExtendedDefaultDataSourceFactory(Context context, String str, t8c t8cVar) {
-        this(context, t8cVar, r0);
-        qk4 qk4Var = new qk4((byte) 5);
-        qk4Var.d = str;
-        qk4Var.c = t8cVar;
-        qk4Var.a = true;
+    public ExtendedDefaultDataSourceFactory(Context context, String str, hac hacVar) {
+        this(context, hacVar, r0);
+        bl4 bl4Var = new bl4((byte) 5);
+        bl4Var.d = str;
+        bl4Var.c = hacVar;
+        bl4Var.a = true;
     }
 
     public ExtendedDefaultDataSourceFactory(Context context, String str) {
-        this(context, str, (t8c) null);
+        this(context, str, (hac) null);
     }
 }

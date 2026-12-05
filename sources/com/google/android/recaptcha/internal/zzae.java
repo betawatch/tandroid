@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-final class zzae extends ulb implements bv4 {
+final class zzae extends hnb implements jv4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzhk zzc;
@@ -13,8 +13,8 @@ final class zzae extends ulb implements bv4 {
     final /* synthetic */ List zzf;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzae(zzhk zzhkVar, zzar zzarVar, String str, List list, xy2 xy2Var) {
-        super(2, xy2Var);
+    public zzae(zzhk zzhkVar, zzar zzarVar, String str, List list, wy2 wy2Var) {
+        super(2, wy2Var);
         this.zzc = zzhkVar;
         this.zzd = zzarVar;
         this.zze = str;
@@ -22,13 +22,13 @@ final class zzae extends ulb implements bv4 {
     }
 
     @Override // og0
-    public final xy2 create(Object obj, xy2 xy2Var) {
-        return new zzae(this.zzc, this.zzd, this.zze, this.zzf, xy2Var);
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        return new zzae(this.zzc, this.zzd, this.zze, this.zzf, wy2Var);
     }
 
-    @Override // bv4
+    @Override // jv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzae) create((sz2) obj, (xy2) obj2)).invokeSuspend(gfc.a);
+        return ((zzae) create((rz2) obj, (wy2) obj2)).invokeSuspend(vgc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:10:0x0034, code lost:
@@ -50,9 +50,9 @@ final class zzae extends ulb implements bv4 {
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
         int i = this.zzb;
-        tz2 tz2Var = tz2.a;
+        sz2 sz2Var = sz2.a;
         if (i == 0) {
-            j4f.b(obj);
+            e6f.b(obj);
             zzhkVar = this.zzc;
             zzar zzarVar = this.zzd;
             String str = this.zze;
@@ -61,12 +61,12 @@ final class zzae extends ulb implements bv4 {
             obj = zzarVar.zzc(str, this);
         } else {
             if (i != 1) {
-                j4f.b(obj);
+                e6f.b(obj);
                 this.zzf.add((zzat) obj);
-                return gfc.a;
+                return vgc.a;
             }
             zzhkVar = (zzhk) this.zza;
-            j4f.b(obj);
+            e6f.b(obj);
         }
         this.zza = null;
         this.zzb = 2;

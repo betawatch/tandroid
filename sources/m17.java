@@ -1,47 +1,73 @@
 // default package
 
+import android.content.Context;
 import android.media.session.MediaSession;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.Handler;
+import android.os.RemoteCallbackList;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.MediaSessionCompat$Token;
+import android.support.v4.media.session.PlaybackStateCompat;
+import android.support.v4.media.session.d;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class m17 implements Parcelable {
-    public static final Parcelable.Creator<m17> CREATOR = new k17((byte) 0);
-    public final lw6 a;
-    public final long b;
-    public MediaSession.QueueItem c;
+public class m17 {
+    public final MediaSession a;
+    public final d b;
+    public final MediaSessionCompat$Token c;
+    public final Object d = new Object();
+    public final RemoteCallbackList e = new RemoteCallbackList();
+    public PlaybackStateCompat f;
+    public ArrayList g;
+    public MediaMetadataCompat h;
+    public byte i;
+    public int j;
+    public l17 k;
+    public a37 l;
 
-    public m17(lw6 lw6Var, long j) {
-        if (j == -1) {
-            pf6.i("Id cannot be QueueItem.UNKNOWN_ID");
-            throw null;
+    public m17(Context context, String str) {
+        MediaSession a = a(context, str);
+        this.a = a;
+        d dVar = new d(this);
+        this.b = dVar;
+        this.c = new MediaSessionCompat$Token(a.getSessionToken(), dVar);
+        a.setFlags(3);
+    }
+
+    public MediaSession a(Context context, String str) {
+        return new MediaSession(context, str);
+    }
+
+    public final l17 b() {
+        l17 l17Var;
+        synchronized (this.d) {
+            l17Var = this.k;
         }
-        this.a = lw6Var;
-        this.b = j;
-        this.c = null;
+        return l17Var;
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
+    public a37 c() {
+        a37 a37Var;
+        synchronized (this.d) {
+            a37Var = this.l;
+        }
+        return a37Var;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("MediaSession.QueueItem { Description=");
-        sb.append(this.a);
-        sb.append(", Id=");
-        return x07.p(sb, this.b, " }");
+    public final void d(l17 l17Var, Handler handler) {
+        synchronized (this.d) {
+            this.k = l17Var;
+            this.a.setCallback(l17Var == null ? null : (k17) l17Var.e, handler);
+            if (l17Var != null) {
+                l17Var.c0(this, handler);
+            }
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        this.a.writeToParcel(parcel, i);
-        parcel.writeLong(this.b);
-    }
-
-    public m17(Parcel parcel) {
-        this.a = lw6.CREATOR.createFromParcel(parcel);
-        this.b = parcel.readLong();
+    public void e(a37 a37Var) {
+        synchronized (this.d) {
+            this.l = a37Var;
+        }
     }
 }

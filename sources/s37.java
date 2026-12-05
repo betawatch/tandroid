@@ -1,13 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public interface s37 {
-    s37 a();
+public final /* synthetic */ class s37 implements x37, kv2 {
+    public final /* synthetic */ so2 a;
 
-    s37 b();
+    public /* synthetic */ s37(so2 so2Var) {
+        this.a = so2Var;
+    }
 
-    s37 c(lpf lpfVar);
+    @Override // kv2
+    public final void accept(Object obj) {
+        this.a.e((bn8) obj);
+    }
 
-    qh0 d(dx6 dx6Var);
+    @Override // x37
+    public final Object l(g27 g27Var, f17 f17Var, int i) {
+        Object obj = this.a.g;
+        obj.getClass();
+        yrf yrfVar = g27Var.e;
+        g27Var.q(f17Var);
+        yrfVar.getClass();
+        return tve.c(new aha(-6));
+    }
 }

@@ -1,37 +1,25 @@
 // default package
 
-import android.view.KeyEvent;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class sx5 extends qz5 {
+    public static final /* synthetic */ long f = rx.a.objectFieldOffset(sx5.class.getDeclaredField("_invoked$volatile"));
+    private volatile /* synthetic */ int _invoked$volatile = 0;
+    public final vu4 e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sx5 implements k8 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dy5 b;
-
-    public /* synthetic */ sx5(dy5 dy5Var, byte b) {
-        this.a = b;
-        this.b = dy5Var;
+    public sx5(vu4 vu4Var) {
+        this.e = vu4Var;
     }
 
-    @Override // k8
-    public final void j(KeyEvent keyEvent) {
-        xx5 xx5Var;
-        xx5 xx5Var2;
-        byte b = this.a;
-        dy5 dy5Var = this.b;
-        switch (b) {
-            case 0:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (xx5Var = dy5Var.m) != null && xx5Var.isShowing()) {
-                    dy5Var.v();
-                    break;
-                }
-                break;
-            default:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (xx5Var2 = dy5Var.m) != null && xx5Var2.isShowing()) {
-                    dy5Var.v();
-                    break;
-                }
-                break;
+    @Override // qz5
+    public final boolean k() {
+        return true;
+    }
+
+    @Override // qz5
+    public final void l(Throwable th) {
+        if (rx.a.compareAndSwapInt(this, f, 0, 1)) {
+            this.e.invoke(th);
         }
     }
 }

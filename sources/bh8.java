@@ -1,88 +1,53 @@
 // default package
 
+import android.animation.AnimatorSet;
 import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import org.telegram.messenger.video.VideoFramesRewinder;
-import org.telegram.messenger.video.VideoPlayerRewinder;
+import android.view.View;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class bh8 extends VideoPlayerRewinder {
+public final /* synthetic */ class bh8 implements Runnable {
     public final /* synthetic */ PhotoViewer a;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ ei8 c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ AnimatorSet f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bh8(PhotoViewer photoViewer, VideoFramesRewinder videoFramesRewinder) {
-        super(videoFramesRewinder);
+    public /* synthetic */ bh8(PhotoViewer photoViewer, View view, ei8 ei8Var, float f, float f2, AnimatorSet animatorSet) {
         this.a = photoViewer;
+        this.b = view;
+        this.c = ei8Var;
+        this.d = f;
+        this.e = f2;
+        this.f = animatorSet;
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerRewinder
-    public final void onRewindCanceled() {
-        ro4 ro4Var;
-        MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+    @Override // java.lang.Runnable
+    public final void run() {
         Drawable[] drawableArr = PhotoViewer.e9;
+        View view = this.b;
+        ei8 ei8Var = this.c;
+        view.setOutlineProvider(ei8Var);
+        view.setClipToOutline(true);
         PhotoViewer photoViewer = this.a;
-        photoViewer.h1(obtain);
-        photoViewer.A1.d(false);
-        sj8 sj8Var = photoViewer.V8;
-        if (sj8Var == null || (ro4Var = sj8Var.e) == null) {
-            return;
+        photoViewer.x3.setOutlineProvider(ei8Var);
+        photoViewer.x3.setClipToOutline(true);
+        jj8 jj8Var = photoViewer.F2;
+        if (jj8Var != null) {
+            jj8Var.setOutlineProvider(ei8Var);
+            photoViewer.F2.setClipToOutline(true);
         }
-        ro4Var.I.d(false);
-    }
-
-    @Override // org.telegram.messenger.video.VideoPlayerRewinder
-    public final void onRewindStart(boolean z) {
-        ro4 ro4Var;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.A1.c(false);
-        boolean z2 = !z;
-        photoViewer.A1.b(z2);
-        photoViewer.A1.d(true);
+        photoViewer.x3.setTranslationY(this.d);
+        float f = this.e;
+        view.setTranslationY(f);
+        jj8 jj8Var2 = photoViewer.F2;
+        if (jj8Var2 != null) {
+            jj8Var2.setTranslationY(f);
+        }
+        photoViewer.X5 = 0.0f;
         photoViewer.f0.invalidate();
-        sj8 sj8Var = photoViewer.V8;
-        if (sj8Var == null || (ro4Var = sj8Var.e) == null) {
-            return;
-        }
-        tkc tkcVar = ro4Var.I;
-        tkcVar.c(false);
-        tkcVar.b(z2);
-        tkcVar.d(true);
-        po4 po4Var = ro4Var.q;
-        if (po4Var != null) {
-            po4Var.invalidate();
-        }
-        jo4 jo4Var = ro4Var.o;
-        if (jo4Var != null) {
-            jo4Var.invalidate();
-        }
-    }
-
-    @Override // org.telegram.messenger.video.VideoPlayerRewinder
-    public final void updateRewindProgressUi(long j, float f, boolean z) {
-        ro4 ro4Var;
-        PhotoViewer photoViewer = this.a;
-        photoViewer.A1.e(Math.abs(j));
-        if (z) {
-            photoViewer.q3.h(false, f);
-            photoViewer.r3.invalidate();
-        }
-        sj8 sj8Var = photoViewer.V8;
-        if (sj8Var == null || (ro4Var = sj8Var.e) == null) {
-            return;
-        }
-        ro4Var.I.e(0L);
-        if (z) {
-            ro4Var.L = f;
-            po4 po4Var = ro4Var.q;
-            if (po4Var != null) {
-                po4Var.invalidate();
-            }
-            jo4 jo4Var = ro4Var.o;
-            if (jo4Var != null) {
-                jo4Var.invalidate();
-            }
-        }
+        this.f.start();
     }
 }

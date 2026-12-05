@@ -1,36 +1,43 @@
 // default package
 
-import android.view.ViewTreeObserver;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class cc5 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fd5 b;
+public final class cc5 extends qk8 {
+    public final /* synthetic */ nd5 T;
 
-    public /* synthetic */ cc5(fd5 fd5Var, byte b) {
-        this.a = b;
-        this.b = fd5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cc5(nd5 nd5Var, ViewGroup viewGroup, ViewGroup viewGroup2) {
+        super(viewGroup, viewGroup2);
+        this.T = nd5Var;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        fd5 fd5Var = this.b;
-        switch (b) {
-            case 0:
-                fd5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
-                fd5Var.P3.h(null);
-                pl.X3(fd5Var.a4);
-                fd5Var.b.requestLayout();
-                break;
-            default:
-                fd5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
-                fd5Var.P3.h(null);
-                pl.X3(fd5Var.a4);
-                fd5Var.b.requestLayout();
-                break;
+    @Override // qk8
+    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+        nd5 nd5Var = this.T;
+        kb5 kb5Var = nd5Var.h1;
+        mb5 mb5Var = nd5Var.o4;
+        if (f > 0.0f) {
+            float x = nd5Var.b.getX() + mb5Var.getX();
+            float y = nd5Var.b.getY() + mb5Var.getY();
+            RectF rectF = pl.P;
+            rectF.set(x, y, kb5Var.getMeasuredWidth() + x, kb5Var.getMeasuredHeight() + y);
+            canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
+            canvas.translate(x, y);
+            mb5Var.draw(canvas);
+            canvas.restore();
         }
-        return false;
+    }
+
+    @Override // qk8
+    public final void f() {
+        kb5 kb5Var = this.T.h1;
+        super.f();
+        for (int i = 0; i < kb5Var.getChildCount(); i++) {
+            kb5Var.getChildAt(i).invalidate();
+        }
     }
 }

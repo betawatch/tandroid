@@ -1,155 +1,87 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.graphics.Paint;
-import android.util.Property;
+import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
 import android.view.View;
 import android.widget.FrameLayout;
 import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class zoa extends FrameLayout implements ptb {
-    public voa[] a;
-    public u87[] b;
-    public int[] c;
-    public woa d;
-    public int e;
-    public boolean f;
-    public boolean h;
-    public Paint n;
-    public boolean r;
-    public int s;
+public final class zoa extends FrameLayout implements evb {
+    public final hvb a;
+    public final t19 b;
+    public final View c;
 
-    public static int a(int i) {
-        if (pl.Q1()) {
-            return (pl.M(490.0f) - (pl.M(2.0f) * (i - 1))) / i;
-        }
-        return (pl.q.x - (pl.M(2.0f) * (i - 1))) / i;
+    public zoa(int i, Context context, boolean z, hvb hvbVar, yma ymaVar) {
+        super(context);
+        this.a = hvbVar;
+        t19 t19Var = new t19(context, hvbVar);
+        this.b = t19Var;
+        int i2 = lvb.i6;
+        fg0 f0 = lvb.f0(lvb.v0(i2, hvbVar), 2, -1);
+        fwb M = jwb.M(i2);
+        t19Var.setBackground(f0);
+        jwb.j(t19Var, f0, null, M, hvbVar);
+        addView(t19Var, j0f.c(-2.0f, -1));
+        View view = new View(context);
+        this.c = view;
+        GradientDrawable.Orientation orientation = GradientDrawable.Orientation.TOP_BOTTOM;
+        int i3 = lvb.d6;
+        view.setBackground(new GradientDrawable(orientation, new int[]{lvb.p1(0.4f, lvb.v0(i3, hvbVar)), lvb.v0(i3, hvbVar)}));
+        addView(view, j0f.c(60.0f, -1));
+        b61 b61Var = new b61(hvbVar, context, true);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) ag6.M0(z ? 2131748072 : 2131748070, null));
+        spannableStringBuilder.append((CharSequence) " ");
+        SpannableString spannableString = new SpannableString("l");
+        spannableString.setSpan(new no2(R.drawable.msg_mini_lock2, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) spannableString);
+        b61Var.i(spannableStringBuilder, false, true);
+        addView(b61Var, j0f.d(-1, 48.0f, 48, 14.0f, 38.0f, 14.0f, 0.0f));
+        b61Var.setOnClickListener(new au8(ymaVar, (byte) 27));
+        ya6 ya6Var = new ya6(context, hvbVar);
+        ya6Var.setTextSize(1, 13.0f);
+        ya6Var.setTextAlignment(4);
+        ya6Var.setGravity(17);
+        jwb.X(ya6Var, lvb.G6, hvbVar);
+        jwb.G(ya6Var, lvb.n6, hvbVar);
+        ya6Var.setLineSpacing(pl.M(3.0f), 1.0f);
+        SpannableStringBuilder P2 = pl.P2(ag6.M0(z ? 2131748071 : 2131748069, null), -1, 2, new yma(ymaVar, (byte) 3), null);
+        SpannableString spannableString2 = new SpannableString(String.valueOf(kh7.s1(i).n4.c2.f()));
+        spannableString2.setSpan(new ofc(pl.o()), 0, spannableString2.length(), 33);
+        ya6Var.setText(pl.I2(P2, spannableString2, "%s"));
+        addView(ya6Var, j0f.d(-1, -2.0f, 49, 24.0f, 96.0f, 24.0f, 12.0f));
     }
 
-    public final void b(int i, boolean z, boolean z2) {
-        voa voaVar = this.a[i];
-        FrameLayout frameLayout = voaVar.f;
-        ei2 ei2Var = voaVar.e;
-        if (ei2Var.getVisibility() != 0) {
-            ei2Var.setVisibility(0);
-        }
-        ei2Var.a(z, true);
-        AnimatorSet animatorSet = voaVar.h;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            voaVar.h = null;
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        voaVar.h = animatorSet2;
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(frameLayout, (Property<FrameLayout, Float>) View.SCALE_X, z ? 0.81f : 1.0f), ObjectAnimator.ofFloat(frameLayout, (Property<FrameLayout, Float>) View.SCALE_Y, z ? 0.81f : 1.0f));
-        voaVar.h.setDuration(200L);
-        voaVar.h.addListener(new rb9(voaVar, (byte) 16));
-        voaVar.h.start();
-    }
-
-    public final void c(int i, int i2, u87 u87Var) {
-        u87[] u87VarArr = this.b;
-        u87VarArr[i] = u87Var;
-        this.c[i] = i2;
-        voa[] voaVarArr = this.a;
-        if (u87Var != null) {
-            voaVarArr[i].setVisibility(0);
-            voaVarArr[i].setMessageObject(u87Var);
-        } else {
-            voaVarArr[i].clearAnimation();
-            voaVarArr[i].setVisibility(4);
-            u87VarArr[i] = null;
-        }
-    }
-
-    public woa getDelegate() {
-        return this.d;
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        for (int i = 0; i < 6; i++) {
-            this.a[i].invalidate();
-        }
-        super.invalidate();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
+    @Override // evb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(lvb.d6));
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        View[] viewArr = this.a;
-        int size = this.r ? (View.MeasureSpec.getSize(i) - (pl.M(2.0f) * (this.e - 1))) / this.e : a(this.e);
-        this.h = true;
-        for (int i3 = 0; i3 < this.e; i3++) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) viewArr[i3].getLayoutParams();
-            layoutParams.topMargin = this.f ? 0 : pl.M(2.0f);
-            layoutParams.leftMargin = (pl.M(2.0f) + size) * i3;
-            if (i3 != this.e - 1) {
-                layoutParams.width = size;
-            } else if (pl.Q1()) {
-                layoutParams.width = pl.M(490.0f) - ((pl.M(2.0f) + size) * (this.e - 1));
-            } else {
-                layoutParams.width = pl.q.x - ((pl.M(2.0f) + size) * (this.e - 1));
-            }
-            layoutParams.height = size;
-            layoutParams.gravity = 51;
-            viewArr[i3].setLayoutParams(layoutParams);
-        }
-        this.h = false;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((this.f ? 0 : pl.M(2.0f)) + size, TLObject.FLAG_30));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(145.0f), TLObject.FLAG_30));
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.h) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setDelegate(woa woaVar) {
-        this.d = woaVar;
-    }
-
-    public void setIsFirst(boolean z) {
-        this.f = z;
-    }
-
-    public void setItemsCount(int i) {
-        voa[] voaVarArr = this.a;
-        int i2 = 0;
-        while (i2 < voaVarArr.length) {
-            voaVarArr[i2].clearAnimation();
-            voaVarArr[i2].setVisibility(i2 < i ? 0 : 4);
-            i2++;
-        }
-        this.e = i;
-    }
-
-    @Override // ptb
+    @Override // evb
     public final void updateColors() {
-        try {
-            this.n.setColor(wtb.w0(null, wtb.Ci, false));
-            invalidate();
-        } catch (Exception e) {
-            ve4.g(e, true);
+        hvb hvbVar = this.a;
+        View view = this.c;
+        if (view != null) {
+            try {
+                if (view.getBackground() instanceof GradientDrawable) {
+                    GradientDrawable gradientDrawable = (GradientDrawable) view.getBackground();
+                    int i = lvb.d6;
+                    gradientDrawable.setColors(new int[]{lvb.p1(0.4f, lvb.v0(i, hvbVar)), lvb.v0(i, hvbVar)});
+                }
+            } catch (Exception e) {
+                ef4.g(e, true);
+            }
         }
-    }
-
-    @Override // ptb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

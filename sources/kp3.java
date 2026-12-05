@@ -10,7 +10,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kp3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -29,7 +29,7 @@ public final /* synthetic */ class kp3 implements Runnable {
         switch (b) {
             case 0:
                 ExecutorService executorService = DictationLid.a;
-                SharedPreferences e1 = ah7.e1();
+                SharedPreferences e1 = kh7.e1();
                 boolean z = true;
                 long[] jArr = {0};
                 try {
@@ -42,12 +42,12 @@ public final /* synthetic */ class kp3 implements Runnable {
                     }
                     TLRPC.TL_transcriptionModel f = rp3.f(rp3.a(), "tinylid");
                     if (f == null && !file.exists()) {
-                        ve4.b("Dictation: tinylid: not on the server");
+                        ef4.b("Dictation: tinylid: not on the server");
                     }
                     if (rp3.i(f, file)) {
-                        ve4.b("Dictation: tinylid: a newer model on the server, updating");
+                        ef4.b("Dictation: tinylid: a newer model on the server, updating");
                     }
-                    c = rp3.c(f, file, true, new ev2(jArr, (byte) 27));
+                    c = rp3.c(f, file, true, new dv2(jArr, (byte) 27));
                     if (c >= 0) {
                         e1.edit().putLong("tinylid_checked", System.currentTimeMillis()).apply();
                     }
@@ -63,7 +63,7 @@ public final /* synthetic */ class kp3 implements Runnable {
                     } catch (Throwable th2) {
                         th = th2;
                         try {
-                            ve4.e("Dictation: tinylid: download failed", th);
+                            ef4.e("Dictation: tinylid: download failed", th);
                             break;
                         } finally {
                             if (!z) {
@@ -71,7 +71,7 @@ public final /* synthetic */ class kp3 implements Runnable {
                             }
                             DictationLid.f = false;
                             DictationLid.g();
-                            DictationAsr.P("tinylid.bin");
+                            DictationAsr.S("tinylid.bin");
                         }
                     }
                     return;

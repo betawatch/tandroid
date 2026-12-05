@@ -1,30 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class fn0 implements e16 {
+public final class fn0 implements n16 {
     public static final fn0 a = new fn0();
-    public static final vr8 b = new vr8("kotlin.Boolean", ur8.b);
+    public static final ft8 b = new ft8("kotlin.Boolean", et8.b);
 
-    @Override // e16
+    @Override // n16
     public final void b(a40 a40Var, Object obj) {
         boolean booleanValue = ((Boolean) obj).booleanValue();
         if (a40Var.a) {
             a40Var.k(String.valueOf(booleanValue));
         } else {
-            ((yk1) ((m41) a40Var.b).c).c(String.valueOf(booleanValue));
+            ((xk1) ((m41) a40Var.b).c).c(String.valueOf(booleanValue));
         }
     }
 
-    @Override // e16
-    public final Object c(prf prfVar) {
+    @Override // n16
+    public final Object c(etf etfVar) {
         boolean z;
         boolean z2;
-        b8c b8cVar = (b8c) prfVar.d;
-        int t = b8cVar.t();
-        String str = (String) b8cVar.f;
+        p9c p9cVar = (p9c) etfVar.d;
+        int t = p9cVar.t();
+        String str = (String) p9cVar.f;
         if (t == str.length()) {
-            b8c.m(b8cVar, "EOF", 0, 6);
+            p9c.m(p9cVar, "EOF", 0, 6);
             throw null;
         }
         if (str.charAt(t) == '\"') {
@@ -33,40 +33,40 @@ public final class fn0 implements e16 {
         } else {
             z = false;
         }
-        int r = b8cVar.r(t);
+        int r = p9cVar.r(t);
         if (r >= str.length() || r == -1) {
-            b8c.m(b8cVar, "EOF", 0, 6);
+            p9c.m(p9cVar, "EOF", 0, 6);
             throw null;
         }
         int i = r + 1;
         int charAt = str.charAt(r) | ' ';
         if (charAt == 102) {
-            b8cVar.f(i, "alse");
+            p9cVar.f(i, "alse");
             z2 = false;
         } else {
             if (charAt != 116) {
-                b8c.m(b8cVar, "Expected valid boolean literal prefix, but had '" + b8cVar.k() + '\'', 0, 6);
+                p9c.m(p9cVar, "Expected valid boolean literal prefix, but had '" + p9cVar.k() + '\'', 0, 6);
                 throw null;
             }
-            b8cVar.f(i, "rue");
+            p9cVar.f(i, "rue");
             z2 = true;
         }
         if (z) {
-            if (b8cVar.b == str.length()) {
-                b8c.m(b8cVar, "EOF", 0, 6);
+            if (p9cVar.b == str.length()) {
+                p9c.m(p9cVar, "EOF", 0, 6);
                 throw null;
             }
-            if (str.charAt(b8cVar.b) != '\"') {
-                b8c.m(b8cVar, "Expected closing quotation mark", 0, 6);
+            if (str.charAt(p9cVar.b) != '\"') {
+                p9c.m(p9cVar, "Expected closing quotation mark", 0, 6);
                 throw null;
             }
-            b8cVar.b++;
+            p9cVar.b++;
         }
         return Boolean.valueOf(z2);
     }
 
-    @Override // e16
-    public final bea d() {
+    @Override // n16
+    public final ifa d() {
         return b;
     }
 }

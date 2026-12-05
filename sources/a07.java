@@ -1,66 +1,14 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class a07 {
-    public static final a07 c = new a07(new Bundle(), null);
-    public final Bundle a;
-    public List b;
+    public final Object a;
+    public final byte b;
 
-    public a07(Bundle bundle, ArrayList arrayList) {
-        this.a = bundle;
-        this.b = arrayList;
-    }
-
-    public static a07 b(Bundle bundle) {
-        if (bundle != null) {
-            return new a07(bundle, null);
-        }
-        return null;
-    }
-
-    public final void a() {
-        if (this.b == null) {
-            ArrayList<String> stringArrayList = this.a.getStringArrayList("controlCategories");
-            this.b = stringArrayList;
-            if (stringArrayList == null || stringArrayList.isEmpty()) {
-                this.b = Collections.EMPTY_LIST;
-            }
-        }
-    }
-
-    public final ArrayList c() {
-        a();
-        return new ArrayList(this.b);
-    }
-
-    public final boolean d() {
-        a();
-        return this.b.isEmpty();
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof a07)) {
-            return false;
-        }
-        a07 a07Var = (a07) obj;
-        a();
-        a07Var.a();
-        return this.b.equals(a07Var.b);
-    }
-
-    public final int hashCode() {
-        a();
-        return this.b.hashCode();
-    }
-
-    public final String toString() {
-        return "MediaRouteSelector{ controlCategories=" + Arrays.toString(c().toArray()) + " }";
+    /* JADX WARN: Multi-variable type inference failed */
+    public a07(Object obj, int i) {
+        this.a = obj;
+        this.b = i;
     }
 }

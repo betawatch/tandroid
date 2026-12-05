@@ -1,3199 +1,1730 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Point;
-import android.media.MediaCodecInfo;
+import android.media.MediaCodec;
 import android.media.MediaCrypto;
+import android.media.MediaCryptoException;
 import android.media.MediaFormat;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Handler;
 import android.os.SystemClock;
 import android.os.Trace;
 import android.util.Pair;
-import android.util.SparseArray;
-import android.view.Surface;
+import j$.util.Objects;
 import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.List;
-import java.util.PriorityQueue;
+import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public class br6 extends qq6 {
-    public static final int[] V1 = {1920, 1600, 1440, 1280, 960, 854, 640, 540, 480};
-    public static boolean W1;
-    public static boolean X1;
-    public int A1;
-    public long B1;
-    public int C1;
-    public int D1;
-    public int E1;
-    public p0a F1;
-    public long G1;
-    public boolean H1;
-    public long I1;
-    public int J1;
-    public long K1;
-    public imc L1;
-    public imc M1;
-    public int N1;
-    public boolean O1;
-    public int P1;
-    public ar6 Q1;
-    public ukc R1;
-    public long S1;
-    public boolean T1;
-    public int U1;
-    public final Context a1;
-    public final boolean b1;
-    public final qib c1;
-    public final byte d1;
-    public final boolean e1;
-    public final wkc f1;
-    public final qz0 g1;
-    public final sm4 h1;
-    public final o17 i1;
-    public final long j1;
-    public final xkc k1;
-    public final PriorityQueue l1;
-    public pd0 m1;
-    public boolean n1;
-    public boolean o1;
-    public boolean p1;
-    public boolean q1;
-    public hmc r1;
-    public boolean s1;
-    public int t1;
-    public List u1;
-    public Surface v1;
-    public jk8 w1;
-    public hsa x1;
-    public boolean y1;
-    public int z1;
+public abstract class br6 extends th0 {
+    public static final byte[] Z0 = {0, 0, 1, 103, 66, -64, 11, -38, 37, -112, 0, 0, 1, 104, -50, 15, 19, 32, 0, 0, 1, 101, -120, -124, 13, -50, 113, 24, -96, 0, 47, -65, 28, 49, -61, 39, 93, 120};
+    public boolean A0;
+    public byte B0;
+    public byte C0;
+    public byte D0;
+    public boolean E0;
+    public boolean F0;
+    public boolean G0;
+    public long H0;
+    public long I0;
+    public boolean J0;
+    public final Context K;
+    public boolean K0;
+    public final tq6 L;
+    public boolean L0;
+    public final rb3 M;
+    public boolean M0;
+    public final rb3 N;
+    public f84 N0;
+    public final rb3 O;
+    public ob3 O0;
+    public final yh0 P;
+    public ar6 P0;
+    public final MediaCodec.BufferInfo Q;
+    public long Q0;
+    public final ArrayDeque R;
+    public boolean R0;
+    public final px7 S;
+    public boolean S0;
+    public final AtomicInteger T;
+    public boolean T0;
+    public mr4 U;
+    public long U0;
+    public mr4 V;
+    public long V0;
+    public mt3 W;
+    public gm2 W0;
+    public mt3 X;
+    public gm2 X0;
+    public x84 Y;
+    public dt5 Y0;
+    public MediaCrypto Z;
+    public float a0;
+    public float b0;
+    public uq6 c0;
+    public mr4 d0;
+    public MediaFormat e0;
+    public boolean f0;
+    public float g0;
+    public ArrayDeque h0;
+    public zq6 i0;
+    public yq6 j0;
+    public byte k0;
+    public boolean l0;
+    public boolean m0;
+    public boolean n0;
+    public boolean o0;
+    public boolean p0;
+    public long q0;
+    public boolean r0;
+    public long s0;
+    public int t0;
+    public int u0;
+    public ByteBuffer v0;
+    public boolean w0;
+    public boolean x0;
+    public boolean y0;
+    public boolean z0;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public br6(zq6 zq6Var) {
-        super(r0.getApplicationContext(), 2, zq6Var.c);
-        Context context = zq6Var.a;
-        Context applicationContext = context.getApplicationContext();
-        this.a1 = applicationContext;
-        this.d1 = zq6Var.g;
-        this.r1 = null;
-        this.c1 = new qib(zq6Var.e, zq6Var.f);
-        byte b = 1;
-        this.b1 = this.r1 == null;
-        this.f1 = new wkc(applicationContext, this, zq6Var.d);
-        this.g1 = new qz0();
-        this.h1 = new sm4(new bq6(this, b));
-        HashSet hashSet = ex6.a;
-        this.e1 = "NVIDIA".equals(Build.MANUFACTURER);
-        this.x1 = hsa.c;
-        this.z1 = 1;
-        this.A1 = 0;
-        this.L1 = imc.d;
-        this.P1 = 0;
-        this.M1 = null;
-        this.N1 = -1000;
-        this.S1 = -9223372036854775807L;
-        this.i1 = new o17((byte) 6);
-        this.l1 = new PriorityQueue();
-        this.j1 = -15000L;
-        this.k1 = new xkc();
-        this.F1 = null;
+    public br6(Context context, int i, tq6 tq6Var) {
+        super(i);
+        this.K = context.getApplicationContext();
+        this.L = tq6Var;
+        this.T = new AtomicInteger();
+        this.M = new rb3(0, 0);
+        this.N = new rb3(0, 0);
+        this.O = new rb3(2, 0);
+        yh0 yh0Var = new yh0(2, 0);
+        yh0Var.w = (byte) 32;
+        this.P = yh0Var;
+        this.Q = new MediaCodec.BufferInfo();
+        this.a0 = 1.0f;
+        this.b0 = 1.0f;
+        this.R = new ArrayDeque();
+        this.P0 = ar6.i;
+        yh0Var.b(0);
+        yh0Var.c.order(ByteOrder.nativeOrder());
+        px7 px7Var = new px7();
+        px7Var.a = n30.a;
+        px7Var.c = 0;
+        px7Var.b = 2;
+        this.S = px7Var;
+        this.g0 = -1.0f;
+        this.k0 = (byte) 0;
+        this.B0 = (byte) 0;
+        this.t0 = -1;
+        this.u0 = -1;
+        this.s0 = -9223372036854775807L;
+        this.H0 = -9223372036854775807L;
+        this.I0 = -9223372036854775807L;
+        this.Q0 = -9223372036854775807L;
+        this.q0 = -9223372036854775807L;
+        this.C0 = (byte) 0;
+        this.D0 = (byte) 0;
+        this.O0 = new ob3();
+        this.T0 = false;
+        this.U0 = 0L;
+        this.V0 = -9223372036854775807L;
+        int i2 = dt5.c;
+        this.Y0 = fg9.s;
+        gm2 gm2Var = gm2.b;
+        this.W0 = gm2Var;
+        this.X0 = gm2Var;
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:396:0x064c, code lost:
-    
-        if (r0.equals("ELUGA_Ray_X") == false) goto L503;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:64:0x0796, code lost:
-    
-        if (r13.equals("JSN-L21") != false) goto L508;
-     */
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0798 A[FALL_THROUGH] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static boolean J0(String str) {
-        boolean z;
-        boolean z2;
-        boolean z3 = false;
-        if (str.startsWith("OMX.google")) {
+    public boolean A0(rb3 rb3Var) {
+        return false;
+    }
+
+    @Override // th0
+    public void B(long j, long j2) {
+        boolean z = false;
+        if (this.M0) {
+            this.M0 = false;
+            q0();
+        }
+        f84 f84Var = this.N0;
+        if (f84Var != null) {
+            this.N0 = null;
+            throw f84Var;
+        }
+        try {
+            if (this.K0) {
+                u0();
+                return;
+            }
+            if (this.U != null || s0(2)) {
+                d0();
+                if (this.x0) {
+                    Trace.beginSection("bypassRender");
+                    while (L(j, j2)) {
+                    }
+                    Trace.endSection();
+                } else if (this.c0 != null) {
+                    this.h.getClass();
+                    SystemClock.elapsedRealtime();
+                    Trace.beginSection("drainAndFeed");
+                    while (P(j, j2)) {
+                    }
+                    while (Q()) {
+                    }
+                    Trace.endSection();
+                } else {
+                    this.O0.d += F(j);
+                    s0(1);
+                }
+                synchronized (this.O0) {
+                }
+            }
+        } catch (MediaCodec.CryptoException e) {
+            throw e(e, this.U, false, wjc.A(e.getErrorCode()));
+        } catch (IllegalStateException e2) {
+            boolean z2 = e2 instanceof MediaCodec.CodecException;
+            if (!z2) {
+                StackTraceElement[] stackTrace = e2.getStackTrace();
+                if (stackTrace.length <= 0 || !stackTrace[0].getClassName().equals("android.media.MediaCodec")) {
+                    throw e2;
+                }
+            }
+            g0(e2);
+            if (z2 && ((MediaCodec.CodecException) e2).isRecoverable()) {
+                z = true;
+            }
+            if (z) {
+                t0();
+            }
+            xq6 N = N(e2, this.j0);
+            throw e(N, this.U, z, N.a == 1101 ? 4006 : 4003);
+        }
+    }
+
+    public boolean B0() {
+        return this.E0;
+    }
+
+    public boolean C0(yq6 yq6Var) {
+        return true;
+    }
+
+    public boolean D0() {
+        byte b = this.D0;
+        if (b == 3 || ((this.l0 && !this.G0) || (this.m0 && (this.F0 || this.C0 == 1)))) {
+            return true;
+        }
+        if (b != 2) {
             return false;
         }
-        synchronized (br6.class) {
-            if (!W1) {
-                HashSet hashSet = ex6.a;
-                int i = Build.VERSION.SDK_INT;
-                char c = 28;
-                if (i <= 28) {
-                    String str2 = Build.DEVICE;
-                    str2.getClass();
-                    switch (str2.hashCode()) {
-                        case -1339091551:
-                            if (str2.equals("dangal")) {
-                                z2 = false;
-                                break;
-                            }
-                            z2 = -1;
-                            break;
-                        case -1220081023:
-                            if (str2.equals("dangalFHD")) {
-                                z2 = true;
-                                break;
-                            }
-                            z2 = -1;
-                            break;
-                        case -1220066608:
-                            if (str2.equals("dangalUHD")) {
-                                z2 = 2;
-                                break;
-                            }
-                            z2 = -1;
-                            break;
-                        case -1012436106:
-                            if (str2.equals("oneday")) {
-                                z2 = 3;
-                                break;
-                            }
-                            z2 = -1;
-                            break;
-                        case -760312546:
-                            if (str2.equals("aquaman")) {
-                                z2 = 4;
-                                break;
-                            }
-                            z2 = -1;
-                            break;
-                        case -64886864:
-                            if (str2.equals("magnolia")) {
-                                z2 = 5;
-                                break;
-                            }
-                            z2 = -1;
-                            break;
-                        case 3415681:
-                            if (str2.equals("once")) {
-                                z2 = 6;
-                                break;
-                            }
-                            z2 = -1;
-                            break;
-                        case 825323514:
-                            if (str2.equals("machuca")) {
-                                z2 = 7;
-                                break;
-                            }
-                            z2 = -1;
-                            break;
-                        default:
-                            z2 = -1;
-                            break;
-                    }
-                    switch (z2) {
-                        case false:
-                        case true:
-                        case true:
-                        case true:
-                        case true:
-                        case true:
-                        case true:
-                        case true:
-                            z3 = true;
-                            break;
-                    }
-                    X1 = z3;
-                    W1 = true;
-                }
-                if (i > 27 || !"HWEML".equals(Build.DEVICE)) {
-                    String str3 = Build.MODEL;
-                    str3.getClass();
-                    switch (str3.hashCode()) {
-                        case -349662828:
-                            if (str3.equals("AFTJMST12")) {
-                                z = false;
-                                break;
-                            }
-                            z = -1;
-                            break;
-                        case -321033677:
-                            if (str3.equals("AFTKMST12")) {
-                                z = true;
-                                break;
-                            }
-                            z = -1;
-                            break;
-                        case 2006354:
-                            if (str3.equals("AFTA")) {
-                                z = 2;
-                                break;
-                            }
-                            z = -1;
-                            break;
-                        case 2006367:
-                            if (str3.equals("AFTN")) {
-                                z = 3;
-                                break;
-                            }
-                            z = -1;
-                            break;
-                        case 2006371:
-                            if (str3.equals("AFTR")) {
-                                z = 4;
-                                break;
-                            }
-                            z = -1;
-                            break;
-                        case 1785421873:
-                            if (str3.equals("AFTEU011")) {
-                                z = 5;
-                                break;
-                            }
-                            z = -1;
-                            break;
-                        case 1785421876:
-                            if (str3.equals("AFTEU014")) {
-                                z = 6;
-                                break;
-                            }
-                            z = -1;
-                            break;
-                        case 1798172390:
-                            if (str3.equals("AFTSO001")) {
-                                z = 7;
-                                break;
-                            }
-                            z = -1;
-                            break;
-                        case 2119412532:
-                            if (str3.equals("AFTEUFF014")) {
-                                z = 8;
-                                break;
-                            }
-                            z = -1;
-                            break;
-                        default:
-                            z = -1;
-                            break;
-                    }
-                    switch (z) {
-                        default:
-                            if (i <= 26) {
-                                String str4 = Build.DEVICE;
-                                str4.getClass();
-                                switch (str4.hashCode()) {
-                                    case -2144781245:
-                                        if (str4.equals("GIONEE_SWW1609")) {
-                                            c = 0;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -2144781185:
-                                        if (str4.equals("GIONEE_SWW1627")) {
-                                            c = 1;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -2144781160:
-                                        if (str4.equals("GIONEE_SWW1631")) {
-                                            c = 2;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -2097309513:
-                                        if (str4.equals("K50a40")) {
-                                            c = 3;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -2022874474:
-                                        if (str4.equals("CP8676_I02")) {
-                                            c = 4;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -1978993182:
-                                        if (str4.equals("NX541J")) {
-                                            c = 5;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -1978990237:
-                                        if (str4.equals("NX573J")) {
-                                            c = 6;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -1936688988:
-                                        if (str4.equals("PGN528")) {
-                                            c = 7;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -1936688066:
-                                        if (str4.equals("PGN610")) {
-                                            c = '\b';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -1936688065:
-                                        if (str4.equals("PGN611")) {
-                                            c = '\t';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -1931988508:
-                                        if (str4.equals("AquaPowerM")) {
-                                            c = '\n';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -1885099851:
-                                        if (str4.equals("RAIJIN")) {
-                                            c = 11;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -1696512866:
-                                        if (str4.equals("XT1663")) {
-                                            c = '\f';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -1680025915:
-                                        if (str4.equals("ComioS1")) {
-                                            c = '\r';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -1615810839:
-                                        if (str4.equals("Phantom6")) {
-                                            c = 14;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -1600724499:
-                                        if (str4.equals("pacificrim")) {
-                                            c = 15;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -1554255044:
-                                        if (str4.equals("vernee_M5")) {
-                                            c = 16;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -1481772737:
-                                        if (str4.equals("panell_dl")) {
-                                            c = 17;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -1481772730:
-                                        if (str4.equals("panell_ds")) {
-                                            c = 18;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -1481772729:
-                                        if (str4.equals("panell_dt")) {
-                                            c = 19;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -1320080169:
-                                        if (str4.equals("GiONEE_GBL7319")) {
-                                            c = 20;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -1217592143:
-                                        if (str4.equals("BRAVIA_ATV2")) {
-                                            c = 21;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -1180384755:
-                                        if (str4.equals("iris60")) {
-                                            c = 22;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -1139198265:
-                                        if (str4.equals("Slate_Pro")) {
-                                            c = 23;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -1052835013:
-                                        if (str4.equals("namath")) {
-                                            c = 24;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -993250464:
-                                        if (str4.equals("A10-70F")) {
-                                            c = 25;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -993250458:
-                                        if (str4.equals("A10-70L")) {
-                                            c = 26;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -965403638:
-                                        if (str4.equals("s905x018")) {
-                                            c = 27;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -958336948:
-                                        break;
-                                    case -879245230:
-                                        if (str4.equals("tcl_eu")) {
-                                            c = 29;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -842500323:
-                                        if (str4.equals("nicklaus_f")) {
-                                            c = 30;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -821392978:
-                                        if (str4.equals("A7000-a")) {
-                                            c = 31;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -797483286:
-                                        if (str4.equals("SVP-DTV15")) {
-                                            c = ' ';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -794946968:
-                                        if (str4.equals("watson")) {
-                                            c = '!';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -788334647:
-                                        if (str4.equals("whyred")) {
-                                            c = '\"';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -782144577:
-                                        if (str4.equals("OnePlus5T")) {
-                                            c = '#';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -575125681:
-                                        if (str4.equals("GiONEE_CBL7513")) {
-                                            c = '$';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -521118391:
-                                        if (str4.equals("GIONEE_GBL7360")) {
-                                            c = '%';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -430914369:
-                                        if (str4.equals("Pixi4-7_3G")) {
-                                            c = '&';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -290434366:
-                                        if (str4.equals("taido_row")) {
-                                            c = '\'';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -282781963:
-                                        if (str4.equals("BLACK-1X")) {
-                                            c = '(';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -277133239:
-                                        if (str4.equals("Z12_PRO")) {
-                                            c = ')';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -173639913:
-                                        if (str4.equals("ELUGA_A3_Pro")) {
-                                            c = '*';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case -56598463:
-                                        if (str4.equals("woods_fn")) {
-                                            c = '+';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 2126:
-                                        if (str4.equals("C1")) {
-                                            c = ',';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 2564:
-                                        if (str4.equals("Q5")) {
-                                            c = '-';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 2715:
-                                        if (str4.equals("V1")) {
-                                            c = '.';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 2719:
-                                        if (str4.equals("V5")) {
-                                            c = '/';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 3091:
-                                        if (str4.equals("b5")) {
-                                            c = '0';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 3483:
-                                        if (str4.equals("mh")) {
-                                            c = '1';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 73405:
-                                        if (str4.equals("JGZ")) {
-                                            c = '2';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 75537:
-                                        if (str4.equals("M04")) {
-                                            c = '3';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 75739:
-                                        if (str4.equals("M5c")) {
-                                            c = '4';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 76779:
-                                        if (str4.equals("MX6")) {
-                                            c = '5';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 78669:
-                                        if (str4.equals("P85")) {
-                                            c = '6';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 79305:
-                                        if (str4.equals("PLE")) {
-                                            c = '7';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 80618:
-                                        if (str4.equals("QX1")) {
-                                            c = '8';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 88274:
-                                        if (str4.equals("Z80")) {
-                                            c = '9';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 98846:
-                                        if (str4.equals("cv1")) {
-                                            c = ':';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 98848:
-                                        if (str4.equals("cv3")) {
-                                            c = ';';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 99329:
-                                        if (str4.equals("deb")) {
-                                            c = '<';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 101481:
-                                        if (str4.equals("flo")) {
-                                            c = '=';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 1513190:
-                                        if (str4.equals("1601")) {
-                                            c = '>';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 1514184:
-                                        if (str4.equals("1713")) {
-                                            c = '?';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 1514185:
-                                        if (str4.equals("1714")) {
-                                            c = '@';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 2133089:
-                                        if (str4.equals("F01H")) {
-                                            c = 'A';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 2133091:
-                                        if (str4.equals("F01J")) {
-                                            c = 'B';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 2133120:
-                                        if (str4.equals("F02H")) {
-                                            c = 'C';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 2133151:
-                                        if (str4.equals("F03H")) {
-                                            c = 'D';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 2133182:
-                                        if (str4.equals("F04H")) {
-                                            c = 'E';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 2133184:
-                                        if (str4.equals("F04J")) {
-                                            c = 'F';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 2436959:
-                                        if (str4.equals("P681")) {
-                                            c = 'G';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 2463773:
-                                        if (str4.equals("Q350")) {
-                                            c = 'H';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 2464648:
-                                        if (str4.equals("Q427")) {
-                                            c = 'I';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 2689555:
-                                        if (str4.equals("XE2X")) {
-                                            c = 'J';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 3154429:
-                                        if (str4.equals("fugu")) {
-                                            c = 'K';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 3284551:
-                                        if (str4.equals("kate")) {
-                                            c = 'L';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 3351335:
-                                        if (str4.equals("mido")) {
-                                            c = 'M';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 3386211:
-                                        if (str4.equals("p212")) {
-                                            c = 'N';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 41325051:
-                                        if (str4.equals("MEIZU_M5")) {
-                                            c = 'O';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 51349633:
-                                        if (str4.equals("601LV")) {
-                                            c = 'P';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 51350594:
-                                        if (str4.equals("602LV")) {
-                                            c = 'Q';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 55178625:
-                                        if (str4.equals("Aura_Note_2")) {
-                                            c = 'R';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 61542055:
-                                        if (str4.equals("A1601")) {
-                                            c = 'S';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 65355429:
-                                        if (str4.equals("E5643")) {
-                                            c = 'T';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 66214468:
-                                        if (str4.equals("F3111")) {
-                                            c = 'U';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 66214470:
-                                        if (str4.equals("F3113")) {
-                                            c = 'V';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 66214473:
-                                        if (str4.equals("F3116")) {
-                                            c = 'W';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 66215429:
-                                        if (str4.equals("F3211")) {
-                                            c = 'X';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 66215431:
-                                        if (str4.equals("F3213")) {
-                                            c = 'Y';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 66215433:
-                                        if (str4.equals("F3215")) {
-                                            c = 'Z';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 66216390:
-                                        if (str4.equals("F3311")) {
-                                            c = '[';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 76402249:
-                                        if (str4.equals("PRO7S")) {
-                                            c = '\\';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 76404105:
-                                        if (str4.equals("Q4260")) {
-                                            c = ']';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 76404911:
-                                        if (str4.equals("Q4310")) {
-                                            c = '^';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 80963634:
-                                        if (str4.equals("V23GB")) {
-                                            c = '_';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 82882791:
-                                        if (str4.equals("X3_HK")) {
-                                            c = '`';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 98715550:
-                                        if (str4.equals("i9031")) {
-                                            c = 'a';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 101370885:
-                                        if (str4.equals("l5460")) {
-                                            c = 'b';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 102844228:
-                                        if (str4.equals("le_x6")) {
-                                            c = 'c';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 165221241:
-                                        if (str4.equals("A2016a40")) {
-                                            c = 'd';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 182191441:
-                                        if (str4.equals("CPY83_I00")) {
-                                            c = 'e';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 245388979:
-                                        if (str4.equals("marino_f")) {
-                                            c = 'f';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 287431619:
-                                        if (str4.equals("griffin")) {
-                                            c = 'g';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 307593612:
-                                        if (str4.equals("A7010a48")) {
-                                            c = 'h';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 308517133:
-                                        if (str4.equals("A7020a48")) {
-                                            c = 'i';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 316215098:
-                                        if (str4.equals("TB3-730F")) {
-                                            c = 'j';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 316215116:
-                                        if (str4.equals("TB3-730X")) {
-                                            c = 'k';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 316246811:
-                                        if (str4.equals("TB3-850F")) {
-                                            c = 'l';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 316246818:
-                                        if (str4.equals("TB3-850M")) {
-                                            c = 'm';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 407160593:
-                                        if (str4.equals("Pixi5-10_4G")) {
-                                            c = 'n';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 507412548:
-                                        if (str4.equals("QM16XE_U")) {
-                                            c = 'o';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 793982701:
-                                        if (str4.equals("GIONEE_WBL5708")) {
-                                            c = 'p';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 794038622:
-                                        if (str4.equals("GIONEE_WBL7365")) {
-                                            c = 'q';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 794040393:
-                                        if (str4.equals("GIONEE_WBL7519")) {
-                                            c = 'r';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 835649806:
-                                        if (str4.equals("manning")) {
-                                            c = 's';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 917340916:
-                                        if (str4.equals("A7000plus")) {
-                                            c = 't';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 958008161:
-                                        if (str4.equals("j2xlteins")) {
-                                            c = 'u';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 1060579533:
-                                        if (str4.equals("panell_d")) {
-                                            c = 'v';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 1150207623:
-                                        if (str4.equals("LS-5017")) {
-                                            c = 'w';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 1176899427:
-                                        if (str4.equals("itel_S41")) {
-                                            c = 'x';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 1280332038:
-                                        if (str4.equals("hwALE-H")) {
-                                            c = 'y';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 1306947716:
-                                        if (str4.equals("EverStar_S")) {
-                                            c = 'z';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 1349174697:
-                                        if (str4.equals("htc_e56ml_dtul")) {
-                                            c = '{';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 1522194893:
-                                        if (str4.equals("woods_f")) {
-                                            c = '|';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 1691543273:
-                                        if (str4.equals("CPH1609")) {
-                                            c = '}';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 1691544261:
-                                        if (str4.equals("CPH1715")) {
-                                            c = '~';
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 1709443163:
-                                        if (str4.equals("iball8735_9806")) {
-                                            c = 127;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 1865889110:
-                                        if (str4.equals("santoni")) {
-                                            c = 128;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 1906253259:
-                                        if (str4.equals("PB2-670M")) {
-                                            c = 129;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 1977196784:
-                                        if (str4.equals("Infinix-X572")) {
-                                            c = 130;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 2006372676:
-                                        if (str4.equals("BRAVIA_ATV3_4K")) {
-                                            c = 131;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 2019281702:
-                                        if (str4.equals("DM-01K")) {
-                                            c = 132;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 2029784656:
-                                        if (str4.equals("HWBLN-H")) {
-                                            c = 133;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 2030379515:
-                                        if (str4.equals("HWCAM-H")) {
-                                            c = 134;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 2033393791:
-                                        if (str4.equals("ASUS_X00AD_2")) {
-                                            c = 135;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 2047190025:
-                                        if (str4.equals("ELUGA_Note")) {
-                                            c = 136;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 2047252157:
-                                        if (str4.equals("ELUGA_Prim")) {
-                                            c = 137;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 2048319463:
-                                        if (str4.equals("HWVNS-H")) {
-                                            c = 138;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    case 2048855701:
-                                        if (str4.equals("HWWAS-H")) {
-                                            c = 139;
-                                            break;
-                                        }
-                                        c = 65535;
-                                        break;
-                                    default:
-                                        c = 65535;
-                                        break;
-                                }
-                                switch (c) {
-                                }
-                            }
-                            break;
-                        case false:
-                        case true:
-                        case true:
-                        case true:
-                        case true:
-                        case true:
-                        case true:
-                        case true:
-                        case true:
-                            break;
-                    }
-                    X1 = z3;
-                    W1 = true;
-                }
-                z3 = true;
-                X1 = z3;
-                W1 = true;
-            }
+        try {
+            H0();
+            return false;
+        } catch (f84 e) {
+            qnd.g("MediaCodecRenderer", "Failed to update the DRM session, releasing the codec instead.", e);
+            return true;
         }
-        return X1;
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:55:0x0079, code lost:
+    @Override // th0
+    public void E(float f, float f2) {
+        this.a0 = f;
+        this.b0 = f2;
+        G0(this.d0);
+    }
+
+    public boolean E0(mr4 mr4Var) {
+        return false;
+    }
+
+    public abstract int F0(mr4 mr4Var);
+
+    @Override // th0
+    public final int G(mr4 mr4Var) {
+        try {
+            return F0(mr4Var);
+        } catch (er6 e) {
+            throw this.e(e, mr4Var, false, 4002);
+        }
+    }
+
+    public final void G0(mr4 mr4Var) {
+        if (this.c0 == null || this.D0 == 3 || this.n == 0) {
+            return;
+        }
+        float f = this.b0;
+        mr4Var.getClass();
+        mr4[] mr4VarArr = this.s;
+        mr4VarArr.getClass();
+        float V = V(f, mr4Var, mr4VarArr);
+        float f2 = this.g0;
+        if (f2 == V || V == -1.0f) {
+            return;
+        }
+        if (f2 != -1.0f || V > 0.0f) {
+            Bundle bundle = new Bundle();
+            bundle.putFloat("operating-rate", V);
+            uq6 uq6Var = this.c0;
+            uq6Var.getClass();
+            uq6Var.setParameters(bundle);
+            this.g0 = V;
+        }
+    }
+
+    @Override // th0
+    public final int H() {
+        return 8;
+    }
+
+    public final void H0() {
+        mt3 mt3Var = this.X;
+        mt3Var.getClass();
+        pu4 h = mt3Var.h();
+        if (h != null) {
+            try {
+                MediaCrypto mediaCrypto = this.Z;
+                mediaCrypto.getClass();
+                mediaCrypto.setMediaDrmSession(h.b);
+            } catch (MediaCryptoException e) {
+                throw e(e, this.U, false, 6006);
+            }
+        }
+        y0(this.X);
+        this.C0 = (byte) 0;
+        this.D0 = (byte) 0;
+    }
+
+    public final void I0(long j) {
+        mr4 mr4Var = (mr4) this.P0.d.m(j);
+        if (mr4Var == null && this.R0 && this.e0 != null) {
+            mr4Var = (mr4) this.P0.d.l();
+        }
+        if (mr4Var != null) {
+            this.V = mr4Var;
+        } else if (!this.f0 || (mr4Var = this.V) == null) {
+            return;
+        }
+        l0(mr4Var, this.e0);
+        this.f0 = false;
+        this.R0 = false;
+    }
+
+    public final void K(MediaFormat mediaFormat) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            for (Map.Entry entry : this.W0.a.entrySet()) {
+                String str = (String) entry.getKey();
+                Object value = entry.getValue();
+                if (value == null) {
+                    mediaFormat.setString(str, null);
+                } else if (value instanceof Integer) {
+                    mediaFormat.setInteger(str, ((Integer) value).intValue());
+                } else if (value instanceof Long) {
+                    mediaFormat.setLong(str, ((Long) value).longValue());
+                } else if (value instanceof Float) {
+                    mediaFormat.setFloat(str, ((Float) value).floatValue());
+                } else if (value instanceof String) {
+                    mediaFormat.setString(str, (String) value);
+                } else if (value instanceof ByteBuffer) {
+                    mediaFormat.setByteBuffer(str, (ByteBuffer) value);
+                }
+            }
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v11 */
+    /* JADX WARN: Type inference failed for: r1v4 */
+    /* JADX WARN: Type inference failed for: r1v5, types: [boolean, int] */
+    public final boolean L(long j, long j2) {
+        yh0 yh0Var;
+        int i;
+        int i2;
+        int i3;
+        q4f.p(!this.K0);
+        yh0 yh0Var2 = this.P;
+        if (yh0Var2.e()) {
+            ByteBuffer byteBuffer = yh0Var2.c;
+            int i4 = this.u0;
+            int i5 = yh0Var2.s;
+            long j3 = yh0Var2.e;
+            boolean c0 = c0(this.x, yh0Var2.r);
+            boolean isEndOfStream = yh0Var2.isEndOfStream();
+            mr4 mr4Var = this.V;
+            mr4Var.getClass();
+            yh0Var = yh0Var2;
+            if (r0(j, j2, null, byteBuffer, i4, 0, i5, j3, c0, isEndOfStream, mr4Var)) {
+                n0(yh0Var.r);
+                yh0Var.clear();
+            }
+        }
+        yh0Var = yh0Var2;
+        if (this.J0) {
+            this.K0 = true;
+            return false;
+        }
+        ?? r1 = 0;
+        boolean z = this.y0;
+        rb3 rb3Var = this.O;
+        if (z) {
+            q4f.p(yh0Var.d(rb3Var));
+            this.y0 = false;
+        }
+        if (this.z0) {
+            if (yh0Var.e()) {
+                return true;
+            }
+            this.x0 = false;
+            v0();
+            this.z0 = false;
+            d0();
+            if (!this.x0) {
+                return false;
+            }
+        }
+        q4f.p(!this.J0);
+        nm4 nm4Var = this.c;
+        nm4Var.i();
+        rb3Var.clear();
+        while (true) {
+            rb3Var.clear();
+            int A = A(nm4Var, rb3Var, r1);
+            if (A == -5) {
+                k0(nm4Var);
+                break;
+            }
+            if (A != -4) {
+                if (A != -3) {
+                    xob.b();
+                    return r1;
+                }
+                if (m()) {
+                    Y().h = this.H0;
+                }
+            } else {
+                if (rb3Var.isEndOfStream()) {
+                    this.J0 = true;
+                    Y().h = this.H0;
+                    break;
+                }
+                this.H0 = Math.max(this.H0, rb3Var.e);
+                if (m() || this.N.isLastSample()) {
+                    Y().h = this.H0;
+                }
+                byte[] bArr = null;
+                if (this.L0) {
+                    mr4 mr4Var2 = this.U;
+                    mr4Var2.getClass();
+                    this.V = mr4Var2;
+                    if (Objects.equals(mr4Var2.t, "audio/opus") && !this.V.w.isEmpty()) {
+                        byte[] bArr2 = (byte[]) this.V.w.get(r1);
+                        int i6 = ((bArr2[11] & 255) << 8) | (bArr2[10] & 255);
+                        lr4 a = this.V.a();
+                        a.Q = i6;
+                        this.V = new mr4(a);
+                    }
+                    l0(this.V, null);
+                    this.L0 = r1;
+                }
+                rb3Var.c();
+                mr4 mr4Var3 = this.V;
+                if (mr4Var3 != null && Objects.equals(mr4Var3.t, "audio/opus")) {
+                    if (rb3Var.hasSupplementalData()) {
+                        rb3Var.a = this.V;
+                        a0(rb3Var);
+                    }
+                    if (this.x - rb3Var.e <= 80000) {
+                        List list = this.V.w;
+                        rb3Var.c.getClass();
+                        if (rb3Var.c.limit() - rb3Var.c.position() != 0) {
+                            px7 px7Var = this.S;
+                            if (px7Var.b == 2 && (list.size() == 1 || list.size() == 3)) {
+                                bArr = (byte[]) list.get(r1);
+                            }
+                            ByteBuffer byteBuffer2 = rb3Var.c;
+                            int position = byteBuffer2.position();
+                            int limit = byteBuffer2.limit();
+                            int i7 = limit - position;
+                            int i8 = (i7 + rt7.d4) / rt7.d4;
+                            int i9 = i8 + 27 + i7;
+                            if (px7Var.b == 2) {
+                                i = bArr != null ? bArr.length + 28 : 47;
+                                i9 = i + 44 + i9;
+                            } else {
+                                i = r1;
+                            }
+                            if (px7Var.a.capacity() < i9) {
+                                px7Var.a = ByteBuffer.allocate(i9).order(ByteOrder.LITTLE_ENDIAN);
+                            } else {
+                                px7Var.a.clear();
+                            }
+                            ByteBuffer byteBuffer3 = px7Var.a;
+                            if (px7Var.b == 2) {
+                                if (bArr != null) {
+                                    px7.d(byteBuffer3, 0L, 0, 1, true);
+                                    i3 = limit;
+                                    byteBuffer3.put(raf.a(bArr.length));
+                                    byteBuffer3.put(bArr);
+                                    i2 = position;
+                                    byteBuffer3.putInt(22, wjc.p(byteBuffer3.arrayOffset(), bArr.length + 28, 0, byteBuffer3.array()));
+                                    byteBuffer3.position(bArr.length + 28);
+                                } else {
+                                    i2 = position;
+                                    i3 = limit;
+                                    byteBuffer3.put(px7.d);
+                                }
+                                byteBuffer3.put(px7.e);
+                            } else {
+                                i2 = position;
+                                i3 = limit;
+                            }
+                            int b = px7Var.c + ((int) ((q3f.b(byteBuffer2.get(0), byteBuffer2.limit() > 1 ? byteBuffer2.get(1) : (byte) 0) * 48000) / 1000000));
+                            px7Var.c = b;
+                            px7.d(byteBuffer3, b, px7Var.b, i8, false);
+                            for (int i10 = 0; i10 < i8; i10++) {
+                                if (i7 >= 255) {
+                                    byteBuffer3.put((byte) -1);
+                                    i7 -= 255;
+                                } else {
+                                    byteBuffer3.put((byte) i7);
+                                    i7 = 0;
+                                }
+                            }
+                            int i11 = i3;
+                            for (int i12 = i2; i12 < i11; i12++) {
+                                byteBuffer3.put(byteBuffer2.get(i12));
+                            }
+                            byteBuffer2.position(byteBuffer2.limit());
+                            byteBuffer3.flip();
+                            if (px7Var.b == 2) {
+                                byteBuffer3.putInt(i + 66, wjc.p(byteBuffer3.arrayOffset() + i + 44, byteBuffer3.limit() - byteBuffer3.position(), 0, byteBuffer3.array()));
+                            } else {
+                                byteBuffer3.putInt(22, wjc.p(byteBuffer3.arrayOffset(), byteBuffer3.limit() - byteBuffer3.position(), 0, byteBuffer3.array()));
+                            }
+                            px7Var.b++;
+                            px7Var.a = byteBuffer3;
+                            rb3Var.clear();
+                            rb3Var.b(px7Var.a.remaining());
+                            rb3Var.c.put(px7Var.a);
+                            rb3Var.c();
+                        }
+                    }
+                }
+                if (yh0Var.e()) {
+                    long j4 = this.x;
+                    if (c0(j4, yh0Var.r) != c0(j4, rb3Var.e)) {
+                        break;
+                    }
+                }
+                if (!yh0Var.d(rb3Var)) {
+                    break;
+                }
+                r1 = 0;
+            }
+        }
+        this.y0 = true;
+        if (yh0Var.e()) {
+            yh0Var.c();
+        }
+        return yh0Var.e() || this.J0 || this.z0;
+    }
+
+    public abstract vb3 M(yq6 yq6Var, mr4 mr4Var, mr4 mr4Var2, boolean z);
+
+    public xq6 N(IllegalStateException illegalStateException, yq6 yq6Var) {
+        return new xq6(illegalStateException, yq6Var);
+    }
+
+    public final boolean O() {
+        if (!this.E0) {
+            H0();
+            return true;
+        }
+        this.C0 = (byte) 1;
+        if (D0()) {
+            this.D0 = (byte) 3;
+            return false;
+        }
+        this.D0 = (byte) 2;
+        return true;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:83:0x0149  */
+    /* JADX WARN: Removed duplicated region for block: B:97:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean P(long j, long j2) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        ByteBuffer byteBuffer;
+        int i;
+        int i2;
+        long j3;
+        mr4 mr4Var;
+        uq6 uq6Var = this.c0;
+        uq6Var.getClass();
+        int i3 = this.u0;
+        MediaCodec.BufferInfo bufferInfo = this.Q;
+        if (i3 < 0) {
+            int g = uq6Var.g(bufferInfo);
+            if (g < 0) {
+                if (g != -2) {
+                    if (this.p0 && (this.J0 || this.C0 == 2)) {
+                        q0();
+                    }
+                    long j4 = this.q0;
+                    if (j4 != -9223372036854775807L) {
+                        long j5 = j4 + 100;
+                        this.h.getClass();
+                        if (j5 < System.currentTimeMillis()) {
+                            q0();
+                            return false;
+                        }
+                    }
+                    return false;
+                }
+                this.G0 = true;
+                uq6 uq6Var2 = this.c0;
+                uq6Var2.getClass();
+                MediaFormat outputFormat = uq6Var2.getOutputFormat();
+                if (this.k0 != 0 && outputFormat.getInteger("width") == 32 && outputFormat.getInteger("height") == 32) {
+                    this.o0 = true;
+                    return true;
+                }
+                if (Build.VERSION.SDK_INT >= 29 && !this.Y0.isEmpty()) {
+                    gm2 gm2Var = new gm2(gm2.a(outputFormat, this.Y0).a);
+                    if (!gm2Var.equals(this.X0)) {
+                        this.X0 = gm2Var;
+                        i0(gm2Var);
+                    }
+                }
+                this.e0 = outputFormat;
+                this.f0 = true;
+                return true;
+            }
+            long j6 = this.V0;
+            this.w0 = j6 != -9223372036854775807L && bufferInfo.presentationTimeUs <= j6;
+            bufferInfo.presentationTimeUs -= this.U0;
+            if (this.o0) {
+                this.o0 = false;
+                uq6Var.c(g);
+                return true;
+            }
+            if (bufferInfo.size == 0 && (bufferInfo.flags & 4) != 0) {
+                q0();
+                return false;
+            }
+            this.u0 = g;
+            ByteBuffer outputBuffer = uq6Var.getOutputBuffer(g);
+            this.v0 = outputBuffer;
+            if (outputBuffer != null) {
+                outputBuffer.position(bufferInfo.offset);
+                this.v0.limit(bufferInfo.offset + bufferInfo.size);
+            }
+            I0(bufferInfo.presentationTimeUs);
+        }
+        ar6 ar6Var = this.P0;
+        ar6 ar6Var2 = ar6.i;
+        if ((ar6Var.f & 1) != 0) {
+            long j7 = ar6Var.e;
+            if (j7 != -9223372036854775807L && bufferInfo.presentationTimeUs - ar6Var.c >= j7) {
+                z = true;
+                z2 = !this.w0 || this.T0 || bufferInfo.presentationTimeUs < this.x || z;
+                long j8 = ar6Var.h;
+                z3 = j8 == -9223372036854775807L && j8 <= bufferInfo.presentationTimeUs && !z;
+                byteBuffer = this.v0;
+                i = this.u0;
+                i2 = bufferInfo.flags;
+                j3 = bufferInfo.presentationTimeUs;
+                mr4Var = this.V;
+                mr4Var.getClass();
+                if (r0(j, j2, uq6Var, byteBuffer, i, i2, 1, j3, z2, z3, mr4Var)) {
+                    return false;
+                }
+                n0(bufferInfo.presentationTimeUs);
+                boolean z4 = (bufferInfo.flags & 4) != 0;
+                if (!z4 && this.F0 && z3) {
+                    this.h.getClass();
+                    this.q0 = System.currentTimeMillis();
+                }
+                this.u0 = -1;
+                this.v0 = null;
+                if (!z4) {
+                    return true;
+                }
+                q0();
+                return false;
+            }
+        }
+        z = false;
+        if (this.w0) {
+        }
+        long j82 = ar6Var.h;
+        if (j82 == -9223372036854775807L) {
+        }
+        byteBuffer = this.v0;
+        i = this.u0;
+        i2 = bufferInfo.flags;
+        j3 = bufferInfo.presentationTimeUs;
+        mr4Var = this.V;
+        mr4Var.getClass();
+        if (r0(j, j2, uq6Var, byteBuffer, i, i2, 1, j3, z2, z3, mr4Var)) {
+        }
+    }
+
+    public final boolean Q() {
+        ar6 Y = Y();
+        rz9 rz9Var = this.r;
+        rz9Var.getClass();
+        Y.f = rz9Var.a();
+        uq6 uq6Var = this.c0;
+        if (uq6Var != null && this.C0 != 2 && !this.J0) {
+            int i = this.t0;
+            rb3 rb3Var = this.N;
+            if (i < 0) {
+                int f = uq6Var.f();
+                this.t0 = f;
+                if (f >= 0) {
+                    rb3Var.c = uq6Var.getInputBuffer(f);
+                    rb3Var.clear();
+                }
+            }
+            if (this.C0 == 1) {
+                if (!this.p0) {
+                    this.F0 = true;
+                    uq6Var.b(this.t0, 0, 4, 0L);
+                    this.t0 = -1;
+                    rb3Var.c = null;
+                }
+                this.C0 = (byte) 2;
+                return false;
+            }
+            if (this.n0) {
+                this.n0 = false;
+                ByteBuffer byteBuffer = rb3Var.c;
+                byteBuffer.getClass();
+                byteBuffer.put(Z0);
+                uq6Var.b(this.t0, 38, 0, 0L);
+                this.t0 = -1;
+                rb3Var.c = null;
+                this.E0 = true;
+                return true;
+            }
+            if (this.B0 == 1) {
+                int i2 = 0;
+                while (true) {
+                    mr4 mr4Var = this.d0;
+                    mr4Var.getClass();
+                    if (i2 >= mr4Var.w.size()) {
+                        break;
+                    }
+                    byte[] bArr = (byte[]) this.d0.w.get(i2);
+                    ByteBuffer byteBuffer2 = rb3Var.c;
+                    byteBuffer2.getClass();
+                    byteBuffer2.put(bArr);
+                    i2++;
+                }
+                this.B0 = (byte) 2;
+            }
+            ByteBuffer byteBuffer3 = rb3Var.c;
+            byteBuffer3.getClass();
+            int position = byteBuffer3.position();
+            nm4 nm4Var = this.c;
+            nm4Var.i();
+            try {
+                uq6Var.h(new y54(this, nm4Var, (byte) 29));
+                int i3 = this.T.get();
+                if (i3 == -3) {
+                    if (m()) {
+                        ar6 Y2 = Y();
+                        ar6 Y3 = Y();
+                        ar6 ar6Var = ar6.i;
+                        Y2.h = (Y3.f & 1) != 0 ? this.I0 : this.H0;
+                        return false;
+                    }
+                } else {
+                    if (i3 == -5) {
+                        if (this.B0 == 2) {
+                            rb3Var.clear();
+                            this.B0 = (byte) 1;
+                        }
+                        k0(nm4Var);
+                        return true;
+                    }
+                    if (!rb3Var.isEndOfStream()) {
+                        if (this.E0 || rb3Var.isKeyFrame()) {
+                            long j = rb3Var.e;
+                            if (!A0(rb3Var)) {
+                                boolean flag = rb3Var.getFlag(TLObject.FLAG_30);
+                                if (flag) {
+                                    f63 f63Var = rb3Var.b;
+                                    if (position == 0) {
+                                        f63Var.getClass();
+                                    } else {
+                                        int[] iArr = f63Var.d;
+                                        if (iArr == null) {
+                                            iArr = new int[1];
+                                            f63Var.d = iArr;
+                                            f63Var.i.numBytesOfClearData = iArr;
+                                        }
+                                        iArr[0] = iArr[0] + position;
+                                    }
+                                }
+                                if (this.L0) {
+                                    ar6 Y4 = Y();
+                                    vq vqVar = Y4.d;
+                                    mr4 mr4Var2 = this.U;
+                                    mr4Var2.getClass();
+                                    vqVar.b(j, mr4Var2);
+                                    Y4.g = true;
+                                    this.L0 = false;
+                                }
+                                if (this.T0) {
+                                    long j2 = this.H0;
+                                    long j3 = this.U0;
+                                    this.V0 = j2 + j3;
+                                    if (j <= j2) {
+                                        this.U0 = (j2 - j) + 1 + j3;
+                                    }
+                                    this.H0 = j;
+                                    this.I0 = j;
+                                    this.T0 = false;
+                                }
+                                this.H0 = Math.max(this.H0, j);
+                                long j4 = this.I;
+                                if (j4 == -9223372036854775807L || j - Y().c < j4) {
+                                    this.I0 = Math.max(this.I0, j);
+                                }
+                                if (m() || rb3Var.isLastSample()) {
+                                    ar6 Y5 = Y();
+                                    ar6 Y6 = Y();
+                                    ar6 ar6Var2 = ar6.i;
+                                    Y5.h = (Y6.f & 1) != 0 ? this.I0 : this.H0;
+                                }
+                                rb3Var.c();
+                                if (rb3Var.hasSupplementalData()) {
+                                    a0(rb3Var);
+                                }
+                                p0(rb3Var);
+                                int U = U(rb3Var);
+                                long j5 = j + this.U0;
+                                int i4 = this.t0;
+                                if (flag) {
+                                    uq6Var.a(i4, rb3Var.b, j5, U);
+                                } else {
+                                    ByteBuffer byteBuffer4 = rb3Var.c;
+                                    byteBuffer4.getClass();
+                                    uq6Var.b(i4, byteBuffer4.limit(), U, j5);
+                                }
+                                this.t0 = -1;
+                                rb3Var.c = null;
+                                this.E0 = true;
+                                this.B0 = (byte) 0;
+                                this.O0.c++;
+                                return true;
+                            }
+                        } else {
+                            rb3Var.clear();
+                            this.O0.d++;
+                            if (this.B0 == 2) {
+                                this.B0 = (byte) 1;
+                                return true;
+                            }
+                        }
+                        return true;
+                    }
+                    ar6 Y7 = Y();
+                    ar6 Y8 = Y();
+                    ar6 ar6Var3 = ar6.i;
+                    Y7.h = (Y8.f & 1) != 0 ? this.I0 : this.H0;
+                    if (this.B0 == 2) {
+                        rb3Var.clear();
+                        this.B0 = (byte) 1;
+                    }
+                    this.J0 = true;
+                    if (!this.E0) {
+                        q0();
+                        return false;
+                    }
+                    if (!this.p0) {
+                        this.F0 = true;
+                        uq6Var.b(this.t0, 0, 4, 0L);
+                        this.t0 = -1;
+                        rb3Var.c = null;
+                        return false;
+                    }
+                }
+            } catch (qb3 e) {
+                g0(e);
+                s0(0);
+                R();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final void R() {
+        try {
+            uq6 uq6Var = this.c0;
+            uq6Var.getClass();
+            uq6Var.flush();
+        } finally {
+            w0();
+        }
+    }
+
+    public final boolean S() {
+        if (this.c0 != null) {
+            if (D0()) {
+                t0();
+                return true;
+            }
+            if (B0()) {
+                R();
+                return false;
+            }
+            if (this.E0) {
+                this.T0 = true;
+            }
+        }
+        return false;
+    }
+
+    public final List T(boolean z) {
+        mr4 mr4Var = this.U;
+        mr4Var.getClass();
+        ArrayList W = W(mr4Var, z);
+        if (!W.isEmpty() || !z) {
+            return W;
+        }
+        ArrayList W2 = W(mr4Var, false);
+        if (!W2.isEmpty()) {
+            qnd.f("MediaCodecRenderer", "Drm session requires secure decoder for " + mr4Var.t + ", but no secure decoder available. Trying to proceed with " + W2 + ".");
+        }
+        return W2;
+    }
+
+    public int U(rb3 rb3Var) {
+        return 0;
+    }
+
+    public float V(float f, mr4 mr4Var, mr4[] mr4VarArr) {
+        MediaFormat mediaFormat;
+        int i = -1;
+        for (mr4 mr4Var2 : mr4VarArr) {
+            int i2 = mr4Var2.P;
+            if (i2 != -1) {
+                i = Math.max(i, i2);
+            }
+        }
+        if (i == -1 && (mediaFormat = this.e0) != null && mediaFormat.containsKey("sample-rate")) {
+            i = mediaFormat.getInteger("sample-rate");
+        }
+        if (i == -1) {
+            return -1.0f;
+        }
+        return i * f;
+    }
+
+    public abstract ArrayList W(mr4 mr4Var, boolean z);
+
+    public long X(long j, long j2, boolean z) {
+        return super.g(j, j2);
+    }
+
+    public final ar6 Y() {
+        ArrayDeque arrayDeque = this.R;
+        return !arrayDeque.isEmpty() ? (ar6) arrayDeque.getLast() : this.P0;
+    }
+
+    public abstract rp Z(yq6 yq6Var, mr4 mr4Var, MediaCrypto mediaCrypto, float f);
+
+    public abstract void a0(rb3 rb3Var);
+
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00fc  */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x010d  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x011e  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x017c  */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x0195  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b0(yq6 yq6Var, MediaCrypto mediaCrypto) {
+        byte b;
+        this.j0 = yq6Var;
+        mr4 mr4Var = this.U;
+        mr4Var.getClass();
+        String str = yq6Var.a;
+        float f = this.b0;
+        mr4[] mr4VarArr = this.s;
+        mr4VarArr.getClass();
+        float V = V(f, mr4Var, mr4VarArr);
+        if (V <= 0.0f) {
+            V = -1.0f;
+        }
+        this.h.getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        rp Z = Z(yq6Var, mr4Var, mediaCrypto, V);
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 31) {
+            vm8 vm8Var = this.f;
+            vm8Var.getClass();
+            vy.A(Z, vm8Var);
+        }
+        try {
+            Trace.beginSection("createCodec:" + str);
+            uq6 a = this.L.a(Z);
+            this.c0 = a;
+            this.r0 = a.j(new ap3(this));
+            Trace.endSection();
+            this.h.getClass();
+            long elapsedRealtime2 = SystemClock.elapsedRealtime();
+            if (!yq6Var.e(this.K, mr4Var)) {
+                String c = mr4.c(mr4Var);
+                Locale locale = Locale.US;
+                qnd.f("MediaCodecRenderer", a10.j("Format exceeds selected codec's capabilities [", c, ", ", str, "]"));
+            }
+            this.g0 = V;
+            this.d0 = mr4Var;
+            HashSet hashSet = ox6.a;
+            boolean z = false;
+            if (i <= 25 && "OMX.Exynos.avc.dec.secure".equals(str)) {
+                String str2 = Build.MODEL;
+                if (str2.startsWith("SM-T585") || str2.startsWith("SM-A510") || str2.startsWith("SM-A520") || str2.startsWith("SM-J700")) {
+                    b = 2;
+                    this.k0 = b;
+                    this.l0 = i != 29 && "c2.android.aac.decoder".equals(str);
+                    this.m0 = i != 23 && "OMX.google.vorbis.decoder".equals(str);
+                    String str3 = yq6Var.a;
+                    if ((i <= 25 && "OMX.rk.video_decoder.avc".equals(str3)) || ((i <= 29 && ("OMX.broadcom.video_decoder.tunnel".equals(str3) || "OMX.broadcom.video_decoder.tunnel.secure".equals(str3) || "OMX.bcm.vdec.avc.tunnel".equals(str3) || "OMX.bcm.vdec.avc.tunnel.secure".equals(str3) || "OMX.bcm.vdec.hevc.tunnel".equals(str3) || "OMX.bcm.vdec.hevc.tunnel.secure".equals(str3))) || ("Amazon".equals(Build.MANUFACTURER) && "AFTS".equals(Build.MODEL) && yq6Var.f))) {
+                        z = true;
+                    }
+                    this.p0 = z;
+                    this.c0.getClass();
+                    if (this.n == 2) {
+                        this.h.getClass();
+                        this.s0 = SystemClock.elapsedRealtime() + 1000;
+                    }
+                    this.O0.a++;
+                    long j = elapsedRealtime2 - elapsedRealtime;
+                    if (i >= 31 && !this.Y0.isEmpty()) {
+                        uq6 uq6Var = this.c0;
+                        uq6Var.getClass();
+                        uq6Var.l(new ArrayList(this.Y0));
+                    }
+                    h0(elapsedRealtime2, j, str);
+                }
+            }
+            if (i < 24 && ("OMX.Nvidia.h264.decode".equals(str) || "OMX.Nvidia.h264.decode.secure".equals(str))) {
+                String str4 = Build.DEVICE;
+                if ("flounder".equals(str4) || "flounder_lte".equals(str4) || "grouper".equals(str4) || "tilapia".equals(str4)) {
+                    b = 1;
+                    this.k0 = b;
+                    this.l0 = i != 29 && "c2.android.aac.decoder".equals(str);
+                    this.m0 = i != 23 && "OMX.google.vorbis.decoder".equals(str);
+                    String str32 = yq6Var.a;
+                    if (i <= 25) {
+                        z = true;
+                        this.p0 = z;
+                        this.c0.getClass();
+                        if (this.n == 2) {
+                        }
+                        this.O0.a++;
+                        long j2 = elapsedRealtime2 - elapsedRealtime;
+                        if (i >= 31) {
+                            uq6 uq6Var2 = this.c0;
+                            uq6Var2.getClass();
+                            uq6Var2.l(new ArrayList(this.Y0));
+                        }
+                        h0(elapsedRealtime2, j2, str);
+                    }
+                    z = true;
+                    this.p0 = z;
+                    this.c0.getClass();
+                    if (this.n == 2) {
+                    }
+                    this.O0.a++;
+                    long j22 = elapsedRealtime2 - elapsedRealtime;
+                    if (i >= 31) {
+                    }
+                    h0(elapsedRealtime2, j22, str);
+                }
+            }
+            b = 0;
+            this.k0 = b;
+            this.l0 = i != 29 && "c2.android.aac.decoder".equals(str);
+            this.m0 = i != 23 && "OMX.google.vorbis.decoder".equals(str);
+            String str322 = yq6Var.a;
+            if (i <= 25) {
+            }
+            z = true;
+            this.p0 = z;
+            this.c0.getClass();
+            if (this.n == 2) {
+            }
+            this.O0.a++;
+            long j222 = elapsedRealtime2 - elapsedRealtime;
+            if (i >= 31) {
+            }
+            h0(elapsedRealtime2, j222, str);
+        } catch (Throwable th) {
+            Trace.endSection();
+            throw th;
+        }
+    }
+
+    public final boolean c0(long j, long j2) {
+        if (j2 >= j) {
+            return false;
+        }
+        mr4 mr4Var = this.V;
+        return mr4Var == null || !Objects.equals(mr4Var.t, "audio/opus") || j - j2 > 80000;
+    }
+
+    @Override // th0, ym8
+    public void d(int i, Object obj) {
+        int i2;
+        if (i == 11) {
+            x84 x84Var = (x84) obj;
+            x84Var.getClass();
+            this.Y = x84Var;
+            return;
+        }
+        if (i != 21) {
+            if (i != 22 || (i2 = Build.VERSION.SDK_INT) < 29) {
+                return;
+            }
+            obj.getClass();
+            dt5 dt5Var = (dt5) obj;
+            if (this.Y0.equals(dt5Var)) {
+                return;
+            }
+            if (i2 >= 31) {
+                HashSet hashSet = new HashSet(dt5Var);
+                HashSet hashSet2 = new HashSet();
+                khc it = this.Y0.iterator();
+                while (it.hasNext()) {
+                    String str = (String) it.next();
+                    if (!hashSet.remove(str)) {
+                        hashSet2.add(str);
+                    }
+                }
+                uq6 uq6Var = this.c0;
+                if (uq6Var != null) {
+                    if (!hashSet2.isEmpty()) {
+                        uq6Var.n(new ArrayList(hashSet2));
+                    }
+                    if (!hashSet.isEmpty()) {
+                        uq6Var.l(new ArrayList(hashSet));
+                    }
+                }
+            }
+            this.Y0 = dt5Var;
+            return;
+        }
+        if (Build.VERSION.SDK_INT >= 29) {
+            obj.getClass();
+            gm2 gm2Var = (gm2) obj;
+            this.W0 = gm2Var;
+            uq6 uq6Var2 = this.c0;
+            if (uq6Var2 != null) {
+                Bundle bundle = new Bundle();
+                for (Map.Entry entry : gm2Var.a.entrySet()) {
+                    String str2 = (String) entry.getKey();
+                    Object value = entry.getValue();
+                    if (value != null) {
+                        if (value instanceof Integer) {
+                            bundle.putInt(str2, ((Integer) value).intValue());
+                        } else if (value instanceof Long) {
+                            bundle.putLong(str2, ((Long) value).longValue());
+                        } else if (value instanceof Float) {
+                            bundle.putFloat(str2, ((Float) value).floatValue());
+                        } else if (value instanceof String) {
+                            bundle.putString(str2, (String) value);
+                        } else if (value instanceof ByteBuffer) {
+                            ByteBuffer byteBuffer = (ByteBuffer) value;
+                            byte[] bArr = new byte[byteBuffer.remaining()];
+                            byteBuffer.duplicate().get(bArr);
+                            bundle.putByteArray(str2, bArr);
+                        }
+                    }
+                }
+                uq6Var2.setParameters(bundle);
+            }
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x006b, code lost:
     
-        if (r3.equals("video/av01") == false) goto L41;
+        if (r7 != 4) goto L56;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x0084, code lost:
+    
+        if (r2.g() != null) goto L66;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:61:0x00b9, code lost:
+    
+        if (r2.f(r1) == false) goto L54;
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static int K0(nq6 nq6Var, er4 er4Var) {
-        int i = er4Var.A;
-        int i2 = er4Var.B;
-        if (i != -1 && i2 != -1) {
-            String str = er4Var.t;
-            str.getClass();
-            char c = 1;
-            if ("video/dolby-vision".equals(str)) {
-                Pair b = jm2.b(er4Var);
-                if (b != null) {
+    public final void d0() {
+        mr4 mr4Var;
+        if (this.c0 != null || this.x0 || (mr4Var = this.U) == null) {
+            return;
+        }
+        String str = mr4Var.t;
+        boolean z = true;
+        if (this.X == null && E0(mr4Var)) {
+            this.x0 = false;
+            v0();
+            boolean equals = "audio/mp4a-latm".equals(str);
+            yh0 yh0Var = this.P;
+            if (equals || "audio/mpeg".equals(str) || "audio/opus".equals(str)) {
+                yh0Var.w = (byte) 32;
+            } else {
+                yh0Var.w = (byte) 1;
+            }
+            this.x0 = true;
+            return;
+        }
+        y0(this.X);
+        if (this.W != null) {
+            q4f.p(this.Z == null);
+            mt3 mt3Var = this.W;
+            pu4 h = mt3Var.h();
+            HashSet hashSet = ox6.a;
+            if (pu4.c && h != null) {
+                int e = mt3Var.e();
+                if (e == 1) {
+                    lt3 g = mt3Var.g();
+                    g.getClass();
+                    throw e(g, this.U, false, g.a);
+                }
+            }
+            if (h != null) {
+                try {
+                    this.Z = new MediaCrypto(h.a, h.b);
+                } catch (MediaCryptoException e2) {
+                    throw e(e2, this.U, false, 6006);
+                }
+            }
+        }
+        try {
+            mt3 mt3Var2 = this.W;
+            if (mt3Var2 != null && (mt3Var2.e() == 3 || this.W.e() == 4)) {
+                mt3 mt3Var3 = this.W;
+                str.getClass();
+            }
+            z = false;
+            e0(this.Z, z);
+            MediaCrypto mediaCrypto = this.Z;
+            if (mediaCrypto == null || this.c0 != null) {
+                return;
+            }
+            mediaCrypto.release();
+            this.Z = null;
+        } catch (zq6 e3) {
+            throw e(e3, mr4Var, false, 4001);
+        }
+    }
+
+    public final void e0(MediaCrypto mediaCrypto, boolean z) {
+        mr4 mr4Var = this.U;
+        mr4Var.getClass();
+        if (this.h0 == null) {
+            try {
+                List T = T(z);
+                this.h0 = new ArrayDeque();
+                ArrayList arrayList = (ArrayList) T;
+                if (!arrayList.isEmpty()) {
+                    this.h0.add((yq6) arrayList.get(0));
+                }
+                this.i0 = null;
+            } catch (er6 e) {
+                throw new zq6(mr4Var, e, z, -49998);
+            }
+        }
+        if (this.h0.isEmpty()) {
+            throw new zq6(mr4Var, null, z, -49999);
+        }
+        ArrayDeque arrayDeque = this.h0;
+        arrayDeque.getClass();
+        while (this.c0 == null) {
+            yq6 yq6Var = (yq6) arrayDeque.peekFirst();
+            yq6Var.getClass();
+            if (!f0(mr4Var) || !C0(yq6Var)) {
+                return;
+            }
+            try {
+                b0(yq6Var, mediaCrypto);
+            } catch (Exception e2) {
+                qnd.g("MediaCodecRenderer", "Failed to initialize decoder: " + yq6Var, e2);
+                arrayDeque.removeFirst();
+                zq6 zq6Var = new zq6("Decoder init failed: " + yq6Var.a + ", " + mr4Var, e2, mr4Var.t, z, yq6Var, e2 instanceof MediaCodec.CodecException ? ((MediaCodec.CodecException) e2).getDiagnosticInfo() : null);
+                g0(zq6Var);
+                zq6 zq6Var2 = this.i0;
+                if (zq6Var2 == null) {
+                    this.i0 = zq6Var;
+                } else {
+                    this.i0 = new zq6(zq6Var2.getMessage(), zq6Var2.getCause(), zq6Var2.a, zq6Var2.b, zq6Var2.c, zq6Var2.d);
+                }
+                if (arrayDeque.isEmpty()) {
+                    throw this.i0;
+                }
+            }
+        }
+        this.h0 = null;
+    }
+
+    public boolean f0(mr4 mr4Var) {
+        return true;
+    }
+
+    @Override // th0
+    public final long g(long j, long j2) {
+        return X(j, j2, this.r0);
+    }
+
+    public abstract void g0(Exception exc);
+
+    public abstract void h0(long j, long j2, String str);
+
+    public abstract void i0(gm2 gm2Var);
+
+    public abstract void j0(String str);
+
+    /* JADX WARN: Code restructure failed: missing block: B:106:0x0158, code lost:
+    
+        if (O() == false) goto L101;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:110:0x0166, code lost:
+    
+        if (O() == false) goto L101;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x005f, code lost:
+    
+        if (j$.util.Objects.equals(r2, "video/av01") == false) goto L33;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:64:0x0103, code lost:
+    
+        if (r4.f(r2) == false) goto L68;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:82:0x012d, code lost:
+    
+        if (O() == false) goto L101;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x0088  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x008b  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public vb3 k0(nm4 nm4Var) {
+        mr4 mr4Var;
+        int i;
+        String str;
+        Pair b;
+        boolean z = true;
+        this.L0 = true;
+        mr4 mr4Var2 = (mr4) nm4Var.c;
+        mr4Var2.getClass();
+        String str2 = mr4Var2.t;
+        if (str2 == null) {
+            throw e(new IllegalArgumentException("Sample MIME type is null."), mr4Var2, false, 4005);
+        }
+        if (!str2.equals("video/av01") && !str2.equals("video/x-vnd.on2.vp9")) {
+            if (str2.equals("video/dolby-vision")) {
+                byte[] bArr = im2.a;
+                if (str2.equals("video/dolby-vision") && (b = im2.b(mr4Var2)) != null) {
                     int intValue = ((Integer) b.first).intValue();
-                    if (intValue == 512 || intValue == 1 || intValue == 2) {
+                    if (intValue == 16 || intValue == 32 || intValue == 256) {
+                        str = "video/hevc";
+                    } else if (intValue == 512) {
                         str = "video/avc";
                     } else if (intValue == 1024) {
                         str = "video/av01";
                     }
                 }
-                str = "video/hevc";
+                str = null;
             }
-            switch (str.hashCode()) {
-                case -1664118616:
-                    if (str.equals("video/3gpp")) {
-                        c = 0;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case -1662735862:
-                    break;
-                case -1662541442:
-                    if (str.equals("video/hevc")) {
-                        c = 2;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 1187890754:
-                    if (str.equals("video/mp4v-es")) {
-                        c = 3;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 1331836730:
-                    if (str.equals("video/avc")) {
-                        c = 4;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 1599127256:
-                    if (str.equals("video/x-vnd.on2.vp8")) {
-                        c = 5;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 1599127257:
-                    if (str.equals("video/x-vnd.on2.vp9")) {
-                        c = 6;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                default:
-                    c = 65535;
-                    break;
+            mr4Var = mr4Var2;
+            mt3 mt3Var = (mt3) nm4Var.b;
+            zt2.C(this.X, mt3Var);
+            this.X = mt3Var;
+            this.U = mr4Var;
+            if (this.x0) {
+                this.z0 = true;
+                return null;
             }
-            switch (c) {
-                case 0:
-                case 1:
-                case 3:
-                case 5:
-                    return ((i * i2) * 3) / 4;
-                case 2:
-                    return Math.max(TLObject.FLAG_21, ((i * i2) * 3) / 4);
-                case 4:
-                    HashSet hashSet = ex6.a;
-                    String str2 = Build.MODEL;
-                    if (!"BRAVIA 4K 2015".equals(str2) && (!"Amazon".equals(Build.MANUFACTURER) || (!"KFSOWI".equals(str2) && (!"AFTS".equals(str2) || !nq6Var.f)))) {
-                        return (((hic.g(i2, 16) * hic.g(i, 16)) << 8) * 3) / 4;
-                    }
-                    break;
-                case 6:
-                    return ((i * i2) * 3) / 8;
+            uq6 uq6Var = this.c0;
+            if (uq6Var == null) {
+                this.h0 = null;
+                d0();
+                return null;
             }
-        }
-        return -1;
-    }
-
-    public static List L0(Context context, er4 er4Var, boolean z, boolean z2) {
-        List e;
-        String str = er4Var.t;
-        if (str == null) {
-            is5 is5Var = ks5.b;
-            return te9.e;
-        }
-        if (Build.VERSION.SDK_INT >= 26 && "video/dolby-vision".equals(str) && !lu5.b(context)) {
-            String c = wq6.c(er4Var);
-            if (c == null) {
-                is5 is5Var2 = ks5.b;
-                e = te9.e;
-            } else {
-                e = wq6.e(c, z, z2);
-            }
-            if (!e.isEmpty()) {
-                return e;
-            }
-        }
-        return wq6.g(er4Var, z, z2);
-    }
-
-    public static int M0(nq6 nq6Var, er4 er4Var) {
-        int i = er4Var.u;
-        List list = er4Var.w;
-        if (i == -1) {
-            return K0(nq6Var, er4Var);
-        }
-        int size = list.size();
-        int i2 = 0;
-        for (int i3 = 0; i3 < size; i3++) {
-            i2 += ((byte[]) list.get(i3)).length;
-        }
-        return er4Var.u + i2;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x00eb, code lost:
-    
-        if ((r7 + 1) >= 8) goto L73;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:0x00ed, code lost:
-    
-        if (r7 < 0) goto L72;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:56:0x00ef, code lost:
-    
-        r2 = ((cw7) r3.get(r7)).b.limit();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:66:0x00fc, code lost:
-    
-        r2 = r5.position();
-     */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x004c  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0134  */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0052  */
-    @Override // qq6
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean A0(sb3 sb3Var) {
-        boolean z;
-        ByteBuffer byteBuffer;
-        dw7 dw7Var;
-        et5 et5Var;
-        boolean z2 = false;
-        if (!P0(sb3Var)) {
-            boolean z3 = sb3Var.e < this.x;
-            xkc xkcVar = this.k1;
-            if (xkcVar != null) {
-                long j = xkcVar.a == -9223372036854775807L ? -9223372036854775807L : (long) (((r2 - r6) * xkcVar.c) + xkcVar.b);
-                if (j != -9223372036854775807L && j < this.j1) {
-                    z = true;
-                    if ((!z3 || z) && !sb3Var.hasSupplementalData()) {
-                        if (sb3Var.notDependedOn()) {
-                            o17 o17Var = this.i1;
-                            if (o17Var != null) {
-                                ByteBuffer byteBuffer2 = (ByteBuffer) o17Var.b;
-                                nq6 nq6Var = this.j0;
-                                nq6Var.getClass();
-                                if (nq6Var.b.equals("video/av01") && (byteBuffer = sb3Var.c) != null) {
-                                    boolean z4 = z3 || this.U1 <= 0;
-                                    ByteBuffer asReadOnlyBuffer = byteBuffer.asReadOnlyBuffer();
-                                    asReadOnlyBuffer.flip();
-                                    if (byteBuffer2.hasRemaining()) {
-                                        o17Var.X(s1f.b(byteBuffer2));
-                                        byteBuffer2.position(byteBuffer2.limit());
-                                    }
-                                    ArrayList b = s1f.b(asReadOnlyBuffer);
-                                    o17Var.X(b);
-                                    int size = b.size() - 1;
-                                    int i = 0;
-                                    while (size >= 0) {
-                                        cw7 cw7Var = (cw7) b.get(size);
-                                        byte b2 = cw7Var.a;
-                                        if (b2 != 2 && b2 != 15) {
-                                            if ((b2 == 3 && !z4) || ((b2 != 6 && b2 != 3) || (dw7Var = (dw7) o17Var.c) == null)) {
-                                                break;
-                                            }
-                                            try {
-                                                et5Var = new et5(dw7Var, cw7Var);
-                                            } catch (bw7 unused) {
-                                                et5Var = null;
-                                            }
-                                            if (et5Var != null) {
-                                                if (et5Var.b) {
-                                                    break;
-                                                }
-                                            } else {
-                                                break;
-                                            }
-                                        }
-                                        if (((cw7) b.get(size)).a == 6 || ((cw7) b.get(size)).a == 3) {
-                                            i++;
-                                        }
-                                        size--;
-                                    }
-                                    int limit = asReadOnlyBuffer.limit();
-                                    if (limit == 0) {
-                                        sb3Var.clear();
-                                    } else if (limit != asReadOnlyBuffer.limit()) {
-                                        pd0 pd0Var = this.m1;
-                                        pd0Var.getClass();
-                                        if (pd0Var.c + limit < asReadOnlyBuffer.capacity() && !sb3Var.getFlag(TLObject.FLAG_30)) {
-                                            ByteBuffer byteBuffer3 = sb3Var.c;
-                                            byteBuffer3.getClass();
-                                            byteBuffer3.position(limit);
-                                        }
-                                    }
+            yq6 yq6Var = this.j0;
+            yq6Var.getClass();
+            mr4 mr4Var3 = this.d0;
+            mr4Var3.getClass();
+            mt3 mt3Var2 = this.W;
+            mt3 mt3Var3 = this.X;
+            if (mt3Var2 != mt3Var3) {
+                if (mt3Var3 != null && mt3Var2 != null && mt3Var3.h() != null && mt3Var2.h() != null && pu4.class.equals(pu4.class) && mt3Var3.a().equals(mt3Var2.a())) {
+                    UUID uuid = n61.f;
+                    if (!uuid.equals(mt3Var2.a()) && !uuid.equals(mt3Var3.a())) {
+                        if (!yq6Var.f) {
+                            if (mt3Var3.e() != 2) {
+                                if (mt3Var3.e() == 3 || mt3Var3.e() == 4) {
+                                    String str3 = mr4Var.t;
+                                    str3.getClass();
                                 }
                             }
-                            if (z2) {
-                                if (!z3) {
-                                    this.U1++;
-                                }
-                                this.l1.add(Long.valueOf(sb3Var.e));
-                            }
-                            return z2;
                         }
-                        sb3Var.clear();
-                        z2 = true;
-                        if (z2) {
-                        }
-                        return z2;
                     }
                 }
-            }
-            z = false;
-            if (!z3) {
-            }
-            if (sb3Var.notDependedOn()) {
-            }
-            z2 = true;
-            if (z2) {
-            }
-            return z2;
-        }
-        return false;
-    }
-
-    @Override // qq6, th0
-    public final void B(long j, long j2) {
-        hmc hmcVar = this.r1;
-        if (hmcVar != null) {
-            try {
-                hmcVar.p(j, j2);
-            } catch (gmc e) {
-                throw e(e, e.a, false, 7001);
-            }
-        }
-        super.B(j, j2);
-    }
-
-    @Override // qq6
-    public final boolean B0() {
-        boolean z;
-        if (this.E0) {
-            er4 er4Var = this.d0;
-            long j = this.I;
-            if (j != -9223372036854775807L) {
-                if (this.U0 + 1 + j <= Long.MAX_VALUE - (this.P0.c + j)) {
-                    z = false;
-                    if (this.F1 != null || this.H1 || this.O1 || ((er4Var != null && er4Var.v > 0) || z || this.P0.h != -9223372036854775807L)) {
-                        return true;
-                    }
-                }
-            }
-            z = true;
-            if (this.F1 != null) {
-            }
-            return true;
-        }
-        return false;
-    }
-
-    @Override // qq6
-    public final boolean C0(nq6 nq6Var) {
-        return O0(nq6Var);
-    }
-
-    @Override // qq6
-    public final boolean D0() {
-        nq6 nq6Var = this.j0;
-        if (this.r1 != null && nq6Var != null) {
-            String str = nq6Var.a;
-            if (str.equals("c2.mtk.avc.decoder") || str.equals("c2.mtk.hevc.decoder") || str.equals("c2.mtk.vp9.decoder")) {
-                return true;
-            }
-        }
-        return super.D0();
-    }
-
-    @Override // qq6, th0
-    public final void E(float f, float f2) {
-        super.E(f, f2);
-        hmc hmcVar = this.r1;
-        if (hmcVar != null) {
-            hmcVar.e(f);
-        } else {
-            this.f1.g(f);
-        }
-        xkc xkcVar = this.k1;
-        if (xkcVar != null) {
-            xkcVar.c(f);
-        }
-    }
-
-    @Override // qq6
-    public final int F0(er4 er4Var) {
-        boolean z;
-        byte b = 0;
-        if (!jk7.m(er4Var.t)) {
-            return x07.a(0, 0, 0, 0);
-        }
-        boolean z2 = er4Var.x != null;
-        Context context = this.a1;
-        List L0 = L0(context, er4Var, z2, false);
-        if (z2 && L0.isEmpty()) {
-            L0 = L0(context, er4Var, false, false);
-        }
-        if (L0.isEmpty()) {
-            return x07.a(1, 0, 0, 0);
-        }
-        int i = er4Var.X;
-        if (i != 0 && i != 2) {
-            return x07.a(2, 0, 0, 0);
-        }
-        nq6 nq6Var = (nq6) L0.get(0);
-        boolean e = nq6Var.e(context, er4Var);
-        if (!e) {
-            for (int i2 = 1; i2 < L0.size(); i2++) {
-                nq6 nq6Var2 = (nq6) L0.get(i2);
-                if (nq6Var2.e(context, er4Var)) {
-                    z = false;
-                    e = true;
-                    nq6Var = nq6Var2;
-                    break;
-                }
-            }
-        }
-        z = true;
-        int i3 = e ? 4 : 3;
-        int i4 = nq6Var.f(er4Var) ? 16 : 8;
-        int i5 = nq6Var.g ? 64 : 0;
-        int i6 = z ? 128 : 0;
-        if (Build.VERSION.SDK_INT >= 26 && "video/dolby-vision".equals(er4Var.t) && !lu5.b(context)) {
-            i6 = 256;
-        }
-        if (e) {
-            List L02 = L0(context, er4Var, z2, true);
-            if (!L02.isEmpty()) {
-                HashMap hashMap = wq6.a;
-                ArrayList arrayList = new ArrayList(L02);
-                Collections.sort(arrayList, new i01(new rq6(context, er4Var, b), (byte) 6));
-                nq6 nq6Var3 = (nq6) arrayList.get(0);
-                if (nq6Var3.e(context, er4Var) && nq6Var3.f(er4Var)) {
-                    b = 32;
-                }
-            }
-        }
-        return i3 | i4 | b | i5 | i6;
-    }
-
-    @Override // th0
-    public final boolean I(long j) {
-        if (this.H0 == -9223372036854775807L || j < this.G1) {
-            return false;
-        }
-        long j2 = this.Q0;
-        return j2 == -9223372036854775807L || j > j2;
-    }
-
-    @Override // qq6
-    public final wb3 M(nq6 nq6Var, er4 er4Var, er4 er4Var2, boolean z) {
-        int i;
-        wb3 b = nq6Var.b(er4Var, er4Var2);
-        float f = er4Var.F;
-        float f2 = er4Var2.F;
-        int i2 = b.e;
-        pd0 pd0Var = this.m1;
-        pd0Var.getClass();
-        if (er4Var2.A > pd0Var.a || er4Var2.B > pd0Var.b) {
-            i2 |= 256;
-        }
-        if (M0(nq6Var, er4Var2) > pd0Var.c) {
-            i2 |= 64;
-        }
-        if (this.A1 != Integer.MIN_VALUE && (i = Build.VERSION.SDK_INT) < 31 && ((i != 30 || Build.MODEL.startsWith("MiTV")) && f != -1.0f && f2 != -1.0f && (!nq6Var.f || !z))) {
-            if (Math.abs((Math.max(f2, f) / Math.min(f2, f)) - Math.round(r10)) > 0.01f) {
-                i2 |= 65536;
-            }
-        }
-        int i3 = i2;
-        return new wb3(nq6Var.a, er4Var, er4Var2, i3 != 0 ? (byte) 0 : b.d, i3);
-    }
-
-    @Override // qq6
-    public final mq6 N(IllegalStateException illegalStateException, nq6 nq6Var) {
-        Surface surface = this.v1;
-        xq6 xq6Var = new xq6(illegalStateException, nq6Var);
-        System.identityHashCode(surface);
-        if (surface != null) {
-            surface.isValid();
-        }
-        return xq6Var;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:28:0x0052  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x006c A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x0055  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Surface N0(nq6 nq6Var) {
-        boolean z;
-        ik8 ik8Var;
-        hmc hmcVar = this.r1;
-        if (hmcVar != null) {
-            return hmcVar.b();
-        }
-        Surface surface = this.v1;
-        if (surface != null) {
-            return surface;
-        }
-        jk8 jk8Var = null;
-        if (V0(nq6Var)) {
-            return null;
-        }
-        v2f.p(W0(nq6Var));
-        jk8 jk8Var2 = this.w1;
-        if (jk8Var2 != null && jk8Var2.a != nq6Var.f) {
-            if (jk8Var2 != null) {
-                jk8Var2.release();
-                this.w1 = null;
-            } else {
-                jk8Var = jk8Var2;
-            }
-            jk8Var2 = jk8Var;
-        }
-        if (jk8Var2 != null) {
-            return jk8Var2;
-        }
-        Context context = this.a1;
-        boolean z2 = nq6Var.f;
-        boolean z3 = false;
-        if (!z2) {
-            int i = jk8.d;
-        } else if (!jk8.b(context)) {
-            z = false;
-            v2f.p(z);
-            ik8Var = new ik8("ExoPlayer:PlaceholderSurface");
-            int i2 = !z2 ? jk8.d : 0;
-            ik8Var.start();
-            Handler handler = new Handler(ik8Var.getLooper(), ik8Var);
-            ik8Var.b = handler;
-            ik8Var.a = new cv3(handler);
-            synchronized (ik8Var) {
-                ik8Var.b.obtainMessage(1, i2, 0).sendToTarget();
-                while (ik8Var.e == null && ik8Var.d == null && ik8Var.c == null) {
-                    try {
-                        ik8Var.wait();
-                    } catch (InterruptedException unused) {
-                        z3 = true;
-                    }
-                }
-            }
-            if (z3) {
-                Thread.currentThread().interrupt();
-            }
-            RuntimeException runtimeException = ik8Var.d;
-            if (runtimeException != null) {
-                throw runtimeException;
-            }
-            Error error = ik8Var.c;
-            if (error != null) {
-                throw error;
-            }
-            jk8 jk8Var3 = ik8Var.e;
-            jk8Var3.getClass();
-            this.w1 = jk8Var3;
-            return jk8Var3;
-        }
-        z = true;
-        v2f.p(z);
-        ik8Var = new ik8("ExoPlayer:PlaceholderSurface");
-        if (!z2) {
-        }
-        ik8Var.start();
-        Handler handler2 = new Handler(ik8Var.getLooper(), ik8Var);
-        ik8Var.b = handler2;
-        ik8Var.a = new cv3(handler2);
-        synchronized (ik8Var) {
-        }
-    }
-
-    public final boolean O0(nq6 nq6Var) {
-        if (this.r1 != null) {
-            return true;
-        }
-        Surface surface = this.v1;
-        return (surface != null && surface.isValid()) || V0(nq6Var) || W0(nq6Var);
-    }
-
-    public final boolean P0(sb3 sb3Var) {
-        if (m() || sb3Var.isLastSample()) {
-            return true;
-        }
-        long j = this.I;
-        return j == -9223372036854775807L || j - (sb3Var.e - this.P0.c) <= 100000;
-    }
-
-    public final void Q0() {
-        if (this.C1 > 0) {
-            this.h.getClass();
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = elapsedRealtime - this.B1;
-            int i = this.C1;
-            qib qibVar = this.c1;
-            Handler handler = (Handler) qibVar.b;
-            if (handler != null) {
-                handler.post(new vlc(qibVar, i, j));
-            }
-            this.C1 = 0;
-            this.B1 = elapsedRealtime;
-        }
-    }
-
-    public final void R0() {
-        jq6 jq6Var;
-        if (!this.O1 || (jq6Var = this.c0) == null) {
-            return;
-        }
-        this.Q1 = new ar6(this, jq6Var);
-        if (Build.VERSION.SDK_INT >= 33) {
-            Bundle bundle = new Bundle();
-            bundle.putInt("tunnel-peek", 1);
-            jq6Var.setParameters(bundle);
-        }
-    }
-
-    public final void S0(jq6 jq6Var, int i, long j) {
-        Surface surface;
-        Trace.beginSection("releaseOutputBuffer");
-        jq6Var.e(i, j);
-        Trace.endSection();
-        this.O0.e++;
-        this.D1 = 0;
-        if (this.r1 == null) {
-            imc imcVar = this.L1;
-            boolean equals = imcVar.equals(imc.d);
-            qib qibVar = this.c1;
-            if (!equals && !imcVar.equals(this.M1)) {
-                this.M1 = imcVar;
-                qibVar.u(imcVar);
-            }
-            wkc wkcVar = this.f1;
-            boolean z = wkcVar.e != 3;
-            wkcVar.e = 3;
-            wkcVar.k.getClass();
-            wkcVar.g = hic.T(SystemClock.elapsedRealtime());
-            if (!z || (surface = this.v1) == null) {
-                return;
-            }
-            qibVar.t(surface);
-            this.y1 = true;
-        }
-    }
-
-    public final void T0(Object obj) {
-        Surface surface = obj instanceof Surface ? (Surface) obj : null;
-        Surface surface2 = this.v1;
-        qib qibVar = this.c1;
-        if (surface2 == surface) {
-            if (surface != null) {
-                imc imcVar = this.M1;
-                if (imcVar != null) {
-                    qibVar.u(imcVar);
-                }
-                Surface surface3 = this.v1;
-                if (surface3 == null || !this.y1) {
-                    return;
-                }
-                qibVar.t(surface3);
-                return;
-            }
-            return;
-        }
-        this.v1 = surface;
-        hmc hmcVar = this.r1;
-        wkc wkcVar = this.f1;
-        if (hmcVar == null) {
-            wkcVar.f(surface);
-        }
-        boolean z = false;
-        this.y1 = false;
-        byte b = this.n;
-        jq6 jq6Var = this.c0;
-        if (jq6Var != null) {
-            if (this.r1 == null) {
-                nq6 nq6Var = this.j0;
-                nq6Var.getClass();
-                if (!O0(nq6Var) || this.n1) {
+                if (this.E0) {
+                    this.C0 = (byte) 1;
+                    this.D0 = (byte) 3;
+                } else {
                     t0();
                     d0();
+                }
+                return new vb3(yq6Var.a, mr4Var3, mr4Var, 0, 128);
+            }
+            boolean z2 = this.X != this.W;
+            vb3 M = M(yq6Var, mr4Var3, mr4Var, Y().g);
+            byte b2 = M.d;
+            if (b2 != 0) {
+                if (b2 == 1) {
+                    G0(mr4Var);
+                    this.d0 = mr4Var;
+                    if (!z2) {
+                        if (this.E0) {
+                            this.C0 = (byte) 1;
+                            if (D0()) {
+                                this.D0 = (byte) 3;
+                                i = 2;
+                            } else {
+                                this.D0 = (byte) 1;
+                            }
+                        }
+                    }
+                } else if (b2 == 2) {
+                    G0(mr4Var);
+                    this.A0 = true;
+                    this.B0 = (byte) 1;
+                    byte b3 = this.k0;
+                    if (b3 != 2 && (b3 != 1 || mr4Var.A != mr4Var3.A || mr4Var.B != mr4Var3.B)) {
+                        z = false;
+                    }
+                    this.n0 = z;
+                    this.d0 = mr4Var;
+                    if (z2) {
+                    }
                 } else {
-                    Surface N0 = N0(nq6Var);
-                    if (N0 != null) {
-                        try {
-                            jq6Var.k(N0);
-                        } catch (Throwable th) {
-                            th.printStackTrace();
-                            throw new slb(th);
-                        }
-                    } else {
-                        if (Build.VERSION.SDK_INT < 35) {
-                            knb.c();
-                            return;
-                        }
-                        jq6Var.d();
+                    if (b2 != 3) {
+                        xob.b();
+                        return null;
+                    }
+                    G0(mr4Var);
+                    this.d0 = mr4Var;
+                    if (z2) {
                     }
                 }
+                return (b2 != 0 || (this.c0 == uq6Var && this.D0 != 3)) ? M : new vb3(yq6Var.a, mr4Var3, mr4Var, 0, i);
             }
-            z = true;
+            if (this.E0) {
+                this.C0 = (byte) 1;
+                this.D0 = (byte) 3;
+            } else {
+                t0();
+                d0();
+            }
+            i = 0;
+            if (b2 != 0) {
+            }
         }
-        if (surface != null) {
-            imc imcVar2 = this.M1;
-            if (imcVar2 != null) {
-                qibVar.u(imcVar2);
+        if (!mr4Var2.w.isEmpty()) {
+            lr4 a = mr4Var2.a();
+            a.v = null;
+            mr4Var = new mr4(a);
+            mt3 mt3Var4 = (mt3) nm4Var.b;
+            zt2.C(this.X, mt3Var4);
+            this.X = mt3Var4;
+            this.U = mr4Var;
+            if (this.x0) {
             }
+        }
+        mr4Var = mr4Var2;
+        mt3 mt3Var42 = (mt3) nm4Var.b;
+        zt2.C(this.X, mt3Var42);
+        this.X = mt3Var42;
+        this.U = mr4Var;
+        if (this.x0) {
+        }
+    }
+
+    public abstract void l0(mr4 mr4Var, MediaFormat mediaFormat);
+
+    public void n0(long j) {
+        this.Q0 = Math.max(j, this.Q0);
+        while (true) {
+            ArrayDeque arrayDeque = this.R;
+            if (arrayDeque.isEmpty() || j < ((ar6) arrayDeque.peek()).a) {
+                return;
+            }
+            ar6 ar6Var = (ar6) arrayDeque.poll();
+            ar6Var.getClass();
+            z0(ar6Var);
+            o0();
+        }
+    }
+
+    public abstract void o0();
+
+    @Override // th0
+    public void q() {
+        this.U = null;
+        z0(ar6.i);
+        this.R.clear();
+        if (!this.x0) {
+            S();
         } else {
-            this.M1 = null;
-            hmc hmcVar2 = this.r1;
-            if (hmcVar2 != null) {
-                hmcVar2.k();
-            }
+            this.x0 = false;
+            v0();
+        }
+    }
+
+    public final void q0() {
+        byte b = this.D0;
+        if (b == 1) {
+            R();
+            return;
         }
         if (b == 2) {
-            hmc hmcVar3 = this.r1;
-            if (hmcVar3 != null) {
-                hmcVar3.q(z);
-            } else {
-                wkcVar.c(z);
-            }
-        }
-        R0();
-    }
-
-    @Override // qq6
-    public final int U(sb3 sb3Var) {
-        if (Build.VERSION.SDK_INT >= 34) {
-            return ((this.F1 != null || this.O1) && sb3Var.e < this.x && !P0(sb3Var)) ? 32 : 0;
-        }
-        return 0;
-    }
-
-    public final boolean U0(long j, long j2, boolean z, boolean z2) {
-        int F;
-        if (this.r1 != null && this.b1) {
-            j2 -= -this.S1;
-        }
-        if (j >= -500000 || z || (F = F(j2)) == 0) {
-            return false;
-        }
-        this.G1 = j2;
-        boolean z3 = this.f1.h != -9223372036854775807L;
-        PriorityQueue priorityQueue = this.l1;
-        Iterator it = priorityQueue.iterator();
-        int i = 0;
-        int i2 = 0;
-        while (it.hasNext()) {
-            if (((Long) it.next()).longValue() < this.x || z3) {
-                i2++;
-            } else {
-                i++;
-            }
-        }
-        priorityQueue.clear();
-        pb3 pb3Var = this.O0;
-        if (z2) {
-            int i3 = pb3Var.d + F;
-            pb3Var.f += this.E1;
-            pb3Var.d = i3 + i + i2;
+            R();
+            H0();
+        } else if (b != 3) {
+            this.K0 = true;
+            u0();
         } else {
-            pb3Var.j++;
-            Y0(F + i, this.E1);
-            this.O0.d += i2;
-        }
-        if (S()) {
+            t0();
             d0();
         }
-        hmc hmcVar = this.r1;
-        if (hmcVar != null) {
-            hmcVar.n(false);
-        }
-        return true;
     }
 
-    @Override // qq6
-    public final float V(float f, er4 er4Var, er4[] er4VarArr) {
-        nq6 nq6Var;
-        float f2 = -1.0f;
-        for (er4 er4Var2 : er4VarArr) {
-            float f3 = er4Var2.F;
-            if (f3 != -1.0f) {
-                f2 = Math.max(f2, f3);
+    public abstract boolean r0(long j, long j2, uq6 uq6Var, ByteBuffer byteBuffer, int i, int i2, int i3, long j3, boolean z, boolean z2, mr4 mr4Var);
+
+    @Override // th0
+    public void s(long j, boolean z, boolean z2) {
+        ArrayDeque arrayDeque = this.R;
+        if (!arrayDeque.isEmpty()) {
+            this.P0 = (ar6) arrayDeque.getLast();
+        }
+        arrayDeque.clear();
+        if (z2) {
+            this.J0 = false;
+            this.K0 = false;
+            this.M0 = false;
+            if (this.x0) {
+                v0();
+            } else if (S()) {
+                d0();
             }
-        }
-        if (f2 == -1.0f && this.c0 != null) {
-            if (this.h1.a() != -9223372036854775807L) {
-                f2 = 1.0E9f / r11.a();
+            if (this.P0.d.s() > 0) {
+                this.L0 = true;
             }
+            this.P0.d.f();
+            this.P0.g = false;
         }
-        float f4 = f2 == -1.0f ? -1.0f : f2 * f;
-        if (this.F1 == null || (nq6Var = this.j0) == null) {
-            return f4;
-        }
-        int i = er4Var.A;
-        int i2 = er4Var.B;
-        float f5 = -3.4028235E38f;
-        if (nq6Var.i) {
-            float f6 = nq6Var.l;
-            if (f6 != -3.4028235E38f && nq6Var.j == i && nq6Var.k == i2) {
-                f5 = f6;
-            } else {
-                f5 = 1024.0f;
-                if (!nq6Var.g(i, i2, 1024.0d)) {
-                    float f7 = 0.0f;
-                    while (true) {
-                        float f8 = f5 - f7;
-                        if (Math.abs(f8) <= 5.0f) {
-                            break;
-                        }
-                        float f9 = (f8 / 2.0f) + f7;
-                        if (nq6Var.g(i, i2, f9)) {
-                            f7 = f9;
-                        } else {
-                            f5 = f9;
-                        }
-                    }
-                    f5 = f7;
-                }
-                nq6Var.l = f5;
-                nq6Var.j = i;
-                nq6Var.k = i2;
-            }
-        }
-        return f4 != -1.0f ? Math.max(f4, f5) : f5;
     }
 
-    public boolean V0(nq6 nq6Var) {
-        return Build.VERSION.SDK_INT >= 35 && nq6Var.h;
-    }
-
-    @Override // qq6
-    public final ArrayList W(er4 er4Var, boolean z) {
-        boolean z2 = this.O1;
-        Context context = this.a1;
-        List L0 = L0(context, er4Var, z, z2);
-        HashMap hashMap = wq6.a;
-        ArrayList arrayList = new ArrayList(L0);
-        Collections.sort(arrayList, new i01(new rq6(context, er4Var, (byte) 0), (byte) 6));
-        return arrayList;
-    }
-
-    public boolean W0(nq6 nq6Var) {
-        if (this.O1 || J0(nq6Var.a)) {
+    public final boolean s0(int i) {
+        nm4 nm4Var = this.c;
+        nm4Var.i();
+        rb3 rb3Var = this.M;
+        rb3Var.clear();
+        int A = A(nm4Var, rb3Var, i | 4);
+        if (A == -5) {
+            k0(nm4Var);
+            return true;
+        }
+        if (A != -4 || !rb3Var.isEndOfStream()) {
             return false;
         }
-        return !nq6Var.f || jk8.b(this.a1);
-    }
-
-    public final void X0(jq6 jq6Var, int i) {
-        Trace.beginSection("skipVideoBuffer");
-        jq6Var.c(i);
-        Trace.endSection();
-        this.O0.f++;
-    }
-
-    public final void Y0(int i, int i2) {
-        pb3 pb3Var = this.O0;
-        pb3Var.h += i;
-        int i3 = i + i2;
-        pb3Var.g += i3;
-        this.C1 += i3;
-        int i4 = this.D1 + i3;
-        this.D1 = i4;
-        pb3Var.i = Math.max(i4, pb3Var.i);
-        byte b = this.d1;
-        if (b <= 0 || this.C1 < b) {
-            return;
-        }
-        Q0();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:100:0x0127, code lost:
-    
-        r3 = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:99:0x012a, code lost:
-    
-        r15 = r9;
-     */
-    @Override // qq6
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final rp Z(nq6 nq6Var, er4 er4Var, MediaCrypto mediaCrypto, float f) {
-        tn2 tn2Var;
-        int i;
-        pd0 pd0Var;
-        int i2;
-        int i3;
-        Point point;
-        int i4;
-        MediaCodecInfo.VideoCapabilities videoCapabilities;
-        int i5;
-        boolean z;
-        Pair b;
-        int K0;
-        String str = nq6Var.c;
-        er4[] er4VarArr = this.s;
-        er4VarArr.getClass();
-        int i6 = er4Var.A;
-        float f2 = er4Var.F;
-        tn2 tn2Var2 = er4Var.L;
-        int i7 = er4Var.B;
-        int M0 = M0(nq6Var, er4Var);
-        if (er4VarArr.length == 1) {
-            if (M0 != -1 && (K0 = K0(nq6Var, er4Var)) != -1) {
-                M0 = Math.min((int) (M0 * 1.5f), K0);
-            }
-            pd0Var = new pd0(i6, i7, M0);
-            tn2Var = tn2Var2;
-            i = i7;
-        } else {
-            int length = er4VarArr.length;
-            int i8 = i6;
-            int i9 = i7;
-            int i10 = 0;
-            boolean z2 = false;
-            while (i10 < length) {
-                er4 er4Var2 = er4VarArr[i10];
-                er4[] er4VarArr2 = er4VarArr;
-                if (tn2Var2 != null && er4Var2.L == null) {
-                    dr4 a = er4Var2.a();
-                    a.K = tn2Var2;
-                    er4Var2 = new er4(a);
-                }
-                wb3 b2 = nq6Var.b(er4Var, er4Var2);
-                int i11 = length;
-                int i12 = er4Var2.B;
-                if (b2.d != 0) {
-                    int i13 = er4Var2.A;
-                    i5 = i10;
-                    z2 |= i13 == -1 || i12 == -1;
-                    i8 = Math.max(i8, i13);
-                    i9 = Math.max(i9, i12);
-                    M0 = Math.max(M0, M0(nq6Var, er4Var2));
-                } else {
-                    i5 = i10;
-                }
-                length = i11;
-                i10 = i5 + 1;
-                er4VarArr = er4VarArr2;
-            }
-            if (z2) {
-                amd.f("MediaCodecVideoRenderer", "Resolutions unknown. Codec max resolution: " + i8 + "x" + i9);
-                boolean z3 = i7 > i6;
-                boolean z4 = z3;
-                if (z3) {
-                    i3 = i6;
-                    i2 = i7;
-                } else {
-                    i2 = i6;
-                    i3 = i7;
-                }
-                float f3 = i3 / i2;
-                int i14 = 0;
-                while (true) {
-                    tn2Var = tn2Var2;
-                    if (i14 >= 9) {
-                        break;
-                    }
-                    int i15 = V1[i14];
-                    int i16 = i14;
-                    int i17 = (int) (i15 * f3);
-                    if (i15 <= i2 || i17 <= i3) {
-                        break;
-                    }
-                    if (!z4) {
-                        i15 = i17;
-                        i17 = i15;
-                    }
-                    int i18 = i2;
-                    MediaCodecInfo.CodecCapabilities codecCapabilities = nq6Var.d;
-                    if (codecCapabilities == null || (videoCapabilities = codecCapabilities.getVideoCapabilities()) == null) {
-                        i4 = i3;
-                        point = null;
-                    } else {
-                        int widthAlignment = videoCapabilities.getWidthAlignment();
-                        i4 = i3;
-                        int heightAlignment = videoCapabilities.getHeightAlignment();
-                        point = new Point(hic.g(i17, widthAlignment) * widthAlignment, hic.g(i15, heightAlignment) * heightAlignment);
-                    }
-                    if (point != null) {
-                        i = i7;
-                        if (nq6Var.g(point.x, point.y, f2)) {
-                            break;
-                        }
-                    } else {
-                        i = i7;
-                    }
-                    i14 = i16 + 1;
-                    i7 = i;
-                    tn2Var2 = tn2Var;
-                    i2 = i18;
-                    i3 = i4;
-                }
-                if (point != null) {
-                    i8 = Math.max(i8, point.x);
-                    i9 = Math.max(i9, point.y);
-                    dr4 a2 = er4Var.a();
-                    a2.z = i8;
-                    a2.A = i9;
-                    M0 = Math.max(M0, K0(nq6Var, new er4(a2)));
-                    amd.f("MediaCodecVideoRenderer", "Codec max resolution adjusted to: " + i8 + "x" + i9);
-                }
-            } else {
-                tn2Var = tn2Var2;
-                i = i7;
-            }
-            pd0Var = new pd0(i8, i9, M0);
-        }
-        this.m1 = pd0Var;
-        int i19 = this.O1 ? this.P1 : 0;
-        MediaFormat mediaFormat = new MediaFormat();
-        mediaFormat.setString("mime", str);
-        mediaFormat.setInteger("width", i6);
-        mediaFormat.setInteger("height", i);
-        e0f.b(mediaFormat, er4Var.w);
-        if (f2 != -1.0f) {
-            mediaFormat.setFloat("frame-rate", f2);
-        }
-        e0f.a(mediaFormat, "rotation-degrees", er4Var.G);
-        if (tn2Var != null) {
-            tn2 tn2Var3 = tn2Var;
-            e0f.a(mediaFormat, "color-transfer", tn2Var3.c);
-            e0f.a(mediaFormat, "color-standard", tn2Var3.a);
-            e0f.a(mediaFormat, "color-range", tn2Var3.b);
-            byte[] bArr = tn2Var3.d;
-            if (bArr != null) {
-                mediaFormat.setByteBuffer("hdr-static-info", ByteBuffer.wrap(bArr));
-            }
-        }
-        if ("video/dolby-vision".equals(er4Var.t) && (b = jm2.b(er4Var)) != null) {
-            e0f.a(mediaFormat, "profile", ((Integer) b.first).intValue());
-        }
-        mediaFormat.setInteger("max-width", pd0Var.a);
-        mediaFormat.setInteger("max-height", pd0Var.b);
-        e0f.a(mediaFormat, "max-input-size", pd0Var.c);
-        mediaFormat.setInteger("priority", 0);
-        if (f != -1.0f) {
-            mediaFormat.setFloat("operating-rate", f);
-        }
-        if (this.e1) {
-            z = true;
-            mediaFormat.setInteger("no-post-process", 1);
-            mediaFormat.setInteger("auto-frc", 0);
-        } else {
-            z = true;
-        }
-        if (i19 != 0) {
-            mediaFormat.setFeatureEnabled("tunneled-playback", z);
-            mediaFormat.setInteger("audio-session-id", i19);
-        }
-        if (Build.VERSION.SDK_INT >= 35) {
-            mediaFormat.setInteger("importance", Math.max(0, -this.N1));
-        }
-        K(mediaFormat);
-        Surface N0 = N0(nq6Var);
-        if (this.r1 != null && !hic.O(this.a1)) {
-            mediaFormat.setInteger("allow-frame-drop", 0);
-        }
-        return new rp(nq6Var, mediaFormat, er4Var, N0, mediaCrypto, null);
-    }
-
-    public final void Z0(long j) {
-        pb3 pb3Var = this.O0;
-        pb3Var.k += j;
-        pb3Var.l++;
-        this.I1 += j;
-        this.J1++;
-    }
-
-    @Override // qq6
-    public final void a0(sb3 sb3Var) {
-        ByteBuffer byteBuffer = sb3Var.f;
-        if (byteBuffer == null || byteBuffer.remaining() < 7) {
-            return;
-        }
-        byte b = byteBuffer.get();
-        short s = byteBuffer.getShort();
-        short s2 = byteBuffer.getShort();
-        byte b2 = byteBuffer.get();
-        byte b3 = byteBuffer.get();
-        byteBuffer.position(0);
-        if (b == -75 && s == 60 && s2 == 1 && b2 == 4 && (b3 == 0 || b3 == 1)) {
-            if (this.p1) {
-                byte[] bArr = new byte[byteBuffer.remaining()];
-                byteBuffer.get(bArr);
-                byteBuffer.position(0);
-                jq6 jq6Var = this.c0;
-                jq6Var.getClass();
-                Bundle bundle = new Bundle();
-                bundle.putByteArray("hdr10-plus-info", bArr);
-                jq6Var.setParameters(bundle);
-                return;
-            }
-            return;
-        }
-        if (Build.VERSION.SDK_INT >= 37) {
-            byte[] bArr2 = jm2.a;
-            int remaining = byteBuffer.remaining();
-            byte[] bArr3 = jm2.d;
-            if (remaining >= bArr3.length) {
-                int position = byteBuffer.position();
-                for (int i = 0; i < bArr3.length; i++) {
-                    if (byteBuffer.get(position + i) != bArr3[i]) {
-                        return;
-                    }
-                }
-                byteBuffer.position(5);
-                int remaining2 = byteBuffer.remaining();
-                byte[] bArr4 = new byte[remaining2];
-                byteBuffer.get(bArr4);
-                byteBuffer.position(0);
-                boolean z = remaining2 > 0;
-                this.q1 = z;
-                if (z) {
-                    Bundle bundle2 = new Bundle();
-                    bundle2.putByteArray("hdr-st2094-50-info", bArr4);
-                    jq6 jq6Var2 = this.c0;
-                    jq6Var2.getClass();
-                    jq6Var2.setParameters(bundle2);
-                }
-            }
-        }
-    }
-
-    @Override // qq6, th0, rl8
-    public final void d(int i, Object obj) {
-        if (i == 1) {
-            T0(obj);
-            return;
-        }
-        if (i == 7) {
-            obj.getClass();
-            ukc ukcVar = (ukc) obj;
-            this.R1 = ukcVar;
-            hmc hmcVar = this.r1;
-            if (hmcVar != null) {
-                hmcVar.s(ukcVar);
-                return;
-            }
-            return;
-        }
-        if (i == 10) {
-            obj.getClass();
-            int intValue = ((Integer) obj).intValue();
-            if (this.P1 != intValue) {
-                this.P1 = intValue;
-                if (this.O1) {
-                    t0();
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        if (i == 4) {
-            obj.getClass();
-            int intValue2 = ((Integer) obj).intValue();
-            this.z1 = intValue2;
-            jq6 jq6Var = this.c0;
-            if (jq6Var != null) {
-                jq6Var.i(intValue2);
-                return;
-            }
-            return;
-        }
-        if (i == 5) {
-            obj.getClass();
-            int intValue3 = ((Integer) obj).intValue();
-            this.A1 = intValue3;
-            hmc hmcVar2 = this.r1;
-            if (hmcVar2 != null) {
-                hmcVar2.j(intValue3);
-                return;
-            }
-            blc blcVar = this.f1.b;
-            if (blcVar.i != intValue3) {
-                blcVar.i = intValue3;
-                blcVar.c(true);
-                return;
-            }
-            return;
-        }
-        if (i == 13) {
-            obj.getClass();
-            List list = (List) obj;
-            if (list.equals(vkc.a)) {
-                hmc hmcVar3 = this.r1;
-                if (hmcVar3 == null || !hmcVar3.v()) {
-                    return;
-                }
-                this.r1.t();
-                return;
-            }
-            this.u1 = list;
-            hmc hmcVar4 = this.r1;
-            if (hmcVar4 != null) {
-                hmcVar4.o(list);
-                return;
-            }
-            return;
-        }
-        if (i == 14) {
-            obj.getClass();
-            hsa hsaVar = (hsa) obj;
-            if (hsaVar.a == 0 || hsaVar.b == 0) {
-                return;
-            }
-            this.x1 = hsaVar;
-            hmc hmcVar5 = this.r1;
-            if (hmcVar5 != null) {
-                Surface surface = this.v1;
-                surface.getClass();
-                hmcVar5.c(surface, hsaVar);
-                return;
-            }
-            return;
-        }
-        switch (i) {
-            case 16:
-                obj.getClass();
-                this.N1 = ((Integer) obj).intValue();
-                jq6 jq6Var2 = this.c0;
-                if (jq6Var2 != null && Build.VERSION.SDK_INT >= 35) {
-                    Bundle bundle = new Bundle();
-                    bundle.putInt("importance", Math.max(0, -this.N1));
-                    jq6Var2.setParameters(bundle);
-                    break;
-                }
-                break;
-            case 17:
-                Surface surface2 = this.v1;
-                T0(null);
-                obj.getClass();
-                ((br6) obj).d(1, surface2);
-                break;
-            case 18:
-                boolean z = this.F1 != null;
-                p0a p0aVar = (p0a) obj;
-                this.F1 = p0aVar;
-                if (z != (p0aVar != null)) {
-                    G0(this.d0);
-                    break;
-                }
-                break;
-            default:
-                super.d(i, obj);
-                break;
-        }
-    }
-
-    @Override // th0
-    public final void f() {
-        hmc hmcVar = this.r1;
-        if (hmcVar == null) {
-            wkc wkcVar = this.f1;
-            if (wkcVar.e == 0) {
-                wkcVar.e = 1;
-                return;
-            }
-            return;
-        }
-        int i = this.t1;
-        if (i == 0 || i == 1) {
-            this.t1 = 0;
-        } else {
-            hmcVar.w();
-        }
-    }
-
-    @Override // qq6
-    public final boolean f0(er4 er4Var) {
-        hmc hmcVar = this.r1;
-        if (hmcVar == null || hmcVar.v()) {
-            return true;
-        }
-        try {
-            return this.r1.m(er4Var);
-        } catch (gmc e) {
-            throw this.e(e, er4Var, false, 7000);
-        }
-    }
-
-    @Override // qq6
-    public final void g0(Exception exc) {
-        amd.d("MediaCodecVideoRenderer", "Video codec error", exc);
-        qib qibVar = this.c1;
-        Handler handler = (Handler) qibVar.b;
-        if (handler != null) {
-            handler.post(new cac(qibVar, exc, (byte) 25));
-        }
-    }
-
-    @Override // qq6
-    public final void h0(long j, long j2, String str) {
-        String str2;
-        boolean z;
-        MediaCodecInfo.CodecProfileLevel[] codecProfileLevelArr;
-        qib qibVar = this.c1;
-        Handler handler = (Handler) qibVar.b;
-        if (handler != null) {
-            str2 = str;
-            handler.post(new l40((Object) qibVar, (Object) str2, j, j2, (byte) 17));
-        } else {
-            str2 = str;
-        }
-        this.n1 = J0(str2);
-        nq6 nq6Var = this.j0;
-        nq6Var.getClass();
-        boolean z2 = false;
-        if (Build.VERSION.SDK_INT >= 29 && "video/x-vnd.on2.vp9".equals(nq6Var.b)) {
-            MediaCodecInfo.CodecCapabilities codecCapabilities = nq6Var.d;
-            if (codecCapabilities == null || (codecProfileLevelArr = codecCapabilities.profileLevels) == null) {
-                codecProfileLevelArr = new MediaCodecInfo.CodecProfileLevel[0];
-            }
-            for (MediaCodecInfo.CodecProfileLevel codecProfileLevel : codecProfileLevelArr) {
-                if (codecProfileLevel.profile == 16384) {
-                    z = true;
-                    break;
-                }
-            }
-        }
-        z = false;
-        this.p1 = z;
-        if (Build.VERSION.SDK_INT < 37) {
-            nq6 nq6Var2 = this.j0;
-            nq6Var2.getClass();
-            if (nq6Var2.b.equals("video/av01")) {
-                z2 = true;
-            }
-        }
-        this.o1 = z2;
-        R0();
-    }
-
-    @Override // qq6
-    public final void i0(hm2 hm2Var) {
-        qib qibVar = this.c1;
-        Handler handler = (Handler) qibVar.b;
-        if (handler != null) {
-            handler.post(new cac(qibVar, hm2Var, (byte) 23));
-        }
-    }
-
-    @Override // qq6
-    public final void j0(String str) {
-        qib qibVar = this.c1;
-        Handler handler = (Handler) qibVar.b;
-        if (handler != null) {
-            handler.post(new cac(qibVar, str, (byte) 26));
-        }
-    }
-
-    @Override // qq6
-    public final wb3 k0(em4 em4Var) {
-        wb3 k0 = super.k0(em4Var);
-        this.q1 = false;
-        er4 er4Var = (er4) em4Var.c;
-        er4Var.getClass();
-        qib qibVar = this.c1;
-        Handler handler = (Handler) qibVar.b;
-        if (handler != null) {
-            handler.post(new tyb((Object) qibVar, (Object) er4Var, (Object) k0, (byte) 15));
-        }
-        xkc xkcVar = this.k1;
-        if (xkcVar != null) {
-            xkcVar.b();
-        }
-        return k0;
-    }
-
-    @Override // th0
-    public final String l() {
-        return "MediaCodecVideoRenderer";
-    }
-
-    @Override // qq6
-    public final void l0(er4 er4Var, MediaFormat mediaFormat) {
-        int integer;
-        int i;
-        jq6 jq6Var = this.c0;
-        if (jq6Var != null) {
-            jq6Var.i(this.z1);
-        }
-        if (this.O1) {
-            i = er4Var.A;
-            integer = er4Var.B;
-        } else {
-            mediaFormat.getClass();
-            if (mediaFormat.containsKey("crop-right") && mediaFormat.containsKey("crop-left") && mediaFormat.containsKey("crop-bottom") && mediaFormat.containsKey("crop-top")) {
-                int integer2 = (mediaFormat.getInteger("crop-right") - mediaFormat.getInteger("crop-left")) + 1;
-                int integer3 = (mediaFormat.getInteger("crop-bottom") - mediaFormat.getInteger("crop-top")) + 1;
-                i = integer2;
-                integer = integer3;
-            } else {
-                int integer4 = mediaFormat.getInteger("width");
-                integer = mediaFormat.getInteger("height");
-                i = integer4;
-            }
-        }
-        float f = er4Var.I;
-        int i2 = er4Var.G;
-        if (i2 == 90 || i2 == 270) {
-            f = 1.0f / f;
-            int i3 = integer;
-            integer = i;
-            i = i3;
-        }
-        this.L1 = new imc(f, i, integer);
-        hmc hmcVar = this.r1;
-        if (hmcVar == null || !this.T1) {
-            float f2 = er4Var.F;
-            sm4 sm4Var = this.h1;
-            sm4Var.f = f2;
-            sm4Var.a.c();
-            sm4Var.b.c();
-            sm4Var.c = false;
-            sm4Var.d = -9223372036854775807L;
-            sm4Var.e = 0;
-            sm4Var.c();
-        } else {
-            if (i <= 0 || integer <= 0) {
-                return;
-            }
-            dr4 a = er4Var.a();
-            a.z = i;
-            a.A = integer;
-            a.H = f;
-            er4 er4Var2 = new er4(a);
-            int i4 = this.t1;
-            List list = this.u1;
-            if (list == null) {
-                is5 is5Var = ks5.b;
-                list = te9.e;
-            }
-            hmcVar.g(er4Var2, this.P0.b, i4, list);
-            this.t1 = 2;
-        }
-        this.T1 = false;
-    }
-
-    @Override // th0
-    public final boolean n() {
-        if (!this.K0) {
-            return false;
-        }
-        hmc hmcVar = this.r1;
-        return hmcVar == null || hmcVar.a();
-    }
-
-    @Override // qq6
-    public final void n0(long j) {
-        super.n0(j);
-        if (this.O1) {
-            return;
-        }
-        this.E1--;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0027, code lost:
-    
-        if (android.os.SystemClock.elapsedRealtime() < r6.s0) goto L12;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0030  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0035  */
-    @Override // th0
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean o() {
-        boolean z;
-        hmc hmcVar;
-        if (this.U != null) {
-            if (!p() && this.u0 < 0) {
-                if (this.s0 != -9223372036854775807L) {
-                    this.h.getClass();
-                }
-            }
-            z = true;
-            hmcVar = this.r1;
-            if (hmcVar == null) {
-                return hmcVar.r(z);
-            }
-            if (z && (this.c0 == null || this.O1)) {
-                return true;
-            }
-            return this.f1.b(z);
-        }
-        z = false;
-        hmcVar = this.r1;
-        if (hmcVar == null) {
-        }
-    }
-
-    @Override // qq6
-    public final void o0() {
-        hmc hmcVar = this.r1;
-        if (hmcVar != null) {
-            hmcVar.i();
-            long j = this.S1;
-            if (j == -9223372036854775807L) {
-                j = this.P0.b;
-                this.S1 = j;
-            }
-            this.r1.h(-j);
-        } else {
-            this.f1.e(2);
-        }
-        this.T1 = true;
-        R0();
-    }
-
-    @Override // qq6
-    public final void p0(sb3 sb3Var) {
-        ByteBuffer byteBuffer;
-        int i;
-        int i2;
-        ByteBuffer byteBuffer2;
-        tn2 tn2Var;
-        nq6 nq6Var = this.j0;
-        nq6Var.getClass();
-        String str = nq6Var.b;
-        if (str.equals("video/av01") && (byteBuffer2 = sb3Var.c) != null) {
-            er4 er4Var = this.d0;
-            boolean z = (er4Var == null || (tn2Var = er4Var.L) == null || tn2Var.e <= 8) ? false : true;
-            if (this.q1 && !byteBuffer2.isReadOnly()) {
-                oz0.b(byteBuffer2, false);
-            } else if (z && this.o1 && !byteBuffer2.isReadOnly()) {
-                oz0.b(byteBuffer2, true);
-            }
-            o17 o17Var = this.i1;
-            if (o17Var != null && sb3Var.isKeyFrame()) {
-                int position = byteBuffer2.position();
-                int limit = byteBuffer2.limit();
-                byteBuffer2.limit(Math.min(limit, position + 500));
-                ByteBuffer byteBuffer3 = (ByteBuffer) o17Var.b;
-                byteBuffer3.clear();
-                byteBuffer3.put(byteBuffer2);
-                byteBuffer3.flip();
-                byteBuffer2.position(position);
-                byteBuffer2.limit(limit);
-            }
-        } else if (str.equals("video/hevc") && (byteBuffer = sb3Var.c) != null && this.q1 && !byteBuffer.isReadOnly()) {
-            ByteBuffer byteBuffer4 = sb3Var.c;
-            int position2 = byteBuffer4.position();
-            int limit2 = byteBuffer4.limit();
-            if (limit2 - position2 >= 4) {
-                while (position2 < limit2) {
-                    int a = dve.a(byteBuffer4, position2, limit2);
-                    if (a == limit2 || (i = a + 3) >= limit2 || ((i2 = (byteBuffer4.get(i) & 126) >> 1) >= 0 && i2 <= 31)) {
-                        break;
-                    }
-                    if (i2 == 39) {
-                        int i3 = a + 5;
-                        i = dve.a(byteBuffer4, i3, limit2);
-                        int i4 = 0;
-                        while (i3 < i) {
-                            int i5 = 0;
-                            while (true) {
-                                if (i3 >= i) {
-                                    break;
-                                }
-                                int i6 = byteBuffer4.get(i3) & 255;
-                                if (i6 != 3 || i4 < 2) {
-                                    i4 = i6 == 0 ? i4 + 1 : 0;
-                                    int i7 = i3 + 1;
-                                    i5 += i6;
-                                    if (i6 != 255) {
-                                        if (i5 == 4) {
-                                            byteBuffer4.put(i3, (byte) -2);
-                                        }
-                                        i3 = i7;
-                                    } else {
-                                        i3 = i7;
-                                    }
-                                } else {
-                                    i3++;
-                                    i4 = 0;
-                                }
-                            }
-                            if (i3 < i) {
-                                int i8 = 0;
-                                while (i3 < i) {
-                                    int i9 = byteBuffer4.get(i3) & 255;
-                                    if (i9 != 3 || i4 < 2) {
-                                        i4 = i9 == 0 ? i4 + 1 : 0;
-                                        i3++;
-                                        i8 += i9;
-                                        if (i9 != 255) {
-                                            break;
-                                        }
-                                    } else {
-                                        i3++;
-                                        i4 = 0;
-                                    }
-                                }
-                                int i10 = 0;
-                                while (i10 < i8 && i3 < i) {
-                                    int i11 = i3 + 1;
-                                    int i12 = byteBuffer4.get(i3) & 255;
-                                    if (i12 == 3 && i4 >= 2) {
-                                        i10--;
-                                    } else if (i12 == 0) {
-                                        i4++;
-                                        i10++;
-                                        i3 = i11;
-                                    }
-                                    i4 = 0;
-                                    i10++;
-                                    i3 = i11;
-                                }
-                            }
-                        }
-                    }
-                    position2 = i;
-                }
-            }
-        }
-        this.U1 = 0;
-        int U = U(sb3Var);
-        if ((Build.VERSION.SDK_INT < 34 || (U & 32) == 0) && !this.O1) {
-            this.E1++;
-        }
-    }
-
-    @Override // qq6, th0
-    public final void q() {
-        qib qibVar = this.c1;
-        this.M1 = null;
-        R0();
-        this.y1 = false;
-        this.Q1 = null;
-        this.H1 = B0();
-        try {
-            super.q();
-        } finally {
-            qibVar.l(this.O0);
-            qibVar.u(imc.d);
-        }
-    }
-
-    @Override // th0
-    public final void r(boolean z, boolean z2) {
-        hmc hmcVar;
-        this.O0 = new pb3();
-        ag9 ag9Var = this.d;
-        ag9Var.getClass();
-        boolean z3 = ag9Var.b;
-        byte b = 0;
-        v2f.p((z3 && this.P1 == 0) ? false : true);
-        if (this.O1 != z3) {
-            this.O1 = z3;
-            t0();
-        }
-        pb3 pb3Var = this.O0;
-        qib qibVar = this.c1;
-        Handler handler = (Handler) qibVar.b;
-        if (handler != null) {
-            handler.post(new wlc(qibVar, pb3Var, b));
-        }
-        boolean z4 = this.s1;
-        wkc wkcVar = this.f1;
-        if (!z4) {
-            if (this.u1 != null && this.r1 == null) {
-                so3 so3Var = new so3(this.a1, wkcVar);
-                so3Var.a = true;
-                long j = this.j1;
-                so3Var.c = j != -9223372036854775807L ? -j : -9223372036854775807L;
-                rmb rmbVar = this.h;
-                rmbVar.getClass();
-                so3Var.g = rmbVar;
-                v2f.p(!so3Var.b);
-                if (((bl8) so3Var.f) == null) {
-                    so3Var.f = new bl8();
-                }
-                dl8 dl8Var = new dl8(so3Var);
-                so3Var.b = true;
-                if (1 >= dl8Var.p) {
-                    dl8Var.p = 1;
-                }
-                SparseArray sparseArray = dl8Var.c;
-                if (sparseArray.indexOfKey(0) >= 0) {
-                    hmcVar = (hmc) sparseArray.get(0);
-                } else {
-                    zk8 zk8Var = new zk8(dl8Var, dl8Var.a);
-                    dl8Var.g.add(zk8Var);
-                    sparseArray.put(0, zk8Var);
-                    hmcVar = zk8Var;
-                }
-                this.r1 = hmcVar;
-            }
-            this.s1 = true;
-        }
-        hmc hmcVar2 = this.r1;
-        if (hmcVar2 == null) {
-            rmb rmbVar2 = this.h;
-            rmbVar2.getClass();
-            wkcVar.k = rmbVar2;
-            wkcVar.e(!z2 ? 1 : 0);
-            return;
-        }
-        hmcVar2.u(new oz3((Object) this, (byte) 19));
-        ukc ukcVar = this.R1;
-        if (ukcVar != null) {
-            this.r1.s(ukcVar);
-        }
-        if (this.v1 != null && !this.x1.equals(hsa.c)) {
-            this.r1.c(this.v1, this.x1);
-        }
-        this.r1.j(this.A1);
-        this.r1.e(this.a0);
-        List list = this.u1;
-        if (list != null) {
-            this.r1.o(list);
-        }
-        this.t1 = !z2 ? 1 : 0;
-        this.S0 = true;
-    }
-
-    @Override // qq6
-    public final boolean r0(long j, long j2, jq6 jq6Var, ByteBuffer byteBuffer, int i, int i2, int i3, long j3, boolean z, boolean z2, er4 er4Var) {
-        sm4 sm4Var;
-        jq6Var.getClass();
-        long j4 = j3 - this.P0.c;
-        boolean z3 = this.f1.h != -9223372036854775807L;
-        int i4 = 0;
-        int i5 = 0;
-        while (true) {
-            PriorityQueue priorityQueue = this.l1;
-            Long l = (Long) priorityQueue.peek();
-            sm4Var = this.h1;
-            if (l == null || l.longValue() >= j3) {
-                break;
-            }
-            priorityQueue.poll();
-            sm4Var.b(1000 * l.longValue());
-            if (l.longValue() < this.x || z3) {
-                i5++;
-            } else {
-                i4++;
-            }
-        }
-        Y0(i4, 0);
-        this.O0.d += i5;
-        sm4Var.b(j3 * 1000);
-        hmc hmcVar = this.r1;
-        if (hmcVar != null) {
-            if (!z || z2) {
-                return hmcVar.l(j3, new yq6(this, jq6Var, i, j4));
-            }
-            X0(jq6Var, i);
-            return true;
-        }
-        int a = this.f1.a(j3, j, j2, this.P0.b, z, z2, sm4Var.a(), sm4Var.h, this.g1);
-        qz0 qz0Var = this.g1;
-        xkc xkcVar = this.k1;
-        if (xkcVar != null && a != 5 && a != 4) {
-            xkcVar.a(j3, qz0Var.a);
-        }
-        if (a == 0) {
-            this.h.getClass();
-            long nanoTime = System.nanoTime();
-            ukc ukcVar = this.R1;
-            if (ukcVar != null) {
-                ukcVar.b(j4, nanoTime, er4Var, this.e0);
-            }
-            S0(jq6Var, i, nanoTime);
-            Z0(qz0Var.a);
-            return true;
-        }
-        if (a == 1) {
-            long j5 = qz0Var.b;
-            long j6 = qz0Var.a;
-            if (j5 == this.K1) {
-                X0(jq6Var, i);
-            } else {
-                ukc ukcVar2 = this.R1;
-                if (ukcVar2 != null) {
-                    ukcVar2.b(j4, j5, er4Var, this.e0);
-                }
-                S0(jq6Var, i, j5);
-            }
-            Z0(j6);
-            this.K1 = j5;
-            return true;
-        }
-        if (a == 2) {
-            Trace.beginSection("dropVideoBuffer");
-            jq6Var.c(i);
-            Trace.endSection();
-            Y0(0, 1);
-            Z0(qz0Var.a);
-            return true;
-        }
-        if (a == 3) {
-            X0(jq6Var, i);
-            Z0(qz0Var.a);
-            return true;
-        }
-        if (a == 4 || a == 5) {
-            return false;
-        }
-        knb.g(String.valueOf(a));
+        this.J0 = true;
+        q0();
         return false;
     }
 
-    @Override // qq6, th0
-    public final void s(long j, boolean z, boolean z2) {
-        hmc hmcVar = this.r1;
-        if (hmcVar != null && !z) {
-            hmcVar.n(true);
-        }
-        if (z2) {
-            this.G1 = j;
-        }
-        super.s(j, z, z2);
-        hmc hmcVar2 = this.r1;
-        wkc wkcVar = this.f1;
-        if (hmcVar2 == null) {
-            wkcVar.b.b();
-            wkcVar.f = -9223372036854775807L;
-            wkcVar.e = Math.min(wkcVar.e, 1);
-            wkcVar.h = -9223372036854775807L;
-            wkcVar.m = false;
-        }
-        xkc xkcVar = this.k1;
-        if (xkcVar != null) {
-            xkcVar.b();
-        }
-        if (z) {
-            hmc hmcVar3 = this.r1;
-            if (hmcVar3 != null) {
-                hmcVar3.q(false);
-            } else {
-                wkcVar.c(false);
-            }
-        }
-        R0();
-        this.D1 = 0;
-    }
-
-    @Override // th0
-    public final void t() {
-        hmc hmcVar = this.r1;
-        if (hmcVar == null || !this.b1) {
-            return;
-        }
-        hmcVar.release();
-    }
-
-    @Override // qq6
-    public final void u0() {
-        hmc hmcVar = this.r1;
-        if (hmcVar != null) {
-            hmcVar.i();
-        } else {
-            long j = this.P0.h;
-        }
-    }
-
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x003f, code lost:
+    
+        r1 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:22:0x0040, code lost:
+    
+        r3.Z = null;
+        y0(null);
+        x0();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x0048, code lost:
+    
+        throw r1;
+     */
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // th0
-    public final void v() {
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t0() {
         try {
-            try {
-                this.x0 = false;
-                v0();
-                t0();
-            } finally {
-                zt2.C(this.X, null);
-                this.X = null;
+            uq6 uq6Var = this.c0;
+            if (uq6Var != null) {
+                uq6Var.release();
+                this.O0.b++;
+                yq6 yq6Var = this.j0;
+                yq6Var.getClass();
+                j0(yq6Var.a);
             }
         } finally {
-            this.s1 = false;
-            this.S1 = -9223372036854775807L;
-            this.q1 = false;
-            jk8 jk8Var = this.w1;
-            if (jk8Var != null) {
-                jk8Var.release();
-                this.w1 = null;
+            this.c0 = null;
+            MediaCrypto mediaCrypto = this.Z;
+            if (mediaCrypto != null) {
+                mediaCrypto.release();
             }
         }
+    }
+
+    public abstract void u0();
+
+    public final void v0() {
+        this.H0 = -9223372036854775807L;
+        this.I0 = -9223372036854775807L;
+        Y().h = -9223372036854775807L;
+        this.Q0 = -9223372036854775807L;
+        this.z0 = false;
+        this.P.clear();
+        this.O.clear();
+        this.y0 = false;
+        ByteBuffer byteBuffer = n30.a;
+        px7 px7Var = this.S;
+        px7Var.a = byteBuffer;
+        px7Var.c = 0;
+        px7Var.b = 2;
+    }
+
+    public void w0() {
+        this.t0 = -1;
+        this.N.c = null;
+        this.u0 = -1;
+        this.v0 = null;
+        this.H0 = -9223372036854775807L;
+        this.I0 = -9223372036854775807L;
+        Y().h = -9223372036854775807L;
+        this.Q0 = -9223372036854775807L;
+        this.s0 = -9223372036854775807L;
+        this.F0 = false;
+        this.q0 = -9223372036854775807L;
+        this.E0 = false;
+        this.n0 = false;
+        this.o0 = false;
+        this.w0 = false;
+        this.C0 = (byte) 0;
+        this.D0 = (byte) 0;
+        this.B0 = this.A0 ? (byte) 1 : (byte) 0;
+        this.T0 = false;
+        this.U0 = 0L;
+        this.V0 = -9223372036854775807L;
+    }
+
+    public final void x0() {
+        w0();
+        this.N0 = null;
+        this.h0 = null;
+        this.j0 = null;
+        this.d0 = null;
+        this.e0 = null;
+        this.f0 = false;
+        this.G0 = false;
+        this.g0 = -1.0f;
+        this.k0 = (byte) 0;
+        this.l0 = false;
+        this.m0 = false;
+        this.p0 = false;
+        this.r0 = false;
+        this.A0 = false;
+        this.B0 = (byte) 0;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0046, code lost:
+    
+        if (r2 >= r0) goto L16;
+     */
+    @Override // th0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public void y(mr4[] mr4VarArr, long j, long j2, d47 d47Var) {
+        long j3 = this.I;
+        rz9 rz9Var = this.r;
+        rz9Var.getClass();
+        int a = rz9Var.a();
+        if (this.P0.c == -9223372036854775807L) {
+            z0(new ar6(-9223372036854775807L, j, j2, j3, a));
+            if (this.S0) {
+                o0();
+                return;
+            }
+            return;
+        }
+        ArrayDeque arrayDeque = this.R;
+        if (arrayDeque.isEmpty()) {
+            long j4 = this.H0;
+            if (j4 != -9223372036854775807L) {
+                long j5 = this.Q0;
+                if (j5 != -9223372036854775807L) {
+                }
+            }
+            z0(new ar6(-9223372036854775807L, j, j2, j3, a));
+            if (this.P0.c != -9223372036854775807L) {
+                o0();
+                return;
+            }
+            return;
+        }
+        arrayDeque.add(new ar6(this.H0, j, j2, j3, a));
+    }
+
+    public final void y0(mt3 mt3Var) {
+        zt2.C(this.W, mt3Var);
+        this.W = mt3Var;
     }
 
     @Override // th0
-    public final void w() {
-        this.C1 = 0;
-        this.h.getClass();
-        this.B1 = SystemClock.elapsedRealtime();
-        this.I1 = 0L;
-        this.J1 = 0;
-        hmc hmcVar = this.r1;
-        if (hmcVar != null) {
-            hmcVar.f();
-        } else {
-            this.f1.d();
+    public final void z() {
+        Y().e = this.I;
+    }
+
+    public final void z0(ar6 ar6Var) {
+        this.P0 = ar6Var;
+        long j = ar6Var.c;
+        if (j != -9223372036854775807L) {
+            this.R0 = true;
+            m0(j);
         }
     }
 
-    @Override // qq6
-    public final void w0() {
-        super.w0();
-        this.l1.clear();
-        this.E1 = 0;
-        this.U1 = 0;
-        this.H1 = false;
-        o17 o17Var = this.i1;
-        if (o17Var != null) {
-            o17Var.c = null;
-            ByteBuffer byteBuffer = (ByteBuffer) o17Var.b;
-            byteBuffer.position(byteBuffer.limit());
-        }
+    public void m0(long j) {
     }
 
-    @Override // th0
-    public final void x() {
-        Q0();
-        int i = this.J1;
-        if (i != 0) {
-            long j = this.I1;
-            qib qibVar = this.c1;
-            Handler handler = (Handler) qibVar.b;
-            if (handler != null) {
-                handler.post(new vlc(qibVar, j, i));
-            }
-            this.I1 = 0L;
-            this.J1 = 0;
-        }
-        hmc hmcVar = this.r1;
-        if (hmcVar != null) {
-            hmcVar.d();
-        } else {
-            wkc wkcVar = this.f1;
-            wkcVar.d = false;
-            wkcVar.h = -9223372036854775807L;
-            blc blcVar = wkcVar.b;
-            blcVar.d = false;
-            ykc ykcVar = blcVar.c;
-            if (ykcVar != null) {
-                ykcVar.b();
-            }
-            blcVar.a();
-        }
-        xkc xkcVar = this.k1;
-        if (xkcVar != null) {
-            xkcVar.b();
-        }
-    }
-
-    @Override // qq6, th0
-    public final void y(er4[] er4VarArr, long j, long j2, t37 t37Var) {
-        super.y(er4VarArr, j, j2, t37Var);
-        xkc xkcVar = this.k1;
-        if (xkcVar != null) {
-            xkcVar.b();
-        }
+    public void p0(rb3 rb3Var) {
     }
 }

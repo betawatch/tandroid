@@ -1,53 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class tv7 {
-    public final Object a;
-    public int b;
-    public final /* synthetic */ uv7 c;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
 
-    public tv7(uv7 uv7Var, int i) {
-        this.c = uv7Var;
-        this.a = uv7Var.a[i];
-        this.b = i;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class tv7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ NotificationsCustomSettingsActivity b;
+    public final /* synthetic */ View c;
+    public final /* synthetic */ int d;
+
+    public /* synthetic */ tv7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, View view, int i, byte b) {
+        this.a = b;
+        this.b = notificationsCustomSettingsActivity;
+        this.c = view;
+        this.d = i;
     }
 
-    public final int a() {
-        int i = this.b;
-        Object obj = this.a;
-        uv7 uv7Var = this.c;
-        if (i == -1 || i >= uv7Var.c || !n1f.a(obj, uv7Var.a[i])) {
-            this.b = uv7Var.c(obj);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        View view = this.c;
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = notificationsCustomSettingsActivity.J;
+                if (!(view instanceof jsb)) {
+                    notificationsCustomSettingsActivity.q0(true);
+                    break;
+                } else {
+                    if (i >= 0 && i < arrayList.size()) {
+                        ((yv7) arrayList.get(i)).h = notificationsCustomSettingsActivity.g0();
+                    }
+                    ((jsb) view).b(notificationsCustomSettingsActivity.g0(), ag6.M0(2131748732, "LedColor"), true);
+                    break;
+                }
+                break;
+            case 1:
+                ArrayList arrayList2 = notificationsCustomSettingsActivity.J;
+                if (!(view instanceof bub)) {
+                    notificationsCustomSettingsActivity.q0(true);
+                    break;
+                } else {
+                    if (i >= 0 && i < arrayList2.size()) {
+                        ((yv7) arrayList2.get(i)).f = notificationsCustomSettingsActivity.h0();
+                    }
+                    bub bubVar = (bub) view;
+                    bubVar.c(ag6.M0(2131746772, "PopupNotification"), notificationsCustomSettingsActivity.h0(), true, bubVar.h);
+                    break;
+                }
+                break;
+            default:
+                ArrayList arrayList3 = notificationsCustomSettingsActivity.J;
+                if (!(view instanceof bub)) {
+                    notificationsCustomSettingsActivity.q0(true);
+                    break;
+                } else {
+                    if (i >= 0 && i < arrayList3.size()) {
+                        ((yv7) arrayList3.get(i)).f = notificationsCustomSettingsActivity.i0();
+                    }
+                    bub bubVar2 = (bub) view;
+                    bubVar2.c(ag6.M0(2131747580, "NotificationsImportance"), notificationsCustomSettingsActivity.i0(), true, bubVar2.h);
+                    break;
+                }
+                break;
         }
-        int i2 = this.b;
-        if (i2 == -1) {
-            return 0;
-        }
-        return uv7Var.b[i2];
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof tv7) {
-            tv7 tv7Var = (tv7) obj;
-            if (a() == tv7Var.a() && n1f.a(this.a, tv7Var.a)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        return (obj == null ? 0 : obj.hashCode()) ^ a();
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        int a = a();
-        if (a == 1) {
-            return valueOf;
-        }
-        return valueOf + " x " + a;
     }
 }

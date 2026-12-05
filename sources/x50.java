@@ -4,10 +4,10 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class x50 extends c4 {
-    public static final Parcelable.Creator<x50> CREATOR = new z0e((byte) 13);
+    public static final Parcelable.Creator<x50> CREATOR = new p2e((byte) 13);
     public final boolean a;
 
     public x50(boolean z) {
@@ -24,9 +24,9 @@ public final class x50 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 1, 4);
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 1, 4);
         parcel.writeInt(this.a ? 1 : 0);
-        v4f.s(parcel, r);
+        q6f.s(parcel, r);
     }
 }

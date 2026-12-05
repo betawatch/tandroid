@@ -3,23 +3,23 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class aq2 extends bec {
+public final class aq2 extends qfc {
     public static final /* synthetic */ int b = 0;
 
     static {
-        bec.h(new aq2());
+        qfc.h(new aq2());
     }
 
-    @Override // bec
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        long j = cecVar.C;
-        ((bq2) view).a((int) j, (int) (j >>> 32), cecVar.k, cecVar.m, cecVar.o, cecVar.r);
+    @Override // qfc
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+        long j = rfcVar.C;
+        ((bq2) view).a((int) j, (int) (j >>> 32), rfcVar.k, rfcVar.m, rfcVar.o, rfcVar.r);
     }
 
-    @Override // bec
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new bq2(stbVar, context, false);
+    @Override // qfc
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
+        return new bq2(hvbVar, context, false);
     }
 }

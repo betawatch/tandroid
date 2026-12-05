@@ -2,32 +2,19 @@
 
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
 /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
 public final class p16 {
-    public static final p16 a;
-    public static final p16 b;
-    public static final p16 c;
-    public static final p16 d;
-    public static final /* synthetic */ p16[] e;
+    public static final /* synthetic */ p16[] a = {new p16("PUBLIC", 0), new p16("PROTECTED", 1), new p16("INTERNAL", 2), new p16("PRIVATE", 3)};
 
-    static {
-        p16 p16Var = new p16("STATE_FULLY_HIDDEN", 0);
-        a = p16Var;
-        p16 p16Var2 = new p16("STATE_ANIMATING_TO_FULLY_HIDDEN", 1);
-        b = p16Var2;
-        p16 p16Var3 = new p16("STATE_ANIMATING_TO_FULLY_VISIBLE", 2);
-        c = p16Var3;
-        p16 p16Var4 = new p16("STATE_FULLY_VISIBLE", 3);
-        d = p16Var4;
-        e = new p16[]{p16Var, p16Var2, p16Var3, p16Var4};
-    }
+    /* JADX INFO: Fake field, exist only in values array */
+    p16 EF5;
 
     public static p16 valueOf(String str) {
         return (p16) Enum.valueOf(p16.class, str);
     }
 
     public static p16[] values() {
-        return (p16[]) e.clone();
+        return (p16[]) a.clone();
     }
 }

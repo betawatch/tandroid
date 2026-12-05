@@ -1,39 +1,92 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Rect;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public abstract class g35 extends FrameLayout {
-    public final LinearLayout a;
-    public float b;
-    public final Rect c;
-    public final Rect d;
-    public final Paint e;
+public final class g35 implements f35 {
+    public final Paint a;
+    public final Matrix b;
+    public BitmapShader c;
+    public Bitmap d;
+    public final Matrix e;
+    public Bitmap f;
+    public int h;
+    public int n;
 
-    public g35(Context context) {
-        super(context);
-        this.c = new Rect();
-        this.d = new Rect();
-        this.e = new Paint(1);
-        setPadding(pl.M(8.0f), pl.M(8.0f), pl.M(8.0f), pl.M(8.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.a = linearLayout;
-        linearLayout.setOrientation(0);
-        addView(linearLayout, sye.c(-1.0f, -1));
+    public g35() {
+        Paint paint = new Paint(3);
+        this.a = paint;
+        this.b = new Matrix();
+        this.e = new Matrix();
+        paint.setFilterBitmap(true);
     }
 
-    public void setLensVisibility(float f) {
-        this.b = f;
-        int M = pl.M(f * 7.0f);
-        Rect rect = this.c;
-        Rect rect2 = this.d;
-        rect2.set(rect);
-        int i = -M;
-        rect2.inset(i, i);
+    public final void a(Bitmap bitmap) {
+        if (this.d != bitmap) {
+            this.d = bitmap;
+            Paint paint = this.a;
+            paint.setShader(null);
+            this.c = null;
+            if (bitmap != null) {
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+                this.c = bitmapShader;
+                paint.setShader(bitmapShader);
+                c();
+            }
+        }
+    }
+
+    public final void b(int i, int i2) {
+        if (this.h == i && this.n == i2) {
+            return;
+        }
+        this.h = i;
+        this.n = i2;
+        c();
+    }
+
+    public final void c() {
+        Bitmap bitmap = this.d;
+        Matrix matrix = this.b;
+        if (bitmap == null) {
+            matrix.reset();
+            return;
+        }
+        int width = bitmap.getWidth();
+        int height = this.d.getHeight();
+        int i = this.h;
+        int i2 = this.n;
+        matrix.reset();
+        if (width <= 0 || height <= 0 || i <= 0 || i2 <= 0) {
+            return;
+        }
+        float f = i;
+        float f2 = width;
+        float f3 = i2;
+        float f4 = height;
+        float max = Math.max(f / f2, f3 / f4);
+        matrix.setScale(max, max);
+        matrix.postTranslate((f - (f2 * max)) * 0.5f, ((f3 - (f4 * max)) * 0.5f) + 0.0f);
+    }
+
+    @Override // f35
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+        Bitmap bitmap = this.d;
+        if (bitmap == null || bitmap.isRecycled() || this.c == null) {
+            return;
+        }
+        Matrix matrix = this.e;
+        Matrix matrix2 = this.b;
+        matrix.set(matrix2);
+        matrix.postTranslate(f, f2);
+        this.c.setLocalMatrix(matrix2);
+        canvas.drawRect(f, f2, f3, f4, this.a);
     }
 }

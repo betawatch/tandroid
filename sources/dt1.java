@@ -1,11 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class dt1 {
-    public final /* synthetic */ cw1 a;
+    public final /* synthetic */ bw1 a;
 
-    public dt1(cw1 cw1Var) {
-        this.a = cw1Var;
+    public dt1(bw1 bw1Var) {
+        this.a = bw1Var;
     }
 }

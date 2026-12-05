@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import android.webkit.WebView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-final class zzlv extends ulb implements bv4 {
+final class zzlv extends hnb implements jv4 {
     Object zza;
     Object zzb;
     Object zzc;
@@ -14,25 +14,25 @@ final class zzlv extends ulb implements bv4 {
     final /* synthetic */ zzgr zzg;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzlv(zzly zzlyVar, zzgr zzgrVar, xy2 xy2Var) {
-        super(2, xy2Var);
+    public zzlv(zzly zzlyVar, zzgr zzgrVar, wy2 wy2Var) {
+        super(2, wy2Var);
         this.zzf = zzlyVar;
         this.zzg = zzgrVar;
     }
 
     @Override // og0
-    public final xy2 create(Object obj, xy2 xy2Var) {
-        return new zzlv(this.zzf, this.zzg, xy2Var);
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        return new zzlv(this.zzf, this.zzg, wy2Var);
     }
 
-    @Override // bv4
+    @Override // jv4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzlv) create((sz2) obj, (xy2) obj2)).invokeSuspend(gfc.a);
+        return ((zzlv) create((rz2) obj, (wy2) obj2)).invokeSuspend(vgc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x00e1, code lost:
     
-        return gfc.a;
+        return vgc.a;
      */
     /* JADX WARN: Code restructure failed: missing block: B:15:0x00cc, code lost:
     
@@ -76,9 +76,9 @@ final class zzlv extends ulb implements bv4 {
         zzgr zzgrVar;
         zzxn zzxnVar4;
         int i = this.zze;
-        tz2 tz2Var = tz2.a;
+        sz2 sz2Var = sz2.a;
         if (i == 0) {
-            j4f.b(obj);
+            e6f.b(obj);
             zzlyVar = this.zzf;
             zzxnVar = zzlyVar.zze;
             if (zzxnVar == null) {
@@ -95,36 +95,36 @@ final class zzlv extends ulb implements bv4 {
             this.zzd = zzdoVar;
             this.zze = 1;
             Object zzv = zzlyVar.zzv(this);
-            if (zzv != tz2Var) {
+            if (zzv != sz2Var) {
                 zzxnVar3 = zzxnVar;
                 obj = zzv;
                 zzlyVar2 = zzlyVar;
             }
-            return tz2Var;
+            return sz2Var;
         }
         if (i == 1) {
             zzdoVar = (zzdo) this.zzd;
             zzxnVar3 = (zzxn) this.zzc;
             zzlyVar = (zzly) this.zzb;
             zzlyVar2 = (zzly) this.zza;
-            j4f.b(obj);
+            e6f.b(obj);
         } else if (i != 2) {
-            j4f.b(obj);
+            e6f.b(obj);
             if (i != 3) {
             }
             zzly zzlyVar3 = this.zzf;
-            q0e.a(zzlyVar3.zzz().hashCode());
+            g2e.a(zzlyVar3.zzz().hashCode());
             lr2 zzz = zzlyVar3.zzz();
             this.zze = 4;
         } else {
             zzgrVar = (zzgr) this.zza;
-            j4f.b(obj);
+            e6f.b(obj);
             this.zza = null;
             this.zze = 3;
         }
         zzlyVar2.zzb = zzlyVar.zzB(zzxnVar3, zzdoVar, (WebView) obj);
         zzly zzlyVar4 = this.zzf;
-        q0e.a(zzlyVar4.zzz().hashCode());
+        g2e.a(zzlyVar4.zzz().hashCode());
         zzmfVar = zzlyVar4.zzg;
         zzmfVar.zzd();
         zzmfVar2 = zzlyVar4.zzg;

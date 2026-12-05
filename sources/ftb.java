@@ -1,97 +1,87 @@
 // default package
 
 import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.TextureView;
+import android.graphics.Typeface;
+import android.text.TextUtils;
 import android.view.View;
-import java.util.ArrayList;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ftb extends TextureView {
-    public static Boolean f;
-    public dtb a;
-    public final ao b;
-    public final ArrayList c;
-    public Runnable d;
-    public boolean e;
+public final class ftb extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
 
-    public ftb(Context context, Runnable runnable) {
+    public ftb(Context context) {
         super(context);
-        this.b = new ao(this, (byte) 1);
-        this.c = new ArrayList();
-        this.d = runnable;
-        setOpaque(false);
-        setSurfaceTextureListener(new sv5(this, (byte) 5));
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        xq8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setGravity((ag6.a0 ? 5 : 3) | 16);
+        addView(textView, j0f.d(-2, -1.0f, (ag6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextSize(1, 16.0f);
+        textView2.setTypeface(pl.o());
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        textView2.setGravity((ag6.a0 ? 3 : 5) | 16);
+        addView(textView2, j0f.d(-2, -1.0f, (ag6.a0 ? 3 : 5) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
-    public static void b(Runnable runnable) {
-        if (runnable == null) {
-            return;
-        }
-        if (Thread.currentThread() != Looper.getMainLooper().getThread()) {
-            pl.e3(runnable);
+    public final void a(String str, String str2, boolean z) {
+        TextView textView = this.a;
+        textView.setText(str);
+        TextView textView2 = this.b;
+        if (str2 != null) {
+            textView2.setText(str2);
+            textView2.setVisibility(0);
         } else {
-            runnable.run();
-        }
-    }
-
-    public static boolean c() {
-        Boolean bool = f;
-        if (bool == null) {
-            bool = Boolean.valueOf(ah7.e1().getBoolean("nothanos", false));
-            f = bool;
-        }
-        return bool == null || !bool.booleanValue();
-    }
-
-    public final void a(View view) {
-        int i = 0;
-        int i2 = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            etb etbVar = (etb) arrayList.get(i2);
-            if (etbVar.a == view) {
-                Runnable runnable = etbVar.d;
-                if (runnable != null) {
-                    b(runnable);
-                    etbVar.d = null;
-                }
-                arrayList.remove(i2);
-                i2--;
-                z = true;
-            }
-            i2++;
+            textView2.setVisibility(4);
         }
         if (z) {
-            return;
+            int i = lvb.G6;
+            setTag(Integer.valueOf(i));
+            jwb.X(textView, i, null);
+            jwb.X(textView2, i, null);
+            textView.setTypeface(pl.o());
+            textView2.setTypeface(pl.o());
+        } else {
+            int i2 = lvb.z6;
+            setTag(Integer.valueOf(i2));
+            jwb.X(textView, i2, null);
+            jwb.X(textView2, i2, null);
+            Typeface typeface = Typeface.DEFAULT;
+            textView.setTypeface(typeface);
+            textView2.setTypeface(typeface);
         }
-        dtb dtbVar = this.a;
-        ArrayList arrayList2 = dtbVar.X;
-        if (dtbVar.b.get()) {
-            Handler handler = dtbVar.getHandler();
-            if (handler != null) {
-                handler.sendMessage(handler.obtainMessage(5, view));
-                return;
-            }
-            while (i < arrayList2.size()) {
-                ctb ctbVar = (ctb) arrayList2.get(i);
-                if (ctbVar.a.contains(view)) {
-                    Runnable runnable2 = ctbVar.f;
-                    if (runnable2 != null) {
-                        b(runnable2);
-                        ctbVar.f = null;
-                    }
-                    arrayList2.remove(i);
-                    i--;
-                }
-                i++;
-            }
-        }
+        requestLayout();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), pl.M(40.0f));
+        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - pl.M(34.0f);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(measuredWidth / 2, TLObject.FLAG_31);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30);
+        TextView textView = this.b;
+        textView.measure(makeMeasureSpec, makeMeasureSpec2);
+        this.a.measure(View.MeasureSpec.makeMeasureSpec((measuredWidth - textView.getMeasuredWidth()) - pl.M(8.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
+    }
+
+    public void setTextValueColor(int i) {
+        this.b.setTextColor(i);
     }
 }

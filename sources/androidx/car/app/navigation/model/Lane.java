@@ -4,13 +4,13 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class Lane {
     private final List<LaneDirection> mDirections;
 
     public Lane(List<LaneDirection> list) {
-        this.mDirections = j3e.a(list);
+        this.mDirections = z4e.a(list);
     }
 
     public boolean equals(Object obj) {
@@ -35,7 +35,7 @@ public final class Lane {
     public String toString() {
         StringBuilder sb = new StringBuilder("[direction count: ");
         List<LaneDirection> list = this.mDirections;
-        return ep9.k(sb, list != null ? list.size() : 0, "]");
+        return io9.k(sb, list != null ? list.size() : 0, "]");
     }
 
     private Lane() {

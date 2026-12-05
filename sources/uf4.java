@@ -1,46 +1,35 @@
 // default package
 
-import java.io.File;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_ephemeral;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class uf4 extends y26 implements lu4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ Object c;
+public final /* synthetic */ class uf4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ag4 b;
+    public final /* synthetic */ TL_ephemeral.TL_sendMessage c;
+    public final /* synthetic */ Object[] d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ uf4(Object obj, byte b) {
-        super(0);
-        this.b = b;
-        this.c = obj;
+    public /* synthetic */ uf4(ag4 ag4Var, TL_ephemeral.TL_sendMessage tL_sendMessage, Object[] objArr, byte b) {
+        this.a = b;
+        this.b = ag4Var;
+        this.c = tL_sendMessage;
+        this.d = objArr;
     }
 
-    @Override // lu4
-    public final Object invoke() {
-        switch (this.b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object[] objArr = this.d;
+        ag4 ag4Var = this.b;
+        switch (b) {
             case 0:
-                Object obj = vf4.e;
-                File file = (File) this.c;
-                synchronized (obj) {
-                    vf4.d.remove(file.getAbsolutePath());
-                }
-                return gfc.a;
-            case 1:
-                ((fi5) this.c).dispose();
-                return gfc.a;
-            case 2:
-                File file2 = (File) ((ep8) this.c).invoke();
-                String name = file2.getName();
-                name.getClass();
-                int lastIndexOf = name.lastIndexOf(46, name.length() - 1);
-                if ((lastIndexOf != -1 ? name.substring(lastIndexOf + 1, name.length()) : "").equals("preferences_pb")) {
-                    File absoluteFile = file2.getAbsoluteFile();
-                    absoluteFile.getClass();
-                    return absoluteFile;
-                }
-                throw new IllegalStateException(("File extension for file: " + file2 + " does not match required extension for Preferences file: preferences_pb").toString());
+                ag4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (wda) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                break;
             default:
-                return eod.c((unc) this.c);
+                ag4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (wda) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                break;
         }
     }
 }

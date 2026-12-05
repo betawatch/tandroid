@@ -1,33 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.io.FileInputStream;
+import java.nio.channels.FileLock;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class mn7 extends bec {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class mn7 extends xy2 {
+    public ko7 a;
+    public FileInputStream b;
+    public FileLock c;
+    public boolean d;
+    public /* synthetic */ Object e;
+    public final /* synthetic */ nn7 f;
+    public int h;
 
-    static {
-        bec.h(new mn7());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mn7(nn7 nn7Var, wy2 wy2Var) {
+        super(wy2Var);
+        this.f = nn7Var;
     }
 
-    @Override // bec
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        nn7 nn7Var = (nn7) view;
-        nn7Var.a(cecVar.d, cecVar.A, (wdb) cecVar.H);
-        nn7Var.b(cecVar.e, false);
-        boolean z2 = cecVar.f;
-        if (nn7Var.h != z2) {
-            nn7Var.h = z2;
-            nn7Var.G.a(z2);
-            nn7Var.invalidate();
-        }
-        nn7Var.setOnCheckboxClick(cecVar.E);
-    }
-
-    @Override // bec
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new nn7(context, stbVar);
+    @Override // og0
+    public final Object invokeSuspend(Object obj) {
+        this.e = obj;
+        this.h |= TLObject.FLAG_31;
+        return this.f.e(null, this);
     }
 }

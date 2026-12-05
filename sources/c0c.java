@@ -1,39 +1,24 @@
 // default package
 
-import java.util.Locale;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public enum c0c extends q2c {
-    public c0c() {
-        super("RcdataLessthanSign", 10);
+public class c0c {
+    public final String c;
+    public int d;
+    public final /* synthetic */ d0c e;
+    public long b = -1;
+    public final long a = System.currentTimeMillis();
+
+    public c0c(d0c d0cVar, String str) {
+        this.e = d0cVar;
+        this.c = str;
+        d0cVar.a++;
     }
 
-    @Override // q2c
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        if (kl1Var.m('/')) {
-            a0cVar.e();
-            a0cVar.a(q2c.w);
-            return;
-        }
-        if (kl1Var.o() && a0cVar.o != null) {
-            String str = "</" + a0cVar.o;
-            Locale locale = Locale.ENGLISH;
-            String lowerCase = str.toLowerCase(locale);
-            String upperCase = str.toUpperCase(locale);
-            if (kl1Var.p(lowerCase) <= -1 && kl1Var.p(upperCase) <= -1) {
-                uzb d = a0cVar.d(false);
-                String str2 = a0cVar.o;
-                d.e = str2;
-                d.f = str2 != null ? str2.toLowerCase(locale) : "";
-                a0cVar.i = d;
-                a0cVar.k();
-                kl1Var.q();
-                a0cVar.c = q2c.a;
-                return;
-            }
-        }
-        a0cVar.h("<");
-        a0cVar.c = q2c.c;
+    public String toString() {
+        StringBuilder sb = new StringBuilder(this.c);
+        sb.append(": ");
+        sb.append(this.b < 0 ? "not done" : wx6.q(new StringBuilder(), this.b - this.a, "ms"));
+        return sb.toString();
     }
 }

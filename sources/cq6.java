@@ -1,48 +1,37 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class cq6 implements jna {
-    public final /* synthetic */ eq6 a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class cq6 implements Comparable {
+    public final long a;
+    public final long b;
+    public final long c;
 
-    public cq6(eq6 eq6Var) {
-        this.a = eq6Var;
+    public cq6(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
     }
 
-    @Override // jna
-    public final void W() {
-        this.a.f0();
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return Long.compare(this.a, ((cq6) obj).a);
     }
 
-    @Override // jna
-    public final boolean Y() {
-        return false;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof cq6)) {
+            return false;
+        }
+        cq6 cq6Var = (cq6) obj;
+        return this.a == cq6Var.a && this.b == cq6Var.b && this.c == cq6Var.c;
     }
 
-    @Override // jna
-    public final mc9 e() {
-        return null;
-    }
-
-    @Override // jna
-    public final TLRPC.Chat f() {
-        return null;
-    }
-
-    @Override // jna
-    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
-        return false;
-    }
-
-    @Override // jna
-    public final boolean u() {
-        return true;
-    }
-
-    @Override // jna
-    public final void K() {
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c));
     }
 }

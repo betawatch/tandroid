@@ -2,12 +2,12 @@ package org.webrtc;
 
 import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
 public class DtmfSender {
     private final NativeLifecycleLock lifecycleLock;
 
-    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+    /* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
     interface Natives {
         boolean canInsertDtmf(long j);
 
@@ -50,26 +50,26 @@ public class DtmfSender {
     }
 
     public boolean canInsertDtmf() {
-        return ((Boolean) this.lifecycleLock.call(new dc3((byte) 27))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new cc3((byte) 27))).booleanValue();
     }
 
     public void dispose() {
-        this.lifecycleLock.dispose(new yt3((byte) 0));
+        this.lifecycleLock.dispose(new zt3((byte) 0));
     }
 
     public int duration() {
-        return ((Integer) this.lifecycleLock.call(new dc3((byte) 29))).intValue();
+        return ((Integer) this.lifecycleLock.call(new cc3((byte) 29))).intValue();
     }
 
     public boolean insertDtmf(String str, int i, int i2) {
-        return ((Boolean) this.lifecycleLock.call((NativeLifecycleLock.NativePointerCallable) new zt3(i, i2, str))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call((NativeLifecycleLock.NativePointerCallable) new au3(i, i2, str))).booleanValue();
     }
 
     public int interToneGap() {
-        return ((Integer) this.lifecycleLock.call(new yt3((byte) 1))).intValue();
+        return ((Integer) this.lifecycleLock.call(new zt3((byte) 1))).intValue();
     }
 
     public String tones() {
-        return (String) this.lifecycleLock.call(new dc3((byte) 28));
+        return (String) this.lifecycleLock.call(new cc3((byte) 28));
     }
 }

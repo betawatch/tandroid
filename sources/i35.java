@@ -1,160 +1,149 @@
 // default package
 
-import android.os.Handler;
-import android.os.Message;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class i35 extends Handler {
-    public final ArrayList a = new ArrayList();
-    public final ArrayList b = new ArrayList();
-    public final /* synthetic */ l35 c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class i35 implements f35, im0, o25 {
+    public final f35 a;
+    public final f35 b;
+    public final gf9 c = new gf9(0, false);
+    public float d;
 
-    public i35(l35 l35Var) {
-        this.c = l35Var;
+    public i35(f35 f35Var, f35 f35Var2) {
+        this.a = f35Var;
+        this.b = f35Var2;
     }
 
-    public static void a(c07 c07Var, int i, Object obj, int i2) {
-        i07 i07Var = c07Var.a;
-        b07 b07Var = c07Var.b;
-        int i3 = 65280 & i;
-        if (i3 != 256) {
-            if (i3 != 512) {
-                if (i3 == 768 && i == 769) {
-                    b07Var.l((k07) obj);
-                }
-                return;
-            }
-            switch (i) {
-                case 513:
-                    b07Var.a();
-                    break;
-                case 514:
-                    b07Var.c();
-                    break;
-                case 515:
-                    b07Var.b();
-                    break;
+    public static o25 i(f35 f35Var) {
+        if (f35Var instanceof o25) {
+            o25 o25Var = (o25) f35Var;
+            if (o25Var.h()) {
+                return o25Var;
             }
         }
-        g07 g07Var = (i == 264 || i == 262) ? (g07) ((r28) obj).b : (g07) obj;
-        g07 g07Var2 = (i == 264 || i == 262) ? (g07) ((r28) obj).a : null;
-        if (g07Var != null) {
-            boolean z = true;
-            if ((c07Var.d & 2) == 0 && !g07Var.h(c07Var.c)) {
-                k07 k07Var = i07.c().u;
-                z = ((k07Var == null ? false : k07Var.d) && g07Var.d() && i == 262 && i2 == 3 && g07Var2 != null) ? true ^ g07Var2.d() : false;
-            }
-            if (z) {
-                switch (i) {
-                    case es7.f4 /* 257 */:
-                        b07Var.d(g07Var);
-                        break;
-                    case es7.g4 /* 258 */:
-                        b07Var.f(g07Var);
-                        break;
-                    case es7.h4 /* 259 */:
-                        b07Var.e(g07Var);
-                        break;
-                    case es7.i4 /* 260 */:
-                        b07Var.k(g07Var);
-                        break;
-                    case es7.j4 /* 261 */:
-                        b07Var.getClass();
-                        break;
-                    case es7.k4 /* 262 */:
-                        b07Var.h(i07Var, g07Var, i2);
-                        break;
-                    case es7.l4 /* 263 */:
-                        b07Var.j(i07Var, g07Var, i2);
-                        break;
-                    case es7.m4 /* 264 */:
-                        b07Var.h(i07Var, g07Var, i2);
-                        break;
-                }
-            }
-        }
+        return null;
     }
 
-    public final void b(int i, Object obj) {
-        obtainMessage(i, obj).sendToTarget();
+    @Override // o25
+    public final int a() {
+        return j().a();
     }
 
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        int q;
-        ArrayList arrayList = this.a;
-        l35 l35Var = this.c;
-        ArrayList arrayList2 = l35Var.i;
-        qk8 qk8Var = l35Var.s;
-        int i = message.what;
-        Object obj = message.obj;
-        int i2 = message.arg1;
-        if (i == 259 && l35Var.e().c.equals(((g07) obj).c)) {
-            l35Var.o(true);
-        }
-        int i3 = 0;
-        ArrayList arrayList3 = this.b;
-        if (i == 262) {
-            g07 g07Var = (g07) ((r28) obj).b;
-            qk8Var.x(g07Var);
-            if (l35Var.v != null && g07Var.d()) {
-                int size = arrayList3.size();
-                int i4 = 0;
-                while (i4 < size) {
-                    Object obj2 = arrayList3.get(i4);
-                    i4++;
-                    qk8Var.w((g07) obj2);
-                }
-                arrayList3.clear();
-            }
-        } else if (i != 264) {
-            switch (i) {
-                case es7.f4 /* 257 */:
-                    qk8Var.v((g07) obj);
-                    break;
-                case es7.g4 /* 258 */:
-                    qk8Var.w((g07) obj);
-                    break;
-                case es7.h4 /* 259 */:
-                    g07 g07Var2 = (g07) obj;
-                    qk8Var.getClass();
-                    if (g07Var2.c() != qk8Var && (q = qk8Var.q(g07Var2)) >= 0) {
-                        qk8Var.C((pk8) qk8Var.I.get(q));
-                        break;
-                    }
-                    break;
-            }
+    @Override // im0
+    public final hm0 b() {
+        hm0 hm0Var = new hm0(this, this, this);
+        c(hm0Var);
+        return hm0Var;
+    }
+
+    @Override // im0
+    public final void c(hm0 hm0Var) {
+        this.c.add(hm0Var);
+    }
+
+    @Override // o25
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        float f3;
+        float f4;
+        int i2;
+        Canvas canvas2;
+        RectF rectF2;
+        if (this.d < 1.0f) {
+            f3 = f;
+            f4 = f2;
+            i2 = i;
+            canvas2 = canvas;
+            rectF2 = rectF;
+            i(this.a).d(f3, f4, i2, canvas2, rectF2);
         } else {
-            g07 g07Var3 = (g07) ((r28) obj).b;
-            arrayList3.add(g07Var3);
-            qk8Var.v(g07Var3);
-            qk8Var.x(g07Var3);
+            f3 = f;
+            f4 = f2;
+            i2 = i;
+            canvas2 = canvas;
+            rectF2 = rectF;
         }
-        try {
-            int size2 = arrayList2.size();
-            while (true) {
-                size2--;
-                if (size2 < 0) {
-                    int size3 = arrayList.size();
-                    while (i3 < size3) {
-                        Object obj3 = arrayList.get(i3);
-                        i3++;
-                        a((c07) obj3, i, obj, i2);
-                    }
-                    return;
-                }
-                i07 i07Var = (i07) ((WeakReference) arrayList2.get(size2)).get();
-                if (i07Var == null) {
-                    arrayList2.remove(size2);
-                } else {
-                    arrayList.addAll(i07Var.b);
-                }
+        float f5 = this.d;
+        if (f5 > 0.0f) {
+            if (f5 < 1.0f) {
+                canvas2.saveLayerAlpha(null, (int) (f5 * 255.0f));
             }
-        } finally {
-            arrayList.clear();
+            RectF rectF3 = rectF2;
+            Canvas canvas3 = canvas2;
+            int i3 = i2;
+            i(this.b).d(f3, f4, i3, canvas3, rectF3);
+            if (this.d < 1.0f) {
+                canvas3.restore();
+            }
+        }
+    }
+
+    @Override // f35
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+        float f5;
+        float f6;
+        float f7;
+        float f8;
+        Canvas canvas2;
+        if (this.d < 1.0f) {
+            this.a.e(f, f2, f3, f4, canvas);
+            f5 = f;
+            canvas2 = canvas;
+            f8 = f4;
+            f7 = f3;
+            f6 = f2;
+        } else {
+            f5 = f;
+            f6 = f2;
+            f7 = f3;
+            f8 = f4;
+            canvas2 = canvas;
+        }
+        float f9 = this.d;
+        if (f9 > 0.0f) {
+            if (f9 < 1.0f) {
+                canvas2.saveLayerAlpha(f5, f6, f7, f8, (int) (f9 * 255.0f));
+            }
+            Canvas canvas3 = canvas2;
+            this.b.e(f5, f6, f7, f8, canvas3);
+            if (this.d < 1.0f) {
+                canvas3.restore();
+            }
+        }
+    }
+
+    @Override // o25
+    public final int f() {
+        return j().f();
+    }
+
+    @Override // o25
+    public final int g() {
+        return j().g();
+    }
+
+    @Override // o25
+    public final boolean h() {
+        return (i(this.a) == null || i(this.b) == null) ? false : true;
+    }
+
+    public final o25 j() {
+        o25 i = i(this.a);
+        o25 i2 = i(this.b);
+        return i.f() <= i2.f() ? i : i2;
+    }
+
+    public final void k(float f) {
+        if (this.d != f) {
+            this.d = f;
+            Iterator it = this.c.iterator();
+            while (it.hasNext()) {
+                hm0 hm0Var = (hm0) it.next();
+                hm0Var.updateColors();
+                hm0Var.invalidateSelf();
+            }
         }
     }
 }

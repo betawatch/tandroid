@@ -3,17 +3,17 @@
 import android.text.TextPaint;
 import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class kl extends CharacterStyle {
     public final /* synthetic */ boolean a;
     public final /* synthetic */ int b;
-    public final /* synthetic */ stb c;
+    public final /* synthetic */ hvb c;
 
-    public kl(boolean z, int i, stb stbVar) {
+    public kl(boolean z, int i, hvb hvbVar) {
         this.a = z;
         this.b = i;
-        this.c = stbVar;
+        this.c = hvbVar;
     }
 
     @Override // android.text.style.CharacterStyle
@@ -22,6 +22,6 @@ public final class kl extends CharacterStyle {
         if (this.a) {
             textPaint.setTypeface(pl.o());
         }
-        textPaint.setColor(wtb.v0(this.b, this.c));
+        textPaint.setColor(lvb.v0(this.b, this.c));
     }
 }

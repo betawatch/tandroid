@@ -1,140 +1,100 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.Layout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.Locale;
+import android.os.Bundle;
+import android.view.View;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class z7b extends ly0 {
-    public final up8 h1;
-    public boolean i1;
-    public final boolean j1;
-    public gk3 k1;
-    public final doa l1;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class z7b implements jd9, sa4 {
+    public final /* synthetic */ c9b a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public z7b(Context context, float f, int i, stb stbVar) {
-        super(1, stbVar, context, false);
-        this.l1 = new doa((Object) this, (byte) 21);
-        this.j1 = i;
-        y7b y7bVar = new y7b(this, getContext(), f);
-        ImageView imageView = new ImageView(getContext());
-        imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        int M = pl.M(80.0f);
-        int i2 = wtb.Fi;
-        ShapeDrawable K = wtb.K(M, wtb.w0(null, i2, false));
-        qub M2 = uub.M(i2);
-        imageView.setBackground(K);
-        uub.j(imageView, K, M2, null, null);
-        imageView.setImageResource(R.drawable.large_stealth);
-        y7bVar.addView(imageView, sye.d(80, 80.0f, 1, 0.0f, 18.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(getContext());
-        linearLayout.setOrientation(1);
-        y7bVar.addView(linearLayout, sye.d(-1, -2.0f, 0, 0.0f, 116.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(getContext());
-        zt2.s(textView, 1, 20.0f);
-        op8.x(textView, wtb.G6, stbVar, null, 2131744518);
-        linearLayout.addView(textView, sye.r(-2, -2, 1));
-        ura uraVar = new ura(getContext());
-        uraVar.setTextSize(14);
-        uraVar.setAlignment(Layout.Alignment.ALIGN_CENTER);
-        uraVar.setMaxLines(100);
-        uub.W(uraVar, wtb.y6, stbVar);
-        if (ygc.h(this.a).p()) {
-            uraVar.l(qf6.M0(2131744523, null), false);
-        } else {
-            uraVar.l(qf6.M0(2131744519, null), false);
-        }
-        linearLayout.addView(uraVar, sye.t(-2, -2, 1, 36, 10, 36, 0));
-        b91 b91Var = new b91(this, getContext());
-        ((ImageView) b91Var.d).setImageResource(R.drawable.msg_stealth_5min);
-        ((TextView) b91Var.b).setText(qf6.M0(2131749057, null));
-        ((TextView) b91Var.c).setText(qf6.M0(2131749056, null));
-        linearLayout.addView(b91Var, sye.t(-1, -2, 0, 0, 20, 0, 0));
-        b91 b91Var2 = new b91(this, getContext());
-        ((ImageView) b91Var2.d).setImageResource(R.drawable.msg_stealth_25min);
-        ((TextView) b91Var2.b).setText(qf6.M0(2131749064, null));
-        ((TextView) b91Var2.c).setText(qf6.M0(2131749063, null));
-        linearLayout.addView(b91Var2, sye.t(-1, -2, 0, 0, 10, 0, 0));
-        up8 up8Var = new up8(pl.M(8.0f), stbVar, context, true);
-        this.h1 = up8Var;
-        up8Var.K = false;
-        up8Var.h.getDrawable().E = false;
-        up8Var.setIcon(R.raw.unlock_icon);
-        d5f.a(up8Var);
-        TLRPC.User f2 = ygc.h(this.a).f();
-        if (f2.premium) {
-            z0(false);
-        } else {
-            up8Var.setIcon(R.raw.unlock_icon);
-            up8Var.b(qf6.M0(2131743489, null), new gya(this, (byte) 6), false);
-        }
-        linearLayout.addView(up8Var, sye.t(-1, 48, 80, 14, 24, 14, 16));
-        this.N = y7bVar;
-        up8Var.setOnClickListener(new e93(this, f2, i, stbVar));
+    public /* synthetic */ z7b(c9b c9bVar) {
+        this.a = c9bVar;
     }
 
-    public static void y0() {
-        e Q = LaunchActivity.Q();
-        c41 c41Var = Q.getLastStoryViewer() != null ? new c41(Q.getLastStoryViewer().s, Q.getLastStoryViewer().E) : c41.Y();
-        if (c41Var != null) {
-            String M0 = qf6.M0(2131744521, null);
-            String M02 = qf6.M0(2131744520, null);
-            q31 q31Var = new q31(c41Var.X(), c41Var.c);
-            q31Var.a.setImageResource(R.drawable.msg_stories_stealth2);
-            q31Var.b.setText(M0);
-            TextView textView = q31Var.c;
-            textView.setText(M02);
-            textView.setSingleLine(false);
-            textView.setMaxLines(5);
-            c41Var.b(q31Var, 5000).j();
-        }
+    @Override // sa4
+    public final void A(int i, float f, float f2, ta4 ta4Var) {
+        this.a.t0();
     }
 
-    public final void z0(boolean z) {
-        TL_stories.TL_storiesStealthMode tL_storiesStealthMode = ah7.s1(this.a).O1().B;
-        up8 up8Var = this.h1;
-        if (tL_storiesStealthMode != null) {
-            if (ConnectionsManager.getInstance(this.a).getCurrentTime() < tL_storiesStealthMode.active_until_date) {
-                this.i1 = true;
-                up8Var.c(qf6.M0(2131744522, null), true, z);
-                uub.U(up8Var.h, wtb.Ji, null);
-                return;
+    @Override // jd9
+    public final boolean c(int i, View view) {
+        final c9b c9bVar = this.a;
+        qd[] qdVarArr = c9bVar.h0;
+        h8b h8bVar = c9bVar.X;
+        int i2 = h8bVar.J;
+        final byte b = 0;
+        final byte b2 = 1;
+        if (i < i2 || i > h8bVar.K) {
+            int i3 = h8bVar.V;
+            if (i >= i3 && i <= h8bVar.W) {
+                ((v8b) c9bVar.R.get(i - i3)).c(c9bVar.a, c9bVar, qdVarArr, true);
+                return true;
             }
-            int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
-            int i = tL_storiesStealthMode.cooldown_until_date;
-            if (currentTime <= i) {
-                long currentTime2 = i - ConnectionsManager.getInstance(this.a).getCurrentTime();
-                int i2 = (int) (currentTime2 % 60);
-                long j = currentTime2 / 60;
-                Locale locale = Locale.ENGLISH;
-                up8Var.c(qf6.a0("AvailableIn", null, 2131753745, String.format(locale, "%02d", Integer.valueOf((int) (j / 60))) + String.format(locale, ":%02d", Integer.valueOf((int) (j % 60))) + String.format(locale, ":%02d", Integer.valueOf(i2))), true, z);
-                sp8 sp8Var = up8Var.h;
-                qub g = uub.g(wtb.Ji, es7.I1);
-                uub.m(sp8Var, g.a, -1, 1, g.d, null);
-                doa doaVar = this.l1;
-                pl.r(doaVar);
-                pl.f3(doaVar, 1000L);
-                return;
+            int i4 = h8bVar.S;
+            if (i >= i4 && i <= h8bVar.T) {
+                ((v8b) c9bVar.P.get(i - i4)).c(c9bVar.a, c9bVar, qdVarArr, true);
+                return true;
+            }
+            int i5 = h8bVar.Y;
+            if (i >= i5 && i <= h8bVar.Z) {
+                ((v8b) c9bVar.Q.get(i - i5)).c(c9bVar.a, c9bVar, qdVarArr, true);
+                return true;
+            }
+        } else {
+            final e97 e97Var = ((z8b) c9bVar.z0.get(i - i2)).b;
+            if (!e97Var.x4()) {
+                ny5 K = ny5.K(c9bVar, view);
+                K.b(R.drawable.msg_stats, ag6.M0(2131743142, null), new Runnable() { // from class: y7b
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b;
+                        e97 e97Var2 = e97Var;
+                        c9b c9bVar2 = c9bVar;
+                        switch (b3) {
+                            case 0:
+                                c9bVar2.presentFragment(new nb7(e97Var2));
+                                break;
+                            default:
+                                Bundle bundle = new Bundle();
+                                bundle.putLong("chat_id", c9bVar2.b);
+                                bundle.putInt("message_id", e97Var2.f1());
+                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
+                                c9bVar2.presentFragment(new bw1(bundle), false);
+                                break;
+                        }
+                    }
+                }, false);
+                K.b(R.drawable.msg_msgbubble3, ag6.M0(2131743143, null), new Runnable() { // from class: y7b
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        e97 e97Var2 = e97Var;
+                        c9b c9bVar2 = c9bVar;
+                        switch (b3) {
+                            case 0:
+                                c9bVar2.presentFragment(new nb7(e97Var2));
+                                break;
+                            default:
+                                Bundle bundle = new Bundle();
+                                bundle.putLong("chat_id", c9bVar2.b);
+                                bundle.putInt("message_id", e97Var2.f1());
+                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
+                                c9bVar2.presentFragment(new bw1(bundle), false);
+                                break;
+                        }
+                    }
+                }, false);
+                K.Z(c9bVar.T.Z0(view, false));
+                K.c0();
+                return true;
             }
         }
-        boolean z2 = this.j1;
-        if (!z2) {
-            up8Var.c(qf6.M0(2131751103, null), true, z);
-        } else if (z2) {
-            up8Var.c(qf6.M0(2131751102, null), true, z);
-        }
-        uub.U(up8Var.h, wtb.Ji, null);
+        return false;
+    }
+
+    @Override // sa4
+    public final void J(float f, int i) {
     }
 }

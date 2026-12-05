@@ -1,54 +1,86 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class ft8 implements eoc {
-    public int a = 0;
-    public byte b;
-    public final /* synthetic */ ht8 c;
+import java.util.List;
 
-    public ft8(ht8 ht8Var) {
-        this.c = ht8Var;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class ft8 implements ifa {
+    public final String a;
+    public final et8 b;
+
+    public ft8(String str, et8 et8Var) {
+        et8Var.getClass();
+        this.a = str;
+        this.b = et8Var;
     }
 
-    /* JADX WARN: Type inference failed for: r2v0, types: [boolean] */
-    @Override // eoc
-    public final void a(int i) {
-        int i2 = this.a;
-        ht8 ht8Var = this.c;
-        ?? r2 = ht8Var.E;
-        if (i2 == 0) {
-            if (i <= r2) {
-                ht8Var.n = (byte) 1;
-            } else {
-                ht8Var.n = (byte) 2;
-            }
-            ht8Var.b();
-            return;
-        }
-        if (i <= r2) {
-            this.b = (byte) 1;
-        } else {
-            this.b = (byte) 2;
-        }
+    @Override // ifa
+    public final String a() {
+        return this.a;
     }
 
-    @Override // eoc
-    public final void b(float f, int i, int i2) {
-        ht8 ht8Var = this.c;
-        ht8Var.y = i;
-        ht8Var.x = f;
-        ht8Var.d();
+    @Override // ifa
+    public final boolean c() {
+        return false;
     }
 
-    @Override // eoc
-    public final void c(int i) {
-        this.a = i;
-        if (i == 0) {
-            byte b = this.b;
-            ht8 ht8Var = this.c;
-            ht8Var.n = b;
-            ht8Var.b();
+    @Override // ifa
+    public final int d(String str) {
+        str.getClass();
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    @Override // ifa
+    public final c7f e() {
+        return this.b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof ft8)) {
+            return false;
+        }
+        ft8 ft8Var = (ft8) obj;
+        return this.a.equals(ft8Var.a) && yv5.a(this.b, ft8Var.b);
+    }
+
+    @Override // ifa
+    public final int f() {
+        return 0;
+    }
+
+    @Override // ifa
+    public final String g(int i) {
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    @Override // ifa
+    public final List getAnnotations() {
+        return b54.a;
+    }
+
+    @Override // ifa
+    public final List h(int i) {
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    public final int hashCode() {
+        return (this.b.hashCode() * 31) + this.a.hashCode();
+    }
+
+    @Override // ifa
+    public final ifa i(int i) {
+        throw new IllegalStateException("Primitive descriptor does not have elements");
+    }
+
+    @Override // ifa
+    public final boolean isInline() {
+        return false;
+    }
+
+    public final String toString() {
+        return "PrimitiveDescriptor(" + this.a + ')';
     }
 }

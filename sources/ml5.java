@@ -1,37 +1,91 @@
 // default package
 
 import android.net.Uri;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ml5 {
-    public final ll5 a;
-    public final HashMap b;
-    public final ArrayList c;
-    public String d;
+public final class ml5 extends nl5 {
+    public static final ml5 o;
+    public final List d;
+    public final List e;
+    public final List f;
+    public final List g;
+    public final List h;
+    public final List i;
+    public final mr4 j;
+    public final List k;
+    public final Map l;
+    public final List m;
+    public final nm4 n;
 
-    public ml5(ll5 ll5Var, String str, Uri uri, int i) {
-        this.a = ll5Var;
-        HashMap hashMap = new HashMap();
-        this.b = hashMap;
-        hashMap.put(str, uri);
-        this.d = str;
+    static {
+        List list = Collections.EMPTY_LIST;
+        o = new ml5("", list, list, list, list, list, list, null, list, false, Collections.EMPTY_MAP, list, null);
+    }
+
+    public ml5(String str, List list, List list2, List list3, List list4, List list5, List list6, mr4 mr4Var, List list7, boolean z, Map map, List list8, nm4 nm4Var) {
+        super(str, list, z);
         ArrayList arrayList = new ArrayList();
-        this.c = arrayList;
-        if (i != -1) {
-            arrayList.add(Integer.valueOf(i));
+        for (int i = 0; i < list2.size(); i++) {
+            Uri uri = ((ll5) list2.get(i)).a;
+            if (!arrayList.contains(uri)) {
+                arrayList.add(uri);
+            }
+        }
+        b(arrayList, list3);
+        b(arrayList, list4);
+        b(arrayList, list5);
+        b(arrayList, list6);
+        this.d = DesugarCollections.unmodifiableList(arrayList);
+        this.e = DesugarCollections.unmodifiableList(list2);
+        this.f = DesugarCollections.unmodifiableList(list3);
+        this.g = DesugarCollections.unmodifiableList(list4);
+        this.h = DesugarCollections.unmodifiableList(list5);
+        this.i = DesugarCollections.unmodifiableList(list6);
+        this.j = mr4Var;
+        this.k = list7 != null ? DesugarCollections.unmodifiableList(list7) : null;
+        this.l = DesugarCollections.unmodifiableMap(map);
+        this.m = DesugarCollections.unmodifiableList(list8);
+        this.n = nm4Var;
+    }
+
+    public static void b(ArrayList arrayList, List list) {
+        for (int i = 0; i < list.size(); i++) {
+            Uri uri = ((kl5) list.get(i)).a;
+            if (!arrayList.contains(uri)) {
+                arrayList.add(uri);
+            }
         }
     }
 
-    public final ws5 a() {
-        return ws5.q(this.b.keySet());
+    public static ArrayList c(List list, int i, List list2) {
+        ArrayList arrayList = new ArrayList(list2.size());
+        for (int i2 = 0; i2 < list.size(); i2++) {
+            Object obj = list.get(i2);
+            int i3 = 0;
+            while (true) {
+                if (i3 < list2.size()) {
+                    bkb bkbVar = (bkb) list2.get(i3);
+                    if (bkbVar.b == i && bkbVar.c == i2) {
+                        arrayList.add(obj);
+                        break;
+                    }
+                    i3++;
+                }
+            }
+        }
+        return arrayList;
     }
 
-    public final Uri b() {
-        Uri uri = (Uri) this.b.get(this.d);
-        uri.getClass();
-        return uri;
+    @Override // lj4
+    public final Object a(List list) {
+        ArrayList c = c(this.e, 0, list);
+        List list2 = Collections.EMPTY_LIST;
+        return new ml5(this.a, this.b, c, list2, c(this.g, 1, list), c(this.h, 2, list), list2, this.j, this.k, this.c, this.l, this.m, this.n);
     }
 }

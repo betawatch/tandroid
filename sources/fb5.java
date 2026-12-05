@@ -1,31 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class fb5 implements eoc {
-    public final /* synthetic */ fd5 a;
+public final class fb5 extends yd3 {
+    public final /* synthetic */ nd5 F;
 
-    public fb5(fd5 fd5Var) {
-        this.a = fd5Var;
+    public fb5(nd5 nd5Var) {
+        this.F = nd5Var;
     }
 
-    @Override // eoc
-    public final void a(int i) {
-        fd5 fd5Var = this.a;
-        fd5Var.h1.E0.k(i);
-        bb5 bb5Var = fd5Var.p4;
-        bb5Var.K = bb5Var.M;
-        bb5Var.L = bb5Var.N;
-        bb5Var.O = 0.0f;
-        bb5Var.P = 1;
-        bb5Var.invalidate();
-    }
-
-    @Override // eoc
-    public final void c(int i) {
-    }
-
-    @Override // eoc
-    public final void b(float f, int i, int i2) {
+    @Override // yd3
+    public final void P(ue9 ue9Var) {
+        nd5 nd5Var = this.F;
+        nd5Var.F1.invalidate();
+        nd5Var.P3.invalidate();
+        nd5Var.b.invalidate();
+        nd5Var.A1();
     }
 }

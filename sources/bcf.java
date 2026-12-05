@@ -1,32 +1,39 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
+import android.os.Bundle;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class bcf {
-    public static boolean a(sga sgaVar, Collection collection) {
-        collection.getClass();
-        if (collection instanceof xod) {
-            collection = ((xod) collection).zza();
+    public static ubf a;
+
+    public static final ArrayList a(ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            wcd wcdVar = (wcd) obj;
+            Bundle bundle = new Bundle();
+            bundle.putInt("event_type", wcdVar.a);
+            bundle.putLong("event_timestamp", wcdVar.b);
+            arrayList2.add(bundle);
         }
-        boolean z = false;
-        if (!(collection instanceof Set) || collection.size() <= sgaVar.size()) {
-            Iterator it = collection.iterator();
-            while (it.hasNext()) {
-                z |= sgaVar.remove(it.next());
+        return arrayList2;
+    }
+
+    public static synchronized qaf b(e9f e9fVar) {
+        qaf qafVar;
+        synchronized (bcf.class) {
+            ubf ubfVar = a;
+            if (ubfVar == null) {
+                ubfVar = new ubf((byte) 0);
+                a = ubfVar;
             }
-            return z;
+            qafVar = (qaf) ubfVar.c(e9fVar);
         }
-        Iterator<E> it2 = sgaVar.iterator();
-        while (it2.hasNext()) {
-            if (collection.contains(it2.next())) {
-                it2.remove();
-                z = true;
-            }
-        }
-        return z;
+        return qafVar;
     }
 }

@@ -1,81 +1,42 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class eaa implements cm1 {
-    @Override // cm1
-    public final long a() {
-        return 0L;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class eaa extends t2a {
+    public r3a f;
+    public final /* synthetic */ raa h;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eaa(raa raaVar, Context context, w73 w73Var) {
+        super(context, 13.0f, w73Var);
+        this.h = raaVar;
     }
 
-    @Override // cm1
-    public final long c() {
-        return 0L;
-    }
-
-    @Override // cm1
-    public final boolean g() {
-        return true;
-    }
-
-    @Override // cm1
-    public final boolean i0(fm1 fm1Var, float f, float f2) {
-        return false;
-    }
-
-    @Override // cm1
-    public final e w() {
-        return null;
-    }
-
-    @Override // cm1
-    public final void I(long j) {
-    }
-
-    @Override // cm1
-    public final void J(fm1 fm1Var) {
-    }
-
-    @Override // cm1
-    public final void b0(fm1 fm1Var) {
-    }
-
-    @Override // cm1
-    public final void i(fm1 fm1Var) {
-    }
-
-    @Override // cm1
-    public final void n(fm1 fm1Var) {
-    }
-
-    @Override // cm1
-    public final void x(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-    }
-
-    @Override // cm1
-    public final void C(fm1 fm1Var, int i) {
-    }
-
-    @Override // cm1
-    public final void k(fm1 fm1Var, String str) {
-    }
-
-    @Override // cm1
-    public final void f0(fm1 fm1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
-    }
-
-    @Override // cm1
-    public final void m(fm1 fm1Var, int i, int i2) {
-    }
-
-    @Override // cm1
-    public final void q(fm1 fm1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
-    }
-
-    @Override // cm1
-    public final void y(fm1 fm1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    @Override // t2a
+    public final void a(String str) {
+        r3a r3aVar = this.f;
+        if (r3aVar != null) {
+            pl.r(r3aVar);
+        }
+        this.f = new r3a(this, str, (byte) 8);
+        boolean isEmpty = TextUtils.isEmpty(str);
+        r3a r3aVar2 = this.f;
+        if (isEmpty) {
+            r3aVar2.run();
+        } else {
+            pl.f3(r3aVar2, 300L);
+        }
+        if (this.f != null) {
+            raa raaVar = this.h;
+            if (raaVar.R) {
+                return;
+            }
+            raaVar.R = true;
+            raaVar.x.E();
+            raaVar.y.g1(0, -raaVar.r.getPaddingTop());
+        }
     }
 }

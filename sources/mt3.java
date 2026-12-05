@@ -1,30 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import java.util.UUID;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class mt3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ot3 b;
-    public final /* synthetic */ pt3 c;
+public interface mt3 {
+    UUID a();
 
-    public /* synthetic */ mt3(ot3 ot3Var, pt3 pt3Var, byte b) {
-        this.a = b;
-        this.b = ot3Var;
-        this.c = pt3Var;
-    }
+    boolean b();
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        pt3 pt3Var = this.c;
-        ot3 ot3Var = this.b;
-        switch (b) {
-            case 0:
-                pt3Var.I(ot3Var.a, ot3Var.b);
-                break;
-            default:
-                pt3Var.y(ot3Var.a, ot3Var.b);
-                break;
-        }
-    }
+    void c(pt3 pt3Var);
+
+    void d(pt3 pt3Var);
+
+    int e();
+
+    boolean f(String str);
+
+    lt3 g();
+
+    pu4 h();
 }

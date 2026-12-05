@@ -1,40 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class wl7 implements yj7 {
-    public final int a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wl7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yl7 b;
 
-    public wl7(int i) {
-        this.a = i;
+    public /* synthetic */ wl7(yl7 yl7Var, byte b) {
+        this.a = b;
+        this.b = yl7Var;
     }
 
-    @Override // yj7
-    public final er4 a() {
-        return null;
-    }
-
-    @Override // yj7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yl7 yl7Var = this.b;
+        switch (b) {
+            case 0:
+                yl7Var.z();
+                break;
+            case 1:
+                yl7Var.a();
+                break;
+            default:
+                yl7Var.o(true);
+                break;
         }
-        return (obj instanceof wl7) && this.a == ((wl7) obj).a;
-    }
-
-    public final int hashCode() {
-        return this.a;
-    }
-
-    public final String toString() {
-        return "Mp4AlternateGroup: " + this.a;
-    }
-
-    @Override // yj7
-    public final void b(jx6 jx6Var) {
     }
 }

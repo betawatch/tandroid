@@ -3,7 +3,7 @@
 import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
 public final class mw0 {
     public final String a;
@@ -20,25 +20,25 @@ public final class mw0 {
         switch (string.hashCode()) {
             case -1829997182:
                 if (string.equals("destructive")) {
-                    this.c = wtb.q7;
+                    this.c = lvb.q7;
                     break;
                 }
                 break;
             case -1367724422:
                 if (string.equals("cancel")) {
-                    this.b = qf6.M0(2131752562, null);
+                    this.b = ag6.M0(2131752562, null);
                     return;
                 }
                 break;
             case 3548:
                 if (string.equals("ok")) {
-                    this.b = qf6.M0(2131747545, null);
+                    this.b = ag6.M0(2131747505, null);
                     return;
                 }
                 break;
             case 94756344:
                 if (string.equals("close")) {
-                    this.b = qf6.M0(2131751998, null);
+                    this.b = ag6.M0(2131751998, null);
                     return;
                 }
                 break;

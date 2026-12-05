@@ -5,42 +5,42 @@ import android.widget.FrameLayout;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class w extends zja {
+public final class w extends fla {
     public final /* synthetic */ b1 Q2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w(b1 b1Var, Context context, String str, String str2, stb stbVar) {
-        super(context, null, str, false, str2, false, stbVar);
+    public w(b1 b1Var, Context context, String str, String str2, hvb hvbVar) {
+        super(context, null, str, false, str2, false, hvbVar);
         this.Q2 = b1Var;
     }
 
-    @Override // zja
-    public final void G0(bm6 bm6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+    @Override // fla
+    public final void G0(lm6 lm6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
         FrameLayout frameLayout = this.Q2.z2;
         if (z) {
             c41 c41Var = new c41(frameLayout, this.H0);
-            if (bm6Var.m() == 1) {
-                long j = bm6Var.j(0);
-                if (j == ygc.h(this.a).n) {
-                    u31 G = c41Var.G(R.raw.saved_messages, 5000, pl.U2(qf6.a0(null, null, 2131754964, new Object[0])));
+            if (lm6Var.m() == 1) {
+                long j = lm6Var.j(0);
+                if (j == nic.h(this.a).n) {
+                    u31 G = c41Var.G(R.raw.saved_messages, 5000, pl.U2(ag6.a0(null, null, 2131754964, new Object[0])));
                     G.s = false;
                     G.j();
                 } else {
                     int i2 = this.a;
                     if (j < 0) {
-                        u31 G2 = c41Var.G(R.raw.forward, 5000, pl.U2(qf6.a0(null, null, 2131754968, tL_forumTopic != null ? tL_forumTopic.title : ah7.s1(i2).M0(Long.valueOf(-j)).title)));
+                        u31 G2 = c41Var.G(R.raw.forward, 5000, pl.U2(ag6.a0(null, null, 2131754968, tL_forumTopic != null ? tL_forumTopic.title : kh7.s1(i2).M0(Long.valueOf(-j)).title)));
                         G2.s = false;
                         G2.j();
                     } else {
-                        u31 G3 = c41Var.G(R.raw.forward, 5000, pl.U2(qf6.a0(null, null, 2131754968, ah7.s1(i2).X1(Long.valueOf(j)).first_name)));
+                        u31 G3 = c41Var.G(R.raw.forward, 5000, pl.U2(ag6.a0(null, null, 2131754968, kh7.s1(i2).X1(Long.valueOf(j)).first_name)));
                         G3.s = false;
                         G3.j();
                     }
                 }
             } else {
-                u31 Q = c41Var.Q(R.raw.forward, 36, pl.U2(qf6.G(bm6Var.m(), "AIEditorStyleSharedToManyChats", Integer.valueOf(bm6Var.m()))));
+                u31 Q = c41Var.Q(R.raw.forward, 36, pl.U2(ag6.G(lm6Var.m(), "AIEditorStyleSharedToManyChats", Integer.valueOf(lm6Var.m()))));
                 Q.s = false;
                 Q.j();
             }

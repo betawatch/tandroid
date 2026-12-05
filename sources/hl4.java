@@ -1,35 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.content.Context;
+import android.hardware.fingerprint.FingerprintManager;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class hl4 {
-    public final String a;
-    public final String b;
-
-    public hl4(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof hl4)) {
+public abstract class hl4 {
+    public static boolean a(Context context) {
+        try {
+            FingerprintManager fingerprintManager = (FingerprintManager) context.getSystemService("fingerprint");
+            if (fingerprintManager == null) {
+                return false;
+            }
+            return fingerprintManager.hasEnrolledFingerprints();
+        } catch (Exception e) {
+            ef4.g(e, true);
             return false;
         }
-        hl4 hl4Var = (hl4) obj;
-        return qv5.a(this.a, hl4Var.a) && qv5.a(this.b, hl4Var.b);
     }
 
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = (str == null ? 0 : str.hashCode()) * 31;
-        String str2 = this.b;
-        return hashCode + (str2 != null ? str2.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "FirebaseInstallationId(fid=" + this.a + ", authToken=" + this.b + ')';
+    public static boolean b(Context context) {
+        try {
+            FingerprintManager fingerprintManager = (FingerprintManager) context.getSystemService("fingerprint");
+            if (fingerprintManager == null) {
+                return false;
+            }
+            return fingerprintManager.isHardwareDetected();
+        } catch (Exception e) {
+            ef4.g(e, true);
+            return false;
+        }
     }
 }

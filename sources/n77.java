@@ -1,26 +1,129 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class n77 extends pm {
-    public final /* synthetic */ p77 a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class n77 implements n63 {
+    public static final gt2 b = new gt2(new c61(new o41((byte) 14), dp7.b), new c61(new o41((byte) 15), dp7.c));
+    public final ArrayList a = new ArrayList();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n77(p77 p77Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
-        super(document, fontMetricsInt);
-        this.a = p77Var;
+    @Override // n63
+    public final long a(long j) {
+        int i = 0;
+        long j2 = -9223372036854775807L;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            long j3 = ((o63) arrayList.get(i)).b;
+            long j4 = ((o63) arrayList.get(i)).d;
+            if (j < j3) {
+                j2 = j2 == -9223372036854775807L ? j3 : Math.min(j2, j3);
+            } else {
+                if (j < j4) {
+                    j2 = j2 == -9223372036854775807L ? j4 : Math.min(j2, j4);
+                }
+                i++;
+            }
+        }
+        if (j2 != -9223372036854775807L) {
+            return j2;
+        }
+        return Long.MIN_VALUE;
     }
 
-    @Override // pm, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        p77 p77Var = this.a;
-        int i6 = p77Var.E;
-        int i7 = i5 + i3;
-        int i8 = this.measuredSize;
-        p77Var.c.set((int) f, op8.g(i7, i8, 2, i6), (int) (f + i8), ((i7 + i8) / 2) + i6);
+    @Override // n63
+    public final boolean b(o63 o63Var, long j) {
+        long j2 = o63Var.b;
+        q4f.f(j2 != -9223372036854775807L);
+        q4f.f(o63Var.c != -9223372036854775807L);
+        boolean z = j2 <= j && j < o63Var.d;
+        ArrayList arrayList = this.a;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (j2 >= ((o63) arrayList.get(size)).b) {
+                arrayList.add(size + 1, o63Var);
+                return z;
+            }
+        }
+        arrayList.add(0, o63Var);
+        return z;
+    }
+
+    @Override // n63
+    public final rs5 c(long j) {
+        ArrayList arrayList = this.a;
+        if (!arrayList.isEmpty()) {
+            if (j >= ((o63) arrayList.get(0)).b) {
+                ArrayList arrayList2 = new ArrayList();
+                for (int i = 0; i < arrayList.size(); i++) {
+                    o63 o63Var = (o63) arrayList.get(i);
+                    if (j >= o63Var.b && j < o63Var.d) {
+                        arrayList2.add(o63Var);
+                    }
+                    if (j < o63Var.b) {
+                        break;
+                    }
+                }
+                yf9 w = rs5.w(b, arrayList2);
+                os5 p = rs5.p();
+                for (int i2 = 0; i2 < w.d; i2++) {
+                    p.d(((o63) w.get(i2)).a);
+                }
+                return p.f();
+            }
+        }
+        ps5 ps5Var = rs5.b;
+        return yf9.e;
+    }
+
+    @Override // n63
+    public final void clear() {
+        this.a.clear();
+    }
+
+    @Override // n63
+    public final long d(long j) {
+        ArrayList arrayList = this.a;
+        if (arrayList.isEmpty()) {
+            return -9223372036854775807L;
+        }
+        if (j < ((o63) arrayList.get(0)).b) {
+            return -9223372036854775807L;
+        }
+        long j2 = ((o63) arrayList.get(0)).b;
+        for (int i = 0; i < arrayList.size(); i++) {
+            long j3 = ((o63) arrayList.get(i)).b;
+            long j4 = ((o63) arrayList.get(i)).d;
+            if (j4 > j) {
+                if (j3 > j) {
+                    break;
+                }
+                j2 = Math.max(j2, j3);
+            } else {
+                j2 = Math.max(j2, j4);
+            }
+        }
+        return j2;
+    }
+
+    @Override // n63
+    public final void e(long j) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i >= arrayList.size()) {
+                return;
+            }
+            long j2 = ((o63) arrayList.get(i)).b;
+            if (j > j2 && j > ((o63) arrayList.get(i)).d) {
+                arrayList.remove(i);
+                i--;
+            } else if (j < j2) {
+                return;
+            }
+            i++;
+        }
     }
 }

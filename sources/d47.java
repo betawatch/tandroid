@@ -1,133 +1,67 @@
 // default package
 
-import android.util.Pair;
-import java.io.IOException;
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class d47 implements x37, pt3 {
-    public final f47 a;
-    public final /* synthetic */ g47 b;
+public final class d47 {
+    public final Object a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final int e;
 
-    public d47(g47 g47Var, f47 f47Var) {
-        this.b = g47Var;
-        this.a = f47Var;
+    public d47(Object obj, int i, int i2, long j, int i3) {
+        this.a = obj;
+        this.b = i;
+        this.c = i2;
+        this.d = j;
+        this.e = i3;
     }
 
-    @Override // pt3
-    public final void I(int i, t37 t37Var) {
-        Pair a = a(i, t37Var);
-        if (a != null) {
-            this.b.j.e(new c47(this, a, (byte) 0));
+    public final d47 a(Object obj) {
+        if (this.a.equals(obj)) {
+            return this;
         }
+        return new d47(obj, this.b, this.c, this.d, this.e);
     }
 
-    @Override // pt3
-    public final void N(int i, t37 t37Var, hl2 hl2Var) {
-        Pair a = a(i, t37Var);
-        if (a != null) {
-            this.b.j.e(new kl6((Object) this, (Object) a, (Object) hl2Var, (byte) 12));
+    public final boolean b(d47 d47Var) {
+        if (d47Var == null) {
+            return false;
         }
+        if (this == d47Var) {
+            return true;
+        }
+        return this.a.equals(d47Var.a) && this.b == d47Var.b && this.c == d47Var.c && this.d == d47Var.d;
     }
 
-    @Override // x37
-    public final void O(int i, t37 t37Var, ke6 ke6Var, hx6 hx6Var, int i2) {
-        Pair a = a(i, t37Var);
-        if (a != null) {
-            this.b.j.e(new ob7((Object) this, (Object) a, (Object) ke6Var, (Object) hx6Var, i2, (byte) 22));
-        }
+    public final boolean c() {
+        return this.b != -1;
     }
 
-    public final Pair a(int i, t37 t37Var) {
-        t37 t37Var2;
-        f47 f47Var = this.a;
-        t37 t37Var3 = null;
-        if (t37Var != null) {
-            int i2 = 0;
-            while (true) {
-                if (i2 >= f47Var.c.size()) {
-                    t37Var2 = null;
-                    break;
-                }
-                if (((t37) f47Var.c.get(i2)).d == t37Var.d) {
-                    Object obj = t37Var.a;
-                    Object obj2 = f47Var.b;
-                    int i3 = xl8.n;
-                    t37Var2 = t37Var.a(Pair.create(obj2, obj));
-                    break;
-                }
-                i2++;
-            }
-            if (t37Var2 == null) {
-                return null;
-            }
-            t37Var3 = t37Var2;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return Pair.create(Integer.valueOf(i + f47Var.d), t37Var3);
+        if (!(obj instanceof d47)) {
+            return false;
+        }
+        d47 d47Var = (d47) obj;
+        return b(d47Var) && this.e == d47Var.e;
     }
 
-    @Override // pt3
-    public final void h(int i, t37 t37Var, Exception exc) {
-        Pair a = a(i, t37Var);
-        if (a != null) {
-            this.b.j.e(new kl6((Object) this, (Object) a, (Object) exc, (byte) 13));
-        }
+    public final int hashCode() {
+        return ((((((((this.a.hashCode() + 527) * 31) + this.b) * 31) + this.c) * 31) + ((int) this.d)) * 31) + this.e;
     }
 
-    @Override // x37
-    public final void j(int i, t37 t37Var, hx6 hx6Var) {
-        Pair a = a(i, t37Var);
-        if (a != null) {
-            this.b.j.e(new a47(this, a, hx6Var, (byte) 1));
-        }
+    public d47(long j, Object obj) {
+        this(obj, -1, -1, j, -1);
     }
 
-    @Override // x37
-    public final void k(int i, t37 t37Var, hx6 hx6Var) {
-        Pair a = a(i, t37Var);
-        if (a != null) {
-            this.b.j.e(new a47(this, a, hx6Var, (byte) 0));
-        }
+    public d47(Object obj, long j, int i) {
+        this(obj, -1, -1, j, i);
     }
 
-    @Override // pt3
-    public final void n(int i, t37 t37Var, int i2) {
-        Pair a = a(i, t37Var);
-        if (a != null) {
-            this.b.j.e(new le4((Object) this, (Object) a, i2, (byte) 9));
-        }
-    }
-
-    @Override // x37
-    public final void s(int i, t37 t37Var, ke6 ke6Var, hx6 hx6Var) {
-        Pair a = a(i, t37Var);
-        if (a != null) {
-            this.b.j.e(new b47(this, a, ke6Var, hx6Var, (byte) 0));
-        }
-    }
-
-    @Override // x37
-    public final void u(int i, t37 t37Var, ke6 ke6Var, hx6 hx6Var) {
-        Pair a = a(i, t37Var);
-        if (a != null) {
-            this.b.j.e(new b47(this, a, ke6Var, hx6Var, (byte) 1));
-        }
-    }
-
-    @Override // x37
-    public final void w(int i, t37 t37Var, ke6 ke6Var, hx6 hx6Var, IOException iOException, boolean z) {
-        Pair a = a(i, t37Var);
-        if (a != null) {
-            this.b.j.e(new jca((Object) this, (Object) a, (Object) ke6Var, (Object) hx6Var, (Serializable) iOException, z, (byte) 10));
-        }
-    }
-
-    @Override // pt3
-    public final void y(int i, t37 t37Var) {
-        Pair a = a(i, t37Var);
-        if (a != null) {
-            this.b.j.e(new c47(this, a, (byte) 1));
-        }
+    public d47(Object obj) {
+        this(-1L, obj);
     }
 }

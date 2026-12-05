@@ -1,31 +1,30 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class c4e extends c4 {
-    public static final Parcelable.Creator<c4e> CREATOR = new z0e((byte) 11);
-    public final int a;
-    public final boolean b;
-    public final boolean c;
-
-    public c4e(int i, boolean z, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = z2;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        v4f.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        v4f.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        v4f.s(parcel, r);
+public abstract class c4e {
+    public static y11 a(int i, w11 w11Var, int i2) {
+        int i3 = i2 & 2;
+        w11 w11Var2 = w11.a;
+        if (i3 != 0) {
+            w11Var = w11Var2;
+        }
+        if (i == -2) {
+            if (w11Var != w11Var2) {
+                return new lu2(1, w11Var);
+            }
+            yf1.p.getClass();
+            return new y11(xf1.b);
+        }
+        if (i != -1) {
+            return i != 0 ? i != Integer.MAX_VALUE ? w11Var == w11Var2 ? new y11(i) : new lu2(i, w11Var) : new y11(ConnectionsManager.DEFAULT_DATACENTER_ID) : w11Var == w11Var2 ? new y11(0) : new lu2(1, w11Var);
+        }
+        if (w11Var == w11Var2) {
+            return new lu2(1, w11.b);
+        }
+        zf6.i("CONFLATED capacity cannot be used with non-default onBufferOverflow");
+        return null;
     }
 }

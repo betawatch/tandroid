@@ -1,110 +1,42 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.LaunchActivity;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class xmb implements vmb {
+    public static final j50 d = new j50(7);
+    public final Object a = new Object();
+    public volatile vmb b;
+    public Object c;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class xmb extends ViewGroup {
-    public final LaunchActivity a;
-    public final Rect b;
-    public View c;
-    public int d;
-    public int e;
-    public boolean f;
-
-    public xmb(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.b = new Rect();
-        this.a = launchActivity;
-        setWillNotDraw(false);
+    public xmb(vmb vmbVar) {
+        this.b = vmbVar;
     }
 
-    public final void a(View view, Rect rect) {
-        View view2 = this.c;
-        if (view2 != null && view2 != view) {
-            removeView(view2);
-        }
-        this.c = view;
-        Rect rect2 = this.b;
-        if (rect != null) {
-            rect2.set(rect);
-        } else {
-            rect2.setEmpty();
-        }
-        if (view != null && view.getParent() != this) {
-            pl.D2(view);
-            addView(view);
-        }
-        requestLayout();
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.c == null || !this.f) {
-            return;
-        }
-        canvas.drawColor(-16777216);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        if (this.c == null) {
-            return;
-        }
-        if (!this.f) {
-            Rect rect = this.b;
-            if (!rect.isEmpty()) {
-                this.c.layout(rect.left, rect.top, rect.right, rect.bottom);
-                return;
+    @Override // vmb
+    public final Object get() {
+        vmb vmbVar = this.b;
+        j50 j50Var = d;
+        if (vmbVar != j50Var) {
+            synchronized (this.a) {
+                if (this.b != j50Var) {
+                    Object obj = this.b.get();
+                    this.c = obj;
+                    this.b = j50Var;
+                    return obj;
+                }
             }
         }
-        this.c.layout(0, 0, i3 - i, i4 - i2);
+        return this.c;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:21:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:7:0x002b  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onMeasure(int i, int i2) {
-        boolean z;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        if (!pl.H1(this.a)) {
-            this.d = size;
-            this.e = size2;
-        } else if (size < this.d || size2 < this.e) {
-            z = true;
-            this.f = z;
-            setMeasuredDimension(size, size2);
-            if (this.c == null) {
-                boolean z2 = this.f;
-                Rect rect = this.b;
-                boolean z3 = z2 || rect.isEmpty();
-                View view = this.c;
-                if (!z3) {
-                    size = rect.width();
-                }
-                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
-                if (!z3) {
-                    size2 = rect.height();
-                }
-                view.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-                return;
-            }
-            return;
+    public final String toString() {
+        Object obj = this.b;
+        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
+        if (obj == d) {
+            obj = "<supplier that returned " + this.c + ">";
         }
-        z = false;
-        this.f = z;
-        setMeasuredDimension(size, size2);
-        if (this.c == null) {
-        }
+        sb.append(obj);
+        sb.append(")");
+        return sb.toString();
     }
 }

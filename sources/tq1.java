@@ -1,26 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class tq1 implements lo8 {
-    public boolean a = true;
-    public final /* synthetic */ s99 b;
+import android.app.Activity;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-    public tq1(s99 s99Var) {
-        this.b = s99Var;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class tq1 extends p04 {
+    public final /* synthetic */ bw1 M1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tq1(bw1 bw1Var, e eVar, Activity activity, hvb hvbVar, ArrayList arrayList) {
+        super(eVar, activity, hvbVar, arrayList);
+        this.M1 = bw1Var;
     }
 
-    @Override // lo8
-    public final void a(float f, float f2) {
-        s99 s99Var = this.b;
-        if (f == 0.0f && !this.a) {
-            s99Var.p(false);
-            this.a = true;
-        } else if (f == 1.0f && this.a) {
-            s99Var.setAlpha(1.0f - f2);
-            if (f2 == 1.0f) {
-                this.a = false;
-            }
-        }
+    @Override // p04, ly0, android.app.Dialog, android.content.DialogInterface, yg0
+    public final void dismiss() {
+        super.dismiss();
+        this.M1.y6(false, true, 0.0f);
     }
 }

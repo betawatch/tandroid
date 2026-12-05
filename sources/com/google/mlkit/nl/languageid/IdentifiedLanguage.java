@@ -2,7 +2,7 @@ package com.google.mlkit.nl.languageid;
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class IdentifiedLanguage {
     public final String a;
@@ -37,20 +37,20 @@ public final class IdentifiedLanguage {
     }
 
     public final String toString() {
-        myd mydVar = new myd("IdentifiedLanguage", (byte) 5);
+        c0e c0eVar = new c0e("IdentifiedLanguage", (byte) 5);
         byte b = 29;
         boolean z = false;
-        ys9 ys9Var = new ys9(b, z);
-        ((ys9) mydVar.d).d = ys9Var;
-        mydVar.d = ys9Var;
-        ys9Var.c = this.a;
-        ys9Var.b = "languageTag";
+        du9 du9Var = new du9(b, z);
+        ((du9) c0eVar.d).d = du9Var;
+        c0eVar.d = du9Var;
+        du9Var.c = this.a;
+        du9Var.b = "languageTag";
         String valueOf = String.valueOf(this.b);
-        dsd dsdVar = new dsd(b, z);
-        ((ys9) mydVar.d).d = dsdVar;
-        mydVar.d = dsdVar;
-        dsdVar.c = valueOf;
-        dsdVar.b = "confidence";
-        return mydVar.toString();
+        ttd ttdVar = new ttd(b, z);
+        ((du9) c0eVar.d).d = ttdVar;
+        c0eVar.d = ttdVar;
+        ttdVar.c = valueOf;
+        ttdVar.b = "confidence";
+        return c0eVar.toString();
     }
 }

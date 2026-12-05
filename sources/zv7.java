@@ -1,58 +1,39 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import java.lang.reflect.Field;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class zv7 extends lad implements wo5 {
-    public final Object b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zv7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ aw7 b;
+    public final /* synthetic */ String c;
 
-    public zv7(Object obj) {
-        super("com.google.android.gms.dynamic.IObjectWrapper", (byte) 6);
-        this.b = obj;
+    public /* synthetic */ zv7(aw7 aw7Var, String str, byte b) {
+        this.a = b;
+        this.b = aw7Var;
+        this.c = str;
     }
 
-    public static wo5 T(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamic.IObjectWrapper");
-        return queryLocalInterface instanceof wo5 ? (wo5) queryLocalInterface : new bnd(iBinder, "com.google.android.gms.dynamic.IObjectWrapper", (byte) 4);
-    }
-
-    public static Object U(wo5 wo5Var) {
-        if (wo5Var instanceof zv7) {
-            return ((zv7) wo5Var).b;
-        }
-        IBinder asBinder = wo5Var.asBinder();
-        Field[] declaredFields = asBinder.getClass().getDeclaredFields();
-        Field field = null;
-        int i = 0;
-        for (Field field2 : declaredFields) {
-            if (!field2.isSynthetic()) {
-                i++;
-                field = field2;
-            }
-        }
-        if (i != 1) {
-            int length = declaredFields.length;
-            h7d.d(String.valueOf(length).length() + 53, length, "Unexpected number of IObjectWrapper declared fields: ");
-            return null;
-        }
-        u2f.h(field);
-        if (field.isAccessible()) {
-            pf6.i("IObjectWrapper declared field not private!");
-            return null;
-        }
-        field.setAccessible(true);
-        try {
-            return field.get(asBinder);
-        } catch (IllegalAccessException e) {
-            throw new IllegalArgumentException("Could not access the field in remoteBinder.", e);
-        } catch (NullPointerException e2) {
-            throw new IllegalArgumentException("Binder object is null.", e2);
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                aw7 aw7Var = this.b;
+                String str = this.c;
+                aw7Var.getClass();
+                pl.e3(new zv7(aw7Var, str, r1));
+                break;
+            default:
+                aw7 aw7Var2 = this.b;
+                String str2 = this.c;
+                j2a j2aVar = aw7Var2.h;
+                int i = aw7Var2.n.s;
+                j2aVar.g(str2, true, (i == 1 || i == 3) ? (byte) 0 : (byte) 1, true, false, 0L, false, 0, 0);
+                Utilities.g.b(new wh7((Object) aw7Var2, (Object) str2, new ArrayList(aw7Var2.n.x), (byte) 18));
+                break;
         }
     }
 }

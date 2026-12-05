@@ -1,39 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class pcb extends ob8 {
-    public final /* synthetic */ qcb Z3;
+public final /* synthetic */ class pcb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mdb b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pcb(qcb qcbVar, Context context, hib hibVar, mb8 mb8Var, x73 x73Var) {
-        super(context, hibVar, mb8Var, x73Var);
-        this.Z3 = qcbVar;
+    public /* synthetic */ pcb(mdb mdbVar, byte b) {
+        this.a = b;
+        this.b = mdbVar;
     }
 
-    @Override // ob8
-    public final boolean E0() {
-        return getParent() != null && ((Integer) ((View) getParent()).getTag()).intValue() == this.Z3.f.getCurrentItem();
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        if (om5.c) {
-            om5.b.add(this);
-        } else {
-            super.invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (om5.c) {
-            om5.b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        mdb mdbVar = this.b;
+        switch (b) {
+            case 0:
+                mdbVar.s = true;
+                mdbVar.l.edit().putBoolean("read_loaded", true).apply();
+                break;
+            case 1:
+            default:
+                mdbVar.R = false;
+                mdbVar.S = null;
+                break;
         }
     }
 }

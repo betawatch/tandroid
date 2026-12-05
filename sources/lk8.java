@@ -1,37 +1,42 @@
 // default package
 
-import java.lang.reflect.Method;
+import android.view.View;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public abstract class lk8 {
-    public static final Method a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lk8 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mk8 b;
+    public final /* synthetic */ Runnable c;
 
-    static {
-        Method method;
-        Method[] methods = Throwable.class.getMethods();
-        methods.getClass();
-        int length = methods.length;
-        int i = 0;
-        while (true) {
-            method = null;
-            if (i >= length) {
-                break;
-            }
-            Method method2 = methods[i];
-            if (qv5.a(method2.getName(), "addSuppressed")) {
-                Class<?>[] parameterTypes = method2.getParameterTypes();
-                parameterTypes.getClass();
-                if (qv5.a(parameterTypes.length == 1 ? parameterTypes[0] : null, Throwable.class)) {
-                    method = method2;
+    public /* synthetic */ lk8(mk8 mk8Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = mk8Var;
+        this.c = runnable;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        mk8 mk8Var = this.b;
+        switch (b) {
+            case 0:
+                wsa wsaVar = mk8Var.d;
+                if (wsaVar.I) {
+                    mk8Var.I = runnable;
+                    wsaVar.a(true);
                     break;
                 }
-            }
-            i++;
-        }
-        a = method;
-        int length2 = methods.length;
-        for (int i2 = 0; i2 < length2 && !qv5.a(methods[i2].getName(), "getSuppressed"); i2++) {
+                break;
+            default:
+                wsa wsaVar2 = mk8Var.d;
+                if (wsaVar2.I) {
+                    mk8Var.I = runnable;
+                    wsaVar2.a(true);
+                    break;
+                }
+                break;
         }
     }
 }

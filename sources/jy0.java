@@ -20,9 +20,9 @@ import java.util.HashSet;
 import org.telegram.messenger.camera.CameraView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public abstract class jy0 extends FrameLayout implements ptb {
+public abstract class jy0 extends FrameLayout implements evb {
     public float E;
     public boolean F;
     public final Paint G;
@@ -34,7 +34,7 @@ public abstract class jy0 extends FrameLayout implements ptb {
     public boolean e;
     public boolean f;
     public AnimatorSet h;
-    public final w59 n;
+    public final e79 n;
     public final Rect r;
     public final Paint s;
     public boolean w;
@@ -55,7 +55,7 @@ public abstract class jy0 extends FrameLayout implements ptb {
         this.y = 0.0f;
         this.E = 0.0f;
         this.G = new Paint(1);
-        this.n = new w59((byte) 3);
+        this.n = new e79((byte) 3);
         setWillNotDraw(false);
     }
 
@@ -68,7 +68,7 @@ public abstract class jy0 extends FrameLayout implements ptb {
         this.H.k0();
     }
 
-    @Override // ptb
+    @Override // evb
     public final void addColorKeys(HashSet hashSet) {
         this.H.x(hashSet);
     }
@@ -86,9 +86,9 @@ public abstract class jy0 extends FrameLayout implements ptb {
         ofFloat.addUpdateListener(new hy0(this, (byte) 4));
         this.h.playTogether(ObjectAnimator.ofFloat(ly0Var.b, "translationY", 0.0f), ofFloat);
         this.h.setDuration((int) ((Math.max(0.0f, r1) / pl.b1(false, 0.8f)) * 250.0f));
-        this.h.setInterpolator(k63.f);
+        this.h.setInterpolator(j63.f);
         this.h.addListener(new iy0(this, b));
-        es7.e().k(es7.j1, 512);
+        rt7.e().k(rt7.l1, 512);
         this.h.start();
     }
 
@@ -99,7 +99,7 @@ public abstract class jy0 extends FrameLayout implements ptb {
         if (i >= 26) {
             int i2 = ly0Var.E0;
             if (i2 >= 0) {
-                paint.setColor(wtb.v0(i2, ly0Var.H0));
+                paint.setColor(lvb.v0(i2, ly0Var.H0));
             } else {
                 paint.setColor(ly0Var.F0);
             }
@@ -113,7 +113,7 @@ public abstract class jy0 extends FrameLayout implements ptb {
                 return;
             }
             int K = z ? ly0Var.K() : 0;
-            float max = (ly0Var.s || (i >= 29 && ly0Var.J() > 0)) ? ly0Var.r ? Math.max(0.0f, Math.min(K - ly0Var.D0, ly0Var.b.getTranslationY())) : Math.max(0.0f, ly0Var.K() - (ly0Var.b.getMeasuredHeight() - ly0Var.b.getTranslationY())) : 0.0f;
+            float max = (ly0Var.s || (i >= 29 && ly0Var.I() > 0)) ? ly0Var.r ? Math.max(0.0f, Math.min(K - ly0Var.D0, ly0Var.b.getTranslationY())) : Math.max(0.0f, ly0Var.K() - (ly0Var.b.getMeasuredHeight() - ly0Var.b.getTranslationY())) : 0.0f;
             int alpha = paint.getAlpha();
             if (ly0Var.T0) {
                 f *= ly0Var.b.getAlpha();
@@ -153,7 +153,7 @@ public abstract class jy0 extends FrameLayout implements ptb {
             if (!ly0Var.Z(motionEvent)) {
                 byte b2 = 3;
                 byte b3 = 2;
-                if (ly0Var.C(motionEvent) || this.F) {
+                if (ly0Var.D(motionEvent) || this.F) {
                     if (motionEvent != null && ((motionEvent.getAction() == 0 || motionEvent.getAction() == 2) && !this.f && !this.e && motionEvent.getPointerCount() == 1)) {
                         this.F = true;
                         this.b = (int) motionEvent.getX();
@@ -193,13 +193,13 @@ public abstract class jy0 extends FrameLayout implements ptb {
                             ValueAnimator ofFloat = ValueAnimator.ofFloat(this.E, getMeasuredWidth());
                             ofFloat.addUpdateListener(new hy0(this, b3));
                             ofFloat.addListener(new iy0(this, b3));
-                            k63 k63Var = k63.h;
-                            ofFloat.setInterpolator(k63Var);
+                            j63 j63Var = j63.h;
+                            ofFloat.setInterpolator(j63Var);
                             ofFloat.setDuration(320L);
                             ofFloat.start();
                             ValueAnimator ofFloat2 = ValueAnimator.ofFloat(1.0f, 0.0f);
                             ofFloat2.addUpdateListener(new hy0(this, b2));
-                            ofFloat2.setInterpolator(k63Var);
+                            ofFloat2.setInterpolator(j63Var);
                             ofFloat2.setDuration(320L);
                             ofFloat2.start();
                         } else {
@@ -208,7 +208,7 @@ public abstract class jy0 extends FrameLayout implements ptb {
                             ValueAnimator ofFloat3 = ValueAnimator.ofFloat(max, 0.0f);
                             ofFloat3.addUpdateListener(new hy0(this, b));
                             ofFloat3.addListener(new iy0(this, b));
-                            ofFloat3.setInterpolator(k63.f);
+                            ofFloat3.setInterpolator(j63.f);
                             ofFloat3.setDuration(220L);
                             ofFloat3.start();
                         }
@@ -217,7 +217,7 @@ public abstract class jy0 extends FrameLayout implements ptb {
                         this.d = -1;
                         this.F = false;
                     }
-                } else if (ly0Var.A() && motionEvent != null && ((motionEvent.getAction() == 0 || motionEvent.getAction() == 2) && !this.f && !this.e && motionEvent.getPointerCount() == 1)) {
+                } else if (ly0Var.B() && motionEvent != null && ((motionEvent.getAction() == 0 || motionEvent.getAction() == 2) && !this.f && !this.e && motionEvent.getPointerCount() == 1)) {
                     this.b = (int) motionEvent.getX();
                     int y2 = (int) motionEvent.getY();
                     this.c = y2;
@@ -274,7 +274,7 @@ public abstract class jy0 extends FrameLayout implements ptb {
                     }
                     this.d = -1;
                 }
-                if ((z || !this.e) && !this.f && (ly0Var.z() || ly0Var.C(motionEvent))) {
+                if ((z || !this.e) && !this.f && (ly0Var.z() || ly0Var.D(motionEvent))) {
                 }
             }
             return true;
@@ -306,7 +306,7 @@ public abstract class jy0 extends FrameLayout implements ptb {
         if (i4 >= 26) {
             int i5 = ly0Var.E0;
             if (i5 >= 0) {
-                paint3.setColor(wtb.v0(i5, ly0Var.H0));
+                paint3.setColor(lvb.v0(i5, ly0Var.H0));
             } else {
                 paint3.setColor(ly0Var.F0);
             }
@@ -320,7 +320,7 @@ public abstract class jy0 extends FrameLayout implements ptb {
             super.dispatchDraw(canvas);
         } else {
             float f = 0.0f;
-            if (ly0Var.s || (i4 >= 29 && ly0Var.J() > 0)) {
+            if (ly0Var.s || (i4 >= 29 && ly0Var.I() > 0)) {
                 f = Math.max(0.0f, ly0Var.K() - (ly0Var.b.getMeasuredHeight() - ly0Var.b.getTranslationY()));
             }
             int K = ly0Var.h ? ly0Var.K() : 0;
@@ -332,7 +332,7 @@ public abstract class jy0 extends FrameLayout implements ptb {
         if (ly0Var.n) {
             if ((getMeasuredHeight() - ly0Var.b.getY()) - ly0Var.b.getMeasuredHeight() > pl.M(48.0f)) {
                 int i6 = ly0Var.a0;
-                paint3.setColor(i6 >= 0 ? wtb.v0(i6, ly0Var.H0) : 0);
+                paint3.setColor(i6 >= 0 ? lvb.v0(i6, ly0Var.H0) : 0);
                 canvas.drawRect(ly0Var.b.getLeft() + ly0Var.s0, ly0Var.b.getY() + ly0Var.b.getMeasuredHeight(), ly0Var.b.getRight() - ly0Var.s0, getMeasuredHeight(), paint3);
                 return;
             }
@@ -354,7 +354,7 @@ public abstract class jy0 extends FrameLayout implements ptb {
                 }
                 if (ly0Var.b.getY() + ly0Var.b.getMeasuredHeight() >= getMeasuredHeight()) {
                     int i7 = ly0Var.a0;
-                    paint.setColor(i7 >= 0 ? wtb.v0(i7, ly0Var.H0) : 0);
+                    paint.setColor(i7 >= 0 ? lvb.v0(i7, ly0Var.H0) : 0);
                     canvas.drawRect(ly0Var.b.getLeft() + ly0Var.s0, ly0Var.b.getY() + ly0Var.b.getMeasuredHeight(), ly0Var.b.getRight() - ly0Var.s0, getMeasuredHeight(), paint);
                     return;
                 }
@@ -398,7 +398,7 @@ public abstract class jy0 extends FrameLayout implements ptb {
             z = false;
         } else {
             float f = 0.0f;
-            if (ly0Var.s || (Build.VERSION.SDK_INT >= 29 && ly0Var.J() > 0)) {
+            if (ly0Var.s || (Build.VERSION.SDK_INT >= 29 && ly0Var.I() > 0)) {
                 f = Math.max(0.0f, ly0Var.K() - (ly0Var.b.getMeasuredHeight() - ly0Var.b.getTranslationY()));
             }
             int K = ly0Var.h ? ly0Var.K() : 0;
@@ -410,7 +410,7 @@ public abstract class jy0 extends FrameLayout implements ptb {
         super.onDraw(canvas2);
         if (ly0Var.h && ly0Var.f != null && ly0Var.e != 0) {
             int i = ly0Var.a0;
-            paint.setColor(i >= 0 ? wtb.v0(i, ly0Var.H0) : 0);
+            paint.setColor(i >= 0 ? lvb.v0(i, ly0Var.H0) : 0);
             canvas2.drawRect(ly0Var.b.getLeft() + ly0Var.s0, (getMeasuredHeight() - ly0Var.e) - (ly0Var.h ? ly0Var.K() : 0), ly0Var.b.getRight() - ly0Var.s0, getMeasuredHeight() - (ly0Var.h ? ly0Var.K() : 0), paint);
         }
         ly0Var.X();
@@ -422,7 +422,7 @@ public abstract class jy0 extends FrameLayout implements ptb {
     @Override // android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         ly0 ly0Var = this.H;
-        return (ly0Var.z() || ly0Var.C(motionEvent)) ? d(motionEvent, true) : super.onInterceptTouchEvent(motionEvent);
+        return (ly0Var.z() || ly0Var.D(motionEvent)) ? d(motionEvent, true) : super.onInterceptTouchEvent(motionEvent);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:99:0x00b9, code lost:
@@ -470,7 +470,7 @@ public abstract class jy0 extends FrameLayout implements ptb {
                     int i15 = ly0.g1;
                     measuredHeight = (int) (f - ((systemWindowInsetBottom * 1.0f) - (ly0Var.h ? 0 : ly0Var.K())));
                     if (Build.VERSION.SDK_INT >= 29) {
-                        measuredHeight -= ly0Var.J();
+                        measuredHeight -= ly0Var.I();
                     }
                 }
             } else {
@@ -543,7 +543,7 @@ public abstract class jy0 extends FrameLayout implements ptb {
                     if (i17 == -1) {
                         i17 = 51;
                     }
-                    int i18 = i17 & es7.w1;
+                    int i18 = i17 & rt7.w1;
                     int i19 = i17 & 7;
                     if (i19 == i14) {
                         i7 = (((i6 - i5) - measuredWidth2) / 2) + layoutParams.leftMargin;
@@ -665,7 +665,7 @@ public abstract class jy0 extends FrameLayout implements ptb {
             ly0Var.S = ly0Var.f.getSystemWindowInsetLeft();
             ly0Var.T = ly0Var.f.getSystemWindowInsetRight();
             if (Build.VERSION.SDK_INT >= 29) {
-                ly0Var.R = ly0Var.J() + ly0Var.R;
+                ly0Var.R = ly0Var.I() + ly0Var.R;
             }
             if (ly0Var.d && rect.bottom != 0 && rect.top != 0) {
                 ly0Var.R -= ly0Var.e;
@@ -680,7 +680,7 @@ public abstract class jy0 extends FrameLayout implements ptb {
                     int i8 = ly0.g1;
                     int i9 = (int) (systemWindowInsetBottom * 1.0f);
                     if (Build.VERSION.SDK_INT >= 29) {
-                        i9 += ly0Var.J();
+                        i9 += ly0Var.I();
                     }
                     if (ly0Var.x) {
                     }
@@ -712,7 +712,7 @@ public abstract class jy0 extends FrameLayout implements ptb {
                 for (int i12 = 0; i12 < childCount; i12++) {
                     View childAt = getChildAt(i12);
                     if (childAt.getVisibility() != 8 && childAt != ly0Var.b) {
-                        if (childAt instanceof zx5) {
+                        if (childAt instanceof jy5) {
                             measureChildWithMargins(childAt, View.MeasureSpec.makeMeasureSpec(i11, TLObject.FLAG_30), 0, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30), 0);
                         } else if (!ly0Var.e0(childAt)) {
                             measureChildWithMargins(childAt, View.MeasureSpec.makeMeasureSpec(i11, TLObject.FLAG_30), 0, View.MeasureSpec.makeMeasureSpec(i10, TLObject.FLAG_30), 0);
@@ -834,14 +834,14 @@ public abstract class jy0 extends FrameLayout implements ptb {
         super.requestDisallowInterceptTouchEvent(z);
     }
 
-    @Override // ptb
+    @Override // evb
     public final void updateColors() {
         ly0 ly0Var = this.H;
         try {
             int i = ly0.g1;
             ly0Var.x0();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
         }
         ly0Var.l0();
     }

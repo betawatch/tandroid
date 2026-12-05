@@ -2,7 +2,7 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class qk0 implements Cloneable {
     public int a;
@@ -12,7 +12,7 @@ public final class qk0 implements Cloneable {
 
     public qk0(int i, int i2) {
         if (i < 1 || i2 < 1) {
-            pf6.i("Both dimensions must be greater than 0");
+            zf6.i("Both dimensions must be greater than 0");
             throw null;
         }
         this.a = i;
@@ -53,17 +53,17 @@ public final class qk0 implements Cloneable {
 
     public final void d(int i, int i2, int i3, int i4) {
         if (i2 < 0 || i < 0) {
-            pf6.i("Left and top must be nonnegative");
+            zf6.i("Left and top must be nonnegative");
             return;
         }
         if (i4 < 1 || i3 < 1) {
-            pf6.i("Height and width must be at least 1");
+            zf6.i("Height and width must be at least 1");
             return;
         }
         int i5 = i3 + i;
         int i6 = i4 + i2;
         if (i6 > this.b || i5 > this.a) {
-            pf6.i("The region must fit inside the matrix");
+            zf6.i("The region must fit inside the matrix");
             return;
         }
         while (i2 < i6) {

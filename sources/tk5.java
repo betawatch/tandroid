@@ -1,47 +1,29 @@
 // default package
 
-import j$.util.Objects;
+import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class tk5 {
-    public final String a;
-    public final byte b;
-    public final double c;
-    public final String d;
+public final class tk5 extends ph0 {
+    public final List d;
+    public final long e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public tk5(int i, String str, String str2) {
-        boolean z = true;
-        if (i == 1 && !str2.startsWith("0x") && !str2.startsWith("0X")) {
-            z = false;
-        }
-        v2f.p(z);
-        this.a = str;
-        this.b = i;
-        this.d = str2;
-        this.c = 0.0d;
+    public tk5(long j, List list) {
+        super(0L, list.size() - 1);
+        this.e = j;
+        this.d = list;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof tk5)) {
-            return false;
-        }
-        tk5 tk5Var = (tk5) obj;
-        return this.b == tk5Var.b && Double.compare(this.c, tk5Var.c) == 0 && this.a.equals(tk5Var.a) && Objects.equals(this.d, tk5Var.d);
+    @Override // rq6
+    public final long a() {
+        b();
+        return this.e + ((gl5) this.d.get((int) this.c)).e;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.b), Double.valueOf(this.c), this.d);
-    }
-
-    public tk5(String str, double d) {
-        this.a = str;
-        this.b = (byte) 2;
-        this.c = d;
-        this.d = null;
+    @Override // rq6
+    public final long i() {
+        b();
+        gl5 gl5Var = (gl5) this.d.get((int) this.c);
+        return this.e + gl5Var.e + gl5Var.c;
     }
 }

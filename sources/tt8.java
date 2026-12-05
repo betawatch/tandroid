@@ -1,34 +1,38 @@
 // default package
 
-import android.content.Context;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class tt8 implements d29 {
-    public final /* synthetic */ byte a = 1;
-    public final d29 b;
-    public final ku5 c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class tt8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PrivacyControlActivity b;
 
-    public tt8(ku5 ku5Var, d29 d29Var) {
-        this.c = ku5Var;
-        this.b = d29Var;
+    public /* synthetic */ tt8(PrivacyControlActivity privacyControlActivity, byte b) {
+        this.a = b;
+        this.b = privacyControlActivity;
     }
 
-    @Override // e29
-    public final Object get() {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ku5 ku5Var = this.c;
-        d29 d29Var = this.b;
+        PrivacyControlActivity privacyControlActivity = this.b;
         switch (b) {
             case 0:
-                return new st8((Context) ku5Var.a, (wic) d29Var.get());
+                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                break;
+            case 1:
+                privacyControlActivity.G0();
+                break;
+            case 2:
+                privacyControlActivity.getClass();
+                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                break;
             default:
-                return new mf9((fs) d29Var.get(), (kz2) ku5Var.a);
+                privacyControlActivity.getClass();
+                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                break;
         }
-    }
-
-    public tt8(d29 d29Var, ku5 ku5Var) {
-        this.b = d29Var;
-        this.c = ku5Var;
     }
 }

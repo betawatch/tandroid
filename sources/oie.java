@@ -1,17 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public enum oie {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4);
+public final class oie implements gx7 {
+    public static final oie a = new oie();
 
-    public final byte a;
+    static {
+        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    oie(int i) {
-        this.a = i;
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

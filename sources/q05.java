@@ -1,41 +1,47 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class q05 implements qic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
+public final class q05 extends qfc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ q05(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
+    static {
+        qfc.h(new q05());
     }
 
-    @Override // qic
-    public final void a(Object obj) {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                zg0 zg0Var = new zg0();
-                zg0Var.a = true;
-                eVar.showAsSheet((e) obj, zg0Var);
-                break;
-            default:
-                Long l = (Long) obj;
-                if (!eVar.isFinished) {
-                    if (l != null && l.longValue() != Long.MAX_VALUE) {
-                        eVar.presentFragment(ProfileActivity.Q2(l.longValue()), true);
-                        break;
-                    } else {
-                        pl.e3(new sk6((byte) 17));
-                        break;
-                    }
-                }
-                break;
+    @Override // qfc
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+        w9a w9aVar = (w9a) view;
+        qo2 qo2Var = rfcVar.l;
+        CharSequence charSequence = rfcVar.m;
+        CharSequence charSequence2 = rfcVar.n;
+        w9aVar.x.setVisibility(8);
+        w9aVar.I = null;
+        w9aVar.J = null;
+        bf0 bf0Var = w9aVar.c;
+        bf0Var.setRoundRadius(pl.M(20.0f));
+        bf0Var.setImageDrawable(qo2Var);
+        dg0 dg0Var = w9aVar.d;
+        dg0Var.k(charSequence);
+        boolean[] zArr = w9aVar.s;
+        zArr[0] = false;
+        w9aVar.setSubtitle(charSequence2);
+        jwb.W(w9aVar.e, zArr[0] ? lvb.n5 : lvb.r5, w9aVar.a);
+        di2 di2Var = w9aVar.w;
+        if (di2Var != null) {
+            di2Var.setAlpha(1.0f);
         }
+        dg0Var.i(null);
+        w9aVar.setDivider(z);
+    }
+
+    @Override // qfc
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
+        w9a w9aVar = new w9a(context, false, false, hvbVar, false);
+        w9aVar.setCellBackgroundVisible(false);
+        return w9aVar;
     }
 }

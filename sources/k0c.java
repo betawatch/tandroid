@@ -1,14 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public enum k0c extends q2c {
-    public k0c() {
-        super("ScriptDataEndTagName", 18);
-    }
+import android.content.Context;
+import android.content.ContextWrapper;
 
-    @Override // q2c
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        q2c.b(a0cVar, kl1Var, q2c.f);
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public abstract class k0c extends ContextWrapper {
+    public static final Object a = null;
+
+    public static void a(Context context) {
+        if (context.getResources() instanceof l0c) {
+            return;
+        }
+        context.getResources();
+        int i = ilc.a;
     }
 }

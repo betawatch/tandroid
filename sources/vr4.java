@@ -1,73 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.TextUtils;
+import android.os.SystemClock;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
+import android.view.ViewParent;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class vr4 extends FrameLayout implements ptb {
-    public final stb a;
-    public final ImageView b;
-    public final TextView c;
-    public int d;
-    public boolean e;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class vr4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wr4 b;
 
-    public vr4(Context context, stb stbVar) {
-        super(context);
-        this.a = stbVar;
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.msg_arrow_back);
-        addView(imageView, sye.d(48, 48.0f, 8388627, 6.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setText(qf6.M0(2131751123, null));
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(pl.o());
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, sye.d(-2, -2.0f, 8388627, 50.0f, 0.0f, 16.0f, 0.0f));
-        updateColors();
+    public /* synthetic */ vr4(wr4 wr4Var, byte b) {
+        this.a = b;
+        this.b = wr4Var;
     }
 
-    public final int a(float f) {
-        return mo2.o(wtb.v0(wtb.Nl, this.a), (int) (f * 255.0f));
-    }
-
-    @Override // ptb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(wtb.Nl));
-    }
-
-    public void setOnBackClickListener(View.OnClickListener onClickListener) {
-        this.b.setOnClickListener(onClickListener);
-    }
-
-    @Override // ptb
-    public final void updateColors() {
-        this.c.setTextColor(a(0.6f));
-        int a = a(1.0f);
-        if (this.e && a == this.d) {
-            return;
-        }
-        this.e = true;
-        this.d = a;
-        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(a(0.6f), PorterDuff.Mode.MULTIPLY);
-        ImageView imageView = this.b;
-        imageView.setColorFilter(porterDuffColorFilter);
-        if (imageView.getBackground() != null) {
-            wtb.F1(imageView.getBackground(), a(0.1f), true);
-        } else {
-            imageView.setBackground(wtb.f0(a(0.1f), 1, -1));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wr4 wr4Var = this.b;
+        switch (b) {
+            case 0:
+                ViewParent parent = wr4Var.d.getParent();
+                if (parent != null) {
+                    parent.requestDisallowInterceptTouchEvent(true);
+                    break;
+                }
+                break;
+            default:
+                wr4Var.a();
+                View view = wr4Var.d;
+                if (view.isEnabled() && !view.isLongClickable() && wr4Var.c()) {
+                    view.getParent().requestDisallowInterceptTouchEvent(true);
+                    long uptimeMillis = SystemClock.uptimeMillis();
+                    MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
+                    view.onTouchEvent(obtain);
+                    obtain.recycle();
+                    wr4Var.h = true;
+                    break;
+                }
+                break;
         }
     }
 }

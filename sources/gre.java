@@ -1,23 +1,28 @@
 // default package
 
-import java.lang.reflect.Method;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class gre {
-    public static void a(Throwable th, Throwable th2) {
-        th.getClass();
-        th2.getClass();
-        if (th != th2) {
-            Integer num = py5.a;
-            if (num == null || num.intValue() >= 19) {
-                th.addSuppressed(th2);
-                return;
-            }
-            Method method = lk8.a;
-            if (method != null) {
-                method.invoke(th, th2);
-            }
+    public static final Class a;
+    public static final boolean b;
+
+    static {
+        Class<?> cls;
+        Class<?> cls2 = null;
+        try {
+            cls = Class.forName("libcore.io.Memory");
+        } catch (Throwable unused) {
+            cls = null;
         }
+        a = cls;
+        try {
+            cls2 = Class.forName("org.robolectric.Robolectric");
+        } catch (Throwable unused2) {
+        }
+        b = cls2 != null;
+    }
+
+    public static boolean a() {
+        return (a == null || b) ? false : true;
     }
 }

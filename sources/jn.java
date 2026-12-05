@@ -3,9 +3,9 @@
 import android.animation.ObjectAnimator;
 import android.graphics.drawable.AnimationDrawable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class jn extends kxd {
+public final class jn extends azd {
     public final ObjectAnimator a;
     public final boolean b;
 
@@ -41,22 +41,22 @@ public final class jn extends kxd {
         this.a = ofInt;
     }
 
-    @Override // kxd
+    @Override // azd
     public final boolean a() {
         return this.b;
     }
 
-    @Override // kxd
+    @Override // azd
     public final void b() {
         this.a.reverse();
     }
 
-    @Override // kxd
+    @Override // azd
     public final void c() {
         this.a.start();
     }
 
-    @Override // kxd
+    @Override // azd
     public final void d() {
         this.a.cancel();
     }

@@ -1,38 +1,26 @@
 // default package
 
-import android.media.session.MediaSession;
-import android.os.Bundle;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class xfa {
-    public static final String b;
-    public static final String c;
-    public final yfa a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class xfa implements View.OnClickListener {
+    public final /* synthetic */ d02 a;
+    public final /* synthetic */ TLRPC.TL_authorization b;
+    public final /* synthetic */ zfa c;
 
-    static {
-        ex6.a("media3.session");
-        String str = hic.a;
-        b = "0";
-        c = "1";
+    public xfa(zfa zfaVar, d02 d02Var, TLRPC.TL_authorization tL_authorization) {
+        this.c = zfaVar;
+        this.a = d02Var;
+        this.b = tL_authorization;
     }
 
-    public xfa(int i, String str, q37 q37Var, Bundle bundle, MediaSession.Token token) {
-        this.a = new yfa(i, str, q37Var, bundle, token);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof xfa) {
-            return this.a.equals(((xfa) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        ((Switch) this.a.f).c(!r3.h, true);
+        this.b.call_requests_disabled = !r3.h;
+        this.c.z0();
     }
 }

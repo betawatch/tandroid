@@ -1,33 +1,64 @@
 // default package
 
-import java.util.AbstractMap;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class qrf extends nif {
-    public final /* synthetic */ csf h;
+public abstract class qrf implements Cloneable {
+    public final rrf a;
+    public rrf b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qrf(csf csfVar) {
-        super((byte) 2);
-        this.h = csfVar;
+    public qrf(rrf rrfVar) {
+        this.a = rrfVar;
+        if (rrfVar.g()) {
+            zf6.i("Default instance must be immutable.");
+            throw null;
+        }
+        this.b = (rrf) rrfVar.h(4, null);
     }
 
-    @Override // java.util.List
-    public final /* synthetic */ Object get(int i) {
-        csf csfVar = this.h;
-        ddf.a(i, csfVar.r ? 1 : 0);
-        Object[] objArr = csfVar.n;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0029, code lost:
+    
+        if (r2 != false) goto L10;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final rrf a() {
+        rrf b = b();
+        byte byteValue = ((Byte) b.h(1, null)).byteValue();
+        if (byteValue != 1) {
+            if (byteValue != 0) {
+                boolean f = mtf.c.a(b.getClass()).f(b);
+                b.h(2, true == f ? b : null);
+            }
+            throw new qr2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+        }
+        return b;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    public final rrf b() {
+        boolean g = this.b.g();
+        rrf rrfVar = this.b;
+        if (!g) {
+            return rrfVar;
+        }
+        rrfVar.getClass();
+        mtf.c.a(rrfVar.getClass()).a(rrfVar);
+        rrfVar.d();
+        return this.b;
+    }
+
+    public final void c() {
+        if (this.b.g()) {
+            return;
+        }
+        rrf rrfVar = (rrf) this.a.h(4, null);
+        mtf.c.a(rrfVar.getClass()).c(rrfVar, this.b);
+        this.b = rrfVar;
+    }
+
+    public final Object clone() {
+        qrf qrfVar = (qrf) this.a.h(5, null);
+        qrfVar.b = b();
+        return qrfVar;
     }
 }

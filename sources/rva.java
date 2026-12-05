@@ -1,31 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class rva {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final int j;
-    public final int k;
+import android.media.Spatializer;
+import android.media.Spatializer$OnSpatializerStateChangedListener;
 
-    public rva(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, int i11) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
-        this.g = i7;
-        this.h = i8;
-        this.i = i9;
-        this.j = i10;
-        this.k = i11;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class rva implements Spatializer$OnSpatializerStateChangedListener {
+    public final /* synthetic */ Runnable a;
+
+    public rva(Runnable runnable) {
+        this.a = runnable;
+    }
+
+    public final void onSpatializerAvailableChanged(Spatializer spatializer, boolean z) {
+        this.a.run();
+    }
+
+    public final void onSpatializerEnabledChanged(Spatializer spatializer, boolean z) {
+        this.a.run();
     }
 }

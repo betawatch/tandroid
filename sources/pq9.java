@@ -1,65 +1,15 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class pq9 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ qq9 b;
-    public final /* synthetic */ rq9 c;
-    public final /* synthetic */ View d;
+public final class pq9 {
+    public final TL_iv.RichText a;
+    public final int b;
 
-    public /* synthetic */ pq9(qq9 qq9Var, rq9 rq9Var, View view) {
-        this.b = qq9Var;
-        this.c = rq9Var;
-        this.d = view;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        View view = this.d;
-        rq9 rq9Var = this.c;
-        qq9 qq9Var = this.b;
-        switch (b) {
-            case 0:
-                qq9Var.getClass();
-                if (view != null) {
-                    view.post(new pq9(qq9Var, rq9Var, view));
-                    break;
-                }
-                break;
-            default:
-                if (rq9Var != null) {
-                    qq9Var.getClass();
-                    u87 u87Var = rq9Var.b;
-                    if (u87Var != null) {
-                        u87Var.N0 = true;
-                    }
-                    ArrayList arrayList = rq9Var.n;
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        jsb jsbVar = (jsb) obj;
-                        if (jsbVar instanceof qq9) {
-                            ((qq9) jsbVar).x.clear();
-                        }
-                    }
-                } else {
-                    qq9Var.x.clear();
-                }
-                view.invalidate();
-                break;
-        }
-    }
-
-    public /* synthetic */ pq9(qq9 qq9Var, View view, rq9 rq9Var) {
-        this.b = qq9Var;
-        this.d = view;
-        this.c = rq9Var;
+    public pq9(TL_iv.RichText richText, int i) {
+        this.a = richText;
+        this.b = i;
     }
 }

@@ -15,7 +15,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class jb1 extends ViewGroup {
     Path a;
@@ -168,12 +168,12 @@ public final class jb1 extends ViewGroup {
             int i8 = measuredHeight - M;
             mb1Var.b.layout(pl.M(36.0f), i8, mb1Var.b.getMeasuredWidth() + pl.M(36.0f), mb1Var.b.getMeasuredHeight() + i8);
             if (b == 3) {
-                int v = ep9.v(8.0f, mb1Var.b.getMeasuredHeight(), i8);
+                int v = io9.v(8.0f, mb1Var.b.getMeasuredHeight(), i8);
                 mb1Var.c.layout(pl.M(36.0f), v, mb1Var.c.getMeasuredWidth() + pl.M(36.0f), mb1Var.c.getMeasuredHeight() + v);
             }
             mb1Var.h.layout(0, getMeasuredHeight() - mb1Var.h.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
             int measuredWidth2 = (i5 / 2) - (mb1Var.w.getMeasuredWidth() / 2);
-            int M2 = pl.M(80.0f) + op8.g(i6, min, 2, min);
+            int M2 = pl.M(80.0f) + xq8.g(i6, min, 2, min);
             ImageView imageView = mb1Var.w;
             imageView.layout(measuredWidth2, M2, imageView.getMeasuredWidth() + measuredWidth2, mb1Var.w.getMeasuredHeight() + M2);
         }
@@ -205,10 +205,10 @@ public final class jb1 extends ViewGroup {
         } else if (cameraView != null) {
             cameraView.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (size * 0.704f), TLObject.FLAG_30));
         }
-        mb1Var.b.measure(op8.f(72.0f, size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
+        mb1Var.b.measure(xq8.f(72.0f, size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
         TextView textView = mb1Var.c;
         if (b == 3) {
-            textView.measure(op8.f(72.0f, size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
+            textView.measure(xq8.f(72.0f, size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
         } else {
             textView.measure(View.MeasureSpec.makeMeasureSpec((int) (size * 0.9f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
         }

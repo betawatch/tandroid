@@ -1,56 +1,42 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class r5a {
+    public final u5a a;
+    public final u5a b;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class r5a extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ y6a c;
-
-    public /* synthetic */ r5a(y6a y6aVar, boolean z, byte b) {
-        this.a = b;
-        this.c = y6aVar;
-        this.b = z;
+    public r5a(u5a u5aVar, u5a u5aVar2) {
+        this.a = u5aVar;
+        this.b = u5aVar2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        byte b = this.a;
-        boolean z = this.b;
-        y6a y6aVar = this.c;
-        switch (b) {
-            case 0:
-                y6aVar.j0.setVisibility(z ? 0 : 8);
-                y6aVar.i0.setVisibility(z ? 8 : 0);
-                y6aVar.G1 = null;
-                if (!z && (arrayList2 = y6aVar.C1) != null) {
-                    arrayList2.clear();
-                    ArrayList arrayList3 = y6aVar.F1;
-                    if (arrayList3 != null) {
-                        arrayList3.clear();
-                    }
-                    y6aVar.r0.E(false);
-                }
-                if (!z && (arrayList = y6aVar.D1) != null) {
-                    arrayList.clear();
-                    break;
-                }
-                break;
-            default:
-                FrameLayout frameLayout = y6aVar.k0;
-                if (z && y6aVar.j0.getVisibility() == 0) {
-                    r1 = 0;
-                }
-                frameLayout.setVisibility(r1);
-                y6aVar.J1 = null;
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || r5a.class != obj.getClass()) {
+            return false;
+        }
+        r5a r5aVar = (r5a) obj;
+        return this.a.equals(r5aVar.a) && this.b.equals(r5aVar.b);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("[");
+        u5a u5aVar = this.a;
+        sb.append(u5aVar);
+        u5a u5aVar2 = this.b;
+        if (u5aVar.equals(u5aVar2)) {
+            str = "";
+        } else {
+            str = ", " + u5aVar2;
+        }
+        return a10.k(sb, str, "]");
     }
 }

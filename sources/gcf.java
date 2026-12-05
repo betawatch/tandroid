@@ -1,32 +1,10 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
+import java.io.Closeable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class gcf {
-    public static boolean a(sga sgaVar, Collection collection) {
-        collection.getClass();
-        if (collection instanceof iqd) {
-            collection = ((iqd) collection).zza();
-        }
-        boolean z = false;
-        if (!(collection instanceof Set) || collection.size() <= sgaVar.size()) {
-            Iterator it = collection.iterator();
-            while (it.hasNext()) {
-                z |= sgaVar.remove(it.next());
-            }
-            return z;
-        }
-        Iterator<E> it2 = sgaVar.iterator();
-        while (it2.hasNext()) {
-            if (collection.contains(it2.next())) {
-                it2.remove();
-                z = true;
-            }
-        }
-        return z;
-    }
+public abstract class gcf implements Closeable {
+    public static final /* synthetic */ int a = 0;
+    public static final /* synthetic */ int b = 0;
 }

@@ -1,13 +1,47 @@
 // default package
 
-import android.media.MediaPlayer;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
+import android.animation.ValueAnimator;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class krc implements MediaPlayer.OnPreparedListener {
-    @Override // android.media.MediaPlayer.OnPreparedListener
-    public final void onPrepared(MediaPlayer mediaPlayer) {
-        VoIPPreNotificationService.lambda$startRinging$0(mediaPlayer);
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class krc implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ float a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ mrc c;
+
+    public krc(mrc mrcVar, float f, float f2) {
+        this.c = mrcVar;
+        this.a = f;
+        this.b = f2;
+    }
+
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        mrc mrcVar = this.c;
+        if (mrcVar.Q) {
+            mrcVar.N = false;
+            mrcVar.requestLayout();
+            return false;
+        }
+        ValueAnimator valueAnimator = mrcVar.e0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(mrcVar.K, 0.0f);
+        mrcVar.e0 = ofFloat;
+        ofFloat.addUpdateListener(mrcVar.f0);
+        mrcVar.e0.setDuration(300L);
+        mrcVar.e0.start();
+        float measuredWidth = this.a - ((mrcVar.getMeasuredWidth() - (mrcVar.getMeasuredWidth() * 0.23f)) / 2.0f);
+        float measuredHeight = this.b - ((mrcVar.getMeasuredHeight() - (mrcVar.getMeasuredHeight() * 0.23f)) / 2.0f);
+        mrcVar.getViewTreeObserver().removeOnPreDrawListener(this);
+        mrcVar.setTranslationX(measuredWidth);
+        mrcVar.setTranslationY(measuredHeight);
+        mrcVar.setScaleX(0.23f);
+        mrcVar.setScaleY(0.23f);
+        mrcVar.animate().setListener(null).cancel();
+        mrcVar.animate().setListener(new kcb(this, (byte) 24)).scaleX(1.0f).scaleY(1.0f).translationX(0.0f).translationY(0.0f).alpha(1.0f).setDuration(300L).setStartDelay(0L).setInterpolator(j63.f).start();
+        return false;
     }
 }

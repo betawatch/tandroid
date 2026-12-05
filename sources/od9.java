@@ -1,217 +1,195 @@
 // default package
 
-import android.view.animation.Interpolator;
-import android.widget.OverScroller;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.Arrays;
-import java.util.WeakHashMap;
+import android.util.SparseIntArray;
+import android.view.View;
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class od9 implements Runnable {
-    public int a;
-    public int b;
-    public OverScroller c;
-    public Interpolator d;
-    public boolean e;
-    public boolean f;
-    public final /* synthetic */ RecyclerView h;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public abstract class od9 extends bd9 {
+    public SparseIntArray c;
+    public SparseIntArray d;
+    public SparseIntArray e;
+    public int f;
+    public int h;
+    public final ArrayList n = new ArrayList();
 
-    public od9(RecyclerView recyclerView) {
-        this.h = recyclerView;
-        hh3 hh3Var = RecyclerView.S0;
-        this.d = hh3Var;
-        this.e = false;
-        this.f = false;
-        this.c = new OverScroller(recyclerView.getContext(), hh3Var);
+    public od9() {
+        L();
     }
 
-    public final void a() {
-        if (this.e) {
-            this.f = true;
-            return;
-        }
-        RecyclerView recyclerView = this.h;
-        recyclerView.removeCallbacks(this);
-        WeakHashMap weakHashMap = knc.a;
-        recyclerView.postOnAnimation(this);
+    @Override // sd9
+    public final boolean D(ue9 ue9Var) {
+        int b = ue9Var.b();
+        return V(S(b), Q(b), ue9Var);
     }
 
-    public final void b(int i, int i2, int i3, Interpolator interpolator) {
-        RecyclerView recyclerView = this.h;
-        if (i3 == Integer.MIN_VALUE) {
-            int abs = Math.abs(i);
-            int abs2 = Math.abs(i2);
-            boolean z = abs > abs2;
-            float width = z ? recyclerView.getWidth() : recyclerView.getHeight();
-            if (!z) {
-                abs = abs2;
-            }
-            i3 = Math.min((int) (((abs / width) + 1.0f) * 300.0f), 2000);
-        }
-        int i4 = i3;
-        if (interpolator == null) {
-            interpolator = RecyclerView.S0;
-        }
-        if (this.d != interpolator) {
-            this.d = interpolator;
-            this.c = new OverScroller(recyclerView.getContext(), interpolator);
-        }
-        this.b = 0;
-        this.a = 0;
-        recyclerView.setScrollState(2);
-        this.c.startScroll(0, 0, i, i2, i4);
-        a();
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        boolean awakenScrollBars;
-        RecyclerView recyclerView = this.h;
-        int[] iArr = recyclerView.K0;
-        if (recyclerView.y == null) {
-            recyclerView.P0 = true;
-            recyclerView.removeCallbacks(this);
-            this.c.abortAnimation();
-            return;
-        }
-        this.f = false;
-        this.e = true;
-        recyclerView.q();
-        OverScroller overScroller = this.c;
-        recyclerView.Q0 = true;
-        if (overScroller.computeScrollOffset()) {
-            int currX = overScroller.getCurrX();
-            int currY = overScroller.getCurrY();
-            int i5 = currX - this.a;
-            int i6 = currY - this.b;
-            this.a = currX;
-            this.b = currY;
-            int[] iArr2 = recyclerView.K0;
-            iArr2[0] = 0;
-            iArr2[1] = 0;
-            if (recyclerView.w(i5, i6, 1, iArr2, null)) {
-                i = i5 - iArr[0];
-                i2 = i6 - iArr[1];
-            } else {
-                i = i5;
-                i2 = i6;
-            }
-            if (recyclerView.getOverScrollMode() != 2) {
-                recyclerView.p(i, i2);
-            }
-            if (recyclerView.x != null) {
-                iArr[0] = 0;
-                iArr[1] = 0;
-                recyclerView.y0(i, i2, iArr);
-                i3 = iArr[0];
-                i4 = iArr[1];
-                i -= i3;
-                i2 -= i4;
-                ld9 ld9Var = recyclerView.y.e;
-                if (ld9Var != null && !ld9Var.d && ld9Var.e) {
-                    int b = recyclerView.v0.b();
-                    if (b == 0) {
-                        ld9Var.h();
-                    } else if (ld9Var.a >= b) {
-                        ld9Var.a = b - 1;
-                        ld9Var.c(i3, i4);
-                    } else {
-                        ld9Var.c(i3, i4);
-                    }
-                }
-            } else {
-                i3 = 0;
-                i4 = 0;
-            }
-            if (!recyclerView.E.isEmpty()) {
-                recyclerView.invalidate();
-            }
-            int[] iArr3 = recyclerView.K0;
-            iArr3[0] = 0;
-            iArr3[1] = 0;
-            recyclerView.x(i3, i4, i, i2, null, 1, iArr3);
-            int i7 = i - iArr[0];
-            int i8 = i2 - iArr[1];
-            if (i3 != 0 || i4 != 0) {
-                recyclerView.y(i3, i4);
-            }
-            awakenScrollBars = recyclerView.awakenScrollBars();
-            if (!awakenScrollBars) {
-                recyclerView.invalidate();
-            }
-            boolean z = overScroller.isFinished() || (((overScroller.getCurrX() == overScroller.getFinalX()) || i7 != 0) && ((overScroller.getCurrY() == overScroller.getFinalY()) || i8 != 0));
-            ld9 ld9Var2 = recyclerView.y.e;
-            if ((ld9Var2 == null || !ld9Var2.d) && z) {
-                if (recyclerView.getOverScrollMode() != 2) {
-                    int currVelocity = (int) overScroller.getCurrVelocity();
-                    int i9 = i7 < 0 ? -currVelocity : i7 > 0 ? currVelocity : 0;
-                    if (i8 < 0) {
-                        currVelocity = -currVelocity;
-                    } else if (i8 <= 0) {
-                        currVelocity = 0;
-                    }
-                    Integer num = recyclerView.J0;
-                    if (num == null || num.intValue() != 0) {
-                        if (i9 < 0) {
-                            recyclerView.A();
-                            if (recyclerView.W.isFinished()) {
-                                recyclerView.W.onAbsorb(-i9);
-                            }
-                        } else if (i9 > 0) {
-                            recyclerView.B();
-                            if (recyclerView.b0.isFinished()) {
-                                recyclerView.b0.onAbsorb(i9);
-                            }
-                        }
-                        if (currVelocity < 0) {
-                            recyclerView.C();
-                            if (recyclerView.a0.isFinished()) {
-                                recyclerView.a0.onAbsorb(-currVelocity);
-                            }
-                        } else if (currVelocity > 0) {
-                            recyclerView.z();
-                            if (recyclerView.c0.isFinished()) {
-                                recyclerView.c0.onAbsorb(currVelocity);
-                            }
-                        }
-                        if (i9 != 0 || currVelocity != 0) {
-                            WeakHashMap weakHashMap = knc.a;
-                            recyclerView.postInvalidateOnAnimation();
-                        }
-                    }
-                }
-                co coVar = recyclerView.u0;
-                int[] iArr4 = coVar.b;
-                if (iArr4 != null) {
-                    Arrays.fill(iArr4, -1);
-                }
-                coVar.e = 0;
-            } else {
-                a();
-                mx4 mx4Var = recyclerView.t0;
-                if (mx4Var != null) {
-                    mx4Var.a(recyclerView, i3, i4);
-                }
-            }
-        }
-        recyclerView.Q0 = false;
-        ld9 ld9Var3 = recyclerView.y.e;
-        if (ld9Var3 != null && ld9Var3.d) {
-            ld9Var3.c(0, 0);
-        }
-        this.e = false;
-        if (!this.f) {
-            recyclerView.setScrollState(0);
-            recyclerView.F0(1);
+    public final void L() {
+        SparseIntArray sparseIntArray = this.d;
+        if (sparseIntArray == null) {
+            this.d = new SparseIntArray();
+            this.c = new SparseIntArray();
+            this.e = new SparseIntArray();
         } else {
-            recyclerView.removeCallbacks(this);
-            WeakHashMap weakHashMap2 = knc.a;
-            recyclerView.postOnAnimation(this);
+            sparseIntArray.clear();
+            this.c.clear();
+            this.e.clear();
         }
+        this.h = -1;
+        this.f = -1;
+    }
+
+    public abstract int M(int i);
+
+    public int N(int i, int i2) {
+        return Objects.hash(Integer.valueOf((-49612) * i), O(i, i2));
+    }
+
+    public Object O(int i, int i2) {
+        return null;
+    }
+
+    public int P(int i, int i2) {
+        if (i == 0) {
+            return 1;
+        }
+        return i == 2 ? 2 : 0;
+    }
+
+    public final int Q(int i) {
+        int i2 = this.c.get(i, ConnectionsManager.DEFAULT_DATACENTER_ID);
+        if (i2 != Integer.MAX_VALUE) {
+            return i2;
+        }
+        int i3 = this.f;
+        if (i3 < 0) {
+            i3 = R();
+            this.f = i3;
+        }
+        int i4 = 0;
+        int i5 = 0;
+        while (i4 < i3) {
+            int U = U(i4) + i5;
+            if (i >= i5 && i < U) {
+                int i6 = i - i5;
+                this.c.put(i, i6);
+                return i6;
+            }
+            i4++;
+            i5 = U;
+        }
+        return -1;
+    }
+
+    public int R() {
+        return 3;
+    }
+
+    public final int S(int i) {
+        int i2 = this.d.get(i, ConnectionsManager.DEFAULT_DATACENTER_ID);
+        if (i2 != Integer.MAX_VALUE) {
+            return i2;
+        }
+        int i3 = this.f;
+        if (i3 < 0) {
+            i3 = R();
+            this.f = i3;
+        }
+        int i4 = 0;
+        int i5 = 0;
+        while (i4 < i3) {
+            int U = U(i4) + i5;
+            if (i >= i5 && i < U) {
+                this.d.put(i, i4);
+                return i4;
+            }
+            i4++;
+            i5 = U;
+        }
+        return -1;
+    }
+
+    public View T(int i, View view) {
+        return null;
+    }
+
+    public final int U(int i) {
+        int i2 = this.e.get(i, ConnectionsManager.DEFAULT_DATACENTER_ID);
+        if (i2 != Integer.MAX_VALUE) {
+            return i2;
+        }
+        int M = M(i);
+        this.e.put(i, M);
+        return M;
+    }
+
+    public boolean V(int i, int i2, ue9 ue9Var) {
+        int i3 = ue9Var.f;
+        return i3 == 1 || i3 == 4;
+    }
+
+    public abstract void W(int i, int i2, ue9 ue9Var);
+
+    public final void X(boolean z) {
+        ArrayList arrayList = this.n;
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        L();
+        arrayList.clear();
+        int i = this.f;
+        if (i < 0) {
+            i = R();
+            this.f = i;
+        }
+        for (int i2 = 0; i2 < i; i2++) {
+            int U = U(i2);
+            for (int i3 = 0; i3 < U; i3++) {
+                arrayList.add(Integer.valueOf(N(i2, i3)));
+            }
+        }
+        if (z) {
+            j48.a(new u62(this, arrayList2, (byte) 4), true).c(this);
+        } else {
+            super.f();
+        }
+    }
+
+    @Override // yd9
+    public final int b() {
+        int i = this.h;
+        if (i >= 0) {
+            return i;
+        }
+        int i2 = 0;
+        this.h = 0;
+        int i3 = this.f;
+        if (i3 < 0) {
+            i3 = R();
+            this.f = i3;
+        }
+        while (true) {
+            int i4 = this.h;
+            if (i2 >= i3) {
+                return i4;
+            }
+            this.h = U(i2) + i4;
+            i2++;
+        }
+    }
+
+    @Override // yd9
+    public final int d(int i) {
+        return P(S(i), Q(i));
+    }
+
+    @Override // yd9
+    public void f() {
+        X(false);
+    }
+
+    @Override // yd9
+    public final void t(ue9 ue9Var, int i) {
+        W(S(i), Q(i), ue9Var);
     }
 }

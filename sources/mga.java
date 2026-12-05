@@ -1,54 +1,51 @@
 // default package
 
-import android.app.Activity;
-import android.app.Application;
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class mga implements Application.ActivityLifecycleCallbacks {
-    public final npa a;
+public final class mga {
+    public static final lga Companion = new lga();
+    public final String a;
+    public final String b;
+    public final int c;
+    public final long d;
 
-    public mga(npa npaVar) {
-        npaVar.getClass();
-        this.a = npaVar;
+    public /* synthetic */ mga(int i, String str, String str2, int i2, long j) {
+        if (15 != (i & 15)) {
+            l4f.a(i, 15, kga.a.d());
+            throw null;
+        }
+        this.a = str;
+        this.b = str2;
+        this.c = i2;
+        this.d = j;
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof mga)) {
+            return false;
+        }
+        mga mgaVar = (mga) obj;
+        return yv5.a(this.a, mgaVar.a) && yv5.a(this.b, mgaVar.b) && this.c == mgaVar.c && this.d == mgaVar.d;
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityDestroyed(Activity activity) {
-        activity.getClass();
+    public final int hashCode() {
+        int j = (zt2.j(this.a.hashCode() * 31, 31, this.b) + this.c) * 31;
+        long j2 = this.d;
+        return j + ((int) (j2 ^ (j2 >>> 32)));
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityPaused(Activity activity) {
-        activity.getClass();
-        this.a.a();
+    public final String toString() {
+        return "SessionDetails(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", sessionStartTimestampUs=" + this.d + ')';
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityResumed(Activity activity) {
-        activity.getClass();
-        this.a.b();
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
-        activity.getClass();
-        bundle.getClass();
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStarted(Activity activity) {
-        activity.getClass();
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStopped(Activity activity) {
-        activity.getClass();
+    public mga(String str, String str2, int i, long j) {
+        str2.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = j;
     }
 }

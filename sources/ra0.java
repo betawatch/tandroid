@@ -2,9 +2,9 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ra0 extends h94 {
+public final class ra0 extends g94 {
     public final byte[] a;
     public final byte[] b;
 
@@ -17,11 +17,11 @@ public final class ra0 extends h94 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof h94) {
-            h94 h94Var = (h94) obj;
-            boolean z = h94Var instanceof ra0;
-            if (Arrays.equals(this.a, ((ra0) h94Var).a)) {
-                if (Arrays.equals(this.b, ((ra0) h94Var).b)) {
+        if (obj instanceof g94) {
+            g94 g94Var = (g94) obj;
+            boolean z = g94Var instanceof ra0;
+            if (Arrays.equals(this.a, ((ra0) g94Var).a)) {
+                if (Arrays.equals(this.b, ((ra0) g94Var).b)) {
                     return true;
                 }
             }

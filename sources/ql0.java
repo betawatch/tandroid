@@ -14,9 +14,9 @@ import java.util.HashSet;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ql0 extends FrameLayout implements as7, ptb {
+public final class ql0 extends FrameLayout implements nt7, evb {
     public boolean E;
     public int F;
     public int G;
@@ -24,7 +24,7 @@ public final class ql0 extends FrameLayout implements as7, ptb {
     public TextView b;
     public hd c;
     public hd d;
-    public q79 e;
+    public z89 e;
     public ScrollView f;
     public AnimatorSet h;
     public TLRPC.TL_help_appUpdate n;
@@ -56,14 +56,14 @@ public final class ql0 extends FrameLayout implements as7, ptb {
             hdVar.setEnabled(true);
             this.h.playTogether(ObjectAnimator.ofFloat(hdVar2, (Property<hd, Float>) property3, 0.1f), ObjectAnimator.ofFloat(hdVar2, (Property<hd, Float>) property2, 0.1f), ObjectAnimator.ofFloat(hdVar2, (Property<hd, Float>) property, 0.0f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, 1.0f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, 1.0f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 1.0f));
         }
-        this.h.addListener(new y7(b, this, z));
+        this.h.addListener(new z7(b, this, z));
         this.h.setDuration(150L);
         this.h.start();
     }
 
-    @Override // as7
+    @Override // nt7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == es7.Y1) {
+        if (i == rt7.a2) {
             String str = (String) objArr[0];
             String str2 = this.r;
             if (str2 == null || !str2.equals(str)) {
@@ -73,7 +73,7 @@ public final class ql0 extends FrameLayout implements as7, ptb {
             a.a.u((Activity) getContext(), this.n.document);
             return;
         }
-        if (i == es7.Z1) {
+        if (i == rt7.b2) {
             String str3 = (String) objArr[0];
             String str4 = this.r;
             if (str4 == null || !str4.equals(str3)) {
@@ -82,7 +82,7 @@ public final class ql0 extends FrameLayout implements as7, ptb {
             a(false);
             return;
         }
-        if (i == es7.X1) {
+        if (i == rt7.Z1) {
             String str5 = (String) objArr[0];
             String str6 = this.r;
             if (str6 == null || !str6.equals(str5)) {
@@ -108,18 +108,18 @@ public final class ql0 extends FrameLayout implements as7, ptb {
     public void setVisibility(int i) {
         super.setVisibility(i);
         if (i == 8) {
-            es7.f(this.s).n(this, es7.Y1);
-            es7.f(this.s).n(this, es7.Z1);
-            es7.f(this.s).n(this, es7.X1);
+            rt7.f(this.s).n(this, rt7.a2);
+            rt7.f(this.s).n(this, rt7.b2);
+            rt7.f(this.s).n(this, rt7.Z1);
         }
     }
 
-    @Override // ptb
+    @Override // evb
     public final void updateColors() {
         GradientDrawable gradientDrawable = this.y;
         GradientDrawable gradientDrawable2 = this.x;
         try {
-            int w0 = wtb.w0(null, wtb.d6, false);
+            int w0 = lvb.w0(null, lvb.d6, false);
             if (!this.E || w0 != this.F) {
                 this.F = w0;
                 if (gradientDrawable2 != null) {
@@ -129,7 +129,7 @@ public final class ql0 extends FrameLayout implements as7, ptb {
                     gradientDrawable.setColors(new int[]{w0, 0});
                 }
             }
-            int w02 = wtb.w0(null, wtb.s8, false);
+            int w02 = lvb.w0(null, lvb.s8, false);
             ScrollView scrollView = this.f;
             if (scrollView != null && (!this.E || w02 != this.G)) {
                 this.G = w02;
@@ -138,11 +138,11 @@ public final class ql0 extends FrameLayout implements as7, ptb {
             this.E = true;
             invalidate();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
         }
     }
 
-    @Override // ptb
+    @Override // evb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

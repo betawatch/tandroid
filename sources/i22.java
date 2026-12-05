@@ -1,65 +1,83 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class i22 extends d6 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x22 b;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ i22(x22 x22Var, byte b) {
-        this.a = b;
-        this.b = x22Var;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class i22 implements qf8 {
+    public boolean a;
+    public final /* synthetic */ HashMap b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ w22 d;
+
+    public i22(w22 w22Var, HashMap hashMap, ArrayList arrayList) {
+        this.d = w22Var;
+        this.b = hashMap;
+        this.c = arrayList;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        l22 l22Var;
-        byte b = this.a;
-        x22 x22Var = this.b;
-        switch (b) {
-            case 0:
-                l22 l22Var2 = x22Var.H1;
-                if (i != -1) {
-                    l22Var2.J(i);
-                    break;
-                } else if (!l22Var2.r()) {
-                    x22Var.dismiss();
-                    break;
-                }
-                break;
-            default:
-                bra braVar = x22Var.h2;
-                if (i != -100) {
-                    if (i != -101) {
-                        if (i != -102) {
-                            if (i != -103) {
-                                if (i != -1 && (l22Var = x22Var.j4) != null) {
-                                    l22Var.J(i);
-                                    break;
-                                } else {
-                                    x22Var.g2.getActionBarMenuOnItemClick().b(i);
-                                    break;
-                                }
-                            } else {
-                                braVar.T(x22Var.o2, x22Var.w2);
-                                break;
-                            }
-                        } else {
-                            r7 r7Var = x22Var.u2;
-                            if (r7Var != null) {
-                                r7Var.callOnClick();
-                                break;
-                            }
-                        }
-                    } else {
-                        x22Var.s2.callOnClick();
-                        break;
-                    }
-                } else {
-                    braVar.T(x22Var.l2, x22Var.q2);
-                    break;
-                }
-                break;
+    @Override // qf8
+    public final boolean d() {
+        return true;
+    }
+
+    @Override // qf8
+    public final void r(int i, boolean z, boolean z2) {
+        if (z) {
+            return;
         }
+        HashMap hashMap = this.b;
+        if (hashMap.isEmpty() || this.a) {
+            return;
+        }
+        this.a = true;
+        ArrayList arrayList = new ArrayList();
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList2 = this.c;
+            if (i2 >= arrayList2.size()) {
+                ((bw1) this.d.k1).v6(i, arrayList, z2);
+                return;
+            }
+            Object obj = hashMap.get(arrayList2.get(i2));
+            jea jeaVar = new jea();
+            arrayList.add(jeaVar);
+            at6 at6Var = (at6) obj;
+            String str = at6Var.h;
+            if (str != null) {
+                jeaVar.c = str;
+            } else {
+                jeaVar.l = at6Var;
+            }
+            jeaVar.e = at6Var.c;
+            jeaVar.k = at6Var.s;
+            CharSequence charSequence = at6Var.I;
+            jeaVar.d = charSequence != null ? charSequence.toString() : null;
+            jeaVar.i = at6Var.n;
+            jeaVar.j = at6Var.r;
+            jeaVar.h = at6Var.x;
+            TLRPC.BotInlineResult botInlineResult = at6Var.N;
+            if (botInlineResult != null && at6Var.H) {
+                jeaVar.m = botInlineResult;
+                jeaVar.n = at6Var.O;
+            }
+            System.currentTimeMillis();
+            i2++;
+        }
+    }
+
+    @Override // qf8
+    public final void h() {
+    }
+
+    @Override // qf8
+    public final void l(Editable editable) {
+    }
+
+    @Override // qf8
+    public final void p() {
     }
 }

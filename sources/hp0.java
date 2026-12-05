@@ -25,56 +25,56 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.Premium.LimitPreviewView;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class hp0 extends FrameLayout {
-    public final /* synthetic */ byte a = 3;
+    public final /* synthetic */ byte a = 7;
     public final Object b;
     public final Object c;
     public final Object d;
     public Object e;
 
-    public hp0(ja1 ja1Var, Context context, mn4 mn4Var) {
+    public hp0(ja1 ja1Var, Context context, vn4 vn4Var) {
         super(context);
-        addView(mn4Var, sye.c(-1.0f, -1));
-        this.d = mn4Var;
-        o79 o79Var = new o79(context);
-        this.e = o79Var;
-        o79Var.f(R.raw.utyan_call, es7.u1, es7.u1, null);
-        o79Var.setAutoRepeat(false);
-        addView(o79Var, sye.d(es7.u1, 110.0f, 17, 52.0f, 17.0f, 52.0f, 60.0f));
-        o79Var.setOnClickListener(new s91(this, (byte) 1));
+        addView(vn4Var, j0f.c(-1.0f, -1));
+        this.d = vn4Var;
+        x89 x89Var = new x89(context);
+        this.e = x89Var;
+        x89Var.f(R.raw.utyan_call, rt7.u1, rt7.u1, null);
+        x89Var.setAutoRepeat(false);
+        addView(x89Var, j0f.d(rt7.u1, 110.0f, 17, 52.0f, 17.0f, 52.0f, 60.0f));
+        x89Var.setOnClickListener(new s91(this, (byte) 1));
         TextView textView = new TextView(context);
         this.b = textView;
-        op8.x(textView, wtb.G6, null, null, 2131748442);
+        xq8.x(textView, lvb.G6, null, null, 2131748442);
         textView.setTextSize(1, 20.0f);
         textView.setTypeface(pl.o());
         textView.setGravity(17);
-        addView(textView, sye.d(-1, -2.0f, 17, 17.0f, 40.0f, 17.0f, 0.0f));
+        addView(textView, j0f.d(-1, -2.0f, 17, 17.0f, 40.0f, 17.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.c = textView2;
-        String a0 = qf6.a0(null, null, 2131748441, Integer.valueOf(ja1Var.getMessagesController().n4.G3.f()));
+        String a0 = ag6.a0(null, null, 2131748441, Integer.valueOf(ja1Var.getMessagesController().n4.H3.f()));
         if (pl.Q1() && !pl.P1()) {
             a0 = a0.replace('\n', ' ');
         }
         textView2.setText(a0);
-        uub.X(textView2, wtb.c7, null);
+        jwb.X(textView2, lvb.c7, null);
         textView2.setTextSize(1, 14.0f);
         textView2.setGravity(17);
         textView2.setLineSpacing(pl.M(2.0f), 1.0f);
-        addView(textView2, sye.d(-1, -2.0f, 17, 17.0f, 80.0f, 17.0f, 0.0f));
-        mn4Var.setAlpha(0.0f);
-        o79Var.setAlpha(0.0f);
+        addView(textView2, j0f.d(-1, -2.0f, 17, 17.0f, 80.0f, 17.0f, 0.0f));
+        vn4Var.setAlpha(0.0f);
+        x89Var.setAlpha(0.0f);
         textView.setAlpha(0.0f);
         textView2.setAlpha(0.0f);
-        setOnTouchListener(new p8((byte) 20));
+        setOnTouchListener(new q8((byte) 20));
     }
 
     public final void a(boolean z) {
         ((ImageView) this.c).setVisibility(z ? 0 : 8);
         TextView textView = (TextView) this.b;
-        boolean z2 = qf6.a0;
-        textView.setLayoutParams(sye.d(-1, -2.0f, 55, (z2 || !z) ? 22.0f : 53.0f, 14.0f, (z2 && z) ? 53.0f : 22.0f, 12.0f));
+        boolean z2 = ag6.a0;
+        textView.setLayoutParams(j0f.d(-1, -2.0f, 55, (z2 || !z) ? 22.0f : 53.0f, 14.0f, (z2 && z) ? 53.0f : 22.0f, 12.0f));
     }
 
     public final void b(int i, String str) {
@@ -83,19 +83,19 @@ public final class hp0 extends FrameLayout {
     }
 
     public final void c() {
-        ((o79) this.e).animate().alpha(0.0f).setDuration(150L).start();
+        ((x89) this.e).animate().alpha(0.0f).setDuration(150L).start();
         ((TextView) this.b).animate().alpha(0.0f).setDuration(150L).start();
         ((TextView) this.c).animate().alpha(0.0f).setDuration(150L).start();
-        ((mn4) this.d).animate().alpha(1.0f).setDuration(150L).start();
+        ((vn4) this.d).animate().alpha(1.0f).setDuration(150L).start();
     }
 
     public final void d() {
-        o79 o79Var = (o79) this.e;
-        o79Var.animate().alpha(1.0f).setDuration(150L).start();
+        x89 x89Var = (x89) this.e;
+        x89Var.animate().alpha(1.0f).setDuration(150L).start();
         ((TextView) this.b).animate().alpha(1.0f).setDuration(150L).start();
         ((TextView) this.c).animate().alpha(1.0f).setDuration(150L).start();
-        ((mn4) this.d).animate().alpha(0.0f).setDuration(150L).start();
-        o79Var.d();
+        ((vn4) this.d).animate().alpha(0.0f).setDuration(150L).start();
+        x89Var.d();
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -110,15 +110,15 @@ public final class hp0 extends FrameLayout {
         Object obj3 = this.d;
         switch (b) {
             case 4:
-                stb stbVar = (stb) obj3;
+                hvb hvbVar = (hvb) obj3;
                 Paint paint = (Paint) obj;
                 LimitPreviewView limitPreviewView = (LimitPreviewView) this.e;
                 if (!limitPreviewView.Q) {
-                    paint.setColor(wtb.v0(wtb.a7, stbVar));
+                    paint.setColor(lvb.v0(lvb.a7, hvbVar));
                 } else if (limitPreviewView.d0 || limitPreviewView.S) {
-                    paint.setColor(wtb.v0(wtb.i6, stbVar));
+                    paint.setColor(lvb.v0(lvb.i6, hvbVar));
                 } else {
-                    paint.setColor(wtb.v0(wtb.e7, stbVar));
+                    paint.setColor(lvb.v0(lvb.e7, hvbVar));
                 }
                 RectF rectF = pl.P;
                 rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
@@ -131,33 +131,33 @@ public final class hp0 extends FrameLayout {
                 if (!limitPreviewView.Q) {
                     canvas.clipRect(limitPreviewView.n, 0, getMeasuredWidth(), getMeasuredHeight());
                 }
-                Paint e = limitPreviewView.S ? limitPreviewView.L : limitPreviewView.e() ? (Paint) obj2 : hq8.d().e();
+                Paint e = limitPreviewView.S ? limitPreviewView.L : limitPreviewView.e() ? (Paint) obj2 : qr8.d().e();
                 ViewGroup viewGroup = limitPreviewView.E;
                 if (viewGroup != null) {
-                    gq8 gq8Var = limitPreviewView.F;
-                    if (gq8Var != null) {
-                        e = gq8Var.f;
+                    pr8 pr8Var = limitPreviewView.F;
+                    if (pr8Var != null) {
+                        e = pr8Var.f;
                         float f = limitPreviewView.c;
                         float f2 = -limitPreviewView.G;
-                        gq8Var.a();
-                        Matrix matrix = gq8Var.e;
+                        pr8Var.a();
+                        Matrix matrix = pr8Var.e;
                         matrix.reset();
                         matrix.postScale(1.0f, f / 100.0f, 0.0f, 0.0f);
                         matrix.postTranslate(0.0f, f2);
-                        gq8Var.d.setLocalMatrix(matrix);
+                        pr8Var.d.setLocalMatrix(matrix);
                     } else {
                         float f3 = 0.0f;
                         for (View view = this; view != viewGroup; view = (View) view.getParent()) {
                             f3 += view.getY();
                         }
-                        hq8 d = hq8.d();
+                        qr8 d = qr8.d();
                         int measuredWidth = viewGroup.getMeasuredWidth();
                         int measuredHeight = viewGroup.getMeasuredHeight();
                         globalXOffset2 = limitPreviewView.getGlobalXOffset();
                         d.f(globalXOffset2 - getLeft(), -f3, measuredWidth, measuredHeight);
                     }
                 } else {
-                    hq8 d2 = hq8.d();
+                    qr8 d2 = qr8.d();
                     int measuredWidth2 = limitPreviewView.getMeasuredWidth();
                     int measuredHeight2 = limitPreviewView.getMeasuredHeight();
                     globalXOffset = limitPreviewView.getGlobalXOffset();
@@ -186,18 +186,18 @@ public final class hp0 extends FrameLayout {
                 break;
             case 5:
                 Paint paint2 = (Paint) obj2;
-                paint2.setColor(wtb.v0(wtb.zj, (stb) obj3));
-                ura uraVar = ((f86) this.e).d;
-                canvas.drawLine(pl.M(18.0f), getHeight() / 2.0f, uraVar.getLeft() - pl.M(20.0f), getHeight() / 2.0f, paint2);
-                canvas.drawLine(pl.M(20.0f) + uraVar.getRight(), getHeight() / 2.0f, getWidth() - pl.M(18.0f), getHeight() / 2.0f, paint2);
+                paint2.setColor(lvb.v0(lvb.zj, (hvb) obj3));
+                gta gtaVar = ((p86) this.e).d;
+                canvas.drawLine(pl.M(18.0f), getHeight() / 2.0f, gtaVar.getLeft() - pl.M(20.0f), getHeight() / 2.0f, paint2);
+                canvas.drawLine(pl.M(20.0f) + gtaVar.getRight(), getHeight() / 2.0f, getWidth() - pl.M(18.0f), getHeight() / 2.0f, paint2);
                 RectF rectF2 = pl.P;
-                rectF2.set(uraVar.getLeft() - pl.M(15.0f), ((uraVar.getBottom() + uraVar.getTop()) - pl.M(30.0f)) / 2.0f, pl.M(15.0f) + uraVar.getRight(), (pl.M(30.0f) + (uraVar.getBottom() + uraVar.getTop())) / 2.0f);
+                rectF2.set(gtaVar.getLeft() - pl.M(15.0f), ((gtaVar.getBottom() + gtaVar.getTop()) - pl.M(30.0f)) / 2.0f, pl.M(15.0f) + gtaVar.getRight(), (pl.M(30.0f) + (gtaVar.getBottom() + gtaVar.getTop())) / 2.0f);
                 canvas.save();
                 canvas.translate(rectF2.left, rectF2.top);
                 rectF2.set(0.0f, 0.0f, rectF2.width(), rectF2.height());
-                gq8 gq8Var2 = (gq8) obj;
-                gq8Var2.e(rectF2);
-                canvas.drawRoundRect(rectF2, pl.M(15.0f), pl.M(15.0f), gq8Var2.f);
+                pr8 pr8Var2 = (pr8) obj;
+                pr8Var2.e(rectF2);
+                canvas.drawRoundRect(rectF2, pl.M(15.0f), pl.M(15.0f), pr8Var2.f);
                 canvas.restore();
                 super.dispatchDraw(canvas);
                 break;
@@ -239,26 +239,26 @@ public final class hp0 extends FrameLayout {
                 paint6.setColor(0);
                 float O = pl.O(1.0f);
                 float O2 = pl.O(0.33f);
-                mwb mwbVar = (mwb) this.e;
-                paint6.setShadowLayer(O, 0.0f, O2, mo2.o(-16777216, (int) (mwbVar.T1.getAlpha() * 27.0f)));
+                cyb cybVar = (cyb) this.e;
+                paint6.setShadowLayer(O, 0.0f, O2, mo2.o(-16777216, (int) (cybVar.T1.getAlpha() * 27.0f)));
                 canvas.drawRoundRect(rectF3, M, M, paint6);
-                cwb cwbVar = mwbVar.z0;
-                nvb nvbVar = mwbVar.a;
-                wtb.s(this, cwbVar, nvbVar);
-                Paint e2 = nvbVar.e("paintChatActionBackground");
+                sxb sxbVar = cybVar.z0;
+                dxb dxbVar = cybVar.a;
+                lvb.s(this, sxbVar, dxbVar);
+                Paint e2 = dxbVar.e("paintChatActionBackground");
                 int alpha2 = e2.getAlpha();
-                e2.setAlpha((int) (mwbVar.T1.getAlpha() * alpha2));
+                e2.setAlpha((int) (cybVar.T1.getAlpha() * alpha2));
                 canvas.drawRoundRect(rectF3, M, M, e2);
                 e2.setAlpha(alpha2);
-                if (mwbVar.O1) {
-                    float f4 = mwbVar.p1;
+                if (cybVar.O1) {
+                    float f4 = cybVar.p1;
                     if (f4 > 0.0f) {
-                        paint4.setColor(mo2.o(-16777216, (int) (f4 * 255.0f * mwbVar.q1)));
+                        paint4.setColor(mo2.o(-16777216, (int) (f4 * 255.0f * cybVar.q1)));
                         canvas.drawRoundRect(rectF3, M, M, paint4);
                     }
                 }
                 paint5.setColor(520093695);
-                paint5.setAlpha((int) (mwbVar.T1.getAlpha() * 30.0f));
+                paint5.setAlpha((int) (cybVar.T1.getAlpha() * 30.0f));
                 canvas.drawRoundRect(rectF3, M, M, paint5);
                 super.dispatchDraw(canvas);
                 break;
@@ -285,21 +285,21 @@ public final class hp0 extends FrameLayout {
     public final boolean drawChild(Canvas canvas, View view, long j) {
         switch (this.a) {
             case 2:
-                stb stbVar = (stb) this.d;
-                y45 y45Var = (y45) this.b;
-                y45 y45Var2 = (y45) this.c;
+                hvb hvbVar = (hvb) this.d;
+                g55 g55Var = (g55) this.b;
+                g55 g55Var2 = (g55) this.c;
                 boolean drawChild = super.drawChild(canvas, view, j);
-                p03 p03Var = (p03) this.e;
-                int i = (int) p03Var.O1.f;
-                if (view == p03Var.Y1 && i > 0) {
-                    y45Var2.setBounds(0, pl.M(40.0f), getWidth(), pl.M(48.0f));
-                    int i2 = wtb.h5;
-                    y45Var2.b(wtb.v0(i2, stbVar));
-                    y45Var2.draw(canvas);
+                o03 o03Var = (o03) this.e;
+                int i = (int) o03Var.O1.f;
+                if (view == o03Var.Y1 && i > 0) {
+                    g55Var2.setBounds(0, pl.M(40.0f), getWidth(), pl.M(48.0f));
+                    int i2 = lvb.h5;
+                    g55Var2.b(lvb.v0(i2, hvbVar));
+                    g55Var2.draw(canvas);
                     int M = pl.M(48.0f) + i;
-                    y45Var.setBounds(0, M - pl.M(8.0f), getWidth(), M);
-                    y45Var.b(wtb.v0(i2, stbVar));
-                    y45Var.draw(canvas);
+                    g55Var.setBounds(0, M - pl.M(8.0f), getWidth(), M);
+                    g55Var.b(lvb.v0(i2, hvbVar));
+                    g55Var.draw(canvas);
                 }
                 return drawChild;
             default:
@@ -308,16 +308,16 @@ public final class hp0 extends FrameLayout {
     }
 
     public final void e() {
-        int i = wtb.G6;
-        aj4 aj4Var = (aj4) this.e;
-        int v0 = wtb.v0(i, aj4Var.a);
+        int i = lvb.G6;
+        kj4 kj4Var = (kj4) this.e;
+        int v0 = lvb.v0(i, kj4Var.a);
         ((ImageView) this.c).setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
         ((TextView) this.b).setTextColor(v0);
         TextView textView = (TextView) this.d;
-        int i2 = wtb.y6;
-        stb stbVar = aj4Var.a;
-        textView.setTextColor(wtb.v0(i2, stbVar));
-        setBackground(wtb.f0(wtb.v0(wtb.i6, stbVar), 2, -1));
+        int i2 = lvb.y6;
+        hvb hvbVar = kj4Var.a;
+        textView.setTextColor(lvb.v0(i2, hvbVar));
+        setBackground(lvb.f0(lvb.v0(lvb.i6, hvbVar), 2, -1));
     }
 
     @Override // android.view.View
@@ -355,8 +355,8 @@ public final class hp0 extends FrameLayout {
                 PhotoViewer photoViewer = (PhotoViewer) this.e;
                 if (photoViewer.I0.getVisibility() != 8) {
                     int M = (((i3 - i) - (photoViewer.T0.getVisibility() == 0 ? pl.M(63.0f) : 0)) - photoViewer.I0.getMeasuredWidth()) / 2;
-                    kub kubVar = photoViewer.I0;
-                    kubVar.layout(M, kubVar.getTop(), photoViewer.I0.getMeasuredWidth() + M, photoViewer.I0.getMeasuredHeight() + photoViewer.I0.getTop());
+                    zvb zvbVar = photoViewer.I0;
+                    zvbVar.layout(M, zvbVar.getTop(), photoViewer.I0.getMeasuredWidth() + M, photoViewer.I0.getMeasuredHeight() + photoViewer.I0.getTop());
                     break;
                 }
                 break;
@@ -370,17 +370,17 @@ public final class hp0 extends FrameLayout {
                 LimitPreviewView limitPreviewView = (LimitPreviewView) this.e;
                 vn vnVar = limitPreviewView.w;
                 TextView textView = limitPreviewView.x;
-                el3 el3Var = limitPreviewView.h0;
-                el3 el3Var2 = limitPreviewView.g0;
+                dl3 dl3Var = limitPreviewView.h0;
+                dl3 dl3Var2 = limitPreviewView.g0;
                 if (getChildCount() != 2) {
                     super.onMeasure(i, i2);
                     break;
                 } else {
                     int size = View.MeasureSpec.getSize(i);
                     int size2 = View.MeasureSpec.getSize(i2);
-                    el3Var2.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-                    int max = Math.max(el3Var2.getMeasuredWidth(), limitPreviewView.O.getMeasuredWidth() + pl.M(24.0f) + (textView.getVisibility() == 0 ? textView.getMeasuredWidth() + pl.M(24.0f) : 0));
-                    el3Var.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+                    dl3Var2.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+                    int max = Math.max(dl3Var2.getMeasuredWidth(), limitPreviewView.O.getMeasuredWidth() + pl.M(24.0f) + (textView.getVisibility() == 0 ? textView.getMeasuredWidth() + pl.M(24.0f) : 0));
+                    dl3Var.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
                     if (limitPreviewView.Q) {
                         float f = limitPreviewView.a;
                         if (f == 0.0f) {
@@ -394,8 +394,8 @@ public final class hp0 extends FrameLayout {
                                 }
                             }
                         } else if (f < 1.0f) {
-                            float measuredWidth = limitPreviewView.M ? 0.0f : el3Var2.getMeasuredWidth() - pl.M(8.0f);
-                            limitPreviewView.n = (int) ((((size - measuredWidth) - (limitPreviewView.M ? 0.0f : el3Var.getMeasuredWidth() - pl.M(8.0f))) * limitPreviewView.a) + measuredWidth);
+                            float measuredWidth = limitPreviewView.M ? 0.0f : dl3Var2.getMeasuredWidth() - pl.M(8.0f);
+                            limitPreviewView.n = (int) ((((size - measuredWidth) - (limitPreviewView.M ? 0.0f : dl3Var.getMeasuredWidth() - pl.M(8.0f))) * limitPreviewView.a) + measuredWidth);
                             if (!limitPreviewView.V && !limitPreviewView.W) {
                                 limitPreviewView.setPremiumCountColor(limitPreviewView.M || limitPreviewView.e());
                                 limitPreviewView.setDefaultTextColor(true);
@@ -408,10 +408,10 @@ public final class hp0 extends FrameLayout {
                             }
                         }
                     } else {
-                        int i3 = (int) Utilities.i(size * limitPreviewView.a, size - Math.max(el3Var.getMeasuredWidth(), (limitPreviewView.P.getMeasuredWidth() + pl.M(24.0f)) + (vnVar.getVisibility() == 0 ? pl.M(24.0f) + vnVar.getMeasuredWidth() : 0)), max);
+                        int i3 = (int) Utilities.i(size * limitPreviewView.a, size - Math.max(dl3Var.getMeasuredWidth(), (limitPreviewView.P.getMeasuredWidth() + pl.M(24.0f)) + (vnVar.getVisibility() == 0 ? pl.M(24.0f) + vnVar.getMeasuredWidth() : 0)), max);
                         limitPreviewView.n = i3;
-                        el3Var2.measure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-                        el3Var.measure(View.MeasureSpec.makeMeasureSpec(size - limitPreviewView.n, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+                        dl3Var2.measure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+                        dl3Var.measure(View.MeasureSpec.makeMeasureSpec(size - limitPreviewView.n, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
                     }
                     setMeasuredDimension(size, size2);
                     break;
@@ -443,12 +443,12 @@ public final class hp0 extends FrameLayout {
                 if (frameLayout != null && frameLayout.getVisibility() != 8) {
                     photoViewer.X7.setAlpha(f);
                 }
-                rg8 rg8Var = photoViewer.V1;
-                if (rg8Var != null && rg8Var.getVisibility() != 8) {
+                yh8 yh8Var = photoViewer.V1;
+                if (yh8Var != null && yh8Var.getVisibility() != 8) {
                     photoViewer.V1.setAlpha(photoViewer.E7[0] * f);
                 }
-                sg8 sg8Var = photoViewer.W1;
-                if (sg8Var != null && sg8Var.getVisibility() != 8) {
+                zh8 zh8Var = photoViewer.W1;
+                if (zh8Var != null && zh8Var.getVisibility() != 8) {
                     photoViewer.W1.setAlpha(f * photoViewer.F7[0]);
                     break;
                 }
@@ -469,9 +469,9 @@ public final class hp0 extends FrameLayout {
                 if (frameLayout != null && frameLayout.getVisibility() != 8) {
                     photoViewer.X7.setTranslationY(photoViewer.Q0.getTranslationY() - (photoViewer.V1.getAlpha() * a10.d(46.0f, photoViewer.V1.getEditTextHeight(), 0)));
                 }
-                b66 b66Var = photoViewer.Y1;
-                if (b66Var != null) {
-                    b66Var.setTranslationY(f);
+                k66 k66Var = photoViewer.Y1;
+                if (k66Var != null) {
+                    k66Var.setTranslationY(f);
                 }
                 TextView textView = photoViewer.Z7;
                 if (textView != null && textView.getVisibility() != 8) {
@@ -504,54 +504,56 @@ public final class hp0 extends FrameLayout {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hp0(LimitPreviewView limitPreviewView, Context context, stb stbVar) {
+    public hp0(LimitPreviewView limitPreviewView, Context context, hvb hvbVar) {
         super(context);
         this.e = limitPreviewView;
-        this.d = stbVar;
+        this.d = hvbVar;
         this.c = new Paint();
         Paint paint = new Paint();
         this.b = paint;
         paint.setColor(-1);
     }
 
-    public hp0(Activity activity, mpc mpcVar) {
+    public hp0(Activity activity, brc brcVar) {
         super(activity);
-        this.d = new a89[5];
+        this.d = new j99[5];
         setWillNotDraw(false);
-        fu fuVar = new fu(activity, mpcVar);
+        fu fuVar = new fu(activity, brcVar);
         this.c = fuVar;
         FrameLayout frameLayout = new FrameLayout(activity);
         this.b = frameLayout;
         fuVar.setVisibility(8);
         frameLayout.setVisibility(8);
         for (int i = 0; i < 5; i++) {
-            ((a89[]) this.d)[i] = new a89(activity);
-            ((a89[]) this.d)[i].setAllStarsProvider(new i48((Object) this, (byte) 25));
-            a89 a89Var = ((a89[]) this.d)[i];
-            a89Var.d = new md8((Object) this, (Object) activity, (byte) 19);
-            a89Var.f = i;
-            ((FrameLayout) this.b).addView(a89Var, sye.d(-2, -2.0f, 51, i * 41, 0.0f, 0.0f, 0.0f));
+            ((j99[]) this.d)[i] = new j99(activity);
+            ((j99[]) this.d)[i].setAllStarsProvider(new r58((Object) this, (byte) 25));
+            j99 j99Var = ((j99[]) this.d)[i];
+            j99Var.d = new ue8((Object) this, (Object) activity, (byte) 19);
+            j99Var.f = i;
+            ((FrameLayout) this.b).addView(j99Var, j0f.d(-2, -2.0f, 51, i * 41, 0.0f, 0.0f, 0.0f));
         }
-        addView((fu) this.c, sye.d(es7.W4, 152.0f, 49, 0.0f, 0.0f, 0.0f, 0.0f));
-        addView((FrameLayout) this.b, sye.d(es7.e3, 100.0f, 49, 0.0f, 90.0f, 0.0f, 0.0f));
+        addView((fu) this.c, j0f.d(rt7.W4, 152.0f, 49, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView((FrameLayout) this.b, j0f.d(rt7.e3, 100.0f, 49, 0.0f, 90.0f, 0.0f, 0.0f));
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hp0(p03 p03Var, stb stbVar, Context context) {
+    public hp0(o03 o03Var, hvb hvbVar, Context context) {
         super(context);
-        this.e = p03Var;
-        this.d = stbVar;
-        this.c = new y45(2);
-        this.b = new y45(8);
+        this.e = o03Var;
+        this.d = hvbVar;
+        this.c = new g55(2);
+        this.b = new g55(8);
     }
 
-    public hp0(Context context, stb stbVar) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hp0(Context context, hvb hvbVar) {
         super(context);
+        byte b = 8;
         TextView textView = new TextView(context);
         this.b = textView;
-        op8.v(textView, 1, 20.0f);
-        textView.setGravity(qf6.a0 ? 5 : 3);
-        uub.X(textView, wtb.j5, stbVar);
+        xq8.v(textView, 1, 20.0f);
+        textView.setGravity(ag6.a0 ? 5 : 3);
+        jwb.X(textView, lvb.j5, hvbVar);
         addView(textView);
         ImageView imageView = new ImageView(context);
         this.c = imageView;
@@ -559,8 +561,8 @@ public final class hp0 extends FrameLayout {
         this.d = ee0Var;
         imageView.setImageDrawable(ee0Var);
         ee0Var.a(-1);
-        addView(imageView, sye.d(24, 24.0f, (qf6.a0 ? 5 : 3) | 48, 16.0f, 16.0f, 16.0f, 0.0f));
-        imageView.setOnClickListener(new xs8(this, (byte) 7));
+        addView(imageView, j0f.d(24, 24.0f, (ag6.a0 ? 5 : 3) | 48, 16.0f, 16.0f, 16.0f, 0.0f));
+        imageView.setOnClickListener(new au8(this, b));
         a(true);
         setMinimumHeight(pl.M(56.0f));
     }
@@ -578,24 +580,24 @@ public final class hp0 extends FrameLayout {
         textView.setTextColor(-1);
         textView.setTypeface(pl.o());
         textView.setTextSize(1, 12.0f);
-        addView(imageView, sye.e(-2, -2, 1));
-        addView(textView, sye.d(-2, -2.0f, 1, 0.0f, 25.0f, 0.0f, 0.0f));
+        addView(imageView, j0f.e(-2, -2, 1));
+        addView(textView, j0f.d(-2, -2.0f, 1, 0.0f, 25.0f, 0.0f, 0.0f));
         setPadding(pl.M(8.0f), pl.M(8.0f), pl.M(8.0f), pl.M(8.0f));
         setMinimumWidth(pl.M(100.0f));
         int M = pl.M(10.0f);
         int o = mo2.o(-16777216, 80);
-        setBackground(wtb.i0(M, M, M, M, 0, o, o));
+        setBackground(lvb.i0(M, M, M, M, 0, o, o));
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hp0(aj4 aj4Var, Context context) {
+    public hp0(kj4 kj4Var, Context context) {
         super(context);
-        this.e = aj4Var;
+        this.e = kj4Var;
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(R.drawable.msg_markunread);
-        addView(imageView, sye.d(48, 48.0f, 19, 6.0f, 0.0f, 0.0f, 0.0f));
+        addView(imageView, j0f.d(48, 48.0f, 19, 6.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
         linearLayout.setGravity(1);
@@ -606,36 +608,36 @@ public final class hp0 extends FrameLayout {
         textView.setSingleLine();
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView.setEllipsize(truncateAt);
-        textView.setText(qf6.M0(2131750658, null));
-        linearLayout.addView(textView, sye.r(-2, -2, 1));
+        textView.setText(ag6.M0(2131750658, null));
+        linearLayout.addView(textView, j0f.r(-2, -2, 1));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         textView2.setTextSize(1, 13.0f);
         textView2.setSingleLine();
         textView2.setEllipsize(truncateAt);
-        textView2.setText(qf6.M0(2131750651, null));
-        linearLayout.addView(textView2, sye.t(-2, -2, 1, 0, 1, 0, 0));
-        addView(linearLayout, sye.d(-1, -2.0f, 17, 56.0f, 0.0f, 56.0f, 0.0f));
-        setContentDescription(qf6.M0(2131750658, null) + ", " + qf6.M0(2131750651, null));
-        setOnClickListener(new lj3(this, (byte) 15));
+        textView2.setText(ag6.M0(2131750651, null));
+        linearLayout.addView(textView2, j0f.t(-2, -2, 1, 0, 1, 0, 0));
+        addView(linearLayout, j0f.d(-1, -2.0f, 17, 56.0f, 0.0f, 56.0f, 0.0f));
+        setContentDescription(ag6.M0(2131750658, null) + ", " + ag6.M0(2131750651, null));
+        setOnClickListener(new kj3(this, (byte) 15));
         e();
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hp0(mwb mwbVar, Activity activity) {
+    public hp0(cyb cybVar, Activity activity) {
         super(activity);
-        this.e = mwbVar;
+        this.e = cybVar;
         this.c = new Paint(1);
         this.b = new Paint(1);
         this.d = new Paint(1);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hp0(f86 f86Var, Context context, stb stbVar) {
+    public hp0(p86 p86Var, Context context, hvb hvbVar) {
         super(context);
-        this.e = f86Var;
-        this.d = stbVar;
-        this.c = new gq8(wtb.Ck, wtb.Dk, -1, -1, stbVar);
+        this.e = p86Var;
+        this.d = hvbVar;
+        this.c = new pr8(lvb.Ck, lvb.Dk, -1, -1, hvbVar);
         Paint paint = new Paint(1);
         this.b = paint;
         paint.setStyle(Paint.Style.STROKE);

@@ -6,10 +6,10 @@ import com.google.android.gms.common.internal.ReflectedParcelable;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public class ConnectionConfiguration extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<ConnectionConfiguration> CREATOR = new rrd(23);
+    public static final Parcelable.Creator<ConnectionConfiguration> CREATOR = new htd(23);
     public final String a;
     public final String b;
     public final int c;
@@ -43,7 +43,7 @@ public class ConnectionConfiguration extends c4 implements ReflectedParcelable {
             return false;
         }
         ConnectionConfiguration connectionConfiguration = (ConnectionConfiguration) obj;
-        return p1f.a(this.a, connectionConfiguration.a) && p1f.a(this.b, connectionConfiguration.b) && p1f.a(Integer.valueOf(this.c), Integer.valueOf(connectionConfiguration.c)) && p1f.a(Integer.valueOf(this.d), Integer.valueOf(connectionConfiguration.d)) && p1f.a(Boolean.valueOf(this.e), Boolean.valueOf(connectionConfiguration.e)) && p1f.a(Boolean.valueOf(this.n), Boolean.valueOf(connectionConfiguration.n));
+        return k3f.a(this.a, connectionConfiguration.a) && k3f.a(this.b, connectionConfiguration.b) && k3f.a(Integer.valueOf(this.c), Integer.valueOf(connectionConfiguration.c)) && k3f.a(Integer.valueOf(this.d), Integer.valueOf(connectionConfiguration.d)) && k3f.a(Boolean.valueOf(this.e), Boolean.valueOf(connectionConfiguration.e)) && k3f.a(Boolean.valueOf(this.n), Boolean.valueOf(connectionConfiguration.n));
     }
 
     public final int hashCode() {
@@ -56,31 +56,31 @@ public class ConnectionConfiguration extends c4 implements ReflectedParcelable {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.l(parcel, 2, this.a);
-        v4f.l(parcel, 3, this.b);
+        int r = q6f.r(parcel, 20293);
+        q6f.l(parcel, 2, this.a);
+        q6f.l(parcel, 3, this.b);
         int i2 = this.c;
-        v4f.q(parcel, 4, 4);
+        q6f.q(parcel, 4, 4);
         parcel.writeInt(i2);
         int i3 = this.d;
-        v4f.q(parcel, 5, 4);
+        q6f.q(parcel, 5, 4);
         parcel.writeInt(i3);
         boolean z = this.e;
-        v4f.q(parcel, 6, 4);
+        q6f.q(parcel, 6, 4);
         parcel.writeInt(z ? 1 : 0);
         boolean z2 = this.f;
-        v4f.q(parcel, 7, 4);
+        q6f.q(parcel, 7, 4);
         parcel.writeInt(z2 ? 1 : 0);
-        v4f.l(parcel, 8, this.h);
+        q6f.l(parcel, 8, this.h);
         boolean z3 = this.n;
-        v4f.q(parcel, 9, 4);
+        q6f.q(parcel, 9, 4);
         parcel.writeInt(z3 ? 1 : 0);
-        v4f.l(parcel, 10, this.r);
-        v4f.l(parcel, 11, this.s);
+        q6f.l(parcel, 10, this.r);
+        q6f.l(parcel, 11, this.s);
         int i4 = this.w;
-        v4f.q(parcel, 12, 4);
+        q6f.q(parcel, 12, 4);
         parcel.writeInt(i4);
-        v4f.n(parcel, 13, this.x);
-        v4f.s(parcel, r);
+        q6f.n(parcel, 13, this.x);
+        q6f.s(parcel, r);
     }
 }

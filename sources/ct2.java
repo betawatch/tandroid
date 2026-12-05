@@ -4,25 +4,25 @@ import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class ct2 extends h2 {
-    public static final /* synthetic */ gj4 f;
+    public static final /* synthetic */ qj4 f;
     public List e;
 
     static {
-        va4 va4Var = new va4(ct2.class, "CompositionTimeToSample.java");
-        va4Var.e(va4Var.d("getEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "", "", "java.util.List"));
-        f = va4Var.e(va4Var.d("setEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "java.util.List", "entries", "void"));
+        ua4 ua4Var = new ua4(ct2.class, "CompositionTimeToSample.java");
+        ua4Var.e(ua4Var.d("getEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "", "", "java.util.List"));
+        f = ua4Var.e(ua4Var.d("setEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "java.util.List", "entries", "void"));
     }
 
     @Override // h2, z1
     public final void _parseDetails(ByteBuffer byteBuffer) {
         f(byteBuffer);
-        int a = e2e.a(uwe.g(byteBuffer));
+        int a = u3e.a(lye.g(byteBuffer));
         this.e = new ArrayList(a);
         for (int i = 0; i < a; i++) {
-            this.e.add(new bt2(e2e.a(uwe.g(byteBuffer)), byteBuffer.getInt()));
+            this.e.add(new bt2(u3e.a(lye.g(byteBuffer)), byteBuffer.getInt()));
         }
     }
 

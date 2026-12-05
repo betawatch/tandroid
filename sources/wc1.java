@@ -1,34 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class wc1 implements qic {
+public final /* synthetic */ class wc1 implements fkc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ehb b;
+    public final /* synthetic */ rib b;
 
-    public /* synthetic */ wc1(ehb ehbVar, byte b) {
+    public /* synthetic */ wc1(rib ribVar, byte b) {
         this.a = b;
-        this.b = ehbVar;
+        this.b = ribVar;
     }
 
-    @Override // qic
+    @Override // fkc
     public final void a(Object obj) {
         byte b = this.a;
-        ehb ehbVar = this.b;
+        rib ribVar = this.b;
         Integer num = (Integer) obj;
         switch (b) {
             case 0:
-                ehbVar.setPeriod(num.intValue());
-                qic qicVar = ehbVar.B1;
-                if (qicVar != null) {
-                    qicVar.a(num);
+                ribVar.setPeriod(num.intValue());
+                fkc fkcVar = ribVar.B1;
+                if (fkcVar != null) {
+                    fkcVar.a(num);
                     break;
                 }
                 break;
             default:
-                qic qicVar2 = ehbVar.C1;
-                if (qicVar2 != null) {
-                    qicVar2.a(num);
+                fkc fkcVar2 = ribVar.C1;
+                if (fkcVar2 != null) {
+                    fkcVar2.a(num);
                     break;
                 }
                 break;

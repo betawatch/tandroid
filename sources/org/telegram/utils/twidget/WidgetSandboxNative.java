@@ -1,6 +1,6 @@
 package org.telegram.utils.twidget;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
 final class WidgetSandboxNative {
     private static final boolean LOADED = load();
@@ -51,8 +51,6 @@ final class WidgetSandboxNative {
     public static native void registerResources(byte[] bArr, byte[] bArr2, byte[] bArr3, byte[] bArr4);
 
     public static native void repaint(long j);
-
-    public static native int reserveThreads(int i);
 
     public static native void safeArea(long j, byte[] bArr);
 

@@ -2,16 +2,16 @@
 
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hg implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qic b;
+    public final /* synthetic */ fkc b;
     public final /* synthetic */ HashMap c;
 
-    public /* synthetic */ hg(qic qicVar, HashMap hashMap, byte b) {
+    public /* synthetic */ hg(fkc fkcVar, HashMap hashMap, byte b) {
         this.a = b;
-        this.b = qicVar;
+        this.b = fkcVar;
         this.c = hashMap;
     }
 
@@ -19,13 +19,13 @@ public final /* synthetic */ class hg implements Runnable {
     public final void run() {
         byte b = this.a;
         HashMap hashMap = this.c;
-        qic qicVar = this.b;
+        fkc fkcVar = this.b;
         switch (b) {
             case 0:
-                qicVar.a(hashMap);
+                fkcVar.a(hashMap);
                 break;
             default:
-                qicVar.a(hashMap);
+                fkcVar.a(hashMap);
                 break;
         }
     }

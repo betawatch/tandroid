@@ -5,7 +5,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class og implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -36,8 +36,8 @@ public final /* synthetic */ class og implements RequestDelegate {
                 pl.e3(new vz(obj2, obj, this.b, (Object) tLObject, this.c, (byte) 2));
                 break;
             case 2:
-                wd2 wd2Var = (wd2) obj2;
-                u87 u87Var = (u87) obj;
+                vd2 vd2Var = (vd2) obj2;
+                e97 e97Var = (e97) obj;
                 if (tLObject != null) {
                     TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
                     TL_stories.StoryItem storyItem = tL_stories_stories.stories.size() > 0 ? tL_stories_stories.stories.get(0) : null;
@@ -47,7 +47,7 @@ public final /* synthetic */ class og implements RequestDelegate {
                     TL_stories.StoryItem storyItem2 = storyItem;
                     storyItem2.lastUpdateTime = System.currentTimeMillis();
                     storyItem2.id = i;
-                    pl.e3(new ae7((Object) wd2Var, (Object) u87Var, this.c, (Object) storyItem2, (byte) 6));
+                    pl.e3(new ke7((Object) vd2Var, (Object) e97Var, this.c, (Object) storyItem2, (byte) 6));
                     break;
                 }
                 break;
@@ -55,33 +55,33 @@ public final /* synthetic */ class og implements RequestDelegate {
                 pl.e3(new vz(obj2, (Object) tLObject, this.b, obj, this.c, (byte) 5));
                 break;
             case 4:
-                pl.e3(new pe((ea7) obj2, tL_error, tLObject, this.c, this.b, (TLRPC.Chat) obj));
+                pl.e3(new pe((oa7) obj2, tL_error, tLObject, this.c, this.b, (TLRPC.Chat) obj));
                 break;
             case 5:
-                ah7 ah7Var = (ah7) obj2;
+                kh7 kh7Var = (kh7) obj2;
                 TLRPC.TL_help_promoData tL_help_promoData = (TLRPC.TL_help_promoData) obj;
-                if (i == ah7Var.r2) {
-                    ah7Var.q2 = 0;
+                if (i == kh7Var.r2) {
+                    kh7Var.q2 = 0;
                     TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs = (TLRPC.TL_messages_peerDialogs) tLObject;
                     byte b2 = 1;
                     if (tL_messages_peerDialogs == null || tL_messages_peerDialogs.dialogs.isEmpty()) {
-                        pl.e3(new oe7(ah7Var, b2));
+                        pl.e3(new ye7(kh7Var, b2));
                     } else {
-                        ah7Var.getMessagesStorage().o1(tL_help_promoData.users, tL_help_promoData.chats, true, true);
+                        kh7Var.getMessagesStorage().o1(tL_help_promoData.users, tL_help_promoData.chats, true, true);
                         TLRPC.TL_messages_dialogs tL_messages_dialogs = new TLRPC.TL_messages_dialogs();
                         tL_messages_dialogs.chats = tL_messages_peerDialogs.chats;
                         tL_messages_dialogs.users = tL_messages_peerDialogs.users;
                         tL_messages_dialogs.dialogs = tL_messages_peerDialogs.dialogs;
                         tL_messages_dialogs.messages = tL_messages_peerDialogs.messages;
-                        ah7Var.getMessagesStorage().f1(tL_messages_dialogs, 2);
-                        pl.e3(new ae7((Object) ah7Var, (Object) tL_help_promoData, (Object) tL_messages_peerDialogs, this.c, (byte) 1));
+                        kh7Var.getMessagesStorage().f1(tL_messages_dialogs, 2);
+                        pl.e3(new ke7((Object) kh7Var, (Object) tL_help_promoData, (Object) tL_messages_peerDialogs, this.c, (byte) 1));
                     }
-                    ah7Var.p2 = false;
+                    kh7Var.p2 = false;
                     break;
                 }
                 break;
             case 6:
-                pl.e3(new ub7(obj2, obj, this.b, this.c, (byte) 18));
+                pl.e3(new fc7(obj2, obj, this.b, this.c, (byte) 18));
                 break;
             default:
                 pl.e3(new vz(obj2, (Object) tLObject, this.b, obj, this.c, (byte) 13));
@@ -89,9 +89,9 @@ public final /* synthetic */ class og implements RequestDelegate {
         }
     }
 
-    public /* synthetic */ og(ea7 ea7Var, long j, int i, TLRPC.Chat chat) {
+    public /* synthetic */ og(oa7 oa7Var, long j, int i, TLRPC.Chat chat) {
         this.a = (byte) 4;
-        this.d = ea7Var;
+        this.d = oa7Var;
         this.c = j;
         this.b = i;
         this.e = chat;

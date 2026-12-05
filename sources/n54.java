@@ -2,7 +2,7 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class n54 {
     public final r54 a;
@@ -10,11 +10,11 @@ public final class n54 {
 
     public n54(r54 r54Var, byte[] bArr) {
         if (r54Var == null) {
-            h7d.j("encoding is null");
+            b8d.i("encoding is null");
             throw null;
         }
         if (bArr == null) {
-            h7d.j("bytes is null");
+            b8d.i("bytes is null");
             throw null;
         }
         this.a = r54Var;

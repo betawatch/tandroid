@@ -1,55 +1,63 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.ui.Components.r;
+import android.graphics.Insets;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class nu5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class nu5 {
+    public static final nu5 e = new nu5(0, 0, 0, 0);
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public /* synthetic */ nu5(r rVar, byte b) {
-        this.a = b;
-        this.b = rVar;
+    public nu5(int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        su9 su9Var;
-        byte b = this.a;
-        r rVar = this.b;
-        switch (b) {
-            case 0:
-                su9 su9Var2 = rVar.S;
-                if (su9Var2 != null && su9Var2.a == 3) {
-                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
-                    long j = rVar.I0;
-                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
-                        rVar.B();
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                int i = r.N0;
-                rVar.k();
-                break;
-            default:
-                int i2 = r.N0;
-                tu9 tu9Var = rVar.Q;
-                if (tu9Var != null && (su9Var = rVar.S) != null) {
-                    if (su9Var.a != 3) {
-                        if (su9Var.e) {
-                            tu9Var.p();
-                            break;
-                        }
-                    } else {
-                        rVar.r();
-                        break;
-                    }
-                }
-                break;
+    public static nu5 a(nu5 nu5Var, nu5 nu5Var2) {
+        return b(Math.max(nu5Var.a, nu5Var2.a), Math.max(nu5Var.b, nu5Var2.b), Math.max(nu5Var.c, nu5Var2.c), Math.max(nu5Var.d, nu5Var2.d));
+    }
+
+    public static nu5 b(int i, int i2, int i3, int i4) {
+        return (i == 0 && i2 == 0 && i3 == 0 && i4 == 0) ? e : new nu5(i, i2, i3, i4);
+    }
+
+    public static nu5 c(Insets insets) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        i = insets.left;
+        i2 = insets.top;
+        i3 = insets.right;
+        i4 = insets.bottom;
+        return b(i, i2, i3, i4);
+    }
+
+    public final Insets d() {
+        return es.m(this.a, this.b, this.c, this.d);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || nu5.class != obj.getClass()) {
+            return false;
+        }
+        nu5 nu5Var = (nu5) obj;
+        return this.d == nu5Var.d && this.a == nu5Var.a && this.c == nu5Var.c && this.b == nu5Var.b;
+    }
+
+    public final int hashCode() {
+        return (((((this.a * 31) + this.b) * 31) + this.c) * 31) + this.d;
+    }
+
+    public final String toString() {
+        return "Insets{left=" + this.a + ", top=" + this.b + ", right=" + this.c + ", bottom=" + this.d + '}';
     }
 }

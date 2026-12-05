@@ -1,23 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class ewe {
-    public final Long a;
-    public final vve b;
-    public final uue c;
-    public final Integer d;
-    public final Integer e;
-    public final Integer f;
-    public final Integer g;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
 
-    public /* synthetic */ ewe(os2 os2Var) {
-        this.a = (Long) os2Var.a;
-        this.b = (vve) os2Var.b;
-        this.c = (uue) os2Var.c;
-        this.d = (Integer) os2Var.d;
-        this.e = (Integer) os2Var.e;
-        this.f = (Integer) os2Var.f;
-        this.g = (Integer) os2Var.h;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public abstract class ewe {
+    public abstract void b();
+
+    public abstract void c(Canvas canvas);
+
+    public boolean d() {
+        return false;
+    }
+
+    public abstract void e(float f);
+
+    public void a(Rect rect, RectF rectF) {
     }
 }

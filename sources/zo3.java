@@ -1,34 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zo3 implements Runnable {
-    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ byte a = 0;
     public final /* synthetic */ String b;
-    public final /* synthetic */ qic c;
+    public final /* synthetic */ fkc c;
 
-    public /* synthetic */ zo3(qic qicVar, String str) {
-        this.c = qicVar;
+    public /* synthetic */ zo3(fkc fkcVar, String str) {
+        this.c = fkcVar;
         this.b = str;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        qic qicVar = this.c;
+        fkc fkcVar = this.c;
         String str = this.b;
         switch (b) {
             case 0:
-                qicVar.a(str);
+                fkcVar.a(str);
                 break;
             default:
-                pl.e3(new s49(qicVar, b49.c(str, pl.M(240.0f), u64.c, 0.75f, null), (byte) 6));
+                pl.e3(new qy8(fkcVar, l59.c(str, pl.M(240.0f), t64.c, 0.75f, null), (byte) 16));
                 break;
         }
     }
 
-    public /* synthetic */ zo3(String str, qic qicVar) {
+    public /* synthetic */ zo3(String str, fkc fkcVar) {
         this.b = str;
-        this.c = qicVar;
+        this.c = fkcVar;
     }
 }

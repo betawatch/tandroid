@@ -5,7 +5,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class su2 extends c4 {
     public final int a;
@@ -14,7 +14,7 @@ public final class su2 extends c4 {
     public final String d;
     public final Integer e;
     public static final su2 f = new su2(0, null, null);
-    public static final Parcelable.Creator<su2> CREATOR = new dgd(2);
+    public static final Parcelable.Creator<su2> CREATOR = new shd(2);
 
     public su2(int i, int i2, PendingIntent pendingIntent, String str, Integer num) {
         this.a = i;
@@ -112,7 +112,7 @@ public final class su2 extends c4 {
             return false;
         }
         su2 su2Var = (su2) obj;
-        return this.b == su2Var.b && p1f.a(this.c, su2Var.c) && p1f.a(this.d, su2Var.d) && p1f.a(this.e, su2Var.e);
+        return this.b == su2Var.b && k3f.a(this.c, su2Var.c) && k3f.a(this.d, su2Var.d) && k3f.a(this.e, su2Var.e);
     }
 
     public final int hashCode() {
@@ -120,25 +120,25 @@ public final class su2 extends c4 {
     }
 
     public final String toString() {
-        up4 up4Var = new up4(this);
-        up4Var.a(d(this.b), "statusCode");
-        up4Var.a(this.c, "resolution");
-        up4Var.a(this.d, "message");
-        up4Var.a(this.e, "clientMethodKey");
-        return up4Var.toString();
+        cq4 cq4Var = new cq4(this);
+        cq4Var.a(d(this.b), "statusCode");
+        cq4Var.a(this.c, "resolution");
+        cq4Var.a(this.d, "message");
+        cq4Var.a(this.e, "clientMethodKey");
+        return cq4Var.toString();
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 1, 4);
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 1, 4);
         parcel.writeInt(this.a);
-        v4f.q(parcel, 2, 4);
+        q6f.q(parcel, 2, 4);
         parcel.writeInt(this.b);
-        v4f.k(parcel, 3, this.c, i);
-        v4f.l(parcel, 4, this.d);
-        v4f.i(parcel, 5, this.e);
-        v4f.s(parcel, r);
+        q6f.k(parcel, 3, this.c, i);
+        q6f.l(parcel, 4, this.d);
+        q6f.i(parcel, 5, this.e);
+        q6f.s(parcel, r);
     }
 
     public su2(int i, PendingIntent pendingIntent, String str) {

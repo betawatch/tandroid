@@ -1,11 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
 public final class qn9 {
-    public final /* synthetic */ xn9 a;
+    public final pn9[] a;
+    public final on9 b;
 
-    public qn9(xn9 xn9Var) {
-        this.a = xn9Var;
+    public qn9(pn9[] pn9VarArr, on9 on9Var) {
+        this.a = pn9VarArr;
+        this.b = on9Var;
     }
 }

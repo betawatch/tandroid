@@ -1,33 +1,20 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class kw4 extends fd9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tw4 b;
+public final class kw4 {
+    public final byte a;
+    public final int b;
+    public final String c;
+    public final nw4 d;
+    public final nw4[] e;
 
-    public /* synthetic */ kw4(tw4 tw4Var, byte b) {
-        this.a = b;
-        this.b = tw4Var;
-    }
-
-    @Override // fd9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        tw4 tw4Var = this.b;
-        switch (b) {
-            case 0:
-                tw4Var.invalidate();
-                break;
-            default:
-                r7 r7Var = tw4Var.H;
-                if (tw4Var.n.J1 && r7Var != null && r7Var.getSearchField() != null) {
-                    pl.v1(r7Var.getSearchContainer());
-                    break;
-                }
-                break;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public kw4(int i, int i2, String str, nw4 nw4Var, nw4[] nw4VarArr) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = nw4Var;
+        this.e = nw4VarArr;
     }
 }

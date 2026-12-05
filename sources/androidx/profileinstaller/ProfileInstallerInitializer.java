@@ -5,20 +5,20 @@ import android.os.Build;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public class ProfileInstallerInitializer implements nt5 {
-    @Override // nt5
+public class ProfileInstallerInitializer implements ut5 {
+    @Override // ut5
     public final List a() {
         return Collections.EMPTY_LIST;
     }
 
-    @Override // nt5
+    @Override // ut5
     public final Object b(Context context) {
         if (Build.VERSION.SDK_INT < 24) {
-            return new lj5((byte) 24);
+            return new tj5((byte) 24);
         }
-        yz8.a(new zg1(this, context.getApplicationContext()));
-        return new lj5((byte) 24);
+        f19.a(new yg1(this, context.getApplicationContext()));
+        return new tj5((byte) 24);
     }
 }

@@ -1,49 +1,33 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class sa8 implements r99 {
-    public final /* synthetic */ ob8 a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class sa8 implements NativeLifecycleLock.NativeRunnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PeerConnection b;
+    public final /* synthetic */ boolean c;
 
-    public sa8(ob8 ob8Var) {
-        this.a = ob8Var;
+    public /* synthetic */ sa8(PeerConnection peerConnection, boolean z, byte b) {
+        this.a = b;
+        this.b = peerConnection;
+        this.c = z;
     }
 
-    @Override // r99
-    public final void k(View view, ga9 ga9Var, boolean z, boolean z2) {
-        vh7 vh7Var = new vh7(this, ga9Var, view, (byte) 29);
-        if (z) {
-            vh7Var.run();
-        } else {
-            this.a.f0(vh7Var);
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$setAudioRecording$11(z);
+                break;
+            default:
+                peerConnection.lambda$setAudioPlayout$10(z);
+                break;
         }
-    }
-
-    @Override // r99
-    public final boolean l() {
-        return true;
-    }
-
-    @Override // r99
-    public final boolean m() {
-        ((yhb) this.a.K1).b(false);
-        return false;
-    }
-
-    @Override // r99
-    public final boolean u() {
-        return false;
-    }
-
-    @Override // r99
-    public final void r() {
-    }
-
-    @Override // r99
-    public final void p(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

@@ -1,53 +1,36 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.webrtc.AudioTrack;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class v47 implements RequestDelegate {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class v47 implements NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ MediaStream b;
+    public final /* synthetic */ AudioTrack c;
 
-    public /* synthetic */ v47(d57 d57Var, boolean z, u47 u47Var, String str, boolean z2) {
-        this.d = d57Var;
-        this.b = z;
-        this.e = u47Var;
-        this.f = str;
-        this.c = z2;
+    public /* synthetic */ v47(MediaStream mediaStream, AudioTrack audioTrack, byte b) {
+        this.a = b;
+        this.b = mediaStream;
+        this.c = audioTrack;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$addTrack$1;
+        Boolean lambda$removeTrack$7;
         byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
+        AudioTrack audioTrack = this.c;
+        MediaStream mediaStream = this.b;
         switch (b) {
             case 0:
-                d57 d57Var = (d57) obj3;
-                d57Var.getClass();
-                pl.e3(new cv6(d57Var, this.b, (u47) obj2, (String) obj, tL_error, tLObject, this.c));
-                break;
+                lambda$addTrack$1 = mediaStream.lambda$addTrack$1(audioTrack, j);
+                return lambda$addTrack$1;
             default:
-                q0b q0bVar = (q0b) obj3;
-                q0bVar.getClass();
-                pl.e3(new cv6(q0bVar, tLObject, this.b, (TLRPC.Document) obj2, this.c, tL_error, (TL_stars.saveStarGift) obj));
-                break;
+                lambda$removeTrack$7 = mediaStream.lambda$removeTrack$7(audioTrack, j);
+                return lambda$removeTrack$7;
         }
-    }
-
-    public /* synthetic */ v47(q0b q0bVar, boolean z, TLRPC.Document document, boolean z2, TL_stars.saveStarGift savestargift) {
-        this.d = q0bVar;
-        this.b = z;
-        this.e = document;
-        this.c = z2;
-        this.f = savestargift;
     }
 }

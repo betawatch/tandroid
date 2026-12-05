@@ -1,49 +1,24 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class db5 implements gy0 {
-    public final /* synthetic */ fd5 a;
+public final class db5 extends UndoView {
+    public final /* synthetic */ nd5 k0;
 
-    public db5(fd5 fd5Var) {
-        this.a = fd5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public db5(nd5 nd5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.k0 = nd5Var;
     }
 
-    @Override // gy0
-    public final void a() {
-        CountDownLatch groupCallBottomSheetLatch;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null && (groupCallBottomSheetLatch = sharedInstance.getGroupCallBottomSheetLatch()) != null) {
-            groupCallBottomSheetLatch.countDown();
+    @Override // org.telegram.ui.Components.UndoView
+    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
+        if (this.k0.p2 != null) {
+            return;
         }
-        fd5 fd5Var = this.a;
-        if (fd5Var.v3 == 6) {
-            SharedPreferences e1 = ah7.e1();
-            if (e1.getBoolean("reminderhint", false)) {
-                return;
-            }
-            e1.edit().putBoolean("reminderhint", true).commit();
-            if (fd5Var.c2 == null) {
-                hk5 hk5Var = new hk5(fd5Var.getContext(), 8);
-                fd5Var.c2 = hk5Var;
-                hk5Var.setAlpha(0.0f);
-                fd5Var.c2.setVisibility(4);
-                fd5Var.c2.setShowingDuration(4000L);
-                fd5Var.b.addView(fd5Var.c2, sye.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
-                fd5Var.c2.setText(qf6.M0(2131743073, null));
-                fd5Var.c2.b();
-            }
-            fd5Var.c2.setExtraTranslationY(-pl.m);
-            fd5Var.c2.c(fd5Var.r1);
-        }
-    }
-
-    @Override // gy0
-    public final boolean b() {
-        return true;
+        super.k(j, i, obj, obj2, runnable, runnable2);
     }
 }

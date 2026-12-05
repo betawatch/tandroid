@@ -1,43 +1,64 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.cast.MediaInfo;
-import java.util.Arrays;
-import org.json.JSONObject;
+import android.net.Uri;
+import j$.util.Objects;
+import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ix6 extends c4 {
-    public final MediaInfo a;
-    public final by6 b;
-    public final Boolean c;
-    public final long d;
-    public final double e;
-    public final long[] f;
-    public String h;
-    public final JSONObject n;
-    public final String r;
-    public final String s;
-    public final String w;
-    public final String x;
-    public final long y;
-    public static final ki6 E = new ki6("MediaLoadRequestData", null);
-    public static final Parcelable.Creator<ix6> CREATOR = new rrd(9);
+public final class ix6 {
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public final Uri a;
+    public final String b;
+    public final fx6 c;
+    public final zw6 d;
+    public final List e;
+    public final String f;
+    public final rs5 g;
+    public final long h;
 
-    public ix6(MediaInfo mediaInfo, by6 by6Var, Boolean bool, long j, double d, long[] jArr, JSONObject jSONObject, String str, String str2, String str3, String str4, long j2) {
-        this.a = mediaInfo;
-        this.b = by6Var;
-        this.c = bool;
-        this.d = j;
-        this.e = d;
-        this.f = jArr;
-        this.n = jSONObject;
-        this.r = str;
-        this.s = str2;
-        this.w = str3;
-        this.x = str4;
-        this.y = j2;
+    static {
+        String str = wjc.a;
+        i = "0";
+        j = "1";
+        k = "2";
+        l = "3";
+        m = "4";
+        n = "5";
+        o = "6";
+        p = "7";
+    }
+
+    public ix6(Uri uri, String str, fx6 fx6Var, zw6 zw6Var, List list, String str2, rs5 rs5Var, long j2) {
+        this.a = uri;
+        this.b = uk7.n(str);
+        this.c = fx6Var;
+        this.d = zw6Var;
+        this.e = list;
+        this.f = str2;
+        this.g = rs5Var;
+        os5 p2 = rs5.p();
+        for (int i2 = 0; i2 < rs5Var.size(); i2++) {
+            mx6 mx6Var = (mx6) rs5Var.get(i2);
+            lx6 lx6Var = new lx6();
+            lx6Var.a = mx6Var.a;
+            lx6Var.b = mx6Var.b;
+            lx6Var.c = mx6Var.c;
+            lx6Var.d = mx6Var.d;
+            lx6Var.e = mx6Var.e;
+            lx6Var.f = mx6Var.f;
+            lx6Var.g = mx6Var.g;
+            p2.c(new kx6(lx6Var));
+        }
+        p2.f();
+        this.h = j2;
     }
 
     public final boolean equals(Object obj) {
@@ -48,33 +69,17 @@ public final class ix6 extends c4 {
             return false;
         }
         ix6 ix6Var = (ix6) obj;
-        return x06.a(this.n, ix6Var.n) && p1f.a(this.a, ix6Var.a) && p1f.a(this.b, ix6Var.b) && p1f.a(this.c, ix6Var.c) && this.d == ix6Var.d && this.e == ix6Var.e && Arrays.equals(this.f, ix6Var.f) && p1f.a(this.r, ix6Var.r) && p1f.a(this.s, ix6Var.s) && p1f.a(this.w, ix6Var.w) && p1f.a(this.x, ix6Var.x) && this.y == ix6Var.y;
+        return this.a.equals(ix6Var.a) && Objects.equals(this.b, ix6Var.b) && Objects.equals(this.c, ix6Var.c) && Objects.equals(this.d, ix6Var.d) && this.e.equals(ix6Var.e) && Objects.equals(this.f, ix6Var.f) && this.g.equals(ix6Var.g) && this.h == ix6Var.h;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Long.valueOf(this.d), Double.valueOf(this.e), this.f, String.valueOf(this.n), this.r, this.s, this.w, this.x, Long.valueOf(this.y)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        JSONObject jSONObject = this.n;
-        this.h = jSONObject == null ? null : jSONObject.toString();
-        int r = v4f.r(parcel, 20293);
-        v4f.k(parcel, 2, this.a, i);
-        v4f.k(parcel, 3, this.b, i);
-        v4f.a(parcel, 4, this.c);
-        v4f.q(parcel, 5, 8);
-        parcel.writeLong(this.d);
-        v4f.q(parcel, 6, 8);
-        parcel.writeDouble(this.e);
-        v4f.j(parcel, 7, this.f);
-        v4f.l(parcel, 8, this.h);
-        v4f.l(parcel, 9, this.r);
-        v4f.l(parcel, 10, this.s);
-        v4f.l(parcel, 11, this.w);
-        v4f.l(parcel, 12, this.x);
-        v4f.q(parcel, 13, 8);
-        parcel.writeLong(this.y);
-        v4f.s(parcel, r);
+        int hashCode = this.a.hashCode() * 31;
+        String str = this.b;
+        int hashCode2 = (hashCode + (str == null ? 0 : str.hashCode())) * 31;
+        fx6 fx6Var = this.c;
+        int hashCode3 = (hashCode2 + (fx6Var == null ? 0 : fx6Var.hashCode())) * 31;
+        zw6 zw6Var = this.d;
+        int hashCode4 = (this.e.hashCode() + ((hashCode3 + (zw6Var == null ? 0 : zw6Var.hashCode())) * 31)) * 31;
+        return (int) (((this.g.hashCode() + ((hashCode4 + (this.f != null ? r0.hashCode() : 0)) * 31)) * 31 * 31) + this.h);
     }
 }

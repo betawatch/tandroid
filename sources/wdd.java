@@ -1,66 +1,89 @@
 // default package
 
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import android.util.Log;
+import android.os.IInterface;
+import android.os.Parcel;
 import com.google.android.gms.common.api.Status;
-import java.util.Map;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class wdd extends fed {
-    public final ih0 b;
+public abstract class wdd extends acd implements IInterface {
+    public final /* synthetic */ byte b;
 
-    public wdd(int i, ih0 ih0Var) {
-        super(i);
-        this.b = ih0Var;
-    }
-
-    @Override // fed
-    public final void a(Status status) {
-        try {
-            this.b.o(status);
-        } catch (IllegalStateException e) {
-            Log.w("ApiCallRunner", "Exception reporting failure", e);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wdd(byte b) {
+        super("com.google.android.gms.common.moduleinstall.internal.IModuleInstallCallbacks", (byte) 1);
+        this.b = b;
+        switch (b) {
+            case 1:
+                super("com.google.android.gms.signin.internal.ISignInCallbacks", (byte) 1);
+                break;
+            default:
+                break;
         }
     }
 
-    @Override // fed
-    public final void b(RuntimeException runtimeException) {
-        String simpleName = runtimeException.getClass().getSimpleName();
-        String localizedMessage = runtimeException.getLocalizedMessage();
-        try {
-            this.b.o(new Status(10, x07.o(simpleName, ": ", localizedMessage, new StringBuilder(simpleName.length() + 2 + String.valueOf(localizedMessage).length())), null, null));
-        } catch (IllegalStateException e) {
-            Log.w("ApiCallRunner", "Exception reporting failure", e);
-        }
+    public void T(Status status, ll7 ll7Var) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // fed
-    public final void c(qib qibVar, boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        Map map = (Map) qibVar.b;
-        ih0 ih0Var = this.b;
-        map.put(ih0Var, valueOf);
-        ih0Var.b(new ued(qibVar, ih0Var));
+    public abstract void U(zfd zfdVar);
+
+    public void V(Status status, nl7 nl7Var) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // fed
-    public final void d(cdd cddVar) {
-        try {
-            ih0 ih0Var = this.b;
-            try {
-                try {
-                    ih0Var.n(cddVar.b);
-                } catch (DeadObjectException e) {
-                    ih0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
-                    throw e;
+    @Override // acd
+    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
+        switch (this.b) {
+            case 0:
+                if (i == 1) {
+                    Status status = (Status) bfd.a(parcel, Status.CREATOR);
+                    ll7 ll7Var = (ll7) bfd.a(parcel, ll7.CREATOR);
+                    bfd.d(parcel);
+                    T(status, ll7Var);
+                    break;
+                } else if (i == 2) {
+                    Status status2 = (Status) bfd.a(parcel, Status.CREATOR);
+                    nl7 nl7Var = (nl7) bfd.a(parcel, nl7.CREATOR);
+                    bfd.d(parcel);
+                    V(status2, nl7Var);
+                    break;
+                } else {
+                    if (i == 3) {
+                        bfd.d(parcel);
+                        b8d.b();
+                    } else if (i == 4) {
+                        bfd.d(parcel);
+                        b8d.b();
+                    }
+                    break;
                 }
-            } catch (RemoteException e2) {
-                ih0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
-            }
-        } catch (RuntimeException e3) {
-            b(e3);
+            default:
+                switch (i) {
+                    case 3:
+                        bfd.d(parcel);
+                        break;
+                    case 4:
+                        bfd.d(parcel);
+                        break;
+                    case 6:
+                        bfd.d(parcel);
+                        break;
+                    case 7:
+                        bfd.d(parcel);
+                        break;
+                    case 8:
+                        zfd zfdVar = (zfd) bfd.a(parcel, zfd.CREATOR);
+                        bfd.d(parcel);
+                        U(zfdVar);
+                        break;
+                    case 9:
+                        bfd.d(parcel);
+                        break;
+                }
+                parcel2.writeNoException();
+                break;
         }
+        return true;
     }
 }

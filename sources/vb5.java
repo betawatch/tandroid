@@ -1,31 +1,16 @@
 // default package
 
-import android.view.TextureView;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class vb5 implements fj8 {
-    public final /* synthetic */ fd5 a;
-
-    public vb5(fd5 fd5Var) {
-        this.a = fd5Var;
-    }
-
-    @Override // fj8
-    public final void J(u87 u87Var) {
-        this.a.b.invalidate();
-    }
-
-    @Override // fj8
-    public final void o(u87 u87Var) {
-        fd5 fd5Var = this.a;
-        fd5Var.F1.M0(true);
-        fd5Var.R3.f.r0(pl.M(13.0f), pl.M(13.0f), 0, 0);
-        fd5Var.b.invalidate();
-    }
-
-    @Override // fj8
-    public final TextureView t() {
-        return null;
+public final class vb5 extends FrameLayout {
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (getAlpha() <= 0.95f) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

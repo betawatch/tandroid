@@ -1,100 +1,111 @@
 // default package
 
-import android.os.SystemClock;
-import java.io.File;
-import java.io.IOException;
+import android.hardware.camera2.CameraDevice;
+import android.os.HandlerThread;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class eu9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tu9 b;
+public final class eu9 extends CameraDevice.StateCallback {
+    public final CameraDevice.StateCallback a;
+    public final boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public final /* synthetic */ fu9 f;
 
-    public /* synthetic */ eu9(tu9 tu9Var, byte b) {
-        this.a = b;
-        this.b = tu9Var;
+    public eu9(fu9 fu9Var, CameraDevice.StateCallback stateCallback, boolean z) {
+        this.f = fu9Var;
+        this.a = stateCallback;
+        this.b = z;
+        fu9Var.y0++;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = 3;
-        switch (this.a) {
-            case 0:
-                tu9 tu9Var = this.b;
-                nt9 nt9Var = tu9Var.V;
-                File file = tu9Var.W;
-                if (nt9Var != null) {
-                    try {
-                        synchronized (nt9Var) {
-                            nt9Var.x = true;
-                            try {
-                                nt9Var.g();
-                            } finally {
-                                nt9Var.x = false;
-                            }
-                        }
-                    } catch (IOException unused) {
-                    }
-                    r4f.c(nt9Var.a);
-                }
-                if (file != null) {
-                    r4f.c(file);
-                    return;
-                }
-                return;
-            case 1:
-                tu9 tu9Var2 = this.b;
-                if (tu9Var2.b0 == 3) {
-                    tu9Var2.q();
-                    return;
-                }
-                return;
-            case 2:
-                tu9 tu9Var3 = this.b;
-                int i = tu9Var3.b0;
-                if (i == 2 || i == 6) {
-                    tu9Var3.K = SystemClock.elapsedRealtime();
-                    tu9Var3.m.b("recording started: retainedDurationMs=" + tu9Var3.J);
-                    tu9Var3.x(3);
-                    long j = ((long) tu9Var3.r) - tu9Var3.J;
-                    if (j > 0 && !tu9Var3.E) {
-                        tu9Var3.i.postDelayed(tu9Var3.Y, j);
-                        return;
-                    } else {
-                        tu9Var3.E = false;
-                        tu9Var3.q();
-                        return;
-                    }
-                }
-                return;
-            default:
-                tu9 tu9Var4 = this.b;
-                tu9Var4.F = false;
-                tu9Var4.m.b("recording segment stopped: state=" + ep9.A(tu9Var4.b0) + ", retainedDurationMs=" + tu9Var4.J);
-                if (tu9Var4.D) {
-                    tu9Var4.D = false;
-                    tu9Var4.i();
-                    return;
-                }
-                if (tu9Var4.B) {
-                    tu9Var4.B = false;
-                    tu9Var4.j.execute(new rf7((Object) tu9Var4, (Object) tu9Var4.V, tu9Var4.C, (Object) tu9Var4.U, (byte) 12));
-                    return;
-                }
-                if (tu9Var4.b0 == 4) {
-                    try {
-                        File d = tu9Var4.d("round_video_preview_");
-                        tu9Var4.W = d;
-                        tu9Var4.O = System.nanoTime();
-                        tu9Var4.m.b("preview snapshot started: file=" + d.getName());
-                        tu9Var4.j.execute(new is9(tu9Var4, tu9Var4.V, d, b));
-                        return;
-                    } catch (IOException e) {
-                        tu9Var4.h(e);
-                        return;
-                    }
-                }
-                return;
+    public final void a() {
+        boolean z = this.b;
+        fu9 fu9Var = this.f;
+        if (z) {
+            if (fu9Var.x0 == this) {
+                fu9Var.x0 = null;
+            }
+        } else if (fu9Var.w0 == this) {
+            fu9Var.w0 = null;
         }
+    }
+
+    public final boolean b() {
+        if (this.f.v0) {
+            return false;
+        }
+        boolean z = this.b;
+        fu9 fu9Var = this.f;
+        return (z ? fu9Var.x0 : fu9Var.w0) == this;
+    }
+
+    public final void c() {
+        if (this.c) {
+            return;
+        }
+        this.c = true;
+        fu9 fu9Var = this.f;
+        int i = fu9Var.y0 - 1;
+        fu9Var.y0 = i;
+        HandlerThread handlerThread = fu9Var.z0;
+        if (i > 0 || handlerThread == null) {
+            return;
+        }
+        fu9Var.z0 = null;
+        fu9Var.j.b("camera open results settled after release; quitting thread");
+        handlerThread.quitSafely();
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onClosed(CameraDevice cameraDevice) {
+        if (!this.e || this.f.v0) {
+            return;
+        }
+        this.a.onClosed(cameraDevice);
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onDisconnected(CameraDevice cameraDevice) {
+        boolean b = b();
+        c();
+        if (this.f.v0 || !(this.d || b)) {
+            cameraDevice.close();
+            return;
+        }
+        a();
+        this.e = true;
+        this.a.onDisconnected(cameraDevice);
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onError(CameraDevice cameraDevice, int i) {
+        boolean b = b();
+        c();
+        if (!this.f.v0 && (this.d || b)) {
+            a();
+            this.e = true;
+            this.a.onError(cameraDevice, i);
+            return;
+        }
+        this.f.j.b("stale camera error ignored: id=" + cameraDevice.getId() + ", error=" + fu9.e(i) + ", warm=" + this.b);
+        cameraDevice.close();
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onOpened(CameraDevice cameraDevice) {
+        boolean b = b();
+        a();
+        c();
+        if (b) {
+            this.d = true;
+            this.e = true;
+            this.f.t0.add(cameraDevice);
+            this.a.onOpened(cameraDevice);
+            return;
+        }
+        this.f.j.b("stale camera open closed: id=" + cameraDevice.getId() + ", warm=" + this.b + ", released=" + this.f.v0);
+        cameraDevice.close();
     }
 }

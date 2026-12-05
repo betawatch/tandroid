@@ -1,64 +1,56 @@
 // default package
 
 import android.content.Context;
-import android.content.res.Resources;
-import android.content.res.XmlResourceParser;
-import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-import android.util.Log;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class fj9 {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class fj9 extends qfc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ fj9(byte b) {
-        this.a = b;
+    static {
+        qfc.h(new fj9());
     }
 
-    public final Drawable a(Context context, XmlResourceParser xmlResourceParser, AttributeSet attributeSet, Resources.Theme theme) {
-        switch (this.a) {
-            case 0:
-                String classAttribute = attributeSet.getClassAttribute();
-                if (classAttribute != null) {
-                    try {
-                        Drawable drawable = (Drawable) fj9.class.getClassLoader().loadClass(classAttribute).asSubclass(Drawable.class).getDeclaredConstructor(null).newInstance(null);
-                        kr2.c(drawable, context.getResources(), xmlResourceParser, attributeSet, theme);
-                        break;
-                    } catch (Exception e) {
-                        Log.e("DrawableDelegate", "Exception while inflating <drawable>", e);
-                        return null;
-                    }
-                }
-                break;
-            case 1:
-                try {
-                    break;
-                } catch (Exception e2) {
-                    Log.e("AsldcInflateDelegate", "Exception while inflating <animated-selector>", e2);
-                    return null;
-                }
-            case 2:
-                try {
-                    Resources resources = context.getResources();
-                    zn znVar = new zn(context);
-                    znVar.inflate(resources, xmlResourceParser, attributeSet, theme);
-                    break;
-                } catch (Exception e3) {
-                    Log.e("AvdcInflateDelegate", "Exception while inflating <animated-vector>", e3);
-                    return null;
-                }
-            default:
-                try {
-                    Resources resources2 = context.getResources();
-                    sjc sjcVar = new sjc();
-                    sjcVar.inflate(resources2, xmlResourceParser, attributeSet, theme);
-                    break;
-                } catch (Exception e4) {
-                    Log.e("VdcInflateDelegate", "Exception while inflating <vector>", e4);
-                    return null;
-                }
+    @Override // qfc
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+        gj9 gj9Var = (gj9) view;
+        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) rfcVar.H;
+        int i = rfcVar.A;
+        String str = (String) rfcVar.m;
+        boolean z2 = rfcVar.e;
+        gj9Var.getClass();
+        ShapeDrawable K = lvb.K(pl.M(20.0f), stargiftattributebackdrop.center_color | (-16777216));
+        CharSequence charSequence = stargiftattributebackdrop.name;
+        if (!TextUtils.isEmpty(str)) {
+            charSequence = pl.w1(charSequence, str, gj9Var.P);
         }
-        return null;
+        if (i > 0) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
+            spannableStringBuilder.append((CharSequence) "  ");
+            int length = spannableStringBuilder.length();
+            spannableStringBuilder.append((CharSequence) Integer.toString(i));
+            spannableStringBuilder.setSpan(new ofc(pl.o()), length, spannableStringBuilder.length(), 33);
+            charSequence = spannableStringBuilder;
+        }
+        gj9Var.j(charSequence, 0, K);
+        gj9Var.setChecked(z2);
+    }
+
+    @Override // qfc
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
+        gj9 gj9Var = new gj9(0, hvbVar, context, false, false);
+        gj9Var.setPadding(pl.M(18.0f), 0, pl.M(18.0f), 0);
+        gj9Var.c(lvb.E8, lvb.F8);
+        gj9Var.g(-1, PorterDuff.Mode.MULTIPLY);
+        gj9Var.c.setTranslationX(pl.M(2.0f));
+        gj9Var.a(2);
+        gj9Var.setBackground(null);
+        return gj9Var;
     }
 }

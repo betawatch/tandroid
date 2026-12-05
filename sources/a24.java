@@ -5,9 +5,9 @@ import android.graphics.Canvas;
 import android.view.MotionEvent;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class a24 extends pc9 {
+public final class a24 extends vd9 {
     public boolean g3;
     public final /* synthetic */ s44 h3;
 
@@ -17,7 +17,7 @@ public final class a24 extends pc9 {
         this.h3 = s44Var;
     }
 
-    @Override // pc9, mc9, android.view.ViewGroup, android.view.View
+    @Override // vd9, td9, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
         this.h3.n2.g();
@@ -44,19 +44,19 @@ public final class a24 extends pc9 {
         }
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // td9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         s44 s44Var = this.h3;
         if (s44Var.f) {
             return false;
         }
-        py2 e = py2.e();
+        oy2 e = oy2.e();
         a24 a24Var = s44Var.E0;
         s44Var.getMeasuredHeight();
         return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, a24Var, s44Var.h2, this.o2);
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // td9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         s44 s44Var = this.h3;
         if (s44Var.J0 && s44Var.z0.b() > 0) {
@@ -69,7 +69,7 @@ public final class a24 extends pc9 {
         s44Var.n(true);
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    @Override // td9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
     public final void requestLayout() {
         if (this.g3) {
             return;

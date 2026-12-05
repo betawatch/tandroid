@@ -1,21 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class d9f implements xv7 {
+public final class d9f implements gx7 {
     public static final d9f a = new d9f();
-    public static final ld4 b = new ld4("width", a10.n(zzb.p(ptd.class, new krd(1))));
-    public static final ld4 c = new ld4("height", a10.n(zzb.p(ptd.class, new krd(2))));
-    public static final ld4 d = new ld4("startX", a10.n(zzb.p(ptd.class, new krd(3))));
-    public static final ld4 e = new ld4("startY", a10.n(zzb.p(ptd.class, new krd(4))));
+
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
+    }
 
     @Override // p54
-    public final void a(Object obj, Object obj2) {
-        snf snfVar = (snf) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, snfVar.a);
-        yv7Var.a(c, snfVar.b);
-        yv7Var.a(d, snfVar.c);
-        yv7Var.a(e, snfVar.d);
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

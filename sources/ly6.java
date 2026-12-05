@@ -1,121 +1,89 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.gms.common.api.Scope;
-import j$.util.Objects;
-import java.net.Inet6Address;
-import java.net.InetAddress;
-import java.util.Comparator;
-import java.util.Map;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ly6 implements Comparator {
-    public static final ly6 b = new ly6(0);
-    public static final ly6 c = new ly6(1);
-    public static final ly6 d = new ly6(2);
-    public static final /* synthetic */ ly6 e = new ly6(3);
-    public static final /* synthetic */ ly6 f = new ly6(12);
-    public static final /* synthetic */ ly6 h = new ly6(13);
-    public final /* synthetic */ byte a;
+public final class ly6 extends c4 {
+    public static final Parcelable.Creator<ly6> CREATOR = new htd((byte) 12);
+    public int a;
+    public String b;
+    public ArrayList c;
+    public ArrayList d;
+    public double e;
 
-    public /* synthetic */ ly6(byte b2) {
-        this.a = b2;
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            int i = this.a;
+            if (i == 0) {
+                jSONObject.put("containerType", "GENERIC_CONTAINER");
+            } else if (i == 1) {
+                jSONObject.put("containerType", "AUDIOBOOK_CONTAINER");
+            }
+            if (!TextUtils.isEmpty(this.b)) {
+                jSONObject.put("title", this.b);
+            }
+            ArrayList arrayList = this.c;
+            if (arrayList != null && !arrayList.isEmpty()) {
+                JSONArray jSONArray = new JSONArray();
+                ArrayList arrayList2 = this.c;
+                int size = arrayList2.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList2.get(i2);
+                    i2++;
+                    jSONArray.put(((ux6) obj).d());
+                }
+                jSONObject.put("sections", jSONArray);
+            }
+            ArrayList arrayList3 = this.d;
+            if (arrayList3 != null && !arrayList3.isEmpty()) {
+                jSONObject.put("containerImages", aid.b(this.d));
+            }
+            jSONObject.put("containerDuration", this.e);
+        } catch (JSONException unused) {
+        }
+        return jSONObject;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x00c6, code lost:
-    
-        if (r5 == null) goto L47;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:46:?, code lost:
-    
-        return -1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:48:?, code lost:
-    
-        return 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x00cf, code lost:
-    
-        if (r5 != false) goto L46;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.Comparator
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int compare(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                return ((g07) obj).d.compareToIgnoreCase(((g07) obj2).d);
-            case 1:
-                return ((g07) obj).d.compareToIgnoreCase(((g07) obj2).d);
-            case 2:
-                return ((g07) obj).d.compareToIgnoreCase(((g07) obj2).d);
-            case 3:
-                ((dfd) obj2).getClass();
-                ((dfd) obj).getClass();
-                return 0;
-            case 4:
-                return ((rn2) obj2).b() - ((rn2) obj).b();
-            case 5:
-                nq3 nq3Var = (nq3) obj;
-                nq3 nq3Var2 = (nq3) obj2;
-                int i = nq3Var.a - nq3Var2.a;
-                return i == 0 ? nq3Var.b - nq3Var2.b : i;
-            case 6:
-                Runnable runnable = (Runnable) obj;
-                Runnable runnable2 = (Runnable) obj2;
-                return (runnable2 instanceof zq3 ? ((zq3) runnable2).a : 1) - (runnable instanceof zq3 ? ((zq3) runnable).a : 1);
-            case 7:
-                lx4 lx4Var = (lx4) obj;
-                lx4 lx4Var2 = (lx4) obj2;
-                RecyclerView recyclerView = lx4Var.d;
-                if ((recyclerView == null) == (lx4Var2.d == null)) {
-                    boolean z = lx4Var.a;
-                    if (z == lx4Var2.a) {
-                        int i2 = lx4Var2.b - lx4Var.b;
-                        if (i2 == 0 && (i2 = lx4Var.c - lx4Var2.c) == 0) {
-                            return 0;
-                        }
-                        return i2;
-                    }
-                }
-                break;
-            case 8:
-                return ((z5b) obj).d - ((z5b) obj2).d;
-            case 9:
-                InetAddress inetAddress = (InetAddress) obj;
-                if (inetAddress.getClass() != ((InetAddress) obj2).getClass()) {
-                    return inetAddress instanceof Inet6Address ? -1 : 1;
-                }
-                return 0;
-            case 10:
-                return ((coc) obj).b - ((coc) obj2).b;
-            case 11:
-                doc docVar = (doc) ((View) obj).getLayoutParams();
-                doc docVar2 = (doc) ((View) obj2).getLayoutParams();
-                boolean z2 = docVar.a;
-                return z2 != docVar2.a ? z2 ? 1 : -1 : docVar.e - docVar2.e;
-            case 12:
-                return ((Scope) obj).b.compareTo(((Scope) obj2).b);
-            case 13:
-                bb4 bb4Var = (bb4) obj2;
-                bb4 bb4Var2 = (bb4) obj;
-                return !bb4Var2.a.equals(bb4Var.a) ? bb4Var2.a.compareTo(bb4Var.a) : Long.compare(bb4Var2.b(), bb4Var.b());
-            case 14:
-                return ((Scope) obj).b.compareTo(((Scope) obj2).b);
-            default:
-                Map.Entry entry = (Map.Entry) obj;
-                Map.Entry entry2 = (Map.Entry) obj2;
-                Objects.requireNonNull(entry);
-                Objects.requireNonNull(entry2);
-                Comparable comparable = (Comparable) entry.getKey();
-                Comparable comparable2 = (Comparable) entry2.getKey();
-                comparable.getClass();
-                comparable2.getClass();
-                return comparable.compareTo(comparable2);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof ly6)) {
+            return false;
+        }
+        ly6 ly6Var = (ly6) obj;
+        return this.a == ly6Var.a && TextUtils.equals(this.b, ly6Var.b) && k3f.a(this.c, ly6Var.c) && k3f.a(this.d, ly6Var.d) && this.e == ly6Var.e;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b, this.c, this.d, Double.valueOf(this.e)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        int i2 = this.a;
+        q6f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        q6f.l(parcel, 3, this.b);
+        ArrayList arrayList = this.c;
+        q6f.p(parcel, 4, arrayList == null ? null : DesugarCollections.unmodifiableList(arrayList));
+        ArrayList arrayList2 = this.d;
+        q6f.p(parcel, 5, arrayList2 != null ? DesugarCollections.unmodifiableList(arrayList2) : null);
+        double d = this.e;
+        q6f.q(parcel, 6, 8);
+        parcel.writeDouble(d);
+        q6f.s(parcel, r);
     }
 }

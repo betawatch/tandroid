@@ -1,41 +1,93 @@
 // default package
 
-import java.util.HashSet;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.view.View;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class qrc implements RequestDelegate {
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qrc implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ HashSet d;
-    public final /* synthetic */ AtomicInteger e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ String g;
+    public final /* synthetic */ esc b;
 
-    public /* synthetic */ qrc(VoIPService voIPService, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, String str, byte b) {
+    public /* synthetic */ qrc(esc escVar, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = j;
-        this.d = hashSet;
-        this.e = atomicInteger;
-        this.f = i;
-        this.g = str;
+        this.b = escVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        VoIPService sharedInstance;
+        byte b = this.a;
+        int i = 1;
+        esc escVar = this.b;
+        switch (b) {
             case 0:
-                this.b.lambda$startConferenceGroupCall$54(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
+                if (VoIPService.getSharedInstance() != null) {
+                    pl.r(escVar.S0);
+                    escVar.R0 = false;
+                    VoIPService.getSharedInstance().hangUp();
+                    break;
+                }
+                break;
+            case 1:
+                if (escVar.n0 && escVar.m0 && System.currentTimeMillis() - escVar.K0 > 500) {
+                    pl.r(escVar.S0);
+                    escVar.R0 = false;
+                    escVar.K0 = System.currentTimeMillis();
+                    escVar.a0.setRelativePosition(escVar.Z);
+                    escVar.b0 = true;
+                    escVar.H0 = true;
+                    escVar.q0 = escVar.p0;
+                    escVar.y();
+                    break;
+                }
+                break;
+            case 2:
+                if (escVar.H0 && System.currentTimeMillis() - escVar.K0 > 500) {
+                    pl.r(escVar.S0);
+                    escVar.R0 = false;
+                    escVar.K0 = System.currentTimeMillis();
+                    escVar.Z.setRelativePosition(escVar.a0);
+                    escVar.b0 = false;
+                    escVar.H0 = false;
+                    escVar.q0 = escVar.p0;
+                    escVar.y();
+                    break;
+                }
+                break;
+            case 3:
+                if (System.currentTimeMillis() - escVar.K0 >= 500) {
+                    escVar.K0 = System.currentTimeMillis();
+                    boolean z = escVar.C0;
+                    if (!z && escVar.B0) {
+                        escVar.c(!z);
+                        break;
+                    }
+                }
+                break;
+            case 4:
+                if (System.currentTimeMillis() - escVar.K0 >= 500) {
+                    escVar.K0 = System.currentTimeMillis();
+                    if (escVar.B0) {
+                        escVar.c(!escVar.C0);
+                        break;
+                    }
+                }
+                break;
+            case 5:
+                if (escVar.L.getTag() != null && (sharedInstance = VoIPService.getSharedInstance()) != null) {
+                    escVar.s();
+                    if (sharedInstance.isBluetoothOn()) {
+                        i = 2;
+                    } else if (sharedInstance.isSpeakerphoneOn()) {
+                        i = 0;
+                    }
+                    sharedInstance.toggleSpeakerphoneOrShowRouteSheet(escVar.b, false, Integer.valueOf(i));
+                    break;
+                }
                 break;
             default:
-                this.b.lambda$startConferenceGroupCall$46(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
+                escVar.g();
                 break;
         }
     }

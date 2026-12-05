@@ -1,19 +1,95 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class rze implements xv7 {
-    public static final rze a = new rze();
+import android.content.Context;
+import android.os.Bundle;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import android.util.SparseArray;
+import java.util.ArrayDeque;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
-    static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)), 3)), 4)), 5)), 6)));
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class rze implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ikf b;
+
+    public /* synthetic */ rze(ikf ikfVar, byte b) {
+        this.a = b;
+        this.b = ikfVar;
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    private final void a() {
+        while (true) {
+            ikf ikfVar = this.b;
+            synchronized (ikfVar) {
+                if (ikfVar.a != 2) {
+                    return;
+                }
+                ArrayDeque arrayDeque = ikfVar.d;
+                if (arrayDeque.isEmpty()) {
+                    ikfVar.d();
+                    return;
+                }
+                aof aofVar = (aof) arrayDeque.poll();
+                SparseArray sparseArray = ikfVar.e;
+                int i = aofVar.a;
+                sparseArray.put(i, aofVar);
+                ((ScheduledExecutorService) ikfVar.f.c).schedule(new yv4((Object) ikfVar, (Object) aofVar, (byte) 22), 30L, TimeUnit.SECONDS);
+                if (Log.isLoggable("MessengerIpcClient", 3)) {
+                    Log.d("MessengerIpcClient", "Sending ".concat(String.valueOf(aofVar)));
+                }
+                etf etfVar = ikfVar.f;
+                Messenger messenger = ikfVar.b;
+                byte b = aofVar.c;
+                Message obtain = Message.obtain();
+                obtain.what = b;
+                obtain.arg1 = i;
+                obtain.replyTo = messenger;
+                Bundle bundle = new Bundle();
+                bundle.putBoolean("oneWay", aofVar.a());
+                bundle.putString("pkg", ((Context) etfVar.b).getPackageName());
+                bundle.putBundle("data", aofVar.d);
+                obtain.setData(bundle);
+                try {
+                    dkb dkbVar = ikfVar.c;
+                    Messenger messenger2 = (Messenger) dkbVar.b;
+                    if (messenger2 != null) {
+                        messenger2.send(obtain);
+                    } else {
+                        h0e h0eVar = (h0e) dkbVar.c;
+                        if (h0eVar == null) {
+                            throw new IllegalStateException("Both messengers are null");
+                        }
+                        h0eVar.a.send(obtain);
+                    }
+                } catch (RemoteException e) {
+                    ikfVar.b(e.getMessage());
+                }
+            }
         }
-        throw null;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ikf ikfVar = this.b;
+                synchronized (ikfVar) {
+                    if (ikfVar.a == 1) {
+                        ikfVar.b("Timed out while binding");
+                    }
+                }
+                return;
+            case 1:
+                a();
+                return;
+            default:
+                this.b.b("Service disconnected");
+                return;
+        }
     }
 }

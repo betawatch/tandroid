@@ -1,42 +1,133 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class n9c extends View {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public class n9c {
+    public boolean A;
+    public yf9 B;
+    public int C;
+    public boolean D;
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public HashMap H;
+    public HashSet I;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public yf9 m;
+    public yf9 n;
+    public yf9 o;
+    public int p;
+    public yf9 q;
+    public yf9 r;
+    public int s;
+    public int t;
+    public int u;
+    public yf9 v;
+    public m9c w;
+    public boolean x;
+    public yf9 y;
+    public int z;
+    public int a = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int b = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int c = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int d = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int j = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public boolean k = true;
+    public boolean l = true;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ n9c(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public n9c() {
+        ps5 ps5Var = rs5.b;
+        yf9 yf9Var = yf9.e;
+        this.m = yf9Var;
+        this.n = yf9Var;
+        this.o = yf9Var;
+        this.p = 0;
+        this.q = yf9Var;
+        this.r = yf9Var;
+        this.s = 0;
+        this.t = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.u = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.v = yf9Var;
+        this.w = m9c.d;
+        this.x = false;
+        this.y = yf9Var;
+        this.z = 0;
+        this.A = true;
+        this.B = yf9Var;
+        this.C = 0;
+        this.D = false;
+        this.E = false;
+        this.F = false;
+        this.G = false;
+        this.H = new HashMap();
+        this.I = new HashSet();
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                canvas.drawLine(qf6.a0 ? 0.0f : pl.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qf6.a0 ? pl.M(20.0f) : 0), getMeasuredHeight() - 1, wtb.j0);
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+    public static yf9 e(String[] strArr) {
+        os5 p = rs5.p();
+        for (String str : strArr) {
+            str.getClass();
+            p.c(wjc.U(str));
         }
+        return p.f();
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (pl.q.y * 0.4f), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
+    public void a(l9c l9cVar) {
+        this.H.put(l9cVar.a, l9cVar);
+    }
+
+    public o9c b() {
+        return new o9c(this);
+    }
+
+    public n9c c() {
+        this.H.clear();
+        return this;
+    }
+
+    public final void d(o9c o9cVar) {
+        this.a = o9cVar.a;
+        this.b = o9cVar.b;
+        this.c = o9cVar.c;
+        this.d = o9cVar.d;
+        this.e = o9cVar.e;
+        this.f = o9cVar.f;
+        this.g = o9cVar.g;
+        this.h = o9cVar.h;
+        this.i = o9cVar.i;
+        this.j = o9cVar.j;
+        this.k = o9cVar.k;
+        this.l = o9cVar.l;
+        this.n = o9cVar.n;
+        this.m = o9cVar.m;
+        this.o = o9cVar.o;
+        this.p = o9cVar.p;
+        this.q = o9cVar.q;
+        this.s = o9cVar.s;
+        this.r = o9cVar.r;
+        this.t = o9cVar.t;
+        this.u = o9cVar.u;
+        this.v = o9cVar.v;
+        this.w = o9cVar.w;
+        this.x = o9cVar.x;
+        this.y = o9cVar.y;
+        this.z = o9cVar.A;
+        this.A = o9cVar.B;
+        this.B = o9cVar.z;
+        this.C = o9cVar.C;
+        this.D = o9cVar.D;
+        this.E = o9cVar.E;
+        this.F = o9cVar.F;
+        this.G = o9cVar.G;
+        this.I = new HashSet(o9cVar.I);
+        this.H = new HashMap(o9cVar.H);
     }
 }

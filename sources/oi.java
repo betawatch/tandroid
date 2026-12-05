@@ -12,7 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class oi implements TextWatcher {
     public final /* synthetic */ byte a = 2;
@@ -20,8 +20,8 @@ public final class oi implements TextWatcher {
     public boolean c;
     public Object d;
 
-    public oi(cw3 cw3Var, int i, boolean z) {
-        this.d = cw3Var;
+    public oi(dw3 dw3Var, int i, boolean z) {
+        this.d = dw3Var;
         this.b = i;
         this.c = z;
     }
@@ -49,16 +49,16 @@ public final class oi implements TextWatcher {
                 break;
             case 1:
                 int i2 = this.b;
-                cw3 cw3Var = (cw3) this.d;
-                bw3 bw3Var = cw3Var.d;
-                if (!cw3Var.c) {
+                dw3 dw3Var = (dw3) this.d;
+                cw3 cw3Var = dw3Var.d;
+                if (!dw3Var.c) {
                     if (i2 > 0 && editable != null && editable.length() > i2) {
-                        cw3Var.c = true;
-                        bw3Var.setText(editable.subSequence(0, i2));
-                        bw3Var.setSelection(bw3Var.length());
-                        cw3Var.c = false;
+                        dw3Var.c = true;
+                        cw3Var.setText(editable.subSequence(0, i2));
+                        cw3Var.setSelection(cw3Var.length());
+                        dw3Var.c = false;
                     }
-                    cw3Var.b(editable);
+                    dw3Var.b(editable);
                 }
                 if (!this.c) {
                     while (true) {
@@ -74,24 +74,24 @@ public final class oi implements TextWatcher {
             case 2:
                 break;
             default:
-                vj6 vj6Var = (vj6) this.d;
-                l7 l7Var = vj6Var.c;
+                fk6 fk6Var = (fk6) this.d;
+                m7 m7Var = fk6Var.c;
                 if (!this.c) {
-                    vj6Var.p(true);
-                    pl.r(vj6Var.W);
-                    vj6Var.n(false);
+                    fk6Var.p(true);
+                    pl.r(fk6Var.W);
+                    fk6Var.n(false);
                     if (TextUtils.isEmpty(editable)) {
-                        vj6Var.E = false;
+                        fk6Var.E = false;
                     }
-                    if (!vj6Var.o(editable.toString())) {
-                        vj6Var.r(true);
+                    if (!fk6Var.o(editable.toString())) {
+                        fk6Var.r(true);
                         this.c = true;
-                        boolean z = l7Var.getSelectionEnd() >= l7Var.getText().length();
-                        if (!vj6Var.E) {
-                            String str = vj6Var.L;
-                            l7Var.setText(str.substring(0, Utilities.j(this.b, str.length(), 0)));
+                        boolean z = m7Var.getSelectionEnd() >= m7Var.getText().length();
+                        if (!fk6Var.E) {
+                            String str = fk6Var.L;
+                            m7Var.setText(str.substring(0, Utilities.j(this.b, str.length(), 0)));
                             if (z) {
-                                l7Var.setSelection(l7Var.getText().length());
+                                m7Var.setSelection(m7Var.getText().length());
                             }
                         }
                         this.c = false;
@@ -108,9 +108,9 @@ public final class oi implements TextWatcher {
             case 0:
                 break;
             case 1:
-                cw3 cw3Var = (cw3) this.d;
-                if (!cw3Var.c) {
-                    cw3Var.r = false;
+                dw3 dw3Var = (dw3) this.d;
+                if (!dw3Var.c) {
+                    dw3Var.r = false;
                     break;
                 }
                 break;
@@ -143,8 +143,8 @@ public final class oi implements TextWatcher {
                 }
                 break;
             default:
-                if (!this.c && charSequence != null && ((vj6) this.d).L != null) {
-                    this.b = vj6.s(charSequence.toString()).length();
+                if (!this.c && charSequence != null && ((fk6) this.d).L != null) {
+                    this.b = fk6.s(charSequence.toString()).length();
                     break;
                 }
                 break;
@@ -187,8 +187,8 @@ public final class oi implements TextWatcher {
         this.d = qjVar;
     }
 
-    public oi(vj6 vj6Var) {
-        this.d = vj6Var;
+    public oi(fk6 fk6Var) {
+        this.d = fk6Var;
     }
 
     private final void a(Editable editable) {

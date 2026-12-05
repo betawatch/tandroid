@@ -2,9 +2,9 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ob implements qic {
+public final /* synthetic */ class ob implements fkc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ cc b;
 
@@ -13,13 +13,13 @@ public final /* synthetic */ class ob implements qic {
         this.b = ccVar;
     }
 
-    @Override // qic
+    @Override // fkc
     public final void a(Object obj) {
         byte b = this.a;
         cc ccVar = this.b;
         switch (b) {
             case 0:
-                pl.e3(new mg2(ccVar, (TLRPC.UserFull) obj, (byte) 22));
+                pl.e3(new lg2(ccVar, (TLRPC.UserFull) obj, (byte) 22));
                 break;
             case 1:
                 ccVar.b0.commission_permille = ((Integer) obj).intValue();

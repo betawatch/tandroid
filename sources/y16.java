@@ -1,76 +1,33 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y16 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u26 b;
+public final class y16 {
+    public static final y16 a;
+    public static final y16 b;
+    public static final y16 c;
+    public static final y16 d;
+    public static final /* synthetic */ y16[] e;
 
-    public /* synthetic */ y16(u26 u26Var, byte b) {
-        this.a = b;
-        this.b = u26Var;
+    static {
+        y16 y16Var = new y16("STATE_FULLY_HIDDEN", 0);
+        a = y16Var;
+        y16 y16Var2 = new y16("STATE_ANIMATING_TO_FULLY_HIDDEN", 1);
+        b = y16Var2;
+        y16 y16Var3 = new y16("STATE_ANIMATING_TO_FULLY_VISIBLE", 2);
+        c = y16Var3;
+        y16 y16Var4 = new y16("STATE_FULLY_VISIBLE", 3);
+        d = y16Var4;
+        e = new y16[]{y16Var, y16Var2, y16Var3, y16Var4};
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        u26 u26Var = this.b;
-        switch (b) {
-            case 0:
-                ftb ftbVar = u26Var.U0;
-                if (ftbVar != null) {
-                    u26Var.U0 = null;
-                    u26Var.removeView(ftbVar);
-                    break;
-                }
-                break;
-            case 1:
-                if (u26Var.y0 != null) {
-                    u26Var.A0.postRunnable(new y16(u26Var, (byte) 4), 200L);
-                    break;
-                }
-                break;
-            case 2:
-                f28 f28Var = u26Var.f1;
-                if (f28Var != null) {
-                    f28Var.invalidate();
-                    break;
-                }
-                break;
-            case 3:
-                f28 f28Var2 = u26Var.f1;
-                if (f28Var2 != null) {
-                    f28Var2.invalidate();
-                    break;
-                }
-                break;
-            case 4:
-                u26Var.m0();
-                break;
-            default:
-                boolean z = ac8.e(u26Var.J1).k;
-                int i = 0;
-                while (true) {
-                    List list = t11.c;
-                    if (i >= list.size()) {
-                        break;
-                    } else {
-                        t11 t11Var = (t11) list.get(i);
-                        int l = z ? t11Var.l() : t11Var.d();
-                        String m = t11Var.m();
-                        fa5 fa5Var = new fa5(u26Var, t11Var, l, (byte) 3);
-                        s26 s26Var = new s26(u26Var, u26Var.getContext());
-                        s26Var.setIcon(l);
-                        s26Var.setText(m);
-                        s26Var.setSelected(false);
-                        s26Var.setOnClickListener(new oe5(fa5Var, (byte) 15));
-                        s26Var.setOnLongClickListener(new mt(u26Var, (byte) 5));
-                        u26Var.M1.a(s26Var, sye.o(-1, 48));
-                        i++;
-                    }
-                }
-        }
+    public static y16 valueOf(String str) {
+        return (y16) Enum.valueOf(y16.class, str);
+    }
+
+    public static y16[] values() {
+        return (y16[]) e.clone();
     }
 }

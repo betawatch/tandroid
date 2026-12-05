@@ -1,81 +1,50 @@
 // default package
 
-import android.os.Bundle;
+import android.content.Context;
 import j$.util.DesugarCollections;
+import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.Callable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class zq4 {
+public final class zq4 implements Callable {
     public final /* synthetic */ byte a;
-    public final List b;
-    public final boolean c;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
 
-    public zq4(ArrayList arrayList, boolean z) {
-        this.a = (byte) 1;
-        if (arrayList.isEmpty()) {
-            this.b = Collections.EMPTY_LIST;
-        } else {
-            this.b = DesugarCollections.unmodifiableList(new ArrayList(arrayList));
-        }
-        this.c = z;
+    public /* synthetic */ zq4(String str, Context context, Object obj, int i, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = context;
+        this.e = obj;
+        this.d = i;
     }
 
-    public static zq4 a(Bundle bundle) {
-        if (bundle == null) {
-            return null;
-        }
-        ArrayList arrayList = new ArrayList();
-        ArrayList parcelableArrayList = bundle.getParcelableArrayList("routes");
-        if (parcelableArrayList != null) {
-            for (int i = 0; i < parcelableArrayList.size(); i++) {
-                Bundle bundle2 = (Bundle) parcelableArrayList.get(i);
-                arrayList.add(bundle2 != null ? new bz6(bundle2) : null);
-            }
-        }
-        return new zq4(arrayList, bundle.getBoolean("supportsDynamicGroupRoute", false));
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                StringBuilder sb = new StringBuilder("MediaRouteProviderDescriptor{ routes=");
-                List list = this.b;
-                sb.append(Arrays.toString(list.toArray()));
-                sb.append(", isValid=");
-                int size = list.size();
-                boolean z = false;
-                int i = 0;
-                while (true) {
-                    if (i >= size) {
-                        z = true;
-                    } else {
-                        bz6 bz6Var = (bz6) list.get(i);
-                        if (bz6Var != null && bz6Var.e()) {
-                            i++;
-                        }
-                    }
-                }
-                sb.append(z);
-                sb.append(" }");
-                return sb.toString();
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        byte b = this.a;
+        int i = this.d;
+        Object obj = this.e;
+        Context context = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                Object[] objArr = {(wq4) obj};
+                ArrayList arrayList = new ArrayList(1);
+                Object obj2 = objArr[0];
+                Objects.requireNonNull(obj2);
+                arrayList.add(obj2);
+                return cr4.b(str, context, DesugarCollections.unmodifiableList(arrayList), i);
             default:
-                return super.toString();
+                try {
+                    return cr4.b(str, context, (List) obj, i);
+                } catch (Throwable unused) {
+                    return new br4(-3);
+                }
         }
-    }
-
-    public zq4() {
-        this.a = (byte) 0;
-        this.c = true;
-        this.b = Collections.singletonList(null);
-    }
-
-    public zq4(ArrayList arrayList) {
-        this.a = (byte) 0;
-        this.c = false;
-        this.b = arrayList;
     }
 }

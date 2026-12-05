@@ -1,30 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class hdf {
-    public static faf b;
-    public final /* synthetic */ byte a = 1;
+public final class hdf {
+    public final boolean equals(Object obj) {
+        return obj == this || (obj instanceof hdf);
+    }
 
-    public static synchronized ncf a(sbf sbfVar) {
-        ncf ncfVar;
-        synchronized (hdf.class) {
-            faf fafVar = b;
-            if (fafVar == null) {
-                fafVar = new faf((byte) 1);
-                b = fafVar;
-            }
-            ncfVar = (ncf) fafVar.c(sbfVar);
-        }
-        return ncfVar;
+    public final int hashCode() {
+        return 1269983555;
     }
 
     public final String toString() {
-        switch (this.a) {
-            case 1:
-                return ((wnf) this).c.toString();
-            default:
-                return super.toString();
-        }
+        return "MLKitLoggingOptions{libraryName=vision-common, enableFirelog=true, firelogEventType=1}";
     }
 }

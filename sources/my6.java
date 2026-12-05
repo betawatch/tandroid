@@ -1,299 +1,144 @@
 // default package
 
-import android.content.Context;
-import android.content.IntentFilter;
-import android.content.pm.PackageManager;
-import android.hardware.SensorManager;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.text.method.LinkMovementMethod;
-import android.view.ContextThemeWrapper;
-import android.widget.Button;
-import android.widget.LinearLayout;
-import android.widget.ListAdapter;
-import android.widget.ListView;
-import android.widget.ProgressBar;
-import android.widget.RelativeLayout;
-import android.widget.TextView;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import org.telegram.messenger.beta.R;
+import java.util.Arrays;
+import java.util.regex.Pattern;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class my6 extends qp {
-    public TextView E;
-    public LinearLayout F;
-    public Button G;
-    public ProgressBar H;
-    public ListView I;
-    public ky6 J;
-    public final ik K;
-    public boolean L;
-    public long M;
-    public final d1 N;
-    public final i07 f;
-    public final jy6 h;
-    public a07 n;
-    public ArrayList r;
-    public TextView s;
-    public TextView w;
-    public RelativeLayout x;
-    public TextView y;
+public final class my6 extends c4 {
+    public static final Parcelable.Creator<my6> CREATOR = new htd(14);
+    public String a;
+    public String b;
+    public int c;
+    public String d;
+    public ly6 e;
+    public int f;
+    public ArrayList h;
+    public int n;
+    public long r;
+    public boolean s;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public my6(Context context) {
-        super(r3, r1 == 0 ? i0f.e(r3) : r1);
-        byte b = 0;
-        ContextThemeWrapper a = i0f.a(context, false);
-        int g = i0f.g(a, R.attr.mediaRouteTheme);
-        this.n = a07.c;
-        this.N = new d1(this, (byte) 7);
-        this.f = i07.d(getContext());
-        this.h = new jy6(this, b);
-        this.K = new ik(this, (byte) 8);
-    }
-
-    @Override // qp, android.app.Dialog, android.content.DialogInterface
-    public final void dismiss() {
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
         try {
-            getContext().unregisterReceiver(this.K);
-        } catch (IllegalArgumentException unused) {
-        }
-        super.dismiss();
-    }
-
-    public final void e(List list) {
-        this.M = SystemClock.uptimeMillis();
-        this.r.clear();
-        this.r.addAll(list);
-        this.J.notifyDataSetChanged();
-        d1 d1Var = this.N;
-        d1Var.removeMessages(3);
-        d1Var.removeMessages(2);
-        if (!list.isEmpty()) {
-            i(1);
-        } else {
-            i(0);
-            d1Var.sendMessageDelayed(d1Var.obtainMessage(2), 5000L);
-        }
-    }
-
-    public final void f() {
-        if (this.L) {
-            this.f.getClass();
-            i07.b();
-            ArrayList arrayList = new ArrayList(i07.c().j);
-            int size = arrayList.size();
-            while (true) {
-                int i = size - 1;
-                if (size <= 0) {
+            if (!TextUtils.isEmpty(this.a)) {
+                jSONObject.put("id", this.a);
+            }
+            if (!TextUtils.isEmpty(this.b)) {
+                jSONObject.put("entity", this.b);
+            }
+            switch (this.c) {
+                case 1:
+                    jSONObject.put("queueType", "ALBUM");
                     break;
-                }
-                g07 g07Var = (g07) arrayList.get(i);
-                if (g07Var.d() || !g07Var.g || !g07Var.h(this.n)) {
-                    arrayList.remove(i);
-                }
-                size = i;
+                case 2:
+                    jSONObject.put("queueType", "PLAYLIST");
+                    break;
+                case 3:
+                    jSONObject.put("queueType", "AUDIOBOOK");
+                    break;
+                case 4:
+                    jSONObject.put("queueType", "RADIO_STATION");
+                    break;
+                case 5:
+                    jSONObject.put("queueType", "PODCAST_SERIES");
+                    break;
+                case 6:
+                    jSONObject.put("queueType", "TV_SERIES");
+                    break;
+                case 7:
+                    jSONObject.put("queueType", "VIDEO_PLAYLIST");
+                    break;
+                case 8:
+                    jSONObject.put("queueType", "LIVE_TV");
+                    break;
+                case 9:
+                    jSONObject.put("queueType", "MOVIE");
+                    break;
             }
-            Collections.sort(arrayList, ly6.b);
-            if (SystemClock.uptimeMillis() - this.M >= 300) {
-                e(arrayList);
-                return;
+            if (!TextUtils.isEmpty(this.d)) {
+                jSONObject.put("name", this.d);
             }
-            d1 d1Var = this.N;
-            d1Var.removeMessages(1);
-            d1Var.sendMessageAtTime(d1Var.obtainMessage(1, arrayList), this.M + 300);
-        }
-    }
-
-    public final void h(a07 a07Var) {
-        if (a07Var == null) {
-            pf6.i("selector must not be null");
-            return;
-        }
-        if (this.n.equals(a07Var)) {
-            return;
-        }
-        this.n = a07Var;
-        if (this.L) {
-            i07 i07Var = this.f;
-            jy6 jy6Var = this.h;
-            i07Var.h(jy6Var);
-            i07Var.a(a07Var, jy6Var, 1);
-        }
-        f();
-    }
-
-    public final void i(int i) {
-        if (i == 0) {
-            setTitle(R.string.mr_chooser_title);
-            this.I.setVisibility(8);
-            this.w.setVisibility(0);
-            this.H.setVisibility(0);
-            this.F.setVisibility(8);
-            this.G.setVisibility(8);
-            this.E.setVisibility(8);
-            this.x.setVisibility(8);
-            return;
-        }
-        if (i == 1) {
-            setTitle(R.string.mr_chooser_title);
-            this.I.setVisibility(0);
-            this.w.setVisibility(8);
-            this.H.setVisibility(8);
-            this.F.setVisibility(8);
-            this.G.setVisibility(8);
-            this.E.setVisibility(8);
-            this.x.setVisibility(8);
-            return;
-        }
-        if (i == 2) {
-            setTitle(R.string.mr_chooser_title);
-            this.I.setVisibility(8);
-            this.w.setVisibility(8);
-            this.H.setVisibility(0);
-            this.F.setVisibility(8);
-            this.G.setVisibility(8);
-            this.E.setVisibility(4);
-            this.x.setVisibility(0);
-            return;
-        }
-        if (i != 3) {
-            return;
-        }
-        setTitle(R.string.mr_chooser_zero_routes_found_title);
-        this.I.setVisibility(8);
-        this.w.setVisibility(8);
-        this.H.setVisibility(8);
-        this.F.setVisibility(0);
-        this.G.setVisibility(0);
-        this.E.setVisibility(0);
-        this.x.setVisibility(0);
-    }
-
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.L = true;
-        this.f.a(this.n, this.h, 1);
-        f();
-        d1 d1Var = this.N;
-        d1Var.removeMessages(2);
-        d1Var.removeMessages(3);
-        d1Var.removeMessages(1);
-        d1Var.sendMessageDelayed(d1Var.obtainMessage(2), 5000L);
-    }
-
-    @Override // qp, is2, android.app.Dialog
-    public final void onCreate(Bundle bundle) {
-        String string;
-        boolean z;
-        super.onCreate(bundle);
-        setContentView(R.layout.mr_chooser_dialog);
-        this.r = new ArrayList();
-        this.J = new ky6(getContext(), this.r);
-        this.s = (TextView) findViewById(R.id.mr_chooser_title);
-        this.w = (TextView) findViewById(R.id.mr_chooser_searching);
-        this.x = (RelativeLayout) findViewById(R.id.mr_chooser_wifi_warning_container);
-        this.y = (TextView) findViewById(R.id.mr_chooser_wifi_warning_description);
-        this.E = (TextView) findViewById(R.id.mr_chooser_wifi_learn_more);
-        this.F = (LinearLayout) findViewById(R.id.mr_chooser_ok_button_container);
-        this.G = (Button) findViewById(R.id.mr_chooser_ok_button);
-        this.H = (ProgressBar) findViewById(R.id.mr_chooser_search_progress_bar);
-        Context context = getContext();
-        Boolean bool = gpe.a;
-        boolean z2 = false;
-        if (bool == null) {
-            if (!gpe.c(context)) {
-                PackageManager packageManager = context.getPackageManager();
-                Boolean bool2 = gpe.e;
-                if (bool2 == null) {
-                    bool2 = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
-                    gpe.e = bool2;
-                }
-                if (!bool2.booleanValue() && !gpe.a(context) && !gpe.d(context)) {
-                    z = true;
-                    bool = Boolean.valueOf(z);
-                    gpe.a = bool;
-                }
+            ly6 ly6Var = this.e;
+            if (ly6Var != null) {
+                jSONObject.put("containerMetadata", ly6Var.b());
             }
-            z = false;
-            bool = Boolean.valueOf(z);
-            gpe.a = bool;
-        }
-        if (!bool.booleanValue()) {
-            Boolean bool3 = gpe.c;
-            if (bool3 == null) {
-                SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
-                if (Build.VERSION.SDK_INT >= 30 && sensorManager != null && sensorManager.getDefaultSensor(36) != null) {
-                    z2 = true;
-                }
-                bool3 = Boolean.valueOf(z2);
-                gpe.c = bool3;
+            String b = u1f.b(Integer.valueOf(this.f));
+            if (b != null) {
+                jSONObject.put("repeatMode", b);
             }
-            if (!bool3.booleanValue()) {
-                if (gpe.c(context) || gpe.b(context.getResources())) {
-                    string = context.getString(R.string.mr_chooser_wifi_warning_description_tablet);
-                } else if (gpe.d(context)) {
-                    string = context.getString(R.string.mr_chooser_wifi_warning_description_tv);
-                } else {
-                    PackageManager packageManager2 = context.getPackageManager();
-                    Boolean bool4 = gpe.e;
-                    if (bool4 == null) {
-                        bool4 = Boolean.valueOf(packageManager2.hasSystemFeature("android.hardware.type.watch"));
-                        gpe.e = bool4;
-                    }
-                    string = bool4.booleanValue() ? context.getString(R.string.mr_chooser_wifi_warning_description_watch) : gpe.a(context) ? context.getString(R.string.mr_chooser_wifi_warning_description_car) : context.getString(R.string.mr_chooser_wifi_warning_description_unknown);
+            ArrayList arrayList = this.h;
+            if (arrayList != null && !arrayList.isEmpty()) {
+                JSONArray jSONArray = new JSONArray();
+                ArrayList arrayList2 = this.h;
+                int size = arrayList2.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList2.get(i);
+                    i++;
+                    jSONArray.put(((ny6) obj).c());
                 }
-                this.y.setText(string);
-                this.E.setMovementMethod(LinkMovementMethod.getInstance());
-                this.G.setOnClickListener(new oe5(this, (byte) 26));
-                ListView listView = (ListView) findViewById(R.id.mr_chooser_list);
-                this.I = listView;
-                listView.setAdapter((ListAdapter) this.J);
-                this.I.setOnItemClickListener(this.J);
-                this.I.setEmptyView(findViewById(android.R.id.empty));
-                getWindow().setLayout(h0f.a(getContext()), -2);
-                getContext().registerReceiver(this.K, new IntentFilter("android.intent.action.SCREEN_OFF"));
+                jSONObject.put("items", jSONArray);
             }
+            jSONObject.put("startIndex", this.n);
+            long j = this.r;
+            if (j != -1) {
+                Pattern pattern = re1.a;
+                jSONObject.put("startTime", j / 1000.0d);
+            }
+            jSONObject.put("shuffle", this.s);
+        } catch (JSONException unused) {
         }
-        string = context.getString(R.string.mr_chooser_wifi_warning_description_phone);
-        this.y.setText(string);
-        this.E.setMovementMethod(LinkMovementMethod.getInstance());
-        this.G.setOnClickListener(new oe5(this, (byte) 26));
-        ListView listView2 = (ListView) findViewById(R.id.mr_chooser_list);
-        this.I = listView2;
-        listView2.setAdapter((ListAdapter) this.J);
-        this.I.setOnItemClickListener(this.J);
-        this.I.setEmptyView(findViewById(android.R.id.empty));
-        getWindow().setLayout(h0f.a(getContext()), -2);
-        getContext().registerReceiver(this.K, new IntentFilter("android.intent.action.SCREEN_OFF"));
+        return jSONObject;
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onDetachedFromWindow() {
-        this.L = false;
-        this.f.h(this.h);
-        d1 d1Var = this.N;
-        d1Var.removeMessages(1);
-        d1Var.removeMessages(2);
-        d1Var.removeMessages(3);
-        super.onDetachedFromWindow();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof my6)) {
+            return false;
+        }
+        my6 my6Var = (my6) obj;
+        return TextUtils.equals(this.a, my6Var.a) && TextUtils.equals(this.b, my6Var.b) && this.c == my6Var.c && TextUtils.equals(this.d, my6Var.d) && k3f.a(this.e, my6Var.e) && this.f == my6Var.f && k3f.a(this.h, my6Var.h) && this.n == my6Var.n && this.r == my6Var.r && this.s == my6Var.s;
     }
 
-    @Override // qp, android.app.Dialog
-    public final void setTitle(CharSequence charSequence) {
-        this.s.setText(charSequence);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(this.c), this.d, this.e, Integer.valueOf(this.f), this.h, Integer.valueOf(this.n), Long.valueOf(this.r), Boolean.valueOf(this.s)});
     }
 
-    @Override // qp, android.app.Dialog
-    public final void setTitle(int i) {
-        this.s.setText(i);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.l(parcel, 2, this.a);
+        q6f.l(parcel, 3, this.b);
+        int i2 = this.c;
+        q6f.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        q6f.l(parcel, 5, this.d);
+        q6f.k(parcel, 6, this.e, i);
+        int i3 = this.f;
+        q6f.q(parcel, 7, 4);
+        parcel.writeInt(i3);
+        ArrayList arrayList = this.h;
+        q6f.p(parcel, 8, arrayList == null ? null : DesugarCollections.unmodifiableList(arrayList));
+        int i4 = this.n;
+        q6f.q(parcel, 9, 4);
+        parcel.writeInt(i4);
+        long j = this.r;
+        q6f.q(parcel, 10, 8);
+        parcel.writeLong(j);
+        boolean z = this.s;
+        q6f.q(parcel, 11, 4);
+        parcel.writeInt(z ? 1 : 0);
+        q6f.s(parcel, r);
     }
 }

@@ -1,72 +1,41 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.view.View;
+import android.R;
+import android.content.Context;
+import android.os.Build;
+import android.util.Log;
+import android.util.TypedValue;
+import android.view.ViewConfiguration;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class apc implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public abstract class apc {
+    public static final Method a;
 
-    public /* synthetic */ apc(View view, View view2) {
-        this.a = (byte) 1;
-        this.b = view;
-        this.c = view2;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                ((View) ((h8d) ((yc9) obj2).b).d.getParent()).invalidate();
-                break;
-            case 1:
-                View view = (View) obj;
-                View view2 = (View) obj2;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f = 1.0f - floatValue;
-                view.setTranslationY(pl.M(8.0f) * f);
-                view.setAlpha(floatValue);
-                view2.setTranslationY((-pl.M(6.0f)) * floatValue);
-                view2.setAlpha(f);
-                break;
-            case 2:
-                zsc zscVar = (zsc) obj2;
-                mpc mpcVar = (mpc) obj;
-                mpcVar.h = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                mpcVar.c();
-                int i = mpcVar.h;
-                if (((i >= 0 && i <= 2) || (i >= 180 && i <= 182)) && zscVar.S) {
-                    zscVar.R.pause();
-                    AnimatorSet animatorSet = zscVar.Q;
-                    if (animatorSet != null) {
-                        animatorSet.pause();
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                ((cuc) obj2).d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ((v77) obj).invalidate();
-                break;
-            default:
-                juc jucVar = (juc) obj2;
-                jucVar.g = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (jucVar.c - r0)) + jucVar.e);
-                jucVar.h = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (jucVar.d - r0)) + jucVar.f);
-                ((wsc) obj).invalidate();
-                break;
+    static {
+        if (Build.VERSION.SDK_INT == 25) {
+            try {
+                a = ViewConfiguration.class.getDeclaredMethod("getScaledScrollFactor", null);
+            } catch (Exception unused) {
+                Log.i("ViewConfigCompat", "Could not find method getScaledScrollFactor() on ViewConfiguration");
+            }
         }
     }
 
-    public /* synthetic */ apc(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    public static float a(ViewConfiguration viewConfiguration, Context context) {
+        Method method;
+        if (Build.VERSION.SDK_INT >= 25 && (method = a) != null) {
+            try {
+                return ((Integer) method.invoke(viewConfiguration, null)).intValue();
+            } catch (Exception unused) {
+                Log.i("ViewConfigCompat", "Could not find method getScaledScrollFactor() on ViewConfiguration");
+            }
+        }
+        TypedValue typedValue = new TypedValue();
+        if (context.getTheme().resolveAttribute(R.attr.listPreferredItemHeight, typedValue, true)) {
+            return typedValue.getDimension(context.getResources().getDisplayMetrics());
+        }
+        return 0.0f;
     }
 }

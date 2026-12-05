@@ -19,10 +19,10 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public abstract class y21 extends FrameLayout implements ptb {
-    public static final on4 IN_OUT_OFFSET_Y = new s21(0);
+public abstract class y21 extends FrameLayout implements evb {
+    public static final xn4 IN_OUT_OFFSET_Y = new s21(0);
     public static final Property<y21, Float> IN_OUT_OFFSET_Y2 = new dn("offsetY", 5);
     Drawable background;
     private Drawable backgroundBeforeGlass;
@@ -40,7 +40,7 @@ public abstract class y21 extends FrameLayout implements ptb {
     public View.OnClickListener onClickListener;
     private Runnable onGlassBackgroundRemoved;
     private boolean pillStyle;
-    private final stb resourcesProvider;
+    private final hvb resourcesProvider;
     private Drawable themeBackground;
     public boolean top;
     public boolean transitionRunningEnter;
@@ -48,19 +48,19 @@ public abstract class y21 extends FrameLayout implements ptb {
     private int wideScreenGravity;
     private int wideScreenWidth;
 
-    public y21(Context context, stb stbVar) {
+    public y21(Context context, hvb hvbVar) {
         super(context);
         this.callbacks = new ArrayList();
         this.wideScreenWidth = -2;
         this.wideScreenGravity = 1;
-        this.resourcesProvider = stbVar;
+        this.resourcesProvider = hvbVar;
         setMinimumHeight(pl.M(48.0f));
-        setBackground(getThemedColor(wtb.wj));
+        setBackground(getThemedColor(lvb.wj));
         this.themeBackground = this.background;
         f();
         setPadding(pl.M(16.0f), pl.M(8.0f), pl.M(16.0f), pl.M(8.0f));
         setWillNotDraw(false);
-        d5f.b(this, 0.02f, 1.5f);
+        x6f.b(this, 0.02f, 1.5f);
     }
 
     public static boolean d() {
@@ -104,18 +104,18 @@ public abstract class y21 extends FrameLayout implements ptb {
     }
 
     public boolean canHaveGlassBackground() {
-        return !this.hasCustomBackground && this.glassBackground == null && this.backgroundColor == getThemedColor(wtb.wj);
+        return !this.hasCustomBackground && this.glassBackground == null && this.backgroundColor == getThemedColor(lvb.wj);
     }
 
     public x21 createTransition() {
-        return new qdf((byte) 14);
+        return new fff((byte) 14);
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public void dispatchDraw(Canvas canvas) {
         u31 u31Var = this.bulletin;
         if (u31Var == null || !u31Var.k) {
-            dispatchDrawImpl(canvas, false, es7.d4);
+            dispatchDrawImpl(canvas, false, rt7.d4);
             return;
         }
         yl0 yl0Var = this.blurVisibilityDrawable;
@@ -127,7 +127,7 @@ public abstract class y21 extends FrameLayout implements ptb {
         if (yl0Var.c == null) {
             yl0Var2.b(getMeasuredWidth(), getMeasuredHeight(), 6.0f, pl.M(10.0f));
         }
-        this.blurVisibilityDrawable.i = yze.b((int) ep9.e(this.inOutOffset, getMeasuredHeight(), 1.0f, 255.0f), 0, es7.d4);
+        this.blurVisibilityDrawable.i = p1f.b((int) io9.e(this.inOutOffset, getMeasuredHeight(), 1.0f, 255.0f), 0, rt7.d4);
         this.blurVisibilityDrawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
         this.blurVisibilityDrawable.draw(canvas);
     }
@@ -213,7 +213,7 @@ public abstract class y21 extends FrameLayout implements ptb {
 
     public final void f() {
         if (this.pillStyle) {
-            setLayoutParams(sye.e(-2, -2, (this.top ? 48 : 80) | 1));
+            setLayoutParams(j0f.e(-2, -2, (this.top ? 48 : 80) | 1));
             return;
         }
         boolean d = d();
@@ -224,7 +224,7 @@ public abstract class y21 extends FrameLayout implements ptb {
         } else if (z) {
             r1 = 48;
         }
-        setLayoutParams(sye.e(i, -2, r1));
+        setLayoutParams(j0f.e(i, -2, r1));
     }
 
     public CharSequence getAccessibilityText() {
@@ -235,8 +235,8 @@ public abstract class y21 extends FrameLayout implements ptb {
         int e;
         q21 q21Var;
         u31 u31Var;
-        nva nvaVar;
-        if (this.bulletin == null || !(((q21Var = this.delegate) == null || q21Var.d()) && (nvaVar = (u31Var = this.bulletin).d) != null && nvaVar.f)) {
+        axa axaVar;
+        if (this.bulletin == null || !(((q21Var = this.delegate) == null || q21Var.d()) && (axaVar = (u31Var = this.bulletin).d) != null && axaVar.f)) {
             q21 q21Var2 = this.delegate;
             if (q21Var2 == null) {
                 return 0.0f;
@@ -258,7 +258,7 @@ public abstract class y21 extends FrameLayout implements ptb {
     }
 
     public int getThemedColor(int i) {
-        return wtb.v0(i, this.resourcesProvider);
+        return lvb.v0(i, this.resourcesProvider);
     }
 
     public float getTopOffset() {
@@ -362,7 +362,7 @@ public abstract class y21 extends FrameLayout implements ptb {
         if (this.hasCustomBackground) {
             return;
         }
-        this.background = wtb.b0(pl.M(i2), i);
+        this.background = lvb.b0(pl.M(i2), i);
         this.backgroundColor = i;
     }
 
@@ -395,11 +395,11 @@ public abstract class y21 extends FrameLayout implements ptb {
         try {
             Drawable drawable = this.background;
             if (drawable != null && drawable == this.themeBackground && (drawable instanceof ShapeDrawable)) {
-                ((ShapeDrawable) drawable).getPaint().setColor(getThemedColor(wtb.wj));
+                ((ShapeDrawable) drawable).getPaint().setColor(getThemedColor(lvb.wj));
                 invalidate();
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
         }
     }
 

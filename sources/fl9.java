@@ -1,96 +1,21 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashSet;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class fl9 extends qz5 {
+    public final wb1 e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class fl9 extends kk9 implements ptb, yrb {
-    public final stb n;
-    public final Paint r;
-    public final Paint s;
-    public wm9 w;
-    public boolean x;
-
-    public fl9(Context context, stb stbVar) {
-        super(context);
-        this.r = new Paint(1);
-        this.s = new Paint(1);
-        this.n = stbVar;
-        setWillNotDraw(false);
-        updateColors();
+    public fl9(wb1 wb1Var) {
+        this.e = wb1Var;
     }
 
-    @Override // ptb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(wtb.ml));
-        hashSet.add(Integer.valueOf(wtb.lg));
+    @Override // qz5
+    public final boolean k() {
+        return false;
     }
 
-    @Override // kk9
-    public final void e(int i) {
-        invalidate();
-    }
-
-    public final int g() {
-        return getMeasuredWidth() - (this.x ? this.c : 0);
-    }
-
-    public kl0 getRow() {
-        return this.a;
-    }
-
-    @Override // yrb
-    public final void k(ArrayList arrayList) {
-        int i = this.x ? 0 : this.c;
-        int g = (g() - i) / 4;
-        arrayList.add(n4f.a((i + g) - pl.M(12.0f), 0, pl.M(12.0f) + (g() - g), pl.M(12.0f)));
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        zrb textSelectionHelper;
-        int i = this.x ? 0 : this.c;
-        int g = (g() - i) / 4;
-        int i2 = i + g;
-        int g2 = g() - g;
-        wm9 wm9Var = this.w;
-        if (wm9Var != null && (textSelectionHelper = wm9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w() && (getParent() instanceof RecyclerView)) {
-            ((RecyclerView) getParent()).getClass();
-            int S = RecyclerView.S(this);
-            if (S >= 0 && S >= textSelectionHelper.p0 && S <= textSelectionHelper.s0) {
-                canvas2 = canvas;
-                canvas2.drawRoundRect(i2 - pl.M(12.0f), 0.0f, pl.M(12.0f) + g2, pl.M(12.0f), pl.M(6.0f), pl.M(6.0f), this.s);
-                float M = (pl.M(12.0f) - pl.M(1.0f)) / 2.0f;
-                RectF rectF = pl.P;
-                rectF.set(i2, M, g2, pl.M(1.0f) + M);
-                canvas2.drawRoundRect(rectF, pl.M(0.5f), pl.M(0.5f), this.r);
-            }
-        }
-        canvas2 = canvas;
-        float M2 = (pl.M(12.0f) - pl.M(1.0f)) / 2.0f;
-        RectF rectF2 = pl.P;
-        rectF2.set(i2, M2, g2, pl.M(1.0f) + M2);
-        canvas2.drawRoundRect(rectF2, pl.M(0.5f), pl.M(0.5f), this.r);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), pl.M(12.0f));
-    }
-
-    @Override // ptb
-    public final void updateColors() {
-        int i = wtb.ml;
-        stb stbVar = this.n;
-        this.r.setColor(wtb.v0(i, stbVar));
-        this.s.setColor(wtb.v0(wtb.lg, stbVar));
+    @Override // qz5
+    public final void l(Throwable th) {
+        this.e.resumeWith(vgc.a);
     }
 }

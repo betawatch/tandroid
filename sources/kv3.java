@@ -1,95 +1,51 @@
 // default package
 
-import android.graphics.Canvas;
-import android.os.Build;
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class kv3 extends EdgeEffect {
-    public final byte a;
-    public final jv3 b;
-    public final RecyclerView c;
-    public final cf3 d;
-    public boolean e;
-    public boolean f;
+public final /* synthetic */ class kv3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public kv3(RecyclerView recyclerView, int i, jv3 jv3Var) {
-        super(recyclerView.getContext());
-        this.d = new cf3(this, (byte) 19);
-        this.c = recyclerView;
-        this.a = i;
-        this.b = jv3Var;
+    public /* synthetic */ kv3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a() {
-        boolean b;
-        if (this.f || this.e == (b = b())) {
-            return;
+    public final void a(int i, boolean z) {
+        wa waVar;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = ((mv3) obj).b;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj2 = arrayList.get(i2);
+                    i2++;
+                    ((kv3) obj2).a(i, z);
+                }
+                break;
+            case 1:
+                n25 n25Var = (n25) obj;
+                n25Var.h++;
+                n25Var.j += z ? 1 : -1;
+                break;
+            case 2:
+                ((Runnable) obj).run();
+                break;
+            default:
+                pyc pycVar = (pyc) obj;
+                wqa wqaVar = pycVar.w;
+                if ((i == 1 || i == 3) && (waVar = pycVar.a) != null) {
+                    pycVar.s = z;
+                    waVar.removeCallbacks(wqaVar);
+                    wqaVar.run();
+                    break;
+                }
+                break;
         }
-        this.e = b;
-        jv3 jv3Var = this.b;
-        if (jv3Var != null) {
-            jv3Var.a(this.a, b);
-        }
-    }
-
-    public final boolean b() {
-        if (isFinished()) {
-            return false;
-        }
-        return Build.VERSION.SDK_INT < 31 || getDistance() != 0.0f;
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final boolean draw(Canvas canvas) {
-        boolean draw = super.draw(canvas);
-        this.c.postOnAnimation(this.d);
-        return draw;
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final void finish() {
-        super.finish();
-        a();
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final void onAbsorb(int i) {
-        super.onAbsorb(i);
-        a();
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final void onPull(float f) {
-        super.onPull(f);
-        a();
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final float onPullDistance(float f, float f2) {
-        float onPullDistance = super.onPullDistance(f, f2);
-        a();
-        return onPullDistance;
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final void onRelease() {
-        super.onRelease();
-        a();
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final void setSize(int i, int i2) {
-        super.setSize(i, i2);
-        a();
-    }
-
-    @Override // android.widget.EdgeEffect
-    public final void onPull(float f, float f2) {
-        super.onPull(f, f2);
-        a();
     }
 }

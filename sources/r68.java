@@ -1,382 +1,231 @@
 // default package
 
-import android.graphics.BlendMode;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.Build;
-import android.text.TextUtils;
-import java.io.File;
-import org.telegram.messenger.ImageReceiver;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class r68 extends bf0 implements ls3 {
-    public RectF H;
-    public RadialProgress2 I;
-    public TLRPC.TL_wallPaper J;
-    public int K;
-    public LinearGradient L;
-    public int M;
-    public int N;
-    public int O;
-    public int P;
-    public int Q;
-    public Paint R;
-    public nl7 S;
-    public int T;
-    public jwb U;
-    public int V;
+public final class r68 implements RequestDelegate {
+    public final /* synthetic */ cq4 a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ TL_account.saveSecureValue c;
+    public final /* synthetic */ TLRPC.TL_secureRequiredType d;
+    public final /* synthetic */ TLRPC.TL_secureRequiredType e;
+    public final /* synthetic */ ArrayList f;
+    public final /* synthetic */ h5a g;
+    public final /* synthetic */ h5a h;
+    public final /* synthetic */ h5a i;
+    public final /* synthetic */ ArrayList j;
+    public final /* synthetic */ String k;
+    public final /* synthetic */ String l;
+    public final /* synthetic */ Runnable m;
+    public final /* synthetic */ s68 n;
+    public final /* synthetic */ TLRPC.TL_inputSecureValue o;
+    public final /* synthetic */ s68 p;
 
-    @Override // ls3
-    public final void B(boolean z) {
-        TLRPC.TL_wallPaper tL_wallPaper = this.U.a.d.Y0;
-        TLRPC.TL_wallPaper tL_wallPaper2 = this.J;
-        if (!(tL_wallPaper2 == null && tL_wallPaper == null) && (tL_wallPaper == null || tL_wallPaper2 == null || tL_wallPaper2.id != tL_wallPaper.id)) {
-            return;
-        }
-        if (z) {
-            this.I.setIcon(4, false, true);
-        } else {
-            v(tL_wallPaper2, true, z);
-        }
+    public r68(s68 s68Var, cq4 cq4Var, String str, TL_account.saveSecureValue savesecurevalue, TLRPC.TL_secureRequiredType tL_secureRequiredType, TLRPC.TL_secureRequiredType tL_secureRequiredType2, ArrayList arrayList, h5a h5aVar, h5a h5aVar2, h5a h5aVar3, ArrayList arrayList2, String str2, String str3, Runnable runnable, s68 s68Var2, TLRPC.TL_inputSecureValue tL_inputSecureValue) {
+        this.p = s68Var;
+        this.a = cq4Var;
+        this.b = str;
+        this.c = savesecurevalue;
+        this.d = tL_secureRequiredType;
+        this.e = tL_secureRequiredType2;
+        this.f = arrayList;
+        this.g = h5aVar;
+        this.h = h5aVar2;
+        this.i = h5aVar3;
+        this.j = arrayList2;
+        this.k = str2;
+        this.l = str3;
+        this.m = runnable;
+        this.n = s68Var2;
+        this.o = tL_inputSecureValue;
     }
 
-    @Override // ls3
-    public final void O(String str) {
-        this.I.o(true, 1.0f);
-        TLRPC.TL_wallPaper tL_wallPaper = this.U.a.d.Y0;
-        TLRPC.TL_wallPaper tL_wallPaper2 = this.J;
-        if (!(tL_wallPaper2 == null && tL_wallPaper == null) && (tL_wallPaper == null || tL_wallPaper2 == null || tL_wallPaper2.id != tL_wallPaper.id)) {
-            return;
-        }
-        v(tL_wallPaper2, false, true);
-    }
-
-    @Override // ls3
-    public int getObserverTag() {
-        return this.T;
-    }
-
-    @Override // ls3
-    public final void h(long j, long j2) {
-        RadialProgress2 radialProgress2 = this.I;
-        radialProgress2.o(true, Math.min(1.0f, j / j2));
-        TLRPC.TL_wallPaper tL_wallPaper = this.U.a.d.Y0;
-        TLRPC.TL_wallPaper tL_wallPaper2 = this.J;
-        if ((!(tL_wallPaper2 == null && tL_wallPaper == null) && (tL_wallPaper == null || tL_wallPaper2 == null || tL_wallPaper2.id != tL_wallPaper.id)) || radialProgress2.i.q == 10) {
-            return;
-        }
-        v(tL_wallPaper2, false, true);
-    }
-
-    @Override // bf0, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        w(false);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0055  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x006f  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0088  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0096  */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0162  */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x01a4  */
-    /* JADX WARN: Removed duplicated region for block: B:42:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x0174  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x0154  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x008b  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x0072  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x0059  */
-    /* JADX WARN: Removed duplicated region for block: B:69:0x003f  */
-    /* JADX WARN: Removed duplicated region for block: B:7:0x003b  */
-    @Override // bf0, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onDraw(Canvas canvas) {
-        int i;
-        int i2;
-        mwb mwbVar;
-        int i3;
-        int i4;
-        mwb mwbVar2;
-        int i5;
-        int i6;
-        mwb mwbVar3;
-        int i7;
-        float f;
-        nl7 nl7Var;
-        BlendMode blendMode;
-        RadialProgress2 radialProgress2 = this.I;
-        RectF rectF = this.H;
-        Paint paint = this.R;
-        jwb jwbVar = this.U;
-        float f2 = jwbVar.a.d.n1;
-        this.a.P(null);
-        mwb mwbVar4 = jwbVar.a.d;
-        if (mwbVar4.b == 2) {
-            i = mwbVar4.b1;
-        } else {
-            int C0 = wtb.C0(wtb.Ee);
-            i = (int) mwbVar4.w.j;
-            if (i == 0) {
-                i2 = C0;
-                mwbVar = jwbVar.a.d;
-                if (mwbVar.b != 2) {
-                    i3 = mwbVar.d1;
+    public final void a(final TLRPC.TL_error tL_error, final TLRPC.TL_secureValue tL_secureValue, final TLRPC.TL_secureValue tL_secureValue2) {
+        s68 s68Var = this.p;
+        final boolean z = s68Var.b;
+        final int i = s68Var.c;
+        final cq4 cq4Var = this.a;
+        final String str = this.b;
+        final TL_account.saveSecureValue savesecurevalue = this.c;
+        final TLRPC.TL_secureRequiredType tL_secureRequiredType = this.d;
+        final TLRPC.TL_secureRequiredType tL_secureRequiredType2 = this.e;
+        final ArrayList arrayList = this.f;
+        final h5a h5aVar = this.g;
+        final h5a h5aVar2 = this.h;
+        final h5a h5aVar3 = this.i;
+        final ArrayList arrayList2 = this.j;
+        final String str2 = this.k;
+        final String str3 = this.l;
+        final Runnable runnable = this.m;
+        pl.e3(new Runnable() { // from class: q68
+            @Override // java.lang.Runnable
+            public final void run() {
+                TLRPC.TL_secureRequiredType tL_secureRequiredType3;
+                int i2;
+                k78 k78Var = r68.this.p.d;
+                TLRPC.TL_error tL_error2 = tL_error;
+                String str4 = str;
+                if (tL_error2 != null) {
+                    cq4 cq4Var2 = cq4Var;
+                    if (cq4Var2 != null) {
+                        cq4Var2.b0(tL_error2.text, str4);
+                    }
+                    i2 = ((e) k78Var).currentAccount;
+                    rj.c0(i2, tL_error2, k78Var, savesecurevalue, str4);
+                    return;
+                }
+                boolean z2 = z;
+                TLRPC.TL_secureRequiredType tL_secureRequiredType4 = tL_secureRequiredType;
+                TLRPC.TL_secureRequiredType tL_secureRequiredType5 = tL_secureRequiredType2;
+                if (!z2) {
+                    k78Var.K1(tL_secureRequiredType5);
+                    k78Var.K1(tL_secureRequiredType4);
+                } else if (tL_secureRequiredType4 != null) {
+                    k78Var.K1(tL_secureRequiredType4);
                 } else {
-                    int C02 = wtb.C0(wtb.Fe);
-                    i3 = (int) mwbVar.w.k;
-                    if (i3 == 0) {
-                        i4 = C02;
-                        mwbVar2 = jwbVar.a.d;
-                        if (mwbVar2.b == 2) {
-                            i5 = mwbVar2.e1;
-                        } else {
-                            int C03 = wtb.C0(wtb.Ge);
-                            i5 = (int) mwbVar2.w.l;
-                            if (i5 == 0) {
-                                i6 = C03;
-                                mwbVar3 = jwbVar.a.d;
-                                if (mwbVar3.b != 2) {
-                                    i7 = mwbVar3.f1;
-                                } else {
-                                    int C04 = wtb.C0(wtb.He);
-                                    i7 = (int) mwbVar3.w.m;
-                                    if (i7 == 0) {
-                                        i7 = C04;
+                    k78Var.K1(tL_secureRequiredType5);
+                }
+                TLRPC.TL_secureValue tL_secureValue3 = tL_secureValue;
+                if (tL_secureValue3 != null) {
+                    k78Var.E.values.add(tL_secureValue3);
+                }
+                TLRPC.TL_secureValue tL_secureValue4 = tL_secureValue2;
+                if (tL_secureValue4 != null) {
+                    k78Var.E.values.add(tL_secureValue4);
+                }
+                ArrayList arrayList3 = arrayList;
+                if (arrayList3 != null && !arrayList3.isEmpty()) {
+                    int size = arrayList3.size();
+                    int i3 = 0;
+                    while (i3 < size) {
+                        h5a h5aVar4 = (h5a) arrayList3.get(i3);
+                        if (h5aVar4.d != null) {
+                            int size2 = tL_secureValue3.files.size();
+                            int i4 = 0;
+                            while (i4 < size2) {
+                                TLRPC.SecureFile secureFile = tL_secureValue3.files.get(i4);
+                                if (secureFile instanceof TLRPC.TL_secureFile) {
+                                    TLRPC.TL_secureFile tL_secureFile = (TLRPC.TL_secureFile) secureFile;
+                                    tL_secureRequiredType3 = tL_secureRequiredType5;
+                                    if (Utilities.d(h5aVar4.e, tL_secureFile.secret, 0)) {
+                                        s68.b(h5aVar4, tL_secureFile);
+                                        break;
                                     }
-                                }
-                                mwb mwbVar5 = jwbVar.a.d;
-                                int i8 = mwbVar5.b != 2 ? mwbVar5.j1 : mwbVar5.w.n;
-                                int i9 = mwbVar5.m1;
-                                if (i4 != 0) {
-                                    f = 0.0f;
-                                    this.L = null;
-                                    this.S = null;
-                                    this.a.W(null);
-                                } else if (this.L != null && i2 == this.M && i4 == this.N && i6 == this.O && i7 == this.P && i8 == this.Q) {
-                                    f = 0.0f;
                                 } else {
-                                    this.M = i2;
-                                    this.N = i4;
-                                    this.O = i6;
-                                    this.P = i7;
-                                    this.Q = i8;
-                                    if (i6 != 0) {
-                                        this.L = null;
-                                        nl7 nl7Var2 = this.S;
-                                        if (nl7Var2 != null) {
-                                            int i10 = i7;
-                                            f = 0.0f;
-                                            nl7Var2.p(false, i2, i4, i6, i10);
-                                        } else {
-                                            int i11 = i7;
-                                            f = 0.0f;
-                                            nl7 nl7Var3 = new nl7(false, i2, i4, i6, i11);
-                                            this.S = nl7Var3;
-                                            nl7Var3.U = pl.M(6.0f);
-                                            nl7Var3.h();
-                                            this.S.s(this);
-                                        }
-                                        ImageReceiver imageReceiver = this.a;
-                                        if (f2 < f) {
-                                            imageReceiver.W(this.S.h);
-                                        } else {
-                                            imageReceiver.W(null);
-                                            int i12 = Build.VERSION.SDK_INT;
-                                            ImageReceiver imageReceiver2 = this.a;
-                                            if (i12 >= 29) {
-                                                blendMode = BlendMode.SOFT_LIGHT;
-                                                imageReceiver2.P(blendMode);
-                                            } else {
-                                                imageReceiver2.p1 = new PorterDuffColorFilter(jwbVar.a.d.l1, PorterDuff.Mode.SRC_IN);
-                                            }
-                                        }
-                                    } else {
-                                        f = 0.0f;
-                                        Rect d = we0.d(we0.c(i8), getMeasuredWidth(), getMeasuredHeight());
-                                        this.L = new LinearGradient(d.left, d.top, d.right, d.bottom, new int[]{i2, i4}, (float[]) null, Shader.TileMode.CLAMP);
-                                        this.S = null;
-                                        this.a.W(null);
-                                    }
+                                    tL_secureRequiredType3 = tL_secureRequiredType5;
                                 }
-                                nl7Var = this.S;
-                                if (nl7Var == null) {
-                                    nl7Var.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-                                    this.S.draw(canvas);
-                                } else {
-                                    paint.setShader(this.L);
-                                    if (this.L == null) {
-                                        paint.setColor(i2);
-                                    }
-                                    rectF.set(f, f, getMeasuredWidth(), getMeasuredHeight());
-                                    canvas.drawRoundRect(rectF, pl.M(6.0f), pl.M(6.0f), paint);
-                                }
-                                super.onDraw(canvas);
-                                if (radialProgress2.i.q == 4) {
-                                    radialProgress2.setColors(i9, i9, -1, -1);
-                                    radialProgress2.draw(canvas);
-                                    return;
-                                }
-                                return;
+                                i4++;
+                                tL_secureRequiredType5 = tL_secureRequiredType3;
                             }
                         }
-                        i6 = i5;
-                        mwbVar3 = jwbVar.a.d;
-                        if (mwbVar3.b != 2) {
-                        }
-                        mwb mwbVar52 = jwbVar.a.d;
-                        if (mwbVar52.b != 2) {
-                        }
-                        int i92 = mwbVar52.m1;
-                        if (i4 != 0) {
-                        }
-                        nl7Var = this.S;
-                        if (nl7Var == null) {
-                        }
-                        super.onDraw(canvas);
-                        if (radialProgress2.i.q == 4) {
+                        tL_secureRequiredType3 = tL_secureRequiredType5;
+                        i3++;
+                        tL_secureRequiredType5 = tL_secureRequiredType3;
+                    }
+                }
+                TLRPC.TL_secureRequiredType tL_secureRequiredType6 = tL_secureRequiredType5;
+                h5a h5aVar5 = h5aVar;
+                if (h5aVar5 != null && h5aVar5.d != null) {
+                    TLRPC.SecureFile secureFile2 = tL_secureValue3.selfie;
+                    if (secureFile2 instanceof TLRPC.TL_secureFile) {
+                        TLRPC.TL_secureFile tL_secureFile2 = (TLRPC.TL_secureFile) secureFile2;
+                        if (Utilities.d(h5aVar5.e, tL_secureFile2.secret, 0)) {
+                            s68.b(h5aVar5, tL_secureFile2);
                         }
                     }
                 }
-                i4 = i3;
-                mwbVar2 = jwbVar.a.d;
-                if (mwbVar2.b == 2) {
+                h5a h5aVar6 = h5aVar2;
+                if (h5aVar6 != null && h5aVar6.d != null) {
+                    TLRPC.SecureFile secureFile3 = tL_secureValue3.front_side;
+                    if (secureFile3 instanceof TLRPC.TL_secureFile) {
+                        TLRPC.TL_secureFile tL_secureFile3 = (TLRPC.TL_secureFile) secureFile3;
+                        if (Utilities.d(h5aVar6.e, tL_secureFile3.secret, 0)) {
+                            s68.b(h5aVar6, tL_secureFile3);
+                        }
+                    }
                 }
-                i6 = i5;
-                mwbVar3 = jwbVar.a.d;
-                if (mwbVar3.b != 2) {
+                h5a h5aVar7 = h5aVar3;
+                if (h5aVar7 != null && h5aVar7.d != null) {
+                    TLRPC.SecureFile secureFile4 = tL_secureValue3.reverse_side;
+                    if (secureFile4 instanceof TLRPC.TL_secureFile) {
+                        TLRPC.TL_secureFile tL_secureFile4 = (TLRPC.TL_secureFile) secureFile4;
+                        if (Utilities.d(h5aVar7.e, tL_secureFile4.secret, 0)) {
+                            s68.b(h5aVar7, tL_secureFile4);
+                        }
+                    }
                 }
-                mwb mwbVar522 = jwbVar.a.d;
-                if (mwbVar522.b != 2) {
+                ArrayList arrayList4 = arrayList2;
+                if (arrayList4 != null && !arrayList4.isEmpty()) {
+                    int size3 = arrayList4.size();
+                    for (int i5 = 0; i5 < size3; i5++) {
+                        h5a h5aVar8 = (h5a) arrayList4.get(i5);
+                        if (h5aVar8.d != null) {
+                            int size4 = tL_secureValue3.translation.size();
+                            int i6 = 0;
+                            while (true) {
+                                if (i6 < size4) {
+                                    TLRPC.SecureFile secureFile5 = tL_secureValue3.translation.get(i6);
+                                    if (secureFile5 instanceof TLRPC.TL_secureFile) {
+                                        TLRPC.TL_secureFile tL_secureFile5 = (TLRPC.TL_secureFile) secureFile5;
+                                        if (Utilities.d(h5aVar8.e, tL_secureFile5.secret, 0)) {
+                                            s68.b(h5aVar8, tL_secureFile5);
+                                            break;
+                                        }
+                                    }
+                                    i6++;
+                                }
+                            }
+                        }
+                    }
                 }
-                int i922 = mwbVar522.m1;
-                if (i4 != 0) {
-                }
-                nl7Var = this.S;
-                if (nl7Var == null) {
-                }
-                super.onDraw(canvas);
-                if (radialProgress2.i.q == 4) {
-                }
+                k78Var.O1(tL_secureRequiredType6, str4, str2, tL_secureRequiredType4, str3, z2, i);
+                runnable.run();
             }
-        }
-        i2 = i;
-        mwbVar = jwbVar.a.d;
-        if (mwbVar.b != 2) {
-        }
-        i4 = i3;
-        mwbVar2 = jwbVar.a.d;
-        if (mwbVar2.b == 2) {
-        }
-        i6 = i5;
-        mwbVar3 = jwbVar.a.d;
-        if (mwbVar3.b != 2) {
-        }
-        mwb mwbVar5222 = jwbVar.a.d;
-        if (mwbVar5222.b != 2) {
-        }
-        int i9222 = mwbVar5222.m1;
-        if (i4 != 0) {
-        }
-        nl7Var = this.S;
-        if (nl7Var == null) {
-        }
-        super.onDraw(canvas);
-        if (radialProgress2.i.q == 4) {
-        }
+        });
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(pl.M(100.0f), pl.M(100.0f));
-    }
-
-    public void setPattern(TLRPC.TL_wallPaper tL_wallPaper) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         r68 r68Var;
-        this.J = tL_wallPaper;
-        if (tL_wallPaper != null) {
+        int i;
+        int i2;
+        k78 k78Var = this.p.d;
+        if (tL_error != null) {
+            boolean equals = tL_error.text.equals("EMAIL_VERIFICATION_NEEDED");
+            String str = this.b;
+            if (equals) {
+                TL_account.sendVerifyEmailCode sendverifyemailcode = new TL_account.sendVerifyEmailCode();
+                sendverifyemailcode.purpose = new TLRPC.TL_emailVerifyPurposePassport();
+                sendverifyemailcode.email = str;
+                i2 = ((e) k78Var).currentAccount;
+                ConnectionsManager.getInstance(i2).sendRequest(sendverifyemailcode, new go0((Object) this, (Object) this.b, (Object) this.e, (Object) this.n, (Object) this.a, (byte) 13));
+                return;
+            }
             r68Var = this;
-            r68Var.i(1, 0L, er5.c(qe4.x(tL_wallPaper.document.thumbs, pl.M(100.0f), false, null, false), tL_wallPaper.document), null, tL_wallPaper, "100_100", null, "png");
+            if (tL_error.text.equals("PHONE_VERIFICATION_NEEDED")) {
+                pl.e3(new wh7(r68Var.a, tL_error, str, (byte) 24));
+                return;
+            }
         } else {
             r68Var = this;
-            r68Var.setImageDrawable(null);
-        }
-        r68Var.w(false);
-    }
-
-    public final void v(Object obj, boolean z, boolean z2) {
-        File L;
-        String str;
-        int i = this.K;
-        RadialProgress2 radialProgress2 = this.I;
-        if (obj instanceof TLRPC.TL_wallPaper) {
-            TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) obj;
-            String s = qe4.s(null, tL_wallPaper.document);
-            if (TextUtils.isEmpty(s)) {
-                return;
-            }
-            qe4.H(i);
-            L = qe4.L(tL_wallPaper.document, null, true, true);
-            str = s;
-        } else {
-            if (!(obj instanceof qs6)) {
-                radialProgress2.setIcon(6, z, z2);
-                return;
-            }
-            qs6 qs6Var = (qs6) obj;
-            TLRPC.Photo photo = qs6Var.K;
-            if (photo != null) {
-                TLRPC.PhotoSize x = qe4.x(photo.sizes, this.V, true, null, false);
-                qe4.H(i);
-                L = qe4.L(x, null, true, true);
-                str = qe4.s(null, x);
-            } else {
-                L = dr5.w(qs6Var.C);
-                str = L.getName();
-            }
-            if (TextUtils.isEmpty(str)) {
+            TLRPC.TL_inputSecureValue tL_inputSecureValue = r68Var.o;
+            if (tL_inputSecureValue != null) {
+                TL_account.saveSecureValue savesecurevalue = new TL_account.saveSecureValue();
+                savesecurevalue.value = tL_inputSecureValue;
+                savesecurevalue.secure_secret_id = k78Var.c1;
+                i = ((e) k78Var).currentAccount;
+                ConnectionsManager.getInstance(i).sendRequest(savesecurevalue, new cq7(r68Var, (TLRPC.TL_secureValue) tLObject, (byte) 2));
                 return;
             }
         }
-        if (L.exists()) {
-            ns3.q(i).v(this);
-            radialProgress2.o(z2, 1.0f);
-            radialProgress2.setIcon(6, z, z2);
-            return;
-        }
-        ns3.q(i).a(str, null, this);
-        qe4.H(i).U(str);
-        Float s2 = dr5.z().s(str);
-        if (s2 != null) {
-            radialProgress2.o(z2, s2.floatValue());
-        } else {
-            radialProgress2.o(z2, 0.0f);
-        }
-        radialProgress2.setIcon(10, z, z2);
-    }
-
-    public final void w(boolean z) {
-        TLRPC.TL_wallPaper tL_wallPaper = this.U.a.d.Y0;
-        TLRPC.TL_wallPaper tL_wallPaper2 = this.J;
-        if (!(tL_wallPaper2 == null && tL_wallPaper == null) && (tL_wallPaper == null || tL_wallPaper2 == null || tL_wallPaper2.id != tL_wallPaper.id)) {
-            this.I.setIcon(4, false, z);
-        } else {
-            v(tL_wallPaper, false, z);
-        }
-        super.invalidate();
-    }
-
-    @Override // ls3
-    public final void m(long j, long j2) {
+        r68Var.a(tL_error, (TLRPC.TL_secureValue) tLObject, null);
     }
 }

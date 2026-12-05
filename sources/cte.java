@@ -1,32 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class cte extends c4 {
-    public static final Parcelable.Creator<cte> CREATOR = new yse(13);
-    public final String a;
-    public final String b;
-    public final String c;
+public final class cte implements gx7 {
+    public static final cte a = new cte();
 
-    public cte(String str, String str2, String str3) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
+    static {
+        wub.z(wub.r(jxd.class, new bwd(1)));
     }
 
-    public final String toString() {
-        return a10.k(zzb.l("DocumentId[packageName=", this.a, ", corpusName=", this.b, ", uri="), this.c, "]");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.l(parcel, 1, this.a);
-        v4f.l(parcel, 2, this.b);
-        v4f.l(parcel, 3, this.c);
-        v4f.s(parcel, r);
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

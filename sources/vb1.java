@@ -1,35 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vb1 implements dv4 {
+public final /* synthetic */ class vb1 implements lv4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
-    public /* synthetic */ vb1(zn7 zn7Var, yn7 yn7Var) {
+    public /* synthetic */ vb1(ko7 ko7Var, jo7 jo7Var) {
         this.a = (byte) 1;
-        this.b = zn7Var;
+        this.b = ko7Var;
     }
 
-    @Override // dv4
+    @Override // lv4
     public final Object a(Object obj, Object obj2, Object obj3) {
         byte b = this.a;
-        gfc gfcVar = gfc.a;
+        vgc vgcVar = vgc.a;
         Object obj4 = this.b;
         switch (b) {
             case 0:
                 ((a2) obj4).invoke((Throwable) obj);
                 break;
             case 1:
-                zn7 zn7Var = (zn7) obj4;
-                zn7.h.set(zn7Var, null);
-                zn7Var.f(null);
+                ko7 ko7Var = (ko7) obj4;
+                ko7.h.set(ko7Var, null);
+                ko7Var.f(null);
                 break;
             default:
-                ((v9a) obj4).b();
+                ((dba) obj4).b();
                 break;
         }
-        return gfcVar;
+        return vgcVar;
     }
 
     public /* synthetic */ vb1(Object obj, byte b) {

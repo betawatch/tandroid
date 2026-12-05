@@ -1,33 +1,75 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
 import android.view.MotionEvent;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class es1 extends a4c {
-    public final /* synthetic */ cw1 e;
+public final class es1 extends em1 {
+    public final /* synthetic */ bw1 z2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public es1(cw1 cw1Var, Context context, int i, stb stbVar) {
-        super(i, stbVar, context);
-        this.e = cw1Var;
+    public es1(bw1 bw1Var, hvb hvbVar, Context context) {
+        super(hvbVar, context, false);
+        this.z2 = bw1Var;
     }
 
-    @Override // a4c, android.view.View
+    @Override // em1, android.view.View
+    public final void onDraw(Canvas canvas) {
+        a aVar;
+        bw1 bw1Var = this.z2;
+        if (bw1Var.T8 == null) {
+            float y = ((bw1Var.A0.getY() + bw1Var.R9) - getY()) - pl.M(4.0f);
+            aVar = ((e) bw1Var).actionBar;
+            if (aVar.getVisibility() == 0 || bw1Var.Ca != null) {
+                y -= a.getCurrentActionBarHeight() / 2.0f;
+            }
+            if (y <= 0.0f) {
+                super.onDraw(canvas);
+            } else if (y < getMeasuredHeight()) {
+                canvas.save();
+                canvas.clipRect(0.0f, y, getMeasuredWidth(), getMeasuredHeight());
+                super.onDraw(canvas);
+                canvas.restore();
+            }
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (getAlpha() == 0.0f) {
+            return false;
+        }
+        bw1 bw1Var = this.z2;
+        aVar = ((e) bw1Var).actionBar;
+        if (aVar.C() || bw1Var.b8()) {
+            return false;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // em1, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         a aVar;
         if (getAlpha() == 0.0f) {
             return false;
         }
-        cw1 cw1Var = this.e;
-        aVar = ((e) cw1Var).actionBar;
-        if (aVar.B() || cw1Var.b8()) {
+        bw1 bw1Var = this.z2;
+        aVar = ((e) bw1Var).actionBar;
+        if (aVar.C() || bw1Var.b8()) {
             return false;
         }
         return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        setVisibility(f > 0.0f ? 0 : 4);
     }
 
     @Override // android.view.View

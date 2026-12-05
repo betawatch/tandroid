@@ -1,44 +1,26 @@
 // default package
 
+import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.l;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class iy1 implements fb9, pj {
+public final class iy1 implements jd9 {
     public final /* synthetic */ ChatActivityEnterView a;
 
     public /* synthetic */ iy1(ChatActivityEnterView chatActivityEnterView) {
         this.a = chatActivityEnterView;
     }
 
-    public final void a(boolean z) {
+    @Override // jd9
+    public final boolean c(int i, View view) {
+        if (!(view instanceof aq0)) {
+            return false;
+        }
+        String str = ((aq0) view).getCommand() + " ";
         ChatActivityEnterView chatActivityEnterView = this.a;
-        sc scVar = chatActivityEnterView.W1;
-        l lVar = chatActivityEnterView.D2;
-        if (lVar != null) {
-            lVar.invalidate();
-        }
-        if (z) {
-            return;
-        }
-        fuc fucVar = chatActivityEnterView.S1;
-        if (fucVar != null) {
-            gb9 gb9Var = chatActivityEnterView.i1;
-            fucVar.c(Math.round(Math.max(1.0f, (gb9Var.w - gb9Var.s) * gb9Var.r)));
-        }
-        pl.r(scVar);
-        pl.f3(scVar, 300L);
-    }
-
-    @Override // pj
-    public final void y(int i, int i2, boolean z) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.E1(z, i, i2, 0L, true);
-        ua7 ua7Var = chatActivityEnterView.M0;
-        if (ua7Var != null) {
-            ua7Var.g();
-            chatActivityEnterView.M0 = null;
-        }
+        chatActivityEnterView.setFieldText(str);
+        chatActivityEnterView.n0.c();
+        return true;
     }
 }

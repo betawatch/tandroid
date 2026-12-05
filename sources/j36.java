@@ -1,47 +1,73 @@
 // default package
 
-import android.telephony.PhoneNumberUtils;
-import j$.util.function.Predicate$-CC;
-import java.util.function.Predicate;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j36 implements Predicate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
+public final class j36 extends FrameLayout {
+    public final RadioButton a;
+    public final TextView b;
+    public final TextView c;
+    public boolean d;
+    public xf6 e;
+    public final byte f;
 
-    public /* synthetic */ j36(String str, byte b) {
-        this.a = b;
-        this.b = str;
-    }
-
-    public final /* synthetic */ Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$and(this, predicate);
-    }
-
-    public final /* synthetic */ Predicate negate() {
-        byte b = this.a;
-        return Predicate$-CC.$default$negate(this);
-    }
-
-    public final /* synthetic */ Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$or(this, predicate);
-    }
-
-    @Override // java.util.function.Predicate
-    public final boolean test(Object obj) {
-        byte b = this.a;
-        String str = this.b;
-        String str2 = (String) obj;
-        switch (b) {
-            case 0:
-                return str2 != null && str2.equals(str);
-            case 1:
-                return PhoneNumberUtils.compare(str, str2);
-            default:
-                return str2 != null && str2.equals(str);
+    public j36(Context context) {
+        super(context);
+        this.f = (byte) 62;
+        if (lvb.j0 == null) {
+            lvb.Q(context);
         }
+        setWillNotDraw(false);
+        RadioButton radioButton = new RadioButton(context);
+        this.a = radioButton;
+        radioButton.setSize(pl.M(20.0f));
+        jwb.O(radioButton, lvb.D5, lvb.E5, null);
+        boolean z = ag6.a0;
+        addView(radioButton, j0f.d(22, 22.0f, (z ? 5 : 3) | 16, z ? 0 : 20, 0.0f, z ? 20 : 0, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        jwb.X(textView, lvb.j5, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setGravity((ag6.a0 ? 5 : 3) | 16);
+        boolean z2 = ag6.a0;
+        addView(textView, j0f.d(-1, -1.0f, (z2 ? 5 : 3) | 48, z2 ? 23.0f : 62.0f, 0.0f, z2 ? 62.0f : 23.0f, 17.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        jwb.X(textView2, lvb.r5, null);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        textView2.setGravity((ag6.a0 ? 5 : 3) | 16);
+        boolean z3 = ag6.a0;
+        addView(textView2, j0f.d(-1, -1.0f, (z3 ? 5 : 3) | 48, z3 ? 23.0f : 62.0f, 20.0f, z3 ? 62.0f : 23.0f, 0.0f));
+    }
+
+    public xf6 getCurrentLocale() {
+        return this.e;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.d) {
+            boolean z = ag6.a0;
+            byte b = this.f;
+            canvas.drawLine(z ? 0.0f : pl.M(b - 3), getMeasuredHeight() - 1, getMeasuredWidth() - (ag6.a0 ? pl.M(b - 3) : 0), getMeasuredHeight() - 1, lvb.j0);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(60.0f) + (this.d ? 1 : 0), TLObject.FLAG_30));
     }
 }

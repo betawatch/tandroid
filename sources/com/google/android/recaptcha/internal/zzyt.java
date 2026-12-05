@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class zzyt extends zzsn implements zztt {
     private static final zzyt zzb;
@@ -27,7 +27,7 @@ public final class zzyt extends zzsn implements zztt {
         if (i != 1) {
             zzytVar.zzh = i - 2;
         } else {
-            pf6.i("Can't get the number of an unknown enum value.");
+            zf6.i("Can't get the number of an unknown enum value.");
         }
     }
 
@@ -35,7 +35,7 @@ public final class zzyt extends zzsn implements zztt {
         if (i != 1) {
             zzytVar.zzf = i - 2;
         } else {
-            pf6.i("Can't get the number of an unknown enum value.");
+            zf6.i("Can't get the number of an unknown enum value.");
         }
     }
 
@@ -173,7 +173,7 @@ public final class zzyt extends zzsn implements zztt {
             case 29:
                 i = 31;
                 break;
-            case es7.S /* 30 */:
+            case rt7.S /* 30 */:
                 i = 32;
                 break;
             case 31:
@@ -236,25 +236,25 @@ public final class zzyt extends zzsn implements zztt {
             case 50:
                 i = 52;
                 break;
-            case es7.n0 /* 51 */:
+            case rt7.n0 /* 51 */:
                 i = 53;
                 break;
-            case es7.o0 /* 52 */:
+            case rt7.o0 /* 52 */:
                 i = 54;
                 break;
-            case es7.p0 /* 53 */:
+            case rt7.p0 /* 53 */:
                 i = 55;
                 break;
-            case es7.q0 /* 54 */:
+            case rt7.q0 /* 54 */:
                 i = 56;
                 break;
-            case es7.r0 /* 55 */:
+            case rt7.r0 /* 55 */:
                 i = 57;
                 break;
             case 56:
                 i = 58;
                 break;
-            case es7.t0 /* 57 */:
+            case rt7.t0 /* 57 */:
                 i = 59;
                 break;
             default:

@@ -1,26 +1,114 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class bt4 implements at4 {
-    public final int a;
-    public final /* synthetic */ dt4 b;
+public final class bt4 implements LayoutInflater.Factory2 {
+    public final lt4 a;
 
-    public bt4(dt4 dt4Var, int i) {
-        this.b = dt4Var;
-        this.a = i;
+    public bt4(lt4 lt4Var) {
+        this.a = lt4Var;
     }
 
-    @Override // at4
-    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
-        dt4 dt4Var = this.b;
-        as4 as4Var = dt4Var.z;
-        int i = this.a;
-        if (as4Var == null || i >= 0 || !as4Var.l().T(-1, 0)) {
-            return dt4Var.U(arrayList, arrayList2, i, 1);
+    @Override // android.view.LayoutInflater.Factory2
+    public final View onCreateView(View view, String str, Context context, AttributeSet attributeSet) {
+        boolean z;
+        yt4 g;
+        boolean equals = ms4.class.getName().equals(str);
+        lt4 lt4Var = this.a;
+        if (equals) {
+            return new ms4(context, attributeSet, lt4Var);
         }
-        return false;
+        if ("fragment".equals(str)) {
+            String attributeValue = attributeSet.getAttributeValue(null, "class");
+            TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, n89.a);
+            if (attributeValue == null) {
+                attributeValue = obtainStyledAttributes.getString(0);
+            }
+            int resourceId = obtainStyledAttributes.getResourceId(1, -1);
+            String string = obtainStyledAttributes.getString(2);
+            obtainStyledAttributes.recycle();
+            if (attributeValue != null) {
+                try {
+                    z = is4.class.isAssignableFrom(ft4.b(context.getClassLoader(), attributeValue));
+                } catch (ClassNotFoundException unused) {
+                    z = false;
+                }
+                if (z) {
+                    int id = view != null ? view.getId() : 0;
+                    if (id == -1 && resourceId == -1 && string == null) {
+                        throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Must specify unique android:id, android:tag, or have a parent with an id for " + attributeValue);
+                    }
+                    is4 C = resourceId != -1 ? lt4Var.C(resourceId) : null;
+                    if (C == null && string != null) {
+                        C = lt4Var.D(string);
+                    }
+                    if (C == null && id != -1) {
+                        C = lt4Var.C(id);
+                    }
+                    if (C == null) {
+                        ft4 H = lt4Var.H();
+                        context.getClassLoader();
+                        C = H.a(attributeValue);
+                        C.E = true;
+                        C.O = resourceId != 0 ? resourceId : id;
+                        C.P = id;
+                        C.Q = string;
+                        C.F = true;
+                        C.K = lt4Var;
+                        ks4 ks4Var = lt4Var.w;
+                        C.L = ks4Var;
+                        Context context2 = ks4Var.b;
+                        C.V = true;
+                        if ((ks4Var == null ? null : ks4Var.a) != null) {
+                            C.V = true;
+                        }
+                        g = lt4Var.a(C);
+                        if (lt4.K(2)) {
+                            Log.v("FragmentManager", "Fragment " + C + " has been inflated via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
+                        }
+                    } else {
+                        if (C.F) {
+                            throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Duplicate id 0x" + Integer.toHexString(resourceId) + ", tag " + string + ", or parent id 0x" + Integer.toHexString(id) + " with another fragment for " + attributeValue);
+                        }
+                        C.F = true;
+                        C.K = lt4Var;
+                        ks4 ks4Var2 = lt4Var.w;
+                        C.L = ks4Var2;
+                        Context context3 = ks4Var2.b;
+                        C.V = true;
+                        if ((ks4Var2 == null ? null : ks4Var2.a) != null) {
+                            C.V = true;
+                        }
+                        g = lt4Var.g(C);
+                        if (lt4.K(2)) {
+                            Log.v("FragmentManager", "Retained Fragment " + C + " has been re-attached via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
+                        }
+                    }
+                    ViewGroup viewGroup = (ViewGroup) view;
+                    zt4 zt4Var = au4.a;
+                    au4.b(new qt4(C, "Attempting to use <fragment> tag to add fragment " + C + " to container " + viewGroup));
+                    au4.a(C).getClass();
+                    C.W = viewGroup;
+                    g.j();
+                    g.i();
+                    xob.c(wx6.o("Fragment ", attributeValue, " did not create a view."));
+                    return null;
+                }
+            }
+        }
+        return null;
+    }
+
+    @Override // android.view.LayoutInflater.Factory
+    public final View onCreateView(String str, Context context, AttributeSet attributeSet) {
+        return onCreateView(null, str, context, attributeSet);
     }
 }

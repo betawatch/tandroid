@@ -7,9 +7,9 @@ import android.view.animation.OvershootInterpolator;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class d34 extends ht3 {
+public final class d34 extends it3 {
     public int N;
     public int O;
     public ArrayList P;
@@ -21,7 +21,7 @@ public final class d34 extends ht3 {
         this.S = f34Var;
     }
 
-    @Override // ht3
+    @Override // it3
     public final void a(Canvas canvas, long j, int i, int i2, float f) {
         int i3;
         f34 f34Var = this.S;
@@ -31,9 +31,9 @@ public final class d34 extends ht3 {
             return;
         }
         boolean z = true;
-        boolean z2 = arrayList.size() <= 4 || mka.o() == 0 || !hc6.e(16388);
+        boolean z2 = arrayList.size() <= 4 || tla.o() == 0 || !rc6.e(16388);
         if (!z2) {
-            boolean z3 = s44Var.v2 > 0 && SystemClock.elapsedRealtime() - s44Var.v2 < f34Var.G1();
+            boolean z3 = s44Var.v2 > 0 && SystemClock.elapsedRealtime() - s44Var.v2 < f34Var.F1();
             for (int i4 = 0; i4 < this.P.size(); i4++) {
                 b44 b44Var = (b44) this.P.get(i4);
                 if (b44Var.h != 0.0f || b44Var.n != null || ((i3 = b44Var.a) > s44Var.t2 && i3 < s44Var.u2 && z3)) {
@@ -51,7 +51,7 @@ public final class d34 extends ht3 {
         k();
     }
 
-    @Override // ht3
+    @Override // it3
     public final void c(Canvas canvas) {
         int i = 0;
         while (true) {
@@ -62,18 +62,18 @@ public final class d34 extends ht3 {
             b44 b44Var = (b44) arrayList.get(i);
             em emVar = b44Var.b;
             if (emVar != null) {
-                gr5 gr5Var = b44Var.f[this.L];
+                nr5 nr5Var = b44Var.f[this.L];
                 vl vlVar = emVar.k;
                 if (vlVar != null) {
                     vlVar.setAlpha(emVar.l);
-                    emVar.k.h(canvas, gr5Var);
+                    emVar.k.h(canvas, nr5Var);
                 }
             }
             i++;
         }
     }
 
-    @Override // ht3
+    @Override // it3
     public final void d(Canvas canvas, float f) {
         int i;
         float f2;
@@ -99,7 +99,7 @@ public final class d34 extends ht3 {
                     float f6 = f5 != f3 ? (((1.0f - f5) * 0.2f) + 0.8f) * 1.0f : 1.0f;
                     if (s44Var.v2 > 0) {
                         i = i2;
-                        if (SystemClock.elapsedRealtime() - s44Var.v2 < f34Var.G1() && s44Var.t2 >= 0 && s44Var.u2 >= 0 && s44Var.v2 > 0) {
+                        if (SystemClock.elapsedRealtime() - s44Var.v2 < f34Var.F1() && s44Var.t2 >= 0 && s44Var.u2 >= 0 && s44Var.v2 > 0) {
                             int S = RecyclerView.S(b44Var);
                             int i3 = s44Var.t2;
                             int i4 = S - i3;
@@ -109,7 +109,7 @@ public final class d34 extends ht3 {
                                 SystemClock.elapsedRealtime();
                                 float elapsedRealtime = (SystemClock.elapsedRealtime() - s44Var.v2) / max;
                                 f2 = 0.0f;
-                                float interpolation = k63.g.getInterpolation(yze.a(elapsedRealtime, 0.0f, 1.0f));
+                                float interpolation = j63.g.getInterpolation(p1f.a(elapsedRealtime, 0.0f, 1.0f));
                                 float f7 = i5;
                                 float f8 = f7 / 4.0f;
                                 float s = pl.s(interpolation, i4, f7, f8);
@@ -143,7 +143,7 @@ public final class d34 extends ht3 {
         }
     }
 
-    @Override // ht3
+    @Override // it3
     public final void g() {
         int i = 0;
         while (true) {
@@ -152,15 +152,15 @@ public final class d34 extends ht3 {
                 this.S.o3.Q.invalidate();
                 return;
             }
-            gr5[] gr5VarArr = ((b44) arrayList.get(i)).f;
-            if (gr5VarArr != null) {
-                gr5VarArr[this.L].c();
+            nr5[] nr5VarArr = ((b44) arrayList.get(i)).f;
+            if (nr5VarArr != null) {
+                nr5VarArr[this.L].c();
             }
             i++;
         }
     }
 
-    @Override // ht3
+    @Override // it3
     public final void i(long j) {
         em emVar;
         s44 s44Var = this.S.o3;
@@ -169,22 +169,22 @@ public final class d34 extends ht3 {
         for (int i = 0; i < this.P.size(); i++) {
             b44 b44Var = (b44) this.P.get(i);
             pm span = b44Var.getSpan();
-            gr5[] gr5VarArr = b44Var.f;
+            nr5[] nr5VarArr = b44Var.f;
             if (span != null && (emVar = (em) s44Var.e2.get(b44Var.d.getDocumentId())) != null && emVar.k != null) {
                 emVar.s(j);
                 vl vlVar = emVar.k;
                 int i2 = this.L;
-                gr5 Q = vlVar.Q(gr5VarArr[i2], i2);
-                gr5VarArr[i2] = Q;
+                nr5 Q = vlVar.Q(nr5VarArr[i2], i2);
+                nr5VarArr[i2] = Q;
                 Q.c = j;
                 Q.b = 1.0f;
-                emVar.setAlpha(es7.d4);
+                emVar.setAlpha(rt7.d4);
                 int height = (int) (b44Var.getHeight() * 0.03f);
                 Rect rect = pl.Q;
                 rect.set((b44Var.getPaddingLeft() + b44Var.getLeft()) - this.O, height, (b44Var.getRight() - b44Var.getPaddingRight()) - this.O, ((b44Var.getMeasuredHeight() + height) - b44Var.getPaddingTop()) - b44Var.getPaddingBottom());
-                gr5VarArr[i2].d(rect);
+                nr5VarArr[i2].d(rect);
                 b44Var.b = emVar;
-                gr5VarArr[i2].z = emVar.c() ? s44Var.f2 : null;
+                nr5VarArr[i2].z = emVar.c() ? s44Var.f2 : null;
                 arrayList.add(b44Var);
             }
         }

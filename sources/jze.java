@@ -1,23 +1,36 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.RandomAccess;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class jze {
-    public static ArrayList a(Object... objArr) {
-        int length = objArr.length;
-        e3e.b(length, "arraySize");
-        ArrayList arrayList = new ArrayList(twe.d(length + 5 + (length / 10)));
-        Collections.addAll(arrayList, objArr);
-        return arrayList;
+public final class jze extends afe {
+    private static final jze zzb;
+    private int zzd;
+    private int zze;
+
+    static {
+        jze jzeVar = new jze();
+        zzb = jzeVar;
+        afe.k(jze.class, jzeVar);
     }
 
-    public static AbstractList b(List list, xu4 xu4Var) {
-        return list instanceof RandomAccess ? new fc6(list, xu4Var) : new gc6(list, xu4Var);
+    @Override // afe
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new rne(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", w3e.g});
+        }
+        if (i2 == 3) {
+            return new jze();
+        }
+        if (i2 == 4) {
+            return new c2e(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

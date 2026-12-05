@@ -1,93 +1,75 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class z5b {
-    public static final z5b f = new z5b(vzb.b, 0, 0, 0);
-    public final int a;
-    public final vzb b;
-    public final int c;
-    public final int d;
-    public final byte e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-    public z5b(vzb vzbVar, int i, int i2, int i3) {
-        this.b = vzbVar;
-        this.a = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i2 > 62 ? (byte) 21 : i2 > 31 ? (byte) 20 : i2 > 0 ? (byte) 10 : (byte) 0;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class z5b extends bf0 {
+    public rwa H;
+    private Path I;
+    public final RectF J;
+    public final Drawable K;
+
+    public z5b(Context context, Context context2) {
+        super(context);
+        this.I = new Path();
+        this.J = new RectF();
+        this.K = a10.e(context2, R.drawable.large_locked_post);
     }
 
-    public final z5b a(int i) {
-        vzb vzbVar = this.b;
-        int i2 = this.a;
-        int i3 = this.d;
-        if (i2 == 4 || i2 == 2) {
-            int[] iArr = wj5.b[i2];
-            i2 = 0;
-            int i4 = iArr[0];
-            int i5 = 65535 & i4;
-            int i6 = i4 >> 16;
-            vzbVar.getClass();
-            i3 += i6;
-            vzbVar = new vra(vzbVar, i5, i6);
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        z5b z5bVar;
+        Canvas canvas2;
+        super.dispatchDraw(canvas);
+        rwa rwaVar = this.H;
+        if (rwaVar == null) {
+            rwaVar = rwa.e(this);
+            this.H = rwaVar;
         }
-        int i7 = this.c;
-        int i8 = (i7 == 0 || i7 == 31) ? 18 : i7 == 62 ? 9 : 8;
-        int i9 = i7 + 1;
-        z5b z5bVar = new z5b(vzbVar, i2, i9, i3 + i8);
-        return i9 == 2078 ? z5bVar.b(i + 1) : z5bVar;
-    }
-
-    public final z5b b(int i) {
-        int i2 = this.c;
-        if (i2 == 0) {
-            return this;
+        if (rwaVar != null) {
+            float width = getWidth();
+            float height = getHeight();
+            RectF rectF = this.J;
+            rectF.set(0.0f, 0.0f, width, height);
+            this.I.rewind();
+            this.I.addRoundRect(rectF, pl.M(24.0f), pl.M(24.0f), Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.I);
+            z5bVar = this;
+            canvas2 = canvas;
+            this.H.c(canvas2, z5bVar, getWidth(), getHeight(), 1.0f, false);
+            canvas2.restore();
+        } else {
+            z5bVar = this;
+            canvas2 = canvas;
         }
-        vzb vzbVar = this.b;
-        vzbVar.getClass();
-        return new z5b(new oj0(vzbVar, i - i2, i2), this.a, 0, this.d);
+        int width2 = z5bVar.getWidth();
+        Drawable drawable = z5bVar.K;
+        drawable.setBounds((width2 - drawable.getIntrinsicWidth()) / 2, (z5bVar.getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + z5bVar.getWidth()) / 2, (drawable.getIntrinsicHeight() + z5bVar.getHeight()) / 2);
+        drawable.draw(canvas2);
     }
 
-    public final boolean c(z5b z5bVar) {
-        int i = this.d + (wj5.b[this.a][z5bVar.a] >> 16);
-        int i2 = z5bVar.c;
-        int i3 = this.c;
-        if (i3 < i2) {
-            i += z5bVar.e - this.e;
-        } else if (i3 > i2 && i2 > 0) {
-            i += 10;
+    @Override // bf0, android.view.View
+    public final void onAttachedToWindow() {
+        rwa rwaVar = this.H;
+        if (rwaVar != null) {
+            rwaVar.a(this);
         }
-        return i <= z5bVar.d;
+        super.onAttachedToWindow();
     }
 
-    public final z5b d(int i, int i2) {
-        int i3 = this.d;
-        vzb vzbVar = this.b;
-        int i4 = this.a;
-        if (i != i4) {
-            int i5 = wj5.b[i4][i];
-            int i6 = 65535 & i5;
-            int i7 = i5 >> 16;
-            vzbVar.getClass();
-            i3 += i7;
-            vzbVar = new vra(vzbVar, i6, i7);
+    @Override // bf0, android.view.View
+    public final void onDetachedFromWindow() {
+        rwa rwaVar = this.H;
+        if (rwaVar != null) {
+            rwaVar.b(this);
         }
-        int i8 = i == 2 ? 4 : 5;
-        vzbVar.getClass();
-        return new z5b(new vra(vzbVar, i2, i8), i, 0, i3 + i8);
-    }
-
-    public final z5b e(int i, int i2) {
-        int i3 = this.a;
-        int i4 = i3 == 2 ? 4 : 5;
-        int i5 = wj5.d[i3][i];
-        vzb vzbVar = this.b;
-        vzbVar.getClass();
-        return new z5b(new vra(new vra(vzbVar, i5, i4), i2, 5), i3, 0, this.d + i4 + 5);
-    }
-
-    public final String toString() {
-        return String.format("%s bits=%d bytes=%d", wj5.a[this.a], Integer.valueOf(this.d), Integer.valueOf(this.c));
+        super.onDetachedFromWindow();
     }
 }

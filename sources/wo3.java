@@ -3,7 +3,7 @@
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.d;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wo3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -24,15 +24,15 @@ public final /* synthetic */ class wo3 implements Runnable {
         switch (b) {
             case 0:
                 byte b2 = dp3Var.r;
-                if ((b2 == 3 || b2 == 4) && !vh3.B(dp3Var.f.a.F3)) {
+                if ((b2 == 3 || b2 == 4) && !uh3.B(dp3Var.f.a.F3)) {
                     dp3Var.w.setIsland(true);
                     break;
                 }
                 break;
             case 1:
-                wy1 wy1Var = dp3Var.f.a.F0;
-                if (wy1Var != null) {
-                    wy1Var.requestFocus();
+                vy1 vy1Var = dp3Var.f.a.F0;
+                if (vy1Var != null) {
+                    vy1Var.requestFocus();
                     break;
                 }
                 break;
@@ -44,15 +44,15 @@ public final /* synthetic */ class wo3 implements Runnable {
             case 3:
                 d dVar = dp3Var.f;
                 String B = dp3Var.B();
-                xl3 xl3Var = new xl3(dp3Var, (byte) 3);
+                wl3 wl3Var = new wl3(dp3Var, (byte) 3);
                 ChatActivityEnterView chatActivityEnterView2 = dVar.a;
                 int i = ChatActivityEnterView.Y7;
-                chatActivityEnterView2.m1(B, xl3Var);
+                chatActivityEnterView2.m1(B, wl3Var);
                 break;
             case 4:
-                wy1 wy1Var2 = dp3Var.f.a.F0;
-                if (wy1Var2 != null) {
-                    wy1Var2.requestFocus();
+                vy1 vy1Var2 = dp3Var.f.a.F0;
+                if (vy1Var2 != null) {
+                    vy1Var2.requestFocus();
                     break;
                 }
                 break;
@@ -75,13 +75,13 @@ public final /* synthetic */ class wo3 implements Runnable {
                 }
                 break;
             case 8:
-                dp3Var.b(0.0f, 320L, k63.h);
+                dp3Var.b(0.0f, 320L, j63.h);
                 pl.f3(new wo3(dp3Var, (byte) 11), 360L);
                 break;
             case 9:
                 if (!dp3Var.s()) {
                     dp3Var.f.d(null);
-                    dp3Var.b(0.0f, 240L, k63.g);
+                    dp3Var.b(0.0f, 240L, j63.g);
                     break;
                 }
                 break;

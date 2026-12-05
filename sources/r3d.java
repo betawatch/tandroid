@@ -1,16 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.graphics.Bitmap;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class r3d extends t3d {
-    public final /* synthetic */ ju d;
+public final class r3d {
+    public final skc a;
+    public int b;
+    public Bitmap c;
 
-    public r3d(ju juVar) {
-        this.d = juVar;
-    }
-
-    public final void a() {
-        invalidateSelf();
-        this.d.P.setContentDescription(qf6.M0(2131750539, null));
+    public r3d(byte b) {
+        switch (b) {
+            case 1:
+                this.a = new skc();
+                break;
+            default:
+                this.a = new skc();
+                this.b = -1;
+                break;
+        }
     }
 }

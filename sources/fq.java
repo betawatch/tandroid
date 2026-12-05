@@ -9,9 +9,9 @@ import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class fq extends bj2 {
+public final class fq extends aj2 {
     public boolean E;
     public final eq r;
     public Drawable s;
@@ -28,43 +28,43 @@ public final class fq extends bj2 {
         this.r = eqVar;
     }
 
-    @Override // bj2
-    public final void D(AttributeSet attributeSet, int i) {
-        super.D(attributeSet, R.attr.seekBarStyle);
+    @Override // aj2
+    public final void E(AttributeSet attributeSet, int i) {
+        super.E(attributeSet, R.attr.seekBarStyle);
         eq eqVar = this.r;
         Context context = eqVar.getContext();
-        int[] iArr = g79.g;
-        ys9 v = ys9.v(context, attributeSet, iArr, R.attr.seekBarStyle);
-        TypedArray typedArray = (TypedArray) v.c;
-        knc.k(eqVar, eqVar.getContext(), iArr, attributeSet, (TypedArray) v.c, R.attr.seekBarStyle);
-        Drawable p = v.p(0);
-        if (p != null) {
-            eqVar.setThumb(p);
+        int[] iArr = p89.g;
+        du9 u = du9.u(context, attributeSet, iArr, R.attr.seekBarStyle);
+        TypedArray typedArray = (TypedArray) u.c;
+        zoc.k(eqVar, eqVar.getContext(), iArr, attributeSet, (TypedArray) u.c, R.attr.seekBarStyle);
+        Drawable n = u.n(0);
+        if (n != null) {
+            eqVar.setThumb(n);
         }
-        Drawable o = v.o(1);
+        Drawable l = u.l(1);
         Drawable drawable = this.s;
         if (drawable != null) {
             drawable.setCallback(null);
         }
-        this.s = o;
-        if (o != null) {
-            o.setCallback(eqVar);
-            o.setLayoutDirection(eqVar.getLayoutDirection());
-            if (o.isStateful()) {
-                o.setState(eqVar.getDrawableState());
+        this.s = l;
+        if (l != null) {
+            l.setCallback(eqVar);
+            l.setLayoutDirection(eqVar.getLayoutDirection());
+            if (l.isStateful()) {
+                l.setState(eqVar.getDrawableState());
             }
             V();
         }
         eqVar.invalidate();
         if (typedArray.hasValue(3)) {
-            this.x = et3.b(typedArray.getInt(3, -1), this.x);
+            this.x = ft3.b(typedArray.getInt(3, -1), this.x);
             this.E = true;
         }
         if (typedArray.hasValue(2)) {
-            this.w = v.n(2);
+            this.w = u.j(2);
             this.y = true;
         }
-        v.y();
+        u.x();
         V();
     }
 

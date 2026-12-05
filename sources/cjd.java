@@ -1,59 +1,49 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class cjd implements xv7 {
-    public static final /* synthetic */ cjd b = new cjd(0);
-    public static final /* synthetic */ cjd c = new cjd(1);
-    public static final /* synthetic */ cjd d = new cjd(2);
-    public static final /* synthetic */ cjd e = new cjd(3);
-    public static final /* synthetic */ cjd f = new cjd(4);
-    public static final /* synthetic */ cjd g = new cjd(5);
-    public static final /* synthetic */ cjd h = new cjd(6);
-    public static final /* synthetic */ cjd i = new cjd(7);
-    public final /* synthetic */ byte a;
+public final class cjd implements fkd {
+    public final byte a;
 
-    public /* synthetic */ cjd(byte b2) {
-        this.a = b2;
+    /* JADX WARN: Multi-variable type inference failed */
+    public cjd(int i) {
+        this.a = i;
     }
 
-    @Override // p54
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                Map.Entry entry = (Map.Entry) obj;
-                yv7 yv7Var = (yv7) obj2;
-                yv7Var.a(ijd.f, entry.getKey());
-                yv7Var.a(ijd.g, entry.getValue());
-                return;
-            case 1:
-                throw new s54("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
-            case 2:
-                Map.Entry entry2 = (Map.Entry) obj;
-                yv7 yv7Var2 = (yv7) obj2;
-                yv7Var2.a(yjd.f, entry2.getKey());
-                yv7Var2.a(yjd.g, entry2.getValue());
-                return;
-            case 3:
-                throw new s54("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
-            case 4:
-                Map.Entry entry3 = (Map.Entry) obj;
-                yv7 yv7Var3 = (yv7) obj2;
-                yv7Var3.a(ytd.f, entry3.getKey());
-                yv7Var3.a(ytd.g, entry3.getValue());
-                return;
-            case 5:
-                throw new s54("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
-            case 6:
-                Map.Entry entry4 = (Map.Entry) obj;
-                yv7 yv7Var4 = (yv7) obj2;
-                yv7Var4.a(cwd.f, entry4.getKey());
-                yv7Var4.a(cwd.g, entry4.getValue());
-                return;
-            default:
-                throw new s54("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return fkd.class;
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof fkd)) {
+            return false;
+        }
+        fkd fkdVar = (fkd) obj;
+        return this.a == fkdVar.zza() && xjd.a.equals(fkdVar.zzb());
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (xjd.a.hashCode() ^ 2041407134);
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + xjd.a + ')';
+    }
+
+    @Override // fkd
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override // fkd
+    public final xjd zzb() {
+        return xjd.a;
     }
 }

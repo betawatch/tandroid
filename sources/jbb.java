@@ -1,27 +1,31 @@
 // default package
 
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class jbb extends TL_stories.StoryItem {
-    public final kbb a;
+public final class jbb extends ndc {
+    public final /* synthetic */ StickersActivity b;
 
-    public jbb(kbb kbbVar, long j, TL_bots.botPreviewMedia botpreviewmedia) {
-        this.a = kbbVar;
-        this.dialogId = j;
-        TLRPC.MessageMedia messageMedia = botpreviewmedia.media;
-        this.media = messageMedia;
-        TLRPC.Document document = messageMedia.document;
-        if (document != null) {
-            document.date = botpreviewmedia.date;
-            return;
-        }
-        TLRPC.Photo photo = messageMedia.photo;
-        if (photo != null) {
-            photo.date = botpreviewmedia.date;
-        }
+    public jbb(StickersActivity stickersActivity) {
+        this.b = stickersActivity;
+    }
+
+    @Override // ndc
+    public final void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z) {
+        int i;
+        StickersActivity stickersActivity = this.b;
+        i = ((e) stickersActivity).currentAccount;
+        sw6.d0(i).i2(stickersActivity.getParentActivity(), stickerSetCovered, 2, this.b, false, false);
+    }
+
+    @Override // ndc
+    public final void h(TLRPC.StickerSetCovered stickerSetCovered) {
+        int i;
+        StickersActivity stickersActivity = this.b;
+        i = ((e) stickersActivity).currentAccount;
+        sw6.d0(i).i2(stickersActivity.getParentActivity(), stickerSetCovered, 0, this.b, false, false);
     }
 }

@@ -1,19 +1,35 @@
 // default package
 
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-@Retention(RetentionPolicy.RUNTIME)
-/* loaded from: classes.dex */
-public @interface gb3 {
-    String c() default "";
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gb3 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jb3 b;
 
-    String f() default "";
+    public /* synthetic */ gb3(jb3 jb3Var, byte b) {
+        this.a = b;
+        this.b = jb3Var;
+    }
 
-    int[] l() default {};
-
-    String m() default "";
-
-    int v() default 1;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        byte b2 = 1;
+        jb3 jb3Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
+                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
+                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
+                jb3Var.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new gb3(jb3Var, b2));
+                break;
+            default:
+                jb3Var.getMessagesController().a3(true);
+                break;
+        }
+    }
 }

@@ -1,145 +1,38 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_update;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vec implements nd {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ efc b;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class vec {
-    public final int a;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean g;
-    public final ArrayList b = new ArrayList();
-    public final rec f = new rec(this, 0);
-
-    public vec(int i) {
-        this.a = i;
-        if (this.c || this.d) {
-            return;
-        }
-        this.d = true;
-        pj7.a0(i).a.b(new rec(this, (byte) 2));
+    public /* synthetic */ vec(efc efcVar, byte b) {
+        this.a = b;
+        this.b = efcVar;
     }
 
-    public final void a() {
-        this.b.clear();
-        d();
-        es7.f(this.a).k(es7.e3, new Object[0]);
-        e();
-    }
-
-    public final void b(TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
-        ArrayList arrayList;
-        int i = 0;
-        while (true) {
-            arrayList = this.b;
-            if (i >= arrayList.size()) {
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        byte b = this.a;
+        efc efcVar = this.b;
+        switch (b) {
+            case 0:
+                efcVar.finishFragment();
                 break;
-            }
-            uec uecVar = (uec) arrayList.get(i);
-            if (uecVar != null && !uecVar.a && uecVar.b == tL_updateNewAuthorization.hash) {
-                arrayList.remove(i);
-                i--;
-            }
-            i++;
-        }
-        if (tL_updateNewAuthorization.unconfirmed) {
-            arrayList.add(new uec(this, tL_updateNewAuthorization));
-        }
-        es7.f(this.a).k(es7.e3, new Object[0]);
-        e();
-        d();
-    }
-
-    public final void c(TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                arrayList.add(new uec(this, tL_updateNewBotConnection));
-                es7.f(this.a).k(es7.e3, new Object[0]);
-                e();
-                d();
-                return;
-            }
-            uec uecVar = (uec) arrayList.get(i);
-            if (uecVar != null && uecVar.a && uecVar.c == tL_updateNewBotConnection.bot_id) {
-                arrayList.remove(i);
-                i--;
-            }
-            i++;
-        }
-    }
-
-    public final void d() {
-        if (this.g) {
-            return;
-        }
-        byte b = 1;
-        if (this.d) {
-            this.e = true;
-        } else {
-            this.g = true;
-            pj7.a0(this.a).a.b(new rec(this, b));
-        }
-    }
-
-    public final void e() {
-        rec recVar = this.f;
-        pl.r(recVar);
-        ArrayList arrayList = this.b;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        int size = arrayList.size();
-        int i = 0;
-        long j = Long.MAX_VALUE;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            j = Math.min(j, ((uec) obj).a());
-        }
-        if (j == Long.MAX_VALUE) {
-            return;
-        }
-        pl.f3(recVar, Math.max(0L, j * 1000));
-    }
-
-    public final void f(boolean z, ArrayList arrayList, qic qicVar) {
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        boolean[] zArr = new boolean[arrayList2.size()];
-        qic[] qicVarArr = new qic[arrayList2.size()];
-        for (int i = 0; i < arrayList2.size(); i++) {
-            qicVarArr[i] = new p42(zArr, i, z, (uec) arrayList2.get(i));
-        }
-        Utilities.B(new af7((Object) this, (Object) zArr, (Object) arrayList2, z, (Object) qicVar, (byte) 24), qicVarArr);
-        if (z) {
-            HashSet hashSet = new HashSet();
-            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                hashSet.add(Long.valueOf(((uec) arrayList2.get(i2)).b));
-            }
-            int i3 = 0;
-            while (true) {
-                ArrayList arrayList3 = this.b;
-                if (i3 >= arrayList3.size()) {
-                    break;
-                }
-                if (hashSet.contains(Long.valueOf(((uec) arrayList3.get(i3)).b))) {
-                    arrayList3.remove(i3);
-                    i3--;
-                }
-                i3++;
-            }
-            if (hashSet.isEmpty()) {
-                return;
-            }
-            d();
-            es7.f(this.a).k(es7.e3, new Object[0]);
-            e();
+            case 1:
+                efcVar.G0();
+                efcVar.finishFragment();
+                break;
+            case 2:
+                efcVar.S = "";
+                efcVar.J0(false);
+                break;
+            case 3:
+                efcVar.o0();
+                break;
+            default:
+                efcVar.u0();
+                break;
         }
     }
 }

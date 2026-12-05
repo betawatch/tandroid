@@ -3,7 +3,7 @@
 import android.net.Uri;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class ca {
     public static final String h;
@@ -20,14 +20,14 @@ public final class ca {
     public static final String s;
     public final int a;
     public final Uri[] b;
-    public final dx6[] c;
+    public final nx6[] c;
     public final int[] d;
     public final long[] e;
     public final String[] f;
     public final da[] g;
 
     static {
-        String str = hic.a;
+        String str = wjc.a;
         h = "0";
         i = "1";
         j = "2";
@@ -42,16 +42,16 @@ public final class ca {
         s = "b";
     }
 
-    public ca(int i2, int[] iArr, dx6[] dx6VarArr, long[] jArr, String[] strArr, da[] daVarArr) {
+    public ca(int i2, int[] iArr, nx6[] nx6VarArr, long[] jArr, String[] strArr, da[] daVarArr) {
         Uri uri;
         int i3 = 0;
-        v2f.f(iArr.length == dx6VarArr.length);
-        v2f.f(iArr.length == daVarArr.length);
+        q4f.f(iArr.length == nx6VarArr.length);
+        q4f.f(iArr.length == daVarArr.length);
         this.a = i2;
         this.d = iArr;
-        this.c = dx6VarArr;
+        this.c = nx6VarArr;
         this.e = jArr;
-        this.b = new Uri[dx6VarArr.length];
+        this.b = new Uri[nx6VarArr.length];
         while (true) {
             Uri[] uriArr = this.b;
             if (i3 >= uriArr.length) {
@@ -59,13 +59,13 @@ public final class ca {
                 this.g = daVarArr;
                 return;
             }
-            dx6 dx6Var = dx6VarArr[i3];
-            if (dx6Var == null) {
+            nx6 nx6Var = nx6VarArr[i3];
+            if (nx6Var == null) {
                 uri = null;
             } else {
-                yw6 yw6Var = dx6Var.b;
-                yw6Var.getClass();
-                uri = yw6Var.a;
+                ix6 ix6Var = nx6Var.b;
+                ix6Var.getClass();
+                uri = ix6Var.a;
             }
             uriArr[i3] = uri;
             i3++;

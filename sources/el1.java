@@ -1,49 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class el1 extends dl1 {
-    public final /* synthetic */ byte a;
+public final class el1 extends cl1 {
+    public final char a;
     public final char b;
 
-    public /* synthetic */ el1(char c, byte b) {
-        this.a = b;
-        this.b = c;
+    public el1(char c, char c2) {
+        this.a = c;
+        this.b = c2;
     }
 
-    @Override // hl1
+    @Override // gl1
     public final boolean b(char c) {
-        switch (this.a) {
-            case 0:
-                if (c == this.b) {
-                }
-                break;
-            default:
-                if (c != this.b) {
-                }
-                break;
-        }
-        return false;
-    }
-
-    @Override // dl1, hl1
-    public final hl1 c() {
-        switch (this.a) {
-            case 0:
-                return new el1(this.b, (byte) 1);
-            default:
-                return new el1(this.b, (byte) 0);
-        }
+        return c == this.a || c == this.b;
     }
 
     public final String toString() {
-        byte b = this.a;
-        char c = this.b;
-        switch (b) {
-            case 0:
-                return "CharMatcher.is('" + hl1.d(c) + "')";
-            default:
-                return "CharMatcher.isNot('" + hl1.d(c) + "')";
-        }
+        return "CharMatcher.anyOf(\"" + gl1.d(this.a) + gl1.d(this.b) + "\")";
     }
 }

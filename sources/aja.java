@@ -1,34 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class aja extends lp {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ zja d;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ aja(zja zjaVar, byte b) {
-        this.c = b;
-        this.d = zjaVar;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public abstract class aja extends LinearLayout {
+    public TextView a;
+    public ya6 b;
+    public TextView c;
+    public TextView d;
+    public int e;
+    public int f;
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 
-    @Override // lp
-    public final int i(int i) {
-        byte b = this.c;
-        zja zjaVar = this.d;
-        switch (b) {
-            case 0:
-                if (i == 0) {
-                    return zjaVar.y1.J;
-                }
-                return 1;
-            case 1:
-                wja wjaVar = zjaVar.D1;
-                return (i == wjaVar.x || i == wjaVar.y || i == wjaVar.E || i == wjaVar.G || wjaVar.d(i) == 0) ? 4 : 1;
-            default:
-                if (i == 0) {
-                    return zjaVar.z1.J;
-                }
-                return 1;
+    public void setType(int i) {
+        int i2 = this.f;
+        TextView textView = this.c;
+        ya6 ya6Var = this.b;
+        TextView textView2 = this.a;
+        TextView textView3 = this.d;
+        this.e = i;
+        if (i != 0) {
+            if (i == 1) {
+                textView2.setText(ag6.M0(2131742302, null));
+                ya6Var.setText(ag6.M0(2131742301, null));
+                textView.setText(ag6.M0(2131742299, null));
+                textView3.setVisibility(0);
+                textView3.setText(ag6.M0(2131742300, null));
+                return;
+            }
+            if (i == 2) {
+                textView2.setText(ag6.M0(2131749289, null));
+                ya6Var.setText(ag6.M0(2131749290, null));
+                textView.setText(ag6.M0(2131749291, null));
+                textView3.setVisibility(8);
+                return;
+            }
+            return;
         }
+        textView2.setText(ag6.a0(null, null, 2131752113, wub.l(new StringBuilder("+"), kh7.s1(i2).X1(Long.valueOf(nic.h(i2).n)).phone, nd8.g())));
+        String M0 = ag6.M0(2131752112, null);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
+        int indexOf = M0.indexOf("**");
+        int lastIndexOf = M0.lastIndexOf("**");
+        if (indexOf >= 0 && lastIndexOf >= 0 && indexOf != lastIndexOf) {
+            spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 2, (CharSequence) "");
+            spannableStringBuilder.replace(indexOf, indexOf + 2, (CharSequence) "");
+            try {
+                spannableStringBuilder.setSpan(new vfc(ag6.M0(2131752111, null), (cub) null), indexOf, lastIndexOf - 2, 33);
+            } catch (Exception e) {
+                ef4.g(e, true);
+            }
+        }
+        ya6Var.setText(spannableStringBuilder);
+        textView.setText(ag6.M0(2131752109, null));
+        textView3.setVisibility(0);
+        textView3.setText(ag6.M0(2131752110, null));
     }
 }

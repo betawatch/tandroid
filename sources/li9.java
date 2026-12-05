@@ -1,15 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class li9 extends em {
-    @Override // em, android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return pl.M(24.0f);
+import j$.util.DesugarCollections;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.List;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public abstract class li9 {
+    public final mr4 a;
+    public final rs5 b;
+    public final long c;
+    public final List d;
+    public final g99 e;
+
+    public li9(mr4 mr4Var, rs5 rs5Var, g6a g6aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        q4f.f(!rs5Var.isEmpty());
+        this.a = mr4Var;
+        this.b = rs5.q(rs5Var);
+        this.d = DesugarCollections.unmodifiableList(arrayList);
+        this.e = g6aVar.b(this);
+        long j = g6aVar.c;
+        long j2 = g6aVar.b;
+        String str = wjc.a;
+        this.c = wjc.b0(j, 1000000L, j2, RoundingMode.DOWN);
     }
 
-    @Override // em, android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return pl.M(24.0f);
+    public String a() {
+        return null;
+    }
+
+    public abstract i83 b();
+
+    public g99 c() {
+        return null;
     }
 }

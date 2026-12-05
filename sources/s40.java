@@ -1,29 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public interface s40 {
-    void A();
+    void I(tj5 tj5Var);
 
-    void A0(long j, int i, long j2);
+    void W();
 
-    void K(lj5 lj5Var);
+    void d0(Exception exc);
 
-    void Y();
+    void e(int i);
 
-    void f(int i);
-
-    void g0(Exception exc);
+    void f0();
 
     void i(boolean z);
 
-    void j0();
-
     void m(long j);
 
-    void s(lj5 lj5Var);
+    void r(tj5 tj5Var);
 
-    void u0();
+    void t0();
 
-    void z();
+    void u();
+
+    void y();
+
+    void z0(long j, int i, long j2);
 }

@@ -8,9 +8,9 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LanguageSelectActivity;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xd implements nd, c48 {
+public final /* synthetic */ class xd implements nd, l58 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ LaunchActivity b;
 
@@ -19,10 +19,10 @@ public final /* synthetic */ class xd implements nd, c48 {
         this.b = launchActivity;
     }
 
-    @Override // c48
-    public final void a(e48 e48Var) {
+    @Override // l58
+    public final void i(n58 n58Var) {
         String str = LaunchActivity.C1;
-        mka.A = false;
+        tla.A = false;
         LaunchActivity launchActivity = this.b;
         Intent intent = launchActivity.K0;
         if (intent != null) {
@@ -50,11 +50,11 @@ public final /* synthetic */ class xd implements nd, c48 {
                 launchActivity.r0.getView().setVisibility(0);
             }
         }
-        es7.e().k(es7.o0, e48Var);
+        rt7.e().k(rt7.q0, n58Var);
         try {
-            fu7.n(ygc.t0).Y();
+            qv7.n(nic.t0).Y();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
         }
     }
 
@@ -70,7 +70,7 @@ public final /* synthetic */ class xd implements nd, c48 {
                     launchActivity.startActivity(intent);
                     break;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ef4.g(e, true);
                     return;
                 }
             case 1:
@@ -81,7 +81,7 @@ public final /* synthetic */ class xd implements nd, c48 {
                 break;
             default:
                 String str = LaunchActivity.C1;
-                ah7.s1(launchActivity.P).K3(2);
+                kh7.s1(launchActivity.P).K3(2);
                 break;
         }
     }

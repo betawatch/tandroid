@@ -1,24 +1,20 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class gb5 extends View {
-    public final /* synthetic */ fd5 a;
+public final class gb5 extends ke9 {
+    public final /* synthetic */ nd5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gb5(fd5 fd5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.a = fd5Var;
+    public gb5(nd5 nd5Var) {
+        this.a = nd5Var;
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        if (getAlpha() != f) {
-            super.setAlpha(f);
-            this.a.D0();
-        }
+    @Override // ke9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        nd5 nd5Var = this.a;
+        nd5Var.b.invalidate();
+        nd5Var.P3.invalidate();
     }
 }

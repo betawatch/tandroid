@@ -1,36 +1,37 @@
 // default package
 
-import android.os.Looper;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class sl8 {
-    public final rl8 a;
-    public final e94 b;
-    public byte c;
-    public Object d;
-    public final Looper e;
-    public boolean f;
+public abstract class sl8 {
+    public static final Method a;
 
-    public sl8(e94 e94Var, rl8 rl8Var, wxb wxbVar, int i, Looper looper) {
-        this.b = e94Var;
-        this.a = rl8Var;
-        this.e = looper;
-    }
-
-    public final synchronized void a(boolean z) {
-        notifyAll();
-    }
-
-    public final void b() {
-        v2f.p(!this.f);
-        this.f = true;
-        e94 e94Var = this.b;
-        if (!e94Var.a0 && e94Var.r.getThread().isAlive()) {
-            e94Var.h.c(14, this).b();
-        } else {
-            amd.f("ExoPlayerImplInternal", "Ignoring messages sent after release.");
-            a(false);
+    static {
+        Method method;
+        Method[] methods = Throwable.class.getMethods();
+        methods.getClass();
+        int length = methods.length;
+        int i = 0;
+        while (true) {
+            method = null;
+            if (i >= length) {
+                break;
+            }
+            Method method2 = methods[i];
+            if (yv5.a(method2.getName(), "addSuppressed")) {
+                Class<?>[] parameterTypes = method2.getParameterTypes();
+                parameterTypes.getClass();
+                if (yv5.a(parameterTypes.length == 1 ? parameterTypes[0] : null, Throwable.class)) {
+                    method = method2;
+                    break;
+                }
+            }
+            i++;
+        }
+        a = method;
+        int length2 = methods.length;
+        for (int i2 = 0; i2 < length2 && !yv5.a(methods[i2].getName(), "getSuppressed"); i2++) {
         }
     }
 }

@@ -1,42 +1,39 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class mgf extends o35 {
-    @Override // gh0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
+public final class mgf extends rrf {
+    private static final mgf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+
+    static {
+        mgf mgfVar = new mgf();
+        zzb = mgfVar;
+        rrf.e(mgf.class, mgfVar);
+    }
+
+    @Override // rrf
+    public final Object h(int i, rrf rrfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new otf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဋ\u0000\u0002ဋ\u0001\u0003᠌\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", gl2.s, "zzh"});
+        }
+        if (i2 == 3) {
+            return new mgf();
+        }
+        if (i2 == 4) {
+            return new rle(zzb);
+        }
+        if (i2 != 5) {
             return null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastService");
-        return queryLocalInterface instanceof xid ? (xid) queryLocalInterface : new xid(iBinder, "com.google.android.gms.cast.internal.ICastService", (byte) 3);
-    }
-
-    @Override // gh0
-    public final bb4[] f() {
-        return vpd.e;
-    }
-
-    @Override // gh0
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override // gh0
-    public final String l() {
-        return "com.google.android.gms.cast.internal.ICastService";
-    }
-
-    @Override // gh0
-    public final String n() {
-        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
-    }
-
-    @Override // gh0
-    public final boolean x() {
-        return true;
+        return zzb;
     }
 }

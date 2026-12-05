@@ -1,111 +1,231 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.util.Pair;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public abstract class wp6 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public a01 c;
-    public long d;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class wp6 extends pbd {
+    public final boolean l;
+    public final mzb m;
+    public final kzb n;
+    public up6 o;
+    public tp6 p;
+    public boolean q;
+    public boolean r;
+    public boolean s;
 
-    public final void a(ArrayList arrayList, boolean z) {
-        TextView textView = this.b;
-        a01 a01Var = this.c;
-        super.setEnabled(z);
-        TextView textView2 = this.a;
-        if (arrayList != null) {
-            arrayList.add(ObjectAnimator.ofFloat(textView2, "alpha", z ? 1.0f : 0.5f));
-            arrayList.add(ObjectAnimator.ofFloat(a01Var, "alpha", z ? 1.0f : 0.5f));
-            arrayList.add(ObjectAnimator.ofFloat(textView, "alpha", z ? 1.0f : 0.5f));
+    public wp6(qh0 qh0Var, boolean z) {
+        super(qh0Var);
+        this.l = z && qh0Var.j();
+        this.m = new mzb();
+        this.n = new kzb();
+        nzb h = qh0Var.h();
+        if (h == null) {
+            this.o = new up6(new vp6(qh0Var.i()), mzb.p, up6.h);
         } else {
-            textView2.setAlpha(z ? 1.0f : 0.5f);
-            a01Var.setAlpha(z ? 1.0f : 0.5f);
-            textView.setAlpha(z ? 1.0f : 0.5f);
+            this.o = new up6(h, null, null);
+            this.s = true;
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return true;
-    }
-
-    public long getSize() {
-        return this.d;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.drawLine(qf6.a0 ? 0.0f : pl.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qf6.a0 ? pl.M(20.0f) : 0), getMeasuredHeight() - 1, wtb.j0);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.onInterceptTouchEvent(motionEvent);
-        }
-        return true;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(80.0f), TLObject.FLAG_30));
-        setMeasuredDimension(View.MeasureSpec.getSize(i), pl.M(80.0f));
-        int measuredWidth = getMeasuredWidth() - pl.M(42.0f);
-        TextView textView = this.b;
-        textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pl.M(30.0f), TLObject.FLAG_30));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(a10.d(8.0f, measuredWidth - textView.getMeasuredWidth(), pl.M(10.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(30.0f), TLObject.FLAG_30));
-        this.c.measure(op8.f(20.0f, getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(30.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.onTouchEvent(motionEvent);
-        }
-        return true;
-    }
-
-    public void setSize(long j) {
-        float max;
-        float f;
-        float f2;
-        this.d = j;
-        this.b.setText(qf6.a0("AutodownloadSizeLimitUpTo", null, 2131753757, pl.j0(j, false, false)));
-        long j2 = j - 512000;
-        if (j2 < 536576) {
-            f2 = Math.max(0.0f, j2 / 536576.0f) * 0.25f;
-        } else {
-            long j3 = j - 1048576;
-            if (j3 < 9437184) {
-                f2 = (Math.max(0.0f, j3 / 9437184.0f) * 0.25f) + 0.25f;
+    /* JADX WARN: Removed duplicated region for block: B:12:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0083  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x008f  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x00c9  */
+    @Override // pbd
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void A(nzb nzbVar) {
+        long j;
+        up6 up6Var;
+        tp6 tp6Var;
+        Object obj;
+        d47 a;
+        up6 up6Var2;
+        if (this.r) {
+            up6 up6Var3 = this.o;
+            this.o = new up6(nzbVar, up6Var3.f, up6Var3.g);
+            tp6 tp6Var2 = this.p;
+            if (tp6Var2 != null) {
+                D(tp6Var2.h);
+            }
+        } else if (nzbVar.p()) {
+            if (this.s) {
+                up6 up6Var4 = this.o;
+                up6Var2 = new up6(nzbVar, up6Var4.f, up6Var4.g);
             } else {
-                long j4 = j - 10485760;
-                if (j4 < 94371840) {
-                    max = Math.max(0.0f, j4 / 9.437184E7f) * 0.25f;
-                    f = 0.5f;
-                } else {
-                    max = Math.max(0.0f, (j - 104857600) / 1.9922944E9f) * 0.25f;
-                    f = 0.75f;
+                up6Var2 = new up6(nzbVar, mzb.p, up6.h);
+            }
+            this.o = up6Var2;
+        } else {
+            mzb mzbVar = this.m;
+            nzbVar.n(0, mzbVar);
+            long j2 = mzbVar.k;
+            Object obj2 = mzbVar.a;
+            tp6 tp6Var3 = this.p;
+            kzb kzbVar = this.n;
+            if (tp6Var3 != null) {
+                long j3 = tp6Var3.b;
+                this.o.g(tp6Var3.a.a, kzbVar);
+                long j4 = kzbVar.e + j3;
+                this.o.m(0, mzbVar, 0L);
+                if (j4 != mzbVar.k) {
+                    j = j4;
+                    Pair i = nzbVar.i(mzbVar, kzbVar, 0, j);
+                    Object obj3 = i.first;
+                    long longValue = ((Long) i.second).longValue();
+                    if (this.s) {
+                        up6Var = new up6(nzbVar, obj2, obj3);
+                    } else {
+                        up6 up6Var5 = this.o;
+                        up6Var = new up6(nzbVar, up6Var5.f, up6Var5.g);
+                    }
+                    this.o = up6Var;
+                    tp6Var = this.p;
+                    if (tp6Var != null && D(longValue)) {
+                        d47 d47Var = tp6Var.a;
+                        obj = d47Var.a;
+                        if (this.o.g != null && obj.equals(up6.h)) {
+                            obj = this.o.g;
+                        }
+                        a = d47Var.a(obj);
+                        this.s = true;
+                        this.r = true;
+                        n(this.o);
+                        if (a != null) {
+                            tp6 tp6Var4 = this.p;
+                            tp6Var4.getClass();
+                            tp6Var4.b(a);
+                            return;
+                        }
+                        return;
+                    }
                 }
-                f2 = max + f;
+            }
+            j = j2;
+            Pair i2 = nzbVar.i(mzbVar, kzbVar, 0, j);
+            Object obj32 = i2.first;
+            long longValue2 = ((Long) i2.second).longValue();
+            if (this.s) {
+            }
+            this.o = up6Var;
+            tp6Var = this.p;
+            if (tp6Var != null) {
+                d47 d47Var2 = tp6Var.a;
+                obj = d47Var2.a;
+                if (this.o.g != null) {
+                    obj = this.o.g;
+                }
+                a = d47Var2.a(obj);
+                this.s = true;
+                this.r = true;
+                n(this.o);
+                if (a != null) {
+                }
             }
         }
-        this.c.setProgress(Math.min(1.0f, f2));
+        a = null;
+        this.s = true;
+        this.r = true;
+        n(this.o);
+        if (a != null) {
+        }
     }
 
-    public void setText(String str) {
-        this.a.setText(str);
+    @Override // pbd
+    public final void B() {
+        if (this.l) {
+            return;
+        }
+        this.q = true;
+        y(null, this.k);
+    }
+
+    @Override // qh0
+    /* renamed from: C, reason: merged with bridge method [inline-methods] */
+    public final tp6 c(d47 d47Var, z17 z17Var, long j) {
+        tp6 tp6Var = new tp6(d47Var, z17Var, j);
+        q4f.p(tp6Var.d == null);
+        qh0 qh0Var = this.k;
+        tp6Var.d = qh0Var;
+        if (!this.r) {
+            this.p = tp6Var;
+            if (!this.q) {
+                this.q = true;
+                y(null, qh0Var);
+            }
+            return tp6Var;
+        }
+        Object obj = d47Var.a;
+        if (this.o.g != null && obj.equals(up6.h)) {
+            obj = this.o.g;
+        }
+        tp6Var.b(d47Var.a(obj));
+        return tp6Var;
+    }
+
+    public final boolean D(long j) {
+        tp6 tp6Var = this.p;
+        int b = this.o.b(tp6Var.a.a);
+        if (b == -1) {
+            return false;
+        }
+        up6 up6Var = this.o;
+        kzb kzbVar = this.n;
+        up6Var.f(b, kzbVar, false);
+        long j2 = kzbVar.d;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            j = Math.max(0L, j2 - 1);
+        }
+        tp6Var.h = j;
+        return true;
+    }
+
+    @Override // pbd, qh0
+    public final boolean a(nx6 nx6Var) {
+        return this.k.a(nx6Var);
+    }
+
+    @Override // qh0
+    public final void o(gy6 gy6Var) {
+        tp6 tp6Var = (tp6) gy6Var;
+        if (tp6Var.e != null) {
+            qh0 qh0Var = tp6Var.d;
+            qh0Var.getClass();
+            qh0Var.o(tp6Var.e);
+        }
+        if (gy6Var == this.p) {
+            this.p = null;
+        }
+    }
+
+    @Override // ys2, qh0
+    public final void q() {
+        this.r = false;
+        this.q = false;
+        super.q();
+    }
+
+    @Override // pbd, qh0
+    public final void t(nx6 nx6Var) {
+        if (this.s) {
+            up6 up6Var = this.o;
+            nzb nzbVar = up6Var.e;
+            this.o = new up6(nzbVar instanceof yzb ? new yzb(((yzb) nzbVar).e, nx6Var) : new yzb(nzbVar, nx6Var), up6Var.f, up6Var.g);
+        } else {
+            this.o = new up6(new vp6(nx6Var), mzb.p, up6.h);
+        }
+        this.k.t(nx6Var);
+    }
+
+    @Override // pbd
+    public final d47 z(d47 d47Var) {
+        Object obj = d47Var.a;
+        Object obj2 = this.o.g;
+        if (obj2 != null && obj2.equals(obj)) {
+            obj = up6.h;
+        }
+        return d47Var.a(obj);
     }
 }

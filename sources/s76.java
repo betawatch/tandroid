@@ -1,132 +1,137 @@
 // default package
 
-import android.view.View;
-import android.widget.TextView;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
+import java.util.Collection;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class s76 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k86 b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public abstract class s76 {
+    public static final HashMap a = new HashMap();
+    public static final HashMap b = new HashMap();
 
-    public /* synthetic */ s76(k86 k86Var, byte b) {
-        this.a = b;
-        this.b = k86Var;
+    public static void a(Constructor constructor, Object obj) {
+        try {
+            constructor.newInstance(obj).getClass();
+            throw new ClassCastException();
+        } catch (IllegalAccessException e) {
+            throw new RuntimeException(e);
+        } catch (InstantiationException e2) {
+            throw new RuntimeException(e2);
+        } catch (InvocationTargetException e3) {
+            throw new RuntimeException(e3);
+        }
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        k86 k86Var = this.b;
-        switch (b) {
-            case 0:
-                pl.g(k86Var.W0());
-                k86Var.dismiss();
-                break;
-            case 1:
-                y76 y76Var = k86Var.v2;
-                if (!y76Var.r) {
-                    y76Var.w.performClick();
-                    break;
-                } else {
-                    y76Var.h.performClick();
-                    break;
+    /* JADX WARN: Multi-variable type inference failed */
+    public static int b(Class cls) {
+        Constructor constructor;
+        boolean z;
+        HashMap hashMap = a;
+        Integer num = (Integer) hashMap.get(cls);
+        if (num != null) {
+            return num.intValue();
+        }
+        int i = 1;
+        if (cls.getCanonicalName() != null) {
+            int i2 = 0;
+            ArrayList arrayList = null;
+            try {
+                Package r4 = cls.getPackage();
+                String canonicalName = cls.getCanonicalName();
+                String name = r4 != null ? r4.getName() : "";
+                name.getClass();
+                if (name.length() != 0) {
+                    canonicalName.getClass();
+                    canonicalName = canonicalName.substring(name.length() + 1);
                 }
-            case 2:
-                y76 y76Var2 = k86Var.v2;
-                if (!y76Var2.r) {
-                    y76Var2.w.performClick();
-                    break;
-                } else {
-                    y76Var2.h.performClick();
-                    break;
+                canonicalName.getClass();
+                String concat = vkb.c(canonicalName, ".", "_").concat("_LifecycleAdapter");
+                if (name.length() != 0) {
+                    concat = name + '.' + concat;
                 }
-            default:
-                k86 k86Var2 = this.b;
-                int i = k86Var2.Y1;
-                HashSet hashSet = k86Var2.p2;
-                byte b2 = 1;
-                if (!k86Var2.a2) {
-                    if (i == 19 || i == 32 || k86Var2.e1()) {
-                        yh1 yh1Var = k86Var2.T1;
-                        if (!yh1Var.a) {
-                            if (!yh1Var.d || !mo0.k() || k86Var2.T1.m) {
-                                k86Var2.dismiss();
-                                break;
-                            } else {
-                                wn0.i(k86Var2.R1, k86Var2);
+                constructor = Class.forName(concat).getDeclaredConstructor(cls);
+                if (!constructor.isAccessible()) {
+                    constructor.setAccessible(true);
+                }
+            } catch (ClassNotFoundException unused) {
+                constructor = null;
+            } catch (NoSuchMethodException e) {
+                xob.d(e);
+                return 0;
+            }
+            HashMap hashMap2 = b;
+            if (constructor != null) {
+                hashMap2.put(cls, kn2.a(constructor));
+            } else {
+                ck2 ck2Var = ck2.c;
+                HashMap hashMap3 = ck2Var.b;
+                Boolean bool = (Boolean) hashMap3.get(cls);
+                if (bool != null) {
+                    z = bool.booleanValue();
+                } else {
+                    try {
+                        Method[] declaredMethods = cls.getDeclaredMethods();
+                        int length = declaredMethods.length;
+                        int i3 = 0;
+                        while (true) {
+                            if (i3 >= length) {
+                                hashMap3.put(cls, Boolean.FALSE);
+                                z = false;
                                 break;
                             }
-                        } else {
-                            k86Var2.v2.w.callOnClick();
-                            yh1 yh1Var2 = k86Var2.T1;
-                            if (yh1Var2.d && yh1Var2.l) {
-                                pl.f3(new u76(k86Var2, b2), yh1Var2.e ? 300L : 0L);
+                            if (((ly7) declaredMethods[i3].getAnnotation(ly7.class)) != null) {
+                                ck2Var.a(cls, declaredMethods);
+                                z = true;
                                 break;
                             }
+                            i3++;
+                        }
+                    } catch (NoClassDefFoundError e2) {
+                        throw new IllegalArgumentException("The observer class has some methods that use newer APIs which are not available in the current OS version. Lifecycles cannot access even other methods so you should make sure that your observer classes only access framework classes that are available in your min API level OR use lifecycle:compiler annotation processor.", e2);
+                    }
+                }
+                if (!z) {
+                    Class superclass = cls.getSuperclass();
+                    if (superclass != null && o76.class.isAssignableFrom(superclass)) {
+                        superclass.getClass();
+                        if (b(superclass) != 1) {
+                            Object obj = hashMap2.get(superclass);
+                            obj.getClass();
+                            arrayList = new ArrayList((Collection) obj);
                         }
                     }
-                } else {
-                    e eVar = k86Var2.B2;
-                    if (eVar != null) {
-                        zg0 zg0Var = new zg0();
-                        zg0Var.a = true;
-                        eVar.showAsSheet(new PremiumPreviewFragment(0, "invite_privacy"), zg0Var);
-                    }
-                }
-                if (i != 11 && i != 34) {
-                    if (!hashSet.isEmpty()) {
-                        if (i != 2) {
-                            if (i == 5) {
-                                TLRPC.User X1 = ah7.s1(k86Var2.a).X1(Long.valueOf(ygc.h(k86Var2.a).e()));
-                                ArrayList arrayList = new ArrayList();
-                                Iterator it = hashSet.iterator();
-                                while (it.hasNext()) {
-                                    arrayList.add((TLRPC.Chat) it.next());
-                                }
-                                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, k86Var2.H0, k86Var2.getContext());
-                                String G = qf6.G(arrayList.size(), "LeaveCommunities", new Object[0]);
-                                qd qdVar = alertDialog$Builder.a;
-                                qdVar.S = G;
-                                if (arrayList.size() == 1) {
-                                    qdVar.U = pl.U2(qf6.a0("ChannelLeaveAlertWithName", null, 2131752353, ((TLRPC.Chat) arrayList.get(0)).title));
-                                } else {
-                                    qdVar.U = pl.U2(qf6.a0("ChatsLeaveAlert", null, 2131752133, new Object[0]));
-                                }
-                                alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-                                alertDialog$Builder.j(qf6.M0(2131742999, null), new cw2(k86Var2, arrayList, X1, false, (byte) 15));
-                                qdVar.show();
-                                TextView textView = (TextView) qdVar.c(-1);
-                                if (textView != null) {
-                                    uub.X(textView, wtb.q7, k86Var2.H0);
+                    Class<?>[] interfaces = cls.getInterfaces();
+                    interfaces.getClass();
+                    int length2 = interfaces.length;
+                    while (true) {
+                        if (i2 < length2) {
+                            Class<?> cls2 = interfaces[i2];
+                            if (cls2 != null && o76.class.isAssignableFrom(cls2)) {
+                                cls2.getClass();
+                                if (b(cls2) == 1) {
                                     break;
                                 }
+                                if (arrayList == null) {
+                                    arrayList = new ArrayList();
+                                }
+                                Object obj2 = hashMap2.get(cls2);
+                                obj2.getClass();
+                                arrayList.addAll((Collection) obj2);
                             }
-                        } else {
-                            ArrayList arrayList2 = new ArrayList();
-                            Iterator it2 = hashSet.iterator();
-                            while (it2.hasNext()) {
-                                k86Var2.Z1.add((TLRPC.Chat) it2.next());
-                            }
-                            k86Var2.j1(arrayList2);
-                            break;
+                            i2++;
+                        } else if (arrayList != null) {
+                            hashMap2.put(cls, arrayList);
                         }
                     }
-                } else if (!hashSet.isEmpty()) {
-                    k86Var2.k1(null);
-                    break;
-                } else {
-                    k86Var2.dismiss();
-                    break;
                 }
-                break;
+            }
+            i = 2;
         }
+        hashMap.put(cls, Integer.valueOf(i));
+        return i;
     }
 }

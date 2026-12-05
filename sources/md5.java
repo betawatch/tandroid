@@ -1,62 +1,83 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public abstract class md5 extends FrameLayout {
-    public int a;
-    public of5 b;
-    public ge5 c;
-    public ne2 d;
-    public boolean e;
-    public final boolean f;
+public final class md5 {
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public Shader g;
+    public final byte i;
+    public float a = -1.0f;
+    public float b = -1.0f;
+    public final Matrix h = new Matrix();
 
-    public md5(Context context, boolean z) {
-        super(context);
-        this.f = z;
+    /* JADX WARN: Multi-variable type inference failed */
+    public md5(int i) {
+        this.i = i;
     }
 
-    public float getItemHeight() {
-        return this.b != null ? r0.F() : getMeasuredHeight();
-    }
-
-    public ne2 getParticipant() {
-        return this.d;
-    }
-
-    public ge5 getRenderer() {
-        return this.c;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = true;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e = false;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.f) {
-            ((View) getParent()).getMeasuredWidth();
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.F(), TLObject.FLAG_30));
+    public final void a() {
+        byte b = this.i;
+        if (nd5.c1(b)) {
+            this.a = wx6.d(Utilities.b.nextInt(100), 0.2f, 100.0f, 0.85f);
+            this.b = 1.0f;
+        } else if (b == 1) {
+            SecureRandom secureRandom = Utilities.b;
+            this.a = wx6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.2f);
+            this.b = wx6.d(secureRandom.nextInt(100), 0.3f, 100.0f, 0.7f);
         } else {
-            float f = fd5.q5 ? 3.0f : 2.0f;
-            float M = (pl.q.x - (pl.M(14.0f) << 1)) + (fd5.q5 ? -pl.M(90.0f) : 0);
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) ((fd5.r5 ? M / 2.0f : M / f) + pl.M(4.0f)), TLObject.FLAG_30));
+            SecureRandom secureRandom2 = Utilities.b;
+            this.a = a10.B(secureRandom2.nextInt(100), 100.0f, 0.2f, 0.8f);
+            this.b = secureRandom2.nextInt(100) / 100.0f;
         }
     }
 
-    public void setRenderer(ge5 ge5Var) {
-        this.c = ge5Var;
+    public final void b(int i, int i2, int i3, long j, float f) {
+        if (this.g == null) {
+            return;
+        }
+        float f2 = this.e;
+        if (f2 == 0.0f || this.f >= f2) {
+            this.e = Utilities.b.nextInt(rt7.d3) + 1500;
+            this.f = 0.0f;
+            if (this.a == -1.0f) {
+                a();
+            }
+            this.c = this.a;
+            this.d = this.b;
+            a();
+        }
+        float f3 = j;
+        float f4 = 1.0f;
+        float f5 = (f3 * 0.02f * f) + (f3 * 1.0f) + this.f;
+        this.f = f5;
+        float f6 = this.e;
+        if (f5 > f6) {
+            this.f = f6;
+            f5 = f6;
+        }
+        float interpolation = j63.g.getInterpolation(f5 / f6);
+        float f7 = i3;
+        float f8 = this.c;
+        float f9 = (((((this.a - f8) * interpolation) + f8) * f7) + i2) - 200.0f;
+        float f10 = this.d;
+        float f11 = (((((this.b - f10) * interpolation) + f10) * f7) + i) - 200.0f;
+        byte b = this.i;
+        if (!nd5.c1(b)) {
+            f4 = b == 1 ? 4.0f : 2.5f;
+        }
+        float M = (pl.M(122.0f) / 400.0f) * f4;
+        Matrix matrix = this.h;
+        matrix.reset();
+        matrix.postTranslate(f9, f11);
+        matrix.postScale(M, M, f9 + 200.0f, f11 + 200.0f);
+        this.g.setLocalMatrix(matrix);
     }
 }

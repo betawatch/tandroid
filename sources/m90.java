@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class m90 extends g13 {
+public final class m90 extends f13 {
     public final String a;
     public final String b;
     public final String c;
@@ -23,8 +23,8 @@ public final class m90 extends g13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof g13) {
-            m90 m90Var = (m90) ((g13) obj);
+        if (obj instanceof f13) {
+            m90 m90Var = (m90) ((f13) obj);
             if (this.a.equals(m90Var.a) && this.b.equals(m90Var.b)) {
                 String str = m90Var.c;
                 String str2 = this.c;

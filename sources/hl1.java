@@ -1,39 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class hl1 implements vo8 {
-    public static hl1 a(String str) {
-        int length = str.length();
-        if (length != 0) {
-            return length != 1 ? length != 2 ? new cl1(str) : new fl1(str.charAt(0), str.charAt(1)) : new el1(str.charAt(0), (byte) 0);
+public final class hl1 implements Iterator {
+    public final int a;
+    public boolean b;
+    public int c;
+
+    public hl1(char c, char c2) {
+        this.a = c2;
+        boolean z = yv5.b(c, c2) <= 0;
+        this.b = z;
+        this.c = z ? c : c2;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        int i = this.c;
+        if (i != this.a) {
+            this.c = i + 1;
+        } else {
+            if (!this.b) {
+                ea5.o();
+                return null;
+            }
+            this.b = false;
         }
-        return bl1.f;
+        return Character.valueOf((char) i);
     }
 
-    public static String d(char c) {
-        char[] cArr = new char[6];
-        cArr[0] = '\\';
-        cArr[1] = 'u';
-        cArr[2] = 0;
-        cArr[3] = 0;
-        cArr[4] = 0;
-        cArr[5] = 0;
-        for (int i = 0; i < 4; i++) {
-            cArr[5 - i] = "0123456789ABCDEF".charAt(c & 15);
-            c = (char) (c >> 4);
-        }
-        return String.copyValueOf(cArr);
-    }
-
-    @Override // vo8
-    public final boolean apply(Object obj) {
-        return b(((Character) obj).charValue());
-    }
-
-    public abstract boolean b(char c);
-
-    public hl1 c() {
-        return new cl1(this);
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

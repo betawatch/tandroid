@@ -1,18 +1,13 @@
 // default package
 
+import java.util.logging.Logger;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public interface d6e {
-    Object a();
+public abstract class d6e {
+    public static final /* synthetic */ int a = 0;
 
-    void b(Object obj);
-
-    void c(Object obj, byte[] bArr, int i, int i2, dmd dmdVar);
-
-    void d(eud eudVar, eud eudVar2);
-
-    int e(eud eudVar);
-
-    boolean f(eud eudVar, eud eudVar2);
-
-    boolean g(Object obj);
+    static {
+        Logger.getLogger(d6e.class.getName());
+    }
 }

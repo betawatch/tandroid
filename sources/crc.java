@@ -1,67 +1,88 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class crc extends FrameLayout {
-    public String a;
-    public final ImageView b;
-    public final TextView c;
-    public boolean d;
-    public final mpc e;
-    public final RectF f;
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public boolean e;
 
-    public crc(Context context, mpc mpcVar, int i) {
+    public crc(Context context) {
         super(context);
-        this.f = new RectF();
-        setFocusable(true);
-        setFocusableInTouchMode(true);
-        this.e = mpcVar;
-        mpcVar.a(this);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, sye.d(24, 24.0f, 16, 8.0f, 2.0f, 8.0f, 2.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 14.0f);
-        addView(textView, sye.d(-2, -2.0f, 16, i != 0 ? 36.0f : 14.0f, 2.0f, 14.0f, 2.0f));
+        this.d = 68;
+        this.e = true;
     }
 
     @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.f;
-        rectF.set(0.0f, 0.0f, width, height);
-        float x = ((View) getParent()).getX() + getX();
-        float y = ((View) getParent()).getY() + getY();
-        mpc mpcVar = this.e;
-        mpcVar.d(x, y);
-        Paint paint = mpcVar.l;
-        int alpha = (this.d ? paint : mpcVar.b()).getAlpha();
-        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), alpha, 31);
-        (this.d ? paint : mpcVar.b()).setAlpha(es7.d4);
-        canvas.drawRoundRect(rectF, pl.M(16.0f), pl.M(16.0f), this.d ? paint : mpcVar.b());
-        if (!this.d) {
-            paint = mpcVar.b();
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (isEnabled()) {
+            return super.dispatchTouchEvent(motionEvent);
         }
-        paint.setAlpha(alpha);
-        if (mpcVar.e) {
-            int alpha2 = ((Paint) mpcVar.d.a).getAlpha();
-            ((Paint) mpcVar.d.a).setAlpha(es7.d4);
-            canvas.drawRoundRect(rectF, pl.M(16.0f), pl.M(16.0f), (Paint) mpcVar.d.a);
-            ((Paint) mpcVar.d.a).setAlpha(alpha2);
+        return false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        if (this.e) {
+            int childCount = (int) (((getChildCount() - this.a) / 2.0f) * (this.b + (this.c << 1)));
+            for (int i5 = 0; i5 < getChildCount(); i5++) {
+                View childAt = getChildAt(i5);
+                if (childAt.getVisibility() != 8) {
+                    int i6 = this.c;
+                    childAt.layout(childCount + i6, 0, childAt.getMeasuredWidth() + i6 + childCount, childAt.getMeasuredHeight());
+                    childCount = childAt.getMeasuredWidth() + (this.c << 1) + childCount;
+                }
+            }
+            return;
         }
-        canvas.restore();
-        super.dispatchDraw(canvas);
+        int measuredWidth = this.a > 0 ? (getMeasuredWidth() - this.b) / (this.a - 1) : 0;
+        int i7 = 0;
+        for (int i8 = 0; i8 < getChildCount(); i8++) {
+            View childAt2 = getChildAt(i8);
+            if (childAt2.getVisibility() != 8) {
+                int i9 = i7 * measuredWidth;
+                childAt2.layout(i9, 0, childAt2.getMeasuredWidth() + i9, childAt2.getMeasuredHeight());
+                i7++;
+            }
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        this.a = 0;
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            if (getChildAt(i3).getVisibility() != 8) {
+                this.a++;
+            }
+        }
+        this.b = pl.M(this.d);
+        this.c = ((size / getChildCount()) - this.b) / 2;
+        int i4 = 0;
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            if (getChildAt(i5).getVisibility() != 8) {
+                getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(this.b, TLObject.FLAG_30), i2);
+                if (getChildAt(i5).getMeasuredHeight() > i4) {
+                    i4 = getChildAt(i5).getMeasuredHeight();
+                }
+            }
+        }
+        setMeasuredDimension(size, Math.max(i4, pl.M(80.0f)));
+    }
+
+    public void setChildSize(int i) {
+        this.d = i;
+    }
+
+    public void setUseStartPadding(boolean z) {
+        this.e = z;
     }
 }

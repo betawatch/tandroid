@@ -13,7 +13,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class ry0 extends Dialog {
     public final cz0 a;
@@ -30,24 +30,24 @@ public final class ry0 extends Dialog {
         dz0 d = cz0Var.d();
         py0 py0Var = new py0(this, getContext());
         this.c = py0Var;
-        paint.setColor(wtb.w0(null, wtb.a7, false));
+        paint.setColor(lvb.w0(null, lvb.a7, false));
         qy0 qy0Var = new qy0(d);
         this.b = qy0Var;
         setContentView(qy0Var, new ViewGroup.LayoutParams(-1, -1));
-        qy0Var.addView(py0Var, sye.e(-1, -2, 80));
+        qy0Var.addView(py0Var, j0f.e(-1, -2, 80));
         qy0Var.setClipToPadding(false);
     }
 
     public static void a(cz0 cz0Var) {
         e S = LaunchActivity.S();
         if (S != null) {
-            if (pl.Q1() || cz0Var.h() || pl.u1(S)) {
+            if (pl.Q1() || cz0Var.i() || pl.u1(S)) {
                 ry0 ry0Var = new ry0(cz0Var);
                 if (cz0Var.k(ry0Var)) {
                     qy0 qy0Var = ry0Var.b;
                     View view = (View) qy0Var.a;
                     pl.D2(view);
-                    qy0Var.addView(view, sye.e(-1, -1, es7.D1));
+                    qy0Var.addView(view, j0f.e(-1, -1, rt7.D1));
                 }
             }
         }
@@ -70,7 +70,7 @@ public final class ry0 extends Dialog {
             try {
                 super.dismiss();
             } catch (Exception e) {
-                ve4.g(e, true);
+                ef4.g(e, true);
             }
         }
     }

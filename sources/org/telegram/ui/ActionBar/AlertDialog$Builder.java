@@ -7,22 +7,22 @@ import android.widget.TextView;
 import java.util.HashMap;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public class AlertDialog$Builder {
     public final qd a;
     public final boolean[] b;
 
-    public AlertDialog$Builder(int i, stb stbVar, Context context) {
+    public AlertDialog$Builder(int i, hvb hvbVar, Context context) {
         this.b = new boolean[3];
         if (context == null && (context = pl.X(LaunchActivity.H1)) == null) {
             context = org.telegram.messenger.a.b;
         }
-        this.a = a(i, stbVar, context);
+        this.a = a(i, hvbVar, context);
     }
 
-    public qd a(int i, stb stbVar, Context context) {
-        return new qd(i, stbVar, context);
+    public qd a(int i, hvb hvbVar, Context context) {
+        return new qd(i, hvbVar, context);
     }
 
     public final void b() {
@@ -91,11 +91,11 @@ public class AlertDialog$Builder {
         qdVar.a0 = hashMap;
     }
 
-    public final void m(int i, stb stbVar) {
+    public final void m(int i, hvb hvbVar) {
         qd qdVar = this.a;
         qdVar.e0 = i;
-        qdVar.f0 = stbVar;
-        qdVar.d0 = wtb.v0(i, stbVar);
+        qdVar.f0 = hvbVar;
+        qdVar.d0 = lvb.v0(i, hvbVar);
     }
 
     public final void n(View view) {
@@ -115,7 +115,7 @@ public class AlertDialog$Builder {
                 return qdVar;
             }
             if (zArr[i] && (textView = (TextView) qdVar.c(-(i + 1))) != null) {
-                uub.X(textView, wtb.q7, qdVar.j1);
+                jwb.X(textView, lvb.q7, qdVar.j1);
             }
             i++;
         }
@@ -129,8 +129,8 @@ public class AlertDialog$Builder {
         return this;
     }
 
-    public AlertDialog$Builder(Context context, stb stbVar) {
-        this(0, stbVar, context);
+    public AlertDialog$Builder(Context context, hvb hvbVar) {
+        this(0, hvbVar, context);
     }
 
     public AlertDialog$Builder(Context context) {

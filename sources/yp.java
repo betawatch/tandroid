@@ -10,33 +10,33 @@ import android.net.Uri;
 import android.util.AttributeSet;
 import android.widget.ImageView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public class yp extends ImageView {
-    public final kx4 a;
+    public final sx4 a;
     public final xp b;
     public boolean c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public yp(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        vyb.a(context);
+        k0c.a(context);
         this.c = false;
-        ywb.a(getContext(), this);
-        kx4 kx4Var = new kx4(this);
-        this.a = kx4Var;
-        kx4Var.h(attributeSet, i);
+        pyb.a(getContext(), this);
+        sx4 sx4Var = new sx4(this);
+        this.a = sx4Var;
+        sx4Var.h(attributeSet, i);
         xp xpVar = new xp(this);
         this.b = xpVar;
-        xpVar.t(attributeSet, i);
+        xpVar.u(attributeSet, i);
     }
 
     @Override // android.widget.ImageView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            kx4Var.b();
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            sx4Var.b();
         }
         xp xpVar = this.b;
         if (xpVar != null) {
@@ -45,17 +45,17 @@ public class yp extends ImageView {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            return kx4Var.f();
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            return sx4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            return kx4Var.g();
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            return sx4Var.g();
         }
         return null;
     }
@@ -86,18 +86,18 @@ public class yp extends ImageView {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            kx4Var.i();
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            sx4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            kx4Var.j(i);
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            sx4Var.j(i);
         }
     }
 
@@ -141,9 +141,9 @@ public class yp extends ImageView {
         if (xpVar != null) {
             ImageView imageView = (ImageView) xpVar.c;
             if (i != 0) {
-                Drawable a = vxd.a(imageView.getContext(), i);
+                Drawable a = lzd.a(imageView.getContext(), i);
                 if (a != null) {
-                    et3.a(a);
+                    ft3.a(a);
                 }
                 imageView.setImageDrawable(a);
             } else {
@@ -163,16 +163,16 @@ public class yp extends ImageView {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            kx4Var.p(colorStateList);
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            sx4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            kx4Var.q(mode);
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            sx4Var.q(mode);
         }
     }
 

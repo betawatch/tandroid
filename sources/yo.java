@@ -12,21 +12,21 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.Button;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class yo extends Button implements xyb {
-    public final kx4 a;
+public final class yo extends Button implements m0c {
+    public final sx4 a;
     public final cr b;
     public vp c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public yo(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, R.attr.buttonStyle);
-        vyb.a(context);
-        ywb.a(getContext(), this);
-        kx4 kx4Var = new kx4(this);
-        this.a = kx4Var;
-        kx4Var.h(attributeSet, R.attr.buttonStyle);
+        k0c.a(context);
+        pyb.a(getContext(), this);
+        sx4 sx4Var = new sx4(this);
+        this.a = sx4Var;
+        sx4Var.h(attributeSet, R.attr.buttonStyle);
         cr crVar = new cr(this);
         this.b = crVar;
         crVar.f(attributeSet, R.attr.buttonStyle);
@@ -47,9 +47,9 @@ public final class yo extends Button implements xyb {
     @Override // android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            kx4Var.b();
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            sx4Var.b();
         }
         cr crVar = this.b;
         if (crVar != null) {
@@ -59,7 +59,7 @@ public final class yo extends Button implements xyb {
 
     @Override // android.widget.TextView
     public int getAutoSizeMaxTextSize() {
-        if (hpc.b) {
+        if (wqc.b) {
             return super.getAutoSizeMaxTextSize();
         }
         cr crVar = this.b;
@@ -71,7 +71,7 @@ public final class yo extends Button implements xyb {
 
     @Override // android.widget.TextView
     public int getAutoSizeMinTextSize() {
-        if (hpc.b) {
+        if (wqc.b) {
             return super.getAutoSizeMinTextSize();
         }
         cr crVar = this.b;
@@ -83,7 +83,7 @@ public final class yo extends Button implements xyb {
 
     @Override // android.widget.TextView
     public int getAutoSizeStepGranularity() {
-        if (hpc.b) {
+        if (wqc.b) {
             return super.getAutoSizeStepGranularity();
         }
         cr crVar = this.b;
@@ -95,7 +95,7 @@ public final class yo extends Button implements xyb {
 
     @Override // android.widget.TextView
     public int[] getAutoSizeTextAvailableSizes() {
-        if (hpc.b) {
+        if (wqc.b) {
             return super.getAutoSizeTextAvailableSizes();
         }
         cr crVar = this.b;
@@ -104,7 +104,7 @@ public final class yo extends Button implements xyb {
 
     @Override // android.widget.TextView
     public int getAutoSizeTextType() {
-        if (hpc.b) {
+        if (wqc.b) {
             return super.getAutoSizeTextType() == 1 ? 1 : 0;
         }
         cr crVar = this.b;
@@ -116,21 +116,21 @@ public final class yo extends Button implements xyb {
 
     @Override // android.widget.TextView
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return x6f.d(super.getCustomSelectionActionModeCallback());
+        return r8f.d(super.getCustomSelectionActionModeCallback());
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            return kx4Var.f();
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            return sx4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            return kx4Var.g();
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            return sx4Var.g();
         }
         return null;
     }
@@ -159,7 +159,7 @@ public final class yo extends Button implements xyb {
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         cr crVar = this.b;
-        if (crVar == null || hpc.b) {
+        if (crVar == null || wqc.b) {
             return;
         }
         crVar.i.a();
@@ -171,7 +171,7 @@ public final class yo extends Button implements xyb {
         cr crVar = this.b;
         if (crVar != null) {
             mr mrVar = crVar.i;
-            if (hpc.b || !mrVar.f()) {
+            if (wqc.b || !mrVar.f()) {
                 return;
             }
             mrVar.a();
@@ -186,7 +186,7 @@ public final class yo extends Button implements xyb {
 
     @Override // android.widget.TextView
     public final void setAutoSizeTextTypeUniformWithConfiguration(int i, int i2, int i3, int i4) {
-        if (hpc.b) {
+        if (wqc.b) {
             super.setAutoSizeTextTypeUniformWithConfiguration(i, i2, i3, i4);
             return;
         }
@@ -198,7 +198,7 @@ public final class yo extends Button implements xyb {
 
     @Override // android.widget.TextView
     public final void setAutoSizeTextTypeUniformWithPresetSizes(int[] iArr, int i) {
-        if (hpc.b) {
+        if (wqc.b) {
             super.setAutoSizeTextTypeUniformWithPresetSizes(iArr, i);
             return;
         }
@@ -210,7 +210,7 @@ public final class yo extends Button implements xyb {
 
     @Override // android.widget.TextView
     public void setAutoSizeTextTypeWithDefaults(int i) {
-        if (hpc.b) {
+        if (wqc.b) {
             super.setAutoSizeTextTypeWithDefaults(i);
             return;
         }
@@ -223,24 +223,24 @@ public final class yo extends Button implements xyb {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            kx4Var.i();
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            sx4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            kx4Var.j(i);
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            sx4Var.j(i);
         }
     }
 
     @Override // android.widget.TextView
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(x6f.e(callback, this));
+        super.setCustomSelectionActionModeCallback(r8f.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
@@ -249,7 +249,7 @@ public final class yo extends Button implements xyb {
 
     @Override // android.widget.TextView
     public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((wqe) getEmojiTextViewHelper().b.a).a(inputFilterArr));
+        super.setFilters(((mse) getEmojiTextViewHelper().b.a).a(inputFilterArr));
     }
 
     public void setSupportAllCaps(boolean z) {
@@ -260,27 +260,27 @@ public final class yo extends Button implements xyb {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            kx4Var.p(colorStateList);
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            sx4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            kx4Var.q(mode);
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            sx4Var.q(mode);
         }
     }
 
-    @Override // xyb
+    @Override // m0c
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         cr crVar = this.b;
         crVar.l(colorStateList);
         crVar.b();
     }
 
-    @Override // xyb
+    @Override // m0c
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         cr crVar = this.b;
         crVar.m(mode);
@@ -298,7 +298,7 @@ public final class yo extends Button implements xyb {
 
     @Override // android.widget.TextView
     public final void setTextSize(int i, float f) {
-        boolean z = hpc.b;
+        boolean z = wqc.b;
         if (z) {
             super.setTextSize(i, f);
             return;

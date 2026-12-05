@@ -1,41 +1,24 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class t0a implements b1a {
-    public final /* synthetic */ fw2 a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public abstract class t0a {
+    public final String a;
 
-    public t0a(fw2 fw2Var) {
-        this.a = fw2Var;
+    public t0a(String str) {
+        this.a = str;
     }
 
-    @Override // b1a
-    public final boolean C1(int i) {
-        return true;
+    public String a() {
+        return ag6.M0(2131743139, null);
     }
 
-    @Override // b1a
-    public final bm6 D0() {
-        return null;
-    }
+    public abstract String b();
 
-    @Override // b1a
-    public final bm6 a1() {
-        return null;
-    }
+    public abstract void c(e eVar);
 
-    @Override // b1a
-    public final void o(int i) {
-        fw2 fw2Var = this.a;
-        fw2Var.f();
-        if (i != 0) {
-            fw2Var.F();
-        }
-    }
-
-    @Override // b1a
-    public final void X1(ArrayList arrayList) {
-    }
+    public abstract void d(ImageReceiver imageReceiver);
 }

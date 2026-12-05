@@ -1,19 +1,37 @@
 // default package
 
-import java.util.Arrays;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class lg7 {
-    public long a;
-    public long b;
-    public byte[] c;
+public final class lg7 extends a81 {
+    public final /* synthetic */ kh7 e;
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof lg7)) {
-            return false;
-        }
-        lg7 lg7Var = (lg7) obj;
-        return this.a == lg7Var.a && this.b == lg7Var.b && Arrays.equals(this.c, lg7Var.c);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lg7(kh7 kh7Var) {
+        super(3600000);
+        this.e = kh7Var;
+    }
+
+    @Override // a81
+    public final void e(int i, Object obj, yjc yjcVar) {
+        ak7.a0(i).a.b(new en3(i, yjcVar, (byte) 28));
+    }
+
+    @Override // a81
+    public final void f(int i, Object obj, long j, z71 z71Var) {
+        TL_account.getWebBrowserSettings getwebbrowsersettings = new TL_account.getWebBrowserSettings();
+        getwebbrowsersettings.hash = j;
+        this.e.getConnectionsManager().sendRequestTyped(getwebbrowsersettings, new qc((byte) 0), new ix4((Object) z71Var, (byte) 21));
+    }
+
+    @Override // a81
+    public final void g(int i, Object obj, Object obj2) {
+        ak7.a0(i).a.b(new en3(i, (TL_account.TL_webBrowserSettings) obj2, (byte) 29));
+    }
+
+    @Override // a81
+    public final boolean j(Object obj) {
+        return false;
     }
 }

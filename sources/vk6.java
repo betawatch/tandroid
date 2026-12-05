@@ -1,29 +1,27 @@
 // default package
 
-import java.util.TimerTask;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class vk6 extends TimerTask {
+public final /* synthetic */ class vk6 implements nd {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wk6 b;
+    public final /* synthetic */ gl6 b;
 
-    public /* synthetic */ vk6(wk6 wk6Var, byte b) {
+    public /* synthetic */ vk6(gl6 gl6Var, byte b) {
         this.a = b;
-        this.b = wk6Var;
+        this.b = gl6Var;
     }
 
-    @Override // java.util.TimerTask, java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        byte b = this.a;
+        gl6 gl6Var = this.b;
+        switch (b) {
             case 0:
-                pl.e3(new rc6(this, (byte) 11));
+                gl6Var.c(true);
+                gl6Var.v0.J1(0, true, null, true);
                 break;
             default:
-                if (this.b.U != null) {
-                    pl.e3(new rc6(this, (byte) 12));
-                    break;
-                }
+                gl6Var.v0.J1(0, true, null, true);
                 break;
         }
     }

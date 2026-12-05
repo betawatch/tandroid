@@ -1,124 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class j96 extends FrameLayout {
-    public final lva a;
-    public final FrameLayout b;
-    public String c;
-    public String d;
-    public final ImageView e;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class j96 implements Iterator {
+    public final CharSequence a;
+    public byte b;
+    public int c;
+    public int d;
+    public int e;
 
-    public j96(Context context, stb stbVar) {
-        super(context);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        lva lvaVar = new lva(context);
-        this.a = lvaVar;
-        lvaVar.setPadding(pl.M(18.0f), pl.M(13.0f), pl.M(50.0f), pl.M(13.0f));
-        final byte b = 1;
-        lvaVar.setTextSize(1, 16.0f);
-        lvaVar.setEllipsize(TextUtils.TruncateAt.MIDDLE);
-        lvaVar.setSingleLine(true);
-        uub.X(lvaVar, wtb.G6, stbVar);
-        final byte b2 = 0;
-        lvaVar.r = false;
-        frameLayout.addView(lvaVar, sye.e(-2, -2, 17));
-        int M = pl.M(8.0f);
-        int i = wtb.e7;
-        int v0 = wtb.v0(i, stbVar);
-        int i2 = wtb.i6;
-        int o = mo2.o(wtb.v0(i2, stbVar), 76);
-        fg0 i0 = wtb.i0(M, M, M, M, v0, o, o);
-        qub M2 = uub.M(i);
-        qub g = uub.g(i2, 76);
-        frameLayout.setBackground(i0);
-        uub.j(frameLayout, i0, M2, g, stbVar);
-        addView(frameLayout, sye.d(-1, -2.0f, 0, 14.0f, 0.0f, 14.0f, 0.0f));
-        frameLayout.setOnClickListener(new View.OnClickListener(this) { // from class: i96
-            public final /* synthetic */ j96 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                j96 j96Var = this.b;
-                switch (b3) {
-                    case 0:
-                        pl.g(j96Var.d);
-                        break;
-                    default:
-                        pl.g(j96Var.d);
-                        break;
-                }
-            }
-        });
-        ImageView imageView = new ImageView(getContext());
-        this.e = imageView;
-        imageView.setImageResource(R.drawable.menu_copy_s);
-        uub.s(imageView, wtb.j5, stbVar, PorterDuff.Mode.SRC_ATOP);
-        imageView.setPadding(pl.M(8.0f), pl.M(8.0f), pl.M(8.0f), pl.M(8.0f));
-        int M3 = pl.M(20.0f);
-        int o2 = mo2.o(wtb.v0(i2, stbVar), 76);
-        imageView.setBackground(wtb.i0(M3, M3, M3, M3, 0, o2, o2));
-        addView(imageView, sye.d(40, 40.0f, 21, 15.0f, 0.0f, 17.0f, 0.0f));
-        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: i96
-            public final /* synthetic */ j96 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                j96 j96Var = this.b;
-                switch (b3) {
-                    case 0:
-                        pl.g(j96Var.d);
-                        break;
-                    default:
-                        pl.g(j96Var.d);
-                        break;
-                }
-            }
-        });
+    public j96(CharSequence charSequence) {
+        this.a = charSequence;
     }
 
-    public final void a(Runnable runnable) {
-        this.e.setVisibility(4);
-        int M = pl.M(18.0f);
-        int M2 = pl.M(14.0f);
-        int M3 = pl.M(14.0f);
-        int M4 = pl.M(18.0f);
-        lva lvaVar = this.a;
-        lvaVar.setPadding(M, M2, M3, M4);
-        psb psbVar = new psb();
-        psbVar.a |= 256;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("t.me/giftcode/" + this.c);
-        if (this.c == null) {
-            spannableStringBuilder.append((CharSequence) "1234567891011123654897566536223");
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        int i;
+        int i2;
+        byte b = this.b;
+        if (b != 0) {
+            return b == 1;
         }
-        spannableStringBuilder.setSpan(new qsb(psbVar, 0), 0, spannableStringBuilder.length(), 33);
-        lvaVar.setText(spannableStringBuilder);
-        this.b.setOnClickListener(new cn3(runnable, (byte) 4));
+        if (this.e < 0) {
+            this.b = (byte) 2;
+            return false;
+        }
+        CharSequence charSequence = this.a;
+        int length = charSequence.length();
+        int length2 = charSequence.length();
+        for (int i3 = this.c; i3 < length2; i3++) {
+            char charAt = charSequence.charAt(i3);
+            if (charAt == '\n' || charAt == '\r') {
+                i = (charAt == '\r' && (i2 = i3 + 1) < charSequence.length() && charSequence.charAt(i2) == '\n') ? 2 : 1;
+                length = i3;
+                this.b = (byte) 1;
+                this.e = i;
+                this.d = length;
+                return true;
+            }
+        }
+        i = -1;
+        this.b = (byte) 1;
+        this.e = i;
+        this.d = length;
+        return true;
     }
 
-    public void setSlug(String str) {
-        this.c = str;
-        this.d = a10.i("https://t.me/giftcode/", str);
-        this.a.setText("t.me/giftcode/" + str);
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!hasNext()) {
+            ea5.o();
+            return null;
+        }
+        this.b = (byte) 0;
+        int i = this.d;
+        int i2 = this.c;
+        this.c = this.e + i;
+        return this.a.subSequence(i2, i).toString();
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

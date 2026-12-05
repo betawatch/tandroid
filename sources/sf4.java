@@ -1,42 +1,35 @@
 // default package
 
-import android.text.TextUtils;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class sf4 {
-    public final int a;
-    public final TLRPC.Document b;
-    public final String c;
-    public final u87 d;
-    public final String e;
-    public boolean f;
-    public boolean g;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class sf4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ag4 b;
+    public final /* synthetic */ TLRPC.TL_messages_sendMultiMedia c;
+    public final /* synthetic */ Object[] d;
 
-    public sf4(int i, u87 u87Var, TLRPC.Document document, String str) {
-        this.a = i;
-        this.d = u87Var;
-        this.b = document;
-        this.c = str;
-        this.e = TextUtils.isEmpty(str) ? qe4.s(null, document) : str;
-        a();
+    public /* synthetic */ sf4(ag4 ag4Var, TLRPC.TL_messages_sendMultiMedia tL_messages_sendMultiMedia, Object[] objArr, byte b) {
+        this.a = b;
+        this.b = ag4Var;
+        this.c = tL_messages_sendMultiMedia;
+        this.d = objArr;
     }
 
-    public final void a() {
-        boolean z = false;
-        String str = this.c;
-        boolean t = str != null ? dq1.t(str) : false;
-        int i = this.a;
-        if (!t) {
-            qe4.H(i);
-            t = qe4.J(this.b).exists();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object[] objArr = this.d;
+        ag4 ag4Var = this.b;
+        switch (b) {
+            case 0:
+                ag4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (wda) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                break;
+            default:
+                ag4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (wda) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                break;
         }
-        this.f = t;
-        String str2 = this.e;
-        if (!TextUtils.isEmpty(str2) && qe4.H(i).U(str2)) {
-            z = true;
-        }
-        this.g = z;
     }
 }

@@ -1,29 +1,39 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class fc5 extends zja {
-    public final /* synthetic */ fd5 Q2;
+public final class fc5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ne5 b;
+    public final /* synthetic */ nd5 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fc5(fd5 fd5Var, Context context, String str, String str2, String str3, String str4) {
-        super(context, null, str, str2, false, str3, str4, true);
-        this.Q2 = fd5Var;
+    public /* synthetic */ fc5(nd5 nd5Var, ne5 ne5Var, byte b) {
+        this.a = b;
+        this.c = nd5Var;
+        this.b = ne5Var;
     }
 
-    @Override // zja
-    public final void G0(bm6 bm6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            int m = bm6Var.m();
-            fd5 fd5Var = this.Q2;
-            if (m == 1) {
-                fd5Var.X0().m(((TLRPC.Dialog) bm6Var.n(0)).id, Integer.valueOf(i), 41);
-            } else {
-                fd5Var.X0().k(0L, 41, Integer.valueOf(i), Integer.valueOf(bm6Var.m()), null, null);
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        nd5 nd5Var = this.c;
+        ne5 ne5Var = this.b;
+        switch (b) {
+            case 0:
+                if (ne5Var.getParent() != null) {
+                    nd5Var.b.removeView(ne5Var);
+                    break;
+                }
+                break;
+            default:
+                if (ne5Var.getParent() != null) {
+                    nd5Var.b.removeView(ne5Var);
+                    break;
+                }
+                break;
         }
     }
 }

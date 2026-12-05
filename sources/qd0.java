@@ -5,33 +5,33 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class qd0 implements fa4 {
-    public final d38 a;
+public final class qd0 implements ea4 {
+    public final l48 a;
     public final pd0 b;
     public final boolean c;
-    public final lpf d;
+    public final arf d;
     public byte e;
-    public ha4 f;
+    public ga4 f;
     public rd0 g;
     public long h;
-    public kj2[] i;
+    public jj2[] i;
     public long j;
-    public kj2 k;
+    public jj2 k;
     public int l;
     public long m;
     public long n;
     public int o;
     public boolean p;
 
-    public qd0(int i, lpf lpfVar) {
-        this.d = lpfVar;
+    public qd0(int i, arf arfVar) {
+        this.d = arfVar;
         this.c = (i & 1) == 0;
-        this.a = new d38(12);
+        this.a = new l48(12);
         this.b = new pd0();
-        this.f = new wgf((byte) 22);
-        this.i = new kj2[0];
+        this.f = new lif((byte) 22);
+        this.i = new jj2[0];
         this.m = -1L;
         this.n = -1L;
         this.l = -1;
@@ -43,22 +43,22 @@ public final class qd0 implements fa4 {
     /* JADX WARN: Removed duplicated region for block: B:179:0x03ad  */
     /* JADX WARN: Removed duplicated region for block: B:64:0x010d  */
     /* JADX WARN: Removed duplicated region for block: B:66:0x0114  */
-    @Override // fa4
+    @Override // ea4
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int b(ga4 ga4Var, u21 u21Var) {
+    public final int b(fa4 fa4Var, u21 u21Var) {
         boolean z;
-        kj2 kj2Var;
+        jj2 jj2Var;
         int i;
         long j;
         int i2;
         int i3;
-        kj2 kj2Var2;
+        jj2 jj2Var2;
         long j2 = this.j;
         int i4 = 0;
         if (j2 != -1) {
-            long j3 = ((cd3) ga4Var).d;
+            long j3 = ((bd3) fa4Var).d;
             if (j2 < j3 || j2 > 262144 + j3) {
                 u21Var.a = j2;
                 z = true;
@@ -68,95 +68,95 @@ public final class qd0 implements fa4 {
                 }
                 byte b = this.e;
                 int i5 = 4;
-                kj2 kj2Var3 = null;
+                jj2 jj2Var3 = null;
                 pd0 pd0Var = this.b;
                 int i6 = 2;
-                d38 d38Var = this.a;
+                l48 l48Var = this.a;
                 switch (b) {
                     case 0:
-                        if (!c(ga4Var)) {
-                            throw g38.a("AVI Header List not found", null);
+                        if (!c(fa4Var)) {
+                            throw o48.a("AVI Header List not found", null);
                         }
-                        ((cd3) ga4Var).l(12, false);
+                        ((bd3) fa4Var).l(12, false);
                         this.e = (byte) 1;
                         return 0;
                     case 1:
-                        ((cd3) ga4Var).c(d38Var.a, 0, 12, false);
-                        d38Var.N(0);
-                        pd0Var.a = d38Var.o();
-                        pd0Var.b = d38Var.o();
+                        ((bd3) fa4Var).c(l48Var.a, 0, 12, false);
+                        l48Var.N(0);
+                        pd0Var.a = l48Var.o();
+                        pd0Var.b = l48Var.o();
                         pd0Var.c = 0;
                         if (pd0Var.a != 1414744396) {
-                            throw g38.a("LIST expected, found: " + pd0Var.a, null);
+                            throw o48.a("LIST expected, found: " + pd0Var.a, null);
                         }
-                        int o = d38Var.o();
+                        int o = l48Var.o();
                         pd0Var.c = o;
                         if (o == 1819436136) {
                             this.l = pd0Var.b;
                             this.e = (byte) 2;
                             return 0;
                         }
-                        throw g38.a("hdrl expected, found: " + pd0Var.c, null);
+                        throw o48.a("hdrl expected, found: " + pd0Var.c, null);
                     case 2:
                         int i7 = this.l - 4;
-                        d38 d38Var2 = new d38(i7);
-                        ((cd3) ga4Var).c(d38Var2.a, 0, i7, false);
-                        eb6 b2 = eb6.b(1819436136, d38Var2);
+                        l48 l48Var2 = new l48(i7);
+                        ((bd3) fa4Var).c(l48Var2.a, 0, i7, false);
+                        ob6 b2 = ob6.b(1819436136, l48Var2);
                         int i8 = b2.b;
                         if (i8 != 1819436136) {
-                            throw g38.a("Unexpected header list type " + i8, null);
+                            throw o48.a("Unexpected header list type " + i8, null);
                         }
                         rd0 rd0Var = (rd0) b2.a(rd0.class);
                         if (rd0Var == null) {
-                            throw g38.a("AviHeader not found", null);
+                            throw o48.a("AviHeader not found", null);
                         }
                         this.g = rd0Var;
                         this.h = rd0Var.c * rd0Var.a;
                         ArrayList arrayList = new ArrayList();
-                        is5 listIterator = b2.a.listIterator(0);
+                        ps5 listIterator = b2.a.listIterator(0);
                         int i9 = 0;
                         while (listIterator.hasNext()) {
                             nd0 nd0Var = (nd0) listIterator.next();
                             if (nd0Var.getType() == 1819440243) {
-                                eb6 eb6Var = (eb6) nd0Var;
+                                ob6 ob6Var = (ob6) nd0Var;
                                 int i10 = i9 + 1;
-                                sd0 sd0Var = (sd0) eb6Var.a(sd0.class);
-                                nib nibVar = (nib) eb6Var.a(nib.class);
+                                sd0 sd0Var = (sd0) ob6Var.a(sd0.class);
+                                akb akbVar = (akb) ob6Var.a(akb.class);
                                 if (sd0Var == null) {
-                                    amd.f("AviExtractor", "Missing Stream Header");
-                                } else if (nibVar == null) {
-                                    amd.f("AviExtractor", "Missing Stream Format");
+                                    qnd.f("AviExtractor", "Missing Stream Header");
+                                } else if (akbVar == null) {
+                                    qnd.f("AviExtractor", "Missing Stream Format");
                                 } else {
                                     long j4 = sd0Var.c;
-                                    String str = hic.a;
-                                    long b0 = hic.b0(sd0Var.d, sd0Var.b * 1000000, j4, RoundingMode.DOWN);
-                                    er4 er4Var = nibVar.a;
-                                    dr4 a = er4Var.a();
+                                    String str = wjc.a;
+                                    long b0 = wjc.b0(sd0Var.d, sd0Var.b * 1000000, j4, RoundingMode.DOWN);
+                                    mr4 mr4Var = akbVar.a;
+                                    lr4 a = mr4Var.a();
                                     a.a = Integer.toString(i9);
                                     int i11 = sd0Var.e;
                                     if (i11 != 0) {
                                         a.t = i11;
                                     }
-                                    pib pibVar = (pib) eb6Var.a(pib.class);
-                                    if (pibVar != null) {
-                                        a.b = pibVar.a;
+                                    ckb ckbVar = (ckb) ob6Var.a(ckb.class);
+                                    if (ckbVar != null) {
+                                        a.b = ckbVar.a;
                                     }
-                                    int h = jk7.h(er4Var.t);
+                                    int h = uk7.h(mr4Var.t);
                                     if (h == 1 || h == i6) {
-                                        v7c e0 = this.f.e0(i9, h);
-                                        er4 er4Var2 = new er4(a);
-                                        e0.g(er4Var2);
+                                        j9c e0 = this.f.e0(i9, h);
+                                        mr4 mr4Var2 = new mr4(a);
+                                        e0.g(mr4Var2);
                                         e0.d(b0);
                                         this.h = Math.max(this.h, b0);
-                                        kj2Var = new kj2(i9, sd0Var, e0, jk7.a(er4Var2.t, er4Var2.l));
-                                        if (kj2Var != null) {
-                                            arrayList.add(kj2Var);
+                                        jj2Var = new jj2(i9, sd0Var, e0, uk7.a(mr4Var2.t, mr4Var2.l));
+                                        if (jj2Var != null) {
+                                            arrayList.add(jj2Var);
                                         }
                                         i9 = i10;
                                     }
                                 }
-                                kj2Var = null;
-                                if (kj2Var != null) {
+                                jj2Var = null;
+                                if (jj2Var != null) {
                                 }
                                 i9 = i10;
                             }
@@ -164,7 +164,7 @@ public final class qd0 implements fa4 {
                             i6 = 2;
                         }
                         int i12 = i4;
-                        this.i = (kj2[]) arrayList.toArray(new kj2[i12]);
+                        this.i = (jj2[]) arrayList.toArray(new jj2[i12]);
                         this.f.B();
                         this.e = (byte) 3;
                         return i12;
@@ -172,31 +172,31 @@ public final class qd0 implements fa4 {
                         long j5 = this.m;
                         if (j5 != -1) {
                             i = 16;
-                            if (((cd3) ga4Var).d != j5) {
+                            if (((bd3) fa4Var).d != j5) {
                                 this.j = j5;
                                 return 0;
                             }
                         } else {
                             i = 16;
                         }
-                        ((cd3) ga4Var).d(d38Var.a, 0, 12, false);
-                        cd3 cd3Var = (cd3) ga4Var;
-                        cd3Var.f = 0;
-                        d38Var.N(0);
-                        pd0Var.a = d38Var.o();
-                        pd0Var.b = d38Var.o();
+                        ((bd3) fa4Var).d(l48Var.a, 0, 12, false);
+                        bd3 bd3Var = (bd3) fa4Var;
+                        bd3Var.f = 0;
+                        l48Var.N(0);
+                        pd0Var.a = l48Var.o();
+                        pd0Var.b = l48Var.o();
                         pd0Var.c = 0;
-                        int o2 = d38Var.o();
+                        int o2 = l48Var.o();
                         int i13 = pd0Var.a;
                         if (i13 == 1179011410) {
-                            cd3Var.l(12, false);
+                            bd3Var.l(12, false);
                             return 0;
                         }
                         if (i13 != 1414744396 || o2 != 1769369453) {
-                            this.j = cd3Var.d + pd0Var.b + 8;
+                            this.j = bd3Var.d + pd0Var.b + 8;
                             return 0;
                         }
-                        long j6 = cd3Var.d;
+                        long j6 = bd3Var.d;
                         this.m = j6;
                         this.n = j6 + pd0Var.b + 8;
                         if (!this.p) {
@@ -210,158 +210,158 @@ public final class qd0 implements fa4 {
                             this.f.m0(new od0(this.h));
                             this.p = true;
                         }
-                        this.j = cd3Var.d + 12;
+                        this.j = bd3Var.d + 12;
                         this.e = (byte) 6;
                         return 0;
                     case 4:
-                        ((cd3) ga4Var).c(d38Var.a, 0, 8, false);
-                        d38Var.N(0);
-                        int o3 = d38Var.o();
-                        int o4 = d38Var.o();
+                        ((bd3) fa4Var).c(l48Var.a, 0, 8, false);
+                        l48Var.N(0);
+                        int o3 = l48Var.o();
+                        int o4 = l48Var.o();
                         if (o3 != 829973609) {
-                            this.j = ((cd3) ga4Var).d + o4;
+                            this.j = ((bd3) fa4Var).d + o4;
                             return 0;
                         }
                         this.e = (byte) 5;
                         this.o = o4;
                         return 0;
                     case 5:
-                        d38 d38Var3 = new d38(this.o);
-                        ((cd3) ga4Var).c(d38Var3.a, 0, this.o, false);
-                        if (d38Var3.a() < 16) {
+                        l48 l48Var3 = new l48(this.o);
+                        ((bd3) fa4Var).c(l48Var3.a, 0, this.o, false);
+                        if (l48Var3.a() < 16) {
                             j = 0;
                         } else {
-                            int i14 = d38Var3.b;
-                            d38Var3.O(8);
-                            long o5 = d38Var3.o();
+                            int i14 = l48Var3.b;
+                            l48Var3.O(8);
+                            long o5 = l48Var3.o();
                             long j7 = this.m;
                             j = o5 > j7 ? 0L : j7 + 8;
-                            d38Var3.N(i14);
+                            l48Var3.N(i14);
                         }
-                        while (d38Var3.a() >= 16) {
-                            int o6 = d38Var3.o();
-                            int o7 = d38Var3.o();
-                            long o8 = d38Var3.o() + j;
-                            d38Var3.O(i5);
-                            kj2[] kj2VarArr = this.i;
-                            int length = kj2VarArr.length;
+                        while (l48Var3.a() >= 16) {
+                            int o6 = l48Var3.o();
+                            int o7 = l48Var3.o();
+                            long o8 = l48Var3.o() + j;
+                            l48Var3.O(i5);
+                            jj2[] jj2VarArr = this.i;
+                            int length = jj2VarArr.length;
                             while (true) {
                                 if (i3 < length) {
-                                    kj2Var2 = kj2VarArr[i3];
-                                    i3 = (kj2Var2.c == o6 || kj2Var2.d == o6) ? 0 : i3 + 1;
+                                    jj2Var2 = jj2VarArr[i3];
+                                    i3 = (jj2Var2.c == o6 || jj2Var2.d == o6) ? 0 : i3 + 1;
                                 } else {
-                                    kj2Var2 = null;
+                                    jj2Var2 = null;
                                 }
                             }
-                            if (kj2Var2 != null) {
+                            if (jj2Var2 != null) {
                                 boolean z2 = (o7 & 16) == 16;
-                                if (kj2Var2.m == -1) {
-                                    kj2Var2.m = o8;
+                                if (jj2Var2.m == -1) {
+                                    jj2Var2.m = o8;
                                 }
-                                if (z2 || kj2Var2.f) {
-                                    int i15 = kj2Var2.l;
-                                    int[] iArr = kj2Var2.o;
+                                if (z2 || jj2Var2.f) {
+                                    int i15 = jj2Var2.l;
+                                    int[] iArr = jj2Var2.o;
                                     if (i15 == iArr.length) {
-                                        long[] jArr = kj2Var2.n;
-                                        kj2Var2.n = Arrays.copyOf(jArr, (jArr.length * 3) / 2);
-                                        int[] iArr2 = kj2Var2.o;
+                                        long[] jArr = jj2Var2.n;
+                                        jj2Var2.n = Arrays.copyOf(jArr, (jArr.length * 3) / 2);
+                                        int[] iArr2 = jj2Var2.o;
                                         iArr = Arrays.copyOf(iArr2, (iArr2.length * 3) / 2);
-                                        kj2Var2.o = iArr;
+                                        jj2Var2.o = iArr;
                                     }
-                                    long[] jArr2 = kj2Var2.n;
-                                    int i16 = kj2Var2.l;
+                                    long[] jArr2 = jj2Var2.n;
+                                    int i16 = jj2Var2.l;
                                     jArr2[i16] = o8;
-                                    iArr[i16] = kj2Var2.k;
-                                    kj2Var2.l = i16 + 1;
+                                    iArr[i16] = jj2Var2.k;
+                                    jj2Var2.l = i16 + 1;
                                 }
-                                kj2Var2.k++;
+                                jj2Var2.k++;
                             }
                             i5 = 4;
                         }
-                        for (kj2 kj2Var4 : this.i) {
-                            kj2Var4.n = Arrays.copyOf(kj2Var4.n, kj2Var4.l);
-                            kj2Var4.o = Arrays.copyOf(kj2Var4.o, kj2Var4.l);
-                            if (kj2Var4.f && kj2Var4.a.f != 0 && (i2 = kj2Var4.l) > 0) {
-                                kj2Var4.g = i2;
+                        for (jj2 jj2Var4 : this.i) {
+                            jj2Var4.n = Arrays.copyOf(jj2Var4.n, jj2Var4.l);
+                            jj2Var4.o = Arrays.copyOf(jj2Var4.o, jj2Var4.l);
+                            if (jj2Var4.f && jj2Var4.a.f != 0 && (i2 = jj2Var4.l) > 0) {
+                                jj2Var4.g = i2;
                             }
                         }
                         this.p = true;
                         int length2 = this.i.length;
-                        ha4 ha4Var = this.f;
+                        ga4 ga4Var = this.f;
                         long j8 = this.h;
                         if (length2 == 0) {
-                            ha4Var.m0(new od0(j8));
+                            ga4Var.m0(new od0(j8));
                         } else {
-                            ha4Var.m0(new od0(this, j8, (byte) 0));
+                            ga4Var.m0(new od0(this, j8, (byte) 0));
                         }
                         this.e = (byte) 6;
                         this.j = this.m;
                         return 0;
                     case 6:
-                        if (((cd3) ga4Var).d >= this.n) {
+                        if (((bd3) fa4Var).d >= this.n) {
                             return -1;
                         }
-                        kj2 kj2Var5 = this.k;
-                        if (kj2Var5 != null) {
-                            v7c v7cVar = kj2Var5.b;
-                            int i17 = kj2Var5.i;
-                            int f = i17 - v7cVar.f(ga4Var, i17, false);
-                            kj2Var5.i = f;
+                        jj2 jj2Var5 = this.k;
+                        if (jj2Var5 != null) {
+                            j9c j9cVar = jj2Var5.b;
+                            int i17 = jj2Var5.i;
+                            int f = i17 - j9cVar.f(fa4Var, i17, false);
+                            jj2Var5.i = f;
                             boolean z3 = f == 0;
                             if (z3) {
-                                if (kj2Var5.h > 0) {
-                                    int i18 = kj2Var5.j;
-                                    v7cVar.a((kj2Var5.e * i18) / kj2Var5.g, (kj2Var5.f || Arrays.binarySearch(kj2Var5.o, i18) >= 0) ? 1 : 0, kj2Var5.h, 0, null);
+                                if (jj2Var5.h > 0) {
+                                    int i18 = jj2Var5.j;
+                                    j9cVar.a((jj2Var5.e * i18) / jj2Var5.g, (jj2Var5.f || Arrays.binarySearch(jj2Var5.o, i18) >= 0) ? 1 : 0, jj2Var5.h, 0, null);
                                 }
-                                kj2Var5.j++;
+                                jj2Var5.j++;
                             }
                             if (z3) {
                                 this.k = null;
                             }
                             return 0;
                         }
-                        cd3 cd3Var2 = (cd3) ga4Var;
-                        if ((cd3Var2.d & 1) == 1) {
-                            cd3Var2.l(1, false);
+                        bd3 bd3Var2 = (bd3) fa4Var;
+                        if ((bd3Var2.d & 1) == 1) {
+                            bd3Var2.l(1, false);
                         }
-                        cd3Var2.d(d38Var.a, 0, 12, false);
-                        d38Var.N(0);
-                        int o9 = d38Var.o();
+                        bd3Var2.d(l48Var.a, 0, 12, false);
+                        l48Var.N(0);
+                        int o9 = l48Var.o();
                         if (o9 == 1414744396) {
-                            d38Var.N(8);
-                            cd3Var2.l(d38Var.o() == 1769369453 ? 12 : 8, false);
-                            cd3Var2.f = 0;
+                            l48Var.N(8);
+                            bd3Var2.l(l48Var.o() == 1769369453 ? 12 : 8, false);
+                            bd3Var2.f = 0;
                             return 0;
                         }
-                        int o10 = d38Var.o();
+                        int o10 = l48Var.o();
                         if (o9 == 1263424842) {
-                            this.j = cd3Var2.d + o10 + 8;
+                            this.j = bd3Var2.d + o10 + 8;
                             return 0;
                         }
-                        cd3Var2.l(8, false);
-                        cd3Var2.f = 0;
-                        for (kj2 kj2Var6 : this.i) {
-                            if (kj2Var6.c == o9 || kj2Var6.d == o9) {
-                                kj2Var3 = kj2Var6;
-                                if (kj2Var3 != null) {
-                                    this.j = cd3Var2.d + o10;
+                        bd3Var2.l(8, false);
+                        bd3Var2.f = 0;
+                        for (jj2 jj2Var6 : this.i) {
+                            if (jj2Var6.c == o9 || jj2Var6.d == o9) {
+                                jj2Var3 = jj2Var6;
+                                if (jj2Var3 != null) {
+                                    this.j = bd3Var2.d + o10;
                                     return 0;
                                 }
-                                kj2Var3.h = o10;
-                                kj2Var3.i = o10;
-                                this.k = kj2Var3;
+                                jj2Var3.h = o10;
+                                jj2Var3.i = o10;
+                                this.k = jj2Var3;
                                 return 0;
                             }
                         }
-                        if (kj2Var3 != null) {
+                        if (jj2Var3 != null) {
                         }
                         break;
                     default:
-                        w95.h();
+                        ea5.h();
                         return 0;
                 }
             } else {
-                ((cd3) ga4Var).l((int) (j2 - j3), false);
+                ((bd3) fa4Var).l((int) (j2 - j3), false);
             }
         }
         z = false;
@@ -370,29 +370,29 @@ public final class qd0 implements fa4 {
         }
     }
 
-    @Override // fa4
-    public final boolean c(ga4 ga4Var) {
-        d38 d38Var = this.a;
-        ((cd3) ga4Var).d(d38Var.a, 0, 12, false);
-        d38Var.N(0);
-        if (d38Var.o() == 1179011410) {
-            d38Var.O(4);
-            if (d38Var.o() == 541677121) {
+    @Override // ea4
+    public final boolean c(fa4 fa4Var) {
+        l48 l48Var = this.a;
+        ((bd3) fa4Var).d(l48Var.a, 0, 12, false);
+        l48Var.N(0);
+        if (l48Var.o() == 1179011410) {
+            l48Var.O(4);
+            if (l48Var.o() == 541677121) {
                 return true;
             }
         }
         return false;
     }
 
-    @Override // fa4
+    @Override // ea4
     public final void d(long j, long j2) {
         this.j = -1L;
         this.k = null;
-        for (kj2 kj2Var : this.i) {
-            if (kj2Var.l == 0) {
-                kj2Var.j = 0;
+        for (jj2 jj2Var : this.i) {
+            if (jj2Var.l == 0) {
+                jj2Var.j = 0;
             } else {
-                kj2Var.j = kj2Var.o[hic.f(kj2Var.n, j, true)];
+                jj2Var.j = jj2Var.o[wjc.f(jj2Var.n, j, true)];
             }
         }
         if (j != 0) {
@@ -404,28 +404,28 @@ public final class qd0 implements fa4 {
         }
     }
 
-    @Override // fa4
+    @Override // ea4
     public final List e() {
-        is5 is5Var = ks5.b;
-        return te9.e;
+        ps5 ps5Var = rs5.b;
+        return yf9.e;
     }
 
-    @Override // fa4
-    public final void f(ha4 ha4Var) {
+    @Override // ea4
+    public final void f(ga4 ga4Var) {
         this.e = (byte) 0;
         if (this.c) {
-            ha4Var = new qk4(ha4Var, this.d);
+            ga4Var = new bl4(ga4Var, this.d);
         }
-        this.f = ha4Var;
+        this.f = ga4Var;
         this.j = -1L;
     }
 
-    @Override // fa4
-    public final fa4 a() {
+    @Override // ea4
+    public final ea4 a() {
         return this;
     }
 
-    @Override // fa4
+    @Override // ea4
     public final void release() {
     }
 }

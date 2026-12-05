@@ -1,29 +1,41 @@
 // default package
 
-import java.util.List;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.RtcError;
-import org.webrtc.RtpSender;
-import org.webrtc.RtpTransceiver;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class fx9 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable {
-    public final /* synthetic */ List a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fx9 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wx9 b;
 
-    public /* synthetic */ fx9(List list) {
-        this.a = list;
+    public /* synthetic */ fx9(wx9 wx9Var, byte b) {
+        this.a = b;
+        this.b = wx9Var;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        RtcError lambda$setCodecPreferences$7;
-        lambda$setCodecPreferences$7 = RtpTransceiver.lambda$setCodecPreferences$7(this.a, j);
-        return lambda$setCodecPreferences$7;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
-        RtpSender.lambda$setStreams$2(this.a, j);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        wx9 wx9Var = this.b;
+        switch (b) {
+            case 0:
+                wx9Var.n(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                wx9Var.a(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 2:
+                wx9Var.X = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wx9Var.f.requestLayout();
+                break;
+            default:
+                wx9Var.x0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nsa nsaVar = wx9Var.F;
+                if (nsaVar.getTitleTextView() != null) {
+                    nsaVar.getTitleTextView().invalidate();
+                    break;
+                }
+                break;
+        }
     }
 }

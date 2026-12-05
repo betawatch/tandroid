@@ -1,42 +1,17 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Map;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ps5 extends vfc {
-    public final vfc b;
-    public Object c;
-    public vfc d;
+public final class ps5 extends v2 {
+    public final rs5 d;
 
-    public ps5(ls5 ls5Var) {
-        super((byte) 0);
-        ye9 ye9Var = ls5Var.e;
-        ws5 ws5Var = ye9Var.a;
-        if (ws5Var == null) {
-            ws5Var = ye9Var.c();
-            ye9Var.a = ws5Var;
-        }
-        this.b = ws5Var.iterator();
-        this.c = null;
-        this.d = my5.e;
+    public ps5(rs5 rs5Var, int i) {
+        super(rs5Var.size(), i);
+        this.d = rs5Var;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.d.hasNext() || this.b.hasNext();
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (!this.d.hasNext()) {
-            Map.Entry entry = (Map.Entry) this.b.next();
-            this.c = entry.getKey();
-            this.d = ((es5) entry.getValue()).iterator();
-        }
-        Object obj = this.c;
-        Objects.requireNonNull(obj);
-        return new fs5(obj, this.d.next());
+    @Override // v2
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 }

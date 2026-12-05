@@ -1,104 +1,162 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public abstract class ja9 {
-    public static void a(TLRPC.TL_availableReaction tL_availableReaction, LinkedHashMap linkedHashMap, ArrayList arrayList, SpannableStringBuilder spannableStringBuilder, ga2 ga2Var, Paint.FontMetricsInt fontMetricsInt) {
-        TLRPC.Document document = tL_availableReaction.activate_animation;
-        long j = document.id;
-        pm e = e(document, Long.valueOf(j), fontMetricsInt);
-        linkedHashMap.put(Long.valueOf(j), e);
-        arrayList.add(Long.valueOf(j));
-        SpannableString spannableString = new SpannableString(tL_availableReaction.reaction);
-        spannableString.setSpan(e, 0, spannableString.length(), 33);
-        spannableStringBuilder.append((CharSequence) spannableString);
-        if (ga2Var != null) {
-            ga2Var.x(Long.valueOf(j), false);
-        }
+public final class ja9 extends i64 {
+    public final /* synthetic */ byte n;
+    public RectF r;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ja9(gw9 gw9Var, Context context) {
+        super(gw9Var, context);
+        this.n = (byte) 1;
+        this.r = new RectF();
     }
 
-    public static void b(TLRPC.Reaction reaction, TLRPC.Reaction reaction2, TL_stories.StoryViews storyViews) {
-        if (storyViews != null) {
-            int i = 0;
-            boolean z = false;
-            while (i < storyViews.reactions.size()) {
-                TLRPC.ReactionCount reactionCount = storyViews.reactions.get(i);
-                if (reaction != null && d(reactionCount.reaction, reaction)) {
-                    int i2 = reactionCount.count - 1;
-                    reactionCount.count = i2;
-                    if (i2 <= 0) {
-                        storyViews.reactions.remove(i);
-                        i--;
-                        i++;
+    @Override // i64
+    public final int a(float f, float f2) {
+        switch (this.n) {
+            case 0:
+                float M = pl.M(1.0f);
+                float M2 = pl.M(19.5f);
+                float f3 = M + M2;
+                float f4 = f3 * 2.0f;
+                float y = cq1.y(getMeasuredHeight(), f4, 2.0f, f3);
+                if (f <= f3 - M2 || f2 <= y - M2 || f >= f3 + M2 || f2 >= y + M2) {
+                    if (f <= ((getMeasuredWidth() - f4) + f3) - M2 || f2 <= y - M2 || f >= (getMeasuredWidth() - f4) + f3 + M2 || f2 >= y + M2) {
+                        if (Math.pow(f2 - r6, 2.0d) + Math.pow(f - r6, 2.0d) < Math.pow(getMeasuredWidth() / 2.0f, 2.0d)) {
+                        }
                     }
                 }
-                if (reaction2 != null && d(reactionCount.reaction, reaction2)) {
-                    reactionCount.count++;
-                    z = true;
+                break;
+            case 1:
+                float M3 = pl.M(1.0f);
+                float M4 = pl.M(19.5f);
+                float f5 = M3 + M4;
+                float f6 = f5 * 2.0f;
+                float y2 = cq1.y(getMeasuredHeight(), f6, 2.0f, f5);
+                if (f <= f5 - M4 || f2 <= y2 - M4 || f >= f5 + M4 || f2 >= y2 + M4) {
+                    if (f <= ((getMeasuredWidth() - f6) + f5) - M4 || f2 <= y2 - M4 || f >= (getMeasuredWidth() - f6) + f5 + M4 || f2 >= y2 + M4) {
+                        if (Math.pow(f2 - r6, 2.0d) + Math.pow(f - r6, 2.0d) < Math.pow(getMeasuredWidth() / 2.0f, 2.0d)) {
+                        }
+                    }
                 }
-                i++;
-            }
-            if (z) {
-                return;
-            }
-            TLRPC.TL_reactionCount tL_reactionCount = new TLRPC.TL_reactionCount();
-            tL_reactionCount.count = 1;
-            tL_reactionCount.reaction = reaction2;
-            storyViews.reactions.add(tL_reactionCount);
+                break;
+            default:
+                float M5 = pl.M(1.0f);
+                float M6 = pl.M(19.5f);
+                float f7 = M5 + M6;
+                float f8 = f7 * 2.0f;
+                float y3 = cq1.y(getMeasuredHeight(), f8, 2.0f, f7);
+                if (f <= f7 - M6 || f2 <= y3 - M6 || f >= f7 + M6 || f2 >= y3 + M6) {
+                    if (f <= ((getMeasuredWidth() - f8) + f7) - M6 || f2 <= y3 - M6 || f >= (getMeasuredWidth() - f8) + f7 + M6 || f2 >= y3 + M6) {
+                        if (Math.pow(f2 - r6, 2.0d) + Math.pow(f - r6, 2.0d) < Math.pow(getMeasuredWidth() / 2.0f, 2.0d)) {
+                        }
+                    }
+                }
+                break;
+        }
+        return 0;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.n;
+        Paint paint = this.c;
+        Paint paint2 = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = this.r;
+                super.onDraw(canvas);
+                int saveCount = canvas.getSaveCount();
+                float showAlpha = getShowAlpha();
+                if (showAlpha > 0.0f) {
+                    if (showAlpha < 1.0f) {
+                        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (showAlpha * 255.0f), 31);
+                    }
+                    float M = pl.M(1.0f);
+                    float O = pl.O(5.66f);
+                    float M2 = M + O + pl.M(15.0f);
+                    float measuredWidth = (getMeasuredWidth() / 2) - M2;
+                    float f = (2.0f * measuredWidth) + M2;
+                    rectF.set(M2, M2, f, f);
+                    Paint paint3 = this.a;
+                    canvas.drawArc(rectF, 0.0f, 180.0f, false, paint3);
+                    canvas.drawArc(rectF, 180.0f, 180.0f, false, paint3);
+                    float f2 = measuredWidth + M2;
+                    canvas.drawCircle(M2, f2, O, paint);
+                    canvas.drawCircle(M2, f2, O - pl.M(1.0f), paint2);
+                    canvas.drawCircle(f, f2, O, paint);
+                    canvas.drawCircle(f, f2, O - pl.M(1.0f), paint2);
+                    canvas.restoreToCount(saveCount);
+                    break;
+                }
+                break;
+            case 1:
+                RectF rectF2 = this.r;
+                super.onDraw(canvas);
+                int saveCount2 = canvas.getSaveCount();
+                float showAlpha2 = getShowAlpha();
+                if (showAlpha2 > 0.0f) {
+                    if (showAlpha2 < 1.0f) {
+                        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (showAlpha2 * 255.0f), 31);
+                    }
+                    float M3 = pl.M(1.0f);
+                    float O2 = pl.O(5.66f);
+                    float M4 = M3 + O2 + pl.M(15.0f);
+                    float measuredWidth2 = (getMeasuredWidth() / 2.0f) - M4;
+                    float f3 = (2.0f * measuredWidth2) + M4;
+                    rectF2.set(M4, M4, f3, f3);
+                    Paint paint4 = this.a;
+                    canvas.drawArc(rectF2, 0.0f, 180.0f, false, paint4);
+                    canvas.drawArc(rectF2, 180.0f, 180.0f, false, paint4);
+                    float f4 = measuredWidth2 + M4;
+                    canvas.drawCircle(M4, f4, O2, paint);
+                    canvas.drawCircle(M4, f4, O2 - pl.M(1.0f), paint2);
+                    canvas.drawCircle(f3, f4, O2, paint);
+                    canvas.drawCircle(f3, f4, O2 - pl.M(1.0f), paint2);
+                    canvas.restoreToCount(saveCount2);
+                    break;
+                }
+                break;
+            default:
+                RectF rectF3 = this.r;
+                super.onDraw(canvas);
+                int saveCount3 = canvas.getSaveCount();
+                float showAlpha3 = getShowAlpha();
+                if (showAlpha3 > 0.0f) {
+                    if (showAlpha3 < 1.0f) {
+                        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (showAlpha3 * 255.0f), 31);
+                    }
+                    float M5 = pl.M(1.0f);
+                    float O3 = pl.O(5.66f);
+                    float M6 = M5 + O3 + pl.M(15.0f);
+                    float measuredWidth3 = (getMeasuredWidth() / 2) - M6;
+                    float f5 = (2.0f * measuredWidth3) + M6;
+                    rectF3.set(M6, M6, f5, f5);
+                    Paint paint5 = this.a;
+                    canvas.drawArc(rectF3, 0.0f, 180.0f, false, paint5);
+                    canvas.drawArc(rectF3, 180.0f, 180.0f, false, paint5);
+                    float f6 = measuredWidth3 + M6;
+                    canvas.drawCircle(M6, f6, O3, paint);
+                    canvas.drawCircle(M6, f6, O3 - pl.M(1.0f), paint2);
+                    canvas.drawCircle(f5, f6, O3, paint);
+                    canvas.drawCircle(f5, f6, O3 - pl.M(1.0f), paint2);
+                    canvas.restoreToCount(saveCount3);
+                    break;
+                }
+                break;
         }
     }
 
-    public static boolean c(TLRPC.Reaction reaction, ga9 ga9Var) {
-        if ((reaction instanceof TLRPC.TL_reactionEmoji) && ga9Var.g == 0 && TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, ga9Var.f)) {
-            return true;
-        }
-        if (!(reaction instanceof TLRPC.TL_reactionCustomEmoji)) {
-            return false;
-        }
-        long j = ga9Var.g;
-        return j != 0 && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == j;
-    }
-
-    public static boolean d(TLRPC.Reaction reaction, TLRPC.Reaction reaction2) {
-        if ((reaction instanceof TLRPC.TL_reactionEmoji) && (reaction2 instanceof TLRPC.TL_reactionEmoji) && TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, ((TLRPC.TL_reactionEmoji) reaction2).emoticon)) {
-            return true;
-        }
-        return (reaction instanceof TLRPC.TL_reactionCustomEmoji) && (reaction2 instanceof TLRPC.TL_reactionCustomEmoji) && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == ((TLRPC.TL_reactionCustomEmoji) reaction2).document_id;
-    }
-
-    public static pm e(TLRPC.Document document, Long l, Paint.FontMetricsInt fontMetricsInt) {
-        pm pmVar;
-        if (document != null) {
-            pmVar = new pm(document.id, 1.0f, fontMetricsInt);
-            pmVar.document = document;
-        } else {
-            pmVar = new pm(l.longValue(), 1.0f, fontMetricsInt);
-        }
-        pmVar.cacheType = em.f();
-        return pmVar;
-    }
-
-    public static void f(long j, int i, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
-        e Q = LaunchActivity.Q();
-        if (Q == null || tL_premium_boostsStatus == null) {
-            return;
-        }
-        k86 k86Var = new k86(21, ygc.t0, Q.getResourceProvider(), Q.getContext(), Q);
-        k86Var.I2 = i;
-        k86Var.l1(tL_premium_boostsStatus, true);
-        k86Var.n1(j);
-        k86Var.H2 = new ia9(Q, j);
-        k86Var.show();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ja9(j64 j64Var, Context context, byte b) {
+        super(j64Var, context);
+        this.n = b;
     }
 }

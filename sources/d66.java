@@ -1,78 +1,20 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.text.TextUtils;
-import java.util.Arrays;
-import java.util.Locale;
-import java.util.regex.Pattern;
+import j$.util.function.Consumer$-CC;
+import java.util.function.Consumer;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class d66 extends c4 {
-    public static final Parcelable.Creator<d66> CREATOR = new ukd((byte) 26);
-    public final boolean a;
-    public final String b;
-    public final boolean c;
-    public final f53 d;
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public d66() {
-        this(false, r1.toString(), false, null);
-        Locale locale = Locale.getDefault();
-        Pattern pattern = re1.a;
-        StringBuilder sb = new StringBuilder(20);
-        sb.append(locale.getLanguage());
-        String country = locale.getCountry();
-        if (!TextUtils.isEmpty(country)) {
-            sb.append('-');
-            sb.append(country);
-        }
-        String variant = locale.getVariant();
-        if (!TextUtils.isEmpty(variant)) {
-            sb.append('-');
-            sb.append(variant);
-        }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class d66 implements Consumer {
+    @Override // java.util.function.Consumer
+    /* renamed from: accept */
+    public final void x(Object obj) {
+        ((Boolean) obj).getClass();
+        String str = LaunchActivity.C1;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof d66)) {
-            return false;
-        }
-        d66 d66Var = (d66) obj;
-        return this.a == d66Var.a && re1.d(this.b, d66Var.b) && this.c == d66Var.c && re1.d(this.d, d66Var.d);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b, Boolean.valueOf(this.c), this.d});
-    }
-
-    public final String toString() {
-        return "LaunchOptions(relaunchIfRunning=" + this.a + ", language=" + this.b + ", androidReceiverCompatible: " + this.c + ")";
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 2, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        v4f.l(parcel, 3, this.b);
-        v4f.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        v4f.k(parcel, 5, this.d, i);
-        v4f.s(parcel, r);
-    }
-
-    public d66(boolean z, String str, boolean z2, f53 f53Var) {
-        this.a = z;
-        this.b = str;
-        this.c = z2;
-        this.d = f53Var;
+    public final /* synthetic */ Consumer andThen(Consumer consumer) {
+        return Consumer$-CC.$default$andThen(this, consumer);
     }
 }

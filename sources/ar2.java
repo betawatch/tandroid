@@ -3,7 +3,7 @@
 import java.util.AbstractMap;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class ar2 implements Iterator {
     public final /* synthetic */ byte a = 0;
@@ -54,7 +54,7 @@ public abstract class ar2 implements Iterator {
                     jg.b();
                     break;
                 } else if (!hasNext()) {
-                    w95.o();
+                    ea5.o();
                     break;
                 } else {
                     int i = this.c;
@@ -70,7 +70,7 @@ public abstract class ar2 implements Iterator {
                     jg.b();
                     break;
                 } else if (!hasNext()) {
-                    w95.o();
+                    ea5.o();
                     break;
                 } else {
                     int i3 = this.c;
@@ -86,7 +86,7 @@ public abstract class ar2 implements Iterator {
                     jg.b();
                     break;
                 } else if (!hasNext()) {
-                    w95.o();
+                    ea5.o();
                     break;
                 } else {
                     int i5 = this.c;
@@ -111,7 +111,7 @@ public abstract class ar2 implements Iterator {
                     jg.b();
                     break;
                 } else {
-                    v2f.o("no calls to next() since the last call to remove()", this.d >= 0);
+                    q4f.o("no calls to next() since the last call to remove()", this.d >= 0);
                     this.b += 32;
                     int i = this.d;
                     Object obj = cr2.w;
@@ -130,7 +130,7 @@ public abstract class ar2 implements Iterator {
                 } else {
                     int i4 = this.d;
                     if (!(i4 >= 0)) {
-                        knb.g("no calls to next() since the last call to remove()");
+                        xob.c("no calls to next() since the last call to remove()");
                         break;
                     } else {
                         this.b = i3 + 32;
@@ -152,7 +152,7 @@ public abstract class ar2 implements Iterator {
                 } else {
                     int i7 = this.d;
                     if (!(i7 >= 0)) {
-                        knb.g("no calls to next() since the last call to remove()");
+                        xob.c("no calls to next() since the last call to remove()");
                         break;
                     } else {
                         this.b = i6 + 32;

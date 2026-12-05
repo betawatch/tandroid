@@ -1,21 +1,14 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class ip4 extends yy2 {
-    public hp4 a;
-    public bu8 b;
-    public x11 c;
-    public boolean d;
-    public /* synthetic */ Object e;
-    public int f;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class ip4 implements Interpolator {
+    public final float a = 1.0f / ((float) (1.0d - Math.pow(100.0d, -1.0d)));
 
-    @Override // og0
-    public final Object invokeSuspend(Object obj) {
-        this.e = obj;
-        this.f |= TLObject.FLAG_31;
-        return gte.a(null, null, false, this);
+    @Override // android.animation.TimeInterpolator
+    public final float getInterpolation(float f) {
+        return 1.0f - (((float) (1.0d - Math.pow(100.0d, -(1.0f - f)))) * this.a);
     }
 }

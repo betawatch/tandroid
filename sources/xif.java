@@ -1,50 +1,8 @@
 // default package
 
-import android.os.Bundle;
-import android.os.IBinder;
 import android.os.IInterface;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class xif extends o35 {
-    @Override // gh0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
-        return queryLocalInterface instanceof xnf ? (xnf) queryLocalInterface : new xnf(iBinder, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
-    }
-
-    @Override // gh0
-    public final bb4[] f() {
-        return new bb4[]{ppd.b, ppd.a};
-    }
-
-    @Override // gh0
-    public final Bundle h() {
-        Bundle bundle = new Bundle();
-        bundle.putString("FIDO2_ACTION_START_SERVICE", "com.google.android.gms.fido.fido2.regular.START");
-        return bundle;
-    }
-
-    @Override // gh0
-    public final int i() {
-        return 13000000;
-    }
-
-    @Override // gh0
-    public final String l() {
-        return "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService";
-    }
-
-    @Override // gh0
-    public final String n() {
-        return "com.google.android.gms.fido.fido2.regular.START";
-    }
-
-    @Override // gh0
-    public final boolean x() {
-        return true;
-    }
+public interface xif extends IInterface {
 }

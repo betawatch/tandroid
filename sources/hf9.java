@@ -1,11 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class hf9 {
-    public final f29 a;
+public abstract class hf9 {
+    public static final if9 a;
 
-    public hf9(f29 f29Var) {
-        this.a = f29Var;
+    static {
+        if9 if9Var = null;
+        try {
+            if9Var = (if9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
+        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
+        }
+        if (if9Var == null) {
+            if9Var = new if9();
+        }
+        a = if9Var;
+    }
+
+    public static zj2 a(Class cls) {
+        a.getClass();
+        return new zj2(cls);
     }
 }

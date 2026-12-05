@@ -1,45 +1,50 @@
 // default package
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.os.Build;
-import android.util.Log;
-import java.util.concurrent.TimeUnit;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class p6c extends BroadcastReceiver {
-    public q6c a;
-    public final /* synthetic */ q6c b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class p6c extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ f7c c;
 
-    public p6c(q6c q6cVar, q6c q6cVar2) {
-        this.b = q6cVar;
-        this.a = q6cVar2;
+    public /* synthetic */ p6c(f7c f7cVar, boolean z, byte b) {
+        this.a = b;
+        this.c = f7cVar;
+        this.b = z;
     }
 
-    public final void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-            Log.d("FirebaseMessaging", "Connectivity change received registered");
-        }
-        this.b.a.registerReceiver(this, new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"));
-    }
-
-    @Override // android.content.BroadcastReceiver
-    public final synchronized void onReceive(Context context, Intent intent) {
-        q6c q6cVar = this.a;
-        if (q6cVar == null) {
-            return;
-        }
-        if (q6cVar.d()) {
-            if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-                Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
-            }
-            q6c q6cVar2 = this.a;
-            q6cVar2.d.e.schedule(q6cVar2, 0L, TimeUnit.SECONDS);
-            context.unregisterReceiver(this);
-            this.a = null;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        byte b = this.a;
+        f7c f7cVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                f7cVar.W0(z ? 1.0f : 0.0f);
+                if (!z) {
+                    Activity parentActivity = f7cVar.getParentActivity();
+                    i = ((e) f7cVar).classGuid;
+                    pl.i3(parentActivity, i);
+                    f7cVar.s0.setVisibility(8);
+                    f7cVar.U0(true);
+                    break;
+                } else {
+                    f7cVar.r0.setVisibility(8);
+                    break;
+                }
+            default:
+                if (!z) {
+                    f7cVar.p0.setVisibility(8);
+                    break;
+                }
+                break;
         }
     }
 }

@@ -1,68 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class l41 implements v7c {
+public final class l41 implements j9c {
     public final int a;
-    public final er4 b;
+    public final mr4 b;
     public final rq3 c = new rq3();
-    public er4 d;
-    public v7c e;
+    public mr4 d;
+    public j9c e;
     public long f;
 
-    public l41(int i, int i2, er4 er4Var) {
+    public l41(int i, int i2, mr4 mr4Var) {
         this.a = i2;
-        this.b = er4Var;
+        this.b = mr4Var;
     }
 
-    @Override // v7c
-    public final void a(long j, int i, int i2, int i3, u7c u7cVar) {
+    @Override // j9c
+    public final void a(long j, int i, int i2, int i3, i9c i9cVar) {
         long j2 = this.f;
         if (j2 != -9223372036854775807L && j >= j2) {
             this.e = this.c;
         }
-        v7c v7cVar = this.e;
-        String str = hic.a;
-        v7cVar.a(j, i, i2, i3, u7cVar);
+        j9c j9cVar = this.e;
+        String str = wjc.a;
+        j9cVar.a(j, i, i2, i3, i9cVar);
     }
 
-    @Override // v7c
-    public final void b(d38 d38Var, int i, int i2) {
-        v7c v7cVar = this.e;
-        String str = hic.a;
-        v7cVar.e(i, d38Var);
+    @Override // j9c
+    public final void b(l48 l48Var, int i, int i2) {
+        j9c j9cVar = this.e;
+        String str = wjc.a;
+        j9cVar.e(i, l48Var);
     }
 
-    @Override // v7c
-    public final int c(z83 z83Var, int i, boolean z) {
-        v7c v7cVar = this.e;
-        String str = hic.a;
-        return v7cVar.f(z83Var, i, z);
+    @Override // j9c
+    public final int c(y83 y83Var, int i, boolean z) {
+        j9c j9cVar = this.e;
+        String str = wjc.a;
+        return j9cVar.f(y83Var, i, z);
     }
 
-    @Override // v7c
-    public final /* synthetic */ void e(int i, d38 d38Var) {
-        zzb.b(this, d38Var, i);
+    @Override // j9c
+    public final /* synthetic */ void e(int i, l48 l48Var) {
+        wub.b(this, l48Var, i);
     }
 
-    @Override // v7c
-    public final int f(z83 z83Var, int i, boolean z) {
-        return c(z83Var, i, z);
+    @Override // j9c
+    public final int f(y83 y83Var, int i, boolean z) {
+        return c(y83Var, i, z);
     }
 
-    @Override // v7c
-    public final void g(er4 er4Var) {
-        er4 er4Var2 = this.b;
-        if (er4Var2 != null) {
-            er4Var = er4Var.d(er4Var2);
+    @Override // j9c
+    public final void g(mr4 mr4Var) {
+        mr4 mr4Var2 = this.b;
+        if (mr4Var2 != null) {
+            mr4Var = mr4Var.d(mr4Var2);
         }
-        this.d = er4Var;
-        v7c v7cVar = this.e;
-        String str = hic.a;
-        v7cVar.g(er4Var);
+        this.d = mr4Var;
+        j9c j9cVar = this.e;
+        String str = wjc.a;
+        j9cVar.g(mr4Var);
     }
 
-    @Override // v7c
+    @Override // j9c
     public final void d(long j) {
     }
 }

@@ -1,64 +1,62 @@
 // default package
 
-import org.telegram.ui.PasscodeActivity;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k38 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PasscodeActivity b;
+public final class k38 extends GestureDetector.SimpleOnGestureListener {
+    public float a;
+    public boolean b;
+    public float c;
+    public final /* synthetic */ m38 d;
 
-    public /* synthetic */ k38(PasscodeActivity passcodeActivity, byte b) {
-        this.a = b;
-        this.b = passcodeActivity;
+    public k38(m38 m38Var) {
+        this.d = m38Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        PasscodeActivity passcodeActivity = this.b;
-        switch (b) {
-            case 0:
-                passcodeActivity.n.postDelayed(passcodeActivity.T, 3000L);
-                passcodeActivity.S = true;
-                break;
-            case 1:
-                ji4 ji4Var = passcodeActivity.W;
-                if (ji4Var != null) {
-                    pl.e3(ji4Var);
-                    passcodeActivity.W = null;
-                }
-                passcodeActivity.finishFragment();
-                break;
-            case 2:
-                passcodeActivity.presentFragment(new PasscodeActivity(0), true);
-                v96 v96Var = passcodeActivity.V;
-                if (v96Var != null) {
-                    pl.e3(v96Var);
-                    passcodeActivity.V = null;
-                    break;
-                }
-                break;
-            case 3:
-                pl.f3(new k38(passcodeActivity, (byte) 4), passcodeActivity.q0() ? 150L : 1000L);
-                break;
-            case 4:
-                if (passcodeActivity.q0()) {
-                    for (fm2 fm2Var : passcodeActivity.n.f) {
-                        fm2Var.B(0.0f);
-                    }
-                    break;
-                } else {
-                    passcodeActivity.f.a(0.0f);
-                    break;
-                }
-            case 5:
-                passcodeActivity.S = false;
-                pl.T3(passcodeActivity.r, false);
-                break;
-            default:
-                passcodeActivity.x0();
-                break;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        m38 m38Var = this.d;
+        boolean contains = m38Var.e.contains(motionEvent.getX(), motionEvent.getY());
+        if (m38Var.f != contains) {
+            m38Var.f = contains;
+            m38Var.invalidate();
+            if (contains) {
+                l38 l38Var = m38Var.L;
+                this.a = l38Var != null ? l38Var.get() : m38Var.I.c;
+                this.b = false;
+            }
         }
+        return m38Var.f;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        m38 m38Var = this.d;
+        if (m38Var.f) {
+            if (!this.b) {
+                this.c = motionEvent.getY() - motionEvent2.getY();
+                this.b = true;
+            }
+            float f3 = this.a;
+            float y = ((motionEvent.getY() - motionEvent2.getY()) - this.c) / m38Var.e.height();
+            float f4 = m38Var.H;
+            float f5 = m38Var.G;
+            float a = p1f.a(tg4.A(f4, f5, y, f3), f5, f4);
+            l38 l38Var = m38Var.L;
+            if (l38Var != null) {
+                l38Var.N(a);
+            } else {
+                m38Var.I.c = a;
+            }
+            m38Var.x.e(true, a);
+            Runnable runnable = m38Var.J;
+            if (runnable != null) {
+                runnable.run();
+            }
+            m38Var.invalidate();
+        }
+        return m38Var.f;
     }
 }

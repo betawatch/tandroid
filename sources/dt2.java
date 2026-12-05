@@ -7,9 +7,9 @@ import android.graphics.Paint;
 import android.graphics.Rect;
 import android.util.SparseArray;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class dt2 extends px3 {
+public final class dt2 extends qx3 {
     public static final Paint i = new Paint(2);
     public static final Rect j = new Rect();
     public et2 c;
@@ -28,7 +28,7 @@ public final class dt2 extends px3 {
                 i2 = paint.getAlpha();
                 paint.setAlpha((int) (i2 * f));
             } else {
-                i2 = es7.d4;
+                i2 = rt7.d4;
             }
             canvas.drawBitmap(bitmap, (Rect) null, rect, paint);
             if (f < 1.0f) {
@@ -37,14 +37,14 @@ public final class dt2 extends px3 {
         }
     }
 
-    @Override // px3
+    @Override // qx3
     public final boolean a() {
         et2 et2Var = this.c;
         SparseArray sparseArray = et2.e;
         return sparseArray.indexOfKey(et2Var.c) >= 0 && sparseArray.indexOfKey(this.d.c) >= 0;
     }
 
-    @Override // px3
+    @Override // qx3
     public final void b() {
         if (a()) {
             return;
@@ -58,7 +58,7 @@ public final class dt2 extends px3 {
         Rect bounds;
         if (!a()) {
             b();
-            Paint paint = tx3.d;
+            Paint paint = ux3.d;
             paint.setColor(this.b);
             Rect bounds2 = getBounds();
             canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
@@ -69,12 +69,12 @@ public final class dt2 extends px3 {
             int centerX = bounds3.centerX();
             int centerY = bounds3.centerY();
             boolean z = this.a;
-            int i2 = z ? tx3.c : tx3.b;
+            int i2 = z ? ux3.c : ux3.b;
             bounds = j;
             bounds.left = centerX - (i2 / 2);
-            bounds.right = ((z ? tx3.c : tx3.b) / 2) + centerX;
-            bounds.top = centerY - ((z ? tx3.c : tx3.b) / 2);
-            bounds.bottom = ((z ? tx3.c : tx3.b) / 2) + centerY;
+            bounds.right = ((z ? ux3.c : ux3.b) / 2) + centerX;
+            bounds.top = centerY - ((z ? ux3.c : ux3.b) / 2);
+            bounds.bottom = ((z ? ux3.c : ux3.b) / 2) + centerY;
         } else {
             bounds = getBounds();
         }
@@ -86,7 +86,7 @@ public final class dt2 extends px3 {
         if (this.g != null) {
             um umVar = this.e;
             if (umVar == null) {
-                um umVar2 = new um(0.0f, new ce2(this, b), 0L, 320L, k63.g);
+                um umVar2 = new um(0.0f, new be2(this, b), 0L, 320L, j63.g);
                 this.e = umVar2;
                 umVar = umVar2;
             }
@@ -106,7 +106,7 @@ public final class dt2 extends px3 {
         }
         um umVar3 = this.f;
         if (umVar3 == null) {
-            um umVar4 = new um(0.0f, new ce2(this, b), 0L, 320L, k63.g);
+            um umVar4 = new um(0.0f, new be2(this, b), 0L, 320L, j63.g);
             this.f = umVar4;
             umVar3 = umVar4;
         }

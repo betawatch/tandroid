@@ -1,51 +1,81 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.Color;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gxa implements lic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q0b b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class gxa {
+    public final String a;
+    public final int b;
+    public final Integer c;
+    public final Integer d;
+    public final float e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final boolean i;
+    public final int j;
 
-    public /* synthetic */ gxa(q0b q0bVar, byte b) {
-        this.a = b;
-        this.b = q0bVar;
+    public gxa(String str, int i, Integer num, Integer num2, float f, boolean z, boolean z2, boolean z3, boolean z4, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = num;
+        this.d = num2;
+        this.e = f;
+        this.f = z;
+        this.g = z2;
+        this.h = z3;
+        this.i = z4;
+        this.j = i2;
     }
 
-    @Override // lic
-    public final void a(Object obj, Object obj2, Object obj3) {
-        switch (this.a) {
-            case 0:
-                boolean booleanValue = ((Boolean) obj3).booleanValue();
-                this.b.p2((View) obj2, (CharSequence) obj, booleanValue);
-                break;
-            default:
-                ArrayList arrayList = (ArrayList) obj;
-                jic jicVar = (jic) obj2;
-                Runnable runnable = (Runnable) obj3;
-                q0b q0bVar = this.b;
-                wi9 wi9Var = q0bVar.N2;
-                if (wi9Var != null) {
-                    wi9Var.b();
-                    q0bVar.N2 = null;
-                }
-                TL_stars.craftStarGift craftstargift = new TL_stars.craftStarGift();
-                int size = arrayList.size();
-                byte b = 0;
-                int i = 0;
-                while (i < size) {
-                    Object obj4 = arrayList.get(i);
-                    i++;
-                    TL_stars.TL_inputSavedStarGiftSlug tL_inputSavedStarGiftSlug = new TL_stars.TL_inputSavedStarGiftSlug();
-                    tL_inputSavedStarGiftSlug.slug = ((TL_stars.StarGift) obj4).slug;
-                    craftstargift.stargift.add(tL_inputSavedStarGiftSlug);
-                }
-                ConnectionsManager.getInstance(q0bVar.a).sendRequestTyped(craftstargift, new qc(b), new mv0((Object) q0bVar, (Object) jicVar, (Object) arrayList, (Object) runnable, (byte) 15));
-                break;
+    public static int a(String str) {
+        boolean z;
+        try {
+            int parseInt = Integer.parseInt(str.trim());
+            switch (parseInt) {
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                case 7:
+                case 8:
+                case 9:
+                    z = true;
+                    break;
+                default:
+                    z = false;
+                    break;
+            }
+            if (z) {
+                return parseInt;
+            }
+        } catch (NumberFormatException unused) {
+        }
+        cq1.t("Ignoring unknown alignment: ", str, "SsaStyle");
+        return -1;
+    }
+
+    public static boolean b(String str) {
+        try {
+            int parseInt = Integer.parseInt(str);
+            return parseInt == 1 || parseInt == -1;
+        } catch (NumberFormatException e) {
+            qnd.g("SsaStyle", "Failed to parse boolean value: '" + str + "'", e);
+            return false;
+        }
+    }
+
+    public static Integer c(String str) {
+        try {
+            long parseLong = str.startsWith("&H") ? Long.parseLong(str.substring(2), 16) : Long.parseLong(str);
+            q4f.f(parseLong <= 4294967295L);
+            return Integer.valueOf(Color.argb(kye.b(((parseLong >> 24) & 255) ^ 255), kye.b(parseLong & 255), kye.b((parseLong >> 8) & 255), kye.b((parseLong >> 16) & 255)));
+        } catch (IllegalArgumentException e) {
+            qnd.g("SsaStyle", "Failed to parse color expression: '" + str + "'", e);
+            return null;
         }
     }
 }

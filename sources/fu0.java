@@ -4,7 +4,7 @@ import android.content.DialogInterface;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class fu0 implements DialogInterface.OnCancelListener {
     public final /* synthetic */ byte a;
@@ -27,35 +27,35 @@ public final /* synthetic */ class fu0 implements DialogInterface.OnCancelListen
                 ConnectionsManager.getInstance(((ju0) obj).a).cancelRequest(i, true);
                 break;
             case 1:
-                ((xf1) obj).h0(i);
+                ((wf1) obj).h0(i);
                 break;
             case 2:
-                ((mv1) obj).a.getConnectionsManager().cancelRequest(i, true);
+                ((lv1) obj).a.getConnectionsManager().cancelRequest(i, true);
                 break;
             case 3:
                 int i2 = ChatActivityEnterView.Y7;
                 ((ChatActivityEnterView) obj).E3.getConnectionsManager().cancelRequest(i, true);
                 break;
             case 4:
-                va2 va2Var = (va2) obj;
-                va2Var.O0 = false;
-                va2Var.b = null;
-                va2Var.getConnectionsManager().cancelRequest(i, true);
+                ua2 ua2Var = (ua2) obj;
+                ua2Var.O0 = false;
+                ua2Var.b = null;
+                ua2Var.getConnectionsManager().cancelRequest(i, true);
                 break;
             case 5:
                 ConnectionsManager.getInstance(((s34) ((p34) obj).c.b).G.d1).cancelRequest(i, true);
                 break;
             case 6:
-                ConnectionsManager.getInstance(((fd5) obj).j1.a).cancelRequest(i, true);
+                ConnectionsManager.getInstance(((nd5) obj).j1.a).cancelRequest(i, true);
                 break;
             case 7:
-                ((wg6) obj).getConnectionsManager().cancelRequest(i, true);
+                ((gh6) obj).getConnectionsManager().cancelRequest(i, true);
                 break;
             case 8:
-                ((h3a) obj).getConnectionsManager().cancelRequest(i, true);
+                ((p4a) obj).getConnectionsManager().cancelRequest(i, true);
                 break;
             default:
-                ((uwb) obj).d0(i);
+                ((lyb) obj).d0(i);
                 break;
         }
     }

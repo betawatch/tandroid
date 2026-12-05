@@ -1,54 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class wd6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yd6 b;
+import android.content.Context;
+import android.view.View;
 
-    public /* synthetic */ wd6(yd6 yd6Var, byte b) {
-        this.a = b;
-        this.b = yd6Var;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class wd6 extends qfc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        qfc.h(new wd6());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        yd6 yd6Var = this.b;
-        switch (b) {
-            case 0:
-                yd6Var.u();
-                es7.f(yd6Var.e).k(es7.F2, Long.valueOf(yd6Var.s.id));
-                yd6Var.E(true);
-                break;
-            case 1:
-                yd6Var.A();
-                break;
-            case 2:
-                yd6Var.B();
-                break;
-            case 3:
-                es7.f(yd6Var.e).k(es7.F2, Long.valueOf(yd6Var.j()));
-                break;
-            case 4:
-            case 7:
-                yd6Var.G();
-                break;
-            case 5:
-                yd6Var.B();
-                break;
-            case 6:
-                if (!yd6Var.w) {
-                    yd6Var.x();
-                    break;
-                }
-                break;
-            case 8:
-                yd6Var.A();
-                break;
-            default:
-                yd6Var.f();
-                break;
-        }
+    @Override // qfc
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+        ((xd6) view).set((zd6) rfcVar.H);
+    }
+
+    @Override // qfc
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
+        return new xd6(context);
+    }
+
+    @Override // qfc
+    public final boolean e(rfc rfcVar, rfc rfcVar2) {
+        return rfcVar.H == rfcVar2.H;
     }
 }

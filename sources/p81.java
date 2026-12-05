@@ -2,9 +2,9 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class p81 extends yoa {
+public final class p81 extends fqa {
     public final /* synthetic */ q81 H0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -13,8 +13,8 @@ public final class p81 extends yoa {
         this.H0 = q81Var;
     }
 
-    @Override // yoa
+    @Override // fqa
     public final void h() {
-        this.H0.w.G.h(null, (b81) getTag(), true);
+        this.H0.w.G.i(null, (b81) getTag(), true);
     }
 }

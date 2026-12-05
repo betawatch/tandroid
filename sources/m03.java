@@ -1,53 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import java.util.HashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class m03 implements ac9 {
-    public final /* synthetic */ stb a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ p03 c;
+public final class m03 extends ee9 {
+    public final g55 a = new g55(2);
+    public final /* synthetic */ hvb b;
+    public final /* synthetic */ o03 c;
 
-    public m03(p03 p03Var, stb stbVar, Context context) {
-        this.c = p03Var;
-        this.a = stbVar;
-        this.b = context;
+    public m03(o03 o03Var, hvb hvbVar) {
+        this.c = o03Var;
+        this.b = hvbVar;
     }
 
-    @Override // ac9
-    public final void c(int i, View view) {
-        TLRPC.TL_help_country tL_help_country;
-        p03 p03Var = this.c;
-        ot4 ot4Var = p03Var.Y1;
-        HashMap hashMap = p03Var.a2;
-        if (i == 0 || (tL_help_country = (TLRPC.TL_help_country) p03Var.U1.G(i - 1).H) == null) {
-            return;
-        }
-        boolean z = false;
-        if (hashMap.containsKey(tL_help_country.iso2)) {
-            ot4Var.c((vg5) hashMap.remove(tL_help_country.iso2));
-        } else {
-            int size = hashMap.size();
-            int i2 = p03Var.d2;
-            if (size >= i2) {
-                a10.v(qf6.a0(null, null, 2131746826, Integer.valueOf(i2)), new c41(p03Var.e2, this.a), R.raw.info, 36);
-                return;
-            }
-            vg5 vg5Var = new vg5(this.b, tL_help_country);
-            vg5Var.setOnClickListener(new j03(p03Var, (byte) 4));
-            ot4Var.a(vg5Var);
-            hashMap.put(tL_help_country.iso2, vg5Var);
-            z = true;
-        }
-        if (view instanceof g8a) {
-            ((g8a) view).c(z, true);
-        }
-        p03Var.U1.O(true);
-        p03Var.V1.c(hashMap.size(), true);
+    @Override // ee9
+    public final void g(Canvas canvas, RecyclerView recyclerView) {
+        o03 o03Var = this.c;
+        int max = Math.max(0, pl.M(80.0f) + ((int) o03Var.X1.getTranslationY()) + ((int) o03Var.O1.f));
+        int v0 = lvb.v0(lvb.h5, this.b);
+        g55 g55Var = this.a;
+        g55Var.b(v0);
+        g55Var.setBounds(0, max, recyclerView.getWidth(), pl.M(8.0f) + max);
+        g55Var.draw(canvas);
+        o03Var.T0();
+        o03Var.U0();
     }
 }

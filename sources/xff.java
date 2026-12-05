@@ -1,63 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class xff extends cqf {
-    private static final xff zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-
-    static {
-        xff xffVar = new xff();
-        zzb = xffVar;
-        cqf.e(xff.class, xffVar);
-    }
-
-    public static vff l() {
-        return (vff) zzb.j();
-    }
-
-    public static /* synthetic */ void m(xff xffVar, int i) {
-        xffVar.zzd |= 2;
-        xffVar.zzf = i;
-    }
-
-    public static /* synthetic */ void n(xff xffVar, int i) {
-        xffVar.zzd |= 4;
-        xffVar.zzg = i;
-    }
-
-    public static /* synthetic */ void o(xff xffVar, int i) {
-        xffVar.zzd |= 8;
-        xffVar.zzh = i;
-    }
-
-    public static /* synthetic */ void p(xff xffVar, int i) {
-        xffVar.zze = i - 1;
-        xffVar.zzd |= 1;
-    }
-
-    @Override // cqf
-    public final Object h(int i, cqf cqfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class xff {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = fgf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    zf6.i(io9.j(i2, "negative size: "));
+                    return;
+                }
+                a = fgf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
         }
-        if (i2 == 2) {
-            return new zrf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", lj5.x, "zzf", "zzg", "zzh"});
+    }
+
+    public static void b(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : fgf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
         }
-        if (i2 == 3) {
-            return new xff();
+    }
+
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return fgf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
-        if (i2 == 4) {
-            return new vff(zzb);
+        if (i2 >= 0) {
+            return fgf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
         }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        zf6.i(io9.j(i2, "negative size: "));
+        return null;
     }
 }

@@ -13,7 +13,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class jd0 extends Drawable {
     public final View a;
@@ -22,9 +22,9 @@ public final class jd0 extends Drawable {
     public final int e;
     public final int f;
     public final float g;
-    public final ab6 c = new ab6(new vu2(this), k63.h, 380);
+    public final kb6 c = new kb6(new p35(this), j63.h, 380);
     public final ArrayList h = new ArrayList();
-    public int i = es7.d4;
+    public int i = rt7.d4;
 
     public jd0(int i, View view, int i2, int i3, float f) {
         this.b = i;
@@ -78,10 +78,10 @@ public final class jd0 extends Drawable {
         }
         float f = bounds.left;
         float f2 = bounds.top;
-        ab6 ab6Var = this.c;
-        canvas.saveLayer(f, f2, f + ab6Var.d.f.a, f2 + this.e, null);
-        for (int size = ab6Var.b.size() - 1; size >= 0; size--) {
-            xa6 i = ab6Var.i(size);
+        kb6 kb6Var = this.c;
+        canvas.saveLayer(f, f2, f + kb6Var.d.f.a, f2 + this.e, null);
+        for (int size = kb6Var.b.size() - 1; size >= 0; size--) {
+            hb6 i = kb6Var.i(size);
             RectF b = i.b();
             Object obj = i.a;
             float f3 = i.f.a;
@@ -94,7 +94,7 @@ public final class jd0 extends Drawable {
             float f8 = f2 + f6;
             canvas.save();
             canvas.scale(c, c, f7, f8);
-            canvas.drawCircle(f7, f8, f6 + this.g, wtb.Gm);
+            canvas.drawCircle(f7, f8, f6 + this.g, lvb.Gm);
             id0 id0Var = (id0) obj;
             id0Var.a.i0(f5, f2, width, width);
             id0Var.a.setAlpha((this.i / 255.0f) * i.c());
@@ -106,18 +106,18 @@ public final class jd0 extends Drawable {
 
     public final void d(List list, boolean z) {
         id0 id0Var;
-        ab6 ab6Var = this.c;
+        kb6 kb6Var = this.c;
         if (list == null || list.isEmpty()) {
-            ab6Var.m(null, z);
+            kb6Var.m(null, z);
             return;
         }
         if (!z) {
-            ab6Var.m(null, false);
+            kb6Var.m(null, false);
         }
         ArrayList arrayList = new ArrayList(list.size());
         Iterator it = list.iterator();
         while (it.hasNext()) {
-            long n = vh3.n((TLRPC.Peer) it.next());
+            long n = uh3.n((TLRPC.Peer) it.next());
             ArrayList arrayList2 = this.h;
             int size = arrayList2.size();
             int i = 0;
@@ -158,7 +158,7 @@ public final class jd0 extends Drawable {
             pc0 pc0Var = id0Var2.b;
             if (id0Var2.c != n) {
                 id0Var2.c = n;
-                TLObject b2 = ah7.s1(this.b).b2(n);
+                TLObject b2 = kh7.s1(this.b).b2(n);
                 if (b2 != null) {
                     pc0Var.o(b2);
                     imageReceiver.U(b2, pc0Var, null);
@@ -173,7 +173,7 @@ public final class jd0 extends Drawable {
                 imageReceiver.I();
             }
         }
-        ab6Var.m(arrayList, z);
+        kb6Var.m(arrayList, z);
     }
 
     @Override // android.graphics.drawable.Drawable

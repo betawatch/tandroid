@@ -1,252 +1,118 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.view.MotionEvent;
-import android.view.View;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.messenger.beta.R;
+import java.util.Collections;
+import java.util.Timer;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class bz3 extends View {
-    public final Paint a;
-    public final TextPaint b;
-    public final ArrayList c;
-    public float[] d;
-    public zx3 e;
-    public final /* synthetic */ dz3 f;
+public final class bz3 extends yy3 {
+    public ha9 i;
+    public ha9 j;
+    public int k;
+    public final um l;
+    public Timer m;
+    public final ihb n;
+    public final ArrayList o;
+    public final /* synthetic */ cz3 p;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bz3(dz3 dz3Var, Context context) {
-        super(context);
-        this.f = dz3Var;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        paint.setColor(436207615);
-        textPaint.setTypeface(pl.p1("fonts/rcondensedbold.ttf"));
-        textPaint.setTextSize(pl.O(21.3f));
-        textPaint.setColor(-1);
-        ArrayList arrayList = new ArrayList();
-        this.c = arrayList;
-        boolean z = false;
-        setPadding(0, 0, 0, 0);
-        if (dz3Var.z0(4)) {
-            yy3 yy3Var = new yy3(this, 4, R.drawable.msg_limit_links, qf6.M0(2131744079, null));
-            int i = dz3.y1;
-            if (!ygc.h(dz3Var.a).p()) {
-                Drawable mutate = getContext().getResources().getDrawable(R.drawable.msg_mini_lock3).mutate();
-                yy3Var.j = mutate;
-                mutate.setColorFilter(new PorterDuffColorFilter(wtb.p1(0.6f, -1), PorterDuff.Mode.SRC_IN));
-                Paint paint2 = new Paint(1);
-                yy3Var.n = paint2;
-                paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-            }
-            arrayList.add(yy3Var);
-        }
-        if (dz3Var.z0(0)) {
-            arrayList.add(new yy3(this, 0, R.drawable.map_pin3, qf6.M0(2131744078, null)));
-        }
-        if (dz3Var.z0(5)) {
-            j3d j3dVar = k3d.b;
-            yy3[] yy3VarArr = {null};
-            StringBuilder sb = new StringBuilder();
-            sb.append(j3dVar == null ? "🌤" : j3dVar.c);
-            sb.append(" ");
-            sb.append(j3dVar == null ? k3d.a() ? "24°C" : "72°F" : j3dVar.a());
-            CharSequence m = tx3.m(sb.toString(), textPaint.getFontMetricsInt(), false, null, 0);
-            CharSequence charSequence = m;
-            if (ah7.s1(dz3Var.a).n4.F2.f) {
-                charSequence = m;
-                charSequence = m;
-                if (h2f.d("android.permission.ACCESS_COARSE_LOCATION") && j3dVar == null) {
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("___");
-                    spannableStringBuilder.setSpan(new ze6(pl.M(68.0f), this), 0, spannableStringBuilder.length(), 33);
-                    yy3VarArr[0] = new yy3(this, spannableStringBuilder);
-                    h2f.c(R.raw.permission_request_location, 2131747016, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, new sa((byte) 10, new sa((byte) 9, new uy1((Object) this, (Object) yy3VarArr, (byte) 15), z), z));
-                    charSequence = spannableStringBuilder;
-                }
-            }
-            yy3 yy3Var2 = yy3VarArr[0];
-            arrayList.add(yy3Var2 == null ? new yy3(this, charSequence) : yy3Var2);
-        }
-        if (dz3Var.z0(6)) {
-            arrayList.add(new yy3(this, 6, R.drawable.filled_widget_captions, qf6.M0(2131744080, null)));
-        }
-        if (dz3Var.z0(1)) {
-            arrayList.add(new yy3(this, 1, R.drawable.filled_widget_music, qf6.M0(2131744081, null)));
-        }
-        if (dz3Var.z0(2)) {
-            arrayList.add(new yy3(this, 2, R.drawable.filled_premium_camera, qf6.M0(2131744077, null)));
-        }
-        if (dz3Var.z0(3)) {
-            arrayList.add(new az3(this));
-        }
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        ArrayList arrayList = this.c;
-        int i = 0;
+    public bz3(cz3 cz3Var) {
+        super(cz3Var);
+        ArrayList arrayList;
+        this.p = cz3Var;
+        this.i = new ha9(cz3Var);
+        this.j = new ha9(cz3Var);
+        this.l = new um(cz3Var);
+        this.n = new ihb(cz3Var);
+        this.o = new ArrayList();
+        this.a = (byte) 3;
+        this.b = pl.M(44.0f);
+        this.c = pl.M(36.0f);
+        ez3 ez3Var = cz3Var.f;
+        int i = ez3.y1;
+        ArrayList arrayList2 = sw6.d0(ez3Var.a).h;
         int i2 = 0;
         while (true) {
-            try {
-                float[] fArr = this.d;
-                if (i2 >= fArr.length) {
-                    break;
-                }
-                fArr[i2] = 0.0f;
-                i2++;
-            } catch (Exception e) {
-                ve4.g(e, true);
-            }
-        }
-        int size = arrayList.size();
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            xy3 xy3Var = (xy3) obj;
-            int i4 = xy3Var.e - 1;
-            float[] fArr2 = this.d;
-            float f = fArr2[i4];
-            if (f > 0.0f) {
-                fArr2[i4] = f + pl.M(10.0f);
-            }
-            float[] fArr3 = this.d;
-            fArr3[i4] = fArr3[i4] + xy3Var.h.e(false, xy3Var.b);
-        }
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            xy3 xy3Var2 = (xy3) obj2;
-            xy3Var2.a(canvas, dq1.z((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight(), this.d[xy3Var2.e - 1], 2.0f, getPaddingLeft()) + xy3Var2.d, ep9.x(48.0f, xy3Var2.e - 1, pl.M(12.0f)));
-        }
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ArrayList arrayList = this.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((xy3) obj).b(true);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ArrayList arrayList = this.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((xy3) obj).b(false);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int paddingLeft = (size - getPaddingLeft()) - getPaddingRight();
-        ArrayList arrayList = this.c;
-        int size2 = arrayList.size();
-        int i3 = 0;
-        int i4 = 1;
-        float f = 0.0f;
-        int i5 = 0;
-        while (i5 < size2) {
-            Object obj = arrayList.get(i5);
-            i5++;
-            xy3 xy3Var = (xy3) obj;
-            xy3Var.d = f;
-            float M = xy3Var.b + pl.M(10.0f) + f;
-            if (M > paddingLeft) {
-                i4++;
-                xy3Var.d = 0.0f;
-                f = xy3Var.b + pl.M(10.0f) + 0.0f;
-            } else {
-                f = M;
-            }
-            xy3Var.e = i4;
-        }
-        float[] fArr = this.d;
-        if (fArr == null || fArr.length != i4) {
-            this.d = new float[i4];
-        } else {
-            Arrays.fill(fArr, 0.0f);
-        }
-        int size3 = arrayList.size();
-        while (i3 < size3) {
-            Object obj2 = arrayList.get(i3);
-            i3++;
-            xy3 xy3Var2 = (xy3) obj2;
-            int i6 = xy3Var2.e - 1;
-            float[] fArr2 = this.d;
-            float f2 = fArr2[i6];
-            if (f2 > 0.0f) {
-                fArr2[i6] = f2 + pl.M(10.0f);
-            }
-            float[] fArr3 = this.d;
-            fArr3[i6] = fArr3[i6] + xy3Var2.b;
-        }
-        setMeasuredDimension(size, ep9.x(12.0f, i4 - 1, ep9.x(36.0f, i4, pl.M(24.0f))));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        xy3 xy3Var;
-        zx3 zx3Var;
-        ArrayList arrayList = this.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (true) {
-            if (i >= size) {
-                xy3Var = null;
+            int min = Math.min(arrayList2.size(), 8);
+            arrayList = this.o;
+            if (i2 >= min) {
                 break;
             }
-            Object obj = arrayList.get(i);
-            i++;
-            xy3Var = (xy3) obj;
-            if (xy3Var.f.contains(motionEvent.getX(), motionEvent.getY())) {
-                break;
-            }
-        }
-        int size2 = arrayList.size();
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj2 = arrayList.get(i2);
+            arrayList.add(nb9.c((TLRPC.TL_availableReaction) arrayList2.get(i2)));
             i2++;
-            xy3 xy3Var2 = (xy3) obj2;
-            if (xy3Var2 != xy3Var) {
-                xy3Var2.g.c(false);
-            }
         }
-        if (xy3Var != null) {
-            xy3Var.g.c((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) ? false : true);
+        Collections.sort(arrayList, new b23((byte) 15));
+        if (!this.o.isEmpty()) {
+            this.i.e((nb9) this.o.get(this.k));
         }
-        if (motionEvent.getAction() == 1 && xy3Var != null && (zx3Var = this.e) != null) {
-            byte b = xy3Var.a;
-            dz3 dz3Var = zx3Var.b;
-            int i3 = dz3.y1;
-            dz3Var.C0(b);
+        this.l.e(true, 1.0f);
+    }
+
+    @Override // yy3
+    public final void a(Canvas canvas, float f, float f2) {
+        float M = f2 - pl.M(4.0f);
+        float f3 = (int) f;
+        float f4 = (int) M;
+        float f5 = this.b;
+        float f6 = (int) (f + f5);
+        float f7 = (int) (M + f5);
+        RectF rectF = this.f;
+        rectF.set(f3, f4, f6, f7);
+        float a = this.g.a(0.05f);
+        canvas.save();
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        int i = (int) rectF.left;
+        int i2 = (int) rectF.top;
+        int i3 = (int) rectF.right;
+        int i4 = (int) rectF.bottom;
+        ihb ihbVar = this.n;
+        ihbVar.setBounds(i, i2, i3, i4);
+        ihbVar.draw(canvas);
+        float M2 = pl.M(30.0f);
+        Rect rect = pl.Q;
+        float f8 = M2 / 2.0f;
+        rect.set((int) (rectF.centerX() - f8), (int) (rectF.centerY() - f8), (int) (rectF.centerX() + f8), (int) (rectF.centerY() + f8));
+        float e = this.l.e(false, 1.0f);
+        this.j.c(rect);
+        this.i.c(rect);
+        if (e == 1.0f) {
+            this.i.a(canvas);
+        } else {
+            canvas.save();
+            float f9 = 1.0f - e;
+            canvas.scale(f9, f9, rectF.centerX(), rectF.top);
+            ha9 ha9Var = this.j;
+            ha9Var.h = f9;
+            ha9Var.a(canvas);
+            canvas.restore();
+            canvas.save();
+            canvas.scale(e, e, rectF.centerX(), rectF.bottom);
+            ha9 ha9Var2 = this.i;
+            ha9Var2.h = e;
+            ha9Var2.a(canvas);
+            canvas.restore();
         }
-        return xy3Var != null;
+        canvas.restore();
+    }
+
+    @Override // yy3
+    public final void b(boolean z) {
+        this.i.b(z);
+        this.j.b(z);
+        Timer timer = this.m;
+        if (timer != null) {
+            timer.cancel();
+            this.m = null;
+        }
+        if (z) {
+            Timer timer2 = new Timer();
+            this.m = timer2;
+            timer2.schedule(new az3(this, (byte) 0), 2000L, 2000L);
+        }
     }
 }

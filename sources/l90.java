@@ -2,9 +2,9 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class l90 extends y13 {
+public final class l90 extends x13 {
     public final String a;
     public final String b;
     public final String c;
@@ -55,10 +55,10 @@ public final class l90 extends y13 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof y13)) {
+        if (!(obj instanceof x13)) {
             return false;
         }
-        l90 l90Var = (l90) ((y13) obj);
+        l90 l90Var = (l90) ((x13) obj);
         if (!this.a.equals(l90Var.a) || !this.b.equals(l90Var.b)) {
             return false;
         }
@@ -167,6 +167,6 @@ public final class l90 extends y13 {
         sb.append(", events=");
         sb.append(this.k);
         sb.append(", generatorType=");
-        return ep9.k(sb, this.l, "}");
+        return io9.k(sb, this.l, "}");
     }
 }

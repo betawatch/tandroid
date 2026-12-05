@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class ys2 extends qh0 {
     public final HashMap i = new HashMap();
@@ -46,19 +46,19 @@ public abstract class ys2 extends qh0 {
         hashMap.clear();
     }
 
-    public abstract t37 u(Integer num, t37 t37Var);
+    public abstract d47 u(Integer num, d47 d47Var);
 
-    public abstract void x(Integer num, qh0 qh0Var, wxb wxbVar);
+    public abstract void x(Integer num, qh0 qh0Var, nzb nzbVar);
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r1v2, types: [u37, vs2] */
+    /* JADX WARN: Type inference failed for: r1v2, types: [e47, vs2] */
     public final void y(final Integer num, qh0 qh0Var) {
         HashMap hashMap = this.i;
-        v2f.f(!hashMap.containsKey(num));
-        ?? r1 = new u37() { // from class: vs2
-            @Override // u37
-            public final void a(qh0 qh0Var2, wxb wxbVar) {
-                ys2.this.x(num, qh0Var2, wxbVar);
+        q4f.f(!hashMap.containsKey(num));
+        ?? r1 = new e47() { // from class: vs2
+            @Override // e47
+            public final void a(qh0 qh0Var2, nzb nzbVar) {
+                ys2.this.x(num, qh0Var2, nzbVar);
             }
         };
         ws2 ws2Var = new ws2(this, num);
@@ -67,22 +67,22 @@ public abstract class ys2 extends qh0 {
         handler.getClass();
         qh0Var.getClass();
         CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) qh0Var.c.d;
-        w37 w37Var = new w37();
-        w37Var.a = handler;
-        w37Var.b = ws2Var;
-        copyOnWriteArrayList.add(w37Var);
+        g47 g47Var = new g47();
+        g47Var.a = handler;
+        g47Var.b = ws2Var;
+        copyOnWriteArrayList.add(g47Var);
         Handler handler2 = this.j;
         handler2.getClass();
         CopyOnWriteArrayList copyOnWriteArrayList2 = qh0Var.d.c;
-        nt3 nt3Var = new nt3();
-        nt3Var.a = handler2;
-        nt3Var.b = ws2Var;
-        copyOnWriteArrayList2.add(nt3Var);
-        ol8 ol8Var = this.g;
-        ol8Var.getClass();
-        lc3 lc3Var = this.h;
-        lc3Var.getClass();
-        qh0Var.l(r1, ol8Var, lc3Var);
+        ot3 ot3Var = new ot3();
+        ot3Var.a = handler2;
+        ot3Var.b = ws2Var;
+        copyOnWriteArrayList2.add(ot3Var);
+        vm8 vm8Var = this.g;
+        vm8Var.getClass();
+        kc3 kc3Var = this.h;
+        kc3Var.getClass();
+        qh0Var.l(r1, vm8Var, kc3Var);
         if (this.b.isEmpty()) {
             qh0Var.d(r1);
         }

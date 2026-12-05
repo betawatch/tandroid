@@ -21,9 +21,9 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public class p04 extends ly0 implements as7 {
+public class p04 extends ly0 implements nt7 {
     public static Pattern L1;
     public int A1;
     public int B1;
@@ -38,7 +38,7 @@ public class p04 extends ly0 implements as7 {
     public int K1;
     public LongSparseArray h1;
     public final e i1;
-    public final i82 j1;
+    public final h82 j1;
     public final b04 k1;
     public final h04 l1;
     public final uw m1;
@@ -47,11 +47,11 @@ public class p04 extends ly0 implements as7 {
     public final FrameLayout p1;
     public final TextView q1;
     public final TextView r1;
-    public final up8 s1;
-    public final n95 t1;
-    public final e07 u1;
-    public final tj2 v1;
-    public m8 w1;
+    public final dr8 s1;
+    public final v95 t1;
+    public final p07 u1;
+    public final sj2 v1;
+    public n8 w1;
     public final boolean x1;
     public boolean y1;
     public float z1;
@@ -60,9 +60,9 @@ public class p04 extends ly0 implements as7 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public p04(e eVar, Context context, stb stbVar, ArrayList arrayList) {
+    public p04(e eVar, Context context, hvb hvbVar, ArrayList arrayList) {
         super(1, r4, context, false);
-        stb resourceProvider = (eVar == null || eVar.getResourceProvider() == null) ? stbVar : eVar.getResourceProvider();
+        hvb resourceProvider = (eVar == null || eVar.getResourceProvider() == null) ? hvbVar : eVar.getResourceProvider();
         this.A1 = -1;
         this.B1 = -1;
         this.D1 = new a04(this);
@@ -77,15 +77,15 @@ public class p04 extends ly0 implements as7 {
         this.k1 = new b04(this, this.a, arrayList);
         float M = pl.M(32.0f);
         float M2 = pl.M(3.5f);
-        int i = wtb.Fi;
-        this.v1 = new tj2(M, M2, wtb.v0(i, this.H0));
+        int i = lvb.Fi;
+        this.v1 = new sj2(M, M2, lvb.v0(i, this.H0));
         h04 h04Var = new h04(this, context);
         this.l1 = h04Var;
         this.b = h04Var;
-        this.j1 = new i82(context, (byte) 8);
+        this.j1 = new h82(context, (byte) 8);
         uw uwVar = new uw(this, context, this.H0);
         this.m1 = uwVar;
-        this.C1 = new um(0.0f, uwVar, 0L, 1250L, k63.i);
+        this.C1 = new um(0.0f, uwVar, 0L, 1250L, j63.i);
         ViewGroup viewGroup = this.b;
         int i2 = this.s0;
         viewGroup.setPadding(i2, pl.m, i2, 0);
@@ -94,72 +94,72 @@ public class p04 extends ly0 implements as7 {
         this.b.setWillNotDraw(false);
         uwVar.setWillNotDraw(false);
         uwVar.setSelectorRadius(pl.M(6.0f));
-        uub.l(uwVar, 20, wtb.i6, resourceProvider);
+        jwb.l(uwVar, 20, lvb.i6, resourceProvider);
         uwVar.setPadding(pl.M(8.0f), 0, pl.M(8.0f), pl.M(this.x1 ? 8.0f : 68.0f));
-        n95 n95Var = new n95(8);
-        this.t1 = n95Var;
-        uwVar.setLayoutManager(n95Var);
+        v95 v95Var = new v95(8);
+        this.t1 = v95Var;
+        uwVar.setLayoutManager(v95Var);
         byte b = 4;
         uwVar.i(new xr(this, b));
         uwVar.j(new hq2(this, (byte) 9));
-        w72 w72Var = new w72(this, arrayList, eVar, resourceProvider);
-        uwVar.setOnItemClickListener(w72Var);
-        uwVar.setOnItemLongClickListener(new f92((Object) this, (Object) context, (byte) 29));
-        uwVar.setOnTouchListener(new f8(this, w72Var, b));
-        n95Var.j1(false);
-        n95Var.O = new d04(this);
-        this.u1 = new e07(uwVar, n95Var);
-        this.b.addView(uwVar, sye.e(-1, -1, 51));
+        v72 v72Var = new v72(this, arrayList, eVar, resourceProvider);
+        uwVar.setOnItemClickListener(v72Var);
+        uwVar.setOnItemLongClickListener(new e92((Object) this, (Object) context, (byte) 29));
+        uwVar.setOnTouchListener(new g8(this, v72Var, b));
+        v95Var.j1(false);
+        v95Var.O = new d04(this);
+        this.u1 = new p07(uwVar, v95Var);
+        this.b.addView(uwVar, j0f.e(-1, -1, 51));
         View view = new View(context);
         this.o1 = view;
-        uub.h(wtb.V5, null, view);
-        this.b.addView(view, sye.a(-1.0f, 1.0f / pl.p, 80));
+        jwb.h(lvb.V5, null, view);
+        this.b.addView(view, j0f.a(-1.0f, 1.0f / pl.p, 80));
         view.setTranslationY(-pl.M(68.0f));
         FrameLayout frameLayout = new FrameLayout(context);
         this.p1 = frameLayout;
-        uub.h(wtb.h5, this.H0, frameLayout);
-        this.b.addView(frameLayout, sye.e(-1, 68, 87));
+        jwb.h(lvb.h5, this.H0, frameLayout);
+        this.b.addView(frameLayout, j0f.e(-1, 68, 87));
         TextView textView = new TextView(context);
         this.q1 = textView;
         textView.setVisibility(8);
-        fg0 e = otb.e(wtb.v0(i, this.H0), 24.0f);
-        qub M3 = uub.M(i);
-        qub e2 = uub.e(i);
-        stb stbVar2 = this.H0;
+        fg0 e = dvb.e(lvb.v0(i, this.H0), 24.0f);
+        fwb M3 = jwb.M(i);
+        fwb e2 = jwb.e(i);
+        hvb hvbVar2 = this.H0;
         textView.setBackground(e);
-        uub.j(textView, e, M3, e2, stbVar2);
-        uub.X(textView, wtb.Ji, this.H0);
+        jwb.j(textView, e, M3, e2, hvbVar2);
+        jwb.X(textView, lvb.Ji, this.H0);
         textView.setTypeface(pl.o());
         textView.setGravity(17);
-        d5f.b(textView, 0.02f, 1.2f);
-        TextView l = op8.l(frameLayout, textView, sye.d(-1, 48.0f, 80, 12.0f, 10.0f, 12.0f, 10.0f), context);
+        x6f.b(textView, 0.02f, 1.2f);
+        TextView l = xq8.l(frameLayout, textView, j0f.d(-1, 48.0f, 80, 12.0f, 10.0f, 12.0f, 10.0f), context);
         this.r1 = l;
         l.setVisibility(8);
-        int i3 = wtb.q7;
-        fg0 Y = wtb.Y(wtb.v0(i3, this.H0) & 268435455, 0, 0);
-        qub g = uub.g(i3, 15);
-        stb stbVar3 = this.H0;
+        int i3 = lvb.q7;
+        fg0 Y = lvb.Y(lvb.v0(i3, this.H0) & 268435455, 0, 0);
+        fwb g = jwb.g(i3, 15);
+        hvb hvbVar3 = this.H0;
         l.setBackground(Y);
-        uub.j(l, Y, null, g, stbVar3);
-        uub.X(l, i3, this.H0);
+        jwb.j(l, Y, null, g, hvbVar3);
+        jwb.X(l, i3, this.H0);
         l.setTypeface(pl.o());
         l.setGravity(17);
         l.setClickable(true);
-        frameLayout.addView(l, sye.d(-1, -1.0f, 80, 0.0f, 0.0f, 0.0f, 19.0f));
-        up8 up8Var = new up8(this.H0, context, false);
-        this.s1 = up8Var;
-        up8Var.b(qf6.M0(2131743503, null), new lj3(this, (byte) 5), false);
-        up8Var.setIcon(R.raw.unlock_icon);
-        up8Var.w.setClickable(true);
-        frameLayout.addView(up8Var, sye.d(-1, 48.0f, 80, 12.0f, 10.0f, 12.0f, 10.0f));
+        frameLayout.addView(l, j0f.d(-1, -1.0f, 80, 0.0f, 0.0f, 0.0f, 19.0f));
+        dr8 dr8Var = new dr8(this.H0, context, false);
+        this.s1 = dr8Var;
+        dr8Var.b(ag6.M0(2131743461, null), new kj3(this, (byte) 5), false);
+        dr8Var.setIcon(R.raw.unlock_icon);
+        dr8Var.w.setClickable(true);
+        frameLayout.addView(dr8Var, j0f.d(-1, 48.0f, 80, 12.0f, 10.0f, 12.0f, 10.0f));
     }
 
-    public static void z0(final e eVar, TLObject tLObject, final boolean z, final qq2 qq2Var, final yx3 yx3Var) {
+    public static void z0(final e eVar, TLObject tLObject, final boolean z, final qq2 qq2Var, final zx3 zx3Var) {
         int currentAccount;
         final View fragmentView;
         TLRPC.StickerSet stickerSet = null;
         if (eVar == null) {
-            currentAccount = ygc.t0;
+            currentAccount = nic.t0;
             fragmentView = null;
         } else {
             currentAccount = eVar.getCurrentAccount();
@@ -175,7 +175,7 @@ public class p04 extends ly0 implements as7 {
             }
             final TLRPC.StickerSet stickerSet2 = stickerSet;
             if (stickerSet2 != null) {
-                Runnable runnable = (Runnable) iw6.d0(i).U.f(stickerSet2.id);
+                Runnable runnable = (Runnable) sw6.d0(i).U.f(stickerSet2.id);
                 if (runnable != null) {
                     runnable.run();
                     if (qq2Var != null) {
@@ -199,7 +199,7 @@ public class p04 extends ly0 implements as7 {
                         final TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = tL_messages_stickerSet;
                         final int i2 = i;
                         final qq2 qq2Var2 = qq2Var;
-                        final yx3 yx3Var2 = yx3Var;
+                        final zx3 zx3Var2 = zx3Var;
                         pl.e3(new Runnable() { // from class: xz3
                             @Override // java.lang.Runnable
                             public final void run() {
@@ -216,16 +216,16 @@ public class p04 extends ly0 implements as7 {
                                         if (z2 && view2 != null) {
                                             Context context = eVar3.getFragmentView().getContext();
                                             TLObject tLObject4 = tL_messages_stickerSet2;
-                                            u31.g(eVar3, new g9b(context, tLObject4 == null ? stickerSet4 : tLObject4, 1, 2, null, eVar3.getResourceProvider()), 1500).j();
+                                            u31.g(eVar3, new tab(context, tLObject4 == null ? stickerSet4 : tLObject4, 1, 2, null, eVar3.getResourceProvider()), 1500).j();
                                         }
                                         if (tLObject3 instanceof TLRPC.TL_messages_stickerSetInstallResultArchive) {
-                                            iw6.d0(i4).D1(eVar3, true, i3, (TLRPC.TL_messages_stickerSetInstallResultArchive) tLObject3);
+                                            sw6.d0(i4).D1(eVar3, true, i3, (TLRPC.TL_messages_stickerSetInstallResultArchive) tLObject3);
                                         }
                                         if (qq2Var3 != null) {
                                             qq2Var3.a(Boolean.TRUE);
                                         }
                                     } else if (view2 != null) {
-                                        Toast.makeText(eVar3.getFragmentView().getContext(), qf6.M0(2131751062, null), 0).show();
+                                        Toast.makeText(eVar3.getFragmentView().getContext(), ag6.M0(2131751062, null), 0).show();
                                         if (qq2Var3 != null) {
                                             qq2Var3.a(Boolean.FALSE);
                                         }
@@ -233,9 +233,9 @@ public class p04 extends ly0 implements as7 {
                                         qq2Var3.a(Boolean.FALSE);
                                     }
                                 } catch (Exception e) {
-                                    ve4.g(e, true);
+                                    ef4.g(e, true);
                                 }
-                                iw6.d0(i4).d1(i3, false, true, false, new xl3(yx3Var2, (byte) 6));
+                                sw6.d0(i4).d1(i3, false, true, false, new wl3(zx3Var2, (byte) 6));
                             }
                         });
                     }
@@ -247,7 +247,7 @@ public class p04 extends ly0 implements as7 {
     public final void C0() {
         e eVar = this.i1;
         if (eVar != null) {
-            new dq8(eVar, 11, false).show();
+            new mr8(eVar, 11, false).show();
         } else if (getContext() instanceof LaunchActivity) {
             ((LaunchActivity) getContext()).t0(new PremiumPreviewFragment(0, null));
         }
@@ -274,7 +274,7 @@ public class p04 extends ly0 implements as7 {
             }
             i++;
         }
-        iw6 d0 = iw6.d0(this.a);
+        sw6 d0 = sw6.d0(this.a);
         final ArrayList arrayList2 = new ArrayList();
         ArrayList arrayList3 = new ArrayList();
         for (int i2 = 0; i2 < arrayList.size(); i2++) {
@@ -292,9 +292,9 @@ public class p04 extends ly0 implements as7 {
         if (!this.I1 && z && this.H1 == null) {
             this.H1 = ValueAnimator.ofFloat(this.z1, 1.0f);
             this.b.getY();
-            this.H1.addUpdateListener(new ht1(this, (byte) 22));
+            this.H1.addUpdateListener(new gt1(this, (byte) 22));
             this.H1.setDuration(250L);
-            this.H1.setInterpolator(k63.h);
+            this.H1.setInterpolator(j63.h);
             this.H1.start();
         }
         this.I1 = z;
@@ -306,9 +306,9 @@ public class p04 extends ly0 implements as7 {
             int E = this.n1.E(this.E1);
             if (Math.abs(K0 - E) > 54) {
                 int i3 = K0 < E ? 0 : 1;
-                e07 e07Var = this.u1;
-                e07Var.b = i3;
-                e07Var.n(E, (pl.q.y / 2) - pl.M(170.0f), false, false);
+                p07 p07Var = this.u1;
+                p07Var.b = i3;
+                p07Var.n(E, (pl.q.y / 2) - pl.M(170.0f), false, false);
             } else {
                 uwVar.C0(E);
             }
@@ -343,24 +343,24 @@ public class p04 extends ly0 implements as7 {
             this.E1 = -1;
         }
         boolean z3 = this.I1;
-        up8 up8Var = this.s1;
+        dr8 dr8Var = this.s1;
         TextView textView = this.q1;
         TextView textView2 = this.r1;
         if (!z3 || this.x1) {
-            up8Var.setVisibility(8);
+            dr8Var.setVisibility(8);
             textView.setVisibility(8);
             textView2.setVisibility(8);
             F0(false);
             return;
         }
-        up8Var.setVisibility(4);
+        dr8Var.setVisibility(4);
         if (arrayList4.size() > 0) {
             textView.setVisibility(0);
             textView2.setVisibility(8);
             if (arrayList4.size() == 1) {
-                textView.setText(qf6.G(((TLRPC.TL_messages_stickerSet) arrayList4.get(0)).documents.size(), "AddManyEmojiCount", new Object[0]));
+                textView.setText(ag6.G(((TLRPC.TL_messages_stickerSet) arrayList4.get(0)).documents.size(), "AddManyEmojiCount", new Object[0]));
             } else {
-                textView.setText(qf6.G(arrayList4.size(), "AddManyEmojiPacksCount", new Object[0]));
+                textView.setText(ag6.G(arrayList4.size(), "AddManyEmojiPacksCount", new Object[0]));
             }
             textView.setOnClickListener(new View.OnClickListener(this) { // from class: yz3
                 public final /* synthetic */ p04 b;
@@ -401,7 +401,7 @@ public class p04 extends ly0 implements as7 {
                             e eVar = p04Var2.i1;
                             ArrayList arrayList6 = arrayList4;
                             if (eVar != null) {
-                                iw6 d02 = iw6.d0(eVar.getCurrentAccount());
+                                sw6 d02 = sw6.d0(eVar.getCurrentAccount());
                                 Context context = eVar.getContext();
                                 ArrayList[] arrayListArr2 = d02.H;
                                 if (!arrayList6.isEmpty() && (tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) a10.g(1, arrayList6)) != null) {
@@ -445,27 +445,27 @@ public class p04 extends ly0 implements as7 {
                                     int i14 = d02.Z[i9];
                                     long[] jArr = d02.Y;
                                     int i15 = i9;
-                                    long s = iw6.s(arrayList7);
+                                    long s = sw6.s(arrayList7);
                                     jArr[i15] = s;
                                     d02.N1(i15, i14, s, arrayList7);
-                                    es7 notificationCenter = d02.getNotificationCenter();
+                                    rt7 notificationCenter = d02.getNotificationCenter();
                                     Object[] objArr = new Object[2];
                                     objArr[z6 ? 1 : 0] = Integer.valueOf(i15);
                                     objArr[i13] = Boolean.TRUE;
-                                    notificationCenter.k(61, objArr);
+                                    notificationCenter.k(63, objArr);
                                     for (int i16 = z6 ? 1 : 0; i16 < arrayList6.size(); i16++) {
                                         d02.i1(((TLRPC.TL_messages_stickerSet) arrayList6.get(i16)).set.id, i13);
                                     }
-                                    g9b g9bVar = new g9b(context, tL_messages_stickerSet2, arrayList6.size(), 0, null, eVar.getResourceProvider());
+                                    tab tabVar = new tab(context, tL_messages_stickerSet2, arrayList6.size(), 0, null, eVar.getResourceProvider());
                                     ?? r15 = new boolean[i13];
                                     s31 s31Var = new s31(null, context, z6);
-                                    s31Var.b = new hh6(d02, r15, arrayList6, i15, r7, (byte) 1);
-                                    s31Var.c = new tv2(d02, (boolean[]) r15, arrayList6, context, eVar, i15);
-                                    g9bVar.setButton(s31Var);
+                                    s31Var.b = new rh6(d02, r15, arrayList6, i15, r7, (byte) 1);
+                                    s31Var.c = new sv2(d02, (boolean[]) r15, arrayList6, context, eVar, i15);
+                                    tabVar.setButton(s31Var);
                                     for (int i17 = 0; i17 < arrayList6.size(); i17++) {
-                                        d02.U.k(((TLRPC.TL_messages_stickerSet) arrayList6.get(i17)).set.id, new rc6(s31Var, (byte) 19));
+                                        d02.U.k(((TLRPC.TL_messages_stickerSet) arrayList6.get(i17)).set.id, new ka6(s31Var, (byte) 20));
                                     }
-                                    u31.g(eVar, g9bVar, 2750).j();
+                                    u31.g(eVar, tabVar, 2750).j();
                                 }
                             } else {
                                 int i18 = 0;
@@ -474,7 +474,7 @@ public class p04 extends ly0 implements as7 {
                                     Context context2 = p04Var2.getContext();
                                     boolean z7 = i18 == 0;
                                     if (tL_messages_stickerSet4 != null) {
-                                        iw6.d0(ygc.t0).j2(context2, tL_messages_stickerSet4, null, 0, null, null, true, z7, null, true);
+                                        sw6.d0(nic.t0).j2(context2, tL_messages_stickerSet4, null, 0, null, null, true, z7, null, true);
                                     }
                                     i18++;
                                 }
@@ -496,9 +496,9 @@ public class p04 extends ly0 implements as7 {
         textView.setVisibility(8);
         textView2.setVisibility(0);
         if (arrayList2.size() == 1) {
-            textView2.setText(qf6.G(((TLRPC.TL_messages_stickerSet) arrayList2.get(0)).documents.size(), "RemoveManyEmojiCount", new Object[0]));
+            textView2.setText(ag6.G(((TLRPC.TL_messages_stickerSet) arrayList2.get(0)).documents.size(), "RemoveManyEmojiCount", new Object[0]));
         } else {
-            textView2.setText(qf6.G(arrayList2.size(), "RemoveManyEmojiPacksCount", new Object[0]));
+            textView2.setText(ag6.G(arrayList2.size(), "RemoveManyEmojiPacksCount", new Object[0]));
         }
         textView2.setOnClickListener(new View.OnClickListener(this) { // from class: yz3
             public final /* synthetic */ p04 b;
@@ -539,7 +539,7 @@ public class p04 extends ly0 implements as7 {
                         e eVar = p04Var2.i1;
                         ArrayList arrayList6 = arrayList2;
                         if (eVar != null) {
-                            iw6 d02 = iw6.d0(eVar.getCurrentAccount());
+                            sw6 d02 = sw6.d0(eVar.getCurrentAccount());
                             Context context = eVar.getContext();
                             ArrayList[] arrayListArr2 = d02.H;
                             if (!arrayList6.isEmpty() && (tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) a10.g(1, arrayList6)) != null) {
@@ -583,27 +583,27 @@ public class p04 extends ly0 implements as7 {
                                 int i14 = d02.Z[i9];
                                 long[] jArr = d02.Y;
                                 int i15 = i9;
-                                long s = iw6.s(arrayList7);
+                                long s = sw6.s(arrayList7);
                                 jArr[i15] = s;
                                 d02.N1(i15, i14, s, arrayList7);
-                                es7 notificationCenter = d02.getNotificationCenter();
+                                rt7 notificationCenter = d02.getNotificationCenter();
                                 Object[] objArr = new Object[2];
                                 objArr[z6 ? 1 : 0] = Integer.valueOf(i15);
                                 objArr[i13] = Boolean.TRUE;
-                                notificationCenter.k(61, objArr);
+                                notificationCenter.k(63, objArr);
                                 for (int i16 = z6 ? 1 : 0; i16 < arrayList6.size(); i16++) {
                                     d02.i1(((TLRPC.TL_messages_stickerSet) arrayList6.get(i16)).set.id, i13);
                                 }
-                                g9b g9bVar = new g9b(context, tL_messages_stickerSet2, arrayList6.size(), 0, null, eVar.getResourceProvider());
+                                tab tabVar = new tab(context, tL_messages_stickerSet2, arrayList6.size(), 0, null, eVar.getResourceProvider());
                                 ?? r15 = new boolean[i13];
                                 s31 s31Var = new s31(null, context, z6);
-                                s31Var.b = new hh6(d02, r15, arrayList6, i15, r7, (byte) 1);
-                                s31Var.c = new tv2(d02, (boolean[]) r15, arrayList6, context, eVar, i15);
-                                g9bVar.setButton(s31Var);
+                                s31Var.b = new rh6(d02, r15, arrayList6, i15, r7, (byte) 1);
+                                s31Var.c = new sv2(d02, (boolean[]) r15, arrayList6, context, eVar, i15);
+                                tabVar.setButton(s31Var);
                                 for (int i17 = 0; i17 < arrayList6.size(); i17++) {
-                                    d02.U.k(((TLRPC.TL_messages_stickerSet) arrayList6.get(i17)).set.id, new rc6(s31Var, (byte) 19));
+                                    d02.U.k(((TLRPC.TL_messages_stickerSet) arrayList6.get(i17)).set.id, new ka6(s31Var, (byte) 20));
                                 }
-                                u31.g(eVar, g9bVar, 2750).j();
+                                u31.g(eVar, tabVar, 2750).j();
                             }
                         } else {
                             int i18 = 0;
@@ -612,7 +612,7 @@ public class p04 extends ly0 implements as7 {
                                 Context context2 = p04Var2.getContext();
                                 boolean z7 = i18 == 0;
                                 if (tL_messages_stickerSet4 != null) {
-                                    iw6.d0(ygc.t0).j2(context2, tL_messages_stickerSet4, null, 0, null, null, true, z7, null, true);
+                                    sw6.d0(nic.t0).j2(context2, tL_messages_stickerSet4, null, 0, null, null, true, z7, null, true);
                                 }
                                 i18++;
                             }
@@ -626,8 +626,8 @@ public class p04 extends ly0 implements as7 {
     }
 
     public final void E0(boolean z) {
-        boolean z2 = pl.B(wtb.v0(wtb.h5, this.H0)) > 0.721f;
-        boolean z3 = pl.B(wtb.v(wtb.v0(wtb.s8, this.H0), 855638016)) > 0.721f;
+        boolean z2 = pl.B(lvb.v0(lvb.h5, this.H0)) > 0.721f;
+        boolean z3 = pl.B(lvb.v(lvb.v0(lvb.s8, this.H0), 855638016)) > 0.721f;
         if (!z) {
             z2 = z3;
         }
@@ -644,14 +644,14 @@ public class p04 extends ly0 implements as7 {
         float f = 0.0f;
         if (z2) {
             ViewPropertyAnimator duration = frameLayout.animate().translationY(z ? M : pl.M(16.0f)).alpha(z ? 1.0f : 0.0f).setDuration(250L);
-            k63 k63Var = k63.h;
-            duration.setInterpolator(k63Var).start();
-            view.animate().translationY(z ? -(pl.M(68.0f) - M) : 0.0f).alpha(z ? 1.0f : 0.0f).setDuration(250L).setInterpolator(k63Var).start();
+            j63 j63Var = j63.h;
+            duration.setInterpolator(j63Var).start();
+            view.animate().translationY(z ? -(pl.M(68.0f) - M) : 0.0f).alpha(z ? 1.0f : 0.0f).setDuration(250L).setInterpolator(j63Var).start();
             ViewPropertyAnimator animate = uwVar.animate();
             if (!z3 && !z) {
                 f = pl.M(68.0f) - M;
             }
-            animate.translationY(f).setDuration(250L).setInterpolator(k63Var).start();
+            animate.translationY(f).setDuration(250L).setInterpolator(j63Var).start();
         } else {
             frameLayout.setAlpha(z ? 1.0f : 0.0f);
             frameLayout.setTranslationY(z ? M : pl.M(16.0f));
@@ -673,11 +673,11 @@ public class p04 extends ly0 implements as7 {
         return pl.M(8.0f) + measuredHeight + (viewGroup != null ? viewGroup.getPaddingTop() : 0) + pl.n;
     }
 
-    @Override // as7
+    @Override // nt7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         l04 l04Var;
         TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
-        if (i != es7.x0) {
+        if (i != rt7.z0) {
             return;
         }
         int i3 = 0;
@@ -689,7 +689,7 @@ public class p04 extends ly0 implements as7 {
             }
             View childAt = uwVar.getChildAt(i3);
             if ((childAt instanceof l04) && (tL_messages_stickerSet = (l04Var = (l04) childAt).r) != null && tL_messages_stickerSet.set != null) {
-                l04Var.a(iw6.d0(this.a).D0(l04Var.r.set.id, true), true);
+                l04Var.a(sw6.d0(this.a).D0(l04Var.r.set.id, true), true);
             }
             i3++;
         }
@@ -705,9 +705,9 @@ public class p04 extends ly0 implements as7 {
         super.dismiss();
         b04 b04Var = this.k1;
         if (b04Var != null) {
-            es7.f(b04Var.d).n(b04Var, es7.B0);
+            rt7.f(b04Var.d).n(b04Var, rt7.D0);
         }
-        es7.e().k(es7.k1, 4);
+        rt7.e().k(rt7.m1, 4);
     }
 
     @Override // ly0
@@ -715,9 +715,9 @@ public class p04 extends ly0 implements as7 {
         Boolean bool;
         try {
             super.l0();
-            tj2 tj2Var = this.v1;
-            if (tj2Var != null) {
-                tj2Var.b(wtb.v0(wtb.Fi, this.H0));
+            sj2 sj2Var = this.v1;
+            if (sj2Var != null) {
+                sj2Var.b(lvb.v0(lvb.Fi, this.H0));
             }
             h04 h04Var = this.l1;
             if (h04Var != null && (bool = h04Var.c) != null) {
@@ -728,20 +728,20 @@ public class p04 extends ly0 implements as7 {
                 viewGroup.invalidate();
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
         }
     }
 
     @Override // android.app.Dialog, android.view.Window.Callback
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        es7.f(this.a).b(this, es7.x0);
+        rt7.f(this.a).b(this, rt7.z0);
     }
 
     @Override // ly0, android.app.Dialog
     public final void onBackPressed() {
-        if (py2.e().E) {
-            py2.e().c();
+        if (oy2.e().E) {
+            oy2.e().c();
         } else {
             super.onBackPressed();
         }
@@ -750,7 +750,7 @@ public class p04 extends ly0 implements as7 {
     @Override // android.app.Dialog, android.view.Window.Callback
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        es7.f(this.a).n(this, es7.x0);
+        rt7.f(this.a).n(this, rt7.z0);
     }
 
     @Override // ly0, android.app.Dialog
@@ -761,7 +761,7 @@ public class p04 extends ly0 implements as7 {
         this.n1 = f04Var;
         this.m1.setAdapter(f04Var);
         byte b = 0;
-        es7.e().k(es7.j1, 4);
+        rt7.e().k(rt7.l1, 4);
         b04 b04Var = this.k1;
         if (!b04Var.e) {
             b04Var.e = true;
@@ -769,12 +769,12 @@ public class p04 extends ly0 implements as7 {
             int i = b04Var.d;
             b04Var.b = new ArrayList(b04Var.a.size());
             b04Var.c = new ArrayList[b04Var.a.size()];
-            es7.f(i).b(b04Var, 65);
+            rt7.f(i).b(b04Var, 67);
             boolean[] zArr = new boolean[1];
             int i2 = 0;
             while (true) {
                 if (i2 < b04Var.c.length) {
-                    TLRPC.TL_messages_stickerSet m0 = iw6.d0(i).m0((TLRPC.InputStickerSet) b04Var.a.get(i2), null, false, false, new uy1((Object) b04Var, (Object) zArr, (byte) 16));
+                    TLRPC.TL_messages_stickerSet m0 = sw6.d0(i).m0((TLRPC.InputStickerSet) b04Var.a.get(i2), null, false, false, new ty1((Object) b04Var, (Object) zArr, (byte) 16));
                     if (b04Var.c.length != 1 || m0 == null || (stickerSet = m0.set) == null || stickerSet.emojis) {
                         b04Var.b.add(m0);
                         b04Var.a(i2, m0);
@@ -785,7 +785,7 @@ public class p04 extends ly0 implements as7 {
                         e eVar = p04Var.i1;
                         TLRPC.InputStickerSet inputStickerSet = (TLRPC.InputStickerSet) b04Var.a.get(i2);
                         e eVar2 = p04Var.i1;
-                        new nab(context, eVar, inputStickerSet, null, eVar2 instanceof cw1 ? ((cw1) eVar2).a0 : null, p04Var.H0).show();
+                        new zbb(context, eVar, inputStickerSet, null, eVar2 instanceof bw1 ? ((bw1) eVar2).a0 : null, p04Var.H0).show();
                     }
                 } else {
                     p04 p04Var2 = b04Var.h;
@@ -799,7 +799,7 @@ public class p04 extends ly0 implements as7 {
         }
         D0();
         e eVar3 = this.i1;
-        iw6.d0(eVar3 == null ? ygc.t0 : eVar3.getCurrentAccount()).D(5);
+        sw6.d0(eVar3 == null ? nic.t0 : eVar3.getCurrentAccount()).D(5);
     }
 
     public final int y0() {
@@ -811,8 +811,8 @@ public class p04 extends ly0 implements as7 {
             return this.b.getPaddingTop();
         }
         View childAt = uwVar.getChildAt(0);
-        i82 i82Var = this.j1;
-        return childAt != i82Var ? this.b.getPaddingTop() : i82Var.getBottom() + ((int) uwVar.getY());
+        h82 h82Var = this.j1;
+        return childAt != h82Var ? this.b.getPaddingTop() : h82Var.getBottom() + ((int) uwVar.getY());
     }
 
     @Override // ly0

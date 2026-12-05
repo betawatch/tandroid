@@ -1,21 +1,44 @@
 // default package
 
-import android.content.Context;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class v05 extends laa {
-    public final /* synthetic */ i15 q2;
+public final /* synthetic */ class v05 implements fkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q15 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v05(i15 i15Var, Context context, int i, zz4 zz4Var, long j, o05 o05Var) {
-        super(context, i, null, zz4Var, j, o05Var, false, false);
-        this.q2 = i15Var;
+    public /* synthetic */ v05(q15 q15Var, byte b) {
+        this.a = b;
+        this.b = q15Var;
     }
 
-    @Override // laa
-    public final c41 U0() {
-        i15 i15Var = this.q2;
-        return new c41(i15Var.c, i15Var.H0);
+    @Override // fkc
+    public final void a(Object obj) {
+        byte b = this.a;
+        q15 q15Var = this.b;
+        switch (b) {
+            case 0:
+                q15Var.q2.setTitleMinSideInset(pl.M(6.0f) + ((Integer) obj).intValue());
+                break;
+            default:
+                List list = (List) obj;
+                if (q15Var.getContext() != null && !q15Var.I) {
+                    ArrayList c = mo0.c(1, list);
+                    q15Var.Q1 = c;
+                    List d = mo0.d(c);
+                    q15Var.Q1 = d;
+                    if (!((ArrayList) d).isEmpty()) {
+                        q15Var.W0();
+                        ahc ahcVar = q15Var.P1;
+                        if (ahcVar != null) {
+                            ahcVar.O(true);
+                            break;
+                        }
+                    }
+                }
+                break;
+        }
     }
 }

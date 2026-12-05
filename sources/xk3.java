@@ -1,15 +1,34 @@
 // default package
 
-import android.graphics.Canvas;
+import android.animation.ValueAnimator;
+import android.view.View;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class xk3 extends dm {
-    @Override // dm, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(pl.M(-2.0f), pl.M(1.0f));
-        super.draw(canvas);
-        canvas.restore();
+public final class xk3 implements ValueAnimator.AnimatorUpdateListener {
+    public int a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ rl3 d;
+
+    public xk3(rl3 rl3Var, float f, boolean z, float f2) {
+        this.d = rl3Var;
+        this.b = f;
+        this.c = f2;
+        this.a = (int) f;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        ((Float) valueAnimator.getAnimatedValue()).getClass();
+        int T1 = (int) pl.T1(this.b, this.c, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+        int i = T1 - this.a;
+        this.a = T1;
+        rl3 rl3Var = this.d;
+        rl3Var.f0[0].a.scrollBy(0, i);
+        View view = rl3Var.fragmentView;
+        if (view != null) {
+            view.invalidate();
+        }
     }
 }

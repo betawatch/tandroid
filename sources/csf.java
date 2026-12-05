@@ -1,57 +1,63 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import java.util.List;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class csf extends aof {
-    public final transient pid h;
-    public final transient Object[] n;
-    public final transient boolean r;
+public final class csf extends d3 implements ListIterator {
+    public final /* synthetic */ m3 e;
 
-    public csf(pid pidVar, Object[] objArr) {
-        super((byte) 2);
-        this.h = pidVar;
-        this.n = objArr;
-        this.r = true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public csf(m3 m3Var, int i) {
+        super(m3Var, ((List) m3Var.c).listIterator(i), (char) 0);
+        this.e = m3Var;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        m3 m3Var = this.e;
+        boolean isEmpty = m3Var.isEmpty();
+        b();
+        ((ListIterator) this.b).add(obj);
+        if (isEmpty) {
+            m3Var.k();
         }
-        return false;
     }
 
-    @Override // ikd
-    public final int h(Object[] objArr) {
-        nif nifVar = this.f;
-        if (nifVar == null) {
-            nifVar = new qrf(this);
-            this.f = nifVar;
-        }
-        return nifVar.h(objArr);
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        b();
+        return ((ListIterator) this.b).hasPrevious();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        nif nifVar = this.f;
-        if (nifVar == null) {
-            nifVar = new qrf(this);
-            this.f = nifVar;
-        }
-        return nifVar.listIterator(0);
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        b();
+        return ((ListIterator) this.b).nextIndex();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.r ? 1 : 0;
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        b();
+        return ((ListIterator) this.b).previous();
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        b();
+        return ((ListIterator) this.b).previousIndex();
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        b();
+        ((ListIterator) this.b).set(obj);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public csf(m3 m3Var) {
+        super(m3Var, (char) 0);
+        this.e = m3Var;
     }
 }

@@ -7,7 +7,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ym0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -29,16 +29,16 @@ public final /* synthetic */ class ym0 implements Runnable {
             case 0:
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    S.presentFragment(cw1.fa(i, j));
+                    S.presentFragment(bw1.fa(i, j));
                     break;
                 }
                 break;
             case 1:
-                dda.B(i).q0(bda.b("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                kea.B(i).q0(iea.b("/privacy", this.c, null, null, null, false, null, null, null, true, 0, 0, null, false));
                 break;
             case 2:
                 try {
-                    SQLitePreparedStatement executeFast = pj7.a0(i).b.executeFast("REPLACE INTO search_recent VALUES(?, ?)");
+                    SQLitePreparedStatement executeFast = ak7.a0(i).b.executeFast("REPLACE INTO search_recent VALUES(?, ?)");
                     executeFast.requery();
                     executeFast.bindLong(1, j);
                     executeFast.bindInteger(2, (int) (System.currentTimeMillis() / 1000));
@@ -46,7 +46,7 @@ public final /* synthetic */ class ym0 implements Runnable {
                     executeFast.dispose();
                     break;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ef4.g(e, true);
                     return;
                 }
             default:
@@ -54,16 +54,16 @@ public final /* synthetic */ class ym0 implements Runnable {
                 if (S2 != null) {
                     if (j < 0) {
                         long j2 = -j;
-                        if (!oe2.V(ah7.s1(i).M0(Long.valueOf(j2)))) {
+                        if (!ne2.V(kh7.s1(i).M0(Long.valueOf(j2)))) {
                             Bundle bundle = new Bundle();
                             bundle.putLong("chat_id", j2);
                             bundle.putInt(TeXSymbolParser.TYPE_ATTR, 3);
-                            sh2 sh2Var = new sh2(bundle);
-                            sh2Var.B0(ah7.s1(i).N0(j2));
-                            S2.presentFragment(sh2Var);
+                            rh2 rh2Var = new rh2(bundle);
+                            rh2Var.B0(kh7.s1(i).N0(j2));
+                            S2.presentFragment(rh2Var);
                             break;
                         } else {
-                            S2.presentFragment(new oo8(j2));
+                            S2.presentFragment(new xp8(j2));
                             break;
                         }
                     } else {

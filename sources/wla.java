@@ -1,61 +1,32 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class wla extends pna {
-    public final /* synthetic */ uoa Q;
+public final /* synthetic */ class wla implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yla b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wla(uoa uoaVar, Context context) {
-        super(context);
-        this.Q = uoaVar;
+    public /* synthetic */ wla(yla ylaVar, byte b) {
+        this.a = b;
+        this.b = ylaVar;
     }
 
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        pna pnaVar;
-        float translationX = getTranslationX();
-        super.setTranslationX(f);
-        uoa uoaVar = this.Q;
-        pna[] pnaVarArr = uoaVar.n0;
-        if (pnaVarArr[0] == this) {
-            float f2 = translationX - f;
-            f25 f25Var = uoaVar.j2;
-            if (f25Var != null) {
-                float f3 = uoaVar.k2 + f2;
-                uoaVar.k2 = f3;
-                int i = (int) f3;
-                if (i != 0) {
-                    uoaVar.k2 = f3 - i;
-                    f25Var.h(i, 0);
-                }
-            }
-        }
-        if (uoaVar.j1 && (pnaVar = pnaVarArr[0]) == this) {
-            float abs = Math.abs(pnaVar.getTranslationX()) / pnaVarArr[0].getMeasuredWidth();
-            uoaVar.k1(abs, pnaVarArr[1].F);
-            if (uoaVar.s()) {
-                byte b = uoaVar.A0;
-                if (b == 2) {
-                    uoaVar.r0 = 1.0f - abs;
-                } else if (b == 1) {
-                    uoaVar.r0 = abs;
-                }
-                uoaVar.P1(abs);
-                float W = uoaVar.W(abs);
-                uoaVar.s0 = W;
-                uoaVar.u0.setVisibility((W == 0.0f || !uoaVar.s() || uoaVar.n0()) ? 4 : 0);
-            } else {
-                uoaVar.r0 = 0.0f;
-            }
-            uoaVar.L1(false);
-        }
-        uoaVar.D();
-        vl3 vl3Var = uoaVar.S0;
-        if (vl3Var != null) {
-            vl3Var.setTranslationY(uoaVar.Q1);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        yla ylaVar = this.b;
+        switch (b) {
+            case 0:
+                ylaVar.post(new wla(ylaVar, b2));
+                break;
+            default:
+                ylaVar.c0.N0 = true;
+                ylaVar.I.clear();
+                ylaVar.J.clear();
+                ylaVar.K.clear();
+                ylaVar.invalidate();
+                break;
         }
     }
 }

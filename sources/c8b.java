@@ -1,37 +1,26 @@
 // default package
 
-import android.net.Uri;
-import j$.util.Objects;
+import android.content.Context;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class c8b {
-    public final int a;
-    public final long b;
-    public final Uri c;
-    public final ks5 d;
-    public final ks5 e;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class c8b extends td9 {
+    public int f3;
+    public final /* synthetic */ c9b g3;
 
-    public c8b(int i, long j, Uri uri, te9 te9Var, te9 te9Var2) {
-        this.a = i;
-        this.b = j;
-        this.c = uri;
-        this.d = ks5.q(te9Var);
-        this.e = ks5.q(te9Var2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c8b(c9b c9bVar, Context context) {
+        super(context, null);
+        this.g3 = c9bVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // td9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        h8b h8bVar;
+        super.onMeasure(i, i2);
+        if (this.f3 != getMeasuredHeight() && (h8bVar = this.g3.X) != null) {
+            h8bVar.f();
         }
-        if (!(obj instanceof c8b)) {
-            return false;
-        }
-        c8b c8bVar = (c8b) obj;
-        return this.a == c8bVar.a && this.b == c8bVar.b && Objects.equals(this.c, c8bVar.c) && Objects.equals(this.d, c8bVar.d) && Objects.equals(this.e, c8bVar.e);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Long.valueOf(this.b), this.c, this.d, this.e);
+        this.f3 = getMeasuredHeight();
     }
 }

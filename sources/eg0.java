@@ -10,7 +10,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class eg0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -28,6 +28,7 @@ public final class eg0 implements Runnable {
         int currentPage;
         byte b = this.a;
         Object obj = this.c;
+        byte b2 = 1;
         switch (b) {
             case 0:
                 hg0 hg0Var = (hg0) obj;
@@ -47,8 +48,8 @@ public final class eg0 implements Runnable {
                 break;
             case 1:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
-                pz1 pz1Var = chatActivityEnterView.V0;
-                if (pz1Var != null && (currentPage = pz1Var.getCurrentPage()) != this.b) {
+                oz1 oz1Var = chatActivityEnterView.V0;
+                if (oz1Var != null && (currentPage = oz1Var.getCurrentPage()) != this.b) {
                     this.b = currentPage;
                     boolean z = chatActivityEnterView.m4;
                     boolean z2 = currentPage == 1 || currentPage == 2;
@@ -71,64 +72,64 @@ public final class eg0 implements Runnable {
                 break;
             case 2:
                 int i = this.b;
-                fg2 fg2Var = (fg2) obj;
-                ad9 layoutManager = fg2Var.r1.getLayoutManager();
+                eg2 eg2Var = (eg2) obj;
+                fe9 layoutManager = eg2Var.r1.getLayoutManager();
                 if (layoutManager != null) {
-                    int min = i > fg2Var.F1 ? Math.min(i + 1, fg2Var.m1.d.size() - 1) : Math.max(i - 1, 0);
-                    ag2 ag2Var = fg2Var.w1;
-                    ag2Var.a = min;
-                    layoutManager.v0(ag2Var);
+                    int min = i > eg2Var.F1 ? Math.min(i + 1, eg2Var.m1.d.size() - 1) : Math.max(i - 1, 0);
+                    zf2 zf2Var = eg2Var.w1;
+                    zf2Var.a = min;
+                    layoutManager.v0(zf2Var);
                 }
-                fg2Var.F1 = i;
+                eg2Var.F1 = i;
                 break;
             case 3:
                 int i2 = this.b;
-                z38 z38Var = (z38) obj;
-                if (((eg0) z38Var.f) == this) {
+                i58 i58Var = (i58) obj;
+                if (((eg0) i58Var.f) == this) {
                     ArrayList arrayList = new ArrayList();
-                    TextView textView = (TextView) ((ArrayList) z38Var.b).get(i2);
+                    TextView textView = (TextView) ((ArrayList) i58Var.b).get(i2);
                     Property property = View.SCALE_X;
                     arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 0.0f));
                     Property property2 = View.SCALE_Y;
                     arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property2, 0.0f));
                     Property property3 = View.ALPHA;
                     arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property3, 0.0f));
-                    TextView textView2 = (TextView) ((ArrayList) z38Var.c).get(i2);
+                    TextView textView2 = (TextView) ((ArrayList) i58Var.c).get(i2);
                     arrayList.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property, 1.0f));
                     arrayList.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property2, 1.0f));
                     arrayList.add(ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property3, 1.0f));
                     AnimatorSet animatorSet = new AnimatorSet();
-                    z38Var.e = animatorSet;
+                    i58Var.e = animatorSet;
                     animatorSet.setDuration(150L);
-                    ((AnimatorSet) z38Var.e).playTogether(arrayList);
-                    ((AnimatorSet) z38Var.e).addListener(new be5((Object) this, (byte) 27));
-                    ((AnimatorSet) z38Var.e).start();
+                    ((AnimatorSet) i58Var.e).playTogether(arrayList);
+                    ((AnimatorSet) i58Var.e).addListener(new e58(this, b2));
+                    ((AnimatorSet) i58Var.e).start();
                     break;
                 }
                 break;
             case 4:
-                rka rkaVar = (rka) obj;
-                if (rkaVar.a && rkaVar.getParent() != null && this.b == rkaVar.c) {
-                    rkaVar.a = false;
+                yla ylaVar = (yla) obj;
+                if (ylaVar.a && ylaVar.getParent() != null && this.b == ylaVar.c) {
+                    ylaVar.a = false;
                     try {
-                        rkaVar.performHapticFeedback(0);
+                        ylaVar.performHapticFeedback(0);
                     } catch (Exception unused2) {
                     }
-                    int i3 = rkaVar.h;
+                    int i3 = ylaVar.h;
                     if (i3 >= 0) {
-                        rkaVar.y.c(((CharSequence) rkaVar.F.get(i3)).toString(), true);
+                        ylaVar.y.c(((CharSequence) ylaVar.F.get(i3)).toString(), true);
                     }
                     MotionEvent obtain2 = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                    rkaVar.onTouchEvent(obtain2);
+                    ylaVar.onTouchEvent(obtain2);
                     obtain2.recycle();
                     break;
                 }
                 break;
             case 5:
-                ((cdd) obj).b(this.b);
+                ((red) obj).b(this.b);
                 break;
             default:
-                ((fsf) obj).H.b(this.b);
+                ((utf) obj).H.b(this.b);
                 break;
         }
     }

@@ -1,60 +1,47 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class rwc extends FrameLayout implements ptb {
-    public final stb a;
-    public final ImageView b;
-    public final TextView c;
-    public final TextView d;
+public final class rwc extends gf6 {
+    public final Paint M;
+    public final /* synthetic */ twc N;
 
-    public rwc(Context context, stb stbVar) {
-        super(context);
-        this.a = stbVar;
-        setPadding(pl.M(36.0f), pl.M(8.0f), pl.M(36.0f), pl.M(8.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, sye.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, sye.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        zt2.s(textView, 1, 14.0f);
-        TextView m = op8.m(linearLayout, textView, sye.t(-1, -2, 55, 0, 0, 0, 2), context);
-        this.d = m;
-        m.setTextSize(1, 14.0f);
-        linearLayout.addView(m, sye.t(-1, -2, 55, 0, 0, 0, 2));
-        updateColors();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rwc(twc twcVar, hvb hvbVar) {
+        super(hvbVar);
+        this.N = twcVar;
+        Paint paint = new Paint(1);
+        this.M = paint;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
     }
 
-    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
-        this.b.setImageResource(i);
-        this.c.setText(charSequence);
-        this.d.setText(charSequence2);
+    @Override // gf6
+    public final void b(Canvas canvas, Path path) {
+        super.b(canvas, path);
+        twc twcVar = this.N;
+        RectF rectF = twcVar.f;
+        if (twcVar.o0 != null) {
+            canvas.saveLayer(rectF, null);
+            twcVar.o0.c((pl.M(206.0f) - twcVar.o0.j()) / 2.0f, (rectF.bottom - pl.M(7.0f)) - twcVar.o0.h(), 1.0f, -1, canvas);
+            Shader shader = this.x.getShader();
+            Paint paint = this.M;
+            paint.setShader(shader);
+            canvas.drawRect(rectF, paint);
+            canvas.restore();
+        }
     }
 
-    @Override // ptb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(wtb.G6));
-        hashSet.add(Integer.valueOf(wtb.z6));
-    }
-
-    @Override // ptb
-    public final void updateColors() {
-        int i = wtb.G6;
-        stb stbVar = this.a;
-        this.b.setColorFilter(new PorterDuffColorFilter(wtb.v0(i, stbVar), PorterDuff.Mode.SRC_IN));
-        this.c.setTextColor(wtb.v0(i, stbVar));
-        this.d.setTextColor(wtb.v0(wtb.z6, stbVar));
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        this.N.a.invalidate();
     }
 }

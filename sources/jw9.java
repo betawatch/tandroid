@@ -1,30 +1,6 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class jw9 extends zja {
-    public final /* synthetic */ ow9 Q2;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jw9(ow9 ow9Var, Context context, String str, String str2) {
-        super(context, null, str, null, false, str2, null, true);
-        this.Q2 = ow9Var;
-    }
-
-    @Override // zja
-    public final void G0(bm6 bm6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            int m = bm6Var.m();
-            UndoView undoView = this.Q2.J;
-            if (m == 1) {
-                undoView.m(((TLRPC.Dialog) bm6Var.n(0)).id, Integer.valueOf(i), 41);
-            } else {
-                undoView.k(0L, 41, Integer.valueOf(i), Integer.valueOf(bm6Var.m()), null, null);
-            }
-        }
-    }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public abstract class jw9 {
 }

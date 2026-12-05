@@ -3,16 +3,16 @@ package com.google.mlkit.nl.languageid.bundled.internal;
 import com.google.firebase.components.ComponentRegistrar;
 import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public class ThickLanguageIdRegistrar implements ComponentRegistrar {
     @Override // com.google.firebase.components.ComponentRegistrar
     public final List getComponents() {
-        vr2 b = wr2.b(dfd.class);
+        vr2 b = wr2.b(sgd.class);
         b.e = true;
-        b.f = new jqf((byte) 29);
+        b.f = new yrf((byte) 29);
         wr2 b2 = b.b();
-        kfd kfdVar = nfd.n;
-        return new pfd(1, new Object[]{b2});
+        zgd zgdVar = chd.n;
+        return new ehd(1, new Object[]{b2});
     }
 }

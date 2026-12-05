@@ -1,48 +1,16 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s3a implements lw7, nd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v3a b;
+public final class s3a extends yd3 {
+    public final /* synthetic */ yk3 F;
 
-    public /* synthetic */ s3a(v3a v3aVar, byte b) {
-        this.a = b;
-        this.b = v3aVar;
+    public s3a(yk3 yk3Var) {
+        this.F = yk3Var;
     }
 
-    @Override // nd
-    public final void n(qd qdVar, int i) {
-        byte b = this.a;
-        v3a v3aVar = this.b;
-        switch (b) {
-            case 1:
-                qd qdVar2 = v3aVar.d0;
-                if (qdVar2 != null) {
-                    qdVar2.dismiss();
-                    break;
-                }
-                break;
-            default:
-                qd qdVar3 = v3aVar.d0;
-                if (qdVar3 != null) {
-                    qdVar3.dismiss();
-                    v3aVar.d0 = null;
-                }
-                v3aVar.dismiss();
-                break;
-        }
-    }
-
-    @Override // lw7
-    public final d9d p0(View view, d9d d9dVar) {
-        gu5 I0 = pl.I0(d9dVar, false);
-        v3a v3aVar = this.b;
-        v3aVar.e = I0;
-        v3aVar.c.setPadding(I0.a, I0.b, I0.c, I0.d);
-        v3aVar.b.requestLayout();
-        return d9d.b;
+    @Override // yd3
+    public final void P(ue9 ue9Var) {
+        this.F.invalidate();
     }
 }

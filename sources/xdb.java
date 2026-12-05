@@ -1,105 +1,372 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.content.ClipboardManager;
+import android.content.SharedPreferences;
+import android.graphics.Bitmap;
 import android.text.TextUtils;
+import android.text.style.CharacterStyle;
+import android.text.style.URLSpan;
 import android.view.View;
-import android.widget.FrameLayout;
+import android.view.ViewGroup;
+import android.view.ViewParent;
 import android.widget.TextView;
-import java.util.HashSet;
+import j$.util.Objects;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.Cells.f;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class xdb extends FrameLayout implements ptb {
-    public final Paint a;
-    public final Paint b;
-    public final TextView c;
-    public final TextView d;
-    public final TextView e;
-    public final x73 f;
+public final /* synthetic */ class xdb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public xdb(Context context, x73 x73Var) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        this.f = x73Var;
-        paint.setColor(wtb.v0(wtb.q7, x73Var));
-        paint2.setColor(-1);
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        zt2.q(14.0f, 1, 2131744305, textView, null);
-        textView.setTextColor(-1);
-        addView(textView, sye.d(-2, -2.0f, 19, 44.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 8.0f);
-        textView2.setTextColor(wtb.p1(0.5f, -1));
-        textView2.setVisibility(8);
-        textView2.setTranslationY(pl.M(9.0f));
-        addView(textView2, sye.d(-2, -2.0f, 19, 44.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView3 = new TextView(context);
-        this.e = textView3;
-        textView3.setPadding(pl.M(13.0f), 0, pl.M(13.0f), 0);
-        int M = pl.M(16.0f);
-        textView3.setBackground(wtb.i0(M, M, M, M, 536870911, 956301311, 956301311));
-        textView3.setTypeface(pl.o());
-        en4.u(14.0f, 2131743581, 1, textView3, null);
-        textView3.setTextColor(-1);
-        textView3.setGravity(17);
-        addView(textView3, sye.d(-2, 32.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+    public /* synthetic */ xdb(rcb rcbVar, LongSparseIntArray longSparseIntArray) {
+        this.a = (byte) 1;
+        this.b = rcbVar;
+        this.c = longSparseIntArray;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float M = pl.M(23.0f);
-        float height = getHeight() / 2.0f;
-        canvas.drawCircle(M, height, pl.M(10.0f), this.a);
-        RectF rectF = pl.P;
-        rectF.set(M - pl.M(1.0f), height - pl.O(4.6f), pl.M(1.0f) + M, pl.O(1.6f) + height);
-        float M2 = pl.M(3.0f);
-        float M3 = pl.M(3.0f);
-        Paint paint = this.b;
-        canvas.drawRoundRect(rectF, M2, M3, paint);
-        rectF.set(M - pl.M(1.0f), pl.O(2.6f) + height, M + pl.M(1.0f), pl.O(4.6f) + height);
-        canvas.drawRoundRect(rectF, pl.M(3.0f), pl.M(3.0f), paint);
-    }
-
-    public void set(TLRPC.TL_error tL_error) {
-        TextView textView = this.c;
-        TextView textView2 = this.d;
-        if (tL_error == null || TextUtils.isEmpty(tL_error.text)) {
-            textView.setTranslationY(0.0f);
-            textView2.setVisibility(8);
-        } else {
-            textView.setTranslationY(-pl.O(5.33f));
-            textView2.setText(tL_error.text);
-            textView2.setVisibility(0);
+    /* JADX WARN: Removed duplicated region for block: B:118:0x0226  */
+    /* JADX WARN: Removed duplicated region for block: B:126:0x024a  */
+    /* JADX WARN: Removed duplicated region for block: B:129:0x0251  */
+    /* JADX WARN: Removed duplicated region for block: B:135:0x0241  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        Runnable runnable;
+        TLRPC.TL_messageMediaWebPage tL_messageMediaWebPage;
+        long j;
+        j94 j94Var;
+        dc8 dc8Var;
+        a40 a40Var;
+        dd9 dd9Var;
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                rcb rcbVar = (rcb) obj;
+                ak7 ak7Var = ((ydb) obj2).b;
+                SQLiteDatabase sQLiteDatabase = ak7Var.b;
+                LongSparseIntArray longSparseIntArray = new LongSparseIntArray();
+                try {
+                    SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT dialog_id, max_read FROM stories_counter", new Object[0]);
+                    while (queryFinalized.next()) {
+                        longSparseIntArray.put(queryFinalized.longValue(0), queryFinalized.intValue(1));
+                    }
+                } catch (Exception e) {
+                    ak7Var.p(e, true);
+                }
+                pl.e3(new xdb(rcbVar, longSparseIntArray));
+                break;
+            case 1:
+                ((rcb) obj).a((LongSparseIntArray) obj2);
+                break;
+            case 2:
+                ((ydb) obj2).f((rcb) obj);
+                break;
+            case 3:
+                ((rcb) obj2).a((TL_stories.TL_stories_allStories) obj);
+                break;
+            case 4:
+                Runnable runnable2 = (Runnable) obj;
+                if (!((nw0) obj2).b) {
+                    runnable2.run();
+                    break;
+                }
+                break;
+            case 5:
+                nw0 nw0Var = (nw0) obj;
+                ((Runnable[]) obj2)[0] = null;
+                ((xdb) nw0Var.d).run();
+                zdb zdbVar = (zdb) nw0Var.e;
+                if (zdbVar != null) {
+                    zdbVar.K();
+                    break;
+                }
+                break;
+            case 6:
+                aeb aebVar = (aeb) obj2;
+                View view = (View) obj;
+                aebVar.getClass();
+                try {
+                    view.performHapticFeedback(0);
+                } catch (Exception unused) {
+                }
+                u51 u51Var = aebVar.H;
+                if (u51Var != null) {
+                    u51Var.c(false);
+                }
+                ViewParent parent = view.getParent();
+                if (parent instanceof ViewGroup) {
+                    ((ViewGroup) parent).requestDisallowInterceptTouchEvent(false);
+                }
+                aebVar.N = false;
+                aebVar.e();
+                break;
+            case 7:
+                oeb oebVar = (oeb) obj2;
+                za6 za6Var = (za6) obj;
+                za6 za6Var2 = oebVar.a;
+                if (za6Var == za6Var2 && za6Var2 != null) {
+                    CharacterStyle characterStyle = za6Var2.i;
+                    if (characterStyle instanceof URLSpan) {
+                        peb pebVar = oebVar.v;
+                        va6 va6Var = oebVar.c;
+                        Objects.requireNonNull(va6Var);
+                        pebVar.L.H((URLSpan) characterStyle, pebVar, new icb(va6Var, (byte) 7));
+                        oebVar.a = null;
+                        break;
+                    }
+                }
+                break;
+            case 8:
+                afb afbVar = (afb) obj2;
+                oo3 oo3Var = (oo3) obj;
+                if (oo3Var != null) {
+                    afb.z = afbVar.b;
+                    afb.A = oo3Var;
+                }
+                if (!afbVar.h) {
+                    afbVar.f = oo3Var;
+                    if (oo3Var != null && (runnable = afbVar.e) != null) {
+                        runnable.run();
+                        break;
+                    }
+                }
+                break;
+            case 9:
+                lfb lfbVar = (lfb) obj2;
+                TLObject tLObject = (TLObject) obj;
+                lfbVar.e1 = 0;
+                if (tLObject instanceof Vector) {
+                    lfbVar.V0 = new ArrayList();
+                    Vector vector = (Vector) tLObject;
+                    for (int i = 0; i < vector.objects.size(); i++) {
+                        TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) vector.objects.get(i);
+                        TLRPC.Document document = stickerSetCovered.cover;
+                        if (document == null && !stickerSetCovered.covers.isEmpty()) {
+                            document = stickerSetCovered.covers.get(0);
+                        }
+                        if (document == null && (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered)) {
+                            TLRPC.TL_stickerSetFullCovered tL_stickerSetFullCovered = (TLRPC.TL_stickerSetFullCovered) stickerSetCovered;
+                            if (!tL_stickerSetFullCovered.documents.isEmpty()) {
+                                document = tL_stickerSetFullCovered.documents.get(0);
+                            }
+                        }
+                        if (document != null) {
+                            TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+                            tL_inputDocument.id = document.id;
+                            tL_inputDocument.access_hash = document.access_hash;
+                            tL_inputDocument.file_reference = document.file_reference;
+                            lfbVar.V0.add(tL_inputDocument);
+                        }
+                    }
+                    break;
+                }
+                break;
+            case 10:
+                agb agbVar = (agb) obj2;
+                TLObject tLObject2 = (TLObject) obj;
+                if (tLObject2 instanceof TL_account.webPagePreview) {
+                    TL_account.webPagePreview webpagepreview = (TL_account.webPagePreview) tLObject2;
+                    kh7.s1(agbVar.a).k4(webpagepreview.users, false);
+                    kh7.s1(agbVar.a).d4(webpagepreview.chats, false);
+                    TLRPC.MessageMedia messageMedia = webpagepreview.media;
+                    if (messageMedia instanceof TLRPC.TL_messageMediaWebPage) {
+                        tL_messageMediaWebPage = (TLRPC.TL_messageMediaWebPage) messageMedia;
+                        if (tL_messageMediaWebPage == null) {
+                            TLRPC.WebPage webPage = tL_messageMediaWebPage.webpage;
+                            agbVar.X1 = webPage;
+                            if (agb.W0(webPage)) {
+                                TLRPC.WebPage webPage2 = agbVar.X1;
+                                j = webPage2 == null ? 0L : webPage2.id;
+                                agbVar.W1 = j;
+                                agbVar.X1 = null;
+                                agbVar.Y1 = j != 0;
+                                j94Var = agbVar.O1;
+                                if (j94Var != null) {
+                                    j94Var.O(true);
+                                    break;
+                                }
+                            } else {
+                                agbVar.W1 = 0L;
+                            }
+                        } else {
+                            agbVar.X1 = null;
+                            agbVar.W1 = 0L;
+                        }
+                        j = 0;
+                        agbVar.Y1 = j != 0;
+                        j94Var = agbVar.O1;
+                        if (j94Var != null) {
+                        }
+                    }
+                }
+                tL_messageMediaWebPage = null;
+                if (tL_messageMediaWebPage == null) {
+                }
+                j = 0;
+                agbVar.Y1 = j != 0;
+                j94Var = agbVar.O1;
+                if (j94Var != null) {
+                }
+                break;
+            case 11:
+                agb agbVar2 = (agb) obj2;
+                TextView textView = (TextView) obj;
+                ClipboardManager clipboardManager = (ClipboardManager) agbVar2.getContext().getSystemService("clipboard");
+                cw3 cw3Var = agbVar2.P1.d;
+                r2 = ((TextUtils.isEmpty(cw3Var.getText()) || TextUtils.equals(cw3Var.getText(), "https://") || TextUtils.isEmpty(cw3Var.getText().toString())) && clipboardManager != null && clipboardManager.hasPrimaryClip()) ? (byte) 1 : (byte) 0;
+                xq8.t(textView.animate().alpha(r2 != 0 ? 1.0f : 0.0f).scaleX(r2 != 0 ? 1.0f : 0.7f).scaleY(r2 == 0 ? 0.7f : 1.0f), j63.h, 300L);
+                break;
+            case 12:
+                dgb dgbVar = (dgb) obj2;
+                ok5 ok5Var = (ok5) obj;
+                dgbVar.d.removeView(ok5Var);
+                if (ok5Var == dgbVar.c) {
+                    dgbVar.b = null;
+                    dgbVar.invalidate();
+                    dgbVar.b(false);
+                    break;
+                }
+                break;
+            case 13:
+                fhb fhbVar = (fhb) obj2;
+                HashMap h0 = ((ak7) obj).h0();
+                if (!h0.isEmpty()) {
+                    pl.e3(new xdb(fhbVar, h0, (byte) 14));
+                    break;
+                }
+                break;
+            case 14:
+                fhb fhbVar2 = (fhb) obj2;
+                HashMap hashMap = (HashMap) obj;
+                HashMap hashMap2 = fhbVar2.F1;
+                if (hashMap2 == null) {
+                    hashMap2 = new HashMap();
+                    fhbVar2.F1 = hashMap2;
+                }
+                hashMap2.putAll(hashMap);
+                break;
+            case 15:
+                b61 b61Var = (b61) obj2;
+                Runnable runnable3 = (Runnable) obj;
+                if (b61Var != null) {
+                    b61Var.setLoading(false);
+                }
+                runnable3.run();
+                break;
+            case 16:
+                bjb bjbVar = (bjb) obj2;
+                bjbVar.d(false);
+                pl.r(bjbVar.h2);
+                bjbVar.h2 = null;
+                bjbVar.T1 = false;
+                ((Runnable) obj).run();
+                break;
+            case 17:
+                ((xdb) obj).run();
+                ((bjb) obj2).p0();
+                break;
+            case 18:
+                tjb tjbVar = (tjb) obj;
+                ujb ujbVar = ((ljb) obj2).d;
+                wc8 currentPeerView = ujbVar.o0.getCurrentPeerView();
+                if (currentPeerView != null && (dc8Var = currentPeerView.W0) != null && (a40Var = ujbVar.G0) != null && ((tjb) a40Var.c) == tjbVar) {
+                    dc8Var.invalidate();
+                    break;
+                }
+                break;
+            case 19:
+                kh7.s1(((fmb) obj2).a.a).w5((TLRPC.EmojiStatus) obj, null);
+                break;
+            case 20:
+                ((wl3) obj2).a((TLRPC.Chat) obj);
+                break;
+            case 21:
+                kvb kvbVar = (kvb) obj2;
+                kvbVar.b((File) obj, kvbVar.i0);
+                pl.e3(new ho4(kvbVar, r2));
+                break;
+            case 22:
+                ThemeActivity themeActivity = (ThemeActivity) obj2;
+                String str = (String) obj;
+                lvb.w = str;
+                if (str == null) {
+                    lvb.w = String.format("(%.06f, %.06f)", Double.valueOf(lvb.x), Double.valueOf(lvb.y));
+                }
+                lvb.u1();
+                td9 td9Var = themeActivity.b;
+                if (td9Var != null && (dd9Var = (dd9) td9Var.L(themeActivity.Z)) != null) {
+                    View view2 = dd9Var.a;
+                    if (view2 instanceof bub) {
+                        ((bub) view2).c(ag6.M0(2131753766, "AutoNightUpdateLocation"), lvb.w, false, false);
+                        break;
+                    }
+                }
+                break;
+            case 23:
+                ThemeActivity themeActivity2 = (ThemeActivity) obj2;
+                View view3 = (View) obj;
+                themeActivity2.getMessagesController().T4(true);
+                if (view3 instanceof hsb) {
+                    ((hsb) view3).setChecked(themeActivity2.getMessagesController().h5());
+                    break;
+                }
+                break;
+            case 24:
+                cyb cybVar = (cyb) obj2;
+                SharedPreferences sharedPreferences = (SharedPreferences) obj;
+                if (cybVar.n == 3) {
+                    sharedPreferences.edit().putBoolean("bganimationhint", true).commit();
+                    cybVar.C0.c(cybVar.M0[0]);
+                    break;
+                }
+                break;
+            case 25:
+                ((lyb) obj2).b0((TLRPC.TL_theme) obj);
+                break;
+            case 26:
+                ((lyb) obj2).a0((String) obj);
+                break;
+            case 27:
+                ((f) obj2).F1((kvb) obj);
+                break;
+            case 28:
+                vzb vzbVar = (vzb) obj2;
+                Bitmap bitmap = (Bitmap) obj;
+                if (vzbVar.k && !vzbVar.i) {
+                    vzbVar.d.add(new uzb(vzbVar, bitmap));
+                    vzbVar.k = false;
+                    vzbVar.n.invalidate();
+                    break;
+                }
+                break;
+            default:
+                pl.g((String) obj);
+                ((y0c) obj2).b(true);
+                break;
         }
     }
 
-    @Override // android.view.View
-    public void setOnClickListener(View.OnClickListener onClickListener) {
-        this.e.setOnClickListener(onClickListener);
-    }
-
-    @Override // ptb
-    public final void updateColors() {
-        try {
-            this.a.setColor(wtb.v0(wtb.q7, this.f));
-            invalidate();
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
-    }
-
-    @Override // ptb
-    public final void addColorKeys(HashSet hashSet) {
+    public /* synthetic */ xdb(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 }

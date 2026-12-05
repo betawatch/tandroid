@@ -1,23 +1,13 @@
 // default package
 
-import android.media.MediaRouter;
+import android.view.TextureView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class nk8 extends xz6 {
-    public final MediaRouter.RouteInfo a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public interface nk8 {
+    void J(e97 e97Var);
 
-    public nk8(MediaRouter.RouteInfo routeInfo) {
-        this.a = routeInfo;
-    }
+    void q(e97 e97Var);
 
-    @Override // xz6
-    public final void f(int i) {
-        this.a.requestSetVolume(i);
-    }
-
-    @Override // xz6
-    public final void i(int i) {
-        this.a.requestUpdateVolume(i);
-    }
+    TextureView w();
 }

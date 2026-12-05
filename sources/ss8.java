@@ -1,58 +1,87 @@
 // default package
 
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ss8 implements qic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ us8 b;
+public final class ss8 extends FrameLayout {
+    public float a;
+    public final rs8 b;
+    public final ImageReceiver c;
+    public final ImageReceiver d;
+    public boolean e;
+    public boolean f;
+    public float h;
+    public float n;
+    public TLRPC.Document r;
+    public boolean s;
+    public final /* synthetic */ gr8 w;
 
-    public /* synthetic */ ss8(us8 us8Var, byte b) {
-        this.a = b;
-        this.b = us8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ss8(gr8 gr8Var, Context context) {
+        super(context);
+        this.w = gr8Var;
+        this.f = true;
+        rs8 rs8Var = new rs8(this, context);
+        this.b = rs8Var;
+        ImageReceiver imageReceiver = new ImageReceiver(rs8Var);
+        this.c = imageReceiver;
+        ImageReceiver imageReceiver2 = new ImageReceiver(rs8Var);
+        this.d = imageReceiver2;
+        imageReceiver.u0 = false;
+        imageReceiver2.u0 = false;
+        setClipChildren(false);
+        addView(rs8Var, j0f.e(-1, -2, 21));
     }
 
-    @Override // qic
-    public final void a(Object obj) {
-        TL_account.TL_birthday tL_birthday;
-        int i;
-        int i2;
-        byte b = this.a;
-        us8 us8Var = this.b;
-        switch (b) {
-            case 0:
-                PrivacyControlActivity privacyControlActivity = us8Var.d;
-                privacyControlActivity.N = ((Integer) obj).intValue();
-                pl.W3(privacyControlActivity.l0, privacyControlActivity.c);
-                privacyControlActivity.O0();
-                break;
-            default:
-                TL_account.TL_birthday tL_birthday2 = (TL_account.TL_birthday) obj;
-                TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
-                updatebirthday.flags |= 1;
-                updatebirthday.birthday = tL_birthday2;
-                PrivacyControlActivity privacyControlActivity2 = us8Var.d;
-                TLRPC.UserFull Y1 = privacyControlActivity2.getMessagesController().Y1(privacyControlActivity2.getUserConfig().e());
-                if (Y1 != null) {
-                    tL_birthday = Y1.birthday;
-                    Y1.flags2 |= 32;
-                    Y1.birthday = tL_birthday2;
-                    privacyControlActivity2.getMessagesStorage().m2(Y1, false);
-                } else {
-                    tL_birthday = null;
-                }
-                privacyControlActivity2.getMessagesController().j2();
-                privacyControlActivity2.getConnectionsManager().sendRequest(updatebirthday, new ts8(us8Var, Y1, tL_birthday, (byte) 0), 1024);
-                i = ((e) privacyControlActivity2).currentAccount;
-                ah7.s1(i).w4(0L, "BIRTHDAY_SETUP");
-                i2 = ((e) privacyControlActivity2).currentAccount;
-                es7.f(i2).k(es7.j5, new Object[0]);
-                privacyControlActivity2.Q0(true);
-                break;
+    public final void a(boolean z, boolean z2, boolean z3) {
+        boolean z4 = this.e;
+        rs8 rs8Var = this.b;
+        if (z4 != z2) {
+            this.e = z2;
+            if (!z3) {
+                this.h = z2 ? 1.0f : 0.0f;
+            }
+            rs8Var.invalidate();
         }
+        if (this.f != z) {
+            this.f = z;
+            if (!z3) {
+                this.n = z ? 1.0f : 0.0f;
+            }
+            rs8Var.invalidate();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.I();
+        this.d.I();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.K();
+        this.d.K();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3 = (int) (this.w.s3 * 0.6f);
+        rs8 rs8Var = this.b;
+        ViewGroup.LayoutParams layoutParams = rs8Var.getLayoutParams();
+        ViewGroup.LayoutParams layoutParams2 = rs8Var.getLayoutParams();
+        int M = i3 - pl.M(16.0f);
+        layoutParams2.height = M;
+        layoutParams.width = M;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (i3 * 0.7f), TLObject.FLAG_30));
     }
 }

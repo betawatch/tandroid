@@ -1,61 +1,44 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e3a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h3a b;
-    public final /* synthetic */ Activity c;
-    public final /* synthetic */ qd d;
+public final class e3a extends lb9 {
+    public final /* synthetic */ f3a g0;
 
-    public /* synthetic */ e3a(h3a h3aVar, Activity activity, qd qdVar, byte b) {
-        this.a = b;
-        this.b = h3aVar;
-        this.c = activity;
-        this.d = qdVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e3a(f3a f3aVar, int i, View view, TLRPC.TL_reactionCount tL_reactionCount, hvb hvbVar) {
+        super(null, i, view, tL_reactionCount, true, hvbVar);
+        this.g0 = f3aVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qd qdVar = this.d;
-        Activity activity = this.c;
-        h3a h3aVar = this.b;
-        switch (b) {
-            case 0:
-                h3aVar.n = false;
-                if (!activity.isFinishing()) {
-                    try {
-                        qdVar.dismiss();
-                        break;
-                    } catch (Exception e) {
-                        ve4.g(e, true);
-                        return;
-                    }
-                }
-                break;
-            default:
-                if (!activity.isFinishing()) {
-                    h3aVar.n = false;
-                    try {
-                        qdVar.dismiss();
-                    } catch (Exception e2) {
-                        ve4.g(e2, true);
-                    }
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-                    String M0 = qf6.M0(R.string.AppName, null);
-                    qd qdVar2 = alertDialog$Builder.a;
-                    qdVar2.S = M0;
-                    qdVar2.U = qf6.M0(2131751707, null);
-                    alertDialog$Builder.j(qf6.M0(2131747545, null), null);
-                    alertDialog$Builder.o().setCanceledOnTouchOutside(true);
-                    break;
-                }
-                break;
-        }
+    @Override // lb9
+    public final boolean e() {
+        return this.v > 0 || this.t || this.E.l != 1.0f;
+    }
+
+    @Override // lb9
+    public final boolean h() {
+        return !e();
+    }
+
+    @Override // lb9
+    public final int i() {
+        return 18;
+    }
+
+    @Override // lb9
+    public final void r(float f) {
+        int i = this.h;
+        f3a f3aVar = this.g0;
+        boolean z = f3aVar.e;
+        g3a g3aVar = f3aVar.s;
+        this.M = mo2.f(f, i, lvb.v0(z ? lvb.wk : lvb.mb, g3aVar.c));
+        int f2 = mo2.f(f, this.f, f3aVar.e ? lvb.v0(lvb.tk, g3aVar.c) : 0);
+        this.N = f2;
+        this.M = lvb.v(f2, this.M);
+        this.O = mo2.f(f, this.g, f3aVar.e ? 1526726655 : lvb.v0(lvb.nb, g3aVar.c));
     }
 }

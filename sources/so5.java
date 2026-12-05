@@ -1,65 +1,43 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.widget.FrameLayout;
-import java.util.List;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public interface so5 {
-    e getBackgroundFragment();
+    boolean a();
 
-    ly0 getBottomSheet();
+    void b(boolean z, boolean z2);
 
-    List getFragmentStack();
+    void c(TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
 
-    e getLastFragment();
+    float getAlpha();
 
-    t77 getMessageDrawableOutMediaStart();
+    float getCheckBoxTranslation();
 
-    t77 getMessageDrawableOutStart();
+    float getDeltaBottom();
 
-    FrameLayout getOverlayContainerView();
+    int getHeight();
 
-    Activity getParentActivity();
+    int getMeasuredHeight();
 
-    List getPulledDialogs();
+    e97 getMessageObject();
 
-    e getSafeLastFragment();
+    float getPivotX();
 
-    float getThemeAnimationValue();
+    float getScaleX();
 
-    ViewGroup getView();
+    float getScaleY();
 
-    Window getWindow();
+    float getSlidingOffsetX();
 
-    void setBackgroundView(View view);
+    float getX();
 
-    void setDelegate(oo5 oo5Var);
+    float getY();
 
-    void setDrawerLayoutContainer(ft3 ft3Var);
+    boolean j();
 
-    void setFragmentPanTranslationOffset(int i);
+    boolean l();
 
-    void setFragmentStack(List list);
-
-    void setHighlightActionButtons(boolean z);
-
-    void setInBubbleMode(boolean z);
-
-    void setIsSheet(boolean z);
-
-    void setNavigationBarColor(int i);
-
-    void setPulledDialogs(List list);
-
-    void setRemoveActionBarExtraHeight(boolean z);
-
-    void setUseAlphaAnimations(boolean z);
-
-    void setWindow(Window window);
+    boolean n();
 }

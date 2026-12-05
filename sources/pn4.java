@@ -1,71 +1,52 @@
 // default package
 
-import android.os.Bundle;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public abstract class pn4 extends d4a {
-    public final boolean d;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class pn4 extends View {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tn4 b;
 
-    public pn4(boolean z) {
-        this.d = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ pn4(tn4 tn4Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = tn4Var;
     }
 
-    @Override // d4a
-    public final boolean a() {
-        return k() > j();
-    }
-
-    @Override // d4a
-    public final boolean b() {
-        return k() < i();
-    }
-
-    @Override // d4a
-    public final void c(boolean z) {
-        float h = h();
-        if (z) {
-            h *= -1.0f;
-        }
-        l(Math.min(i(), Math.max(j(), k() + h)));
-    }
-
-    @Override // d4a
-    public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.e(view, accessibilityNodeInfo);
-        if (this.d) {
-            accessibilityNodeInfo.addAction((AccessibilityNodeInfo.AccessibilityAction) s4.j.a);
-            accessibilityNodeInfo.setRangeInfo(AccessibilityNodeInfo.RangeInfo.obtain(1, j(), i(), k()));
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        byte b = this.a;
+        tn4 tn4Var = this.b;
+        switch (b) {
+            case 0:
+                tn4Var.q.reset();
+                tn4Var.b(canvas, true);
+                break;
+            default:
+                Matrix matrix = tn4Var.q;
+                matrix.reset();
+                matrix.postTranslate(-getX(), (-getY()) + pl.m);
+                matrix.postScale(1.0f / getScaleX(), 1.0f / getScaleY(), getPivotX(), getPivotY());
+                tn4Var.b(canvas, false);
+                break;
         }
     }
 
-    @Override // d4a
-    public final boolean g(View view, int i, Bundle bundle) {
-        if (super.g(view, i, bundle)) {
-            return true;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                this.b.g();
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
         }
-        if (i != s4.j.a()) {
-            return false;
-        }
-        l(bundle.getFloat("android.view.accessibility.action.ARGUMENT_PROGRESS_VALUE"));
-        return true;
     }
-
-    public float h() {
-        return 0.05f;
-    }
-
-    public float i() {
-        return 1.0f;
-    }
-
-    public float j() {
-        return 0.0f;
-    }
-
-    public abstract float k();
-
-    public abstract void l(float f);
 }

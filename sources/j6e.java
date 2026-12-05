@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class j6e implements xv7 {
-    public static final j6e a = new j6e();
+public final class j6e extends b43 {
+    public final al7 b;
 
-    static {
-        zzb.y(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, new lid(1)), 2)), 3)), 4)));
+    public j6e(al7 al7Var) {
+        super((byte) 4);
+        this.b = al7Var;
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // b43
+    public final Object a(Object obj) {
+        orf b = wrf.b();
+        al7 al7Var = this.b;
+        return new tze(al7Var, (nlb) obj, b, new dkb(al7Var.b()));
     }
 }

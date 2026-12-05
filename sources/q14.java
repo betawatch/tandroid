@@ -5,7 +5,7 @@ import org.telegram.messenger.voip.NativeInstance;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.messenger.voip.VoipAudioManager;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class q14 implements Runnable {
     public final /* synthetic */ byte a;
@@ -40,10 +40,10 @@ public final /* synthetic */ class q14 implements Runnable {
                 ((VoIPService) obj).lambda$createGroupInstance$76(z2, z);
                 break;
             case 4:
-                VoipAudioManager.lambda$isBluetoothAndSpeakerOnAsync$3((jic) obj, z2, z);
+                VoipAudioManager.lambda$isBluetoothAndSpeakerOnAsync$3((yjc) obj, z2, z);
                 break;
             default:
-                ((jpb) ((uuc) obj).c).e(z2, z);
+                ((wqb) ((jwc) obj).c).e(z2, z);
                 break;
         }
     }

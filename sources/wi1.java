@@ -1,166 +1,102 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.util.SparseIntArray;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class wi1 extends FrameLayout implements ptb {
-    public final int a;
-    public final stb b;
-    public final ArrayList c;
-    public final mub d;
-    public final mn4 e;
-    public boolean f;
-    public final ui1 h;
-    public boolean n;
-    public qic r;
-    public String s;
-    public TLRPC.WallPaper w;
-    public final HashMap x;
-    public final HashMap y;
+public final class wi1 implements hvb {
+    public final /* synthetic */ xi1 a;
 
-    public wi1(int i, stb stbVar, Activity activity) {
-        super(activity);
-        this.c = new ArrayList();
-        this.x = new HashMap();
-        this.y = new HashMap();
-        this.a = i;
-        this.b = stbVar;
-        mn4 mn4Var = new mn4(getContext(), stbVar);
-        this.e = mn4Var;
-        mn4Var.setViewType(14);
-        mn4Var.setVisibility(0);
-        addView(mn4Var, sye.d(-1, 104.0f, 8388611, 16.0f, 13.0f, 16.0f, 6.0f));
-        mub mubVar = new mub(activity, stbVar, (byte) 2);
-        this.d = mubVar;
-        mubVar.setClipToPadding(false);
-        mubVar.setPadding(pl.M(16.0f), pl.M(13.0f), pl.M(16.0f), pl.M(6.0f));
-        getContext();
-        w86 w86Var = new w86();
-        w86Var.i1(0);
-        mubVar.setLayoutManager(w86Var);
-        mubVar.setAlpha(0.0f);
-        ui1 ui1Var = new ui1(this, i, stbVar);
-        this.h = ui1Var;
-        mubVar.setAdapter(ui1Var);
-        addView(mubVar, sye.c(130.0f, -1));
-        mubVar.setOnItemClickListener(new u(this, (byte) 8));
-        rg2 e = rg2.e(i);
-        e.k(true);
-        e.k(false);
-        e.j(true);
-        e.j(false);
-        e.o(new vi1(this, i), true);
-        if (this.n) {
-            pl.V3(mn4Var, false, 1.0f, true, false);
-        } else {
-            pl.V3(mn4Var, true, 1.0f, true, false);
-        }
+    public wi1(xi1 xi1Var) {
+        this.a = xi1Var;
     }
 
-    public final void a(String str, boolean z) {
-        ArrayList arrayList;
-        int S;
-        this.s = str;
-        int i = -1;
-        int i2 = 0;
-        while (true) {
-            arrayList = this.c;
-            boolean z2 = true;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            eg2 eg2Var = (eg2) arrayList.get(i2);
-            if (!TextUtils.equals(this.s, eg2Var.a()) && (!TextUtils.isEmpty(str) || !eg2Var.a.a)) {
-                z2 = false;
-            }
-            eg2Var.d = z2;
-            if (z2) {
-                i = i2;
-            }
-            i2++;
-        }
-        mub mubVar = this.d;
-        if (i >= 0 && !z && (mubVar.getLayoutManager() instanceof w86)) {
-            ((w86) mubVar.getLayoutManager()).g1(i, (pl.q.x - pl.M(83.0f)) / 2);
-        }
-        for (int i3 = 0; i3 < mubVar.getChildCount(); i3++) {
-            View childAt = mubVar.getChildAt(i3);
-            if ((childAt instanceof wwb) && (S = RecyclerView.S(childAt)) >= 0 && S < arrayList.size()) {
-                ((wwb) childAt).h(((eg2) arrayList.get(S)).d, true);
-            }
-        }
+    @Override // hvb
+    public final boolean b() {
+        return this.a.K;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    @Override // hvb
+    public final void c(float f, float f2, int i, int i2) {
+        lvb.q(f, f2, i, i2);
     }
 
-    public void setGalleryWallpaper(TLRPC.WallPaper wallPaper) {
-        this.w = wallPaper;
-        pl.e0(this.d, new si1(this, (byte) 1));
-        if (this.w != null) {
-            ArrayList arrayList = this.c;
-            if ((arrayList.isEmpty() || ((eg2) arrayList.get(0)).a.a) && this.f) {
-                arrayList.add(0, new eg2(i14.a(this.a)));
-                this.h.f();
-            }
+    @Override // hvb
+    public final ColorFilter d() {
+        return lvb.v3;
+    }
+
+    @Override // hvb
+    public final Paint e(String str) {
+        return str.equals("paintDivider") ? this.a.z0 : lvb.T0(str);
+    }
+
+    @Override // hvb
+    public final boolean f() {
+        return tla.C0;
+    }
+
+    @Override // hvb
+    public final int g(int i) {
+        return i(i);
+    }
+
+    @Override // hvb
+    public final Drawable getDrawable(String str) {
+        xi1 xi1Var = this.a;
+        Drawable drawable = xi1Var.y0;
+        Drawable drawable2 = xi1Var.x0;
+        if (str.equals("drawableMsgIn")) {
+            return xi1Var.t0;
         }
-    }
-
-    public void setOnEmoticonSelected(qic qicVar) {
-        this.r = qicVar;
-    }
-
-    public void setWithRemovedStub(boolean z) {
-        this.f = z;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v3, types: [int] */
-    /* JADX WARN: Type inference failed for: r0v6 */
-    /* JADX WARN: Type inference failed for: r0v7 */
-    @Override // ptb
-    public final void updateColors() {
-        ui1 ui1Var;
-        stb stbVar = this.b;
-        ?? b = stbVar != null ? stbVar.b() : wtb.I.o();
-        byte b2 = 0;
-        int i = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            eg2 eg2Var = (eg2) arrayList.get(i);
-            if (eg2Var.c != b) {
-                eg2Var.c = b;
-                z = true;
-            }
-            i++;
+        if (str.equals("drawableMsgInSelected")) {
+            return xi1Var.u0;
         }
-        mub mubVar = this.d;
-        if (mubVar != null) {
-            pl.e0(mubVar, new si1(this, b2));
-            if (!z || (ui1Var = this.h) == null) {
-                return;
-            }
-            ui1Var.f();
+        if (str.equals("drawableMsgOut")) {
+            return xi1Var.v0;
         }
+        if (str.equals("drawableMsgOutSelected")) {
+            return xi1Var.w0;
+        }
+        if (str.equals("drawableMsgOutCheckRead")) {
+            drawable2.setColorFilter(i(lvb.Cb), PorterDuff.Mode.MULTIPLY);
+            return drawable2;
+        }
+        if (str.equals("drawableMsgOutHalfCheck")) {
+            drawable.setColorFilter(i(lvb.Cb), PorterDuff.Mode.MULTIPLY);
+            return drawable;
+        }
+        hvb hvbVar = xi1Var.r0;
+        return hvbVar != null ? hvbVar.getDrawable(str) : lvb.P0(str);
     }
 
-    @Override // ptb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // hvb
+    public final boolean h() {
+        return false;
+    }
+
+    @Override // hvb
+    public final int i(int i) {
+        xi1 xi1Var = this.a;
+        SparseIntArray sparseIntArray = xi1Var.s0;
+        int indexOfKey = sparseIntArray.indexOfKey(i);
+        if (indexOfKey >= 0) {
+            return sparseIntArray.valueAt(indexOfKey);
+        }
+        hvb hvbVar = xi1Var.r0;
+        return hvbVar != null ? hvbVar.i(i) : lvb.w0(null, i, false);
+    }
+
+    @Override // hvb
+    public final int k(int i) {
+        return i(i);
+    }
+
+    @Override // hvb
+    public final void j(int i, int i2) {
     }
 }

@@ -19,24 +19,24 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qq2 implements qic {
+public final /* synthetic */ class qq2 implements fkc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ qq2(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, String str, pxa pxaVar) {
+    public /* synthetic */ qq2(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, String str, dza dzaVar) {
         this.a = (byte) 4;
         this.b = i;
         this.c = tL_starGiftUnique;
         this.d = str;
-        this.e = pxaVar;
+        this.e = dzaVar;
     }
 
-    @Override // qic
+    @Override // fkc
     public final void a(Object obj) {
         byte b = this.a;
         byte b2 = 1;
@@ -50,16 +50,16 @@ public final /* synthetic */ class qq2 implements qic {
                 TLRPC.Chat chat = (TLRPC.Chat) obj3;
                 long j = ((TLRPC.Chat) obj2).id;
                 boolean booleanValue = ((Boolean) obj).booleanValue();
-                boolean T = oe2.T(chat);
+                boolean T = ne2.T(chat);
                 int i2 = this.b;
                 if (T) {
                     long j2 = chat.id;
-                    ah7.s1(i2).Z2(-j2, j, false, booleanValue, new jz(eVar, j2, b2));
+                    kh7.s1(i2).Z2(-j2, j, false, booleanValue, new jz(eVar, j2, b2));
                     break;
                 } else {
                     qd qdVar = new qd(3, null, eVar.getContext());
                     qdVar.q(250L);
-                    ah7.s1(i2).R(eVar.getParentActivity(), chat.id, eVar, new rq2(qdVar, eVar, i2, j, booleanValue), null);
+                    kh7.s1(i2).R(eVar.getParentActivity(), chat.id, eVar, new rq2(qdVar, eVar, i2, j, booleanValue), null);
                     break;
                 }
             case 1:
@@ -73,26 +73,26 @@ public final /* synthetic */ class qq2 implements qic {
                 }
                 if (iArr[0] == i && iArr[1] > 0) {
                     p04Var.dismiss();
-                    u31.g(eVar2, new g9b(eVar2.getFragmentView().getContext(), (TLObject) arrayList.get(0), iArr[1], 2, null, eVar2.getResourceProvider()), 1500).j();
+                    u31.g(eVar2, new tab(eVar2.getFragmentView().getContext(), (TLObject) arrayList.get(0), iArr[1], 2, null, eVar2.getResourceProvider()), 1500).j();
                     break;
                 }
                 break;
             case 2:
                 e eVar3 = (e) obj4;
-                t46 t46Var = (t46) obj2;
-                ((nxa) obj3).a(Boolean.FALSE);
+                c56 c56Var = (c56) obj2;
+                ((bza) obj3).a(Boolean.FALSE);
                 if (((Boolean) obj).booleanValue()) {
-                    if (LaunchActivity.S() != eVar3 || ygc.t0 != i) {
-                        u31 Q = c41.Y().Q(R.raw.contact_check, 36, qf6.M0(2131749273, null));
+                    if (LaunchActivity.S() != eVar3 || nic.t0 != i) {
+                        u31 Q = c41.Y().Q(R.raw.contact_check, 36, ag6.M0(2131749273, null));
                         Q.j = 5000;
                         Q.j();
                         break;
                     } else {
-                        t46Var.run();
+                        c56Var.run();
                         break;
                     }
                 } else {
-                    u31 Q2 = c41.Y().Q(R.raw.error, 36, qf6.M0(2131749272, null));
+                    u31 Q2 = c41.Y().Q(R.raw.error, 36, ag6.M0(2131749272, null));
                     Q2.j = 5000;
                     Q2.j();
                     break;
@@ -100,27 +100,27 @@ public final /* synthetic */ class qq2 implements qic {
                 break;
             case 3:
                 LaunchActivity launchActivity = (LaunchActivity) obj4;
-                pk5 pk5Var = (pk5) obj3;
+                oh5 oh5Var = (oh5) obj3;
                 Long l = (Long) obj2;
                 TL_stories.TL_storyAlbum tL_storyAlbum = (TL_stories.TL_storyAlbum) obj;
                 String str = LaunchActivity.C1;
                 try {
-                    pk5Var.run();
+                    oh5Var.run();
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ef4.g(e, true);
                 }
                 LaunchActivity.Q();
                 if (tL_storyAlbum == null) {
                     c41 Y = c41.Y();
                     if (Y != null) {
-                        zt2.v(null, 2131744370, Y, R.raw.story_bomb2, 36);
+                        zt2.u(null, 2131744328, Y, R.raw.story_bomb2, 36);
                         break;
                     }
                 } else {
                     Bundle bundle = new Bundle();
                     if (l.longValue() > 0) {
                         bundle.putLong("user_id", l.longValue());
-                        bundle.putBoolean("my_profile", l.longValue() == ygc.h(launchActivity.P).e());
+                        bundle.putBoolean("my_profile", l.longValue() == nic.h(launchActivity.P).e());
                     } else {
                         bundle.putLong("chat_id", -l.longValue());
                     }
@@ -132,38 +132,38 @@ public final /* synthetic */ class qq2 implements qic {
             case 4:
                 TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj4;
                 String str2 = (String) obj3;
-                pxa pxaVar = (pxa) obj2;
+                dza dzaVar = (dza) obj2;
                 if (((Boolean) obj).booleanValue()) {
-                    c3b.v(i, false).O(tL_starGiftUnique.slug);
-                    pxaVar.run();
-                    gy7.w(tL_starGiftUnique, qf6.a0(null, null, 2131749376, str2));
+                    o4b.v(i, false).O(tL_starGiftUnique.slug);
+                    dzaVar.run();
+                    pz7.w(tL_starGiftUnique, ag6.a0(null, null, 2131749376, str2));
                     break;
                 } else {
-                    gy7.p(i, tL_starGiftUnique.slug, false);
-                    gy7.w(tL_starGiftUnique, qf6.a0(null, null, 2131749573, str2));
+                    pz7.p(i, tL_starGiftUnique.slug, false);
+                    pz7.w(tL_starGiftUnique, ag6.a0(null, null, 2131749573, str2));
                     break;
                 }
             case 5:
                 PhotoViewer photoViewer = (PhotoViewer) obj4;
-                zac zacVar = (zac) obj3;
-                u87 u87Var = (u87) obj2;
+                ncc nccVar = (ncc) obj3;
+                e97 e97Var = (e97) obj2;
                 String str3 = (String) obj;
                 Drawable[] drawableArr = PhotoViewer.e9;
                 if (i == photoViewer.P4) {
                     photoViewer.n5 = str3;
-                    if (!zacVar.r() || !zacVar.a(u87Var, photoViewer.n5)) {
+                    if (!nccVar.s() || !nccVar.b(e97Var, photoViewer.n5)) {
                         photoViewer.p0.u(19);
                         photoViewer.p0.u(20);
                         break;
                     } else {
                         boolean z = photoViewer.m5;
-                        r7 r7Var = photoViewer.p0;
+                        s7 s7Var = photoViewer.p0;
                         if (z) {
-                            r7Var.S(20);
+                            s7Var.S(20);
                             photoViewer.p0.u(19);
                             break;
                         } else {
-                            r7Var.S(19);
+                            s7Var.S(19);
                             photoViewer.p0.u(20);
                             break;
                         }
@@ -171,26 +171,26 @@ public final /* synthetic */ class qq2 implements qic {
                 }
                 break;
             case 6:
-                ur9 ur9Var = (ur9) obj4;
+                zs9 zs9Var = (zs9) obj4;
                 kl0 kl0Var = (kl0) obj3;
                 String str4 = (String) obj2;
                 SpannableString spannableString = (SpannableString) obj;
-                if (i == ur9Var.J && ur9Var.y == kl0Var) {
-                    Editable text = ur9Var.f.getText();
+                if (i == zs9Var.J && zs9Var.y == kl0Var) {
+                    Editable text = zs9Var.f.getText();
                     if (TextUtils.equals(str4, text)) {
-                        for (wl2 wl2Var : (wl2[]) text.getSpans(0, text.length(), wl2.class)) {
-                            text.removeSpan(wl2Var);
+                        for (vl2 vl2Var : (vl2[]) text.getSpans(0, text.length(), vl2.class)) {
+                            text.removeSpan(vl2Var);
                         }
-                        wl2[] wl2VarArr = (wl2[]) spannableString.getSpans(0, spannableString.length(), wl2.class);
+                        vl2[] vl2VarArr = (vl2[]) spannableString.getSpans(0, spannableString.length(), vl2.class);
                         int length = text.length();
-                        for (int i3 = 0; i3 < wl2VarArr.length; i3++) {
-                            int spanStart = spannableString.getSpanStart(wl2VarArr[i3]);
-                            int spanEnd = spannableString.getSpanEnd(wl2VarArr[i3]);
+                        for (int i3 = 0; i3 < vl2VarArr.length; i3++) {
+                            int spanStart = spannableString.getSpanStart(vl2VarArr[i3]);
+                            int spanEnd = spannableString.getSpanEnd(vl2VarArr[i3]);
                             if (spanStart >= 0 && spanEnd <= length && spanStart < spanEnd) {
-                                text.setSpan(wl2VarArr[i3], spanStart, spanEnd, 33);
+                                text.setSpan(vl2VarArr[i3], spanStart, spanEnd, 33);
                             }
                         }
-                        ur9Var.I = str4;
+                        zs9Var.I = str4;
                         break;
                     }
                 }
@@ -198,18 +198,18 @@ public final /* synthetic */ class qq2 implements qic {
             case 7:
                 x51 x51Var = (x51) obj4;
                 Context context = (Context) obj3;
-                stb stbVar = (stb) obj2;
+                hvb hvbVar = (hvb) obj2;
                 TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
                 if (savedStarGift != null) {
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(x51Var.getText());
-                    spannableStringBuilder.append((CharSequence) " ").append((CharSequence) y51.b(qf6.M0(2131744859, null), new tka(this.b, (Object) context, (Object) stbVar, (Object) savedStarGift, (byte) 4), stbVar, null));
+                    spannableStringBuilder.append((CharSequence) " ").append((CharSequence) y51.b(ag6.M0(2131744817, null), new ama(this.b, (Object) context, (Object) hvbVar, (Object) savedStarGift, (byte) 4), hvbVar, null));
                     x51Var.setText(spannableStringBuilder);
                     break;
                 }
                 break;
             default:
-                DictationAsr.l0((String) obj4, ((String[]) obj3)[((Integer) obj).intValue()]);
-                ((qic) obj2).a(Integer.valueOf(i));
+                DictationAsr.p0((String) obj4, ((String[]) obj3)[((Integer) obj).intValue()]);
+                ((fkc) obj2).a(Integer.valueOf(i));
                 break;
         }
     }
@@ -222,12 +222,12 @@ public final /* synthetic */ class qq2 implements qic {
         this.e = arrayList;
     }
 
-    public /* synthetic */ qq2(nxa nxaVar, e eVar, int i, t46 t46Var) {
+    public /* synthetic */ qq2(bza bzaVar, e eVar, int i, c56 c56Var) {
         this.a = (byte) 2;
-        this.d = nxaVar;
+        this.d = bzaVar;
         this.c = eVar;
         this.b = i;
-        this.e = t46Var;
+        this.e = c56Var;
     }
 
     public /* synthetic */ qq2(Object obj, int i, Object obj2, Object obj3, byte b) {

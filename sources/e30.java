@@ -3,7 +3,7 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class e30 implements Runnable {
     public final /* synthetic */ byte a = 0;
@@ -34,7 +34,7 @@ public final /* synthetic */ class e30 implements Runnable {
                     pl.e3(new e30(f30Var, new ArrayList(), str3));
                     break;
                 } else {
-                    String S0 = qf6.D0().S0(lowerCase, true, false);
+                    String S0 = ag6.D0().S0(lowerCase, true, false);
                     if (!lowerCase.equals(S0) && S0.length() != 0) {
                         str2 = S0;
                     }
@@ -46,18 +46,18 @@ public final /* synthetic */ class e30 implements Runnable {
                     }
                     ArrayList arrayList2 = new ArrayList();
                     for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                        u87 u87Var = (u87) arrayList.get(i2);
+                        e97 e97Var = (e97) arrayList.get(i2);
                         int i3 = 0;
                         while (true) {
                             if (i3 < i) {
                                 String str4 = strArr[i3];
-                                String J0 = u87Var.J0();
+                                String J0 = e97Var.J0();
                                 if (J0 != null && J0.length() != 0) {
                                     if (J0.toLowerCase().contains(str4)) {
-                                        arrayList2.add(u87Var);
+                                        arrayList2.add(e97Var);
                                     } else {
-                                        int i4 = u87Var.D;
-                                        TLRPC.Message message = u87Var.k;
+                                        int i4 = e97Var.D;
+                                        TLRPC.Message message = e97Var.k;
                                         TLRPC.Document document = i4 == 0 ? message.media.webpage.document : message.media.document;
                                         int i5 = 0;
                                         while (true) {
@@ -77,7 +77,7 @@ public final /* synthetic */ class e30 implements Runnable {
                                             }
                                         }
                                         if (z) {
-                                            arrayList2.add(u87Var);
+                                            arrayList2.add(e97Var);
                                         }
                                     }
                                 }
@@ -97,7 +97,7 @@ public final /* synthetic */ class e30 implements Runnable {
                     f30Var.e = str3;
                     f30Var.f();
                     g30Var.o1.m0(0);
-                    ep9.q(null, null, 2131747958, new Object[]{str3}, g30Var.s1);
+                    io9.q(null, null, 2131747918, new Object[]{str3}, g30Var.s1);
                     break;
                 }
                 break;

@@ -1,14 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class j16 {
-    public final a8 a;
-    public final byte b;
+import java.util.List;
+import java.util.Map;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public j16(a8 a8Var, int i) {
-        this.a = a8Var;
-        this.b = i;
-    }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public interface j16 extends i16 {
+    Object call(Object... objArr);
+
+    Object callBy(Map map);
+
+    List getParameters();
+
+    o16 getReturnType();
+
+    List getTypeParameters();
+
+    p16 getVisibility();
+
+    boolean isAbstract();
+
+    boolean isFinal();
+
+    boolean isOpen();
 }

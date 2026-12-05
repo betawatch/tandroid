@@ -8,10 +8,10 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class aa extends c4 {
-    public static final Parcelable.Creator<aa> CREATOR = new ukd((byte) 19);
+    public static final Parcelable.Creator<aa> CREATOR = new kmd((byte) 19);
     public final long a;
     public final String b;
     public final long c;
@@ -71,19 +71,19 @@ public final class aa extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 2, 8);
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 2, 8);
         parcel.writeLong(this.a);
-        v4f.l(parcel, 3, this.b);
-        v4f.q(parcel, 4, 8);
+        q6f.l(parcel, 3, this.b);
+        q6f.q(parcel, 4, 8);
         parcel.writeLong(this.c);
-        v4f.q(parcel, 5, 4);
+        q6f.q(parcel, 5, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        v4f.m(parcel, 6, this.e);
-        v4f.q(parcel, 7, 4);
+        q6f.m(parcel, 6, this.e);
+        q6f.q(parcel, 7, 4);
         parcel.writeInt(this.f ? 1 : 0);
-        v4f.q(parcel, 8, 4);
+        q6f.q(parcel, 8, 4);
         parcel.writeInt(this.h ? 1 : 0);
-        v4f.s(parcel, r);
+        q6f.s(parcel, r);
     }
 }

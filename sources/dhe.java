@@ -1,48 +1,19 @@
 // default package
 
-import android.accounts.Account;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class dhe extends c4 {
-    public static final Parcelable.Creator<dhe> CREATOR = new y9e(19);
-    public final m3f[] a;
-    public final String b;
-    public final boolean c;
-    public final Account d;
+public final class dhe implements gx7 {
+    public static final dhe a = new dhe();
 
-    public dhe(m3f[] m3fVarArr, String str, boolean z, Account account) {
-        this.a = m3fVarArr;
-        this.b = str;
-        this.c = z;
-        this.d = account;
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof dhe) {
-            dhe dheVar = (dhe) obj;
-            if (p1f.a(this.b, dheVar.b) && p1f.a(Boolean.valueOf(this.c), Boolean.valueOf(dheVar.c)) && p1f.a(this.d, dheVar.d) && Arrays.equals(this.a, dheVar.a)) {
-                return true;
-            }
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.b, Boolean.valueOf(this.c), this.d, Integer.valueOf(Arrays.hashCode(this.a))});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.o(parcel, 1, this.a, i);
-        v4f.l(parcel, 2, this.b);
-        v4f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        v4f.k(parcel, 4, this.d, i);
-        v4f.s(parcel, r);
+        throw null;
     }
 }

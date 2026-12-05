@@ -1,34 +1,20 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class xz4 implements TextWatcher {
-    public final /* synthetic */ yz4 a;
-
-    public xz4(yz4 yz4Var) {
-        this.a = yz4Var;
+public final class xz4 extends c02 {
+    @Override // c02
+    public final boolean b() {
+        return false;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        String obj;
-        int indexOf;
-        boolean z = editable == null || editable.toString().isEmpty() || ".".equals(editable.toString());
-        if (!z && (indexOf = (obj = editable.toString()).indexOf(46)) >= 0 && (obj.length() - indexOf) - 1 > 2) {
-            editable.delete(indexOf + 3, obj.length());
-        }
-        yz4 yz4Var = this.a;
-        yz4Var.z0(!z ? wj.i(editable.toString(), yz4Var.w1.a) : wj.j(0L, yz4Var.w1.a), false, false, true);
+    @Override // c02
+    public final boolean d() {
+        return true;
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // c02
+    public final boolean j() {
+        return true;
     }
 }

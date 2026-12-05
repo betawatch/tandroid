@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class ol {
     public int c;
@@ -110,7 +110,7 @@ public final class ol {
         if (z) {
             int i2 = this.c;
             if (i2 == 0) {
-                return fc8.g().f(sb.toString());
+                return nd8.g().f(sb.toString());
             }
             if (i2 == 5) {
                 String[] split3 = sb.toString().split("T");
@@ -121,7 +121,7 @@ public final class ol {
                         calendar.set(1, Utilities.z(split4[0]).intValue());
                         calendar.set(2, Utilities.z(split4[1]).intValue() - 1);
                         calendar.set(5, Utilities.z(split4[2]).intValue());
-                        return qf6.D0().C0().format(calendar.getTime());
+                        return ag6.D0().C0().format(calendar.getTime());
                     }
                 }
             }

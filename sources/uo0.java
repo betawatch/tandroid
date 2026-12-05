@@ -4,9 +4,9 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uo0 implements qic {
+public final /* synthetic */ class uo0 implements fkc {
     public final /* synthetic */ yo0 a;
     public final /* synthetic */ TL_stories.TL_prepaidStarsGiveaway b;
     public final /* synthetic */ long c;
@@ -21,7 +21,7 @@ public final /* synthetic */ class uo0 implements qic {
         this.e = prepaidGiveaway;
     }
 
-    @Override // qic
+    @Override // fkc
     public final void a(Object obj) {
         yo0 yo0Var = this.a;
         yo0Var.dismiss();
@@ -31,7 +31,7 @@ public final /* synthetic */ class uo0 implements qic {
         }
         e S = LaunchActivity.S();
         if (S != null) {
-            cw1 ga = cw1.ga(this.c);
+            bw1 ga = bw1.ga(this.c);
             ga.whenFullyVisible(new vo0(ga, this.d, (byte) 0));
             S.presentFragment(ga);
         }

@@ -1,69 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class lff extends cqf {
-    private static final lff zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private int zzi;
-
-    static {
-        lff lffVar = new lff();
-        zzb = lffVar;
-        cqf.e(lff.class, lffVar);
-    }
-
-    public static jff l() {
-        return (jff) zzb.j();
-    }
-
-    public static /* synthetic */ void m(lff lffVar, int i) {
-        lffVar.zzd |= 2;
-        lffVar.zzf = i;
-    }
-
-    public static /* synthetic */ void n(lff lffVar, int i) {
-        lffVar.zzd |= 4;
-        lffVar.zzg = i;
-    }
-
-    public static /* synthetic */ void o(lff lffVar, int i) {
-        lffVar.zzd |= 8;
-        lffVar.zzh = i;
-    }
-
-    public static /* synthetic */ void p(lff lffVar, int i) {
-        lffVar.zzd |= 16;
-        lffVar.zzi = i;
-    }
-
-    public static /* synthetic */ void q(lff lffVar, int i) {
-        lffVar.zze = i - 1;
-        lffVar.zzd |= 1;
-    }
-
-    @Override // cqf
-    public final Object h(int i, cqf cqfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class lff {
+    public static String a(x7e x7eVar) {
+        StringBuilder sb = new StringBuilder(x7eVar.j());
+        for (int i = 0; i < x7eVar.j(); i++) {
+            byte h = x7eVar.h(i);
+            if (h == 34) {
+                sb.append("\\\"");
+            } else if (h == 39) {
+                sb.append("\\'");
+            } else if (h != 92) {
+                switch (h) {
+                    case 7:
+                        sb.append("\\a");
+                        break;
+                    case 8:
+                        sb.append("\\b");
+                        break;
+                    case 9:
+                        sb.append("\\t");
+                        break;
+                    case 10:
+                        sb.append("\\n");
+                        break;
+                    case 11:
+                        sb.append("\\v");
+                        break;
+                    case 12:
+                        sb.append("\\f");
+                        break;
+                    case 13:
+                        sb.append("\\r");
+                        break;
+                    default:
+                        if (h < 32 || h > 126) {
+                            sb.append('\\');
+                            sb.append((char) (((h >>> 6) & 3) + 48));
+                            sb.append((char) (((h >>> 3) & 7) + 48));
+                            sb.append((char) ((h & 7) + 48));
+                            break;
+                        } else {
+                            sb.append((char) h);
+                            break;
+                        }
+                        break;
+                }
+            } else {
+                sb.append("\\\\");
+            }
         }
-        if (i2 == 2) {
-            return new zrf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003\u0005င\u0004", new Object[]{"zzd", "zze", jqf.y, "zzf", "zzg", "zzh", "zzi"});
-        }
-        if (i2 == 3) {
-            return new lff();
-        }
-        if (i2 == 4) {
-            return new jff(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return sb.toString();
     }
 }

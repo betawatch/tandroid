@@ -1,27 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public abstract class vpd {
-    public static final bb4 a;
-    public static final bb4 b;
-    public static final bb4 c;
-    public static final bb4 d;
-    public static final bb4[] e;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Log;
 
-    static {
-        bb4 bb4Var = new bb4("client_side_logging", 1L);
-        bb4 bb4Var2 = new bb4("cxless_client_minimal", 1L);
-        a = bb4Var2;
-        bb4 bb4Var3 = new bb4("cxless_caf_control", 1L);
-        bb4 bb4Var4 = new bb4("module_flag_control", 1L);
-        b = bb4Var4;
-        bb4 bb4Var5 = new bb4("discovery_hint_supply", 1L);
-        bb4 bb4Var6 = new bb4("relay_casting_set_active_account", 1L);
-        bb4 bb4Var7 = new bb4("analytics_proto_enum_translation", 1L);
-        c = bb4Var7;
-        bb4 bb4Var8 = new bb4("integer_to_integer_map", 1L);
-        d = bb4Var8;
-        e = new bb4[]{bb4Var, bb4Var2, bb4Var3, bb4Var4, bb4Var5, bb4Var6, bb4Var7, bb4Var8, new bb4("relay_casting_set_remote_casting_mode", 1L), new bb4("get_relay_access_token", 1L), new bb4("get_cast_settings", 1L), new bb4("set_bundle_setting", 1L), new bb4("get_client_updated_info", 1L)};
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class vpd extends c4 {
+    public static final Parcelable.Creator<vpd> CREATOR = new kmd((byte) 24);
+    public final ord a;
+    public final int b;
+    public final int c;
+    public final int d;
+
+    public vpd(ord ordVar, int i, int i2, int i3) {
+        this.a = ordVar;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+    }
+
+    public final void b(ph1 ph1Var) {
+        ord ordVar = this.a;
+        int i = this.b;
+        if (i == 1) {
+            ph1Var.a(ordVar);
+            return;
+        }
+        if (i == 2) {
+            ph1Var.b(ordVar);
+            return;
+        }
+        if (i == 3) {
+            ph1Var.c(ordVar);
+        } else {
+            if (i == 4) {
+                ph1Var.d(ordVar);
+                return;
+            }
+            Log.w("ChannelEventParcelable", "Unknown type: " + i);
+        }
+    }
+
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        int i = this.b;
+        String num = i != 1 ? i != 2 ? i != 3 ? i != 4 ? Integer.toString(i) : "OUTPUT_CLOSED" : "INPUT_CLOSED" : "CHANNEL_CLOSED" : "CHANNEL_OPENED";
+        int i2 = this.c;
+        String num2 = i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? Integer.toString(i2) : "CLOSE_REASON_LOCAL_CLOSE" : "CLOSE_REASON_REMOTE_CLOSE" : "CLOSE_REASON_DISCONNECTED" : "CLOSE_REASON_NORMAL";
+        StringBuilder m = wub.m("ChannelEventParcelable[, channel=", valueOf, ", type=", num, ", closeReason=");
+        m.append(num2);
+        m.append(", appErrorCode=");
+        m.append(this.d);
+        m.append("]");
+        return m.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.k(parcel, 2, this.a, i);
+        q6f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        q6f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        q6f.q(parcel, 5, 4);
+        parcel.writeInt(this.d);
+        q6f.s(parcel, r);
     }
 }

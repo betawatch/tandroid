@@ -1,27 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.graphics.Path;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public enum qtb {
-    h(wtb.rg, wtb.sg, wtb.tg, wtb.Gg, wtb.Hg, wtb.Ig),
-    n(wtb.ug, wtb.vg, wtb.wg, wtb.Jg, wtb.Kg, wtb.Lg),
-    r(wtb.xg, wtb.yg, wtb.zg, wtb.Mg, wtb.Ng, wtb.Og),
-    s(wtb.Ag, wtb.Bg, wtb.Cg, wtb.Pg, wtb.Qg, wtb.Rg),
-    w(wtb.Dg, wtb.Eg, wtb.Fg, wtb.Sg, wtb.Tg, wtb.Ug);
+public class qtb extends Path {
+    public float a;
 
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
+    private qtb() {
+        this.a = 0.0f;
+    }
 
-    qtb(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
+    @Override // android.graphics.Path
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        super.addRect(f, f2, f3, f4, direction);
+        if (f4 > this.a) {
+            this.a = f4;
+        }
+    }
+
+    @Override // android.graphics.Path
+    public final void reset() {
+        super.reset();
+        this.a = 0.0f;
+    }
+
+    public /* synthetic */ qtb(int i) {
+        this();
     }
 }

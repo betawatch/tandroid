@@ -1,438 +1,159 @@
 // default package
 
-import android.content.Intent;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.net.Uri;
-import android.os.Bundle;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.FrameLayout;
-import com.google.android.gms.tasks.OnSuccessListener;
-import java.io.Serializable;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PasskeysActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PopupNotificationActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.PrivacyControlActivity;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.ProxyListActivity;
-import org.webrtc.AudioSource;
-import org.webrtc.MediaConstraints;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
+import java.util.Locale;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class i48 implements oic, NativeLifecycleLock.NativePointerCallable, g96, me8, od8, OnSuccessListener, nd, xl0, ta4, l8, lw7, kic, ln6, b36, z79, cc9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class i48 extends y1 {
+    public final h48 a = new h48();
+    public final sa6 b = new sa6();
 
-    public /* synthetic */ i48(xg3 xg3Var, pe9 pe9Var) {
-        this.a = (byte) 28;
-        this.b = xg3Var;
-    }
-
-    @Override // ta4
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
-        dm8 dm8Var = (dm8) this.b;
-        ura uraVar = dm8Var.f;
-        ss4.d(uraVar, dm8Var.I.e);
-        int i2 = wtb.A6;
-        cw1 cw1Var = dm8Var.d;
-        uraVar.setTextColor(mo2.f(dm8Var.J.e, wtb.v0(i2, cw1Var.getResourceProvider()), wtb.v0(wtb.p7, cw1Var.getResourceProvider())));
-    }
-
-    @Override // ln6
-    public final boolean a(mn6 mn6Var, boolean z) {
-        ct8 ct8Var = (ct8) this.b;
-        if (!z) {
-            return true;
+    /* JADX WARN: Code restructure failed: missing block: B:70:0x00fe, code lost:
+    
+        if (r3 != r4) goto L55;
+     */
+    @Override // y1
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(CharSequence charSequence) {
+        int b;
+        int i;
+        sa6 sa6Var = this.b;
+        StringBuilder sb = sa6Var.b;
+        if (sb.length() != 0) {
+            sb.append('\n');
         }
-        ct8Var.d.Z((Long) mn6Var.getTag(), mn6Var);
+        sb.append(charSequence);
+        int i2 = 0;
+        while (i2 < charSequence.length()) {
+            int F = xq8.F(sa6Var.a);
+            if (F == 0) {
+                int c = v3f.c(i2, charSequence.length(), charSequence);
+                if (c < charSequence.length() && charSequence.charAt(c) == '[') {
+                    sa6Var.a = 2;
+                    sa6Var.d = new StringBuilder();
+                    i2 = c + 1;
+                    if (i2 >= charSequence.length()) {
+                        sa6Var.d.append('\n');
+                    }
+                }
+                i2 = -1;
+            } else if (F == 1) {
+                b = x0f.b(i2, charSequence);
+                if (b != -1) {
+                    sa6Var.d.append(charSequence, i2, b);
+                    if (b >= charSequence.length()) {
+                        sa6Var.d.append('\n');
+                        i2 = b;
+                    } else if (charSequence.charAt(b) == ']' && (i = b + 1) < charSequence.length() && charSequence.charAt(i) == ':' && sa6Var.d.length() <= 999) {
+                        String sb2 = sa6Var.d.toString();
+                        Pattern pattern = w64.a;
+                        String replaceAll = w64.c.matcher(sb2.trim().toLowerCase(Locale.ROOT)).replaceAll(" ");
+                        if (!replaceAll.isEmpty()) {
+                            sa6Var.e = replaceAll;
+                            sa6Var.a = 3;
+                            i2 = v3f.c(b + 2, charSequence.length(), charSequence);
+                        }
+                    }
+                }
+                i2 = -1;
+            } else if (F == 2) {
+                int c2 = v3f.c(i2, charSequence.length(), charSequence);
+                int a = x0f.a(c2, charSequence);
+                if (a != -1) {
+                    sa6Var.f = charSequence.charAt(c2) == '<' ? charSequence.subSequence(c2 + 1, a - 1).toString() : charSequence.subSequence(c2, a).toString();
+                    i2 = v3f.c(a, charSequence.length(), charSequence);
+                    if (i2 >= charSequence.length()) {
+                        sa6Var.i = true;
+                        sb.setLength(0);
+                    }
+                    sa6Var.a = 4;
+                }
+                i2 = -1;
+            } else if (F == 3) {
+                i2 = v3f.c(i2, charSequence.length(), charSequence);
+                if (i2 >= charSequence.length()) {
+                    sa6Var.a = 1;
+                } else {
+                    sa6Var.g = (char) 0;
+                    char charAt = charSequence.charAt(i2);
+                    if (charAt == '\"' || charAt == '\'') {
+                        sa6Var.g = charAt;
+                    } else if (charAt == '(') {
+                        sa6Var.g = ')';
+                    }
+                    if (sa6Var.g != 0) {
+                        sa6Var.a = 5;
+                        sa6Var.h = new StringBuilder();
+                        i2++;
+                        if (i2 == charSequence.length()) {
+                            sa6Var.h.append('\n');
+                        }
+                    } else {
+                        sa6Var.a();
+                        sa6Var.a = 1;
+                    }
+                }
+            } else if (F == 4) {
+                b = x0f.d(charSequence, i2, sa6Var.g);
+                if (b != -1) {
+                    sa6Var.h.append(charSequence.subSequence(i2, b));
+                    if (b >= charSequence.length()) {
+                        sa6Var.h.append('\n');
+                        i2 = b;
+                    } else {
+                        i2 = v3f.c(b + 1, charSequence.length(), charSequence);
+                        if (i2 == charSequence.length()) {
+                            sa6Var.i = true;
+                            sa6Var.a();
+                            sb.setLength(0);
+                            sa6Var.a = 1;
+                        }
+                    }
+                }
+                i2 = -1;
+            } else if (F == 5) {
+                return;
+            }
+            if (i2 == -1) {
+                sa6Var.a = 6;
+                return;
+            }
+        }
+    }
+
+    @Override // y1
+    public final boolean c() {
         return true;
     }
 
-    @Override // cc9
-    public final boolean c(int i, View view) {
-        x89 x89Var;
-        y89 y89Var = (y89) this.b;
-        ArrayList arrayList = y89Var.n;
-        if (y89Var.f.d(i) != 0 || (x89Var = y89Var.G) == null) {
-            return true;
-        }
-        x89Var.k(u87.C1(((TLRPC.MessagePeerReaction) arrayList.get(i)).peer_id), (TLRPC.MessagePeerReaction) arrayList.get(i));
-        return true;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        AudioSource lambda$createAudioSource$5;
-        lambda$createAudioSource$5 = PeerConnectionFactory.lambda$createAudioSource$5((MediaConstraints) this.b, j);
-        return lambda$createAudioSource$5;
-    }
-
-    @Override // l8
+    @Override // y1
     public final void d() {
-        ((pn8) this.b).e();
-    }
-
-    @Override // g96
-    public final void e() {
-        ((wb8) this.b).y0(true);
-    }
-
-    @Override // oic
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        byte b = this.a;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                ((PasskeysActivity) obj3).d0((cec) obj, (View) obj2);
-                break;
-            case 13:
-                so8 so8Var = (so8) obj3;
-                Object obj4 = ((cec) obj).H;
-                if (obj4 instanceof u87) {
-                    u87 u87Var = (u87) obj4;
-                    Bundle bundle = new Bundle();
-                    long B0 = u87.B0(u87Var.k);
-                    TLRPC.Message message = u87Var.k;
-                    if (B0 >= 0) {
-                        bundle.putLong("user_id", u87.B0(message));
-                    } else {
-                        bundle.putLong("chat_id", -u87.B0(message));
-                    }
-                    bundle.putInt("message_id", u87Var.f1());
-                    cw1 cw1Var = new cw1(bundle);
-                    e eVar = so8Var.a;
-                    sl3.C3(cw1Var, u87Var);
-                    eVar.presentFragment(cw1Var);
-                    break;
-                }
-                break;
-            case 27:
-                ((mc9) obj3).S0(((Float) number).floatValue(), ((Float) serializable).floatValue(), ((Float) serializable2).floatValue(), (Canvas) obj, (RectF) obj2);
-                break;
-            default:
-                xg9 xg9Var = (xg9) obj3;
-                cec cecVar = (cec) obj;
-                yg9 yg9Var = xg9Var.w;
-                if (cecVar.a == 30) {
-                    TLRPC.TL_channels_sponsoredMessageReportResultChooseOption tL_channels_sponsoredMessageReportResultChooseOption = xg9Var.b;
-                    if (tL_channels_sponsoredMessageReportResultChooseOption == null) {
-                        TLRPC.TL_reportResultChooseOption tL_reportResultChooseOption = xg9Var.c;
-                        if (tL_reportResultChooseOption == null) {
-                            TLRPC.TL_reportResultAddComment tL_reportResultAddComment = xg9Var.d;
-                            if (tL_reportResultAddComment == null) {
-                                CharSequence charSequence = cecVar.m;
-                                int i = yg9.r1;
-                                yg9Var.F0(charSequence, null, null);
-                                break;
-                            } else {
-                                byte[] bArr = tL_reportResultAddComment.option;
-                                if (bArr != null) {
-                                    int i2 = yg9.r1;
-                                    yg9Var.F0(null, bArr, null);
-                                    break;
-                                }
-                            }
-                        } else {
-                            TLRPC.TL_messageReportOption tL_messageReportOption = tL_reportResultChooseOption.options.get(cecVar.d);
-                            if (tL_messageReportOption != null) {
-                                String str = tL_messageReportOption.text;
-                                byte[] bArr2 = tL_messageReportOption.option;
-                                int i3 = yg9.r1;
-                                yg9Var.F0(str, bArr2, null);
-                                break;
-                            }
-                        }
-                    } else {
-                        TLRPC.TL_sponsoredMessageReportOption tL_sponsoredMessageReportOption = tL_channels_sponsoredMessageReportResultChooseOption.options.get(cecVar.d);
-                        if (tL_sponsoredMessageReportOption != null) {
-                            String str2 = tL_sponsoredMessageReportOption.text;
-                            byte[] bArr3 = tL_sponsoredMessageReportOption.option;
-                            int i4 = yg9.r1;
-                            yg9Var.F0(str2, bArr3, null);
-                            break;
-                        }
-                    }
-                }
-                break;
+        if (this.b.b.length() == 0) {
+            this.a.g();
         }
     }
 
-    @Override // kic
-    public final Object g(Integer num, Object obj) {
-        Integer num2 = (Integer) obj;
-        PrivacyControlActivity privacyControlActivity = ((us8) this.b).d;
-        if (num.intValue() != 0) {
-            return qf6.E(num2.intValue(), ',');
-        }
-        if (privacyControlActivity.getUserConfig().p()) {
-            return qf6.H(',', "Stars", num2.intValue());
-        }
-        if (privacyControlActivity.B0 == null) {
-            SpannableString spannableString = new SpannableString("l");
-            no2 no2Var = new no2(R.drawable.msg_mini_lock3, 0);
-            float M = pl.M(2.0f);
-            float M2 = pl.M(1.0f);
-            no2Var.r = M;
-            no2Var.s = M2;
-            spannableString.setSpan(no2Var, 0, 1, 33);
-            privacyControlActivity.B0 = spannableString;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        spannableStringBuilder.append((CharSequence) privacyControlActivity.B0);
-        spannableStringBuilder.append((CharSequence) " ");
-        spannableStringBuilder.append((CharSequence) qf6.H(',', "Stars", num2.intValue()));
-        return spannableStringBuilder;
+    @Override // y1
+    public final fl0 e() {
+        return this.a;
     }
 
-    @Override // od8
-    public final void k(int i, int i2) {
-        ce8 ce8Var = (ce8) ((q30) this.b).e;
-        if (i == ce8Var.b) {
-            ce8Var.H = i2;
-        } else if (i == ce8Var.r) {
-            ce8Var.Q = i2;
-        } else if (i == ce8Var.d) {
-            ce8Var.J = i2;
-        } else if (i == ce8Var.c) {
-            ce8Var.I = i2;
-        } else if (i == ce8Var.f) {
-            ce8Var.K = i2;
-        } else if (i == ce8Var.e) {
-            ce8Var.L = i2;
-        } else if (i == ce8Var.w) {
-            ce8Var.S = i2;
-        } else if (i == ce8Var.s) {
-            ce8Var.R = i2;
-        } else if (i == ce8Var.x) {
-            ce8Var.T = i2;
-        } else if (i == ce8Var.y) {
-            ce8Var.V = i2;
-        } else if (i == ce8Var.h) {
-            ce8Var.M = i2;
-        } else if (i == ce8Var.n) {
-            ce8Var.N = i2;
-        }
-        mi4 mi4Var = ce8Var.m0;
-        if (mi4Var != null) {
-            mi4Var.b(true, false, false);
-        }
-        ce8Var.d();
-    }
-
-    @Override // b36
-    public final void l(Exception exc) {
-        eu euVar = (eu) this.b;
-        RectF rectF = ProfileActivity.a7;
-        ve4.e("mlkit: failed to detect language in selection", exc);
-        euVar.run();
-    }
-
-    @Override // xl0
-    public final void m(Canvas canvas, int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 7:
-                ((bj8) obj).j(canvas, i);
-                break;
-            default:
-                s69 s69Var = (s69) obj;
-                canvas.save();
-                RectF rectF = s69Var.r;
-                canvas.translate(-rectF.left, (-rectF.top) + pl.M(30.0f));
-                s69Var.f(canvas, true, i);
-                canvas.restore();
-                break;
+    @Override // y1
+    public final void g(vt5 vt5Var) {
+        StringBuilder sb = this.b.b;
+        if (sb.length() > 0) {
+            vt5Var.a(sb.toString(), this.a);
         }
     }
 
-    @Override // nd
-    public final void n(qd qdVar, int i) {
-        int i2;
-        int i3;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 6:
-                PhotoViewer photoViewer = (PhotoViewer) ((m41) obj).c;
-                try {
-                    pl.t2(photoViewer.S4, photoViewer.E, photoViewer.w2, true);
-                    photoViewer.z(false, false);
-                    break;
-                } catch (Exception e) {
-                    ve4.g(e, true);
-                    return;
-                }
-            case 9:
-                ((cn8) obj).finishFragment();
-                break;
-            case 10:
-                ((wm8) obj).a.S.p();
-                break;
-            case 12:
-                PopupNotificationActivity popupNotificationActivity = (PopupNotificationActivity) obj;
-                int i4 = PopupNotificationActivity.c0;
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    popupNotificationActivity.startActivity(intent);
-                    break;
-                } catch (Exception e2) {
-                    ve4.g(e2, true);
-                    return;
-                }
-            case 18:
-                RectF rectF = ProfileActivity.a7;
-                ((mu8) obj).a(1);
-                break;
-            case 22:
-                ProxyListActivity proxyListActivity = (ProxyListActivity) ((o38) obj).c;
-                ArrayList arrayList = proxyListActivity.F;
-                int size = arrayList.size();
-                int i5 = 0;
-                while (i5 < size) {
-                    Object obj2 = arrayList.get(i5);
-                    i5++;
-                    mka.i((lka) obj2);
-                }
-                if (mka.w1 == null) {
-                    proxyListActivity.d = false;
-                }
-                es7.e().n(proxyListActivity, es7.D4);
-                es7.e().k(es7.D4, new Object[0]);
-                es7.e().b(proxyListActivity, es7.D4);
-                proxyListActivity.h0(true);
-                q30 q30Var = proxyListActivity.a;
-                if (q30Var != null) {
-                    if (mka.w1 == null) {
-                        i2 = proxyListActivity.useProxyRow;
-                        q30Var.h(i2, 0);
-                    }
-                    proxyListActivity.a.F();
-                    break;
-                }
-                break;
-            default:
-                h69 h69Var = (h69) ((bt8) obj).b;
-                i3 = ((e) h69Var).currentAccount;
-                l69 f = l69.f(i3);
-                ArrayList arrayList2 = h69Var.b;
-                int i6 = f.a;
-                int i7 = 0;
-                while (i7 < arrayList2.size()) {
-                    if (f.c(((Integer) arrayList2.get(i7)).intValue()) == null) {
-                        arrayList2.remove(i7);
-                        i7--;
-                    }
-                    i7++;
-                }
-                if (!arrayList2.isEmpty()) {
-                    for (int i8 = 0; i8 < arrayList2.size(); i8++) {
-                        k69 c = f.c(((Integer) arrayList2.get(i8)).intValue());
-                        f.b.remove(c);
-                        f.a(c.b);
-                        TLRPC.TL_messages_deleteQuickReplyShortcut tL_messages_deleteQuickReplyShortcut = new TLRPC.TL_messages_deleteQuickReplyShortcut();
-                        tL_messages_deleteQuickReplyShortcut.shortcut_id = c.a;
-                        ConnectionsManager.getInstance(i6).sendRequest(tL_messages_deleteQuickReplyShortcut, new og2((byte) 6));
-                        if ("hello".equals(c.b)) {
-                            ConnectionsManager.getInstance(i6).sendRequest(new TL_account.updateBusinessGreetingMessage(), null);
-                            TLRPC.UserFull Y1 = ah7.s1(i6).Y1(ygc.h(i6).e());
-                            if (Y1 != null) {
-                                Y1.flags2 &= -5;
-                                Y1.business_greeting_message = null;
-                                pj7.a0(i6).m2(Y1, true);
-                            }
-                        } else if ("away".equals(c.b)) {
-                            ConnectionsManager.getInstance(i6).sendRequest(new TL_account.updateBusinessAwayMessage(), null);
-                            TLRPC.UserFull Y12 = ah7.s1(i6).Y1(ygc.h(i6).e());
-                            if (Y12 != null) {
-                                Y12.flags2 &= -9;
-                                Y12.business_away_message = null;
-                                pj7.a0(i6).m2(Y12, true);
-                            }
-                        }
-                    }
-                    f.l();
-                    pj7 a0 = pj7.a0(i6);
-                    a0.a.b(new p51(a0, arrayList2, (byte) 24));
-                    es7.f(i6).k(es7.F1, new Object[0]);
-                }
-                h69Var.e0();
-                break;
+    @Override // y1
+    public final hm2 h(pr3 pr3Var) {
+        if (pr3Var.h) {
+            return null;
         }
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        we8 we8Var = (we8) this.b;
-        we8Var.E0 = true;
-        we8Var.D0 = false;
-    }
-
-    @Override // lw7
-    public final d9d p0(View view, d9d d9dVar) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 14:
-                PremiumPreviewFragment premiumPreviewFragment = (PremiumPreviewFragment) obj;
-                gu5 I0 = pl.I0(d9dVar, false);
-                premiumPreviewFragment.p0 = I0;
-                premiumPreviewFragment.a.setPadding(0, I0.b, 0, pl.M(48.0f) + premiumPreviewFragment.p0.d);
-                mc9 mc9Var = premiumPreviewFragment.a;
-                gu5 gu5Var = premiumPreviewFragment.p0;
-                pl.x3(mc9Var, gu5Var.a, 0, gu5Var.c, 0);
-                yq8 yq8Var = premiumPreviewFragment.V;
-                gu5 gu5Var2 = premiumPreviewFragment.p0;
-                yq8Var.setPadding(gu5Var2.a, 0, gu5Var2.c, 0);
-                FrameLayout frameLayout = premiumPreviewFragment.K;
-                if (frameLayout != null) {
-                    int i = premiumPreviewFragment.p0.a;
-                    int M = pl.M(14.0f);
-                    gu5 gu5Var3 = premiumPreviewFragment.p0;
-                    frameLayout.setPadding(i, M, gu5Var3.c, gu5Var3.d);
-                }
-                break;
-            default:
-                c19 c19Var = (c19) obj;
-                c19Var.I = d9dVar.a.f(647);
-                c19Var.h.requestLayout();
-                break;
-        }
-        return d9d.b;
-    }
-
-    public /* synthetic */ i48(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // g96
-    public final void b() {
-    }
-
-    @Override // g96
-    public final void h() {
-    }
-
-    @Override // g96
-    public final void i() {
-    }
-
-    @Override // ta4
-    public final void G(float f, int i) {
+        return hm2.a(pr3Var.b);
     }
 }

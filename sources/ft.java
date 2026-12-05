@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /* loaded from: classes.dex */
-public abstract class ft extends fyd {
+public abstract class ft extends vzd {
     public static boolean a(Object[] objArr, Object obj) {
         int i;
         objArr.getClass();
@@ -66,7 +66,7 @@ public abstract class ft extends fyd {
             if (i > 1) {
                 sb.append((CharSequence) ",");
             }
-            bjb.a(sb, obj, null);
+            okb.a(sb, obj, null);
         }
         sb.append((CharSequence) "]");
         return sb.toString();
@@ -80,12 +80,12 @@ public abstract class ft extends fyd {
         }
         int i = 0;
         if (length == 1) {
-            return ln2.a(Long.valueOf(jArr[0]));
+            return kn2.a(Long.valueOf(jArr[0]));
         }
         ArrayList arrayList = new ArrayList(jArr.length);
         int length2 = jArr.length;
         while (i < length2) {
-            i = t5f.c(i, 1, jArr[i], arrayList);
+            i = iwe.c(i, 1, jArr[i], arrayList);
         }
         return arrayList;
     }
@@ -93,6 +93,6 @@ public abstract class ft extends fyd {
     public static List h(Object[] objArr) {
         objArr.getClass();
         int length = objArr.length;
-        return length != 0 ? length != 1 ? new ArrayList(new ws(objArr)) : ln2.a(objArr[0]) : b54.a;
+        return length != 0 ? length != 1 ? new ArrayList(new ws(objArr)) : kn2.a(objArr[0]) : b54.a;
     }
 }

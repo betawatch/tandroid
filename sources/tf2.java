@@ -1,35 +1,34 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class tf2 implements ValueAnimator.AnimatorUpdateListener {
-    public boolean a = false;
-    public final /* synthetic */ qwb b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ fg2 e;
+public final /* synthetic */ class tf2 implements byb {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w22 b;
+    public final /* synthetic */ bi1 c;
 
-    public tf2(fg2 fg2Var, qwb qwbVar, float f, boolean z) {
-        this.e = fg2Var;
-        this.b = qwbVar;
-        this.c = f;
-        this.d = z;
+    public /* synthetic */ tf2(w22 w22Var, bi1 bi1Var, byte b) {
+        this.a = b;
+        this.b = w22Var;
+        this.c = bi1Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        fg2 fg2Var = this.e;
-        fg2Var.H1 = floatValue;
-        if (!this.d) {
-            floatValue = 1.0f - floatValue;
+    @Override // byb
+    public final void a(TLRPC.WallPaper wallPaper) {
+        byte b = this.a;
+        bi1 bi1Var = this.c;
+        w22 w22Var = this.b;
+        switch (b) {
+            case 0:
+                w22Var.d();
+                bi1Var.a(wallPaper);
+                break;
+            default:
+                w22Var.d();
+                bi1Var.a(wallPaper);
+                break;
         }
-        this.b.setRadius(this.c * floatValue);
-        if (this.a || fg2Var.H1 <= 0.5f) {
-            return;
-        }
-        this.a = true;
     }
 }

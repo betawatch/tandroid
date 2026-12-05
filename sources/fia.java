@@ -1,64 +1,20 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class fia extends View {
-    public int a;
-    public final int b;
-    public boolean c;
-    public boolean d;
+public final class fia extends xy8 {
+    public final /* synthetic */ nia H;
 
-    public fia(Context context, ep9 ep9Var) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.a = 12;
-        int i = this.b;
-        if (i == 0) {
-            setBackground(null);
-        } else {
-            setBackgroundColor(i);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fia(nia niaVar, nia niaVar2, Context context) {
+        super(niaVar2, context);
+        this.H = niaVar;
     }
 
-    private int getBackgroundResId() {
-        boolean z = this.c;
-        boolean z2 = this.d;
-        return z ? z2 ? R.drawable.greydivider : R.drawable.greydivider_bottom : z2 ? R.drawable.greydivider_top : R.drawable.transparent;
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(this.a), TLObject.FLAG_30));
-    }
-
-    public void setSize(int i) {
-        this.a = i;
-    }
-
-    public fia(Context context, Object obj) {
-        this(context, (ep9) null);
-    }
-
-    public fia(Context context) {
-        this(context, (ep9) null);
-    }
-
-    public fia(Context context, int i, int i2) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.b = i;
-        this.a = 12;
-        if (i == 0) {
-            setBackground(null);
-        } else {
-            setBackgroundColor(i);
-        }
+    @Override // yd9
+    public final void f() {
+        this.H.c.g3.O(true);
     }
 }

@@ -1,27 +1,117 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class kpa {
-    public static final kpa a;
-    public static final kpa b;
-    public static final /* synthetic */ kpa[] c;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.Calendar;
+import org.telegram.tgnet.TLRPC;
 
-    static {
-        kpa kpaVar = new kpa("GENERAL", 0);
-        a = kpaVar;
-        kpa kpaVar2 = new kpa("FALLBACK", 1);
-        b = kpaVar2;
-        c = new kpa[]{kpaVar, kpaVar2};
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class kpa extends sd9 {
+    public final Context c;
+    public final int d;
+    public final hvb e;
+    public final ipa f;
+    public final ArrayList h = new ArrayList(10);
+    public final ArrayList n = new ArrayList();
+    public hna r;
+    public final /* synthetic */ bqa s;
+
+    public kpa(bqa bqaVar, Context context, int i, hvb hvbVar) {
+        this.s = bqaVar;
+        this.c = context;
+        this.d = i;
+        this.e = hvbVar;
+        this.f = new ipa(this, i, hvbVar);
+        E();
     }
 
-    public static kpa valueOf(String str) {
-        return (kpa) Enum.valueOf(kpa.class, str);
+    @Override // sd9
+    public final boolean D(ue9 ue9Var) {
+        return false;
     }
 
-    public static kpa[] values() {
-        return (kpa[]) c.clone();
+    public final void E() {
+        ArrayList arrayList = this.n;
+        arrayList.clear();
+        ArrayList c = this.s.w1[8].c();
+        int i = 0;
+        for (int i2 = 0; i2 < c.size(); i2++) {
+            e97 e97Var = (e97) c.get(i2);
+            if (e97Var.X != i) {
+                int i3 = e97Var.k.date;
+                TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                long j = i3;
+                tL_message.message = ag6.u(j, false);
+                tL_message.id = 0;
+                Calendar calendar = Calendar.getInstance();
+                calendar.setTimeInMillis(j * 1000);
+                calendar.set(11, 0);
+                calendar.set(12, 0);
+                calendar.set(13, 0);
+                calendar.set(14, 0);
+                tL_message.date = (int) (calendar.getTimeInMillis() / 1000);
+                e97 e97Var2 = new e97(this.d, tL_message, false, false);
+                e97Var2.D = 10;
+                e97Var2.U = 1;
+                e97Var2.l0 = true;
+                arrayList.add(e97Var2);
+                i = e97Var.X;
+            }
+            arrayList.add(e97Var);
+        }
+    }
+
+    @Override // yd9
+    public final int b() {
+        return this.n.size();
+    }
+
+    @Override // yd9
+    public final int d(int i) {
+        if (i < 0) {
+            return 0;
+        }
+        ArrayList arrayList = this.n;
+        if (i < arrayList.size()) {
+            return ((e97) arrayList.get(i)).U;
+        }
+        return 0;
+    }
+
+    @Override // yd9
+    public final void f() {
+        E();
+        super.f();
+    }
+
+    @Override // yd9
+    public final void t(ue9 ue9Var, int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.n;
+            if (i < arrayList.size()) {
+                e97 e97Var = (e97) arrayList.get(i);
+                int i2 = ue9Var.f;
+                View view = ue9Var.a;
+                if (i2 == 0) {
+                    ((ld2) view).z3(e97Var, null, false, false, false, false);
+                } else {
+                    ((em1) view).setMessageObject(e97Var);
+                }
+            }
+        }
+    }
+
+    @Override // yd9
+    public final ue9 x(ViewGroup viewGroup, int i) {
+        if (i != 0) {
+            return new dd9(new em1(this.e, this.c, false));
+        }
+        hvb hvbVar = this.e;
+        jpa jpaVar = new jpa(this.c, this.d, false, null, hvbVar);
+        jpaVar.setDelegate(this.f);
+        return new dd9(jpaVar);
     }
 }

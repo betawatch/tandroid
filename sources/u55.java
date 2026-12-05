@@ -1,27 +1,86 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class u55 implements jic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jic b;
+import android.text.TextUtils;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-    public /* synthetic */ u55(jic jicVar, byte b) {
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class u55 implements yjc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c b;
+
+    public /* synthetic */ u55(c cVar, byte b) {
         this.a = b;
-        this.b = jicVar;
+        this.b = cVar;
     }
 
-    @Override // jic
+    @Override // yjc
     public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        jic jicVar = this.b;
+        c cVar = this.b;
         switch (b) {
             case 0:
-                jicVar.a((n65) obj, (String) obj2);
+                TL_wallet.existingBalance existingbalance = (TL_wallet.existingBalance) obj;
+                cVar.E = -1;
+                if (existingbalance != null) {
+                    cVar.i = Boolean.valueOf(existingbalance.has_balance);
+                    cVar.j = existingbalance.url;
+                }
+                Boolean bool = cVar.i;
+                if (bool != null && bool.booleanValue() && !TextUtils.isEmpty(cVar.j)) {
+                    cVar.W();
+                    break;
+                }
+                break;
+            case 1:
+                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                cVar.C = -1;
+                if (walletState == null) {
+                    StringBuilder sb = new StringBuilder("requesting gasless info: ");
+                    sb.append(tL_error != null ? tL_error.text : "NULL_ERROR");
+                    c.m(sb.toString());
+                    break;
+                } else {
+                    long currentTimeMillis = System.currentTimeMillis();
+                    if (walletState instanceof TL_wallet.TL_walletState) {
+                        TL_wallet.WalletState walletState2 = cVar.e;
+                        if ((walletState2 instanceof TL_wallet.TL_walletState) && cVar.l) {
+                            TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) walletState2;
+                            TL_wallet.TL_walletState tL_walletState2 = (TL_wallet.TL_walletState) walletState;
+                            if (currentTimeMillis - cVar.k < 30000) {
+                                tL_walletState2.balance = tL_walletState.balance;
+                            } else {
+                                cVar.l = false;
+                            }
+                            cVar.e = walletState;
+                            cVar.Y();
+                            cVar.W();
+                            break;
+                        }
+                    }
+                    cVar.l = false;
+                    cVar.e = walletState;
+                    cVar.Y();
+                    cVar.W();
+                }
                 break;
             default:
-                jicVar.a((Long) obj, (Boolean) obj2);
-                break;
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                cVar.D = -1;
+                if (updates != null) {
+                    Utilities.d.b(new vh4(cVar, updates, (byte) 16));
+                    break;
+                } else {
+                    StringBuilder sb2 = new StringBuilder("requesting gasless info: ");
+                    sb2.append(tL_error2 != null ? tL_error2.text : "NULL_ERROR");
+                    c.m(sb2.toString());
+                    break;
+                }
         }
     }
 }

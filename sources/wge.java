@@ -1,33 +1,19 @@
 // default package
 
-import java.util.AbstractMap;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class wge extends cfe {
-    public final /* synthetic */ che r;
+public final class wge implements gx7 {
+    public static final wge a = new wge();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wge(che cheVar) {
-        super((byte) 5);
-        this.r = cheVar;
+    static {
+        wub.z(wub.q(fvd.class, new atd(1)));
     }
 
-    @Override // java.util.List
-    public final /* bridge */ /* synthetic */ Object get(int i) {
-        che cheVar = this.r;
-        cdf.a(i, cheVar.x);
-        Object[] objArr = cheVar.w;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r.x;
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

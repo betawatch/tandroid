@@ -10,18 +10,18 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class f04 extends lc9 {
+public final class f04 extends sd9 {
     public final /* synthetic */ p04 c;
 
     public f04(p04 p04Var) {
         this.c = p04Var;
     }
 
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
-        return pd9Var.f == 1;
+    @Override // sd9
+    public final boolean D(ue9 ue9Var) {
+        return ue9Var.f == 1;
     }
 
     public final int E(int i) {
@@ -47,13 +47,13 @@ public final class f04 extends lc9 {
     /* JADX WARN: Type inference failed for: r1v13 */
     /* JADX WARN: Type inference failed for: r1v3 */
     /* JADX WARN: Type inference failed for: r1v4, types: [boolean, int] */
-    @Override // sc9
+    @Override // yd9
     public final int b() {
         int i;
         ArrayList arrayList;
         p04 p04Var = this.c;
         b04 b04Var = p04Var.k1;
-        ?? r1 = (ygc.h(p04Var.a).p() || (arrayList = b04Var.b) == null || arrayList.size() != 1 || !u87.V3((TLRPC.TL_messages_stickerSet) b04Var.b.get(0))) ? 0 : 1;
+        ?? r1 = (nic.h(p04Var.a).p() || (arrayList = b04Var.b) == null || arrayList.size() != 1 || !e97.V3((TLRPC.TL_messages_stickerSet) b04Var.b.get(0))) ? 0 : 1;
         p04Var.y1 = r1;
         int i2 = r1 + 1;
         if (b04Var.c != null) {
@@ -76,7 +76,7 @@ public final class f04 extends lc9 {
         return Math.max(0, b04Var.c.length - 1) + i2 + i;
     }
 
-    @Override // sc9
+    @Override // yd9
     public final int d(int i) {
         p04 p04Var = this.c;
         b04 b04Var = p04Var.k1;
@@ -131,11 +131,11 @@ public final class f04 extends lc9 {
     /* JADX WARN: Type inference failed for: r7v11 */
     /* JADX WARN: Type inference failed for: r7v16 */
     /* JADX WARN: Type inference failed for: r7v9 */
-    @Override // sc9
+    @Override // yd9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(pd9 pd9Var, int i) {
+    public final void t(ue9 ue9Var, int i) {
         y24 y24Var;
         TLRPC.Document document;
         boolean z;
@@ -145,11 +145,11 @@ public final class f04 extends lc9 {
         ?? r7;
         ArrayList<TLRPC.Document> arrayList;
         p04 p04Var = this.c;
-        n95 n95Var = p04Var.t1;
+        v95 v95Var = p04Var.t1;
         b04 b04Var = p04Var.k1;
         int i2 = i - 1;
-        int i3 = pd9Var.f;
-        View view = pd9Var.a;
+        int i3 = ue9Var.f;
+        View view = ue9Var.a;
         CharSequence charSequence = null;
         charSequence = null;
         charSequence = null;
@@ -169,7 +169,7 @@ public final class f04 extends lc9 {
                 }
                 int size = arrayListArr[i4].size();
                 if (b04Var.c.length > 1) {
-                    size = Math.min(n95Var.J << 1, size);
+                    size = Math.min(v95Var.J << 1, size);
                 }
                 if (i2 > i5 && i2 <= i5 + size) {
                     y24Var = (y24) b04Var.c[i4].get((i2 - i5) - 1);
@@ -220,8 +220,8 @@ public final class f04 extends lc9 {
             if (i3 == 3) {
                 TextView textView2 = (TextView) view;
                 textView2.setTextSize(1, 13.0f);
-                uub.X(textView2, wtb.Of, p04Var.H0);
-                textView2.setText(pl.U2(qf6.M0(2131746721, null)));
+                jwb.X(textView2, lvb.Of, p04Var.H0);
+                textView2.setText(pl.U2(ag6.M0(2131746681, null)));
                 textView2.setPadding(pl.M(14.0f), 0, pl.M(30.0f), pl.M(14.0f));
                 return;
             }
@@ -239,7 +239,7 @@ public final class f04 extends lc9 {
             }
             int size2 = arrayListArr2[i7].size();
             if (b04Var.c.length > 1) {
-                size2 = Math.min(n95Var.J << 1, size2);
+                size2 = Math.min(v95Var.J << 1, size2);
             }
             if (i2 == i8) {
                 break;
@@ -251,7 +251,7 @@ public final class f04 extends lc9 {
         TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (arrayList2 == null || i7 >= arrayList2.size()) ? null : (TLRPC.TL_messages_stickerSet) b04Var.b.get(i7);
         if (tL_messages_stickerSet2 != null && tL_messages_stickerSet2.documents != null) {
             for (int i9 = 0; i9 < tL_messages_stickerSet2.documents.size(); i9++) {
-                if (!u87.n3(tL_messages_stickerSet2.documents.get(i9))) {
+                if (!e97.n3(tL_messages_stickerSet2.documents.get(i9))) {
                     z = true;
                     break;
                 }
@@ -264,11 +264,11 @@ public final class f04 extends lc9 {
             TextView textView3 = l04Var.d;
             TextView textView4 = l04Var.c;
             p04 p04Var2 = l04Var.y;
-            up8 up8Var = l04Var.e;
-            oa6 oa6Var = l04Var.a;
+            dr8 dr8Var = l04Var.e;
+            ya6 ya6Var = l04Var.a;
             l04Var.r = tL_messages_stickerSet2;
             if (tL_messages_stickerSet2 == null || tL_messages_stickerSet2.set == null) {
-                oa6Var.setText((CharSequence) null);
+                ya6Var.setText((CharSequence) null);
             } else {
                 try {
                     Pattern pattern = p04.L1;
@@ -280,16 +280,16 @@ public final class f04 extends lc9 {
                             e = e;
                             r7 = b;
                             charSequence = charSequence;
-                            ve4.g(e, r7);
+                            ef4.g(e, r7);
                             if (charSequence == null) {
                             }
-                            oa6Var.setText(charSequence);
+                            ya6Var.setText(charSequence);
                             textView = l04Var.b;
                             if (textView != null) {
                             }
                             if (z) {
                             }
-                            if (up8Var != null) {
+                            if (dr8Var != null) {
                             }
                             if (textView4 != null) {
                             }
@@ -310,25 +310,25 @@ public final class f04 extends lc9 {
                         if (charSequence == null) {
                             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(tL_messages_stickerSet2.set.title);
                             try {
-                                oa6Var.setMovementMethod(new ll(b));
+                                ya6Var.setMovementMethod(new ll(b));
                                 r6 = spannableStringBuilder;
                             } catch (Exception e2) {
                                 e = e2;
                                 r7 = b;
                                 charSequence = spannableStringBuilder;
-                                ve4.g(e, r7);
+                                ef4.g(e, r7);
                                 if (charSequence == null) {
                                 }
-                                oa6Var.setText(charSequence);
+                                ya6Var.setText(charSequence);
                                 textView = l04Var.b;
                                 if (textView != null) {
                                 }
                                 if (z) {
                                     Pattern pattern2 = p04.L1;
-                                    if (!ygc.h(p04Var2.a).p()) {
+                                    if (!nic.h(p04Var2.a).p()) {
                                     }
                                 }
-                                if (up8Var != null) {
+                                if (dr8Var != null) {
                                 }
                                 if (textView4 != null) {
                                 }
@@ -357,20 +357,20 @@ public final class f04 extends lc9 {
                 if (charSequence == null) {
                     charSequence = tL_messages_stickerSet2.set.title;
                 }
-                oa6Var.setText(charSequence);
+                ya6Var.setText(charSequence);
             }
             textView = l04Var.b;
             if (textView != null) {
                 if (tL_messages_stickerSet2 == null || (stickerSet = tL_messages_stickerSet2.set) == null || stickerSet.emojis) {
-                    textView.setText(qf6.G(size3, "EmojiCount", new Object[0]));
+                    textView.setText(ag6.G(size3, "EmojiCount", new Object[0]));
                 } else {
-                    textView.setText(qf6.G(size3, "Stickers", new Object[0]));
+                    textView.setText(ag6.G(size3, "Stickers", new Object[0]));
                 }
             }
-            if (z && up8Var != null) {
+            if (z && dr8Var != null) {
                 Pattern pattern22 = p04.L1;
-                if (!ygc.h(p04Var2.a).p()) {
-                    up8Var.setVisibility(0);
+                if (!nic.h(p04Var2.a).p()) {
+                    dr8Var.setVisibility(0);
                     if (textView4 != null) {
                         textView4.setVisibility(8);
                     }
@@ -381,8 +381,8 @@ public final class f04 extends lc9 {
                     return;
                 }
             }
-            if (up8Var != null) {
-                up8Var.setVisibility(8);
+            if (dr8Var != null) {
+                dr8Var.setVisibility(8);
             }
             if (textView4 != null) {
                 textView4.setVisibility(0);
@@ -392,7 +392,7 @@ public final class f04 extends lc9 {
             }
             if (tL_messages_stickerSet2 != null) {
                 Pattern pattern3 = p04.L1;
-                if (iw6.d0(p04Var2.a).D0(tL_messages_stickerSet2.set.id, true)) {
+                if (sw6.d0(p04Var2.a).D0(tL_messages_stickerSet2.set.id, true)) {
                     z2 = true;
                     l04Var.a(z2, false);
                 }
@@ -402,8 +402,8 @@ public final class f04 extends lc9 {
         }
     }
 
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    @Override // yd9
+    public final ue9 x(ViewGroup viewGroup, int i) {
         View view;
         View o04Var;
         p04 p04Var = this.c;
@@ -412,7 +412,7 @@ public final class f04 extends lc9 {
         } else {
             if (i == 1) {
                 i04 i04Var = new i04(p04Var.getContext());
-                i04Var.a = new gr5[2];
+                i04Var.a = new nr5[2];
                 view = i04Var;
             } else {
                 if (i == 2) {
@@ -421,18 +421,18 @@ public final class f04 extends lc9 {
                     o04Var = new TextView(p04Var.getContext());
                 } else if (i == 4) {
                     o04Var = new o04(p04Var.getContext());
-                    int i2 = wtb.Cf;
+                    int i2 = lvb.Cf;
                     Pattern pattern = p04.L1;
-                    uub.h(i2, p04Var.H0, o04Var);
-                    bd9 bd9Var = new bd9(-1, pl.g1());
-                    ((ViewGroup.MarginLayoutParams) bd9Var).topMargin = pl.M(14.0f);
-                    o04Var.setLayoutParams(bd9Var);
+                    jwb.h(i2, p04Var.H0, o04Var);
+                    ge9 ge9Var = new ge9(-1, pl.g1());
+                    ((ViewGroup.MarginLayoutParams) ge9Var).topMargin = pl.M(14.0f);
+                    o04Var.setLayoutParams(ge9Var);
                 } else {
                     view = null;
                 }
                 view = o04Var;
             }
         }
-        return new wb9(view);
+        return new dd9(view);
     }
 }

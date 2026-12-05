@@ -1,40 +1,29 @@
 // default package
 
-import android.os.BadParcelableException;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.io.Serializable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class vrd {
-    static {
-        vrd.class.getClassLoader();
+public final class vrd implements Serializable {
+    public final Object a;
+
+    public vrd(Object obj) {
+        this.a = obj;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
+    public final boolean equals(Object obj) {
+        if (obj instanceof vrd) {
+            return ldf.a(this.a, ((vrd) obj).a);
         }
-        return (Parcelable) creator.createFromParcel(parcel);
+        return false;
     }
 
-    public static void b(Parcel parcel, IInterface iInterface) {
-        if (iInterface == null) {
-            parcel.writeStrongBinder(null);
-        } else {
-            parcel.writeStrongBinder(iInterface.asBinder());
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
-    public static void c(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
-        }
-        StringBuilder sb = new StringBuilder(String.valueOf(dataAvail).length() + 45);
-        sb.append("Parcel data not fully consumed, unread size: ");
-        sb.append(dataAvail);
-        throw new BadParcelableException(sb.toString());
+    public final String toString() {
+        return wx6.o("Suppliers.ofInstance(", this.a.toString(), ")");
     }
 }

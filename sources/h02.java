@@ -1,46 +1,39 @@
 // default package
 
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class h02 extends HashMap {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class h02 {
+    public static final h02 a;
+    public static final h02 b;
+    public static final h02 c;
+    public static final h02 d;
+    public static final h02 e;
+    public static final h02 f;
+    public static final /* synthetic */ h02[] h;
 
-    public /* synthetic */ h02(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    static {
+        h02 h02Var = new h02("VOICE", 0);
+        a = h02Var;
+        h02 h02Var2 = new h02("VIDEO", 1);
+        b = h02Var2;
+        h02 h02Var3 = new h02("STICKER", 2);
+        c = h02Var3;
+        h02 h02Var4 = new h02("KEYBOARD", 3);
+        d = h02Var4;
+        h02 h02Var5 = new h02("SMILE", 4);
+        e = h02Var5;
+        h02 h02Var6 = new h02("GIF", 5);
+        f = h02Var6;
+        h = new h02[]{h02Var, h02Var2, h02Var3, h02Var4, h02Var5, h02Var6};
     }
 
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object get(Object obj) {
-        switch (this.a) {
-            case 0:
-                byte b = ((k02) this.b).w;
-                l79 l79Var = (l79) super.get(obj);
-                if (l79Var != null) {
-                    return l79Var;
-                }
-                j02 j02Var = (j02) obj;
-                l79 l79Var2 = new l79(j02Var.c, pl.M(b), pl.M(b));
-                put(j02Var, l79Var2);
-                return l79Var2;
-            default:
-                return super.get(obj);
-        }
+    public static h02 valueOf(String str) {
+        return (h02) Enum.valueOf(h02.class, str);
     }
 
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object put(Object obj, Object obj2) {
-        switch (this.a) {
-            case 1:
-                String str = (String) obj;
-                String str2 = (String) obj2;
-                ((oo7) this.b).f.put(str == null ? str : str.toLowerCase(), str2);
-                return (String) super.put(str, str2);
-            default:
-                return super.put(obj, obj2);
-        }
+    public static h02[] values() {
+        return (h02[]) h.clone();
     }
 }

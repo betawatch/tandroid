@@ -6,7 +6,7 @@ import android.view.View;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class bw extends View {
     public final /* synthetic */ cw a;
@@ -25,7 +25,7 @@ public final class bw extends View {
             return;
         }
         int b = cwVar.c.b();
-        int M = pl.M(4.0f) + ep9.x(6.0f, b - 1, pl.M(7.0f) * b);
+        int M = pl.M(4.0f) + io9.y(6.0f, b - 1, pl.M(7.0f) * b);
         float f = cwVar.x + cwVar.w;
         if (M < getMeasuredWidth()) {
             i = (getMeasuredWidth() - M) / 2.0f;

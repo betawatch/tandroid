@@ -1,28 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class e3f extends g2f {
-    @Override // g2f
-    public final void a(uye uyeVar, uye uyeVar2, long j) {
-        r0f r0fVar = (r0f) rbf.l(uyeVar, j);
-        r0f r0fVar2 = (r0f) rbf.l(uyeVar2, j);
-        int size = r0fVar.size();
-        int size2 = r0fVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!r0fVar.zza()) {
-                r0fVar = r0fVar.zza(size2 + size);
+public abstract class e3f {
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                b8d.i(io9.j(i2, "at index "));
+                return;
             }
-            r0fVar.addAll(r0fVar2);
         }
-        if (size > 0) {
-            r0fVar2 = r0fVar;
-        }
-        rbf.d(j, uyeVar, r0fVar2);
-    }
-
-    @Override // g2f
-    public final void b(long j, Object obj) {
-        ((r0f) rbf.l(obj, j)).zzb();
     }
 }

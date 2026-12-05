@@ -1,0 +1,15 @@
+// default package
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class oj9 extends em {
+    @Override // em, android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return pl.M(24.0f);
+    }
+
+    @Override // em, android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return pl.M(24.0f);
+    }
+}

@@ -3,22 +3,22 @@
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class rf0 extends c4 {
-    public static final Parcelable.Creator<rf0> CREATOR = new yse((byte) 9);
+    public static final Parcelable.Creator<rf0> CREATOR = new oue((byte) 9);
     public double a;
     public double b;
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
+        int r = q6f.r(parcel, 20293);
         double d = this.a;
-        v4f.q(parcel, 2, 8);
+        q6f.q(parcel, 2, 8);
         parcel.writeDouble(d);
         double d2 = this.b;
-        v4f.q(parcel, 3, 8);
+        q6f.q(parcel, 3, 8);
         parcel.writeDouble(d2);
-        v4f.s(parcel, r);
+        q6f.s(parcel, r);
     }
 }

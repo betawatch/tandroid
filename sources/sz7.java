@@ -1,54 +1,43 @@
 // default package
 
-import android.view.ViewGroup;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class sz7 extends lc9 {
-    public q57 c;
-    public Integer d;
-    public tb e;
-    public boolean f;
-    public int h;
+public final /* synthetic */ class sz7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uz7 b;
 
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
-        if (pd9Var.b() == 0) {
-            return false;
-        }
-        return this.c.D(pd9Var);
+    public /* synthetic */ sz7(uz7 uz7Var, byte b) {
+        this.a = b;
+        this.b = uz7Var;
     }
 
-    @Override // sc9
-    public final int b() {
-        q57 q57Var = this.c;
-        int K = q57Var.K();
-        q57Var.N0 = K;
-        return K + 1;
-    }
-
-    @Override // sc9
-    public final int d(int i) {
-        if (i == 0) {
-            return -983904;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        uz7 uz7Var = this.b;
+        switch (b) {
+            case 0:
+                EditTextBoldCursor editTextBoldCursor = uz7Var.n1;
+                editTextBoldCursor.requestFocus();
+                pl.G3(editTextBoldCursor);
+                break;
+            case 1:
+                pya pyaVar = uz7Var.j1;
+                if (pyaVar != null) {
+                    pyaVar.run();
+                }
+                uz7Var.dismiss();
+                break;
+            default:
+                int i = uz7Var.a;
+                String str = uz7Var.h1.slug;
+                HashMap hashMap = cz7.a;
+                ak7 a0 = ak7.a0(i);
+                a0.a.b(new fd7(a0, str, (byte) 28));
+                break;
         }
-        return this.c.d(i - 1);
-    }
-
-    @Override // sc9
-    public final void t(pd9 pd9Var, int i) {
-        if (i > 0) {
-            this.c.t(pd9Var, i - 1);
-        }
-    }
-
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        if (i != -983904) {
-            return this.c.x(viewGroup, i);
-        }
-        tb tbVar = new tb((byte) 23, viewGroup.getContext(), this);
-        this.e = tbVar;
-        return new wb9(tbVar);
     }
 }

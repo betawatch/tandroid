@@ -1,46 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ya8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ib8 b;
+import org.webrtc.MediaStreamTrack;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+import org.webrtc.RtpCapabilities;
 
-    public /* synthetic */ ya8(ib8 ib8Var, byte b) {
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ya8 implements NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ MediaStreamTrack.MediaType b;
+
+    public /* synthetic */ ya8(MediaStreamTrack.MediaType mediaType, byte b) {
         this.a = b;
-        this.b = ib8Var;
+        this.b = mediaType;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        RtpCapabilities lambda$getRtpReceiverCapabilities$8;
+        RtpCapabilities lambda$getRtpSenderCapabilities$9;
         byte b = this.a;
-        ib8 ib8Var = this.b;
+        MediaStreamTrack.MediaType mediaType = this.b;
         switch (b) {
             case 0:
-                ob8 ob8Var = ib8Var.x;
-                jb8 jb8Var = ob8Var.K1;
-                if (jb8Var != null) {
-                    hib hibVar = ((yhb) jb8Var).d;
-                    hibVar.Z0 = false;
-                    hibVar.U();
-                }
-                ob8Var.e1(false);
-                ob8Var.b3 = true;
-                ob8Var.E0.E(true);
-                break;
-            case 1:
-                ob8 ob8Var2 = ib8Var.x;
-                ob8Var2.N3 = true;
-                ob8Var2.setActive(false);
-                break;
-            case 2:
-                ob8 ob8Var3 = ib8Var.x;
-                ob8Var3.N3 = true;
-                ob8Var3.setActive(false);
-                break;
+                lambda$getRtpReceiverCapabilities$8 = PeerConnectionFactory.lambda$getRtpReceiverCapabilities$8(mediaType, j);
+                return lambda$getRtpReceiverCapabilities$8;
             default:
-                ((yhb) ib8Var.x.K1).g(false);
-                break;
+                lambda$getRtpSenderCapabilities$9 = PeerConnectionFactory.lambda$getRtpSenderCapabilities$9(mediaType, j);
+                return lambda$getRtpSenderCapabilities$9;
         }
     }
 }

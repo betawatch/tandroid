@@ -1,48 +1,409 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.widget.LinearLayout;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Locale;
+import org.json.JSONObject;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class v68 extends c4 {
-    public static final Parcelable.Creator<v68> CREATOR = new dgd((byte) 9);
-    public boolean a;
-    public boolean b;
-    public de1 c;
-    public boolean d;
-    public upa e;
-    public ArrayList f;
-    public d88 h;
-    public k8c n;
-    public boolean r;
-    public String s;
-    public Bundle w;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class v68 extends d6 {
+    public final /* synthetic */ k78 a;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        boolean z = this.a;
-        v4f.q(parcel, 1, 4);
-        parcel.writeInt(z ? 1 : 0);
-        boolean z2 = this.b;
-        v4f.q(parcel, 2, 4);
-        parcel.writeInt(z2 ? 1 : 0);
-        v4f.k(parcel, 3, this.c, i);
-        boolean z3 = this.d;
-        v4f.q(parcel, 4, 4);
-        parcel.writeInt(z3 ? 1 : 0);
-        v4f.k(parcel, 5, this.e, i);
-        v4f.h(parcel, 6, this.f);
-        v4f.k(parcel, 7, this.h, i);
-        v4f.k(parcel, 8, this.n, i);
-        boolean z4 = this.r;
-        v4f.q(parcel, 9, 4);
-        parcel.writeInt(z4 ? 1 : 0);
-        v4f.l(parcel, 10, this.s);
-        v4f.b(parcel, 11, this.w);
-        v4f.s(parcel, r);
+    public v68(k78 k78Var) {
+        this.a = k78Var;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:72:0x01fc  */
+    /* JADX WARN: Removed duplicated region for block: B:75:0x0203  */
+    /* JADX WARN: Removed duplicated region for block: B:78:0x020c  */
+    @Override // d6
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(int i) {
+        int i2;
+        int i3;
+        int i4;
+        JSONObject jSONObject;
+        HashMap hashMap;
+        HashMap hashMap2;
+        String str;
+        int i5;
+        String obj;
+        k78 k78Var = this.a;
+        int i6 = k78Var.b;
+        if (i == -1) {
+            if (k78Var.O0(true)) {
+                return;
+            }
+            if (i6 == 0 || i6 == 5) {
+                k78Var.N0(false);
+            }
+            k78Var.finishFragment();
+            return;
+        }
+        if (i == 1) {
+            if (k78Var.getParentActivity() != null) {
+                ya6 ya6Var = new ya6(k78Var.getParentActivity(), null);
+                String M0 = ag6.M0(2131747233, null);
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
+                int indexOf = M0.indexOf(42);
+                int lastIndexOf = M0.lastIndexOf(42);
+                if (indexOf != -1 && lastIndexOf != -1) {
+                    spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 1, (CharSequence) "");
+                    spannableStringBuilder.replace(indexOf, indexOf + 1, (CharSequence) "");
+                    spannableStringBuilder.setSpan(new dj(this, ag6.M0(2131747231, null), (byte) 2), indexOf, lastIndexOf - 1, 33);
+                }
+                ya6Var.setText(spannableStringBuilder);
+                ya6Var.setTextSize(1, 16.0f);
+                jwb.G(ya6Var, lvb.k5, null);
+                jwb.C(ya6Var, lvb.l5, null);
+                ya6Var.setPadding(pl.M(23.0f), 0, pl.M(23.0f), 0);
+                ya6Var.setMovementMethod(new ll((byte) 0));
+                jwb.X(ya6Var, lvb.j5, null);
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(k78Var.getParentActivity());
+                alertDialog$Builder.n(ya6Var);
+                String M02 = ag6.M0(2131747232, null);
+                qd qdVar = alertDialog$Builder.a;
+                qdVar.S = M02;
+                alertDialog$Builder.g(ag6.M0(2131751998, null), null);
+                k78Var.showDialog(qdVar);
+                return;
+            }
+            return;
+        }
+        if (i == 2) {
+            if (i6 == 5) {
+                k78Var.E1(false);
+                return;
+            }
+            if (i6 == 7) {
+                k78Var.K1[k78Var.J1].h(null);
+                return;
+            }
+            s58 s58Var = new s58(this, (byte) 1);
+            cq4 cq4Var = new cq4(this, s58Var, false, (byte) 16);
+            if (i6 == 4) {
+                if (k78Var.f) {
+                    obj = k78Var.e1;
+                } else if (k78Var.Q0()) {
+                    return;
+                } else {
+                    obj = k78Var.Z[0].getText().toString();
+                }
+                k78Var.C1.c(k78Var.F, obj, null, null, null, null, null, null, null, null, s58Var, cq4Var);
+            } else if (i6 == 3) {
+                if (k78Var.f) {
+                    i5 = ((e) k78Var).currentAccount;
+                    str = nic.h(i5).f().phone;
+                } else {
+                    if (k78Var.Q0()) {
+                        return;
+                    }
+                    str = k78Var.Z[1].getText().toString() + k78Var.Z[2].getText().toString();
+                }
+                k78Var.C1.c(k78Var.F, str, null, null, null, null, null, null, null, null, s58Var, cq4Var);
+            } else if (i6 == 2) {
+                if (!k78Var.p1.isEmpty() || k78Var.Q0()) {
+                    return;
+                }
+                String str2 = k78Var.a;
+                if (str2 == null || str2.equals(k78Var.f1())) {
+                    k78Var.finishFragment();
+                    return;
+                }
+                if (!k78Var.w0) {
+                    jSONObject = new JSONObject();
+                    try {
+                        jSONObject.put("street_line1", k78Var.Z[0].getText().toString());
+                        jSONObject.put("street_line2", k78Var.Z[1].getText().toString());
+                        jSONObject.put("post_code", k78Var.Z[2].getText().toString());
+                        jSONObject.put("city", k78Var.Z[3].getText().toString());
+                        jSONObject.put("state", k78Var.Z[4].getText().toString());
+                        jSONObject.put("country_code", k78Var.s);
+                    } catch (Exception unused) {
+                    }
+                    hashMap = k78Var.x1;
+                    if (hashMap != null) {
+                        hashMap.clear();
+                    }
+                    hashMap2 = k78Var.y1;
+                    if (hashMap2 != null) {
+                        hashMap2.clear();
+                    }
+                    k78Var.C1.c(k78Var.F, null, jSONObject != null ? jSONObject.toString() : null, k78Var.G, null, k78Var.j1, k78Var.k1, k78Var.l1, null, null, s58Var, cq4Var);
+                }
+                jSONObject = null;
+                hashMap = k78Var.x1;
+                if (hashMap != null) {
+                }
+                hashMap2 = k78Var.y1;
+                if (hashMap2 != null) {
+                }
+                k78Var.C1.c(k78Var.F, null, jSONObject != null ? jSONObject.toString() : null, k78Var.G, null, k78Var.j1, k78Var.k1, k78Var.l1, null, null, s58Var, cq4Var);
+            } else if (i6 == 1) {
+                if (!c(s58Var, cq4Var)) {
+                    return;
+                }
+            } else if (i6 == 6) {
+                TL_account.verifyEmail verifyemail = new TL_account.verifyEmail();
+                verifyemail.purpose = new TLRPC.TL_emailVerifyPurposePassport();
+                TLRPC.TL_emailVerificationCode tL_emailVerificationCode = new TLRPC.TL_emailVerificationCode();
+                tL_emailVerificationCode.code = k78Var.Z[0].getText().toString();
+                verifyemail.verification = tL_emailVerificationCode;
+                i2 = ((e) k78Var).currentAccount;
+                int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(verifyemail, new zu0(this, s58Var, cq4Var, verifyemail, (byte) 14));
+                i3 = ((e) k78Var).currentAccount;
+                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i3);
+                i4 = ((e) k78Var).classGuid;
+                connectionsManager.bindRequestToGuid(sendRequest, i4);
+            }
+            k78Var.Q1(true, true);
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:79:0x02ed  */
+    /* JADX WARN: Removed duplicated region for block: B:82:0x02f4  */
+    /* JADX WARN: Removed duplicated region for block: B:85:0x02fd  */
+    /* JADX WARN: Removed duplicated region for block: B:88:0x030a  */
+    /* JADX WARN: Removed duplicated region for block: B:97:0x0311  */
+    /* JADX WARN: Removed duplicated region for block: B:98:0x0304  */
+    /* JADX WARN: Type inference failed for: r15v0 */
+    /* JADX WARN: Type inference failed for: r15v1, types: [boolean] */
+    /* JADX WARN: Type inference failed for: r15v2 */
+    /* JADX WARN: Type inference failed for: r16v1 */
+    /* JADX WARN: Type inference failed for: r16v2, types: [boolean] */
+    /* JADX WARN: Type inference failed for: r16v9 */
+    /* JADX WARN: Type inference failed for: r17v0 */
+    /* JADX WARN: Type inference failed for: r17v1, types: [boolean] */
+    /* JADX WARN: Type inference failed for: r17v2 */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean c(s58 s58Var, cq4 cq4Var) {
+        ?? r16;
+        int i;
+        char c;
+        ?? r17;
+        JSONObject jSONObject;
+        JSONObject jSONObject2;
+        HashMap hashMap;
+        HashMap hashMap2;
+        LinearLayout linearLayout;
+        char c2;
+        int i2;
+        char c3;
+        boolean z;
+        int i3;
+        k78 k78Var = this.a;
+        int[] iArr = k78Var.y;
+        boolean[] zArr = k78Var.u0;
+        char c4 = 0;
+        if (!k78Var.p1.isEmpty() || k78Var.Q0()) {
+            return false;
+        }
+        int i4 = 3;
+        char c5 = 2;
+        h5a h5aVar = null;
+        ?? r15 = 1;
+        if (k78Var.v0) {
+            k78Var.v0 = false;
+            int i5 = 0;
+            boolean z2 = false;
+            while (i5 < zArr.length) {
+                if (zArr[i5]) {
+                    k78Var.Z[i5].setErrorText(ag6.M0(2131747123, null));
+                    if (!z2) {
+                        String S0 = zArr[c4] ? ag6.D0().S0(k78Var.b0[c4].getText().toString(), r15, r15) : k78Var.Z[c4].getText().toString();
+                        String S02 = zArr[r15] ? ag6.D0().S0(k78Var.b0[r15].getText().toString(), r15, r15) : k78Var.Z[r15].getText().toString();
+                        String S03 = zArr[c5] ? ag6.D0().S0(k78Var.b0[c5].getText().toString(), r15, r15) : k78Var.Z[c5].getText().toString();
+                        if (TextUtils.isEmpty(S0) || TextUtils.isEmpty(S02) || TextUtils.isEmpty(S03)) {
+                            c2 = c4;
+                            i2 = i4;
+                            c3 = c5;
+                            z = r15;
+                            i3 = i5;
+                            k78Var.C1(k78Var.Z[i3]);
+                        } else {
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(k78Var.getParentActivity());
+                            Object[] objArr = new Object[i4];
+                            objArr[c4] = S0;
+                            objArr[r15] = S02;
+                            objArr[c5] = S03;
+                            c2 = c4;
+                            String a0 = ag6.a0("PassportNameCheckAlert", null, 2131747177, objArr);
+                            qd qdVar = alertDialog$Builder.a;
+                            qdVar.U = a0;
+                            qdVar.S = ag6.M0(R.string.AppName, null);
+                            i2 = i4;
+                            c3 = c5;
+                            i3 = i5;
+                            z = r15;
+                            alertDialog$Builder.j(ag6.M0(2131751311, null), new sh(this, S0, S02, S03, s58Var, cq4Var, (byte) 4));
+                            alertDialog$Builder.g(ag6.M0(2131751292, null), new eh(this, i3, (byte) 17));
+                            k78Var.showDialog(qdVar);
+                        }
+                        z2 = z;
+                        i5 = i3 + 1;
+                        c4 = c2;
+                        r15 = z;
+                        c5 = c3;
+                        i4 = i2;
+                    }
+                }
+                c2 = c4;
+                i2 = i4;
+                c3 = c5;
+                z = r15;
+                i3 = i5;
+                i5 = i3 + 1;
+                c4 = c2;
+                r15 = z;
+                c5 = c3;
+                i4 = i2;
+            }
+            boolean z3 = c4;
+            i = i4;
+            c = c5;
+            r17 = r15;
+            r16 = z3;
+            if (z2) {
+                return z3;
+            }
+        } else {
+            r16 = 0;
+            i = 3;
+            c = 2;
+            r17 = 1;
+        }
+        String str = k78Var.a;
+        if (str == null || str.equals(k78Var.f1())) {
+            k78Var.finishFragment();
+            return r16;
+        }
+        try {
+            if (k78Var.w0) {
+                jSONObject = null;
+            } else {
+                HashMap hashMap3 = new HashMap(k78Var.t1);
+                if (k78Var.F.native_names) {
+                    if (k78Var.r0.getVisibility() == 0) {
+                        hashMap3.put("first_name_native", k78Var.b0[r16].getText().toString());
+                        hashMap3.put("middle_name_native", k78Var.b0[r17].getText().toString());
+                        hashMap3.put("last_name_native", k78Var.b0[c].getText().toString());
+                    } else {
+                        hashMap3.put("first_name_native", k78Var.Z[r16].getText().toString());
+                        hashMap3.put("middle_name_native", k78Var.Z[r17].getText().toString());
+                        hashMap3.put("last_name_native", k78Var.Z[c].getText().toString());
+                    }
+                }
+                hashMap3.put("first_name", k78Var.Z[r16].getText().toString());
+                hashMap3.put("middle_name", k78Var.Z[r17].getText().toString());
+                hashMap3.put("last_name", k78Var.Z[c].getText().toString());
+                hashMap3.put("birth_date", k78Var.Z[i].getText().toString());
+                hashMap3.put("gender", k78Var.x);
+                hashMap3.put("country_code", k78Var.s);
+                hashMap3.put("residence_country_code", k78Var.w);
+                jSONObject = new JSONObject();
+                try {
+                    ArrayList arrayList = new ArrayList(hashMap3.keySet());
+                    Collections.sort(arrayList, new cr7(this, (byte) 4));
+                    int size = arrayList.size();
+                    for (int i6 = r16; i6 < size; i6++) {
+                        String str2 = (String) arrayList.get(i6);
+                        jSONObject.put(str2, hashMap3.get(str2));
+                    }
+                } catch (Exception unused) {
+                }
+            }
+        } catch (Exception unused2) {
+            jSONObject = null;
+            jSONObject2 = null;
+        }
+        if (k78Var.G != null) {
+            HashMap hashMap4 = new HashMap(k78Var.u1);
+            hashMap4.put("document_no", k78Var.Z[7].getText().toString());
+            if (iArr[r16] != 0) {
+                Locale locale = Locale.US;
+                Integer valueOf = Integer.valueOf(iArr[c]);
+                Integer valueOf2 = Integer.valueOf(iArr[r17]);
+                Integer valueOf3 = Integer.valueOf(iArr[r16]);
+                Object[] objArr2 = new Object[i];
+                objArr2[r16] = valueOf;
+                objArr2[r17] = valueOf2;
+                objArr2[c] = valueOf3;
+                hashMap4.put("expiry_date", String.format(locale, "%02d.%02d.%d", objArr2));
+            } else {
+                hashMap4.put("expiry_date", "");
+            }
+            jSONObject2 = new JSONObject();
+            try {
+                ArrayList arrayList2 = new ArrayList(hashMap4.keySet());
+                Collections.sort(arrayList2, new cr7(this, (byte) 5));
+                int size2 = arrayList2.size();
+                for (int i7 = r16; i7 < size2; i7++) {
+                    String str3 = (String) arrayList2.get(i7);
+                    jSONObject2.put(str3, hashMap4.get(str3));
+                }
+            } catch (Exception unused3) {
+            }
+            hashMap = k78Var.x1;
+            if (hashMap != null) {
+                hashMap.clear();
+            }
+            hashMap2 = k78Var.y1;
+            if (hashMap2 != null) {
+                hashMap2.clear();
+            }
+            s68 s68Var = k78Var.C1;
+            TLRPC.TL_secureRequiredType tL_secureRequiredType = k78Var.F;
+            String jSONObject3 = jSONObject == null ? jSONObject.toString() : null;
+            TLRPC.TL_secureRequiredType tL_secureRequiredType2 = k78Var.G;
+            String jSONObject4 = jSONObject2 == null ? jSONObject2.toString() : null;
+            h5a h5aVar2 = k78Var.k1;
+            ArrayList arrayList3 = k78Var.l1;
+            h5a h5aVar3 = k78Var.m1;
+            linearLayout = k78Var.g0;
+            if (linearLayout != null && linearLayout.getVisibility() == 0) {
+                h5aVar = k78Var.n1;
+            }
+            s68Var.c(tL_secureRequiredType, null, jSONObject3, tL_secureRequiredType2, jSONObject4, null, h5aVar2, arrayList3, h5aVar3, h5aVar, s58Var, cq4Var);
+            return r17;
+        }
+        jSONObject2 = null;
+        hashMap = k78Var.x1;
+        if (hashMap != null) {
+        }
+        hashMap2 = k78Var.y1;
+        if (hashMap2 != null) {
+        }
+        s68 s68Var2 = k78Var.C1;
+        TLRPC.TL_secureRequiredType tL_secureRequiredType3 = k78Var.F;
+        if (jSONObject == null) {
+        }
+        TLRPC.TL_secureRequiredType tL_secureRequiredType22 = k78Var.G;
+        if (jSONObject2 == null) {
+        }
+        h5a h5aVar22 = k78Var.k1;
+        ArrayList arrayList32 = k78Var.l1;
+        h5a h5aVar32 = k78Var.m1;
+        linearLayout = k78Var.g0;
+        if (linearLayout != null) {
+            h5aVar = k78Var.n1;
+        }
+        s68Var2.c(tL_secureRequiredType3, null, jSONObject3, tL_secureRequiredType22, jSONObject4, null, h5aVar22, arrayList32, h5aVar32, h5aVar, s58Var, cq4Var);
+        return r17;
     }
 }

@@ -1,38 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gdc implements nd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pdc b;
+import android.content.Context;
+import android.view.MotionEvent;
 
-    public /* synthetic */ gdc(pdc pdcVar, byte b) {
-        this.a = b;
-        this.b = pdcVar;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class gdc extends td9 {
+    public final /* synthetic */ ndc f3;
+    public final /* synthetic */ qdc g3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gdc(qdc qdcVar, Context context, ndc ndcVar) {
+        super(context, null);
+        this.g3 = qdcVar;
+        this.f3 = ndcVar;
     }
 
-    @Override // nd
-    public final void n(qd qdVar, int i) {
-        byte b = this.a;
-        pdc pdcVar = this.b;
-        switch (b) {
-            case 0:
-                pdcVar.finishFragment();
-                break;
-            case 1:
-                pdcVar.G0();
-                pdcVar.finishFragment();
-                break;
-            case 2:
-                pdcVar.S = "";
-                pdcVar.J0(false);
-                break;
-            case 3:
-                pdcVar.o0();
-                break;
-            default:
-                pdcVar.u0();
-                break;
+    @Override // td9
+    public final boolean I0(float f) {
+        return f >= ((float) (pl.M(58.0f) + this.g3.F));
+    }
+
+    @Override // td9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        this.g3.G = true;
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // td9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return super.onInterceptTouchEvent(motionEvent) || this.f3.d(this, motionEvent);
+    }
+
+    @Override // td9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.g3.M != null) {
+            return false;
         }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // td9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.g3.I) {
+            return;
+        }
+        super.requestLayout();
     }
 }

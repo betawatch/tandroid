@@ -1,19 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class cce implements xv7 {
-    public static final cce a = new cce();
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
 
-    static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)), 3)));
+/* loaded from: classes.dex */
+public final class cce extends AbstractList implements nzd, RandomAccess {
+    public final czd a;
+
+    public cce(czd czdVar) {
+        this.a = czdVar;
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // nzd
+    public final List c() {
+        return DesugarCollections.unmodifiableList(this.a.b);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final /* synthetic */ Object get(int i) {
+        return (String) this.a.get(i);
+    }
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final Iterator iterator() {
+        epd epdVar = new epd((byte) 2);
+        epdVar.b = this.a.iterator();
+        return epdVar;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final ListIterator listIterator(int i) {
+        dce dceVar = new dce((byte) 0);
+        dceVar.b = this.a.listIterator(i);
+        return dceVar;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.a.size();
+    }
+
+    @Override // nzd
+    public final nzd g() {
+        return this;
     }
 }

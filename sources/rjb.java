@@ -1,71 +1,25 @@
 // default package
 
-import android.os.SystemClock;
-import j$.util.Objects;
+import android.graphics.Paint;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
 public final class rjb {
-    public final int a;
-    public Object b;
-    public int c;
-    public int d;
-    public long e;
-    public long f;
-    public boolean g;
-    public long h;
-    public final /* synthetic */ oa0 i;
-
-    public rjb(oa0 oa0Var, int i) {
-        this.i = oa0Var;
-        this.a = i;
-    }
-
-    public final void a() {
-        Object obj;
-        oa0 oa0Var = this.i;
-        tmb tmbVar = (tmb) oa0Var.f;
-        u84 u84Var = (u84) oa0Var.a;
-        if (u84Var.h() != 2 || !u84Var.s() || u84Var.v0() != 0) {
-            if (this.g) {
-                tmbVar.g(1);
-            }
-            this.g = false;
-            return;
-        }
-        wxb y0 = u84Var.y0();
-        Object l = y0.p() ? null : y0.l(u84Var.A());
-        int k0 = u84Var.k0();
-        int L = u84Var.L();
-        long b0 = u84Var.b0();
-        long max = Math.max(0L, u84Var.o() - Math.max(0L, b0 - u84Var.k()));
-        if (l != null && k0 == -1) {
-            b0 -= hic.i0(y0.g(l, (txb) oa0Var.e).e);
-        }
-        ((rmb) oa0Var.d).getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = this.g;
-        int i = this.a;
-        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
-            obj = l;
-            if (b0 == this.e && max == this.f) {
-                if (elapsedRealtime - this.h >= i) {
-                    ((p84) oa0Var.c).a.t1(new g84(2, new vjb(1, i), 1003));
-                    return;
-                }
-                return;
-            }
-        } else {
-            obj = l;
-        }
-        this.g = true;
-        this.h = elapsedRealtime;
-        this.b = obj;
-        this.c = k0;
-        this.d = L;
-        this.e = b0;
-        this.f = max;
-        tmbVar.g(1);
-        tmbVar.a.sendEmptyMessageDelayed(1, i);
-    }
+    public View a;
+    public ImageReceiver b;
+    public ImageReceiver c;
+    public z89 d;
+    public pjb e;
+    public ojb f;
+    public View g;
+    public float h;
+    public float i;
+    public Paint j;
+    public float k;
+    public ImageReceiver l;
+    public aeb m;
+    public boolean n;
+    public int o;
 }

@@ -1,40 +1,27 @@
 // default package
 
-import android.app.Activity;
-import android.content.SharedPreferences;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class zp6 {
+    public long a;
+    public int b;
+    public int c;
+    public Object d;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zp6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ eq6 b;
-
-    public /* synthetic */ zp6(eq6 eq6Var, byte b) {
-        this.a = b;
-        this.b = eq6Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        eq6 eq6Var = this.b;
-        switch (b) {
-            case 0:
-                eq6Var.b0();
-                break;
-            default:
-                Activity parentActivity = eq6Var.getParentActivity();
-                Activity parentActivity2 = eq6Var.getParentActivity();
-                wq3 wq3Var = lia.m;
-                boolean z = parentActivity2.getSharedPreferences("shapedetector_conf", 0).getBoolean("learning", false);
-                SharedPreferences.Editor edit = parentActivity.getSharedPreferences("shapedetector_conf", 0).edit();
-                if (z) {
-                    edit.clear();
-                } else {
-                    edit.putBoolean("learning", true);
-                }
-                edit.apply();
-                break;
+    public final long a() {
+        int i;
+        long j = this.a;
+        if (j == -1 || j == 0) {
+            return -9223372036854775807L;
         }
+        qm7 qm7Var = (qm7) this.d;
+        long j2 = j * qm7Var.g;
+        if (this.b != -1 && (i = this.c) != -1) {
+            j2 -= r5 + i;
+        }
+        if (j2 > 0) {
+            return wjc.Z(qm7Var.d, j2 - 1);
+        }
+        return -9223372036854775807L;
     }
 }

@@ -6,7 +6,7 @@ import android.window.OnBackInvokedCallback;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class hp implements OnBackInvokedCallback {
     public final /* synthetic */ byte a;
@@ -25,7 +25,7 @@ public final /* synthetic */ class hp implements OnBackInvokedCallback {
                 ((op) obj).r();
                 break;
             case 1:
-                ((lu4) obj).invoke();
+                ((tu4) obj).invoke();
                 break;
             case 2:
                 PhotoViewer photoViewer = (PhotoViewer) obj;
@@ -33,7 +33,7 @@ public final /* synthetic */ class hp implements OnBackInvokedCallback {
                 Activity activity = photoViewer.E;
                 if (!(activity instanceof LaunchActivity)) {
                     if (photoViewer.V0()) {
-                        photoViewer.z(true, false);
+                        photoViewer.B(true, false);
                         break;
                     }
                 } else {
@@ -42,13 +42,13 @@ public final /* synthetic */ class hp implements OnBackInvokedCallback {
                 }
                 break;
             case 3:
-                ((ohb) obj).L();
+                ((bjb) obj).L();
                 break;
             case 4:
-                hib hibVar = (hib) obj;
+                ujb ujbVar = (ujb) obj;
                 LaunchActivity launchActivity = LaunchActivity.H1;
                 if (launchActivity == null) {
-                    hibVar.p();
+                    ujbVar.p();
                     break;
                 } else {
                     launchActivity.onBackPressed();
@@ -58,7 +58,7 @@ public final /* synthetic */ class hp implements OnBackInvokedCallback {
                 ((Runnable) obj).run();
                 break;
             default:
-                ((aqc) obj).run();
+                ((prc) obj).run();
                 break;
         }
     }

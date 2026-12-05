@@ -1,49 +1,53 @@
 // default package
 
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.os.Build;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ui6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fk6 b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class ui6 {
+    public final String a;
+    public final boolean b;
+    public final String c;
 
-    public /* synthetic */ ui6(fk6 fk6Var, byte b) {
-        this.a = b;
-        this.b = fk6Var;
+    public ui6(String str, String str2) {
+        n4f.g(str, "The log tag cannot be null or empty.");
+        this.a = str;
+        this.b = str.length() <= 23;
+        this.c = TextUtils.isEmpty(str2) ? null : wx6.o("[", str2, "] ");
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fk6 fk6Var = this.b;
-        switch (b) {
-            case 0:
-                fk6Var.N.m();
-                break;
-            case 1:
-                fk6Var.O = null;
-                fk6Var.P = null;
-                fk6Var.o(true);
-                fk6Var.e.n(null, null, fk6Var.f, null);
-                fj1 fj1Var = fk6Var.n;
-                l79 l79Var = fk6Var.K;
-                fj1Var.setAnimation(l79Var);
-                l79Var.I(0);
-                fk6Var.M = true;
-                break;
-            case 2:
-                fk6Var.M = true;
-                break;
-            default:
-                EditTextBoldCursor editTextBoldCursor = fk6Var.c;
-                if (editTextBoldCursor != null) {
-                    editTextBoldCursor.requestFocus();
-                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                    pl.G3(editTextBoldCursor);
-                    break;
-                }
-                break;
+    public final void a(Exception exc, String str, Object... objArr) {
+        if (Build.TYPE.equals("user") || !this.b) {
+            return;
         }
+        String str2 = this.a;
+        if (Log.isLoggable(str2, 3)) {
+            Log.d(str2, d(str, objArr), exc);
+        }
+    }
+
+    public final void b(String str, Object... objArr) {
+        if (Build.TYPE.equals("user") || !this.b) {
+            return;
+        }
+        String str2 = this.a;
+        if (Log.isLoggable(str2, 3)) {
+            Log.d(str2, d(str, objArr));
+        }
+    }
+
+    public final void c(Object... objArr) {
+        Log.e(this.a, d("Bundle is null", objArr));
+    }
+
+    public final String d(String str, Object... objArr) {
+        if (objArr.length != 0) {
+            str = String.format(Locale.ROOT, str, objArr);
+        }
+        String str2 = this.c;
+        return !TextUtils.isEmpty(str2) ? String.valueOf(str2).concat(str) : str;
     }
 }

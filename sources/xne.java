@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class xne implements xv7 {
-    public static final xne a = new xne();
+public interface xne {
+    void a(Object obj, byte[] bArr, int i, int i2, zp6 zp6Var);
 
-    static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)), 3)));
-    }
+    boolean b(afe afeVar, afe afeVar2);
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+    int c(afe afeVar);
+
+    boolean d(Object obj);
+
+    int e(afe afeVar);
+
+    void f(Object obj, wyd wydVar);
+
+    afe zze();
+
+    void zzf(Object obj);
+
+    void zzg(Object obj, Object obj2);
 }

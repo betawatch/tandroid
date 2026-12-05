@@ -1,18 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class i5e implements xv7 {
+public final class i5e implements gx7 {
     public static final i5e a = new i5e();
-    public static final ld4 b = new ld4("identifyLanguageConfidenceThreshold", a10.n(zzb.o(sjd.class, new lid(1))));
-    public static final ld4 c = new ld4("identifyAllLanguagesConfidenceThreshold", a10.n(zzb.o(sjd.class, new lid(2))));
-    public static final ld4 d = new ld4("confidenceThreshold", a10.n(zzb.o(sjd.class, new lid(3))));
+
+    static {
+        wub.z(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, new akd(1)), 2)), 3)));
+    }
 
     @Override // p54
-    public final void a(Object obj, Object obj2) {
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, null);
-        yv7Var.a(c, null);
-        yv7Var.a(d, ((tre) obj).a);
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,59 +1,37 @@
 // default package
 
-import android.text.TextUtils;
-import j$.util.DesugarCollections;
+import android.net.Uri;
 import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class tl5 implements yj7 {
-    public final String a;
-    public final String b;
-    public final List c;
+public final class tl5 {
+    public final sl5 a;
+    public final HashMap b;
+    public final ArrayList c;
+    public String d;
 
-    public tl5(String str, String str2, List list) {
-        this.a = str;
-        this.b = str2;
-        this.c = DesugarCollections.unmodifiableList(new ArrayList(list));
-    }
-
-    @Override // yj7
-    public final er4 a() {
-        return null;
-    }
-
-    @Override // yj7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public tl5(sl5 sl5Var, String str, Uri uri, int i) {
+        this.a = sl5Var;
+        HashMap hashMap = new HashMap();
+        this.b = hashMap;
+        hashMap.put(str, uri);
+        this.d = str;
+        ArrayList arrayList = new ArrayList();
+        this.c = arrayList;
+        if (i != -1) {
+            arrayList.add(Integer.valueOf(i));
         }
-        if (obj != null && tl5.class == obj.getClass()) {
-            tl5 tl5Var = (tl5) obj;
-            if (TextUtils.equals(this.a, tl5Var.a) && TextUtils.equals(this.b, tl5Var.b) && this.c.equals(tl5Var.c)) {
-                return true;
-            }
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = (str != null ? str.hashCode() : 0) * 31;
-        String str2 = this.b;
-        return this.c.hashCode() + ((hashCode + (str2 != null ? str2.hashCode() : 0)) * 31);
+    public final dt5 a() {
+        return dt5.q(this.b.keySet());
     }
 
-    public final String toString() {
-        String str = this.a;
-        return "HlsTrackMetadataEntry".concat(str != null ? a10.k(op8.p(" [", str, ", "), this.b, "]") : "");
-    }
-
-    @Override // yj7
-    public final void b(jx6 jx6Var) {
+    public final Uri b() {
+        Uri uri = (Uri) this.b.get(this.d);
+        uri.getClass();
+        return uri;
     }
 }

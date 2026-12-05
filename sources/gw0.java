@@ -5,7 +5,7 @@ import android.view.View;
 import android.webkit.JsPromptResult;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class gw0 implements TextView.OnEditorActionListener {
     public final /* synthetic */ byte a;
@@ -37,20 +37,20 @@ public final class gw0 implements TextView.OnEditorActionListener {
                 boolean[] zArr = (boolean[]) obj4;
                 if (!zArr[0]) {
                     zArr[0] = true;
-                    ((JsPromptResult) obj3).confirm(((aw3) obj2).getText().toString());
+                    ((JsPromptResult) obj3).confirm(((bw3) obj2).getText().toString());
                     ((qd) obj).dismiss();
                 }
                 return true;
             default:
-                az8 az8Var = (az8) obj4;
+                h09 h09Var = (h09) obj4;
                 if (i != 6) {
                     return false;
                 }
-                String obj5 = az8Var.getText().toString();
+                String obj5 = h09Var.getText().toString();
                 if (obj5.length() <= 0 || obj5.length() > 12) {
-                    pl.B3(az8Var);
+                    pl.B3(h09Var);
                 } else {
-                    ((qic) obj3).a(obj5);
+                    ((fkc) obj3).a(obj5);
                     qd qdVar = ((qd[]) obj2)[0];
                     if (qdVar != null) {
                         qdVar.dismiss();

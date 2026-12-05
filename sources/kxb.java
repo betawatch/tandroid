@@ -1,46 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class kxb {
-    public static final jxb Companion = new jxb();
-    public final long a;
-    public final long b;
-    public final long c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.FrameLayout;
 
-    public /* synthetic */ kxb(int i, long j, long j2, long j3) {
-        if (1 != (i & 1)) {
-            o2f.a(i, 1, ixb.a.d());
-            throw null;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class kxb extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ cyb e;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public kxb(cyb cybVar, boolean z, int i, int i2, boolean z2) {
+        this.e = cybVar;
+        this.a = z;
+        this.b = i;
+        this.c = i2;
+        this.d = z2;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        cyb cybVar = this.e;
+        cybVar.t1 = null;
+        FrameLayout[] frameLayoutArr = cybVar.N0;
+        int i = this.c;
+        boolean z = this.b;
+        if (!this.a) {
+            frameLayoutArr[i].setVisibility(4);
+        } else if (frameLayoutArr[z ? 1 : 0].getVisibility() == 0) {
+            frameLayoutArr[z ? 1 : 0].setAlpha(1.0f);
+            frameLayoutArr[z ? 1 : 0].setVisibility(4);
         }
-        this.a = j;
-        this.b = (i & 2) == 0 ? j * 1000 : j2;
-        if ((i & 4) == 0) {
-            this.c = j / 1000;
-        } else {
-            this.c = j3;
+        byte b = cybVar.b;
+        if (b == 1 || b == 2) {
+            cybVar.L0[this.d ? (char) 0 : (char) 2].setVisibility(4);
+        } else if (i == 1) {
+            frameLayoutArr[z ? 1 : 0].setAlpha(0.0f);
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return (obj instanceof kxb) && this.a == ((kxb) obj).a;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public final String toString() {
-        return "Time(ms=" + this.a + ')';
-    }
-
-    public kxb(long j) {
-        this.a = j;
-        this.b = j * 1000;
-        this.c = j / 1000;
     }
 }

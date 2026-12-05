@@ -6,7 +6,7 @@ import android.text.method.MetaKeyKeyListener;
 import android.view.KeyEvent;
 import android.view.View;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class tz3 implements KeyListener {
     public final KeyListener a;
@@ -27,7 +27,7 @@ public final class tz3 implements KeyListener {
 
     @Override // android.text.method.KeyListener
     public final boolean onKeyDown(View view, Editable editable, int i, KeyEvent keyEvent) {
-        if (!(i != 67 ? i != 112 ? false : bj2.s(editable, keyEvent, true) : bj2.s(editable, keyEvent, false))) {
+        if (!(i != 67 ? i != 112 ? false : aj2.s(editable, keyEvent, true) : aj2.s(editable, keyEvent, false))) {
             return this.a.onKeyDown(view, editable, i, keyEvent);
         }
         MetaKeyKeyListener.adjustMetaAfterKeypress(editable);

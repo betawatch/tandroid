@@ -1,55 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class oo2 implements bv4 {
+public final /* synthetic */ class oo2 implements jv4 {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ oo2(byte b) {
         this.a = b;
     }
 
-    @Override // bv4
+    @Override // jv4
     public final Object invoke(Object obj, Object obj2) {
         po2 po2Var;
         switch (this.a) {
             case 0:
                 String str = (String) obj;
-                iz2 iz2Var = (iz2) obj2;
+                hz2 hz2Var = (hz2) obj2;
                 str.getClass();
-                iz2Var.getClass();
+                hz2Var.getClass();
                 if (str.length() == 0) {
-                    return iz2Var.toString();
+                    return hz2Var.toString();
                 }
-                return str + ", " + iz2Var;
+                return str + ", " + hz2Var;
             case 1:
-                kz2 kz2Var = (kz2) obj;
-                iz2 iz2Var2 = (iz2) obj2;
-                kz2Var.getClass();
-                iz2Var2.getClass();
-                kz2 minusKey = kz2Var.minusKey(iz2Var2.getKey());
+                jz2 jz2Var = (jz2) obj;
+                hz2 hz2Var2 = (hz2) obj2;
+                jz2Var.getClass();
+                hz2Var2.getClass();
+                jz2 minusKey = jz2Var.minusKey(hz2Var2.getKey());
                 y44 y44Var = y44.a;
                 if (minusKey == y44Var) {
-                    return iz2Var2;
+                    return hz2Var2;
                 }
-                hl2 hl2Var = hl2.b;
-                nz2 nz2Var = (nz2) minusKey.get(hl2Var);
-                if (nz2Var == null) {
-                    po2Var = new po2(iz2Var2, minusKey);
+                gl2 gl2Var = gl2.b;
+                mz2 mz2Var = (mz2) minusKey.get(gl2Var);
+                if (mz2Var == null) {
+                    po2Var = new po2(hz2Var2, minusKey);
                 } else {
-                    kz2 minusKey2 = minusKey.minusKey(hl2Var);
+                    jz2 minusKey2 = minusKey.minusKey(gl2Var);
                     if (minusKey2 == y44Var) {
-                        return new po2(nz2Var, iz2Var2);
+                        return new po2(mz2Var, hz2Var2);
                     }
-                    po2Var = new po2(nz2Var, new po2(iz2Var2, minusKey2));
+                    po2Var = new po2(mz2Var, new po2(hz2Var2, minusKey2));
                 }
                 return po2Var;
             case 2:
                 return Boolean.valueOf(((Boolean) obj).booleanValue());
             case 3:
-                return ((kz2) obj).plus((iz2) obj2);
+                return ((jz2) obj).plus((hz2) obj2);
             case 4:
-                return ((kz2) obj).plus((iz2) obj2);
+                return ((jz2) obj).plus((hz2) obj2);
             case 5:
                 return Integer.valueOf(((Integer) obj).intValue() + 1);
             case 6:
@@ -58,10 +58,10 @@ public final /* synthetic */ class oo2 implements bv4 {
                 if (obj == null) {
                     return null;
                 }
-                rkc.c();
+                ucc.d();
                 return null;
             default:
-                return (bxb) obj;
+                return (syb) obj;
         }
     }
 }

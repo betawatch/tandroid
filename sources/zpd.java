@@ -1,204 +1,100 @@
 // default package
 
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.util.HashMap;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.ResolveInfo;
+import android.content.res.XmlResourceParser;
+import android.os.Bundle;
+import android.util.Log;
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Map;
-import java.util.TreeSet;
-import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class zpd {
-    public static final void a(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            Iterator it = ((List) obj).iterator();
+    public static volatile ArrayList a;
+    public static final Object b = new Object();
+
+    public static String a(XmlResourceParser xmlResourceParser, String str) {
+        String attributeValue = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
+        return attributeValue == null ? xmlResourceParser.getAttributeValue(null, str) : attributeValue;
+    }
+
+    public static lla b(XmlResourceParser xmlResourceParser) {
+        String a2 = a(xmlResourceParser, "targetClass");
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        while (true) {
+            int next = xmlResourceParser.next();
+            if (next != 1) {
+                if (next != 2) {
+                    if (next == 3 && xmlResourceParser.getName().equals("share-target")) {
+                        break;
+                    }
+                } else {
+                    String name = xmlResourceParser.getName();
+                    name.getClass();
+                    if (name.equals("data")) {
+                        a(xmlResourceParser, "scheme");
+                        a(xmlResourceParser, "host");
+                        a(xmlResourceParser, "port");
+                        a(xmlResourceParser, "path");
+                        a(xmlResourceParser, "pathPattern");
+                        a(xmlResourceParser, "pathPrefix");
+                        arrayList.add(new kla(a(xmlResourceParser, "mimeType")));
+                    } else if (name.equals("category")) {
+                        arrayList2.add(a(xmlResourceParser, "name"));
+                    }
+                }
+            } else {
+                break;
+            }
+        }
+        if (arrayList.isEmpty() || a2 == null || arrayList2.isEmpty()) {
+            return null;
+        }
+        return new lla((kla[]) arrayList.toArray(new kla[arrayList.size()]), a2, (String[]) arrayList2.toArray(new String[arrayList2.size()]));
+    }
+
+    public static ArrayList c(Context context) {
+        lla b2;
+        ArrayList arrayList = new ArrayList();
+        Intent intent = new Intent("android.intent.action.MAIN");
+        intent.addCategory("android.intent.category.LAUNCHER");
+        intent.setPackage(context.getPackageName());
+        List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 128);
+        if (queryIntentActivities != null) {
+            Iterator<ResolveInfo> it = queryIntentActivities.iterator();
             while (it.hasNext()) {
-                a(sb, i, str, it.next());
-            }
-            return;
-        }
-        if (obj instanceof Map) {
-            Iterator it2 = ((Map) obj).entrySet().iterator();
-            while (it2.hasNext()) {
-                a(sb, i, str, (Map.Entry) it2.next());
-            }
-            return;
-        }
-        sb.append('\n');
-        int i2 = 0;
-        for (int i3 = 0; i3 < i; i3++) {
-            sb.append(' ');
-        }
-        sb.append(str);
-        if (obj instanceof String) {
-            sb.append(": \"");
-            ood oodVar = ood.c;
-            sb.append(adf.a(new ood(((String) obj).getBytes(nud.a))));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof ood) {
-            sb.append(": \"");
-            sb.append(adf.a((ood) obj));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof eud) {
-            sb.append(" {");
-            b((eud) obj, sb, i + 2);
-            sb.append("\n");
-            while (i2 < i) {
-                sb.append(' ');
-                i2++;
-            }
-        } else {
-            if (!(obj instanceof Map.Entry)) {
-                sb.append(": ");
-                sb.append(obj.toString());
-                return;
-            }
-            sb.append(" {");
-            Map.Entry entry = (Map.Entry) obj;
-            int i4 = i + 2;
-            a(sb, i4, "key", entry.getKey());
-            a(sb, i4, "value", entry.getValue());
-            sb.append("\n");
-            while (i2 < i) {
-                sb.append(' ');
-                i2++;
-            }
-        }
-        sb.append("}");
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:102:0x01e5, code lost:
-    
-        if (((java.lang.Float) r7).floatValue() == 0.0f) goto L112;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:106:0x01f7, code lost:
-    
-        if (((java.lang.Double) r7).doubleValue() == 0.0d) goto L112;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:86:0x01c6, code lost:
-    
-        if (((java.lang.Boolean) r7).booleanValue() == false) goto L112;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:94:0x022a, code lost:
-    
-        r9 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:98:0x01d4, code lost:
-    
-        if (((java.lang.Integer) r7).intValue() == 0) goto L112;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void b(eud eudVar, StringBuilder sb, int i) {
-        Object b;
-        String c;
-        boolean equals;
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        TreeSet treeSet = new TreeSet();
-        for (Method method : eudVar.getClass().getDeclaredMethods()) {
-            hashMap2.put(method.getName(), method);
-            if (method.getParameterTypes().length == 0) {
-                hashMap.put(method.getName(), method);
-                if (method.getName().startsWith("get")) {
-                    treeSet.add(method.getName());
-                }
-            }
-        }
-        Iterator it = treeSet.iterator();
-        while (it.hasNext()) {
-            String str = (String) it.next();
-            Object obj = "";
-            String replaceFirst = str.replaceFirst("get", "");
-            boolean z = true;
-            if (replaceFirst.endsWith("List") && !replaceFirst.endsWith("OrBuilderList") && !replaceFirst.equals("List")) {
-                String valueOf = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
-                String m = zt2.m(4, 1, replaceFirst);
-                String concat = m.length() != 0 ? valueOf.concat(m) : new String(valueOf);
-                Method method2 = (Method) hashMap.get(str);
-                if (method2 != null && method2.getReturnType().equals(List.class)) {
-                    c = c(concat);
-                    b = eud.b(method2, eudVar, new Object[0]);
-                    a(sb, i, c, b);
-                }
-            }
-            if (replaceFirst.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !replaceFirst.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL)) {
-                String valueOf2 = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
-                String m2 = zt2.m(3, 1, replaceFirst);
-                String concat2 = m2.length() != 0 ? valueOf2.concat(m2) : new String(valueOf2);
-                Method method3 = (Method) hashMap.get(str);
-                if (method3 != null && method3.getReturnType().equals(Map.class) && !method3.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method3.getModifiers())) {
-                    a(sb, i, c(concat2), eud.b(method3, eudVar, new Object[0]));
-                }
-            }
-            if (((Method) hashMap2.get(replaceFirst.length() != 0 ? "set".concat(replaceFirst) : new String("set"))) != null) {
-                if (replaceFirst.endsWith("Bytes")) {
-                    String m3 = zt2.m(5, 0, replaceFirst);
-                    if (!hashMap.containsKey(m3.length() != 0 ? "get".concat(m3) : new String("get"))) {
+                ActivityInfo activityInfo = it.next().activityInfo;
+                Bundle bundle = activityInfo.metaData;
+                if (bundle != null && bundle.containsKey("android.app.shortcuts")) {
+                    ArrayList arrayList2 = new ArrayList();
+                    XmlResourceParser loadXmlMetaData = activityInfo.loadXmlMetaData(context.getPackageManager(), "android.app.shortcuts");
+                    if (loadXmlMetaData == null) {
+                        k32.b(activityInfo.name, "Failed to open android.app.shortcuts meta-data resource of ");
+                        return null;
                     }
-                }
-                String valueOf3 = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
-                String substring = replaceFirst.substring(1);
-                String concat3 = substring.length() != 0 ? valueOf3.concat(substring) : new String(valueOf3);
-                Method method4 = (Method) hashMap.get(replaceFirst.length() != 0 ? "get".concat(replaceFirst) : new String("get"));
-                Method method5 = (Method) hashMap.get(replaceFirst.length() != 0 ? "has".concat(replaceFirst) : new String("has"));
-                if (method4 != null) {
-                    b = eud.b(method4, eudVar, new Object[0]);
-                    if (method5 == null) {
-                        if (!(b instanceof Boolean)) {
-                            if (!(b instanceof Integer)) {
-                                if (!(b instanceof Float)) {
-                                    if (!(b instanceof Double)) {
-                                        if (!(b instanceof String)) {
-                                            if (b instanceof ood) {
-                                                obj = ood.c;
-                                            } else {
-                                                equals = !(b instanceof rkd) ? false : false;
-                                            }
-                                        }
-                                        equals = b.equals(obj);
-                                    }
-                                }
+                    while (true) {
+                        try {
+                            int next = loadXmlMetaData.next();
+                            if (next == 1) {
+                                break;
                             }
+                            if (next == 2 && loadXmlMetaData.getName().equals("share-target") && (b2 = b(loadXmlMetaData)) != null) {
+                                arrayList2.add(b2);
+                            }
+                        } catch (Exception e) {
+                            Log.e("ShareTargetXmlParser", "Failed to parse the Xml resource: ", e);
                         }
-                        if (equals) {
-                            z = false;
-                        }
-                    } else {
-                        z = ((Boolean) eud.b(method5, eudVar, new Object[0])).booleanValue();
                     }
-                    if (z) {
-                        c = c(concat3);
-                        a(sb, i, c, b);
-                    }
+                    loadXmlMetaData.close();
+                    arrayList.addAll(arrayList2);
                 }
             }
         }
-        l9e l9eVar = eudVar.zzjp;
-        if (l9eVar != null) {
-            for (int i2 = 0; i2 < l9eVar.a; i2++) {
-                a(sb, i, String.valueOf(l9eVar.b[i2] >>> 3), l9eVar.c[i2]);
-            }
-        }
-    }
-
-    public static final String c(String str) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < str.length(); i++) {
-            char charAt = str.charAt(i);
-            if (Character.isUpperCase(charAt)) {
-                sb.append("_");
-            }
-            sb.append(Character.toLowerCase(charAt));
-        }
-        return sb.toString();
+        return arrayList;
     }
 }

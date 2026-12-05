@@ -9,19 +9,19 @@ import android.text.InputFilter;
 import android.util.AttributeSet;
 import android.widget.ToggleButton;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class nr extends ToggleButton implements xyb {
-    public final kx4 a;
+public final class nr extends ToggleButton implements m0c {
+    public final sx4 a;
     public final cr b;
     public vp c;
 
     public nr(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, R.attr.buttonStyleToggle);
-        ywb.a(getContext(), this);
-        kx4 kx4Var = new kx4(this);
-        this.a = kx4Var;
-        kx4Var.h(attributeSet, R.attr.buttonStyleToggle);
+        pyb.a(getContext(), this);
+        sx4 sx4Var = new sx4(this);
+        this.a = sx4Var;
+        sx4Var.h(attributeSet, R.attr.buttonStyleToggle);
         cr crVar = new cr(this);
         this.b = crVar;
         crVar.f(attributeSet, R.attr.buttonStyleToggle);
@@ -41,9 +41,9 @@ public final class nr extends ToggleButton implements xyb {
     @Override // android.widget.ToggleButton, android.widget.CompoundButton, android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            kx4Var.b();
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            sx4Var.b();
         }
         cr crVar = this.b;
         if (crVar != null) {
@@ -52,17 +52,17 @@ public final class nr extends ToggleButton implements xyb {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            return kx4Var.f();
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            return sx4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            return kx4Var.g();
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            return sx4Var.g();
         }
         return null;
     }
@@ -84,18 +84,18 @@ public final class nr extends ToggleButton implements xyb {
     @Override // android.widget.ToggleButton, android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            kx4Var.i();
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            sx4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            kx4Var.j(i);
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            sx4Var.j(i);
         }
     }
 
@@ -123,31 +123,31 @@ public final class nr extends ToggleButton implements xyb {
 
     @Override // android.widget.TextView
     public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((wqe) getEmojiTextViewHelper().b.a).a(inputFilterArr));
+        super.setFilters(((mse) getEmojiTextViewHelper().b.a).a(inputFilterArr));
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            kx4Var.p(colorStateList);
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            sx4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            kx4Var.q(mode);
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            sx4Var.q(mode);
         }
     }
 
-    @Override // xyb
+    @Override // m0c
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         cr crVar = this.b;
         crVar.l(colorStateList);
         crVar.b();
     }
 
-    @Override // xyb
+    @Override // m0c
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         cr crVar = this.b;
         crVar.m(mode);

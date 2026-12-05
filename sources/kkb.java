@@ -1,11 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public class kkb extends sb3 {
-    public long r;
+public final class kkb implements n16 {
+    public static final kkb a = new kkb();
+    public static final ft8 b = new ft8("kotlin.String", et8.f);
 
-    public kkb() {
-        super(1, 0);
+    @Override // n16
+    public final void b(a40 a40Var, Object obj) {
+        String str = (String) obj;
+        str.getClass();
+        a40Var.k(str);
+    }
+
+    @Override // n16
+    public final Object c(etf etfVar) {
+        return etfVar.m();
+    }
+
+    @Override // n16
+    public final ifa d() {
+        return b;
     }
 }

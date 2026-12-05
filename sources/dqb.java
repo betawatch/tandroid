@@ -1,22 +1,32 @@
 // default package
 
-import java.io.File;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class dqb {
-    public final File a;
-    public long b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public TLRPC.InputFile f;
-    public TLRPC.InputEncryptedFile g;
-    public byte[] h;
-    public byte[] i;
+    public final int a;
+    public final int b;
 
-    public dqb(File file) {
-        this.a = file;
+    public dqb(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
+
+    public final int a() {
+        return this.b - this.a;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || dqb.class != obj.getClass()) {
+            return false;
+        }
+        dqb dqbVar = (dqb) obj;
+        return this.b == dqbVar.b && this.a == dqbVar.a;
+    }
+
+    public final int hashCode() {
+        return (this.a * 31) + this.b;
     }
 }

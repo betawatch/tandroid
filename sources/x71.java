@@ -10,21 +10,21 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class x71 extends FrameLayout implements as7 {
+public final class x71 extends FrameLayout implements nt7 {
     public s71 a;
-    public final stb b;
+    public final hvb b;
     public final TextView c;
     public final vn d;
     public final bf0 e;
     public boolean f;
     public boolean h;
-    public ei2 n;
+    public di2 n;
 
-    public x71(Context context, stb stbVar) {
+    public x71(Context context, hvb hvbVar) {
         super(context);
-        this.b = stbVar;
+        this.b = hvbVar;
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setSingleLine();
@@ -32,28 +32,28 @@ public final class x71 extends FrameLayout implements as7 {
         textView.setMaxLines(1);
         textView.setTextSize(1, 16.0f);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity((qf6.a0 ? 5 : 3) | 16);
-        uub.X(textView, wtb.G6, stbVar);
-        boolean z = qf6.a0;
-        addView(textView, sye.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 21.0f : 72.0f, 0.0f, z ? 72.0f : 21.0f, 0.0f));
-        vn vnVar = new vn(context, true, true, !qf6.a0);
+        textView.setGravity((ag6.a0 ? 5 : 3) | 16);
+        jwb.X(textView, lvb.G6, hvbVar);
+        boolean z = ag6.a0;
+        addView(textView, j0f.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 21.0f : 72.0f, 0.0f, z ? 72.0f : 21.0f, 0.0f));
+        vn vnVar = new vn(context, true, true, !ag6.a0);
         this.d = vnVar;
-        vnVar.b(0.55f, 320L, k63.h);
+        vnVar.b(0.55f, 320L, j63.h);
         vnVar.setTextSize(pl.M(16.0f));
-        vnVar.setGravity((qf6.a0 ? 3 : 5) | 16);
-        uub.U(vnVar, wtb.I6, stbVar);
-        boolean z2 = qf6.a0;
-        addView(vnVar, sye.d(-2, -1.0f, (z2 ? 3 : 5) | 48, z2 ? 21.0f : 72.0f, 0.0f, z2 ? 72.0f : 21.0f, 0.0f));
+        vnVar.setGravity((ag6.a0 ? 3 : 5) | 16);
+        jwb.U(vnVar, lvb.I6, hvbVar);
+        boolean z2 = ag6.a0;
+        addView(vnVar, j0f.d(-2, -1.0f, (z2 ? 3 : 5) | 48, z2 ? 21.0f : 72.0f, 0.0f, z2 ? 72.0f : 21.0f, 0.0f));
         bf0 bf0Var = new bf0(context);
         this.e = bf0Var;
         bf0Var.getAvatarDrawable().p = 0.8f;
-        addView(bf0Var, sye.d(38, 38.0f, (qf6.a0 ? 5 : 3) | 16, 17.0f, 0.0f, 17.0f, 0.0f));
+        addView(bf0Var, j0f.d(38, 38.0f, (ag6.a0 ? 5 : 3) | 16, 17.0f, 0.0f, 17.0f, 0.0f));
     }
 
-    @Override // as7
+    @Override // nt7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         TextView textView;
-        if (i != es7.l4 || (textView = this.c) == null) {
+        if (i != rt7.n4 || (textView = this.c) == null) {
             return;
         }
         textView.invalidate();
@@ -63,7 +63,7 @@ public final class x71 extends FrameLayout implements as7 {
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
         if (this.f) {
-            canvas.drawLine(qf6.a0 ? 0.0f : pl.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (qf6.a0 ? pl.M(72.0f) : 0), getMeasuredHeight() - 1, wtb.j0);
+            canvas.drawLine(ag6.a0 ? 0.0f : pl.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ag6.a0 ? pl.M(72.0f) : 0), getMeasuredHeight() - 1, lvb.j0);
         }
     }
 
@@ -82,13 +82,13 @@ public final class x71 extends FrameLayout implements as7 {
     @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        es7.e().b(this, es7.l4);
+        rt7.e().b(this, rt7.n4);
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        es7.e().n(this, es7.l4);
+        rt7.e().n(this, rt7.n4);
     }
 
     @Override // android.view.View
@@ -123,7 +123,7 @@ public final class x71 extends FrameLayout implements as7 {
             measuredWidth = (measuredWidth - vnVar.getMeasuredWidth()) - pl.M(8.0f);
         }
         int M = pl.M(12.0f) + vnVar.getMeasuredWidth();
-        boolean z = qf6.a0;
+        boolean z = ag6.a0;
         TextView textView = this.c;
         if (z) {
             ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).leftMargin = M;
@@ -131,9 +131,9 @@ public final class x71 extends FrameLayout implements as7 {
             ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).rightMargin = M;
         }
         textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth - M, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
-        ei2 ei2Var = this.n;
-        if (ei2Var != null) {
-            ei2Var.measure(View.MeasureSpec.makeMeasureSpec(pl.M(24.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(24.0f), TLObject.FLAG_30));
+        di2 di2Var = this.n;
+        if (di2Var != null) {
+            di2Var.measure(View.MeasureSpec.makeMeasureSpec(pl.M(24.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(24.0f), TLObject.FLAG_30));
         }
     }
 

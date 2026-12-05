@@ -1,38 +1,157 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public abstract class hxe {
-    public static final void a(b8c b8cVar, String str) {
-        b8cVar.l(b8cVar.b - 1, "Trailing comma before the end of JSON ".concat(str), "Trailing commas are non-complaint JSON and not allowed by default. Use 'allowTrailingCommas = true' in 'Json {}' builder to support them.");
-        throw null;
-    }
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.util.Log;
+import java.io.File;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
 
-    public static final CharSequence b(int i, CharSequence charSequence) {
-        charSequence.getClass();
-        if (charSequence.length() >= 200) {
-            if (i != -1) {
-                int i2 = i - 30;
-                int i3 = i + 30;
-                String str = i2 <= 0 ? "" : ".....";
-                String str2 = i3 >= charSequence.length() ? "" : ".....";
-                StringBuilder sb = new StringBuilder(str);
-                if (i2 < 0) {
-                    i2 = 0;
-                }
-                int length = charSequence.length();
-                if (i3 > length) {
-                    i3 = length;
-                }
-                sb.append(charSequence.subSequence(i2, i3).toString());
-                sb.append(str2);
-                return sb.toString();
-            }
-            int length2 = charSequence.length() - 60;
-            if (length2 > 0) {
-                return "....." + charSequence.subSequence(length2, charSequence.length()).toString();
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class hxe extends w35 {
+    public final ExecutorService F;
+    public final fm2 G;
+    public final fm2 H;
+    public final fm2 I;
+    public final fm2 J;
+    public final fm2 K;
+    public final fm2 L;
+    public final fm2 M;
+    public final fm2 N;
+    public final fm2 O;
+    public final fm2 P;
+    public final rye Q;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hxe(jg4 jg4Var, d45 d45Var, e45 e45Var, Context context, Looper looper) {
+        super(14, jg4Var, d45Var, e45Var, context, looper);
+        ExecutorService unconfigurableExecutorService = Executors.unconfigurableExecutorService(Executors.newCachedThreadPool());
+        rye a = rye.a(context);
+        this.G = new fm2((byte) 1);
+        this.H = new fm2((byte) 1);
+        this.I = new fm2((byte) 1);
+        this.J = new fm2((byte) 1);
+        this.K = new fm2((byte) 1);
+        this.L = new fm2((byte) 1);
+        this.M = new fm2((byte) 1);
+        this.N = new fm2((byte) 1);
+        this.O = new fm2((byte) 1);
+        this.P = new fm2((byte) 1);
+        n4f.h(unconfigurableExecutorService);
+        this.F = unconfigurableExecutorService;
+        this.Q = a;
+        File file = new File(new File(context.getFilesDir(), "wearos_assets"), "streamtmp");
+        file.mkdirs();
+        File[] listFiles = file.listFiles();
+        if (listFiles != null) {
+            for (File file2 : listFiles) {
+                file2.delete();
             }
         }
-        return charSequence;
+    }
+
+    @Override // gh0
+    public final void a(eh0 eh0Var) {
+        qod qodVar = this.k;
+        AtomicInteger atomicInteger = this.C;
+        Context context = this.h;
+        if (!v()) {
+            try {
+                Bundle bundle = context.getPackageManager().getApplicationInfo("com.google.android.wearable.app.cn", 128).metaData;
+                int i = bundle != null ? bundle.getInt("com.google.android.wearable.api.version", 0) : 0;
+                if (i < 8600000) {
+                    Log.w("WearableClient", "The Wear OS app is out of date. Requires API version 8600000 but found " + i);
+                    Intent intent = new Intent("com.google.android.wearable.app.cn.UPDATE_ANDROID_WEAR").setPackage("com.google.android.wearable.app.cn");
+                    if (context.getPackageManager().resolveActivity(intent, 65536) == null) {
+                        intent = new Intent("android.intent.action.VIEW", Uri.parse("market://details").buildUpon().appendQueryParameter("id", "com.google.android.wearable.app.cn").build());
+                    }
+                    PendingIntent activity = PendingIntent.getActivity(context, 0, intent, e0e.a);
+                    n4f.i(eh0Var, "Connection progress callbacks cannot be null.");
+                    this.o = eh0Var;
+                    qodVar.sendMessage(qodVar.obtainMessage(3, atomicInteger.get(), 6, activity));
+                    return;
+                }
+            } catch (PackageManager.NameNotFoundException unused) {
+                n4f.i(eh0Var, "Connection progress callbacks cannot be null.");
+                this.o = eh0Var;
+                qodVar.sendMessage(qodVar.obtainMessage(3, atomicInteger.get(), 16, null));
+                return;
+            }
+        }
+        super.a(eh0Var);
+    }
+
+    @Override // gh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IWearableService");
+        return queryLocalInterface instanceof jce ? (jce) queryLocalInterface : new jce(iBinder, "com.google.android.gms.wearable.internal.IWearableService", (byte) 9);
+    }
+
+    @Override // gh0
+    public final ab4[] f() {
+        return xrd.a;
+    }
+
+    @Override // gh0
+    public final int i() {
+        return 8600000;
+    }
+
+    @Override // gh0
+    public final String l() {
+        return "com.google.android.gms.wearable.internal.IWearableService";
+    }
+
+    @Override // gh0
+    public final String n() {
+        return "com.google.android.gms.wearable.BIND";
+    }
+
+    @Override // gh0
+    public final String o() {
+        return this.Q.b() ? "com.google.android.wearable.app.cn" : "com.google.android.gms";
+    }
+
+    @Override // gh0
+    public final void u(int i, IBinder iBinder, Bundle bundle, int i2) {
+        if (Log.isLoggable("WearableClient", 2)) {
+            Log.v("WearableClient", "onPostInitHandler: statusCode " + i);
+        }
+        if (i == 0) {
+            this.G.a(iBinder);
+            this.H.a(iBinder);
+            this.I.a(iBinder);
+            this.K.a(iBinder);
+            this.L.a(iBinder);
+            this.M.a(iBinder);
+            this.N.a(iBinder);
+            this.O.a(iBinder);
+            this.P.a(iBinder);
+            this.J.a(iBinder);
+            i = 0;
+        }
+        super.u(i, iBinder, bundle, i2);
+    }
+
+    @Override // gh0
+    public final boolean v() {
+        return !this.Q.b();
+    }
+
+    @Override // gh0
+    public final boolean x() {
+        return true;
     }
 }

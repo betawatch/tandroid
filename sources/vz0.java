@@ -1,20 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class vz0 implements tz0 {
-    public final d38 a;
+    public final l48 a;
     public final int b;
     public final int c;
     public int d;
     public short e;
 
-    public vz0(yl7 yl7Var) {
-        d38 d38Var = yl7Var.e;
-        this.a = d38Var;
-        d38Var.N(12);
-        this.c = d38Var.E() & es7.d4;
-        this.b = d38Var.E();
+    public vz0(jm7 jm7Var) {
+        l48 l48Var = jm7Var.e;
+        this.a = l48Var;
+        l48Var.N(12);
+        this.c = l48Var.E() & rt7.d4;
+        this.b = l48Var.E();
     }
 
     @Override // tz0
@@ -30,21 +30,21 @@ public final class vz0 implements tz0 {
     /* JADX WARN: Type inference failed for: r0v4, types: [int, short] */
     @Override // tz0
     public final int c() {
-        d38 d38Var = this.a;
+        l48 l48Var = this.a;
         int i = this.c;
         if (i == 8) {
-            return d38Var.A();
+            return l48Var.A();
         }
         if (i == 16) {
-            return d38Var.H();
+            return l48Var.H();
         }
         int i2 = this.d;
         this.d = i2 + 1;
         if (i2 % 2 != 0) {
             return this.e & 15;
         }
-        ?? A = d38Var.A();
+        ?? A = l48Var.A();
         this.e = A;
-        return (A & es7.O3) >> 4;
+        return (A & rt7.O3) >> 4;
     }
 }

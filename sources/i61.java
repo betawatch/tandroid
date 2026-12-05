@@ -4,7 +4,7 @@ import java.io.InputStream;
 import java.util.ArrayDeque;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class i61 {
     public static byte[] a(ArrayDeque arrayDeque, int i) {
@@ -44,7 +44,7 @@ public abstract class i61 {
                 i3 += read;
                 i2 += read;
             }
-            i = twe.d(i * (i < 4096 ? 4 : 2));
+            i = kye.d(i * (i < 4096 ? 4 : 2));
         }
         if (inputStream.read() == -1) {
             return a(arrayDeque, 2147483639);

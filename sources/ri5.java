@@ -1,57 +1,29 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class ri5 extends FrameLayout {
-    public final int a;
-    public final stb b;
-    public ArrayList c;
-    public final FrameLayout d;
-    public final qfc e;
-    public final lfc f;
-    public qic h;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class ri5 extends c4 {
+    public static final Parcelable.Creator<ri5> CREATOR = new htd(3);
+    public final String a;
+    public final byte[] b;
+    public final int c;
 
-    public ri5(int i, stb stbVar, Activity activity) {
-        super(activity);
-        this.a = i;
-        this.b = stbVar;
-        qfc qfcVar = new qfc(activity, i, 0, false, new ax4((Object) this, (byte) 11), new qi5(this), new qi5(this), stbVar);
-        this.e = qfcVar;
-        qfcVar.setClipToPadding(false);
-        lfc lfcVar = (lfc) qfcVar.getAdapter();
-        this.f = lfcVar;
-        lfcVar.r = false;
-        addView(qfcVar, -1, -1);
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.d = frameLayout;
-        ImageView imageView = new ImageView(activity);
-        int i2 = wtb.m6;
-        uub.s(imageView, i2, stbVar, PorterDuff.Mode.MULTIPLY);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.large_hashtags);
-        frameLayout.addView(imageView, sye.e(56, 56, 49));
-        TextView textView = new TextView(activity);
-        uub.X(textView, i2, stbVar);
-        textView.setText(qf6.M0(2131749099, null));
-        textView.setGravity(17);
-        frameLayout.addView(textView, sye.d(-2, -2.0f, 81, 0.0f, 56.0f, 0.0f, 0.0f));
-        addView(frameLayout, sye.e(210, -2, 17));
-        qfcVar.setEmptyView(frameLayout);
+    public ri5(int i, String str, byte[] bArr) {
+        this.a = str;
+        this.b = bArr;
+        this.c = i;
     }
 
-    public void setOnHashtagClickListener(qic qicVar) {
-        this.h = qicVar;
-    }
-
-    public void setOnScrollListener(fd9 fd9Var) {
-        this.e.j(fd9Var);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.l(parcel, 2, this.a);
+        q6f.c(parcel, 3, this.b);
+        q6f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        q6f.s(parcel, r);
     }
 }

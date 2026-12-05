@@ -3,16 +3,16 @@
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class aw extends tz7 {
+public final class aw extends a18 {
     public final /* synthetic */ cw c;
 
     public aw(cw cwVar) {
         this.c = cwVar;
     }
 
-    @Override // tz7
+    @Override // a18
     public final int b() {
         TL_iv.pageBlockSlideshow pageblockslideshow = this.c.e;
         if (pageblockslideshow == null) {
@@ -21,14 +21,14 @@ public final class aw extends tz7 {
         return pageblockslideshow.items.size();
     }
 
-    @Override // tz7
+    @Override // a18
     public final int c(Object obj) {
         return this.c.e.items.contains(((zv) obj).a) ? -1 : -2;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // tz7
-    public final Object e(goc gocVar, int i) {
+    @Override // a18
+    public final Object e(vpc vpcVar, int i) {
         kw kwVar;
         cw cwVar = this.c;
         qx qxVar = cwVar.y;
@@ -44,7 +44,7 @@ public final class aw extends tz7 {
             kwVar2.b(pageblockvideo, (lw) oVar.E.f(pageblockvideo.video_id), false, true);
             kwVar = kwVar2;
         }
-        gocVar.addView(kwVar);
+        vpcVar.addView(kwVar);
         zv zvVar = new zv();
         zvVar.b = kwVar;
         zvVar.a = pageBlock;

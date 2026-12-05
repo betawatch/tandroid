@@ -1,38 +1,15 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class gi3 extends qo2 {
-    public int E;
-    public final /* synthetic */ Drawable F;
-    public final /* synthetic */ Drawable G;
-    public final /* synthetic */ hk3 H;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gi3(hk3 hk3Var, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super(drawable, drawable2);
-        this.H = hk3Var;
-        this.F = drawable3;
-        this.G = drawable4;
-    }
-
-    @Override // qo2, android.graphics.drawable.Drawable
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class gi3 extends dm {
+    @Override // dm, android.graphics.drawable.Drawable
     public final void draw(Canvas canvas) {
-        hk3 hk3Var = this.H;
-        int i = hk3Var.b;
-        int f = hk3Var.f(i == 0 ? wtb.s8 : wtb.M8);
-        if (this.E != f) {
-            this.E = f;
-            int f2 = mo2.f(0.1f, hk3Var.f(i == 0 ? wtb.A8 : wtb.P8), f);
-            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-            this.F.setColorFilter(new PorterDuffColorFilter(f2, mode));
-            this.G.setColorFilter(new PorterDuffColorFilter(f, mode));
-        }
+        canvas.save();
+        canvas.translate(pl.M(-2.0f), pl.M(1.0f));
         super.draw(canvas);
+        canvas.restore();
     }
 }

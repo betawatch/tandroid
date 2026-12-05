@@ -1,43 +1,47 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.view.WindowInsetsAnimation;
+import android.widget.FrameLayout;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class cad {
-    public static final cad c;
-    public static final cad d;
-    public static final cad e;
-    public static final cad f;
-    public static final /* synthetic */ cad[] h;
-    public static final /* synthetic */ m64 n;
-    public final char a;
-    public final char b;
+public final class cad extends dad {
+    public final WindowInsetsAnimation e;
 
-    static {
-        cad cadVar = new cad("OBJ", 0, '{', '}');
-        c = cadVar;
-        cad cadVar2 = new cad("LIST", 1, '[', ']');
-        d = cadVar2;
-        cad cadVar3 = new cad("MAP", 2, '{', '}');
-        e = cadVar3;
-        cad cadVar4 = new cad("POLY_OBJ", 3, '[', ']');
-        f = cadVar4;
-        cad[] cadVarArr = {cadVar, cadVar2, cadVar3, cadVar4};
-        h = cadVarArr;
-        n = new m64(cadVarArr);
+    public cad(WindowInsetsAnimation windowInsetsAnimation) {
+        super(0, null, 0L);
+        this.e = windowInsetsAnimation;
     }
 
-    public cad(String str, int i, char c2, char c3) {
-        this.a = c2;
-        this.b = c3;
+    public static nu5 e(WindowInsetsAnimation.Bounds bounds) {
+        return nu5.c(bounds.getUpperBound());
     }
 
-    public static cad valueOf(String str) {
-        return (cad) Enum.valueOf(cad.class, str);
+    public static nu5 f(WindowInsetsAnimation.Bounds bounds) {
+        return nu5.c(bounds.getLowerBound());
     }
 
-    public static cad[] values() {
-        return (cad[]) h.clone();
+    public static void g(FrameLayout frameLayout, r9d r9dVar) {
+        frameLayout.setWindowInsetsAnimationCallback(new bad(r9dVar));
+    }
+
+    @Override // dad
+    public final long a() {
+        return this.e.getDurationMillis();
+    }
+
+    @Override // dad
+    public final float b() {
+        return this.e.getInterpolatedFraction();
+    }
+
+    @Override // dad
+    public final int c() {
+        return this.e.getTypeMask();
+    }
+
+    @Override // dad
+    public final void d(float f) {
+        this.e.setFraction(f);
     }
 }

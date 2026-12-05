@@ -5,18 +5,18 @@ import android.os.Parcelable;
 import j$.util.Objects;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class ei0 extends c4 {
-    public static final Parcelable.Creator<ei0> CREATOR = new jcd((byte) 21);
+    public static final Parcelable.Creator<ei0> CREATOR = new ydd((byte) 21);
     public final boolean a;
     public final byte[] b;
     public final String c;
 
     public ei0(boolean z, byte[] bArr, String str) {
         if (z) {
-            u2f.h(bArr);
-            u2f.h(str);
+            n4f.h(bArr);
+            n4f.h(str);
         }
         this.a = z;
         this.b = bArr;
@@ -40,11 +40,11 @@ public final class ei0 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 1, 4);
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 1, 4);
         parcel.writeInt(this.a ? 1 : 0);
-        v4f.c(parcel, 2, this.b);
-        v4f.l(parcel, 3, this.c);
-        v4f.s(parcel, r);
+        q6f.c(parcel, 2, this.b);
+        q6f.l(parcel, 3, this.c);
+        q6f.s(parcel, r);
     }
 }

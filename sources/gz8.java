@@ -1,53 +1,53 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.os.Build;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gz8 implements qic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lz8 b;
-    public final /* synthetic */ TL_stars.SavedStarGift c;
+public final class gz8 implements f35, o25 {
+    public final jm0 a;
 
-    public /* synthetic */ gz8(lz8 lz8Var, TL_stars.SavedStarGift savedStarGift, byte b) {
-        this.a = b;
-        this.b = lz8Var;
-        this.c = savedStarGift;
+    public gz8(jm0 jm0Var) {
+        this.a = jm0Var;
     }
 
-    @Override // qic
-    public final void a(Object obj) {
-        byte b = this.a;
-        TL_stars.SavedStarGift savedStarGift = this.c;
-        lz8 lz8Var = this.b;
-        byte b2 = 1;
-        switch (b) {
-            case 0:
-                lz8Var.a.e.b(new gz8(lz8Var, savedStarGift, b2), (String) obj);
-                break;
-            default:
-                TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) obj;
-                sla slaVar = lz8Var.a;
-                s2b s2bVar = slaVar.e;
-                int i = tL_starGiftCollection.collection_id;
-                s2bVar.getClass();
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(savedStarGift);
-                s2bVar.a(i, arrayList);
-                slaVar.f(true);
-                voc vocVar = slaVar.n;
-                int i2 = tL_starGiftCollection.collection_id;
-                vocVar.e(i2, slaVar.e.f(i2) + 1);
-                e eVar = slaVar.a;
-                if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).k3(true);
-                }
-                slaVar.q();
-                c41.b0(eVar).R(savedStarGift.gift.getDocument(), pl.U2(qf6.a0(null, null, 2131750346, q0b.o1(savedStarGift.gift), tL_starGiftCollection.title))).j();
-                break;
-        }
+    @Override // o25
+    public final int a() {
+        return ((o25) b()).a();
+    }
+
+    public final f35 b() {
+        e35 f = n25.f();
+        boolean z = f.a;
+        jm0 jm0Var = this.a;
+        return !z ? jm0Var.c : (!f.b || Build.VERSION.SDK_INT < 33) ? jm0Var.b : jm0Var.a;
+    }
+
+    @Override // o25
+    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        ((o25) b()).d(f, f2, i, canvas, rectF);
+    }
+
+    @Override // f35
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+        b().e(f, f2, f3, f4, canvas);
+    }
+
+    @Override // o25
+    public final int f() {
+        return ((o25) b()).f();
+    }
+
+    @Override // o25
+    public final int g() {
+        return ((o25) b()).g();
+    }
+
+    @Override // o25
+    public final boolean h() {
+        f35 b = b();
+        return (b instanceof o25) && ((o25) b).h();
     }
 }

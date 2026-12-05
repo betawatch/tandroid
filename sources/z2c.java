@@ -1,44 +1,27 @@
 // default package
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class z2c extends lc9 {
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public y2c e;
-    public int f;
-    public final /* synthetic */ a3c h;
-
-    public z2c(a3c a3cVar) {
-        this.h = a3cVar;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public enum z2c extends f4c {
+    public z2c() {
+        super("SelfClosingStartTag", 41);
     }
 
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
-        return true;
-    }
-
-    @Override // sc9
-    public final int b() {
-        return this.c.size();
-    }
-
-    @Override // sc9
-    public final void t(pd9 pd9Var, int i) {
-        ArrayList arrayList = this.c;
-        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i);
-        String str = (String) this.d.get(i);
-        wg5 wg5Var = (wg5) pd9Var.a;
-        wg5Var.e(chat, chat.title, str, i != arrayList.size() - 1);
-        wg5Var.c(this.h.x.contains(Long.valueOf(chat.id)), false);
-    }
-
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        return new wb9(new wg5(viewGroup.getContext(), 1, 0, false));
+    @Override // f4c
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        char d = jl1Var.d();
+        a2c a2cVar = f4c.a;
+        if (d == '>') {
+            p1cVar.i.l = true;
+            p1cVar.k();
+            p1cVar.c = a2cVar;
+        } else if (d == 65535) {
+            p1cVar.l(this);
+            p1cVar.c = a2cVar;
+        } else {
+            p1cVar.m(this);
+            jl1Var.q();
+            p1cVar.c = f4c.X;
+        }
     }
 }

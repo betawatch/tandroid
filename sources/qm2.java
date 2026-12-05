@@ -1,28 +1,23 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class qm2 {
+    public final rm2 a;
+    public final int b;
+    public final int c;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public abstract class qm2 implements InputFilter {
-    public final short a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public qm2(int i) {
-        this.a = i;
+    public qm2(rm2 rm2Var, int i, int i2) {
+        this.a = rm2Var;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // android.text.InputFilter
-    public CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        int codePointCount = this.a - (Character.codePointCount(spanned, 0, spanned.length()) - Character.codePointCount(spanned, i3, i4));
-        if (codePointCount <= 0) {
-            return "";
-        }
-        if (codePointCount >= Character.codePointCount(charSequence, i, i2)) {
-            return null;
-        }
-        int i5 = codePointCount + i;
-        return (Character.isHighSurrogate(charSequence.charAt(i5 + (-1))) && (i5 = i5 + (-1)) == i) ? "" : charSequence.subSequence(i, i5);
+    public final float a(float f) {
+        return (f / this.a.d[this.c]) * this.b;
+    }
+
+    public final float b(float f) {
+        return (f / this.a.d[this.c]) * (this.b + 1);
     }
 }

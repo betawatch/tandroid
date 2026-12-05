@@ -1,83 +1,116 @@
 // default package
 
-import android.content.Context;
-import java.util.UUID;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.Set;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ohe {
-    public static final ki6 i = new ki6("ClientCastAnalytics", null);
-    public static final boolean j = true;
-    public final ofa a;
-    public final ipd b;
-    public final zhd c;
-    public Long e;
-    public fbc g;
-    public byte h = 1;
-    public final String d = UUID.randomUUID().toString();
-    public final ExecutorService f = Executors.unconfigurableExecutorService(Executors.newCachedThreadPool());
+public abstract class ohe extends hcd implements Set, j$.util.Set {
+    public static final /* synthetic */ int r = 0;
+    public transient sge n;
 
-    public ohe(Context context, jd4 jd4Var, ofa ofaVar, ipd ipdVar, zhd zhdVar) {
-        this.a = ofaVar;
-        this.b = ipdVar;
-        this.c = zhdVar;
+    public static int y(int i) {
+        int max = Math.max(i, 2);
+        if (max < 751619276) {
+            int highestOneBit = Integer.highestOneBit(max - 1);
+            do {
+                highestOneBit <<= 1;
+            } while (highestOneBit * 0.7d < max);
+            return highestOneBit;
+        }
+        if (max < 1073741824) {
+            return TLObject.FLAG_30;
+        }
+        zf6.i("collection too large");
+        return 0;
     }
 
-    public final void a(final gff gffVar, final int i2) {
-        this.f.execute(new Runnable() { // from class: fae
-            /* JADX WARN: Removed duplicated region for block: B:13:0x0075  */
-            /* JADX WARN: Removed duplicated region for block: B:16:? A[RETURN, SYNTHETIC] */
-            @Override // java.lang.Runnable
-            /*
-                Code decompiled incorrectly, please refer to instructions dump.
-            */
-            public final void run() {
-                na0 na0Var;
-                fbc fbcVar;
-                eff n = gff.n(gffVar);
-                ohe oheVar = ohe.this;
-                String str = oheVar.d;
-                n.c();
-                gff.v((gff) n.b, str);
-                n.c();
-                gff.w((gff) n.b, str);
-                Long l = oheVar.e;
-                if (l != null) {
-                    int longValue = (int) l.longValue();
-                    n.c();
-                    gff.x((gff) n.b, longValue);
+    public static ohe z(int i, Object... objArr) {
+        if (i == 0) {
+            return cke.G;
+        }
+        if (i == 1) {
+            Object obj = objArr[0];
+            obj.getClass();
+            return new oke(obj);
+        }
+        int y = y(i);
+        Object[] objArr2 = new Object[y];
+        int i2 = y - 1;
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 0; i5 < i; i5++) {
+            Object obj2 = objArr[i5];
+            if (obj2 == null) {
+                b8d.i(io9.j(i5, "at index "));
+                return null;
+            }
+            int hashCode = obj2.hashCode();
+            int a = zef.a(hashCode);
+            while (true) {
+                int i6 = a & i2;
+                Object obj3 = objArr2[i6];
+                if (obj3 == null) {
+                    objArr[i4] = obj2;
+                    objArr2[i6] = obj2;
+                    i3 += hashCode;
+                    i4++;
+                    break;
                 }
-                gff gffVar2 = (gff) n.a();
-                byte b = oheVar.h;
-                int i3 = b - 1;
-                na0 na0Var2 = null;
-                if (b == 0) {
-                    throw null;
-                }
-                short s = i2;
-                if (i3 != 0) {
-                    if (i3 == 1) {
-                        na0Var = new na0(Integer.valueOf(s - 1), gffVar2, wr8.a, null);
-                    }
-                    ohe.i.b("analytics event: %s", na0Var2);
-                    u2f.h(na0Var2);
-                    fbcVar = oheVar.g;
-                    if (fbcVar == null) {
-                        fbcVar.a(na0Var2, new knb((byte) 20));
-                        return;
-                    }
-                    return;
-                }
-                na0Var = new na0(Integer.valueOf(s - 1), gffVar2, wr8.b, null);
-                na0Var2 = na0Var;
-                ohe.i.b("analytics event: %s", na0Var2);
-                u2f.h(na0Var2);
-                fbcVar = oheVar.g;
-                if (fbcVar == null) {
+                if (!obj3.equals(obj2)) {
+                    a++;
                 }
             }
-        });
+        }
+        Arrays.fill(objArr, i4, i, (Object) null);
+        if (i4 == 1) {
+            Object obj4 = objArr[0];
+            obj4.getClass();
+            return new oke(obj4);
+        }
+        if (y(i4) < y / 2) {
+            return z(i4, objArr);
+        }
+        int length = objArr.length;
+        if (i4 < (length >> 1) + (length >> 2)) {
+            objArr = Arrays.copyOf(objArr, i4);
+        }
+        return new cke(i3, i2, i4, objArr, objArr2);
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if ((obj instanceof ohe) && (this instanceof cke) && (((ohe) obj) instanceof cke) && hashCode() != obj.hashCode()) {
+            return false;
+        }
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
+        }
+        return i;
     }
 }

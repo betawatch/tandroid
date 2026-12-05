@@ -1,92 +1,22 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.view.ViewParent;
-import android.webkit.WebView;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ix3 extends WebView {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ KeyEvent.Callback c;
+public final class ix3 implements DialogInterface.OnShowListener {
+    public final /* synthetic */ nx3 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ix3(KeyEvent.Callback callback, Context context, Context context2, byte b) {
-        super(context);
-        this.a = b;
-        this.c = callback;
-        this.b = context2;
+    public ix3(nx3 nx3Var) {
+        this.a = nx3Var;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                super.draw(canvas);
-                ViewParent parent = getParent();
-                qh8 qh8Var = (qh8) this.c;
-                if (parent != qh8Var && qh8Var.h.getVisibility() == 0) {
-                    canvas.drawColor(-16777216);
-                    qh8Var.j(canvas, getWidth(), getHeight());
-                    break;
-                }
-                break;
-            default:
-                super.draw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.webkit.WebView, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 0:
-                pl.u((Activity) this.b, true);
-                super.onAttachedToWindow();
-                break;
-            default:
-                pl.u(this.b, true);
-                super.onAttachedToWindow();
-                break;
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 0:
-                pl.u((Activity) this.b, false);
-                super.onDetachedFromWindow();
-                break;
-            default:
-                pl.u(this.b, false);
-                super.onDetachedFromWindow();
-                break;
-        }
-    }
-
-    @Override // android.webkit.WebView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                boolean onTouchEvent = super.onTouchEvent(motionEvent);
-                if (onTouchEvent) {
-                    int action = motionEvent.getAction();
-                    mx3 mx3Var = (mx3) this.c;
-                    if (action == 1) {
-                        mx3Var.C0 = false;
-                    } else {
-                        mx3Var.C0 = true;
-                    }
-                }
-                return onTouchEvent;
-            default:
-                return super.onTouchEvent(motionEvent);
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
+        nx3 nx3Var = this.a;
+        o6d o6dVar = nx3Var.i1;
+        if (nx3Var.C0() && o6dVar.f()) {
+            o6dVar.getViewTreeObserver().addOnPreDrawListener(new gb(this, (byte) 2));
         }
     }
 }

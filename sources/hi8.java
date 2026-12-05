@@ -1,121 +1,39 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public interface hi8 {
-    void A(int i);
+public final class hi8 extends yn4 {
+    public final /* synthetic */ qj4 e;
+    public final /* synthetic */ PhotoViewer f;
 
-    CharSequence B(int i);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hi8(PhotoViewer photoViewer, qj4 qj4Var) {
+        super(false);
+        this.f = photoViewer;
+        this.e = qj4Var;
+    }
 
-    void C();
+    @Override // l5a
+    public final CharSequence d() {
+        PhotoViewer photoViewer = this.f;
+        int[] iArr = photoViewer.m3;
+        String str = ag6.G(iArr[0], "Minutes", new Object[0]) + ' ' + ag6.G(iArr[1], "Seconds", new Object[0]);
+        int[] iArr2 = photoViewer.n3;
+        return ag6.a0("AccDescrPlayerDuration", null, 2131754801, str, ag6.G(iArr2[0], "Minutes", new Object[0]) + ' ' + ag6.G(iArr2[1], "Seconds", new Object[0]));
+    }
 
-    int D(int i, pkc pkcVar);
+    @Override // yn4
+    public final float k() {
+        return this.f.q3.c();
+    }
 
-    void E(boolean z);
-
-    void F();
-
-    int G();
-
-    boolean H();
-
-    void I();
-
-    boolean J();
-
-    boolean K();
-
-    void L(int i, pkc pkcVar, boolean z, int i2, int i3, boolean z2);
-
-    ii8 M(u87 u87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2);
-
-    boolean N();
-
-    boolean O();
-
-    boolean P();
-
-    boolean Q();
-
-    int R(Object obj);
-
-    int S(int i);
-
-    boolean T();
-
-    boolean U();
-
-    u87 V();
-
-    void W();
-
-    void X(int i);
-
-    void Y(cw1 cw1Var);
-
-    void Z(int i);
-
-    long a();
-
-    boolean a0();
-
-    boolean b();
-
-    void b0(int i);
-
-    void c(pkc pkcVar);
-
-    String c0();
-
-    ArrayList d();
-
-    CharSequence d0(int i);
-
-    void e();
-
-    void f(CharSequence charSequence);
-
-    void g(String str, String str2, boolean z);
-
-    boolean h();
-
-    boolean i();
-
-    void j();
-
-    hr5 k(int i);
-
-    boolean l();
-
-    void m();
-
-    void n();
-
-    boolean o();
-
-    boolean p();
-
-    boolean q();
-
-    void r();
-
-    boolean s();
-
-    boolean t();
-
-    HashMap u();
-
-    boolean v();
-
-    boolean w(int i);
-
-    int x();
-
-    boolean y();
-
-    boolean z();
+    @Override // yn4
+    public final void l(float f) {
+        this.e.g(f);
+        PhotoViewer photoViewer = this.f;
+        photoViewer.q3.h(false, f);
+        photoViewer.r3.invalidate();
+    }
 }

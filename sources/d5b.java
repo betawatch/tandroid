@@ -1,108 +1,61 @@
 // default package
 
-import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
-import java.util.ArrayList;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class d5b extends ooc {
-    public final Context a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final stb e;
-    public final long f;
-    public qc9 g;
-    public f25 h;
-    public final ArrayList i = new ArrayList();
+public final /* synthetic */ class d5b implements View.OnClickListener {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ yjc c;
+    public final /* synthetic */ b61 d;
+    public final /* synthetic */ EditTextBoldCursor e;
+    public final /* synthetic */ ly0[] f;
 
-    public d5b(Context context, int i, boolean z, long j, int i2, stb stbVar) {
-        this.a = context;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
-        this.e = stbVar;
-        this.f = j;
-        i();
+    public /* synthetic */ d5b(boolean[] zArr, yjc yjcVar, b61 b61Var, EditTextBoldCursor editTextBoldCursor, ly0[] ly0VarArr) {
+        this.b = zArr;
+        this.c = yjcVar;
+        this.d = b61Var;
+        this.e = editTextBoldCursor;
+        this.f = ly0VarArr;
     }
 
-    @Override // ooc
-    public final void b(View view, int i, int i2) {
-        qc9 qc9Var = this.g;
-        if (qc9Var != null) {
-            qc9Var.K(view);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        ly0[] ly0VarArr = this.f;
+        EditTextBoldCursor editTextBoldCursor = this.e;
+        b61 b61Var = this.d;
+        yjc yjcVar = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    String obj = editTextBoldCursor.getText().toString();
+                    zArr[0] = true;
+                    b61Var.setLoading(true);
+                    yjcVar.a(Long.valueOf(TextUtils.isEmpty(obj) ? 0L : Long.parseLong(obj)), new f5b(editTextBoldCursor, ly0VarArr, (byte) 2));
+                    break;
+                }
+                break;
+            default:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    b61Var.setLoading(true);
+                    yjcVar.a(0L, new mza(zArr, editTextBoldCursor, ly0VarArr, (byte) 9));
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // ooc
-    public final View d(int i) {
-        c5b c5bVar = new c5b(this.a, this.c, this.f, i, this.b, this.d, this.e);
-        if (this.g != null) {
-            c5bVar.setClipChildren(false);
-            c5bVar.setClipToPadding(false);
-            qfc qfcVar = c5bVar.a;
-            qfcVar.setClipToPadding(false);
-            qfcVar.z1(pl.M(12.0f), pl.M(16.0f), false);
-            qfcVar.g3.r = false;
-            qfcVar.setCaptureSectionsDecoratorAllowed(true);
-            qfcVar.setOverScrollMode(0);
-            f25 f25Var = this.h;
-            if (f25Var != null) {
-                f25Var.b(qfcVar);
-            }
-        }
-        return c5bVar;
-    }
-
-    @Override // ooc
-    public final int e() {
-        return this.i.size();
-    }
-
-    @Override // ooc
-    public final CharSequence g(int i) {
-        int h = h(i);
-        return h != 0 ? h != 1 ? h != 2 ? "" : qf6.M0(2131744558, null) : qf6.M0(2131744559, null) : qf6.M0(2131744560, null);
-    }
-
-    @Override // ooc
-    public final int h(int i) {
-        if (i < 0) {
-            return 0;
-        }
-        ArrayList arrayList = this.i;
-        if (i < arrayList.size()) {
-            return ((cec) arrayList.get(i)).A;
-        }
-        return 0;
-    }
-
-    public final void i() {
-        ArrayList arrayList = this.i;
-        arrayList.clear();
-        long j = this.f;
-        int i = this.b;
-        if (j == 0) {
-            c3b v = c3b.v(i, this.c);
-            arrayList.add(cec.E(0));
-            if (v.K(1)) {
-                arrayList.add(cec.E(1));
-            }
-            if (v.K(2)) {
-                arrayList.add(cec.E(2));
-                return;
-            }
-            return;
-        }
-        ju0 g = ju0.g(i);
-        arrayList.add(cec.E(0));
-        if (!g.k(j).a[1].isEmpty()) {
-            arrayList.add(cec.E(1));
-        }
-        if (g.k(j).a[2].isEmpty()) {
-            return;
-        }
-        arrayList.add(cec.E(2));
+    public /* synthetic */ d5b(boolean[] zArr, yjc yjcVar, EditTextBoldCursor editTextBoldCursor, b61 b61Var, ly0[] ly0VarArr) {
+        this.b = zArr;
+        this.c = yjcVar;
+        this.e = editTextBoldCursor;
+        this.d = b61Var;
+        this.f = ly0VarArr;
     }
 }

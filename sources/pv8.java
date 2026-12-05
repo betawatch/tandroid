@@ -1,48 +1,38 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class pv8 implements ef2 {
-    public final /* synthetic */ TLRPC.Chat a;
-    public final /* synthetic */ hf2 b;
-    public final /* synthetic */ ProfileActivity c;
+public enum pv8 {
+    d(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "MESSAGE"),
+    e(R.drawable.filled_profile_mute_24, R.drawable.outline_profile_mute_24, "NOTIFICATION_MUTE"),
+    f(R.drawable.filled_profile_unmute_24, R.drawable.outline_profile_unmute_24, "NOTIFICATION_UNMUTE"),
+    h(R.drawable.filled_profile_message_24, R.drawable.outline_profile_message_24, "DISCUSS"),
+    n(R.drawable.gift, R.drawable.input_gift_s, "GIFT"),
+    r(R.drawable.action_share, R.drawable.msg_share, "SHARE"),
+    s(R.drawable.filled_profile_call_24, R.drawable.outline_profile_call_24, "CALL"),
+    w(R.drawable.filled_profile_video_24, R.drawable.outline_profile_video_24, "VIDEO"),
+    x(R.drawable.filled_profile_member_24, R.drawable.outline_profile_member_24, "JOIN"),
+    y(R.drawable.report, R.drawable.msg_report, "REPORT"),
+    E(R.drawable.leave, R.drawable.leave, "LEAVE"),
+    F(R.drawable.live_stream, R.drawable.live_stream, "VOICE_CHAT"),
+    G(R.drawable.live_stream, R.drawable.live_stream, "STREAM"),
+    H(R.drawable.filled_profile_story, R.drawable.outline_profile_story, "STORY"),
+    I(R.drawable.filled_profile_stop_24, R.drawable.outline_profile_stop_24, "STOP"),
+    J(R.drawable.filled_profile_photo, R.drawable.outline_profile_photo, "SET_PHOTO"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF16(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_USERNAME"),
+    K(R.drawable.filled_profile_edit_24, R.drawable.outline_profile_edit_24, "EDIT_INFO"),
+    L(R.drawable.filled_profile_settings, R.drawable.outline_profile_settings, "SETTINGS");
 
-    public pv8(ProfileActivity profileActivity, TLRPC.Chat chat, hf2 hf2Var) {
-        this.c = profileActivity;
-        this.a = chat;
-        this.b = hf2Var;
-    }
+    public final int a;
+    public final int b;
+    public final int c;
 
-    @Override // ef2
-    public final void a(TLRPC.User user) {
-        ProfileActivity profileActivity = this.c;
-        profileActivity.M.m(-profileActivity.f1, user, profileActivity.F2.megagroup ? 10 : 9);
-    }
-
-    @Override // ef2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.Chat chat;
-        ProfileActivity profileActivity = this.c;
-        profileActivity.removeSelfFromStack();
-        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1));
-        if (X1 == null || (chat = this.a) == null || profileActivity.e1 == 0) {
-            return;
-        }
-        hf2 hf2Var = this.b;
-        if (!hf2Var.R || hf2Var.getParentLayout() == null) {
-            return;
-        }
-        for (e eVar : hf2Var.getParentLayout().getFragmentStack()) {
-            if (eVar instanceof yg1) {
-                yg1 yg1Var = (yg1) eVar;
-                yg1Var.Z0();
-                pl.e3(new bb8(yg1Var, X1, chat, (byte) 14));
-                return;
-            }
-        }
+    pv8(int i, int i2, String str) {
+        this.a = r2;
+        this.b = i;
+        this.c = i2;
     }
 }

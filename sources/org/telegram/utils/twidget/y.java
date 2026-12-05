@@ -22,8 +22,8 @@ import java.util.IdentityHashMap;
 import org.json.JSONArray;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
 public final class y {
     public final RectF A;
     public final RectF B;
@@ -106,14 +106,14 @@ public final class y {
         return (long) Math.min(ceil * ceil2, 1.0E15d);
     }
 
-    public static float k(sn2 sn2Var, RectF rectF) {
-        int[] iArr = (int[]) sn2Var.b;
+    public static float k(rn2 rn2Var, RectF rectF) {
+        int[] iArr = (int[]) rn2Var.b;
         float f = 0.0f;
         float f2 = 0.0f;
         float f3 = 0.0f;
         float f4 = 0.0f;
         for (int i = 0; i < iArr.length; i++) {
-            float max = Math.max(0.0f, ((float[]) sn2Var.f)[i]);
+            float max = Math.max(0.0f, ((float[]) rn2Var.f)[i]);
             int i2 = iArr[i];
             if (i2 == 0) {
                 float f5 = max * 3.0f;
@@ -122,8 +122,8 @@ public final class y {
                 f3 += f5;
                 f4 += f5;
             } else if (i2 == 9) {
-                float f6 = ((float[]) sn2Var.d)[i];
-                float f7 = ((float[]) sn2Var.e)[i];
+                float f6 = ((float[]) rn2Var.d)[i];
+                float f7 = ((float[]) rn2Var.e)[i];
                 float f8 = max * 1.5f;
                 f = Math.max(f, f8 - f6);
                 f3 = Math.max(f3, f6 + f8);
@@ -135,17 +135,17 @@ public final class y {
         return Math.max(Math.max(f, f3), Math.max(f2, f4));
     }
 
-    public static sn2 l(md mdVar) {
+    public static rn2 l(md mdVar) {
         int a0 = mdVar.a0(64, 5);
-        sn2 sn2Var = new sn2(a0);
+        rn2 rn2Var = new rn2(a0);
         for (int i = 0; i < a0; i++) {
-            ((int[]) sn2Var.b)[i] = mdVar.l0();
-            ((float[]) sn2Var.f)[i] = mdVar.e0();
-            ((float[]) sn2Var.d)[i] = mdVar.e0();
-            ((float[]) sn2Var.e)[i] = mdVar.e0();
-            ((int[]) sn2Var.c)[i] = mdVar.l0();
+            ((int[]) rn2Var.b)[i] = mdVar.l0();
+            ((float[]) rn2Var.f)[i] = mdVar.e0();
+            ((float[]) rn2Var.d)[i] = mdVar.e0();
+            ((float[]) rn2Var.e)[i] = mdVar.e0();
+            ((int[]) rn2Var.c)[i] = mdVar.l0();
         }
-        return sn2Var;
+        return rn2Var;
     }
 
     public static void n(md mdVar, int i, int[] iArr, float[] fArr) {
@@ -243,14 +243,14 @@ public final class y {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void f(Canvas canvas, p6d p6dVar, int i, l7d l7dVar, float f, boolean z) {
-        xta xtaVar;
+    public final void f(Canvas canvas, f8d f8dVar, int i, b9d b9dVar, float f, boolean z) {
+        kva kvaVar;
         int i2;
         Matrix matrix;
         ArrayList arrayList;
-        xta xtaVar2;
+        kva kvaVar2;
         Paint paint;
-        xta xtaVar3;
+        kva kvaVar3;
         int i3;
         Shader shader;
         int i4;
@@ -281,27 +281,27 @@ public final class y {
         int i15;
         BlurMaskFilter blurMaskFilter;
         float f7;
-        xta xtaVar4;
-        int[] iArr = p6dVar.f;
-        xta xtaVar5 = new xta(canvas);
-        Matrix matrix3 = (Matrix) xtaVar5.f;
-        ArrayList arrayList2 = (ArrayList) xtaVar5.h;
-        md mdVar = new md(p6dVar);
+        kva kvaVar4;
+        int[] iArr = f8dVar.f;
+        kva kvaVar5 = new kva(canvas);
+        Matrix matrix3 = (Matrix) kvaVar5.f;
+        ArrayList arrayList2 = (ArrayList) kvaVar5.h;
+        md mdVar = new md(f8dVar);
         int i16 = 0;
         while (i16 < i) {
-            Canvas canvas2 = (Canvas) xtaVar5.d;
+            Canvas canvas2 = (Canvas) kvaVar5.d;
             int l0 = mdVar.l0();
-            int i17 = l0 & es7.d4;
+            int i17 = l0 & rt7.d4;
             int i18 = l0 >>> 8;
             int i19 = i18 & 1;
             RectF rectF2 = this.p;
             if (i19 != 0) {
                 float e0 = mdVar.e0();
                 float e02 = mdVar.e0();
-                xtaVar = xtaVar5;
+                kvaVar = kvaVar5;
                 rectF2.set(e0, e02, e0 + mdVar.e0(), e02 + mdVar.e0());
             } else {
-                xtaVar = xtaVar5;
+                kvaVar = kvaVar5;
                 rectF2.setEmpty();
             }
             boolean z4 = (i18 & 2) != 0;
@@ -333,7 +333,7 @@ public final class y {
                 case 0:
                     matrix = matrix3;
                     arrayList = arrayList2;
-                    xtaVar2 = xtaVar;
+                    kvaVar2 = kvaVar;
                     int l02 = mdVar.l0();
                     if (this.t) {
                         canvas2.save();
@@ -346,14 +346,14 @@ public final class y {
                         canvas2.restore();
                     }
                     i16 = i20 + 1;
-                    xtaVar5 = xtaVar2;
+                    kvaVar5 = kvaVar2;
                     iArr = iArr2;
                     arrayList2 = arrayList;
                     matrix3 = matrix;
                 case 1:
                     matrix = matrix3;
                     arrayList = arrayList2;
-                    xtaVar2 = xtaVar;
+                    kvaVar2 = kvaVar;
                     paint2.setColor(mdVar.l0());
                     paint2.setStrokeWidth(mdVar.e0());
                     paint2.setStrokeCap(Paint.Cap.BUTT);
@@ -361,27 +361,27 @@ public final class y {
                     paint2.setPathEffect(null);
                     d(canvas2, paint2);
                     i16 = i20 + 1;
-                    xtaVar5 = xtaVar2;
+                    kvaVar5 = kvaVar2;
                     iArr = iArr2;
                     arrayList2 = arrayList;
                     matrix3 = matrix;
                 case 2:
                     matrix = matrix3;
                     arrayList = arrayList2;
-                    xtaVar2 = xtaVar;
+                    kvaVar2 = kvaVar;
                     int l03 = mdVar.l0();
                     paint3.setShader(null);
                     paint3.setColor(l03);
                     canvas2.drawOval(rectF2, paint3);
                     i16 = i20 + 1;
-                    xtaVar5 = xtaVar2;
+                    kvaVar5 = kvaVar2;
                     iArr = iArr2;
                     arrayList2 = arrayList;
                     matrix3 = matrix;
                 case 3:
                     matrix = matrix3;
                     arrayList = arrayList2;
-                    xtaVar2 = xtaVar;
+                    kvaVar2 = kvaVar;
                     int l04 = mdVar.l0();
                     float e05 = mdVar.e0();
                     rectF5.set(rectF2);
@@ -394,20 +394,20 @@ public final class y {
                     paint2.setPathEffect(null);
                     canvas2.drawOval(rectF5, paint2);
                     i16 = i20 + 1;
-                    xtaVar5 = xtaVar2;
+                    kvaVar5 = kvaVar2;
                     iArr = iArr2;
                     arrayList2 = arrayList;
                     matrix3 = matrix;
                 case 4:
                     matrix = matrix3;
                     arrayList = arrayList2;
-                    xtaVar2 = xtaVar;
+                    kvaVar2 = kvaVar;
                     int l05 = mdVar.l0();
                     int l06 = mdVar.l0();
                     float e06 = mdVar.e0();
                     float e07 = mdVar.e0();
                     int l07 = mdVar.l0();
-                    Paint deviceFont = l7dVar.deviceFont(l06);
+                    Paint deviceFont = b9dVar.deviceFont(l06);
                     if (deviceFont == null) {
                         paint = null;
                     } else {
@@ -423,18 +423,18 @@ public final class y {
                     }
                     if (paint != null) {
                         if (l07 >= 0) {
-                            String[] strArr = p6dVar.g;
+                            String[] strArr = f8dVar.g;
                             if (l07 < strArr.length) {
                                 int i21 = iArr2[l07];
                                 int i22 = this.x;
                                 if (i21 <= TLObject.FLAG_20 - i22) {
                                     this.x = i22 + i21;
                                     if (l07 < 0 || l07 >= strArr.length) {
-                                        throw p6d.a();
+                                        throw f8d.a();
                                     }
                                     String str = strArr[l07];
                                     if (str == null) {
-                                        str = new String(p6dVar.a.array(), p6dVar.e[l07], iArr2[l07], StandardCharsets.UTF_8);
+                                        str = new String(f8dVar.a.array(), f8dVar.e[l07], iArr2[l07], StandardCharsets.UTF_8);
                                         strArr[l07] = str;
                                     }
                                     paint.setColor(l05);
@@ -449,11 +449,11 @@ public final class y {
                                 }
                             }
                         }
-                        throw p6d.a();
+                        throw f8d.a();
                     }
                     continue;
                     i16 = i20 + 1;
-                    xtaVar5 = xtaVar2;
+                    kvaVar5 = kvaVar2;
                     iArr = iArr2;
                     arrayList2 = arrayList;
                     matrix3 = matrix;
@@ -461,12 +461,12 @@ public final class y {
                 case 5:
                     matrix = matrix3;
                     arrayList = arrayList2;
-                    xtaVar2 = xtaVar;
+                    kvaVar2 = kvaVar;
                     if (mdVar.l0() == 0) {
                         i2 = 0;
                     }
                     int l08 = mdVar.l0();
-                    Bitmap canvas3 = i2 != 0 ? l7dVar.canvas(l08) : l7dVar.image(l08);
+                    Bitmap canvas3 = i2 != 0 ? b9dVar.canvas(l08) : b9dVar.image(l08);
                     if (canvas3 != null) {
                         canvas2.save();
                         if (this.t) {
@@ -484,7 +484,7 @@ public final class y {
                         canvas2.restore();
                     }
                     i16 = i20 + 1;
-                    xtaVar5 = xtaVar2;
+                    kvaVar5 = kvaVar2;
                     iArr = iArr2;
                     arrayList2 = arrayList;
                     matrix3 = matrix;
@@ -493,7 +493,7 @@ public final class y {
                 case 8:
                     matrix = matrix3;
                     arrayList = arrayList2;
-                    xta xtaVar6 = xtaVar;
+                    kva kvaVar6 = kvaVar;
                     mdVar.f0(4, fArr5);
                     float f10 = fArr5[0];
                     float f11 = fArr5[1];
@@ -501,10 +501,10 @@ public final class y {
                     float f13 = fArr5[3];
                     int a0 = mdVar.a0(TLObject.FLAG_12, 2);
                     if (a0 == 0) {
-                        xtaVar2 = xtaVar6;
+                        kvaVar2 = kvaVar6;
                     } else {
                         int max = Math.max(2, a0);
-                        xtaVar2 = xtaVar6;
+                        kvaVar2 = kvaVar6;
                         int[] iArr3 = new int[max];
                         float[] fArr6 = a0 == 1 ? new float[]{0.0f, 1.0f} : new float[a0];
                         n(mdVar, a0, iArr3, fArr6);
@@ -574,17 +574,17 @@ public final class y {
                         canvas2.restore();
                     }
                     i16 = i20 + 1;
-                    xtaVar5 = xtaVar2;
+                    kvaVar5 = kvaVar2;
                     iArr = iArr2;
                     arrayList2 = arrayList;
                     matrix3 = matrix;
                 case 9:
                     matrix = matrix3;
                     arrayList = arrayList2;
-                    xtaVar3 = xtaVar;
+                    kvaVar3 = kvaVar;
                     boolean z6 = mdVar.l0() != 0;
                     canvas2.save();
-                    xtaVar3.u(false);
+                    kvaVar3.u(false);
                     Path path3 = this.f;
                     if (z6) {
                         m(mdVar, path3);
@@ -592,9 +592,9 @@ public final class y {
                         o(rectF2, path3);
                     }
                     canvas2.clipPath(path3);
-                    xtaVar2 = xtaVar3;
+                    kvaVar2 = kvaVar3;
                     i16 = i20 + 1;
-                    xtaVar5 = xtaVar2;
+                    kvaVar5 = kvaVar2;
                     iArr = iArr2;
                     arrayList2 = arrayList;
                     matrix3 = matrix;
@@ -602,19 +602,19 @@ public final class y {
                 case 13:
                     matrix = matrix3;
                     arrayList = arrayList2;
-                    xtaVar3 = xtaVar;
-                    if (xtaVar3.a > 0) {
-                        xtaVar3.t();
+                    kvaVar3 = kvaVar;
+                    if (kvaVar3.a > 0) {
+                        kvaVar3.t();
                     }
-                    xtaVar2 = xtaVar3;
+                    kvaVar2 = kvaVar3;
                     i16 = i20 + 1;
-                    xtaVar5 = xtaVar2;
+                    kvaVar5 = kvaVar2;
                     iArr = iArr2;
                     arrayList2 = arrayList;
                     matrix3 = matrix;
                 case 11:
                     arrayList = arrayList2;
-                    xtaVar3 = xtaVar;
+                    kvaVar3 = kvaVar;
                     Matrix matrix4 = matrix3;
                     if (mdVar.l0() != 0) {
                         Path path4 = this.e;
@@ -756,9 +756,9 @@ public final class y {
                     } else {
                         matrix = matrix4;
                     }
-                    xtaVar2 = xtaVar3;
+                    kvaVar2 = kvaVar3;
                     i16 = i20 + 1;
-                    xtaVar5 = xtaVar2;
+                    kvaVar5 = kvaVar2;
                     iArr = iArr2;
                     arrayList2 = arrayList;
                     matrix3 = matrix;
@@ -766,7 +766,7 @@ public final class y {
                 case 12:
                     Matrix matrix5 = matrix3;
                     arrayList = arrayList2;
-                    xta xtaVar7 = xtaVar;
+                    kva kvaVar7 = kvaVar;
                     mdVar.f0(6, fArr5);
                     float e09 = mdVar.e0();
                     int i29 = mdVar.l0() != 0 ? i2 : 0;
@@ -796,7 +796,7 @@ public final class y {
                             rectF5.inset(-1.0f, -1.0f);
                             rectF = rectF5;
                         }
-                        if (xtaVar7.c >= 32) {
+                        if (kvaVar7.c >= 32) {
                             z3 = isEmpty;
                             i13 = i29;
                             matrix2 = matrix5;
@@ -834,21 +834,21 @@ public final class y {
                         }
                         z2 = i2;
                     }
-                    xtaVar7.u(z2);
+                    kvaVar7.u(z2);
                     canvas2.concat(matrix6);
                     matrix2.preConcat(matrix6);
                     if (i13 != 0) {
                         canvas2.clipRect(0, 0, 0, 0);
                     }
-                    xtaVar2 = xtaVar7;
+                    kvaVar2 = kvaVar7;
                     matrix = matrix2;
                     i16 = i20 + 1;
-                    xtaVar5 = xtaVar2;
+                    kvaVar5 = kvaVar2;
                     iArr = iArr2;
                     arrayList2 = arrayList;
                     matrix3 = matrix;
                 case 14:
-                    xtaVar3 = xtaVar;
+                    kvaVar3 = kvaVar;
                     int l015 = mdVar.l0();
                     mdVar.f0(4, fArr5);
                     int i30 = mdVar.l0() != 0 ? i2 : 0;
@@ -963,27 +963,27 @@ public final class y {
                             paint4.setMaskFilter(null);
                         }
                     }
-                    xtaVar2 = xtaVar3;
+                    kvaVar2 = kvaVar3;
                     i16 = i20 + 1;
-                    xtaVar5 = xtaVar2;
+                    kvaVar5 = kvaVar2;
                     iArr = iArr2;
                     arrayList2 = arrayList;
                     matrix3 = matrix;
                     break;
                 case 15:
-                    xtaVar4 = xtaVar;
-                    sn2 l = l(mdVar);
-                    k7d k7dVar = new k7d();
-                    k7dVar.a = (Canvas) xtaVar4.d;
-                    k7dVar.b = xtaVar4.a;
-                    arrayList2.add(k7dVar);
-                    if (((int[]) l.b).length != 0 && xtaVar4.b < 16 && this.v < 64) {
+                    kvaVar4 = kvaVar;
+                    rn2 l = l(mdVar);
+                    a9d a9dVar = new a9d();
+                    a9dVar.a = (Canvas) kvaVar4.d;
+                    a9dVar.b = kvaVar4.a;
+                    arrayList2.add(a9dVar);
+                    if (((int[]) l.b).length != 0 && kvaVar4.b < 16 && this.v < 64) {
                         rectF4.set(rectF2);
-                        if (!rectF4.isEmpty() && q(xtaVar4, rectF4, k(l, rectF4))) {
-                            if (Build.VERSION.SDK_INT < 31 || !((Canvas) xtaVar4.d).isHardwareAccelerated()) {
+                        if (!rectF4.isEmpty() && q(kvaVar4, rectF4, k(l, rectF4))) {
+                            if (Build.VERSION.SDK_INT < 31 || !((Canvas) kvaVar4.d).isHardwareAccelerated()) {
                                 matrix3.getValues(fArr4);
                                 if (fArr4[i2] == 0.0f && fArr4[3] == 0.0f) {
-                                    Matrix matrix7 = k7dVar.g;
+                                    Matrix matrix7 = a9dVar.g;
                                     matrix7.set(matrix3);
                                     matrix7.postScale(f, f);
                                     matrix7.mapRect(rectF5, rectF4);
@@ -1003,102 +1003,102 @@ public final class y {
                                         if (ceil > 0 && ceil2 > 0) {
                                             long j3 = ceil2 * ceil;
                                             if (j3 <= 8388608 && p(j3)) {
-                                                k7dVar.f = Bitmap.createBitmap(ceil, ceil2, Bitmap.Config.ARGB_8888);
-                                                xtaVar4.b++;
+                                                a9dVar.f = Bitmap.createBitmap(ceil, ceil2, Bitmap.Config.ARGB_8888);
+                                                kvaVar4.b++;
                                                 this.v++;
-                                                k7dVar.d = floor;
-                                                k7dVar.e = floor2;
-                                                k7dVar.h = abs2;
-                                                k7dVar.i = l;
-                                                Canvas canvas4 = new Canvas(k7dVar.f);
+                                                a9dVar.d = floor;
+                                                a9dVar.e = floor2;
+                                                a9dVar.h = abs2;
+                                                a9dVar.i = l;
+                                                Canvas canvas4 = new Canvas(a9dVar.f);
                                                 canvas4.translate(-floor, -floor2);
                                                 canvas4.concat(matrix7);
-                                                xtaVar4.d = canvas4;
-                                                xtaVar4.a = 0;
+                                                kvaVar4.d = canvas4;
+                                                kvaVar4.a = 0;
                                             }
                                         }
                                     }
                                 }
                             } else {
-                                Canvas b = vy.b(this, k7dVar, rectF4, l, f);
+                                Canvas b = vy.b(this, a9dVar, rectF4, l, f);
                                 if (b != null) {
-                                    xtaVar4.d = b;
-                                    xtaVar4.a = 0;
-                                    xtaVar4.b++;
+                                    kvaVar4.d = b;
+                                    kvaVar4.a = 0;
+                                    kvaVar4.b++;
                                     this.v++;
                                 }
                             }
                         }
                     }
-                    xtaVar2 = xtaVar4;
+                    kvaVar2 = kvaVar4;
                     matrix = matrix3;
                     arrayList = arrayList2;
                     i16 = i20 + 1;
-                    xtaVar5 = xtaVar2;
+                    kvaVar5 = kvaVar2;
                     iArr = iArr2;
                     arrayList2 = arrayList;
                     matrix3 = matrix;
                     break;
                 case 16:
-                    xtaVar4 = xtaVar;
+                    kvaVar4 = kvaVar;
                     if (!arrayList2.isEmpty()) {
-                        j(xtaVar4, f);
+                        j(kvaVar4, f);
                     }
-                    xtaVar2 = xtaVar4;
+                    kvaVar2 = kvaVar4;
                     matrix = matrix3;
                     arrayList = arrayList2;
                     i16 = i20 + 1;
-                    xtaVar5 = xtaVar2;
+                    kvaVar5 = kvaVar2;
                     iArr = iArr2;
                     arrayList2 = arrayList;
                     matrix3 = matrix;
                 case 17:
-                    sn2 l2 = l(mdVar);
+                    rn2 l2 = l(mdVar);
                     if (!z || Build.VERSION.SDK_INT < 31 || !canvas2.isHardwareAccelerated() || this.w >= 8) {
                         matrix = matrix3;
                         arrayList = arrayList2;
-                        xtaVar2 = xtaVar;
+                        kvaVar2 = kvaVar;
                         i16 = i20 + 1;
-                        xtaVar5 = xtaVar2;
+                        kvaVar5 = kvaVar2;
                         iArr = iArr2;
                         arrayList2 = arrayList;
                         matrix3 = matrix;
                     } else {
-                        xta xtaVar8 = xtaVar;
-                        vy.a(this, xtaVar8, p6dVar, i20, l2, new RectF(rectF2), this.s ? (float[]) fArr3.clone() : null, l7dVar, f);
+                        kva kvaVar8 = kvaVar;
+                        vy.a(this, kvaVar8, f8dVar, i20, l2, new RectF(rectF2), this.s ? (float[]) fArr3.clone() : null, b9dVar, f);
                         i20 = i20;
-                        xtaVar2 = xtaVar8;
+                        kvaVar2 = kvaVar8;
                         matrix = matrix3;
                         arrayList = arrayList2;
                         i16 = i20 + 1;
-                        xtaVar5 = xtaVar2;
+                        kvaVar5 = kvaVar2;
                         iArr = iArr2;
                         arrayList2 = arrayList;
                         matrix3 = matrix;
                     }
                     break;
                 default:
-                    throw p6d.a();
+                    throw f8d.a();
             }
         }
-        xta xtaVar9 = xtaVar5;
+        kva kvaVar9 = kvaVar5;
         ArrayList arrayList3 = arrayList2;
         while (!arrayList3.isEmpty()) {
-            j(xtaVar9, f);
+            j(kvaVar9, f);
         }
-        while (xtaVar9.a > 0) {
-            xtaVar9.t();
+        while (kvaVar9.a > 0) {
+            kvaVar9.t();
         }
     }
 
-    public final void g(Canvas canvas, p6d p6dVar, l7d l7dVar, float f, float f2, float f3, float f4, float f5) {
+    public final void g(Canvas canvas, f8d f8dVar, b9d b9dVar, float f, float f2, float f3, float f4, float f5) {
         RectF rectF = this.A;
         rectF.set(f2, f3, f4, f5);
         this.D = 0L;
         this.E = i(rectF.width(), rectF.height(), f) << 6;
-        boolean z = Build.VERSION.SDK_INT >= 31 && canvas.isHardwareAccelerated() && p6dVar.c;
+        boolean z = Build.VERSION.SDK_INT >= 31 && canvas.isHardwareAccelerated() && f8dVar.c;
         int saveLayer = z ? canvas.saveLayer(null, null) : -1;
-        f(canvas, p6dVar, p6dVar.b, l7dVar, f, true);
+        f(canvas, f8dVar, f8dVar.b, b9dVar, f, true);
         if (z) {
             canvas.restoreToCount(saveLayer);
         }
@@ -1122,40 +1122,40 @@ public final class y {
         return i == 1 ? new LinearGradient(f, f2, f3, f4, iArr, fArr2, Shader.TileMode.CLAMP) : new RadialGradient(f, f2, Math.max(f5, 0.01f), iArr, fArr2, Shader.TileMode.CLAMP);
     }
 
-    public final void j(xta xtaVar, float f) {
+    public final void j(kva kvaVar, float f) {
         Object obj;
-        k7d k7dVar = (k7d) en4.l(1, (ArrayList) xtaVar.h);
-        if (k7dVar.c != null || k7dVar.f != null) {
-            xtaVar.b--;
+        a9d a9dVar = (a9d) tg4.m(1, (ArrayList) kvaVar.h);
+        if (a9dVar.c != null || a9dVar.f != null) {
+            kvaVar.b--;
         }
         while (true) {
-            int i = xtaVar.a;
-            obj = k7dVar.c;
-            if (i <= ((obj == null && k7dVar.f == null) ? k7dVar.b : 0)) {
+            int i = kvaVar.a;
+            obj = a9dVar.c;
+            if (i <= ((obj == null && a9dVar.f == null) ? a9dVar.b : 0)) {
                 break;
             } else {
-                xtaVar.t();
+                kvaVar.t();
             }
         }
         if (obj != null) {
-            vy.l(k7dVar, f);
-            xtaVar.d = k7dVar.a;
+            vy.l(a9dVar, f);
+            kvaVar.d = a9dVar.a;
         } else {
-            Bitmap bitmap = k7dVar.f;
+            Bitmap bitmap = a9dVar.f;
             if (bitmap != null) {
-                sn2 sn2Var = k7dVar.i;
-                WidgetClientNative.filterPixels(bitmap, (int[]) sn2Var.b, (float[]) sn2Var.f, (float[]) sn2Var.d, (float[]) sn2Var.e, (int[]) sn2Var.c, k7dVar.h);
-                xtaVar.d = k7dVar.a;
+                rn2 rn2Var = a9dVar.i;
+                WidgetClientNative.filterPixels(bitmap, (int[]) rn2Var.b, (float[]) rn2Var.f, (float[]) rn2Var.d, (float[]) rn2Var.e, (int[]) rn2Var.c, a9dVar.h);
+                kvaVar.d = a9dVar.a;
                 Matrix matrix = new Matrix();
-                if (k7dVar.g.invert(matrix)) {
-                    ((Canvas) xtaVar.d).save();
-                    ((Canvas) xtaVar.d).concat(matrix);
-                    ((Canvas) xtaVar.d).drawBitmap(k7dVar.f, k7dVar.d, k7dVar.e, this.c);
-                    ((Canvas) xtaVar.d).restore();
+                if (a9dVar.g.invert(matrix)) {
+                    ((Canvas) kvaVar.d).save();
+                    ((Canvas) kvaVar.d).concat(matrix);
+                    ((Canvas) kvaVar.d).drawBitmap(a9dVar.f, a9dVar.d, a9dVar.e, this.c);
+                    ((Canvas) kvaVar.d).restore();
                 }
             }
         }
-        xtaVar.a = k7dVar.b;
+        kvaVar.a = a9dVar.b;
     }
 
     public final void m(md mdVar, Path path) {
@@ -1167,9 +1167,9 @@ public final class y {
         int i3 = mdVar.b;
         long j = (a0 + 3) / 4;
         long j2 = j << 2;
-        p6d p6dVar = (p6d) mdVar.c;
-        if (j2 > p6dVar.d - i3) {
-            throw p6d.a();
+        f8d f8dVar = (f8d) mdVar.c;
+        if (j2 > f8dVar.d - i3) {
+            throw f8d.a();
         }
         mdVar.b = (((int) j) << 2) + i3;
         float[] fArr = this.u;
@@ -1181,7 +1181,7 @@ public final class y {
         int i4 = 0;
         int i5 = 0;
         while (i4 < a0) {
-            int i6 = p6dVar.a.get(i3 + i4) & 255;
+            int i6 = f8dVar.a.get(i3 + i4) & 255;
             int i7 = (i6 == 3 ? 6 : i6 == 2 ? 4 : i6 == 4 ? 0 : 2) + i5;
             if (i7 > a02) {
                 break;
@@ -1247,8 +1247,8 @@ public final class y {
         return true;
     }
 
-    public final boolean q(xta xtaVar, RectF rectF, float f) {
-        Matrix matrix = (Matrix) xtaVar.f;
+    public final boolean q(kva kvaVar, RectF rectF, float f) {
+        Matrix matrix = (Matrix) kvaVar.f;
         Matrix matrix2 = this.C;
         if (!matrix.invert(matrix2)) {
             return false;

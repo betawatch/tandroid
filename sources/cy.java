@@ -5,35 +5,35 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Message;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class cy implements MediaCodec.OnFrameRenderedListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ar6 b;
+    public final /* synthetic */ lr6 b;
 
-    public /* synthetic */ cy(jq6 jq6Var, ar6 ar6Var, byte b) {
+    public /* synthetic */ cy(uq6 uq6Var, lr6 lr6Var, byte b) {
         this.a = b;
-        this.b = ar6Var;
+        this.b = lr6Var;
     }
 
     @Override // android.media.MediaCodec.OnFrameRenderedListener
     public final void onFrameRendered(MediaCodec mediaCodec, long j, long j2) {
         byte b = this.a;
-        ar6 ar6Var = this.b;
+        lr6 lr6Var = this.b;
         switch (b) {
             case 0:
-                Handler handler = ar6Var.a;
+                Handler handler = lr6Var.a;
                 if (Build.VERSION.SDK_INT >= 30) {
-                    ar6Var.a(j);
+                    lr6Var.a(j);
                     break;
                 } else {
                     handler.sendMessageAtFrontOfQueue(Message.obtain(handler, 0, (int) (j >> 32), (int) j));
                     break;
                 }
             default:
-                Handler handler2 = ar6Var.a;
+                Handler handler2 = lr6Var.a;
                 if (Build.VERSION.SDK_INT >= 30) {
-                    ar6Var.a(j);
+                    lr6Var.a(j);
                     break;
                 } else {
                     handler2.sendMessageAtFrontOfQueue(Message.obtain(handler2, 0, (int) (j >> 32), (int) j));

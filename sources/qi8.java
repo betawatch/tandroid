@@ -1,44 +1,17 @@
 // default package
 
-import org.telegram.ui.Components.RadialProgressView;
+import android.content.Context;
+import android.graphics.Bitmap;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qi8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ si8 b;
+public final class qi8 extends sp6 {
+    public final /* synthetic */ PhotoViewer L;
 
-    public /* synthetic */ qi8(si8 si8Var, byte b) {
-        this.a = b;
-        this.b = si8Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        si8 si8Var = this.b;
-        switch (b) {
-            case 0:
-                qh8 qh8Var = si8Var.a;
-                RadialProgressView radialProgressView = qh8Var.n;
-                a8 a8Var = qh8Var.r;
-                radialProgressView.setVisibility(4);
-                if (qh8Var.G) {
-                    qh8Var.G = false;
-                    qh8Var.setPlaybackSpeed(qh8Var.F);
-                }
-                a8Var.setEnabled(true);
-                a8Var.setAlpha(1.0f);
-                PhotoViewer photoViewer = qh8Var.b;
-                if (photoViewer != null) {
-                    photoViewer.s();
-                    break;
-                }
-                break;
-            default:
-                si8Var.a.h.setVisibility(4);
-                break;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qi8(PhotoViewer photoViewer, Context context, int i, Bitmap bitmap, Bitmap bitmap2, int i2, os6 os6Var) {
+        super(context, i, bitmap, bitmap2, i2, os6Var);
+        this.L = photoViewer;
     }
 }

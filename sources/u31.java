@@ -8,14 +8,14 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public class u31 {
     public static u31 x;
     public int a;
     public int b;
     public h21 c;
-    public nva d;
+    public axa d;
     public final y21 e;
     public final k21 f;
     public final e g;
@@ -71,7 +71,7 @@ public class u31 {
             i++;
         }
         if (u31Var != null) {
-            u31Var.c(0L, ah7.e1().getBoolean("view_animations", true));
+            u31Var.c(0L, kh7.e1().getBoolean("view_animations", true));
         }
     }
 
@@ -90,11 +90,11 @@ public class u31 {
         if (eVar == null) {
             return new r21();
         }
-        if (eVar instanceof cw1) {
-            on4 on4Var = y21.IN_OUT_OFFSET_Y;
+        if (eVar instanceof bw1) {
+            xn4 xn4Var = y21.IN_OUT_OFFSET_Y;
             y21Var.e(-2, 1);
-        } else if (eVar instanceof sl3) {
-            on4 on4Var2 = y21.IN_OUT_OFFSET_Y;
+        } else if (eVar instanceof rl3) {
+            xn4 xn4Var2 = y21.IN_OUT_OFFSET_Y;
             y21Var.e(-1, 0);
         }
         return new u31(eVar, eVar.getBulletinLayoutContainer(), y21Var, i);
@@ -107,7 +107,7 @@ public class u31 {
     }
 
     public final void b() {
-        c(0L, ah7.e1().getBoolean("view_animations", true));
+        c(0L, kh7.e1().getBoolean("view_animations", true));
     }
 
     public final void c(long j, boolean z) {
@@ -120,7 +120,7 @@ public class u31 {
         if (x == this) {
             x = null;
         }
-        WeakHashMap weakHashMap = knc.a;
+        WeakHashMap weakHashMap = zoc.a;
         byte b2 = 1;
         if (y21Var.isLaidOut() || this.u) {
             y21Var.removeCallbacks(this.i);
@@ -137,7 +137,7 @@ public class u31 {
                 }
                 x21 x21Var = this.r;
                 Objects.requireNonNull(y21Var);
-                x21Var.q(y21Var, new i21(y21Var, b), new j21(this, b), new tw(this, (byte) 2));
+                x21Var.D(y21Var, new i21(y21Var, b), new j21(this, b), new tw(this, (byte) 2));
                 return;
             }
         }
@@ -199,7 +199,7 @@ public class u31 {
         ViewParent parent = y21Var.getParent();
         k21 k21Var = this.f;
         if (parent != k21Var) {
-            knb.g("Layout has incorrect parent");
+            xob.c("Layout has incorrect parent");
             return;
         }
         u31 u31Var = x;
@@ -218,20 +218,20 @@ public class u31 {
                     int e = q21Var2 != null ? q21Var2.e(u31Var2.a) : 0;
                     int i9 = u31Var2.p;
                     if (i9 != e) {
-                        nva nvaVar = u31Var2.d;
-                        if (nvaVar == null || !nvaVar.f) {
-                            nva nvaVar2 = new nva(new qn4(i9));
-                            ova ovaVar = new ova();
-                            ovaVar.i = e;
-                            ovaVar.b(900.0f);
-                            ovaVar.a(1.0f);
-                            nvaVar2.m = ovaVar;
-                            u31Var2.d = nvaVar2;
+                        axa axaVar = u31Var2.d;
+                        if (axaVar == null || !axaVar.f) {
+                            axa axaVar2 = new axa(new zn4(i9));
+                            bxa bxaVar = new bxa();
+                            bxaVar.i = e;
+                            bxaVar.b(900.0f);
+                            bxaVar.a(1.0f);
+                            axaVar2.m = bxaVar;
+                            u31Var2.d = axaVar2;
                             byte b = 1;
-                            nvaVar2.b(new g20(u31Var2, b));
+                            axaVar2.b(new g20(u31Var2, b));
                             u31Var2.d.a(new gx0(u31Var2, b));
                         } else {
-                            nvaVar.m.i = e;
+                            axaVar.m.i = e;
                         }
                         u31Var2.d.h();
                     }

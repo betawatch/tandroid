@@ -1,25 +1,16 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
+import android.content.Context;
+import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class i5f {
-    public static void a(co5 co5Var) {
-        if (co5Var != null) {
-            try {
-                bo5 bo5Var = (bo5) co5Var;
-                Parcel obtain = Parcel.obtain();
-                try {
-                    obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-                    obtain.writeInt(0);
-                    bo5Var.a.transact(3006, obtain, null, 1);
-                } finally {
-                    obtain.recycle();
-                }
-            } catch (RemoteException unused) {
-            }
+    public static SharedPreferences a(Context context) {
+        Context applicationContext = context.getApplicationContext();
+        if (applicationContext != null) {
+            context = applicationContext;
         }
+        return context.getSharedPreferences("com.google.firebase.messaging", 0);
     }
 }

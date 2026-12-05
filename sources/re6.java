@@ -1,24 +1,30 @@
 // default package
 
-import java.io.IOException;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class re6 extends IOException {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public re6(Throwable th) {
-        super(r0.toString(), th);
-        String str;
-        StringBuilder sb = new StringBuilder("Unexpected ");
-        sb.append(th.getClass().getSimpleName());
-        if (th.getMessage() != null) {
-            str = ": " + th.getMessage();
-        } else {
-            str = "";
+public final class re6 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public boolean e;
+
+    public re6(boolean z, int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = z;
+    }
+
+    public final boolean a(int i) {
+        if (i == 1) {
+            if (this.a - this.b <= 1) {
+                return false;
+            }
+        } else if (this.c - this.d <= 1) {
+            return false;
         }
-        sb.append(str);
+        return true;
     }
 }

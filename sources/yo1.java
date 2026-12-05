@@ -1,46 +1,43 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yo1 implements View.OnClickListener {
+public final /* synthetic */ class yo1 implements fkc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dy5 b;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Long d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ yo1(dy5 dy5Var, sc scVar) {
-        this.a = (byte) 1;
-        this.b = dy5Var;
+    public /* synthetic */ yo1(Object obj, long j, long j2, Long l, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = j;
+        this.c = j2;
+        this.d = l;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // fkc
+    public final void a(Object obj) {
+        int i;
         byte b = this.a;
-        dy5 dy5Var = this.b;
+        Object obj2 = this.e;
         switch (b) {
             case 0:
-                dy5Var.s();
-                break;
-            case 1:
-                if (dy5Var.O) {
-                    dy5Var.v();
-                    break;
-                }
-                break;
-            case 2:
-                Drawable[] drawableArr = PhotoViewer.e9;
-                dy5Var.s();
+                ((bw1) obj2).S9(this.b, this.c, this.d, (Boolean) obj);
                 break;
             default:
-                dy5Var.s();
+                Boolean bool = (Boolean) obj;
+                i = ((e) ((pr1) obj2).b).currentAccount;
+                boolean z = false;
+                o4b v = o4b.v(i, false);
+                if (this.d.longValue() > 0 && bool.booleanValue()) {
+                    z = true;
+                }
+                v.h0(this.b, this.c, z, true);
                 break;
         }
-    }
-
-    public /* synthetic */ yo1(dy5 dy5Var, byte b) {
-        this.a = b;
-        this.b = dy5Var;
     }
 }

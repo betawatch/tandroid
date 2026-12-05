@@ -1,27 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public abstract class hj2 implements pe6 {
-    public final long a = ke6.h.getAndIncrement();
-    public final n93 b;
-    public final byte c;
-    public final er4 d;
-    public final int e;
-    public final Object f;
-    public final long h;
-    public final long n;
-    public final u7b r;
+import java.util.Arrays;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public hj2(h93 h93Var, n93 n93Var, int i, er4 er4Var, int i2, Object obj, long j, long j2, String str) {
-        this.r = new u7b(h93Var);
-        this.b = n93Var;
-        this.c = i;
-        this.d = er4Var;
-        this.e = i2;
-        this.f = obj;
-        this.h = j;
-        this.n = j2;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class hj2 implements s5a {
+    public final int a;
+    public final int[] b;
+    public final long[] c;
+    public final long[] d;
+    public final long[] e;
+    public final long f;
+
+    public hj2(int[] iArr, long[] jArr, long[] jArr2, long[] jArr3) {
+        this.b = iArr;
+        this.c = jArr;
+        this.d = jArr2;
+        this.e = jArr3;
+        int length = iArr.length;
+        this.a = length;
+        if (length <= 0) {
+            this.f = 0L;
+        } else {
+            int i = length - 1;
+            this.f = jArr2[i] + jArr3[i];
+        }
+    }
+
+    @Override // s5a
+    public final boolean c() {
+        return true;
+    }
+
+    @Override // s5a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // s5a
+    public final r5a e(long j) {
+        long[] jArr = this.e;
+        int f = wjc.f(jArr, j, true);
+        long j2 = jArr[f];
+        long[] jArr2 = this.c;
+        u5a u5aVar = new u5a(j2, jArr2[f]);
+        if (j2 >= j || f == this.a - 1) {
+            return new r5a(u5aVar, u5aVar);
+        }
+        int i = f + 1;
+        return new r5a(u5aVar, new u5a(jArr[i], jArr2[i]));
+    }
+
+    @Override // s5a
+    public final long h() {
+        return this.f;
+    }
+
+    public final String toString() {
+        return "ChunkIndex(length=" + this.a + ", sizes=" + Arrays.toString(this.b) + ", offsets=" + Arrays.toString(this.c) + ", timeUs=" + Arrays.toString(this.e) + ", durationsUs=" + Arrays.toString(this.d) + ")";
     }
 }

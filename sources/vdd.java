@@ -1,19 +1,9 @@
 // default package
 
-import com.google.android.gms.common.api.Scope;
+import android.os.IBinder;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class vdd {
-    public static final nv5 a;
-    public static final no b;
-
-    static {
-        lo loVar = new lo();
-        nv5 nv5Var = new nv5((byte) 2);
-        a = nv5Var;
-        new Scope(1, "profile");
-        new Scope(1, "email");
-        b = new no("SignIn.API", nv5Var, loVar);
-    }
+public interface vdd {
+    Object a(IBinder iBinder);
 }

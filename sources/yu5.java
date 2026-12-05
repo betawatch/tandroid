@@ -1,52 +1,91 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.content.Context;
+import android.graphics.Matrix;
+import android.os.SystemClock;
 import android.view.TextureView;
 import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public abstract class yu5 extends FrameLayout {
-    public static final /* synthetic */ int e = 0;
-    public tu5 a;
-    public xu5 b;
-    public wu5 c;
-    public boolean d;
+public final class yu5 extends TextureView {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public abstract View getButtonsLayout();
-
-    public abstract vu5 getCameraContainer();
-
-    public abstract RectF getCameraRect();
-
-    public abstract View getMuteImageView();
-
-    public abstract Paint getPaint();
-
-    public abstract TextureView getTextureView();
-
-    public final void setAnimationCallback(tu5 tu5Var) {
-        this.a = tu5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ yu5(byte b, Context context, Object obj) {
+        super(context);
+        this.a = b;
+        this.b = obj;
     }
 
-    public abstract void setInternalPadding(int i);
-
-    public abstract void setIsMessageTransition(boolean z);
-
-    public final void setRecordingUiFrameCallback(wu5 wu5Var) {
-        this.c = wu5Var;
-        if (wu5Var != null) {
-            boolean z = this.d;
-            os1 os1Var = ((cw1) ((if9) wu5Var).b).a0;
-            if (os1Var != null) {
-                os1Var.setRoundVideoUiFrameClockActive(z);
-            }
+    @Override // android.view.View
+    public final void invalidate() {
+        xv9 xv9Var;
+        switch (this.a) {
+            case 0:
+                r rVar = (r) this.b;
+                if (!rVar.K0 && (xv9Var = rVar.S) != null && xv9Var.a == 3) {
+                    rVar.K0 = true;
+                    try {
+                        rVar.I0 = SystemClock.elapsedRealtimeNanos();
+                        rVar.B();
+                    } finally {
+                        rVar.K0 = false;
+                    }
+                }
+                super.invalidate();
+                return;
+            default:
+                super.invalidate();
+                return;
         }
     }
 
-    public final void setTrimCallback(xu5 xu5Var) {
-        this.b = xu5Var;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                View.MeasureSpec.getSize(i);
+                super.onMeasure(i, i2);
+                break;
+            case 2:
+                rwa rwaVar = (rwa) this.b;
+                setMeasuredDimension(rwaVar.g, rwaVar.h);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.TextureView
+    public final void setTransform(Matrix matrix) {
+        switch (this.a) {
+            case 1:
+                super.setTransform(matrix);
+                vi4 vi4Var = ((kf8) this.b).m0;
+                if (vi4Var != null) {
+                    int width = getWidth();
+                    int height = getHeight();
+                    wm0 wm0Var = vi4Var.J;
+                    if (wm0Var != null) {
+                        Matrix matrix2 = wm0Var.v;
+                        matrix.invert(matrix2);
+                        float f = width;
+                        float f2 = height;
+                        matrix2.preScale(f, f2);
+                        matrix2.postScale(1.0f / f, 1.0f / f2);
+                        wm0Var.c(matrix2);
+                        vi4Var.b(false, false, false);
+                        break;
+                    }
+                }
+                break;
+            default:
+                super.setTransform(matrix);
+                break;
+        }
     }
 }

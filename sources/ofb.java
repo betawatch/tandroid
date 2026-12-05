@@ -1,68 +1,37 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class ofb extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ofb implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ l8a c;
+    public final /* synthetic */ ufb b;
 
-    public /* synthetic */ ofb(l8a l8aVar, ArrayList arrayList, byte b) {
+    public /* synthetic */ ofb(ufb ufbVar, byte b) {
         this.a = b;
-        this.c = l8aVar;
-        this.b = arrayList;
+        this.b = ufbVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        l8a l8aVar = this.c;
-        ArrayList arrayList = this.b;
+        ufb ufbVar = this.b;
         switch (b) {
             case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    l8aVar.removeView((View) arrayList.get(i));
-                }
-                l8aVar.getClass();
-                pfb pfbVar = (pfb) l8aVar.n;
-                l8aVar.h.clear();
-                l8aVar.b = null;
-                l8aVar.c = false;
-                pfbVar.b.setAllowDrawCursor(true);
-                dfb dfbVar = pfbVar.h;
-                if (dfbVar != null) {
-                    dfbVar.run();
-                }
-                if (pfbVar.M) {
-                    pfbVar.fullScroll(es7.N1);
-                    pfbVar.M = false;
-                    break;
-                }
+                ufbVar.b();
+                break;
+            case 1:
+                pl.e3(new ofb(ufbVar, (byte) 0));
+                break;
+            case 2:
+                ufbVar.dismiss();
                 break;
             default:
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    l8aVar.removeView((View) arrayList.get(i2));
+                pw9 pw9Var = ufbVar.I;
+                if (pw9Var != null) {
+                    pw9Var.a(null);
+                    ufbVar.I = null;
                 }
-                ArrayList arrayList2 = l8aVar.h;
-                pfb pfbVar2 = (pfb) l8aVar.n;
-                arrayList2.clear();
-                l8aVar.b = null;
-                l8aVar.c = false;
-                pfbVar2.b.setAllowDrawCursor(true);
-                dfb dfbVar2 = pfbVar2.h;
-                if (dfbVar2 != null) {
-                    dfbVar2.run();
-                }
-                if (pfbVar2.M) {
-                    pfbVar2.fullScroll(es7.N1);
-                    pfbVar2.M = false;
-                    break;
-                }
+                ufbVar.dismiss();
                 break;
         }
     }

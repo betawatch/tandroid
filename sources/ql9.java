@@ -1,63 +1,75 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ql9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hm9 b;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-    public /* synthetic */ ql9(hm9 hm9Var, byte b) {
-        this.a = b;
-        this.b = hm9Var;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public abstract class ql9 extends FrameLayout {
+    public kl0 a;
+    public final te1 b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
+
+    public ql9(Context context) {
+        super(context);
+        te1 te1Var = new te1();
+        te1Var.b = Long.MIN_VALUE;
+        te1Var.a = -1;
+        this.b = te1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        hm9 hm9Var = this.b;
-        switch (b) {
-            case 0:
-                hm9Var.G0();
-                break;
-            case 1:
-                if (hm9Var.L0 != 0) {
-                    hm9Var.b0.setVisibility(8);
-                    break;
-                }
-                break;
-            case 2:
-                if (hm9Var.L0 != 1) {
-                    hm9Var.i0.setVisibility(8);
-                    break;
-                }
-                break;
-            case 3:
-                if (hm9Var.L0 != 2) {
-                    hm9Var.w0.setVisibility(8);
-                    break;
-                }
-                break;
-            case 4:
-                hm9Var.n0();
-                break;
-            case 5:
-                hm9Var.w0(2147483646, 0, true);
-                ua7 ua7Var = hm9Var.P0;
-                if (ua7Var != null) {
-                    ua7Var.f(false);
-                    hm9Var.P0 = null;
-                    break;
-                }
-                break;
-            default:
-                hm9Var.w0(0, 0, false);
-                ua7 ua7Var2 = hm9Var.P0;
-                if (ua7Var2 != null) {
-                    ua7Var2.f(true);
-                    hm9Var.P0 = null;
-                    break;
-                }
-                break;
+    public final void c(kl0 kl0Var) {
+        this.b.a(kl0Var, new pl9(this, (byte) 0));
+    }
+
+    public int d() {
+        return 0;
+    }
+
+    public void e(int i) {
+        int i2;
+        int d = h6f.d(this.a);
+        int i3 = 0;
+        int d2 = (i > 0 || d > 0) ? d() : 0;
+        kl0 kl0Var = this.a;
+        if (kl0Var == null || !kl0Var.n) {
+            i2 = this.e;
+        } else {
+            i2 = kl0Var.l <= 0 ? 0 : pl.M(((r3 - 1) << 4) + 10);
+        }
+        kl0 kl0Var2 = this.a;
+        if (kl0Var2 == null || !kl0Var2.o) {
+            i3 = this.h;
+        } else {
+            if (kl0Var2.m > 0) {
+                i3 = pl.M(((r4 - 1) << 4) + 10);
+            }
+        }
+        int i4 = i + d2;
+        int i5 = d + d2;
+        int i6 = this.d;
+        int i7 = this.f;
+        if (ag6.a0) {
+            setPadding(i6 + i5, i2, i7 + i4, i3);
+        } else {
+            setPadding(i6 + i4, i2, i7 + i5, i3);
+        }
+    }
+
+    public final void f(int i, int i2, int i3, int i4) {
+        this.d = i;
+        this.e = i2;
+        this.f = i3;
+        this.h = i4;
+        int i5 = this.c;
+        if (ag6.a0) {
+            setPadding(i, i2, i3 + i5, i4);
+        } else {
+            setPadding(i + i5, i2, i3, i4);
         }
     }
 }

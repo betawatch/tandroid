@@ -1,50 +1,77 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
+import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class kw5 extends mc9 {
-    public int f3;
-    public final /* synthetic */ yw5 g3;
+public final class kw5 extends FrameLayout {
+    public final hm0 a;
+    private final Path b;
+    public final RectF c;
+    public float d;
+    public final /* synthetic */ mw5 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kw5(yw5 yw5Var, Context context) {
-        super(context, null);
-        this.g3 = yw5Var;
+    public kw5(mw5 mw5Var, Context context) {
+        super(context);
+        this.e = mw5Var;
+        this.b = new Path();
+        this.c = new RectF();
+        this.d = -1.0f;
+        hm0 c = mw5Var.getBaseSimpleGlass().c.c(this, null, false);
+        c.q(x1e.l(mw5Var.getResourceProvider()));
+        c.r(pl.M(6.0f));
+        this.a = c;
+        setWillNotDraw(false);
+        addView(mw5Var.e, j0f.c(-1.0f, -1));
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        yw5 yw5Var = this.g3;
-        kw5 kw5Var = yw5Var.L1;
-        if (this.f3 != View.MeasureSpec.getSize(i2)) {
-            this.f3 = View.MeasureSpec.getSize(i2);
-            yw5Var.Q1 = true;
-            kw5Var.setPadding(0, 0, 0, 0);
-            yw5Var.Q1 = false;
-            measure(i, View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
-            int measuredHeight = getMeasuredHeight();
-            int i3 = this.f3;
-            int i4 = (int) ((i3 / 5.0f) * 2.0f);
-            if (i4 < pl.M(60.0f) + (i3 - measuredHeight)) {
-                i4 = this.f3 - measuredHeight;
-            }
-            yw5Var.Q1 = true;
-            kw5Var.setPadding(0, i4, 0, 0);
-            yw5Var.Q1 = false;
-            measure(i, View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
-        }
-        super.onMeasure(i, i2);
-    }
-
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.g3.Q1) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f = this.e.a.f;
+        if (f < 1.0f) {
             return;
         }
-        super.requestLayout();
+        float min = Math.min(1.0f, f / pl.M(44.0f));
+        float M = (1.0f - min) * pl.M(24.0f);
+        RectF rectF = this.c;
+        rectF.set(M, 0.0f, getWidth() - M, f);
+        float min2 = Math.min(f / 2.0f, pl.M(22.0f));
+        float abs = Math.abs(min2 - this.d);
+        hm0 hm0Var = this.a;
+        if (abs > 0.5f) {
+            this.d = min2;
+            hm0Var.s(min2);
+        }
+        int M2 = pl.M(6.0f);
+        hm0Var.setBounds(((int) rectF.left) - M2, ((int) rectF.top) - M2, ((int) rectF.right) + M2, ((int) rectF.bottom) + M2);
+        hm0Var.setAlpha((int) (min * 255.0f));
+        hm0Var.draw(canvas);
+        canvas.save();
+        this.b.rewind();
+        this.b.addRoundRect(rectF, min2, min2, Path.Direction.CW);
+        canvas.clipPath(this.b);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 || motionEvent.getY() <= this.e.a.f) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        return false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.e.x, TLObject.FLAG_30));
     }
 }

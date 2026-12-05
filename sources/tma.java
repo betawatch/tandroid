@@ -1,141 +1,34 @@
 // default package
 
-import android.view.View;
+import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class tma implements l0a {
-    public final /* synthetic */ uoa a;
+public final /* synthetic */ class tma implements nd, yj7 {
+    public final /* synthetic */ bqa a;
+    public final /* synthetic */ TL_stories.StoryItem b;
 
-    public tma(uoa uoaVar) {
-        this.a = uoaVar;
+    public /* synthetic */ tma(bqa bqaVar, TL_stories.StoryItem storyItem) {
+        this.a = bqaVar;
+        this.b = storyItem;
     }
 
-    @Override // l0a
-    public final boolean B0(int i, View view) {
-        TLRPC.UserFull userFull;
-        TLRPC.ProfileTab profileTab;
-        uoa uoaVar = this.a;
-        e eVar = uoaVar.y1;
-        if (eVar != null) {
-            boolean p0 = uoaVar.p0();
-            if (uoa.a0(i, p0) != null) {
-                if (p0) {
-                    if (oe2.w(5, eVar.getMessagesController().M0(Long.valueOf(uoaVar.g1.id)))) {
-                        profileTab = uoaVar.g1.main_tab;
-                        if (profileTab != null || (i != uoa.b0(profileTab) && uoaVar.X1 != i)) {
-                            dy5 K = dy5.K(eVar, view);
-                            K.Z(wtb.b0(pl.M(24.0f), wtb.w0(null, wtb.d6, false)));
-                            K.b(R.drawable.tabs_reorder, qf6.M0(2131746336, null), new v84(this, p0, i, (byte) 4), false);
-                            K.c0();
-                            return true;
-                        }
-                    }
-                } else if (uoaVar.m1 == eVar.getUserConfig().e() && (userFull = uoaVar.h1) != null) {
-                    profileTab = userFull.main_tab;
-                    if (profileTab != null) {
-                    }
-                    dy5 K2 = dy5.K(eVar, view);
-                    K2.Z(wtb.b0(pl.M(24.0f), wtb.w0(null, wtb.d6, false)));
-                    K2.b(R.drawable.tabs_reorder, qf6.M0(2131746336, null), new v84(this, p0, i, (byte) 4), false);
-                    K2.c0();
-                    return true;
-                }
-            }
-        }
-        return false;
+    @Override // yj7
+    public final void a(String str) {
+        this.a.C0(this.b, str);
     }
 
-    @Override // l0a
-    public final void a(float f) {
-        uoa uoaVar = this.a;
-        r7 r7Var = uoaVar.q0;
-        pna[] pnaVarArr = uoaVar.n0;
-        if (f != 1.0f || pnaVarArr[1].getVisibility() == 0) {
-            if (uoaVar.k1) {
-                pnaVarArr[0].setTranslationX((-f) * r4.getMeasuredWidth());
-                pnaVarArr[1].setTranslationX(pnaVarArr[0].getMeasuredWidth() - (pnaVarArr[0].getMeasuredWidth() * f));
-            } else {
-                pnaVarArr[0].setTranslationX(r4.getMeasuredWidth() * f);
-                pnaVarArr[1].setTranslationX((pnaVarArr[0].getMeasuredWidth() * f) - pnaVarArr[0].getMeasuredWidth());
-            }
-            uoaVar.X0(uoaVar.getTabProgress());
-            float W = uoaVar.W(f);
-            uoaVar.s0 = W;
-            uoaVar.u0.setVisibility((W == 0.0f || !uoaVar.s() || uoaVar.n0()) ? 4 : 0);
-            if (r7Var == null || uoaVar.s()) {
-                uoaVar.r0 = uoaVar.X(f);
-                uoaVar.Q1();
-            } else {
-                uoaVar.setSearchItemVisibility(uoaVar.w0() ? 8 : 4);
-                uoaVar.r0 = 0.0f;
-            }
-            uoaVar.L1(false);
-            if (f == 1.0f) {
-                pna pnaVar = pnaVarArr[0];
-                pnaVarArr[0] = pnaVarArr[1];
-                pnaVarArr[1] = pnaVar;
-                pnaVar.setVisibility(8);
-                if (r7Var != null && uoaVar.A0 == 2) {
-                    uoaVar.setSearchItemVisibility(uoaVar.w0() ? 8 : 4);
-                }
-                uoaVar.A0 = (byte) 0;
-                uoaVar.u1();
-            }
-        }
-    }
-
-    @Override // l0a
-    public final void c(int i, boolean z) {
-        uoa uoaVar = this.a;
-        pna[] pnaVarArr = uoaVar.n0;
-        if (pnaVarArr[0].F == i) {
-            return;
-        }
-        vla vlaVar = uoaVar.c0;
-        if (vlaVar != null && i == 8) {
-            vlaVar.b.g(1.0f, 0);
-        }
-        pna pnaVar = pnaVarArr[1];
-        pnaVar.F = i;
-        pnaVar.setVisibility(0);
-        uoaVar.j0();
-        uoaVar.E1(true);
-        uoaVar.k1 = z;
-        uoaVar.W0();
-        uoaVar.m(!uoaVar.t0(i));
-        uoaVar.L1(true);
-    }
-
-    @Override // l0a
-    public final void e() {
-        int a;
-        pna[] pnaVarArr = this.a.n0;
-        int i = pnaVarArr[0].F;
-        if (i != 0) {
-            if (i != 1 && i != 2) {
-                if (i == 3) {
-                    a = pl.M(100.0f);
-                } else if (i != 4) {
-                    a = i != 5 ? pl.M(58.0f) : pl.M(60.0f);
-                }
-            }
-            a = pl.M(56.0f);
-        } else {
-            a = zoa.a(1);
-        }
-        pna pnaVar = pnaVarArr[0];
-        int i2 = pnaVar.F;
-        xla xlaVar = pnaVar.x;
-        if ((i2 == 0 ? (xlaVar.K0() / r6.p1[0]) * a : xlaVar.K0() * a) < pnaVarArr[0].h.getMeasuredHeight() * 1.2f) {
-            pnaVarArr[0].h.C0(0);
-            return;
-        }
-        e07 e07Var = pnaVarArr[0].E;
-        e07Var.b = 1;
-        e07Var.n(0, 0, false, false);
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(this.b);
+        bqa bqaVar = this.a;
+        e eVar = bqaVar.y1;
+        eVar.getMessagesController().O1().r(arrayList, bqaVar.m1);
+        c41.b0(eVar).Q(R.raw.ic_delete, 36, ag6.G(1, "StoriesDeleted", new Object[0])).j();
+        bqaVar.F(false);
     }
 }

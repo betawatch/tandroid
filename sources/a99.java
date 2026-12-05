@@ -2,184 +2,90 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class a99 extends FrameLayout implements ptb {
-    public final Paint a;
-    private Path b;
-    public final RectF c;
-    public final float d;
-    public final bf0 e;
-    public final ImageView f;
-    public final TextView h;
-    public final View n;
-    public float r;
-    public final Drawable s;
-    public int w;
-    public ga9 x;
+public final class a99 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final RadioButton c;
+    public boolean d;
 
-    public a99(Context context) {
+    public a99(Context context, boolean z) {
         super(context);
-        Paint paint = new Paint(1);
-        this.a = new Paint(1);
-        this.b = new Path();
-        this.c = new RectF();
-        this.d = pl.M(32.0f);
-        View view = new View(context);
-        this.n = view;
-        addView(view, sye.c(-1.0f, -1));
-        ImageView imageView = new ImageView(context);
-        this.f = imageView;
-        Drawable mutate = context.getDrawable(R.drawable.msg_reactions_filled).mutate();
-        this.s = mutate;
-        imageView.setImageDrawable(mutate);
-        addView(imageView, sye.i(24.0f, 24.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
-        bf0 bf0Var = new bf0(context);
-        this.e = bf0Var;
-        addView(bf0Var, sye.i(24.0f, 24.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
+        RadioButton radioButton = new RadioButton(context);
+        this.c = radioButton;
+        radioButton.setSize(pl.M(20.0f));
+        if (z) {
+            jwb.O(radioButton, lvb.D5, lvb.E5, null);
+        } else {
+            jwb.O(radioButton, lvb.g7, lvb.h7, null);
+        }
+        boolean z2 = ag6.a0;
+        addView(radioButton, j0f.d(22, 22.0f, (z2 ? 5 : 3) | 48, z2 ? 0 : 20, 10.0f, z2 ? 20 : 0, 0.0f));
         TextView textView = new TextView(context);
-        this.h = textView;
-        textView.setImportantForAccessibility(2);
-        textView.setTextColor(wtb.w0(null, wtb.n8, false));
-        textView.setTypeface(pl.o());
-        addView(textView, sye.i(-1.0f, -2.0f, 8388627, 40.0f, 0.0f, 8.0f, 0.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(pl.M(1.0f));
-        setWillNotDraw(false);
-        setOutlineProgress(this.r);
-    }
-
-    public final void a(int i, TLRPC.ReactionCount reactionCount) {
-        int i2 = reactionCount.count;
-        this.w = i2;
-        this.h.setText(qf6.S(null, i2));
-        ga9 d = ga9.d(reactionCount.reaction);
-        this.x = d;
-        String str = d.f;
-        ImageView imageView = this.f;
-        bf0 bf0Var = this.e;
-        if (str == null) {
-            bf0Var.setAnimatedEmojiDrawable(new em(0, i, this.x.g));
-            bf0Var.setVisibility(0);
-            imageView.setVisibility(8);
-            return;
+        this.a = textView;
+        if (z) {
+            jwb.X(textView, lvb.j5, null);
+        } else {
+            jwb.X(textView, lvb.G6, null);
         }
-        ArrayList arrayList = iw6.d0(i).h;
-        int size = arrayList.size();
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) obj;
-            if (tL_availableReaction.reaction.equals(this.x.f)) {
-                bf0Var.o(er5.b(tL_availableReaction.center_icon), "40_40_lastreactframe", "webp", nr3.f(tL_availableReaction.static_icon, wtb.a7, 1.0f, null), tL_availableReaction);
-                bf0Var.setVisibility(0);
-                imageView.setVisibility(8);
-                return;
-            }
+        xq8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setGravity((ag6.a0 ? 5 : 3) | 16);
+        boolean z3 = ag6.a0;
+        addView(textView, j0f.d(-2, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 23 : 61, 10.0f, z3 ? 61 : 23, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        if (z) {
+            jwb.X(textView2, lvb.q5, null);
+        } else {
+            jwb.X(textView2, lvb.z6, null);
         }
+        textView2.setTextSize(1, 13.0f);
+        textView2.setGravity(ag6.a0 ? 5 : 3);
+        textView2.setLines(0);
+        textView2.setMaxLines(0);
+        textView2.setSingleLine(false);
+        textView2.setPadding(0, 0, 0, pl.M(12.0f));
+        boolean z4 = ag6.a0;
+        addView(textView2, j0f.d(-2, -2.0f, (z4 ? 5 : 3) | 48, z4 ? 17 : 61, 35.0f, z4 ? 61 : 17, 0.0f));
     }
 
-    @Override // ptb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(wtb.vk));
+    public final void a(boolean z) {
+        this.c.a(z, true);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.c;
-        rectF.set(0.0f, 0.0f, width, height);
-        float f = this.d;
-        canvas.drawRoundRect(rectF, f, f, this.a);
-        super.dispatchDraw(canvas);
+    public final void b(String str, String str2, boolean z, boolean z2) {
+        this.a.setText(str);
+        this.b.setText(str2);
+        this.c.a(z2, false);
+        this.d = z;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.d) {
+            canvas.drawLine(pl.M(ag6.a0 ? 0.0f : 60.0f), getHeight() - 1, getMeasuredWidth() - pl.M(ag6.a0 ? 60.0f : 0.0f), getHeight() - 1, lvb.j0);
+        }
     }
 
     @Override // android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Button");
-        accessibilityNodeInfo.setClickable(true);
-        if (this.r > 0.5d) {
-            accessibilityNodeInfo.setSelected(true);
-        }
-        ga9 ga9Var = this.x;
-        int i = this.w;
-        if (ga9Var != null) {
-            accessibilityNodeInfo.setText(qf6.G(i, "AccDescrNumberOfPeopleReactions", ga9Var));
-        } else {
-            accessibilityNodeInfo.setText(qf6.G(i, "ReactionsCount", new Object[0]));
-        }
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.c.f);
     }
 
-    public void setCounter(int i) {
-        this.w = i;
-        this.h.setText(qf6.S(null, i));
-        this.f.setVisibility(0);
-        this.e.setVisibility(8);
-    }
-
-    public void setOutlineProgress(float f) {
-        this.r = f;
-        int i = wtb.tk;
-        int w0 = wtb.w0(null, i, false);
-        int o = mo2.o(wtb.w0(null, i, false), 16);
-        int i2 = wtb.wk;
-        int f2 = mo2.f(f, wtb.w0(null, wtb.vk, false), wtb.w0(null, i2, false));
-        this.a.setColor(mo2.f(f, o, w0));
-        this.h.setTextColor(f2);
-        this.s.setColorFilter(new PorterDuffColorFilter(f2, PorterDuff.Mode.MULTIPLY));
-        float f3 = this.d;
-        View view = this.n;
-        if (f == 1.0f) {
-            int i3 = (int) f3;
-            int o2 = mo2.o(wtb.w0(null, i2, false), 76);
-            uub.R(view, wtb.i0(i3, i3, i3, i3, 0, o2, o2), null, uub.g(i2, 76), null);
-        } else if (f == 0.0f) {
-            int i4 = (int) f3;
-            int o3 = mo2.o(w0, 76);
-            uub.R(view, wtb.i0(i4, i4, i4, i4, 0, o3, o3), null, uub.g(i, 76), null);
-        }
-        invalidate();
-    }
-
-    @Override // ptb
-    public final void updateColors() {
-        TextView textView;
-        Drawable drawable;
-        Paint paint = this.a;
-        if (paint == null || (textView = this.h) == null || (drawable = this.s) == null) {
-            return;
-        }
-        try {
-            int w0 = wtb.w0(null, wtb.tk, false);
-            int o = mo2.o(w0, 16);
-            int f = mo2.f(this.r, wtb.w0(null, wtb.vk, false), wtb.w0(null, wtb.wk, false));
-            paint.setColor(mo2.f(this.r, o, w0));
-            if (textView.getCurrentTextColor() != f) {
-                textView.setTextColor(f);
-                drawable.setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.MULTIPLY));
-            }
-            invalidate();
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), 0);
     }
 }

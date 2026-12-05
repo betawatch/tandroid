@@ -5,7 +5,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class ro2 {
     public int a;
@@ -17,7 +17,7 @@ public final class ro2 {
     public Object g;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public ro2(rpe rpeVar, ArrayList arrayList, int[] iArr, int[] iArr2, boolean z) {
+    public ro2(hre hreVar, ArrayList arrayList, int[] iArr, int[] iArr2, boolean z) {
         int i;
         int i2;
         this.d = arrayList;
@@ -25,10 +25,10 @@ public final class ro2 {
         this.f = iArr2;
         Arrays.fill(iArr, 0);
         Arrays.fill(iArr2, 0);
-        this.g = rpeVar;
-        int d = rpeVar.d();
+        this.g = hreVar;
+        int d = hreVar.d();
         this.a = d;
-        int c = rpeVar.c();
+        int c = hreVar.c();
         this.b = c;
         this.c = z;
         nq3 nq3Var = arrayList.isEmpty() ? null : (nq3) arrayList.get(0);
@@ -70,7 +70,7 @@ public final class ro2 {
                 if (i7 < i8) {
                     int i9 = i + i7;
                     int i10 = i2 + i7;
-                    int i11 = ((rpe) this.g).a(i9, i10) ? 1 : 2;
+                    int i11 = ((hre) this.g).a(i9, i10) ? 1 : 2;
                     iArr[i9] = (i10 << 5) | i11;
                     iArr2[i10] = (i9 << 5) | i11;
                     i7++;
@@ -101,8 +101,8 @@ public final class ro2 {
 
     public final so2 a() {
         int i;
-        v2f.o("Exactly one of sessionCommand and playerCommand should be set", (((uea) this.d) == null) != (this.a == -1));
-        if (((gs5) this.f) == null) {
+        q4f.o("Exactly one of sessionCommand and playerCommand should be set", (((bga) this.d) == null) != (this.a == -1));
+        if (((ns5) this.f) == null) {
             int i2 = this.a;
             if (i2 != 1) {
                 if (i2 != 11 && i2 != 7) {
@@ -117,17 +117,17 @@ public final class ro2 {
             } else {
                 i = 1;
             }
-            this.f = new gs5(new int[]{i}, 1);
+            this.f = new ns5(new int[]{i}, 1);
         }
-        return new so2((uea) this.d, this.a, this.b, (Bundle) this.e, this.c, (gs5) this.f, this.g);
+        return new so2((bga) this.d, this.a, this.b, (Bundle) this.e, this.c, (ns5) this.f, this.g);
     }
 
-    public final void b(ub6 ub6Var) {
+    public final void b(ec6 ec6Var) {
         int i;
         int[] iArr = (int[]) this.e;
         ArrayList arrayList = (ArrayList) this.d;
-        rpe rpeVar = (rpe) this.g;
-        ai0 ai0Var = ub6Var instanceof ai0 ? (ai0) ub6Var : new ai0(ub6Var);
+        hre hreVar = (hre) this.g;
+        ai0 ai0Var = ec6Var instanceof ai0 ? (ai0) ec6Var : new ai0(ec6Var);
         ArrayList arrayList2 = new ArrayList();
         int i2 = this.a;
         int size = arrayList.size() - 1;
@@ -148,7 +148,7 @@ public final class ro2 {
                         int i10 = iArr2[i9];
                         ArrayList arrayList3 = arrayList;
                         int i11 = i10 & 31;
-                        rpe rpeVar2 = rpeVar;
+                        hre hreVar2 = hreVar;
                         if (i11 == 0) {
                             i = i8;
                             boolean z2 = true;
@@ -166,14 +166,14 @@ public final class ro2 {
                             int i13 = i10 >> 5;
                             i = i8;
                             lq3 e = e(i13, arrayList2, false);
-                            ai0Var.q(i9, e.b - 1);
+                            ai0Var.s(i9, e.b - 1);
                             if (i11 == 4) {
                                 int i14 = e.b - 1;
-                                rpeVar2.getClass();
-                                ai0Var.m0(i14, 1);
+                                hreVar2.getClass();
+                                ai0Var.w0(i14, 1);
                             }
                         } else if (i11 != 16) {
-                            rkc.g(ep9.l(i9, "unknown flag for pos ", " "), Long.toBinaryString(i11));
+                            ucc.h(io9.l(i9, "unknown flag for pos ", " "), Long.toBinaryString(i11));
                             return;
                         } else {
                             arrayList2.add(new lq3(i9, i9, true));
@@ -181,14 +181,14 @@ public final class ro2 {
                         }
                         i8 = i - 1;
                         arrayList = arrayList3;
-                        rpeVar = rpeVar2;
+                        hreVar = hreVar2;
                     }
                 } else {
                     ai0Var.X(i5, i7);
                 }
             }
             ArrayList arrayList4 = arrayList;
-            rpe rpeVar3 = rpeVar;
+            hre hreVar3 = hreVar;
             if (i6 < i3) {
                 int i15 = i3 - i6;
                 if (z) {
@@ -198,7 +198,7 @@ public final class ro2 {
                         int i19 = i18 & 31;
                         if (i19 == 0) {
                             boolean z3 = true;
-                            ai0Var.B(i5, 1);
+                            ai0Var.I(i5, 1);
                             int size3 = arrayList2.size();
                             int i20 = 0;
                             while (i20 < size3) {
@@ -208,21 +208,21 @@ public final class ro2 {
                                 z3 = true;
                             }
                         } else if (i19 == 4 || i19 == 8) {
-                            ai0Var.q(e(i18 >> 5, arrayList2, true).b, i5);
+                            ai0Var.s(e(i18 >> 5, arrayList2, true).b, i5);
                             if (i19 == 4) {
-                                rpeVar3.getClass();
-                                ai0Var.m0(i5, 1);
+                                hreVar3.getClass();
+                                ai0Var.w0(i5, 1);
                             }
                         } else {
                             if (i19 != 16) {
-                                rkc.g(ep9.l(i17, "unknown flag for pos ", " "), Long.toBinaryString(i19));
+                                ucc.h(io9.l(i17, "unknown flag for pos ", " "), Long.toBinaryString(i19));
                                 return;
                             }
                             arrayList2.add(new lq3(i17, i5, false));
                         }
                     }
                 } else {
-                    ai0Var.B(i5, i15);
+                    ai0Var.I(i5, i15);
                 }
             }
             while (true) {
@@ -231,8 +231,8 @@ public final class ro2 {
                 if (i4 >= 0) {
                     int i21 = i2 + i4;
                     if ((iArr2[i21] & 31) == 2) {
-                        rpeVar3.getClass();
-                        ai0Var.m0(i21, 1);
+                        hreVar3.getClass();
+                        ai0Var.w0(i21, 1);
                     }
                 }
             }
@@ -240,13 +240,13 @@ public final class ro2 {
             size--;
             iArr = iArr2;
             arrayList = arrayList4;
-            rpeVar = rpeVar3;
+            hreVar = hreVar3;
         }
         ai0Var.a();
     }
 
-    public final void c(sc9 sc9Var) {
-        b(new rfd(sc9Var));
+    public final void c(yd9 yd9Var) {
+        b(new ghd(yd9Var));
     }
 
     public final void d(int i, int i2, int i3, boolean z) {
@@ -255,7 +255,7 @@ public final class ro2 {
         int i6;
         int[] iArr = (int[]) this.e;
         int[] iArr2 = (int[]) this.f;
-        rpe rpeVar = (rpe) this.g;
+        hre hreVar = (hre) this.g;
         if (z) {
             i2--;
             i5 = i;
@@ -272,8 +272,8 @@ public final class ro2 {
             int i10 = nq3Var.b + i8;
             if (z) {
                 for (int i11 = i5 - 1; i11 >= i9; i11--) {
-                    if (rpeVar.b(i11, i4)) {
-                        i6 = rpeVar.a(i11, i4) ? 8 : 4;
+                    if (hreVar.b(i11, i4)) {
+                        i6 = hreVar.a(i11, i4) ? 8 : 4;
                         iArr2[i4] = (i11 << 5) | 16;
                         iArr[i11] = (i4 << 5) | i6;
                         return;
@@ -281,8 +281,8 @@ public final class ro2 {
                 }
             } else {
                 for (int i12 = i2 - 1; i12 >= i10; i12--) {
-                    if (rpeVar.b(i4, i12)) {
-                        i6 = rpeVar.a(i4, i12) ? 8 : 4;
+                    if (hreVar.b(i4, i12)) {
+                        i6 = hreVar.a(i4, i12) ? 8 : 4;
                         int i13 = i - 1;
                         iArr[i13] = (i12 << 5) | 16;
                         iArr2[i12] = (i13 << 5) | i6;

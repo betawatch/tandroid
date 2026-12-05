@@ -1,72 +1,105 @@
 // default package
 
-import java.util.Iterator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.Layout;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class ds9 implements Iterator {
-    public byte a;
-    public Object b;
-    public int c;
-    public int d;
-    public final /* synthetic */ es9 e;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class ds9 extends ql9 implements evb, ltb {
+    public final hvb n;
+    public final tm9 r;
+    public bs9 s;
+    public final ArrayList w;
+    public boolean x;
 
-    public ds9(es9 es9Var) {
-        this.e = es9Var;
-        this.c = es9Var.d;
-        this.d = es9Var.c;
+    public ds9(Context context, hvb hvbVar) {
+        super(context);
+        this.w = new ArrayList();
+        this.n = hvbVar;
+        f(pl.M(16.0f), pl.M(1.0f), pl.M(16.0f), pl.M(8.0f));
+        tm9 tm9Var = new tm9(context, hvbVar);
+        this.r = tm9Var;
+        tm9Var.setPadding(pl.M(2.0f), pl.M(1.0f), pl.M(2.0f), pl.M(1.0f));
+        tm9Var.setAllowNewlines(false);
+        tm9Var.setInputType(147457);
+        tm9Var.setGravity(8388659);
+        tm9Var.setTextSize(1, Math.max(8, tla.R0 - 2));
+        tm9Var.setTypeface(pl.p1("fonts/rmedium.ttf"));
+        tm9Var.setTextColorKey(lvb.Fi);
+        tm9Var.setAccentHint(true);
+        tm9Var.setHint(ag6.M0(2131754005, null));
+        tm9Var.setListener(new vp8(this, (byte) 11));
+        tm9Var.setDelegate(new pl9(this, (byte) 7));
+        addView(tm9Var, j0f.e(-1, -2, 51));
+        updateColors();
     }
 
-    public final boolean a() {
-        this.a = (byte) 3;
-        int i = this.c;
-        if (i == 0) {
-            this.a = (byte) 2;
-            return false;
-        }
-        es9 es9Var = this.e;
-        Object[] objArr = es9Var.a;
-        int i2 = this.d;
-        this.b = objArr[i2];
-        this.a = (byte) 1;
-        this.d = (i2 + 1) % es9Var.b;
-        this.c = i - 1;
-        return true;
+    @Override // evb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(lvb.Fi));
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        byte b = this.a;
-        if (b == 0) {
-            return a();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        bs9 bs9Var = this.s;
+        mtb textSelectionHelper = bs9Var != null ? ((ko9) bs9Var).a.getTextSelectionHelper() : null;
+        if (textSelectionHelper != null) {
+            ArrayList arrayList = this.w;
+            arrayList.clear();
+            k(arrayList);
+            for (int i = 0; i < arrayList.size(); i++) {
+                wtb wtbVar = (wtb) arrayList.get(i);
+                canvas.save();
+                canvas.translate(wtbVar.getX(), wtbVar.getY());
+                textSelectionHelper.Y(canvas, this, i);
+                canvas.restore();
+            }
         }
-        if (b == 1) {
-            return true;
-        }
-        if (b == 2) {
-            return false;
-        }
-        pf6.i("hasNext called when the iterator is in the FAILED state.");
-        return false;
+        super.dispatchDraw(canvas);
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        byte b = this.a;
-        if (b == 1) {
-            this.a = (byte) 0;
-            return this.b;
+    public final void g() {
+        kl0 kl0Var;
+        bs9 bs9Var = this.s;
+        if (bs9Var == null || (kl0Var = this.a) == null) {
+            return;
         }
-        if (b == 2 || !a()) {
-            w95.o();
-            return null;
+        long j = kl0Var.t;
+        TL_iv.RichText f = bt9.f(this.r.getText());
+        HashMap hashMap = ((ko9) bs9Var).a.u3;
+        if (f == null || (f instanceof TL_iv.textEmpty)) {
+            hashMap.remove(Long.valueOf(j));
+        } else {
+            hashMap.put(Long.valueOf(j), f);
         }
-        this.a = (byte) 0;
-        return this.b;
     }
 
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public kl0 getRow() {
+        return this.a;
+    }
+
+    @Override // ltb
+    public final void k(ArrayList arrayList) {
+        tm9 tm9Var = this.r;
+        Layout layout = tm9Var.getLayout();
+        if (layout == null) {
+            return;
+        }
+        arrayList.add(new as9(layout, tm9Var.getPaddingLeft() + tm9Var.getLeft(), tm9Var.getPaddingTop() + tm9Var.getTop(), (byte) 0));
+    }
+
+    @Override // evb
+    public final void updateColors() {
+        tm9 tm9Var = this.r;
+        tm9Var.updateColors();
+        int i = lvb.Fi;
+        hvb hvbVar = this.n;
+        tm9Var.setTextColor(lvb.v0(i, hvbVar));
+        tm9Var.setHintTextColor(lvb.p1(0.5f, lvb.v0(i, hvbVar)));
     }
 }

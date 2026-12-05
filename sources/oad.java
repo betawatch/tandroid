@@ -1,45 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class oad extends acd {
-    public final /* synthetic */ byte h;
-    public final /* synthetic */ Object n;
+import android.view.View;
+import android.view.WindowInsets;
 
-    public /* synthetic */ oad(Object obj, byte b) {
-        this.h = b;
-        this.n = obj;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public class oad extends nad {
+    public static final tad r;
+
+    static {
+        WindowInsets windowInsets;
+        windowInsets = WindowInsets.CONSUMED;
+        r = tad.h(null, windowInsets);
     }
 
-    @Override // acd
-    public final void b() {
-        switch (this.h) {
-            case 0:
-                pad padVar = (pad) ((gea) this.n).b;
-                padVar.b.b("unlinkToDeath", new Object[0]);
-                padVar.n.asBinder().unlinkToDeath(padVar.k, 0);
-                padVar.n = null;
-                padVar.g = false;
-                return;
-            default:
-                synchronized (((pad) this.n).f) {
-                    if (((pad) this.n).l.get() > 0 && ((pad) this.n).l.decrementAndGet() > 0) {
-                        ((pad) this.n).b.b("Leaving the connection open for other ongoing calls.", new Object[0]);
-                        return;
-                    }
-                    pad padVar2 = (pad) this.n;
-                    if (padVar2.n != null) {
-                        padVar2.b.b("Unbind from service.", new Object[0]);
-                        pad padVar3 = (pad) this.n;
-                        padVar3.a.unbindService(padVar3.m);
-                        padVar2 = (pad) this.n;
-                        padVar2.g = false;
-                        padVar2.n = null;
-                        padVar2.m = null;
-                    }
-                    padVar2.e();
-                    return;
-                }
-        }
+    public oad(tad tadVar, WindowInsets windowInsets) {
+        super(tadVar, windowInsets);
+    }
+
+    @Override // kad, qad
+    public nu5 f(int i) {
+        return nu5.c(this.c.getInsets(rad.a(i)));
+    }
+
+    @Override // kad, qad
+    public nu5 g(int i) {
+        return nu5.c(this.c.getInsetsIgnoringVisibility(rad.a(i)));
+    }
+
+    @Override // kad, qad
+    public boolean p(int i) {
+        return this.c.isVisible(rad.a(i));
+    }
+
+    @Override // kad, qad
+    public final void d(View view) {
     }
 }

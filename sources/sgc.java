@@ -1,38 +1,41 @@
 // default package
 
-import j$.util.Objects;
+import android.text.Selection;
+import android.text.Spannable;
+import android.text.method.LinkMovementMethod;
+import android.text.style.CharacterStyle;
+import android.view.MotionEvent;
+import android.widget.TextView;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class sgc extends sp5 {
-    public final String b;
-    public final String c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class sgc extends LinkMovementMethod {
+    public final /* synthetic */ UndoView a;
 
-    public sgc(String str, String str2, String str3) {
-        super(str);
-        this.b = str2;
-        this.c = str3;
+    public sgc(UndoView undoView) {
+        this.a = undoView;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
+    @Override // android.text.method.LinkMovementMethod, android.text.method.ScrollingMovementMethod, android.text.method.BaseMovementMethod, android.text.method.MovementMethod
+    public final boolean onTouchEvent(TextView textView, Spannable spannable, MotionEvent motionEvent) {
+        CharacterStyle[] characterStyleArr;
+        try {
+            if (motionEvent.getAction() == 0 && ((characterStyleArr = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class)) == null || characterStyleArr.length == 0)) {
+                return false;
+            }
+            if (motionEvent.getAction() != 1) {
+                return super.onTouchEvent(textView, spannable, motionEvent);
+            }
+            CharacterStyle[] characterStyleArr2 = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class);
+            if (characterStyleArr2 != null && characterStyleArr2.length > 0) {
+                this.a.b(characterStyleArr2[0]);
+            }
+            Selection.removeSelection(spannable);
             return true;
-        }
-        if (obj == null || sgc.class != obj.getClass()) {
+        } catch (Exception e) {
+            ef4.g(e, true);
             return false;
         }
-        sgc sgcVar = (sgc) obj;
-        return this.a.equals(sgcVar.a) && Objects.equals(this.b, sgcVar.b) && this.c.equals(sgcVar.c);
-    }
-
-    public final int hashCode() {
-        int i = zt2.i(527, 31, this.a);
-        String str = this.b;
-        return this.c.hashCode() + ((i + (str != null ? str.hashCode() : 0)) * 31);
-    }
-
-    @Override // sp5
-    public final String toString() {
-        return this.a + ": url=" + this.c;
     }
 }

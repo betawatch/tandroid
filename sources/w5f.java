@@ -1,36 +1,111 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public enum w5f implements xwd {
+    b(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF11(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF14(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(9),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(5),
+    c(100),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(101),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF10(rt7.m1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF12(rt7.n1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF13(rt7.o1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(rt7.p1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(rt7.q1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(rt7.r1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(rt7.s1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(rt7.t1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(rt7.u1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(rt7.v1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(rt7.w1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(rt7.x1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(rt7.y1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(rt7.z1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(rt7.A1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(rt7.e3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(rt7.f3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(203),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(rt7.h3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(rt7.i3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(rt7.j3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(rt7.k3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(rt7.X4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(rt7.Y4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(rt7.Z4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(rt7.a5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(rt7.b5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(400),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(401),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(402),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(403),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(404),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(405),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(406),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(407),
+    d(9999);
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public abstract class w5f {
-    public static FrameLayout a(Activity activity, stb stbVar, int i, int i2, String str, String str2) {
-        FrameLayout frameLayout = new FrameLayout(activity);
-        ImageView imageView = new ImageView(activity);
-        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
-        imageView.setImageResource(i);
-        frameLayout.addView(imageView, sye.d(24, 24.0f, 51, 0.0f, 8.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(activity);
-        textView.setTextColor(wtb.v0(wtb.j5, stbVar));
-        textView.setTypeface(pl.o());
-        textView.setTextSize(0, pl.M(14.0f));
-        textView.setText(str);
-        linearLayout.addView(textView, sye.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
-        TextView textView2 = new TextView(activity);
-        textView2.setTextColor(wtb.v0(wtb.z6, stbVar));
-        textView2.setTextSize(0, pl.M(14.0f));
-        textView2.setText(str2);
-        linearLayout.addView(textView2, sye.k(0.0f, 2.6f, 0.0f, 0.0f, -1, -2));
-        frameLayout.addView(linearLayout, sye.d(-1, -2.0f, 55, 41.0f, 0.0f, 0.0f, 0.0f));
-        return frameLayout;
+    public final short a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    w5f(int i) {
+        this.a = i;
+    }
+
+    @Override // xwd
+    public final int zza() {
+        return this.a;
     }
 }

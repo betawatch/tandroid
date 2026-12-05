@@ -1,0 +1,91 @@
+// default package
+
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class fb2 extends u06 {
+    public final /* synthetic */ Context x;
+    public final /* synthetic */ jb2 y;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fb2(jb2 jb2Var, Context context, TLRPC.Chat chat, Context context2) {
+        super(context, chat);
+        this.y = jb2Var;
+        this.x = context2;
+    }
+
+    @Override // u06
+    public final boolean a(final boolean z, s06 s06Var) {
+        TLRPC.ChatFull chatFull;
+        int i;
+        hvb hvbVar;
+        jb2 jb2Var = this.y;
+        final byte b = 1;
+        if (!jb2Var.W || (chatFull = jb2Var.Z) == null || (i = chatFull.invitesCount) == 0) {
+            return true;
+        }
+        String str = jb2Var.b0 ? z ? "ApproveNewMembersEnableForLinksChannel" : "ApproveNewMembersDisableForLinksChannel" : z ? "ApproveNewMembersEnableForLinks" : "ApproveNewMembersDisableForLinks";
+        Context context = this.x;
+        hvbVar = ((e) jb2Var).resourceProvider;
+        final byte b2 = 0;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hvbVar, context);
+        String M0 = ag6.M0(2131754189, null);
+        qd qdVar = alertDialog$Builder.a;
+        qdVar.S = M0;
+        qdVar.U = pl.U2(ag6.G(i, str, new Object[0]));
+        alertDialog$Builder.j(ag6.M0(2131754191, null), new nd(this) { // from class: eb2
+            public final /* synthetic */ fb2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // nd
+            public final void n(qd qdVar2, int i2) {
+                byte b3 = b2;
+                boolean z2 = z;
+                fb2 fb2Var = this.b;
+                switch (b3) {
+                    case 0:
+                        fb2Var.setJoinRequest(z2);
+                        fb2Var.y.X = true;
+                        break;
+                    default:
+                        fb2Var.setJoinRequest(z2);
+                        fb2Var.y.X = false;
+                        break;
+                }
+            }
+        });
+        alertDialog$Builder.g(ag6.M0(2131754190, null), new nd(this) { // from class: eb2
+            public final /* synthetic */ fb2 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // nd
+            public final void n(qd qdVar2, int i2) {
+                byte b3 = b;
+                boolean z2 = z;
+                fb2 fb2Var = this.b;
+                switch (b3) {
+                    case 0:
+                        fb2Var.setJoinRequest(z2);
+                        fb2Var.y.X = true;
+                        break;
+                    default:
+                        fb2Var.setJoinRequest(z2);
+                        fb2Var.y.X = false;
+                        break;
+                }
+            }
+        });
+        jb2Var.showDialog(qdVar);
+        return false;
+    }
+}

@@ -1,19 +1,120 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class x88 extends o6a {
-    public final /* synthetic */ a98 e;
+import android.text.Editable;
+import android.text.TextWatcher;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.p;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x88(a98 a98Var, w88 w88Var) {
-        super(w88Var);
-        this.e = a98Var;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class x88 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p b;
+
+    public /* synthetic */ x88(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
     }
 
-    @Override // o6a, android.widget.PopupWindow
-    public final void dismiss() {
-        super.dismiss();
-        this.e.p0 = null;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        String str;
+        String str2;
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 0:
+                if (pVar.d0 != 0 && editable.length() == pVar.d0) {
+                    pVar.G0(false);
+                    break;
+                }
+                break;
+            default:
+                HashMap hashMap = pVar.c;
+                if (!pVar.n0) {
+                    pVar.n0 = true;
+                    String i = nd8.i(pVar.f[8].getText().toString(), false);
+                    pVar.f[8].setText(i);
+                    jk5 jk5Var = (jk5) pVar.f[9];
+                    if (i.length() == 0) {
+                        jk5Var.setHintText((String) null);
+                        jk5Var.setHint(ag6.M0(2131747046, null));
+                    } else {
+                        int i2 = 4;
+                        if (i.length() > 4) {
+                            while (true) {
+                                if (i2 >= 1) {
+                                    String substring = i.substring(0, i2);
+                                    if (((String) hashMap.get(substring)) != null) {
+                                        String str3 = i.substring(i2) + pVar.f[9].getText().toString();
+                                        pVar.f[8].setText(substring);
+                                        str = str3;
+                                        i = substring;
+                                        z = true;
+                                    } else {
+                                        i2--;
+                                    }
+                                } else {
+                                    z = false;
+                                    str = null;
+                                }
+                            }
+                            if (!z) {
+                                str = i.substring(1) + pVar.f[9].getText().toString();
+                                EditTextBoldCursor editTextBoldCursor = pVar.f[8];
+                                i = i.substring(0, 1);
+                                editTextBoldCursor.setText(i);
+                            }
+                        } else {
+                            z = false;
+                            str = null;
+                        }
+                        String str4 = (String) hashMap.get(i);
+                        if (str4 == null || pVar.a.indexOf(str4) == -1 || (str2 = (String) pVar.d.get(i)) == null) {
+                            jk5Var.setHintText((String) null);
+                            jk5Var.setHint(ag6.M0(2131747046, null));
+                        } else {
+                            jk5Var.setHintText(str2.replace('X', (char) 8211));
+                            jk5Var.setHint((CharSequence) null);
+                        }
+                        if (!z) {
+                            EditTextBoldCursor editTextBoldCursor2 = pVar.f[8];
+                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                        }
+                        if (str != null) {
+                            jk5Var.requestFocus();
+                            jk5Var.setText(str);
+                            jk5Var.setSelection(jk5Var.length());
+                        }
+                    }
+                    pVar.n0 = false;
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

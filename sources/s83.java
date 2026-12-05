@@ -1,27 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public enum s83 implements hv7 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    c(2),
-    d(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF43(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF51(5);
+public final class s83 {
+    public final r83 a;
+    public final r83 b;
+    public final double c;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    s83(int i) {
-        this.a = i;
+    public s83(r83 r83Var, r83 r83Var2, double d) {
+        this.a = r83Var;
+        this.b = r83Var2;
+        this.c = d;
     }
 
-    @Override // hv7
-    public final int a() {
-        return this.a;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof s83)) {
+            return false;
+        }
+        s83 s83Var = (s83) obj;
+        return this.a == s83Var.a && this.b == s83Var.b && Double.compare(this.c, s83Var.c) == 0;
+    }
+
+    public final int hashCode() {
+        int hashCode = (this.b.hashCode() + (this.a.hashCode() * 31)) * 31;
+        long doubleToLongBits = Double.doubleToLongBits(this.c);
+        return hashCode + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
+    }
+
+    public final String toString() {
+        return "DataCollectionStatus(performance=" + this.a + ", crashlytics=" + this.b + ", sessionSamplingRate=" + this.c + ')';
     }
 }

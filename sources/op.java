@@ -47,16 +47,16 @@ import java.lang.reflect.Method;
 import java.util.WeakHashMap;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class op extends cp implements c67, LayoutInflater.Factory2 {
-    public static final lra r0 = new lra(0);
+public final class op extends cp implements m67, LayoutInflater.Factory2 {
+    public static final xsa r0 = new xsa(0);
     public static final int[] s0 = {R.attr.windowBackground};
     public static final boolean t0 = !"robolectric".equals(Build.FINGERPRINT);
     public ActionBarContextView E;
     public PopupWindow F;
     public dp G;
-    public bpc H;
+    public qqc H;
     public final boolean I;
     public boolean J;
     public ViewGroup K;
@@ -92,16 +92,16 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
     public final dp k0;
     public boolean l0;
     public Rect m0;
-    public h8d n;
+    public x9d n;
     public Rect n0;
     public pr o0;
     public OnBackInvokedDispatcher p0;
     public OnBackInvokedCallback q0;
     public CharSequence r;
     public ActionBarOverlayLayout s;
-    public ls9 w;
-    public vu2 x;
-    public f9 y;
+    public qt9 w;
+    public p35 x;
+    public g9 y;
 
     public op(qp qpVar, qp qpVar2) {
         Context context = qpVar.getContext();
@@ -117,11 +117,11 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
         }
         if (this.c0 == -100) {
             String name = this.d.getClass().getName();
-            lra lraVar = r0;
-            Integer num = (Integer) lraVar.get(name);
+            xsa xsaVar = r0;
+            Integer num = (Integer) xsaVar.get(name);
             if (num != null) {
                 this.c0 = num.intValue();
-                lraVar.remove(this.d.getClass().getName());
+                xsaVar.remove(this.d.getClass().getName());
             }
         }
         if (window != null) {
@@ -130,12 +130,12 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
         sp.c();
     }
 
-    @Override // c67
-    public final boolean B(e67 e67Var, MenuItem menuItem) {
+    @Override // m67
+    public final boolean B(o67 o67Var, MenuItem menuItem) {
         np npVar;
         Window.Callback callback = this.f.getCallback();
         if (callback != null && !this.a0) {
-            e67 k = e67Var.k();
+            o67 k = o67Var.k();
             np[] npVarArr = this.V;
             int length = npVarArr != null ? npVarArr.length : 0;
             int i = 0;
@@ -160,30 +160,30 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
 
     /* JADX WARN: Code restructure failed: missing block: B:18:0x0044, code lost:
     
-        if (r6.h() != false) goto L20;
+        if (r6.g() != false) goto L20;
      */
-    @Override // c67
+    @Override // m67
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void Q1(e67 e67Var) {
+    public final void R1(o67 o67Var) {
         ActionMenuView actionMenuView;
-        b9 b9Var;
-        b9 b9Var2;
-        b9 b9Var3;
+        c9 c9Var;
+        c9 c9Var2;
+        c9 c9Var3;
         ActionBarOverlayLayout actionBarOverlayLayout = this.s;
         if (actionBarOverlayLayout != null) {
             actionBarOverlayLayout.e();
-            Toolbar toolbar = ((j3c) actionBarOverlayLayout.e).a;
+            Toolbar toolbar = ((x4c) actionBarOverlayLayout.e).a;
             if (toolbar.getVisibility() == 0 && (actionMenuView = toolbar.a) != null && actionMenuView.J) {
                 if (ViewConfiguration.get(this.e).hasPermanentMenuKey()) {
                     ActionBarOverlayLayout actionBarOverlayLayout2 = this.s;
                     actionBarOverlayLayout2.e();
-                    ActionMenuView actionMenuView2 = ((j3c) actionBarOverlayLayout2.e).a.a;
+                    ActionMenuView actionMenuView2 = ((x4c) actionBarOverlayLayout2.e).a.a;
                     if (actionMenuView2 != null) {
-                        b9 b9Var4 = actionMenuView2.K;
-                        if (b9Var4 != null) {
-                            if (b9Var4.L == null) {
+                        c9 c9Var4 = actionMenuView2.K;
+                        if (c9Var4 != null) {
+                            if (c9Var4.L == null) {
                             }
                         }
                     }
@@ -191,18 +191,18 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
                 Window.Callback callback = this.f.getCallback();
                 ActionBarOverlayLayout actionBarOverlayLayout3 = this.s;
                 actionBarOverlayLayout3.e();
-                ActionMenuView actionMenuView3 = ((j3c) actionBarOverlayLayout3.e).a.a;
-                if (actionMenuView3 != null && (b9Var2 = actionMenuView3.K) != null && b9Var2.h()) {
+                ActionMenuView actionMenuView3 = ((x4c) actionBarOverlayLayout3.e).a.a;
+                if (actionMenuView3 != null && (c9Var2 = actionMenuView3.K) != null && c9Var2.g()) {
                     ActionBarOverlayLayout actionBarOverlayLayout4 = this.s;
                     actionBarOverlayLayout4.e();
-                    ActionMenuView actionMenuView4 = ((j3c) actionBarOverlayLayout4.e).a.a;
-                    if (actionMenuView4 != null && (b9Var3 = actionMenuView4.K) != null) {
-                        b9Var3.e();
+                    ActionMenuView actionMenuView4 = ((x4c) actionBarOverlayLayout4.e).a.a;
+                    if (actionMenuView4 != null && (c9Var3 = actionMenuView4.K) != null) {
+                        c9Var3.e();
                     }
                     if (this.a0) {
                         return;
                     }
-                    callback.onPanelClosed(es7.s1, o(0).h);
+                    callback.onPanelClosed(rt7.s1, o(0).h);
                     return;
                 }
                 if (callback == null || this.a0) {
@@ -215,18 +215,18 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
                     dpVar.run();
                 }
                 np o = o(0);
-                e67 e67Var2 = o.h;
-                if (e67Var2 == null || o.o || !callback.onPreparePanel(0, o.g, e67Var2)) {
+                o67 o67Var2 = o.h;
+                if (o67Var2 == null || o.o || !callback.onPreparePanel(0, o.g, o67Var2)) {
                     return;
                 }
-                callback.onMenuOpened(es7.s1, o.h);
+                callback.onMenuOpened(rt7.s1, o.h);
                 ActionBarOverlayLayout actionBarOverlayLayout5 = this.s;
                 actionBarOverlayLayout5.e();
-                ActionMenuView actionMenuView5 = ((j3c) actionBarOverlayLayout5.e).a.a;
-                if (actionMenuView5 == null || (b9Var = actionMenuView5.K) == null) {
+                ActionMenuView actionMenuView5 = ((x4c) actionBarOverlayLayout5.e).a.a;
+                if (actionMenuView5 == null || (c9Var = actionMenuView5.K) == null) {
                     return;
                 }
-                b9Var.l();
+                c9Var.l();
                 return;
             }
         }
@@ -310,7 +310,7 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
                 if (i != 0) {
                     if (i != 1 && i != 2) {
                         if (i != 3) {
-                            knb.g("Unknown value set for night mode. Please use one of the MODE_NIGHT values from AppCompatDelegate.");
+                            xob.c("Unknown value set for night mode. Please use one of the MODE_NIGHT values from AppCompatDelegate.");
                             return false;
                         }
                         kp kpVar = this.h0;
@@ -341,7 +341,7 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
         if (i6 >= 24) {
             gp.b(configuration2);
         } else {
-            sf6.b(fp.a(configuration2.locale));
+            cg6.b(fp.a(configuration2.locale));
         }
         if ((i4 != i5 ? (char) 512 : (char) 0) != 0) {
             Resources resources = context.getResources();
@@ -351,17 +351,17 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
             resources.updateConfiguration(configuration3, null);
             if (i6 < 26 && i6 < 28) {
                 if (i6 >= 24) {
-                    if (!d4f.h) {
+                    if (!a6f.h) {
                         try {
                             Field declaredField = Resources.class.getDeclaredField("mResourcesImpl");
-                            d4f.g = declaredField;
+                            a6f.g = declaredField;
                             declaredField.setAccessible(true);
                         } catch (NoSuchFieldException e) {
                             Log.e("ResourcesFlusher", "Could not retrieve Resources#mResourcesImpl field", e);
                         }
-                        d4f.h = true;
+                        a6f.h = true;
                     }
-                    Field field = d4f.g;
+                    Field field = a6f.g;
                     if (field != null) {
                         try {
                             obj = field.get(resources);
@@ -370,17 +370,17 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
                             obj = null;
                         }
                         if (obj != null) {
-                            if (!d4f.b) {
+                            if (!a6f.b) {
                                 try {
                                     Field declaredField2 = obj.getClass().getDeclaredField("mDrawableCache");
-                                    d4f.a = declaredField2;
+                                    a6f.a = declaredField2;
                                     declaredField2.setAccessible(true);
                                 } catch (NoSuchFieldException e3) {
                                     Log.e("ResourcesFlusher", "Could not retrieve ResourcesImpl#mDrawableCache field", e3);
                                 }
-                                d4f.b = true;
+                                a6f.b = true;
                             }
-                            Field field2 = d4f.a;
+                            Field field2 = a6f.a;
                             if (field2 != null) {
                                 try {
                                     obj2 = field2.get(obj);
@@ -389,22 +389,22 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
                                 }
                             }
                             if (obj2 != null) {
-                                d4f.a(obj2);
+                                a6f.a(obj2);
                             }
                         }
                     }
                 } else {
-                    if (!d4f.b) {
+                    if (!a6f.b) {
                         try {
                             Field declaredField3 = Resources.class.getDeclaredField("mDrawableCache");
-                            d4f.a = declaredField3;
+                            a6f.a = declaredField3;
                             declaredField3.setAccessible(true);
                         } catch (NoSuchFieldException e5) {
                             Log.e("ResourcesFlusher", "Could not retrieve Resources#mDrawableCache field", e5);
                         }
-                        d4f.b = true;
+                        a6f.b = true;
                     }
-                    Field field3 = d4f.a;
+                    Field field3 = a6f.a;
                     if (field3 != null) {
                         try {
                             obj2 = field3.get(resources);
@@ -413,7 +413,7 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
                         }
                     }
                     if (obj2 != null) {
-                        d4f.a(obj2);
+                        a6f.a(obj2);
                     }
                 }
             }
@@ -451,12 +451,12 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
         OnBackInvokedCallback onBackInvokedCallback;
         int resourceId;
         if (this.f != null) {
-            knb.g("AppCompat has already installed itself into the Window");
+            xob.c("AppCompat has already installed itself into the Window");
             return;
         }
         Window.Callback callback = window.getCallback();
         if (callback instanceof jp) {
-            knb.g("AppCompat has already installed itself into the Window");
+            xob.c("AppCompat has already installed itself into the Window");
             return;
         }
         jp jpVar = new jp(this, callback);
@@ -488,8 +488,8 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
         w();
     }
 
-    public final void f(int i, np npVar, e67 e67Var) {
-        if (e67Var == null) {
+    public final void f(int i, np npVar, o67 o67Var) {
+        if (o67Var == null) {
             if (npVar == null && i >= 0) {
                 np[] npVarArr = this.V;
                 if (i < npVarArr.length) {
@@ -497,7 +497,7 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
                 }
             }
             if (npVar != null) {
-                e67Var = npVar.h;
+                o67Var = npVar.h;
             }
         }
         if ((npVar == null || npVar.m) && !this.a0) {
@@ -506,32 +506,32 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
             jpVar.getClass();
             try {
                 jpVar.d = true;
-                callback.onPanelClosed(i, e67Var);
+                callback.onPanelClosed(i, o67Var);
             } finally {
                 jpVar.d = false;
             }
         }
     }
 
-    public final void g(e67 e67Var) {
-        b9 b9Var;
+    public final void g(o67 o67Var) {
+        c9 c9Var;
         if (this.U) {
             return;
         }
         this.U = true;
         ActionBarOverlayLayout actionBarOverlayLayout = this.s;
         actionBarOverlayLayout.e();
-        ActionMenuView actionMenuView = ((j3c) actionBarOverlayLayout.e).a.a;
-        if (actionMenuView != null && (b9Var = actionMenuView.K) != null) {
-            b9Var.e();
-            y8 y8Var = b9Var.K;
-            if (y8Var != null && y8Var.b()) {
-                y8Var.i.dismiss();
+        ActionMenuView actionMenuView = ((x4c) actionBarOverlayLayout.e).a.a;
+        if (actionMenuView != null && (c9Var = actionMenuView.K) != null) {
+            c9Var.e();
+            z8 z8Var = c9Var.K;
+            if (z8Var != null && z8Var.b()) {
+                z8Var.i.dismiss();
             }
         }
         Window.Callback callback = this.f.getCallback();
         if (callback != null && !this.a0) {
-            callback.onPanelClosed(es7.s1, e67Var);
+            callback.onPanelClosed(rt7.s1, o67Var);
         }
         this.U = false;
     }
@@ -539,11 +539,11 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
     public final void h(np npVar, boolean z) {
         mp mpVar;
         ActionBarOverlayLayout actionBarOverlayLayout;
-        b9 b9Var;
+        c9 c9Var;
         if (z && npVar.a == 0 && (actionBarOverlayLayout = this.s) != null) {
             actionBarOverlayLayout.e();
-            ActionMenuView actionMenuView = ((j3c) actionBarOverlayLayout.e).a.a;
-            if (actionMenuView != null && (b9Var = actionMenuView.K) != null && b9Var.h()) {
+            ActionMenuView actionMenuView = ((x4c) actionBarOverlayLayout.e).a.a;
+            if (actionMenuView != null && (c9Var = actionMenuView.K) != null && c9Var.g()) {
                 g(npVar.h);
                 return;
             }
@@ -589,9 +589,9 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
         boolean z;
         boolean z2;
         ActionMenuView actionMenuView;
-        b9 b9Var;
+        c9 c9Var;
         qp qpVar = this.d;
-        if ((!(qpVar instanceof m16) && !op8.A(qpVar)) || (decorView = this.f.getDecorView()) == null || !knc.d(decorView, keyEvent)) {
+        if ((!(qpVar instanceof v16) && !xq8.A(qpVar)) || (decorView = this.f.getDecorView()) == null || !zoc.d(decorView, keyEvent)) {
             if (keyEvent.getKeyCode() == 82) {
                 jp jpVar = this.h;
                 Window.Callback callback = this.f.getCallback();
@@ -627,19 +627,19 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
                         Context context = this.e;
                         if (actionBarOverlayLayout != null) {
                             actionBarOverlayLayout.e();
-                            Toolbar toolbar = ((j3c) actionBarOverlayLayout.e).a;
+                            Toolbar toolbar = ((x4c) actionBarOverlayLayout.e).a;
                             if (toolbar.getVisibility() == 0 && (actionMenuView = toolbar.a) != null && actionMenuView.J && !ViewConfiguration.get(context).hasPermanentMenuKey()) {
                                 ActionBarOverlayLayout actionBarOverlayLayout2 = this.s;
                                 actionBarOverlayLayout2.e();
-                                ActionMenuView actionMenuView2 = ((j3c) actionBarOverlayLayout2.e).a.a;
-                                if (actionMenuView2 == null || (b9Var = actionMenuView2.K) == null || !b9Var.h()) {
+                                ActionMenuView actionMenuView2 = ((x4c) actionBarOverlayLayout2.e).a.a;
+                                if (actionMenuView2 == null || (c9Var = actionMenuView2.K) == null || !c9Var.g()) {
                                     if (!this.a0 && u(o2, keyEvent)) {
                                         ActionBarOverlayLayout actionBarOverlayLayout3 = this.s;
                                         actionBarOverlayLayout3.e();
-                                        ActionMenuView actionMenuView3 = ((j3c) actionBarOverlayLayout3.e).a.a;
+                                        ActionMenuView actionMenuView3 = ((x4c) actionBarOverlayLayout3.e).a.a;
                                         if (actionMenuView3 != null) {
-                                            b9 b9Var2 = actionMenuView3.K;
-                                            if (b9Var2 != null) {
+                                            c9 c9Var2 = actionMenuView3.K;
+                                            if (c9Var2 != null) {
                                             }
                                         }
                                     }
@@ -647,10 +647,10 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
                                 } else {
                                     ActionBarOverlayLayout actionBarOverlayLayout4 = this.s;
                                     actionBarOverlayLayout4.e();
-                                    ActionMenuView actionMenuView4 = ((j3c) actionBarOverlayLayout4.e).a.a;
+                                    ActionMenuView actionMenuView4 = ((x4c) actionBarOverlayLayout4.e).a.a;
                                     if (actionMenuView4 != null) {
-                                        b9 b9Var3 = actionMenuView4.K;
-                                        if (b9Var3 != null) {
+                                        c9 c9Var3 = actionMenuView4.K;
+                                        if (c9Var3 != null) {
                                         }
                                     }
                                     z = false;
@@ -728,22 +728,22 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
             return;
         }
         Context context = this.e;
-        int[] iArr = g79.j;
+        int[] iArr = p89.j;
         TypedArray obtainStyledAttributes = context.obtainStyledAttributes(iArr);
-        if (!obtainStyledAttributes.hasValue(es7.B1)) {
+        if (!obtainStyledAttributes.hasValue(rt7.B1)) {
             obtainStyledAttributes.recycle();
-            knb.g("You need to use a Theme.AppCompat theme (or descendant) with this activity.");
+            xob.c("You need to use a Theme.AppCompat theme (or descendant) with this activity.");
             return;
         }
-        if (obtainStyledAttributes.getBoolean(es7.J1, false)) {
+        if (obtainStyledAttributes.getBoolean(rt7.J1, false)) {
             c(1);
-        } else if (obtainStyledAttributes.getBoolean(es7.B1, false)) {
-            c(es7.s1);
+        } else if (obtainStyledAttributes.getBoolean(rt7.B1, false)) {
+            c(rt7.s1);
         }
-        if (obtainStyledAttributes.getBoolean(es7.C1, false)) {
-            c(es7.t1);
+        if (obtainStyledAttributes.getBoolean(rt7.C1, false)) {
+            c(rt7.t1);
         }
-        if (obtainStyledAttributes.getBoolean(es7.D1, false)) {
+        if (obtainStyledAttributes.getBoolean(rt7.D1, false)) {
             c(10);
         }
         this.S = obtainStyledAttributes.getBoolean(0, false);
@@ -751,6 +751,7 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
         l();
         this.f.getDecorView();
         LayoutInflater from = LayoutInflater.from(context);
+        byte b = 5;
         if (this.T) {
             viewGroup = this.R ? (ViewGroup) from.inflate(org.telegram.messenger.beta.R.layout.abc_screen_simple_overlay_action_mode, (ViewGroup) null) : (ViewGroup) from.inflate(org.telegram.messenger.beta.R.layout.abc_screen_simple, (ViewGroup) null);
         } else if (this.S) {
@@ -760,12 +761,12 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
         } else if (this.P) {
             TypedValue typedValue = new TypedValue();
             context.getTheme().resolveAttribute(org.telegram.messenger.beta.R.attr.actionBarTheme, typedValue, true);
-            viewGroup = (ViewGroup) LayoutInflater.from(typedValue.resourceId != 0 ? new wy2(context, typedValue.resourceId) : context).inflate(org.telegram.messenger.beta.R.layout.abc_screen_toolbar, (ViewGroup) null);
+            viewGroup = (ViewGroup) LayoutInflater.from(typedValue.resourceId != 0 ? new vy2(context, typedValue.resourceId) : context).inflate(org.telegram.messenger.beta.R.layout.abc_screen_toolbar, (ViewGroup) null);
             ActionBarOverlayLayout actionBarOverlayLayout = (ActionBarOverlayLayout) viewGroup.findViewById(org.telegram.messenger.beta.R.id.decor_content_parent);
             this.s = actionBarOverlayLayout;
             actionBarOverlayLayout.setWindowCallback(this.f.getCallback());
             if (this.Q) {
-                this.s.d(es7.t1);
+                this.s.d(rt7.t1);
             }
             if (this.N) {
                 this.s.d(2);
@@ -779,13 +780,13 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
         if (viewGroup == null) {
             throw new IllegalArgumentException("AppCompat does not support the current theme features: { windowActionBar: " + this.P + ", windowActionBarOverlay: " + this.Q + ", android:windowIsFloating: " + this.S + ", windowActionModeOverlay: " + this.R + ", windowNoTitle: " + this.T + " }");
         }
-        if9 if9Var = new if9(this, (byte) 4);
-        WeakHashMap weakHashMap = knc.a;
-        cnc.i(viewGroup, if9Var);
+        ng9 ng9Var = new ng9(this, b);
+        WeakHashMap weakHashMap = zoc.a;
+        roc.i(viewGroup, ng9Var);
         if (this.s == null) {
             this.L = (TextView) viewGroup.findViewById(org.telegram.messenger.beta.R.id.title);
         }
-        Method method = hpc.a;
+        Method method = wqc.a;
         try {
             Method method2 = viewGroup.getClass().getMethod("makeOptionalFitsSystemWindows", null);
             if (!method2.isAccessible()) {
@@ -814,7 +815,7 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
             }
         }
         this.f.setContentView(viewGroup);
-        contentFrameLayout.setAttachListener(new rfd(this));
+        contentFrameLayout.setAttachListener(new ghd(this));
         this.K = viewGroup;
         CharSequence charSequence = this.r;
         if (!TextUtils.isEmpty(charSequence)) {
@@ -822,16 +823,16 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
             if (actionBarOverlayLayout2 != null) {
                 actionBarOverlayLayout2.setWindowTitle(charSequence);
             } else {
-                h8d h8dVar = this.n;
-                if (h8dVar != null) {
-                    j3c j3cVar = (j3c) h8dVar.e;
-                    if (!j3cVar.g) {
-                        Toolbar toolbar = j3cVar.a;
-                        j3cVar.h = charSequence;
-                        if ((j3cVar.b & 8) != 0) {
+                x9d x9dVar = this.n;
+                if (x9dVar != null) {
+                    x4c x4cVar = (x4c) x9dVar.e;
+                    if (!x4cVar.g) {
+                        Toolbar toolbar = x4cVar.a;
+                        x4cVar.h = charSequence;
+                        if ((x4cVar.b & 8) != 0) {
                             toolbar.setTitle(charSequence);
-                            if (j3cVar.g) {
-                                knc.m(toolbar.getRootView(), charSequence);
+                            if (x4cVar.g) {
+                                zoc.m(toolbar.getRootView(), charSequence);
                             }
                         }
                     }
@@ -846,24 +847,24 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
         ContentFrameLayout contentFrameLayout2 = (ContentFrameLayout) this.K.findViewById(R.id.content);
         View decorView = this.f.getDecorView();
         contentFrameLayout2.h.set(decorView.getPaddingLeft(), decorView.getPaddingTop(), decorView.getPaddingRight(), decorView.getPaddingBottom());
-        WeakHashMap weakHashMap2 = knc.a;
+        WeakHashMap weakHashMap2 = zoc.a;
         if (contentFrameLayout2.isLaidOut()) {
             contentFrameLayout2.requestLayout();
         }
         TypedArray obtainStyledAttributes2 = context.obtainStyledAttributes(iArr);
-        obtainStyledAttributes2.getValue(es7.H1, contentFrameLayout2.getMinWidthMajor());
-        obtainStyledAttributes2.getValue(es7.I1, contentFrameLayout2.getMinWidthMinor());
-        if (obtainStyledAttributes2.hasValue(es7.F1)) {
-            obtainStyledAttributes2.getValue(es7.F1, contentFrameLayout2.getFixedWidthMajor());
+        obtainStyledAttributes2.getValue(rt7.H1, contentFrameLayout2.getMinWidthMajor());
+        obtainStyledAttributes2.getValue(rt7.I1, contentFrameLayout2.getMinWidthMinor());
+        if (obtainStyledAttributes2.hasValue(rt7.G1)) {
+            obtainStyledAttributes2.getValue(rt7.G1, contentFrameLayout2.getFixedWidthMajor());
         }
-        if (obtainStyledAttributes2.hasValue(es7.G1)) {
-            obtainStyledAttributes2.getValue(es7.G1, contentFrameLayout2.getFixedWidthMinor());
+        if (obtainStyledAttributes2.hasValue(123)) {
+            obtainStyledAttributes2.getValue(123, contentFrameLayout2.getFixedWidthMinor());
         }
-        if (obtainStyledAttributes2.hasValue(es7.E1)) {
-            obtainStyledAttributes2.getValue(es7.E1, contentFrameLayout2.getFixedHeightMajor());
+        if (obtainStyledAttributes2.hasValue(rt7.E1)) {
+            obtainStyledAttributes2.getValue(rt7.E1, contentFrameLayout2.getFixedHeightMajor());
         }
-        if (obtainStyledAttributes2.hasValue(121)) {
-            obtainStyledAttributes2.getValue(121, contentFrameLayout2.getFixedHeightMinor());
+        if (obtainStyledAttributes2.hasValue(rt7.F1)) {
+            obtainStyledAttributes2.getValue(rt7.F1, contentFrameLayout2.getFixedHeightMinor());
         }
         obtainStyledAttributes2.recycle();
         contentFrameLayout2.requestLayout();
@@ -872,19 +873,19 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
         if (this.a0 || o.h != null) {
             return;
         }
-        q(es7.s1);
+        q(rt7.s1);
     }
 
     public final void l() {
         if (this.f != null) {
             return;
         }
-        knb.g("We have not been given a Window");
+        xob.c("We have not been given a Window");
     }
 
     public final Context m() {
         Context context;
-        h8d p = p();
+        x9d p = p();
         if (p != null) {
             if (p.b == null) {
                 TypedValue typedValue = new TypedValue();
@@ -906,13 +907,13 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
     public final lp n(Context context) {
         kp kpVar = this.g0;
         if (kpVar == null) {
-            ys9 ys9Var = ys9.e;
-            if (ys9Var == null) {
+            du9 du9Var = du9.e;
+            if (du9Var == null) {
                 Context applicationContext = context.getApplicationContext();
-                ys9Var = new ys9(applicationContext, (LocationManager) applicationContext.getSystemService("location"));
-                ys9.e = ys9Var;
+                du9Var = new du9(applicationContext, (LocationManager) applicationContext.getSystemService("location"));
+                du9.e = du9Var;
             }
-            kpVar = new kp(this, ys9Var);
+            kpVar = new kp(this, du9Var);
             this.g0 = kpVar;
         }
         return kpVar;
@@ -954,9 +955,9 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
         pr prVar = this.o0;
         View view2 = null;
         if (prVar == null) {
-            int[] iArr = g79.j;
+            int[] iArr = p89.j;
             Context context2 = this.e;
-            String string = context2.obtainStyledAttributes(iArr).getString(es7.A1);
+            String string = context2.obtainStyledAttributes(iArr).getString(rt7.A1);
             if (string == null) {
                 prVar = new pr();
                 this.o0 = prVar;
@@ -972,16 +973,16 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
                 }
             }
         }
-        int i = tjc.a;
+        int i = ilc.a;
         prVar.getClass();
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, g79.y, 0, 0);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, p89.y, 0, 0);
         char c = 4;
         int resourceId = obtainStyledAttributes.getResourceId(4, 0);
         if (resourceId != 0) {
             Log.i("AppCompatViewInflater", "app:theme is now deprecated. Please move to using android:theme instead.");
         }
         obtainStyledAttributes.recycle();
-        Context wy2Var = (resourceId == 0 || ((context instanceof wy2) && ((wy2) context).a == resourceId)) ? context : new wy2(context, resourceId);
+        Context vy2Var = (resourceId == 0 || ((context instanceof vy2) && ((vy2) context).a == resourceId)) ? context : new vy2(context, resourceId);
         str.getClass();
         switch (str.hashCode()) {
             case -1946472170:
@@ -1083,65 +1084,65 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
         }
         switch (c) {
             case 0:
-                cqVar = new cq(wy2Var, attributeSet);
+                cqVar = new cq(vy2Var, attributeSet);
                 break;
             case 1:
-                cqVar = new ap(wy2Var, attributeSet);
+                cqVar = new ap(vy2Var, attributeSet);
                 break;
             case 2:
-                cqVar = new zp(wy2Var, attributeSet);
+                cqVar = new zp(vy2Var, attributeSet);
                 break;
             case 3:
-                cqVar = new fr(wy2Var, attributeSet);
+                cqVar = new fr(vy2Var, attributeSet);
                 break;
             case 4:
-                cqVar = new wp(wy2Var, attributeSet, org.telegram.messenger.beta.R.attr.imageButtonStyle);
+                cqVar = new wp(vy2Var, attributeSet, org.telegram.messenger.beta.R.attr.imageButtonStyle);
                 break;
             case 5:
-                cqVar = new eq(wy2Var, attributeSet);
+                cqVar = new eq(vy2Var, attributeSet);
                 break;
             case 6:
-                cqVar = new sq(wy2Var, attributeSet);
+                cqVar = new sq(vy2Var, attributeSet);
                 break;
             case 7:
-                cqVar = new bq(wy2Var, attributeSet);
+                cqVar = new bq(vy2Var, attributeSet);
                 break;
             case '\b':
-                cqVar = new nr(wy2Var, attributeSet);
+                cqVar = new nr(vy2Var, attributeSet);
                 break;
             case '\t':
-                cqVar = new yp(wy2Var, attributeSet, 0);
+                cqVar = new yp(vy2Var, attributeSet, 0);
                 break;
             case '\n':
-                cqVar = new xo(wy2Var, attributeSet);
+                cqVar = new xo(vy2Var, attributeSet);
                 break;
             case 11:
-                cqVar = new zo(wy2Var, attributeSet);
+                cqVar = new zo(vy2Var, attributeSet);
                 break;
             case '\f':
-                cqVar = new up(wy2Var, attributeSet);
+                cqVar = new up(vy2Var, attributeSet);
                 break;
             case '\r':
-                cqVar = new yo(wy2Var, attributeSet);
+                cqVar = new yo(vy2Var, attributeSet);
                 break;
             default:
                 cqVar = null;
                 break;
         }
-        if (cqVar == null && context != wy2Var) {
+        if (cqVar == null && context != vy2Var) {
             Object[] objArr = prVar.a;
             if (str.equals("view")) {
                 str = attributeSet.getAttributeValue(null, "class");
             }
             try {
-                objArr[0] = wy2Var;
+                objArr[0] = vy2Var;
                 objArr[1] = attributeSet;
                 if (-1 == str.indexOf(46)) {
                     int i2 = 0;
                     while (true) {
                         String[] strArr = pr.g;
                         if (i2 < 3) {
-                            View a = prVar.a(wy2Var, str, strArr[i2]);
+                            View a = prVar.a(vy2Var, str, strArr[i2]);
                             if (a != null) {
                                 objArr[0] = null;
                                 objArr[1] = null;
@@ -1152,7 +1153,7 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
                         }
                     }
                 } else {
-                    View a2 = prVar.a(wy2Var, str, null);
+                    View a2 = prVar.a(vy2Var, str, null);
                     objArr[0] = null;
                     objArr[1] = null;
                     view2 = a2;
@@ -1167,7 +1168,7 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
         if (cqVar != null) {
             Context context3 = cqVar.getContext();
             if (context3 instanceof ContextWrapper) {
-                WeakHashMap weakHashMap = knc.a;
+                WeakHashMap weakHashMap = zoc.a;
                 if (cqVar.hasOnClickListeners()) {
                     TypedArray obtainStyledAttributes2 = context3.obtainStyledAttributes(attributeSet, pr.c);
                     String string2 = obtainStyledAttributes2.getString(0);
@@ -1178,23 +1179,23 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
                 }
             }
             if (Build.VERSION.SDK_INT <= 28) {
-                TypedArray obtainStyledAttributes3 = wy2Var.obtainStyledAttributes(attributeSet, pr.d);
+                TypedArray obtainStyledAttributes3 = vy2Var.obtainStyledAttributes(attributeSet, pr.d);
                 if (obtainStyledAttributes3.hasValue(0)) {
                     boolean z = obtainStyledAttributes3.getBoolean(0, false);
-                    WeakHashMap weakHashMap2 = knc.a;
-                    new ymc(org.telegram.messenger.beta.R.id.tag_accessibility_heading, Boolean.class, 0, 28, (byte) 2).a(cqVar, Boolean.valueOf(z));
+                    WeakHashMap weakHashMap2 = zoc.a;
+                    new noc(org.telegram.messenger.beta.R.id.tag_accessibility_heading, Boolean.class, 0, 28, (byte) 2).a(cqVar, Boolean.valueOf(z));
                 }
                 obtainStyledAttributes3.recycle();
-                TypedArray obtainStyledAttributes4 = wy2Var.obtainStyledAttributes(attributeSet, pr.e);
+                TypedArray obtainStyledAttributes4 = vy2Var.obtainStyledAttributes(attributeSet, pr.e);
                 if (obtainStyledAttributes4.hasValue(0)) {
-                    knc.m(cqVar, obtainStyledAttributes4.getString(0));
+                    zoc.m(cqVar, obtainStyledAttributes4.getString(0));
                 }
                 obtainStyledAttributes4.recycle();
-                TypedArray obtainStyledAttributes5 = wy2Var.obtainStyledAttributes(attributeSet, pr.f);
+                TypedArray obtainStyledAttributes5 = vy2Var.obtainStyledAttributes(attributeSet, pr.f);
                 if (obtainStyledAttributes5.hasValue(0)) {
                     boolean z2 = obtainStyledAttributes5.getBoolean(0, false);
-                    WeakHashMap weakHashMap3 = knc.a;
-                    new ymc(org.telegram.messenger.beta.R.id.tag_screen_reader_focusable, Boolean.class, 0, 28, (byte) 0).a(cqVar, Boolean.valueOf(z2));
+                    WeakHashMap weakHashMap3 = zoc.a;
+                    new noc(org.telegram.messenger.beta.R.id.tag_screen_reader_focusable, Boolean.class, 0, 28, (byte) 0).a(cqVar, Boolean.valueOf(z2));
                 }
                 obtainStyledAttributes5.recycle();
             }
@@ -1202,17 +1203,17 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
         return cqVar;
     }
 
-    public final h8d p() {
-        h8d h8dVar;
+    public final x9d p() {
+        x9d x9dVar;
         k();
-        if (this.P && (h8dVar = this.n) == null) {
+        if (this.P && (x9dVar = this.n) == null) {
             qp qpVar = this.d;
-            if (op8.A(qpVar)) {
-                h8dVar = new h8d(qpVar);
-                this.n = h8dVar;
+            if (xq8.A(qpVar)) {
+                x9dVar = new x9d(qpVar);
+                this.n = x9dVar;
             }
-            if (h8dVar != null) {
-                h8dVar.c(this.l0);
+            if (x9dVar != null) {
+                x9dVar.c(this.l0);
             }
         }
         return this.n;
@@ -1224,31 +1225,31 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
             return;
         }
         View decorView = this.f.getDecorView();
-        WeakHashMap weakHashMap = knc.a;
+        WeakHashMap weakHashMap = zoc.a;
         decorView.postOnAnimation(this.k0);
         this.i0 = true;
     }
 
     public final boolean r() {
-        zb3 zb3Var;
-        e3c e3cVar;
+        yb3 yb3Var;
+        s4c s4cVar;
         boolean z = this.X;
         this.X = false;
         np o = o(0);
         if (!o.m) {
-            f9 f9Var = this.y;
-            if (f9Var != null) {
-                f9Var.b();
+            g9 g9Var = this.y;
+            if (g9Var != null) {
+                g9Var.b();
                 return true;
             }
-            h8d p = p();
-            if (p == null || (zb3Var = p.e) == null || (e3cVar = ((j3c) zb3Var).a.f0) == null || e3cVar.b == null) {
+            x9d p = p();
+            if (p == null || (yb3Var = p.e) == null || (s4cVar = ((x4c) yb3Var).a.f0) == null || s4cVar.b == null) {
                 return false;
             }
-            e3c e3cVar2 = ((j3c) zb3Var).a.f0;
-            i67 i67Var = e3cVar2 == null ? null : e3cVar2.b;
-            if (i67Var != null) {
-                i67Var.collapseActionView();
+            s4c s4cVar2 = ((x4c) yb3Var).a.f0;
+            s67 s67Var = s4cVar2 == null ? null : s4cVar2.b;
+            if (s67Var != null) {
+                s67Var.collapseActionView();
             }
         } else if (!z) {
             h(o, true);
@@ -1339,10 +1340,10 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
             } else {
                 newTheme.applyStyle(org.telegram.messenger.beta.R.style.Theme_AppCompat_CompactMenu, true);
             }
-            wy2 wy2Var = new wy2(m, 0);
-            wy2Var.getTheme().setTo(newTheme);
-            npVar.j = wy2Var;
-            TypedArray obtainStyledAttributes = wy2Var.obtainStyledAttributes(g79.j);
+            vy2 vy2Var = new vy2(m, 0);
+            vy2Var.getTheme().setTo(newTheme);
+            npVar.j = vy2Var;
+            TypedArray obtainStyledAttributes = vy2Var.obtainStyledAttributes(p89.j);
             npVar.b = obtainStyledAttributes.getResourceId(86, 0);
             npVar.d = obtainStyledAttributes.getResourceId(1, 0);
             obtainStyledAttributes.recycle();
@@ -1352,31 +1353,31 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
         View view2 = npVar.g;
         if (view2 == null) {
             if (npVar.h != null) {
-                vu2 vu2Var = this.x;
-                if (vu2Var == null) {
-                    vu2Var = new vu2(this);
-                    this.x = vu2Var;
+                p35 p35Var = this.x;
+                if (p35Var == null) {
+                    p35Var = new p35(this);
+                    this.x = p35Var;
                 }
                 if (npVar.i == null) {
-                    lb6 lb6Var = new lb6(npVar.j);
-                    npVar.i = lb6Var;
-                    lb6Var.e = vu2Var;
-                    e67 e67Var = npVar.h;
-                    e67Var.b(lb6Var, e67Var.a);
+                    vb6 vb6Var = new vb6(npVar.j);
+                    npVar.i = vb6Var;
+                    vb6Var.e = p35Var;
+                    o67 o67Var = npVar.h;
+                    o67Var.b(vb6Var, o67Var.a);
                 }
-                lb6 lb6Var2 = npVar.i;
+                vb6 vb6Var2 = npVar.i;
                 mp mpVar2 = npVar.e;
-                if (lb6Var2.d == null) {
-                    lb6Var2.d = (ExpandedMenuView) lb6Var2.b.inflate(org.telegram.messenger.beta.R.layout.abc_expanded_menu_layout, (ViewGroup) mpVar2, false);
-                    kb6 kb6Var = lb6Var2.f;
-                    if (kb6Var == null) {
-                        kb6Var = new kb6(lb6Var2);
-                        lb6Var2.f = kb6Var;
+                if (vb6Var2.d == null) {
+                    vb6Var2.d = (ExpandedMenuView) vb6Var2.b.inflate(org.telegram.messenger.beta.R.layout.abc_expanded_menu_layout, (ViewGroup) mpVar2, false);
+                    ub6 ub6Var = vb6Var2.f;
+                    if (ub6Var == null) {
+                        ub6Var = new ub6(vb6Var2);
+                        vb6Var2.f = ub6Var;
                     }
-                    lb6Var2.d.setAdapter((ListAdapter) kb6Var);
-                    lb6Var2.d.setOnItemClickListener(lb6Var2);
+                    vb6Var2.d.setAdapter((ListAdapter) ub6Var);
+                    vb6Var2.d.setOnItemClickListener(vb6Var2);
                 }
-                ExpandedMenuView expandedMenuView = lb6Var2.d;
+                ExpandedMenuView expandedMenuView = vb6Var2.d;
                 npVar.f = expandedMenuView;
             }
             npVar.n = true;
@@ -1384,11 +1385,11 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
         npVar.f = view2;
         if (npVar.f != null) {
             if (npVar.g == null) {
-                lb6 lb6Var3 = npVar.i;
-                kb6 kb6Var2 = lb6Var3.f;
-                if (kb6Var2 == null) {
-                    kb6Var2 = new kb6(lb6Var3);
-                    lb6Var3.f = kb6Var2;
+                vb6 vb6Var3 = npVar.i;
+                ub6 ub6Var2 = vb6Var3.f;
+                if (ub6Var2 == null) {
+                    ub6Var2 = new ub6(vb6Var3);
+                    vb6Var3.f = ub6Var2;
                 }
             }
             ViewGroup.LayoutParams layoutParams3 = npVar.f.getLayoutParams();
@@ -1418,12 +1419,12 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
     }
 
     public final boolean t(np npVar, int i, KeyEvent keyEvent) {
-        e67 e67Var;
+        o67 o67Var;
         if (keyEvent.isSystem()) {
             return false;
         }
-        if ((npVar.k || u(npVar, keyEvent)) && (e67Var = npVar.h) != null) {
-            return e67Var.performShortcut(i, keyEvent, 1);
+        if ((npVar.k || u(npVar, keyEvent)) && (o67Var = npVar.h) != null) {
+            return o67Var.performShortcut(i, keyEvent, 1);
         }
         return false;
     }
@@ -1462,11 +1463,11 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
             boolean z2 = i == 0 || i == 108;
             if (z2 && (actionBarOverlayLayout4 = this.s) != null) {
                 actionBarOverlayLayout4.e();
-                ((j3c) actionBarOverlayLayout4.e).l = true;
+                ((x4c) actionBarOverlayLayout4.e).l = true;
             }
             if (npVar.g == null) {
-                e67 e67Var = npVar.h;
-                if (e67Var == null) {
+                o67 o67Var = npVar.h;
+                if (o67Var == null) {
                     Context context = this.e;
                     if ((i == 0 || i == 108) && this.s != null) {
                         TypedValue typedValue = new TypedValue();
@@ -1489,33 +1490,33 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
                             theme.applyStyle(typedValue.resourceId, true);
                         }
                         if (theme != null) {
-                            wy2 wy2Var = new wy2(context, 0);
-                            wy2Var.getTheme().setTo(theme);
-                            context = wy2Var;
+                            vy2 vy2Var = new vy2(context, 0);
+                            vy2Var.getTheme().setTo(theme);
+                            context = vy2Var;
                         }
                     }
-                    e67 e67Var2 = new e67(context);
-                    e67Var2.e = this;
-                    e67 e67Var3 = npVar.h;
-                    if (e67Var2 != e67Var3) {
-                        if (e67Var3 != null) {
-                            e67Var3.r(npVar.i);
+                    o67 o67Var2 = new o67(context);
+                    o67Var2.e = this;
+                    o67 o67Var3 = npVar.h;
+                    if (o67Var2 != o67Var3) {
+                        if (o67Var3 != null) {
+                            o67Var3.r(npVar.i);
                         }
-                        npVar.h = e67Var2;
-                        lb6 lb6Var = npVar.i;
-                        if (lb6Var != null) {
-                            e67Var2.b(lb6Var, e67Var2.a);
+                        npVar.h = o67Var2;
+                        vb6 vb6Var = npVar.i;
+                        if (vb6Var != null) {
+                            o67Var2.b(vb6Var, o67Var2.a);
                         }
                     }
-                    e67Var = npVar.h;
+                    o67Var = npVar.h;
                 }
                 if (z2 && (actionBarOverlayLayout2 = this.s) != null) {
-                    ls9 ls9Var = this.w;
-                    if (ls9Var == null) {
-                        ls9Var = new ls9((Object) this, (byte) 5);
-                        this.w = ls9Var;
+                    qt9 qt9Var = this.w;
+                    if (qt9Var == null) {
+                        qt9Var = new qt9((Object) this, (byte) 5);
+                        this.w = qt9Var;
                     }
-                    actionBarOverlayLayout2.f(e67Var, ls9Var);
+                    actionBarOverlayLayout2.f(o67Var, qt9Var);
                 }
                 npVar.h.w();
                 if (callback.onCreatePanelMenu(i, npVar.h)) {
@@ -1536,10 +1537,10 @@ public final class op extends cp implements c67, LayoutInflater.Factory2 {
                     npVar.h.setQwertyMode(KeyCharacterMap.load(keyEvent != null ? keyEvent.getDeviceId() : -1).getKeyboardType() != 1);
                     npVar.h.v();
                 } else {
-                    e67 e67Var4 = npVar.h;
-                    if (e67Var4 != null) {
-                        if (e67Var4 != null) {
-                            e67Var4.r(npVar.i);
+                    o67 o67Var4 = npVar.h;
+                    if (o67Var4 != null) {
+                        if (o67Var4 != null) {
+                            o67Var4.r(npVar.i);
                         }
                         npVar.h = null;
                     }

@@ -1,45 +1,42 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
+import android.content.Intent;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class uvb extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ mwb e;
+public final /* synthetic */ class uvb implements ed9, nd {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ThemeActivity b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public uvb(mwb mwbVar, boolean z, int i, int i2, boolean z2) {
-        this.e = mwbVar;
-        this.a = z;
-        this.b = i;
-        this.c = i2;
-        this.d = z2;
+    public /* synthetic */ uvb(ThemeActivity themeActivity, byte b) {
+        this.a = b;
+        this.b = themeActivity;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        mwb mwbVar = this.e;
-        mwbVar.t1 = null;
-        FrameLayout[] frameLayoutArr = mwbVar.N0;
-        int i = this.c;
-        boolean z = this.b;
-        if (!this.a) {
-            frameLayoutArr[i].setVisibility(4);
-        } else if (frameLayoutArr[z ? 1 : 0].getVisibility() == 0) {
-            frameLayoutArr[z ? 1 : 0].setAlpha(1.0f);
-            frameLayoutArr[z ? 1 : 0].setVisibility(4);
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        byte b = this.a;
+        ThemeActivity themeActivity = this.b;
+        switch (b) {
+            case 1:
+                rj.T(themeActivity, 0, null, null);
+                break;
+            default:
+                if (themeActivity.getParentActivity() != null) {
+                    try {
+                        themeActivity.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                break;
         }
-        byte b = mwbVar.b;
-        if (b == 1 || b == 2) {
-            mwbVar.L0[this.d ? (char) 0 : (char) 2].setVisibility(4);
-        } else if (i == 1) {
-            frameLayoutArr[z ? 1 : 0].setAlpha(0.0f);
-        }
+    }
+
+    @Override // ed9
+    public final int run() {
+        return this.b.A0();
     }
 }

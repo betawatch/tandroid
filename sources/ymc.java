@@ -1,126 +1,107 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class ymc {
-    public final int a;
-    public final Class b;
-    public final byte c;
-    public final byte d;
-    public final /* synthetic */ byte e;
+    public final boolean a;
+    public final int b;
+    public final int c;
+    public final ArrayList d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ymc(int i, Class cls, int i2, int i3, byte b) {
-        this.e = b;
-        this.a = i;
-        this.b = cls;
-        this.d = i2;
-        this.c = i3;
+    public ymc(anc ancVar) {
+        ArrayList arrayList = new ArrayList();
+        this.d = arrayList;
+        this.a = ancVar.b;
+        this.b = ancVar.i;
+        this.c = ancVar.j;
+        arrayList.add(ancVar);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x0073, code lost:
-    
-        if (r0 == r1) goto L46;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x00a0, code lost:
-    
-        r2 = !r2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x009f, code lost:
-    
-        r2 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x009d, code lost:
-    
-        if (r0 == r1) goto L46;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(View view, Object obj) {
-        Object tag;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        int i = Build.VERSION.SDK_INT;
-        byte b = this.e;
-        byte b2 = this.c;
-        if (i >= b2) {
-            switch (b) {
-                case 0:
-                    fnc.f(view, ((Boolean) obj).booleanValue());
-                    break;
-                case 1:
-                    fnc.e(view, (CharSequence) obj);
-                    break;
-                default:
-                    fnc.d(view, ((Boolean) obj).booleanValue());
-                    break;
-            }
-            return;
+    public final anc a() {
+        ArrayList arrayList = this.d;
+        anc ancVar = null;
+        if (arrayList.isEmpty()) {
+            return null;
         }
-        int i2 = Build.VERSION.SDK_INT;
-        int i3 = this.a;
-        if (i2 >= b2) {
-            switch (b) {
-                case 0:
-                    tag = Boolean.valueOf(fnc.c(view));
-                    break;
-                case 1:
-                    tag = fnc.a(view);
-                    break;
-                default:
-                    tag = Boolean.valueOf(fnc.b(view));
-                    break;
-            }
-        } else {
-            tag = view.getTag(i3);
-            if (!this.b.isInstance(tag)) {
-                tag = null;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            anc ancVar2 = (anc) obj;
+            if (ancVar2.b()) {
+                return ancVar2;
             }
         }
-        boolean z4 = false;
-        switch (b) {
-            case 0:
-                Boolean bool = (Boolean) tag;
-                Boolean bool2 = (Boolean) obj;
-                boolean z5 = bool != null && bool.booleanValue();
-                if (bool2 != null && bool2.booleanValue()) {
-                    z = true;
-                    break;
-                } else {
-                    z = false;
-                    break;
-                }
-                break;
-            case 1:
-                z2 = !TextUtils.equals((CharSequence) tag, (CharSequence) obj);
-                break;
-            default:
-                Boolean bool3 = (Boolean) tag;
-                Boolean bool4 = (Boolean) obj;
-                boolean z6 = bool3 != null && bool3.booleanValue();
-                if (bool4 != null && bool4.booleanValue()) {
-                    z3 = true;
-                    break;
-                } else {
-                    z3 = false;
-                    break;
-                }
+        long j = Long.MAX_VALUE;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            anc ancVar3 = (anc) arrayList.get(i2);
+            if (ancVar3.k < j && bnc.C0(ancVar3.m)) {
+                j = ancVar3.k;
+                ancVar = ancVar3;
+            }
         }
+        return ancVar != null ? ancVar : (anc) arrayList.get(0);
+    }
+
+    public final int b() {
+        int min = Math.min(this.b, this.c);
+        if (Math.abs(min - 2160) < 55) {
+            return 2160;
+        }
+        if (Math.abs(min - 1440) < 55) {
+            return 1440;
+        }
+        if (Math.abs(min - 1080) < 55) {
+            return 1080;
+        }
+        if (Math.abs(min - 720) < 55) {
+            return 720;
+        }
+        if (Math.abs(min - 480) < 55) {
+            return 480;
+        }
+        if (Math.abs(min - 360) < 55) {
+            return 360;
+        }
+        return Math.abs(min + (-240)) < 55 ? rt7.O3 : Math.abs(min + (-144)) < 55 ? rt7.Z1 : min;
+    }
+
+    public final String toString() {
+        String str;
+        boolean z = tla.M0;
+        boolean z2 = this.a;
+        String str2 = "";
+        if (!z) {
+            StringBuilder sb = new StringBuilder();
+            sb.append(b());
+            sb.append("p");
+            if (z2) {
+                str2 = " (" + ag6.M0(2131746124, null) + ")";
+            }
+            sb.append(str2);
+            return sb.toString();
+        }
+        StringBuilder sb2 = new StringBuilder();
+        sb2.append(this.b);
+        sb2.append("x");
+        sb2.append(this.c);
         if (z2) {
-            View.AccessibilityDelegate e = knc.e(view);
-            r4 r4Var = e != null ? e instanceof q4 ? ((q4) e).a : new r4(e) : null;
-            if (r4Var == null) {
-                r4Var = new r4();
-            }
-            knc.l(view, r4Var);
-            view.setTag(i3, obj);
-            knc.h(this.d, view);
+            str = " (" + ag6.M0(2131746124, null) + ")";
+        } else {
+            str = "";
         }
+        sb2.append(str);
+        sb2.append("\n");
+        ArrayList arrayList = this.d;
+        sb2.append(pl.j0((long) ((anc) arrayList.get(0)).l, false, false).replace(" ", ""));
+        sb2.append("/s");
+        if (((anc) arrayList.get(0)).m != null) {
+            str2 = ", " + ((anc) arrayList.get(0)).m;
+        }
+        sb2.append(str2);
+        return sb2.toString();
     }
 }

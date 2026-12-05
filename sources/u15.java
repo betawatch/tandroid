@@ -1,63 +1,57 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public abstract class u15 extends Drawable {
-    public final Rect a = new Rect();
-    public w25 b = f25.f();
-    public int c = es7.d4;
-    public float d;
-    public float e;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class u15 extends kic {
+    public final zz2 c0;
+    public TL_stories.PrepaidGiveaway d0;
 
-    public abstract void a();
-
-    public void b(Rect rect) {
-        rect.set(getBounds());
+    public u15(Context context) {
+        super(context, 0, 0, false);
+        this.c0 = new zz2(context);
     }
 
-    public int c() {
-        return 0;
+    public TL_stories.PrepaidGiveaway getPrepaidGiveaway() {
+        return this.d0;
     }
 
-    public int d() {
-        return 0;
-    }
-
-    public abstract boolean e();
-
-    public abstract void f(int i);
-
-    public abstract void g(w25 w25Var);
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return this.c;
-    }
-
-    public final void i(float f, float f2) {
-        if (this.d == f && this.e == f2) {
-            return;
-        }
-        this.d = f;
-        this.e = f2;
-        h();
-    }
-
-    public abstract boolean j();
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        if (this.c != i) {
-            this.c = i;
-            f(i);
+    @Override // kic, android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.T) {
+            canvas.drawLine(ag6.a0 ? 0.0f : pl.M(70.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ag6.a0 ? pl.M(70.0f) : 0), getMeasuredHeight() - 1, lvb.j0);
         }
     }
 
-    public abstract void updateColors();
-
-    public void h() {
+    public void setImage(TL_stories.PrepaidGiveaway prepaidGiveaway) {
+        this.d0 = prepaidGiveaway;
+        boolean z = prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway;
+        zz2 zz2Var = this.c0;
+        pc0 pc0Var = this.F;
+        if (z) {
+            pc0Var.f(26);
+            String valueOf = String.valueOf(((TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway).stars / 500);
+            zz2Var.c = valueOf;
+            zz2Var.e = zz2Var.b.measureText(valueOf);
+            zz2Var.invalidateSelf();
+        } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidGiveaway) {
+            pc0Var.f(16);
+            int i = ((TL_stories.TL_prepaidGiveaway) prepaidGiveaway).months;
+            if (i == 12) {
+                pc0Var.h(-31392, -2796986);
+            } else if (i == 6) {
+                pc0Var.h(-10703110, -12481584);
+            } else {
+                pc0Var.h(-6631068, -11945404);
+            }
+            String valueOf2 = String.valueOf(mo0.h() * prepaidGiveaway.quantity);
+            zz2Var.c = valueOf2;
+            zz2Var.e = zz2Var.b.measureText(valueOf2);
+            zz2Var.invalidateSelf();
+        }
+        this.b.i(zz2Var);
     }
 }

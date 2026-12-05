@@ -1,13 +1,176 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class l87 extends CharacterStyle {
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(wtb.o2.linkColor);
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class l87 extends w95 {
+    public final /* synthetic */ byte S;
+    public final /* synthetic */ KeyEvent.Callback T;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ l87(KeyEvent.Callback callback, byte b) {
+        super(true);
+        this.S = b;
+        this.T = callback;
+    }
+
+    @Override // w95
+    public final boolean A1(View view) {
+        switch (this.S) {
+            case 0:
+                if (view instanceof ld2) {
+                    break;
+                }
+                break;
+            case 1:
+                break;
+            default:
+                if (view instanceof ld2) {
+                    break;
+                }
+                break;
+        }
+        return !((ld2) view).getMessageObject().P3();
+    }
+
+    @Override // v95, g96, fe9
+    public final void a0(dj2 dj2Var, re9 re9Var) {
+        switch (this.S) {
+            case 1:
+                boolean z = e21.a;
+                try {
+                    super.a0(dj2Var, re9Var);
+                    break;
+                } catch (Exception e) {
+                    ef4.g(e, true);
+                    pl.e3(new ka6(this, (byte) 28));
+                    return;
+                }
+            default:
+                super.a0(dj2Var, re9Var);
+                break;
+        }
+    }
+
+    @Override // g96, fe9
+    public final int j(re9 re9Var) {
+        switch (this.S) {
+            case 2:
+                return A0(re9Var);
+            default:
+                return super.j(re9Var);
+        }
+    }
+
+    @Override // v95, g96, fe9
+    public final int k(re9 re9Var) {
+        switch (this.S) {
+            case 2:
+                return B0(re9Var);
+            default:
+                return super.k(re9Var);
+        }
+    }
+
+    @Override // v95, g96, fe9
+    public final int l(re9 re9Var) {
+        switch (this.S) {
+            case 2:
+                return C0(re9Var);
+            default:
+                return super.l(re9Var);
+        }
+    }
+
+    @Override // v95, g96, fe9
+    public final boolean x0() {
+        switch (this.S) {
+            case 0:
+                return false;
+            case 1:
+            default:
+                return super.x0();
+            case 2:
+                return true;
+        }
+    }
+
+    @Override // w95
+    public final boolean z1(int i) {
+        w87 d;
+        byte b;
+        byte b2;
+        byte b3;
+        byte b4 = this.S;
+        KeyEvent.Callback callback = this.T;
+        switch (b4) {
+            case 0:
+                a38 a38Var = (a38) callback;
+                ArrayList arrayList = a38Var.u0;
+                int size = (arrayList.size() - 1) - i;
+                z87 z87Var = a38Var.v0;
+                if (z87Var != null && size >= 0 && size < arrayList.size() && (d = z87Var.d((e97) arrayList.get(size))) != null && d.a != d.b && (b = d.c) == d.d && b != 0) {
+                    int size2 = z87Var.e.size();
+                    for (int i2 = 0; i2 < size2; i2++) {
+                        w87 w87Var = (w87) z87Var.e.get(i2);
+                        if (w87Var != d) {
+                            byte b5 = w87Var.c;
+                            byte b6 = d.c;
+                            if (b5 <= b6 && w87Var.d >= b6) {
+                                break;
+                            }
+                        }
+                    }
+                }
+                break;
+            case 1:
+                aa7 aa7Var = (aa7) callback;
+                e97 e97Var = (e97) aa7Var.r.f.get(i);
+                z87 c = aa7Var.c(e97Var);
+                if (c != null) {
+                    ArrayList arrayList2 = c.e;
+                    w87 d2 = c.d(e97Var);
+                    if (d2.a != d2.b && (b2 = d2.c) == d2.d && b2 != 0) {
+                        int size3 = arrayList2.size();
+                        for (int i3 = 0; i3 < size3; i3++) {
+                            w87 w87Var2 = (w87) arrayList2.get(i3);
+                            if (w87Var2 != d2) {
+                                byte b7 = w87Var2.c;
+                                byte b8 = d2.c;
+                                if (b7 <= b8 && w87Var2.d >= b8) {
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+                break;
+            default:
+                eb7 eb7Var = (eb7) callback;
+                e97 e97Var2 = (e97) eb7Var.N.get((A() - 1) - i);
+                z87 j = eb7Var.j(e97Var2);
+                if (j != null) {
+                    ArrayList arrayList3 = j.e;
+                    w87 d3 = j.d(e97Var2);
+                    if (d3.a != d3.b && (b3 = d3.c) == d3.d && b3 != 0) {
+                        int size4 = arrayList3.size();
+                        for (int i4 = 0; i4 < size4; i4++) {
+                            w87 w87Var3 = (w87) arrayList3.get(i4);
+                            if (w87Var3 != d3) {
+                                byte b9 = w87Var3.c;
+                                byte b10 = d3.c;
+                                if (b9 <= b10 && w87Var3.d >= b10) {
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+                break;
+        }
+        return false;
     }
 }

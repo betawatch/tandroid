@@ -12,7 +12,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class ez0 {
     public final RectF a = new RectF();
@@ -63,13 +63,13 @@ public final class ez0 {
         ValueAnimator ofFloat = ValueAnimator.ofFloat(this.i, f);
         this.j = ofFloat;
         ofFloat.addUpdateListener(new g0(this, (byte) 22));
-        this.j.addListener(new t7(this, f, (byte) 2));
+        this.j.addListener(new u7(this, f, (byte) 2));
         float abs = Math.abs(f);
         ValueAnimator valueAnimator2 = this.j;
         if (abs < 0.1f) {
             pl.n(valueAnimator2, 285.0d, 20.0d);
         } else {
-            valueAnimator2.setInterpolator(k63.h);
+            valueAnimator2.setInterpolator(j63.h);
         }
         this.j.start();
     }
@@ -91,7 +91,7 @@ public final class ez0 {
         Paint paint2 = this.l;
         if (z) {
             paint2.setColor(0);
-            paint2.setShadowLayer(pl.M(30.0f), 0.0f, pl.M(10.0f), wtb.p1(f2 * i * 1.0f, TLObject.FLAG_29));
+            paint2.setShadowLayer(pl.M(30.0f), 0.0f, pl.M(10.0f), lvb.p1(f2 * i * 1.0f, TLObject.FLAG_29));
             canvas.drawRoundRect(rectF, W1, W1, paint2);
             paint.setAlpha((int) (i * 255.0f));
             canvas.drawRoundRect(rectF, W1, W1, paint);
@@ -102,7 +102,7 @@ public final class ez0 {
         this.n.addRoundRect(rectF, W1, W1, Path.Direction.CW);
         canvas.save();
         paint2.setColor(0);
-        paint2.setShadowLayer(pl.M(30.0f), 0.0f, pl.M(10.0f), wtb.p1(i * f2 * 1.0f, TLObject.FLAG_29));
+        paint2.setShadowLayer(pl.M(30.0f), 0.0f, pl.M(10.0f), lvb.p1(i * f2 * 1.0f, TLObject.FLAG_29));
         canvas.drawPath(this.n, paint2);
         canvas.clipPath(this.n);
         float f5 = i * 255.0f * f2;

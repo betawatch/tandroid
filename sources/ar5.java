@@ -1,19 +1,38 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import j$.util.concurrent.ConcurrentHashMap;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ar5 extends TLRPC.PhotoSize {
-    public final TLRPC.Photo a;
-    public final TLRPC.TL_inputPhoto b;
+public final /* synthetic */ class ar5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ br5 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
 
-    public ar5(TLRPC.Photo photo) {
-        this.a = photo;
-        TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
-        tL_inputPhoto.id = photo.id;
-        tL_inputPhoto.file_reference = photo.file_reference;
-        tL_inputPhoto.access_hash = photo.access_hash;
-        this.b = tL_inputPhoto;
+    public /* synthetic */ ar5(br5 br5Var, long j, long j2, byte b) {
+        this.a = b;
+        this.b = br5Var;
+        this.c = j;
+        this.d = j2;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                br5 br5Var = this.b;
+                ConcurrentHashMap concurrentHashMap = br5Var.i.u;
+                String str = br5Var.a;
+                long j = this.c;
+                long j2 = this.d;
+                concurrentHashMap.put(str, new long[]{j, j2});
+                pl.e3(new ar5(br5Var, j, j2, (byte) 1));
+                break;
+            default:
+                br5 br5Var2 = this.b;
+                rt7.f(br5Var2.h).k(rt7.Z1, br5Var2.a, Long.valueOf(this.c), Long.valueOf(this.d));
+                break;
+        }
     }
 }

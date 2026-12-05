@@ -2,30 +2,30 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class f81 implements ac9 {
-    public final /* synthetic */ mc9 a;
+public final class f81 implements hd9 {
+    public final /* synthetic */ td9 a;
     public final /* synthetic */ g81 b;
 
-    public f81(g81 g81Var, mc9 mc9Var) {
+    public f81(g81 g81Var, td9 td9Var) {
         this.b = g81Var;
-        this.a = mc9Var;
+        this.a = td9Var;
     }
 
-    @Override // ac9
+    @Override // hd9
     public final void c(int i, View view) {
         v81 v81Var = this.b.f;
-        mc9 mc9Var = this.a;
-        h81 h81Var = (h81) mc9Var.getAdapter();
+        td9 td9Var = this.a;
+        h81 h81Var = (h81) td9Var.getAdapter();
         o81 o81Var = (o81) h81Var.e.get(i);
-        if (view instanceof yoa) {
+        if (view instanceof fqa) {
             int i2 = v81.H;
-            v81Var.c(o81Var, (q81) h81Var, mc9Var);
+            v81Var.c(o81Var, (q81) h81Var, td9Var);
         } else {
             k81 k81Var = v81Var.G;
             if (k81Var != null) {
-                k81Var.h(o81Var.c, o81Var.d, false);
+                k81Var.i(o81Var.c, o81Var.d, false);
             }
         }
     }

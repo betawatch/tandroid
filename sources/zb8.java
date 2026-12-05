@@ -1,31 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class zb8 implements as7 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ qic b;
-    public final /* synthetic */ as7[] c;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
 
-    public zb8(int i, qic qicVar, as7[] as7VarArr) {
-        this.a = i;
-        this.b = qicVar;
-        this.c = as7VarArr;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class zb8 implements ya9 {
+    public final /* synthetic */ wc8 a;
+
+    public zb8(wc8 wc8Var) {
+        this.a = wc8Var;
     }
 
-    @Override // as7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = es7.s5;
-        if (i == i3) {
-            int intValue = ((Integer) objArr[0]).intValue();
-            int[] iArr = (int[]) objArr[2];
-            if (intValue == this.a) {
-                qic qicVar = this.b;
-                if (qicVar != null) {
-                    qicVar.a(iArr);
-                }
-                es7.e().n(this.c[0], i3);
-            }
+    @Override // ya9
+    public final void j(View view, nb9 nb9Var, boolean z, boolean z2) {
+        wc8 wc8Var = this.a;
+        if (z) {
+            rj.X(wc8Var.w2, wc8Var.v1, 1, new yw1(this, z, nb9Var, view));
+        } else {
+            wc8Var.f0(new ag7(this, view, nb9Var, z, z2));
         }
+    }
+
+    @Override // ya9
+    public final boolean k() {
+        return true;
+    }
+
+    @Override // ya9
+    public final boolean m() {
+        return this.a.I0();
+    }
+
+    @Override // ya9
+    public final void q(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        wc8 wc8Var = this.a;
+        Paint paint = wc8Var.h2;
+        rp rpVar = wc8Var.J1;
+        float f4 = -f2;
+        float f5 = -f3;
+        rpVar.j(f4, f5, wc8Var.getMeasuredWidth() + f4, wc8Var.getMeasuredHeight() + f5);
+        if (f > 0.0f) {
+            canvas.drawRoundRect(rectF, f, f, (Paint) rpVar.a);
+            canvas.drawRoundRect(rectF, f, f, paint);
+        } else {
+            canvas.drawRect(rectF, (Paint) rpVar.a);
+            canvas.drawRect(rectF, paint);
+        }
+    }
+
+    @Override // ya9
+    public final void s() {
+        ((ljb) this.a.K1).b(false);
+    }
+
+    @Override // ya9
+    public final boolean u() {
+        return false;
     }
 }

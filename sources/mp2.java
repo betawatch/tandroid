@@ -3,22 +3,22 @@
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class mp2 extends bi8 {
+public final class mp2 extends ij8 {
     public final /* synthetic */ op2 a;
 
     public mp2(op2 op2Var) {
         this.a = op2Var;
     }
 
-    @Override // bi8, hi8
+    @Override // ij8, oj8
     public final void F() {
         this.a.x.getImageReceiver().v0(true, true);
     }
 
-    @Override // bi8, hi8
-    public final ii8 M(u87 u87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+    @Override // ij8, oj8
+    public final pj8 M(e97 e97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
         TLRPC.FileLocation fileLocation2;
         TLRPC.ChatPhoto chatPhoto;
         if (fileLocation != null) {
@@ -30,36 +30,36 @@ public final class mp2 extends bi8 {
             if (fileLocation2 != null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id) {
                 int[] iArr = new int[2];
                 op2Var.x.getLocationInWindow(iArr);
-                ii8 ii8Var = new ii8();
-                ii8Var.b = iArr[0];
-                ii8Var.c = iArr[1];
+                pj8 pj8Var = new pj8();
+                pj8Var.b = iArr[0];
+                pj8Var.c = iArr[1];
                 bf0 bf0Var = op2Var.x;
-                ii8Var.d = bf0Var;
+                pj8Var.d = bf0Var;
                 ImageReceiver imageReceiver = bf0Var.getImageReceiver();
-                ii8Var.a = imageReceiver;
-                ii8Var.f = -op2Var.c;
-                ii8Var.e = imageReceiver.p();
-                ii8Var.g = -1L;
-                ii8Var.h = op2Var.x.getImageReceiver().z();
-                ii8Var.k = 1.0f;
-                ii8Var.p = true;
-                return ii8Var;
+                pj8Var.a = imageReceiver;
+                pj8Var.f = -op2Var.c;
+                pj8Var.e = imageReceiver.p();
+                pj8Var.g = -1L;
+                pj8Var.h = op2Var.x.getImageReceiver().z();
+                pj8Var.k = 1.0f;
+                pj8Var.p = true;
+                return pj8Var;
             }
         }
         return null;
     }
 
-    @Override // bi8, hi8
+    @Override // ij8, oj8
     public final void g(String str, String str2, boolean z) {
         this.a.G.p(str, str2, z);
     }
 
-    @Override // bi8, hi8
+    @Override // ij8, oj8
     public final boolean s() {
         return false;
     }
 
-    @Override // bi8, hi8
+    @Override // ij8, oj8
     public final int x() {
         return 1;
     }

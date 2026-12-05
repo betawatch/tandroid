@@ -1,65 +1,27 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.ArrayList;
+import android.os.Parcel;
+import android.os.Parcelable;
 
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class h5e extends old {
-    public static final h5e c;
-    public final ArrayList b;
+public final class h5e extends c4 {
+    public static final Parcelable.Creator<h5e> CREATOR = new p2e((byte) 10);
+    public final int a;
+    public final boolean b;
 
-    static {
-        h5e h5eVar = new h5e(new ArrayList(10));
-        c = h5eVar;
-        h5eVar.a = false;
+    public h5e(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
-    public h5e(ArrayList arrayList) {
-        this.b = arrayList;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        h();
-        this.b.add(i, obj);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // vvd
-    public final vvd f(int i) {
-        ArrayList arrayList = this.b;
-        if (i < arrayList.size()) {
-            zf8.d();
-            return null;
-        }
-        ArrayList arrayList2 = new ArrayList(i);
-        arrayList2.addAll(arrayList);
-        return new h5e(arrayList2);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        return this.b.get(i);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        h();
-        Object remove = this.b.remove(i);
-        ((AbstractList) this).modCount++;
-        return remove;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object set(int i, Object obj) {
-        h();
-        Object obj2 = this.b.set(i, obj);
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.b.size();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        q6f.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        q6f.s(parcel, r);
     }
 }

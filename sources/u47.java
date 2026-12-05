@@ -1,30 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class u47 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d57 b;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoTrack;
 
-    public /* synthetic */ u47(d57 d57Var, byte b) {
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class u47 implements NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ MediaStream b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ VideoTrack d;
+
+    public /* synthetic */ u47(MediaStream mediaStream, long j, VideoTrack videoTrack, byte b) {
         this.a = b;
-        this.b = d57Var;
+        this.b = mediaStream;
+        this.c = j;
+        this.d = videoTrack;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        d57 d57Var = this.b;
-        switch (b) {
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$addTrack$2;
+        Boolean lambda$addPreservedTrack$4;
+        switch (this.a) {
             case 0:
-                d57Var.e();
-                break;
-            case 1:
-                d57.k(d57Var.q, true, true);
-                break;
+                lambda$addTrack$2 = this.b.lambda$addTrack$2(this.c, this.d, j);
+                return lambda$addTrack$2;
             default:
-                d57Var.e();
-                break;
+                lambda$addPreservedTrack$4 = this.b.lambda$addPreservedTrack$4(this.c, this.d, j);
+                return lambda$addPreservedTrack$4;
         }
     }
 }

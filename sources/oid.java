@@ -1,41 +1,62 @@
 // default package
 
-import android.content.Context;
-import j$.util.DesugarCollections;
-import java.util.List;
+import android.content.ContentResolver;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteException;
+import android.net.Uri;
+import android.util.Log;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
 public final class oid {
-    public final Context a;
-    public final String b;
-    public final bhd c;
-    public final me1 d;
-    public final aod e;
+    public static final ConcurrentHashMap h = new ConcurrentHashMap();
+    public static final String[] i = {"key", "value"};
+    public final ContentResolver a;
+    public final Uri b;
+    public volatile HashMap e;
+    public final Object d = new Object();
+    public final Object f = new Object();
+    public final ArrayList g = new ArrayList();
+    public final s63 c = new s63(this, 2);
 
-    public oid(Context context, me1 me1Var, aod aodVar) {
-        String f;
-        boolean isEmpty = DesugarCollections.unmodifiableList(me1Var.b).isEmpty();
-        String str = me1Var.a;
-        if (isEmpty) {
-            f = b2e.a(str);
-        } else {
-            List unmodifiableList = DesugarCollections.unmodifiableList(me1Var.b);
-            if (str == null) {
-                pf6.i("applicationId cannot be null");
-                throw null;
+    public oid(ContentResolver contentResolver, Uri uri) {
+        this.a = contentResolver;
+        this.b = uri;
+    }
+
+    public final HashMap a() {
+        try {
+            HashMap hashMap = new HashMap();
+            Cursor query = this.a.query(this.b, i, null, null, null);
+            if (query == null) {
+                return hashMap;
             }
-            if (unmodifiableList == null) {
-                pf6.i("namespaces cannot be null");
-                throw null;
+            while (query.moveToNext()) {
+                try {
+                    hashMap.put(query.getString(0), query.getString(1));
+                } finally {
+                    query.close();
+                }
             }
-            f = jpb.f(new jpb(str, unmodifiableList));
+            return hashMap;
+        } catch (SQLiteException | SecurityException unused) {
+            Log.e("ConfigurationContentLoader", "PhenotypeFlag unable to load ContentProvider, using default values");
+            return null;
         }
-        this.c = new bhd(this);
-        this.a = context.getApplicationContext();
-        u2f.f(f);
-        this.b = f;
-        this.d = me1Var;
-        this.e = aodVar;
+    }
+
+    public final void b() {
+        synchronized (this.f) {
+            Iterator it = this.g.iterator();
+            if (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
+                }
+                throw null;
+            }
+        }
     }
 }

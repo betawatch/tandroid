@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public abstract class uu0 {
     /* JADX WARN: Multi-variable type inference failed */
@@ -17,11 +17,11 @@ public abstract class uu0 {
         String str;
         TLRPC.Chat chat;
         if (j2 >= 0) {
-            TLRPC.User X1 = ah7.s1(i).X1(Long.valueOf(j2));
-            str = mhc.l(X1);
+            TLRPC.User X1 = kh7.s1(i).X1(Long.valueOf(j2));
+            str = bjc.l(X1);
             chat = X1;
         } else {
-            TLRPC.Chat M0 = ah7.s1(i).M0(Long.valueOf(-j2));
+            TLRPC.Chat M0 = kh7.s1(i).M0(Long.valueOf(-j2));
             if (M0 == null) {
                 str = "";
                 chat = M0;
@@ -34,38 +34,38 @@ public abstract class uu0 {
         FrameLayout frameLayout2 = new FrameLayout(activity);
         int M = pl.M(28.0f);
         int M2 = pl.M(28.0f);
-        int i2 = wtb.Ti;
-        ShapeDrawable c0 = wtb.c0(M, M2, wtb.w0(null, i2, false));
-        qub M3 = uub.M(i2);
+        int i2 = lvb.Ti;
+        ShapeDrawable c0 = lvb.c0(M, M2, lvb.w0(null, i2, false));
+        fwb M3 = jwb.M(i2);
         frameLayout2.setBackground(c0);
-        uub.j(frameLayout2, c0, M3, null, null);
+        jwb.j(frameLayout2, c0, M3, null, null);
         bf0 bf0Var = new bf0(activity);
         bf0Var.setRoundRadius(pl.M(28.0f));
-        pc0 pc0Var = new pc0((stb) null);
+        pc0 pc0Var = new pc0((hvb) null);
         pc0Var.k(chat);
         bf0Var.g(chat, pc0Var);
-        frameLayout2.addView(bf0Var, sye.e(28, 28, 51));
+        frameLayout2.addView(bf0Var, j0f.e(28, 28, 51));
         bf0 bf0Var2 = new bf0(activity);
-        bf0Var2.setEmojiColorFilter(new PorterDuffColorFilter(wtb.w0(null, wtb.z9, false), PorterDuff.Mode.SRC_IN));
+        bf0Var2.setEmojiColorFilter(new PorterDuffColorFilter(lvb.w0(null, lvb.z9, false), PorterDuff.Mode.SRC_IN));
         bf0Var2.setAnimatedEmojiDrawable(em.m(i, botVerifierSettings.icon, null, 3));
-        frameLayout2.addView(bf0Var2, sye.d(20, 20.0f, 19, 34.0f, 0.0f, 0.0f, 0.0f));
-        ura uraVar = new ura(activity);
-        uub.W(uraVar, wtb.j5, null);
-        uraVar.setTextSize(13);
-        uraVar.setEllipsizeByGradient(true);
-        uraVar.l(str, false);
-        uraVar.setWidthWrapContent(true);
-        frameLayout2.addView(uraVar, sye.d(-2, -2.0f, 19, 57.0f, 0.0f, 10.0f, 0.0f));
-        frameLayout.addView(frameLayout2, sye.d(-2, -2.0f, 17, 16.0f, 0.0f, 16.0f, 0.0f));
+        frameLayout2.addView(bf0Var2, j0f.d(20, 20.0f, 19, 34.0f, 0.0f, 0.0f, 0.0f));
+        gta gtaVar = new gta(activity);
+        jwb.W(gtaVar, lvb.j5, null);
+        gtaVar.setTextSize(13);
+        gtaVar.setEllipsizeByGradient(true);
+        gtaVar.l(str, false);
+        gtaVar.setWidthWrapContent(true);
+        frameLayout2.addView(gtaVar, j0f.d(-2, -2.0f, 19, 57.0f, 0.0f, 10.0f, 0.0f));
+        frameLayout.addView(frameLayout2, j0f.d(-2, -2.0f, 17, 16.0f, 0.0f, 16.0f, 0.0f));
         boolean[] zArr = new boolean[1];
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
-        String M02 = qf6.M0(2131752970, null);
+        String M02 = ag6.M0(2131752970, null);
         qd qdVar = alertDialog$Builder.a;
         qdVar.S = M02;
-        qdVar.U = qf6.M0(j2 >= 0 ? 2131752971 : 2131752972, null);
+        qdVar.U = ag6.M0(j2 >= 0 ? 2131752971 : 2131752972, null);
         alertDialog$Builder.n(frameLayout);
-        alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-        alertDialog$Builder.j(qf6.M0(2131746035, null), new su0(zArr, i, j, j2, pu0Var));
+        alertDialog$Builder.g(ag6.M0(2131752562, null), null);
+        alertDialog$Builder.j(ag6.M0(2131745995, null), new su0(zArr, i, j, j2, pu0Var));
         alertDialog$Builder.c(-1);
         alertDialog$Builder.o();
     }

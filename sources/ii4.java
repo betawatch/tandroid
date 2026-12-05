@@ -1,79 +1,90 @@
 // default package
 
-import android.graphics.Point;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_chatlists;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ii4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mi4 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
+public final class ii4 extends ka {
+    public View.OnClickListener c;
+    public String d;
+    public String e;
+    public boolean f;
+    public boolean g;
+    public long h;
+    public String i;
+    public short j;
+    public int k;
+    public boolean l;
+    public TL_chatlists.TL_exportedChatlistInvite m;
 
-    public /* synthetic */ ii4(mi4 mi4Var, int i, int i2, byte b) {
-        this.a = b;
-        this.b = mi4Var;
-        this.c = i;
-        this.d = i2;
+    public static ii4 b(int i, String str, boolean z) {
+        ii4 ii4Var = new ii4(4, false);
+        ii4Var.k = i;
+        ii4Var.d = str;
+        ii4Var.l = z;
+        return ii4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        switch (this.a) {
-            case 0:
-                mi4 mi4Var = this.b;
-                int i2 = this.c;
-                int i3 = this.d;
-                if (mi4Var.X != i2 || mi4Var.Y != i3) {
-                    mi4Var.X = i2;
-                    mi4Var.Y = i3;
-                    int o = mka.o();
-                    int i4 = 1920;
-                    if (o != 1) {
-                        if (o != 2) {
-                            i4 = 720;
-                        } else {
-                            Point point = pl.q;
-                            i4 = Math.min(1920, Math.max(point.x, point.y));
-                        }
-                    }
-                    if (mka.o() == 0 && ((i = mi4Var.X) > 1280 || mi4Var.Y > 1280)) {
-                        mi4Var.X = i / 2;
-                        mi4Var.Y /= 2;
-                    }
-                    int i5 = mi4Var.X;
-                    if (i5 > i4 || mi4Var.Y > i4) {
-                        int i6 = mi4Var.Y;
-                        if (i5 > i6) {
-                            mi4Var.Y = (int) (i6 / (i4 / i5));
-                            mi4Var.X = i4;
-                        } else {
-                            mi4Var.X = (int) (i5 / (i4 / i6));
-                            mi4Var.Y = i4;
-                        }
-                    }
-                    mi4Var.a0 = false;
-                    mi4Var.d();
-                    mi4Var.e0.run();
-                    break;
+    /* JADX WARN: Multi-variable type inference failed */
+    public static ii4 c(int i, String str, String str2, boolean z) {
+        ii4 ii4Var = new ii4(1, false);
+        ii4Var.g = z;
+        ii4Var.d = str;
+        ii4Var.i = str2;
+        ii4Var.j = i;
+        return ii4Var;
+    }
+
+    public static ii4 d(String str) {
+        ii4 ii4Var = new ii4(TextUtils.isEmpty(str) ? 3 : 6, false);
+        ii4Var.d = str;
+        return ii4Var;
+    }
+
+    public final boolean equals(Object obj) {
+        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite;
+        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite2;
+        if (this != obj) {
+            if (obj == null || ii4.class != obj.getClass()) {
+                return false;
+            }
+            ii4 ii4Var = (ii4) obj;
+            int i = this.a;
+            if (i != ii4Var.a) {
+                return false;
+            }
+            if (i == 11) {
+                if (!TextUtils.equals(this.d, ii4Var.d) || !TextUtils.equals(this.e, ii4Var.e)) {
+                    return false;
                 }
-                break;
-            case 1:
-                mi4 mi4Var2 = this.b;
-                int i7 = this.c;
-                int i8 = this.d;
-                mi4Var2.n = i7;
-                mi4Var2.r = i8;
-                break;
-            default:
-                mi4 mi4Var3 = this.b;
-                int i9 = this.c;
-                int i10 = this.d;
-                wm0 wm0Var = mi4Var3.J;
-                wm0Var.l = i9;
-                wm0Var.m = i10;
-                break;
+            } else {
+                if ((i == 0 || i == 1 || i == 3 || i == 4) && !TextUtils.equals(this.d, ii4Var.d)) {
+                    return false;
+                }
+                int i2 = this.a;
+                if (i2 == 0) {
+                    if (this.f != ii4Var.f) {
+                        return false;
+                    }
+                } else if (i2 == 1) {
+                    if (this.h != ii4Var.h || !TextUtils.equals(this.i, ii4Var.i) || this.j != ii4Var.j) {
+                        return false;
+                    }
+                } else if (i2 == 7 && (tL_exportedChatlistInvite = this.m) != (tL_exportedChatlistInvite2 = ii4Var.m)) {
+                    if (!TextUtils.equals(tL_exportedChatlistInvite.url, tL_exportedChatlistInvite2.url)) {
+                        return false;
+                    }
+                    TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite3 = this.m;
+                    boolean z = tL_exportedChatlistInvite3.revoked;
+                    TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite4 = ii4Var.m;
+                    if (z != tL_exportedChatlistInvite4.revoked || !TextUtils.equals(tL_exportedChatlistInvite3.title, tL_exportedChatlistInvite4.title) || this.m.peers.size() != ii4Var.m.peers.size()) {
+                        return false;
+                    }
+                }
+            }
         }
+        return true;
     }
 }

@@ -1,40 +1,53 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class itb extends Drawable {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
+public final class itb extends FrameLayout {
+    public final ImageView a;
+    public final gta b;
+    public final hvb c;
+    public boolean d;
 
-    public itb(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public itb(Context context, hvb hvbVar) {
+        super(context);
+        this.c = hvbVar;
+        gta gtaVar = new gta(context);
+        this.b = gtaVar;
+        jwb.W(gtaVar, lvb.j5, hvbVar);
+        gtaVar.setTextSize(16);
+        gtaVar.setGravity(19);
+        addView(gtaVar, j0f.d(-1, 48.0f, 16, 22.0f, 0.0f, 56.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        jwb.s(imageView, lvb.C6, hvbVar, PorterDuff.Mode.SRC_IN);
+        addView(imageView, j0f.d(24, 24.0f, 8388629, 0.0f, 0.0f, 16.0f, 0.0f));
+        int i = lvb.h5;
+        int i2 = dvb.a;
+        int w0 = lvb.w0(null, i, false);
+        setBackground(dvb.d(w0, dvb.b(w0), new float[0]));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int max = Math.max(bounds.width(), bounds.height()) / 2;
-        int i = this.a;
-        int i2 = this.b;
-        canvas.drawCircle((bounds.centerX() - i) + i2, bounds.centerY(), max + i + i2, wtb.z);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.d) {
+            hvb hvbVar = this.c;
+            Paint e = hvbVar != null ? hvbVar.e("paintDivider") : null;
+            if (e == null) {
+                e = lvb.j0;
+            }
+            canvas.drawLine(pl.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, e);
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public void setDivider(boolean z) {
+        this.d = z;
     }
 }

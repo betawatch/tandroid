@@ -2,78 +2,127 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
 public final class oa8 extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ob8 b;
+    public int E;
+    public int F;
+    public x98 G;
+    public hm0 H;
+    public hm0 I;
+    public boolean J;
+    private Path K;
+    public int L;
+    public final su a;
+    public final g96 b;
+    public final wr c;
+    public int d;
+    public final um e;
+    public final ArrayList f;
+    public aa8 h;
+    public final RectF n;
+    public final RectF r;
+    public final RectF s;
+    public final Paint w;
+    public final Paint x;
+    public int y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ oa8(ob8 ob8Var, Context context, byte b) {
+    public oa8(Context context, hvb hvbVar) {
         super(context);
-        this.a = b;
-        this.b = ob8Var;
+        this.f = new ArrayList();
+        this.n = new RectF();
+        this.r = new RectF();
+        this.s = new RectF();
+        this.w = new Paint(1);
+        this.x = new Paint(1);
+        this.K = new Path();
+        this.L = TLObject.FLAG_31;
+        su suVar = new su(this, context, hvbVar, (byte) 27);
+        this.a = suVar;
+        suVar.setClipToPadding(false);
+        suVar.setClipChildren(false);
+        suVar.setPadding(pl.M(4.0f), pl.M(4.0f), pl.M(4.0f), pl.M(4.0f));
+        suVar.setOverScrollMode(2);
+        suVar.setHorizontalScrollBarEnabled(false);
+        suVar.setItemAnimator(null);
+        g96 g96Var = new g96(0, false);
+        this.b = g96Var;
+        suVar.setLayoutManager(g96Var);
+        wr wrVar = new wr(this, (byte) 6);
+        this.c = wrVar;
+        suVar.setAdapter(wrVar);
+        suVar.setOnItemClickListener(new fk4(this, (byte) 17));
+        addView(suVar, j0f.e(-1, -1, rt7.D1));
+        setHorizontalScrollBarEnabled(false);
+        setClipToPadding(false);
+        setClipChildren(false);
+        this.e = new um(suVar, 0L, 320L, j63.h);
+    }
+
+    public final void a(int i, boolean z) {
+        int i2 = this.d;
+        this.d = i;
+        if (!z) {
+            this.e.e(true, i);
+        }
+        b(i2);
+        if (i != i2) {
+            b(i);
+        }
+        ArrayList arrayList = this.f;
+        boolean isEmpty = arrayList.isEmpty();
+        su suVar = this.a;
+        if (!isEmpty) {
+            int j = Utilities.j(i, arrayList.size() - 1, 0);
+            if (z) {
+                suVar.C0(j);
+            } else {
+                suVar.z0(j);
+            }
+        }
+        suVar.invalidate();
+    }
+
+    public final void b(int i) {
+        View m = this.b.m(i);
+        if (m instanceof TextView) {
+            ((TextView) m).setTextColor(i == this.d ? this.F : this.E);
+            m.invalidate();
+        }
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        int x;
-        byte b = this.a;
-        ob8 ob8Var = this.b;
-        switch (b) {
-            case 0:
-                if (ob8Var.z2.getVisibility() == 0 && ob8Var.z2.getLayoutParams().width != (x = (int) (((ob8Var.u2.getX() + ob8Var.u2.getMeasuredWidth()) - ob8Var.z2.getX()) + pl.M(10.0f)))) {
-                    ob8Var.z2.getLayoutParams().width = x;
-                    ob8Var.z2.invalidate();
-                    ob8Var.z2.requestLayout();
-                }
-                super.dispatchDraw(canvas);
-                break;
-            case 1:
-                super.dispatchDraw(canvas);
-                if (ob8Var.x1 && ob8Var.L0 != null) {
-                    canvas.save();
-                    canvas.translate((getMeasuredWidth() - ob8Var.L0.c()) - pl.M(6.0f), 0.0f);
-                    float e = ob8Var.N0.e(false, ob8Var.P0 ? 1.0f : 0.0f);
-                    canvas.scale(e, e, ob8Var.L0.c() / 2.0f, pl.M(20.0f));
-                    un unVar = ob8Var.L0;
-                    unVar.C = es7.d4;
-                    unVar.draw(canvas);
-                    canvas.restore();
-                    break;
-                }
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                if (ob8Var.x1 && ob8Var.K0 != null) {
-                    canvas.save();
-                    canvas.translate((getMeasuredWidth() - ob8Var.K0.c()) - pl.M(6.0f), 0.0f);
-                    float e2 = ob8Var.M0.e(false, ob8Var.O0 ? 1.0f : 0.0f);
-                    canvas.scale(e2, e2, ob8Var.K0.c() / 2.0f, pl.M(20.0f));
-                    un unVar2 = ob8Var.K0;
-                    unVar2.C = es7.d4;
-                    unVar2.draw(canvas);
-                    canvas.restore();
-                    break;
-                }
-                break;
-        }
+        et3.g(this.H, 0, 0, getWidth(), getHeight());
+        et3.g(this.I, 0, 0, getWidth(), getHeight());
+        (this.J ? this.I : this.H).draw(canvas);
+        canvas.save();
+        canvas.clipPath(this.K);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 
     @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        byte b = this.a;
-        ob8 ob8Var = this.b;
-        switch (b) {
-            case 1:
-                return drawable == ob8Var.L0 || super.verifyDrawable(drawable);
-            case 2:
-                return drawable == ob8Var.K0 || super.verifyDrawable(drawable);
-            default:
-                return super.verifyDrawable(drawable);
-        }
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        int M = pl.M(3.0f);
+        this.K.rewind();
+        float f = M;
+        this.K.addRoundRect(f, f, i - M, i2 - M, pl.M(18.0f) - M, pl.M(18.0f) - M, Path.Direction.CW);
     }
 }

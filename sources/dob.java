@@ -1,30 +1,147 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class dob {
-    public static final dob a;
-    public static final dob b;
-    public static final dob c;
-    public static final /* synthetic */ dob[] d;
+public final class dob implements uq6 {
+    public final MediaCodec a;
+    public final rm6 b;
 
-    static {
-        dob dobVar = new dob("LEFT", 0);
-        a = dobVar;
-        dob dobVar2 = new dob("CENTER", 1);
-        b = dobVar2;
-        dob dobVar3 = new dob("RIGHT", 2);
-        c = dobVar3;
-        d = new dob[]{dobVar, dobVar2, dobVar3};
+    public dob(MediaCodec mediaCodec, rm6 rm6Var) {
+        this.a = mediaCodec;
+        this.b = rm6Var;
+        if (Build.VERSION.SDK_INT < 35 || rm6Var == null) {
+            return;
+        }
+        rm6Var.a(mediaCodec);
     }
 
-    public static dob valueOf(String str) {
-        return (dob) Enum.valueOf(dob.class, str);
+    @Override // uq6
+    public final void a(int i, f63 f63Var, long j, int i2) {
+        this.a.queueSecureInputBuffer(i, 0, f63Var.i, j, i2);
     }
 
-    public static dob[] values() {
-        return (dob[]) d.clone();
+    @Override // uq6
+    public final void b(int i, int i2, int i3, long j) {
+        this.a.queueInputBuffer(i, 0, i2, j, i3);
+    }
+
+    @Override // uq6
+    public final void c(int i) {
+        this.a.releaseOutputBuffer(i, false);
+    }
+
+    @Override // uq6
+    public final void d() {
+        this.a.detachOutputSurface();
+    }
+
+    @Override // uq6
+    public final void e(int i, long j) {
+        this.a.releaseOutputBuffer(i, j);
+    }
+
+    @Override // uq6
+    public final int f() {
+        return this.a.dequeueInputBuffer(0L);
+    }
+
+    @Override // uq6
+    public final void flush() {
+        this.a.flush();
+    }
+
+    @Override // uq6
+    public final int g(MediaCodec.BufferInfo bufferInfo) {
+        int dequeueOutputBuffer;
+        do {
+            dequeueOutputBuffer = this.a.dequeueOutputBuffer(bufferInfo, 0L);
+        } while (dequeueOutputBuffer == -3);
+        return dequeueOutputBuffer;
+    }
+
+    @Override // uq6
+    public final ByteBuffer getInputBuffer(int i) {
+        return this.a.getInputBuffer(i);
+    }
+
+    @Override // uq6
+    public final ByteBuffer getOutputBuffer(int i) {
+        return this.a.getOutputBuffer(i);
+    }
+
+    @Override // uq6
+    public final MediaFormat getOutputFormat() {
+        return this.a.getOutputFormat();
+    }
+
+    @Override // uq6
+    public final void h(wyb wybVar) {
+        wybVar.run();
+    }
+
+    @Override // uq6
+    public final void i(int i) {
+        this.a.setVideoScalingMode(i);
+    }
+
+    @Override // uq6
+    public final boolean j(ap3 ap3Var) {
+        return false;
+    }
+
+    @Override // uq6
+    public final void k(Surface surface) {
+        this.a.setOutputSurface(surface);
+    }
+
+    @Override // uq6
+    public final void l(ArrayList arrayList) {
+        this.a.subscribeToVendorParameters(arrayList);
+    }
+
+    @Override // uq6
+    public final void m(lr6 lr6Var, Handler handler) {
+        this.a.setOnFrameRenderedListener(new cy(this, lr6Var, (byte) 1), handler);
+    }
+
+    @Override // uq6
+    public final void n(ArrayList arrayList) {
+        this.a.unsubscribeFromVendorParameters(arrayList);
+    }
+
+    @Override // uq6
+    public final void release() {
+        rm6 rm6Var = this.b;
+        MediaCodec mediaCodec = this.a;
+        try {
+            int i = Build.VERSION.SDK_INT;
+            if (i >= 30 && i < 33) {
+                mediaCodec.stop();
+            }
+            if (i >= 35 && rm6Var != null) {
+                rm6Var.c(mediaCodec);
+            }
+            mediaCodec.release();
+        } catch (Throwable th) {
+            if (Build.VERSION.SDK_INT >= 35 && rm6Var != null) {
+                rm6Var.c(mediaCodec);
+            }
+            mediaCodec.release();
+            throw th;
+        }
+    }
+
+    @Override // uq6
+    public final void setParameters(Bundle bundle) {
+        this.a.setParameters(bundle);
     }
 }

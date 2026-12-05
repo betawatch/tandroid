@@ -4,9 +4,9 @@ import android.os.Bundle;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yr2 implements ez9 {
+public final /* synthetic */ class yr2 implements l0a {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -15,7 +15,7 @@ public final /* synthetic */ class yr2 implements ez9 {
         this.b = obj;
     }
 
-    @Override // ez9
+    @Override // l0a
     public final Bundle c() {
         byte b = this.a;
         Object obj = this.b;
@@ -31,15 +31,15 @@ public final /* synthetic */ class yr2 implements ez9 {
                 bundle.putBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT", (Bundle) as2Var.g.clone());
                 return bundle;
             case 1:
-                ds4 ds4Var = (ds4) obj;
-                while (ds4.v(ds4Var.u())) {
+                ls4 ls4Var = (ls4) obj;
+                while (ls4.v(ls4Var.u())) {
                 }
-                ds4Var.L.e(w66.ON_STOP);
+                ls4Var.L.e(f76.ON_STOP);
                 return new Bundle();
             case 2:
-                return ((dt4) obj).Y();
+                return ((lt4) obj).Y();
             default:
-                return yy9.a((yy9) obj);
+                return f0a.a((f0a) obj);
         }
     }
 }

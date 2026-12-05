@@ -1,162 +1,38 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zw1 implements qic {
-    public final /* synthetic */ byte a = 2;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+public final /* synthetic */ class zw1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
+    public final /* synthetic */ ok5 c;
 
-    public /* synthetic */ zw1(qa8 qa8Var, boolean z, ga9 ga9Var, View view) {
-        this.c = qa8Var;
-        this.b = z;
-        this.d = ga9Var;
-        this.e = view;
+    public /* synthetic */ zw1(ChatActivityEnterView chatActivityEnterView, ok5 ok5Var, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
+        this.c = ok5Var;
     }
 
-    @Override // qic
-    public final void a(Object obj) {
-        ca9 ca9Var;
-        TLRPC.Document e;
-        c41 c41Var;
-        int i;
-        int i2;
-        String str;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj2 = this.e;
-        boolean z = this.b;
-        Object obj3 = this.d;
-        Object obj4 = this.c;
+        ok5 ok5Var = this.c;
+        ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj4;
-                int i3 = ChatActivityEnterView.Y7;
-                ((qd) obj3).dismiss();
-                i15 i15Var = new i15(chatActivityEnterView.getContext(), chatActivityEnterView.R, ((TLRPC.User) obj2).id, mo0.d(mo0.c(1, (List) obj)), null);
-                i15Var.V0(z);
-                i15Var.show();
-                break;
-            case 1:
-                qa8 qa8Var = (qa8) obj4;
-                ga9 ga9Var = (ga9) obj3;
-                View view = (View) obj2;
-                Long l = (Long) obj;
-                ob8 ob8Var = qa8Var.a;
-                if (!z || ga9Var.f == null) {
-                    ca9Var = new ca9(view.getContext(), null, ob8Var.Z1, null, view, ob8Var.getMeasuredWidth() / 2.0f, ob8Var.getMeasuredHeight() / 2.0f, ga9Var, ob8Var.w2, 2, true);
-                } else {
-                    try {
-                        ob8Var.performHapticFeedback(0);
-                    } catch (Exception unused) {
-                    }
-                    ca9Var = new ca9(view.getContext(), null, ob8Var.Z1, null, view, ob8Var.getMeasuredWidth() / 2.0f, ob8Var.getMeasuredHeight() / 2.0f, ga9Var, ob8Var.w2, 0, true);
+                int i = ChatActivityEnterView.Y7;
+                pl.D2(ok5Var);
+                if (chatActivityEnterView.H6 == ok5Var) {
+                    chatActivityEnterView.H6 = null;
+                    break;
                 }
-                ca9.B = ca9Var;
-                z99 z99Var = ca9Var.i;
-                z99Var.setTag(R.id.parent_tag, 1);
-                ob8Var.addView(z99Var);
-                nb8 nb8Var = ob8Var.I1;
-                ca9Var.s = true;
-                ca9Var.y = System.currentTimeMillis();
-                String str2 = ga9Var.f;
-                int i4 = ob8Var.w2;
-                if (str2 != null) {
-                    e = iw6.d0(i4).V(ga9Var.f);
-                    bda a = bda.a(ob8Var.v1, ga9Var.f);
-                    a.H = nb8Var.a;
-                    a.Q = l.longValue();
-                    dda.B(ob8Var.w2).q0(a);
-                } else {
-                    e = em.e(i4, ga9Var.g);
-                    String V = u87.V(e, null, null);
-                    if (V == null) {
-                        if (ob8Var.Z1.getReactionsWindow() != null) {
-                            ob8Var.Z1.getReactionsWindow().e();
-                        }
-                        ob8Var.k0();
-                        break;
-                    } else {
-                        bda a2 = bda.a(ob8Var.v1, V);
-                        a2.w = new ArrayList();
-                        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
-                        tL_messageEntityCustomEmoji.document_id = ga9Var.g;
-                        tL_messageEntityCustomEmoji.offset = 0;
-                        tL_messageEntityCustomEmoji.length = V.length();
-                        a2.w.add(tL_messageEntityCustomEmoji);
-                        a2.H = nb8Var.a;
-                        a2.Q = l.longValue();
-                        dda.B(ob8Var.w2).q0(a2);
-                    }
-                }
-                if (l.longValue() <= 0) {
-                    u31 r = new c41(ob8Var.W0, ob8Var.v0).r(e, qf6.M0(2131746103, null), qf6.M0(2131743187, null), new v58(qa8Var, (byte) 6));
-                    r.j = 5000;
-                    r.j();
-                }
-                if (ob8Var.Z1.getReactionsWindow() != null) {
-                    ob8Var.Z1.getReactionsWindow().e();
-                }
-                ob8Var.k0();
                 break;
             default:
-                TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj3;
-                x73 x73Var = (x73) obj2;
-                ob8 ob8Var2 = ((ib8) obj4).x;
-                ta8 ta8Var = ob8Var2.W0;
-                if (((Boolean) obj).booleanValue()) {
-                    storyItem.pinned = z;
-                    boolean z2 = ob8Var2.w1;
-                    i = R.raw.chats_archived;
-                    int i5 = R.raw.contact_check;
-                    if (z2) {
-                        c41 c41Var2 = new c41(ta8Var, x73Var);
-                        if (z) {
-                            str = qf6.M0(2131744219, null);
-                        } else {
-                            String M0 = qf6.M0(2131744367, null);
-                            i5 = R.raw.chats_archived;
-                            str = M0;
-                        }
-                        c41Var2.Q(i5, 36, str).j();
-                        break;
-                    } else if (z) {
-                        new c41(ta8Var, x73Var).I(R.raw.contact_check, qf6.M0(2131744221, null), qf6.M0(2131744220, null)).j();
-                        break;
-                    } else {
-                        c41Var = new c41(ta8Var, x73Var);
-                        i2 = 2131744091;
-                    }
-                } else {
-                    c41Var = new c41(ta8Var, x73Var);
-                    i = R.raw.error;
-                    i2 = 2131743517;
-                }
-                zt2.v(null, i2, c41Var, i, 36);
+                int i2 = ChatActivityEnterView.Y7;
+                chatActivityEnterView.removeView(ok5Var);
                 break;
         }
-    }
-
-    public /* synthetic */ zw1(ib8 ib8Var, TL_stories.StoryItem storyItem, boolean z, x73 x73Var) {
-        this.c = ib8Var;
-        this.d = storyItem;
-        this.b = z;
-        this.e = x73Var;
-    }
-
-    public /* synthetic */ zw1(ChatActivityEnterView chatActivityEnterView, qd qdVar, TLRPC.User user, boolean z) {
-        this.c = chatActivityEnterView;
-        this.d = qdVar;
-        this.e = user;
-        this.b = z;
     }
 }

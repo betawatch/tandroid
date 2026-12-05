@@ -11,9 +11,9 @@ import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ex extends psa implements dz0 {
+public final class ex extends bua implements dz0 {
     public boolean A0;
     public final /* synthetic */ fx B0;
     public final Paint q0;
@@ -36,7 +36,7 @@ public final class ex extends psa implements dz0 {
         this.s0 = new Paint(1);
         this.t0 = new Paint(1);
         new Paint(1);
-        this.u0 = new um(this, 0L, 420L, k63.h);
+        this.u0 = new um(this, 0L, 420L, j63.h);
         this.w0 = new Path();
         this.x0 = new RectF();
         this.y0 = new RectF();
@@ -47,7 +47,7 @@ public final class ex extends psa implements dz0 {
     /* JADX WARN: Type inference failed for: r20v0 */
     /* JADX WARN: Type inference failed for: r20v1 */
     /* JADX WARN: Type inference failed for: r20v3 */
-    @Override // psa, android.view.ViewGroup, android.view.View
+    @Override // bua, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         boolean z;
         int i;
@@ -90,7 +90,7 @@ public final class ex extends psa implements dz0 {
             i = 0;
             z = z2;
             f = 0.0f;
-            paint2.setShadowLayer(pl.M(18.0f), 0.0f, -pl.M(3.0f), wtb.p1(min * 0.26f, -16777216));
+            paint2.setShadowLayer(pl.M(18.0f), 0.0f, -pl.M(3.0f), lvb.p1(min * 0.26f, -16777216));
             canvas.drawRoundRect(rectF, M2, M2, paint2);
         } else {
             z = z2;
@@ -118,7 +118,7 @@ public final class ex extends psa implements dz0 {
             canvas.save();
             float W12 = pl.W1(d, pl.M(20.0f) + y + 1, i);
             canvas.translate(0.0f, W12);
-            oVar.i0.a(ep9.v(20.0f, y, 1) - W12, d, canvas, true);
+            oVar.i0.a(io9.v(20.0f, y, 1) - W12, d, canvas, true);
             canvas.restore();
         }
         canvas.translate(0.0f, -max);
@@ -127,7 +127,7 @@ public final class ex extends psa implements dz0 {
         }
         canvas.translate(0.0f, max);
         if (d < 1.0f) {
-            int f4 = mo2.f(d, wtb.p1(0.15f, pl.B(fxVar.v()) < 0.721f ? -1 : -16777216), -16777216);
+            int f4 = mo2.f(d, lvb.p1(0.15f, pl.B(fxVar.v()) < 0.721f ? -1 : -16777216), -16777216);
             Paint paint4 = this.t0;
             paint4.setColor(f4);
             paint4.setAlpha((int) (paint4.getAlpha() * f3));
@@ -183,9 +183,9 @@ public final class ex extends psa implements dz0 {
             }
         }
         if (f != 0.0f || f2 != 0.0f) {
-            zrb zrbVar = oVar.Q0;
-            pl.r(zrbVar.f0);
-            zrbVar.z = false;
+            mtb mtbVar = oVar.Q0;
+            pl.r(mtbVar.f0);
+            mtbVar.z = false;
         }
         this.A0 = true;
         return onNestedPreFling;
@@ -207,9 +207,9 @@ public final class ex extends psa implements dz0 {
         if (i == 0 && i2 == 0) {
             return;
         }
-        zrb zrbVar = oVar.Q0;
-        pl.r(zrbVar.f0);
-        zrbVar.z = false;
+        mtb mtbVar = oVar.Q0;
+        pl.r(mtbVar.f0);
+        mtbVar.z = false;
     }
 
     @Override // android.view.ViewGroup, android.view.ViewParent
@@ -253,7 +253,7 @@ public final class ex extends psa implements dz0 {
         paint.setAlpha((int) ((1.0f - fxVar.J) * min * f3 * 96.0f));
         canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
         float W1 = pl.W1(f, pl.M(16.0f), pl.M(18.0f));
-        int w0 = wtb.w0(null, wtb.d6, false);
+        int w0 = lvb.w0(null, lvb.d6, false);
         Paint paint2 = this.s0;
         paint2.setColor(w0);
         this.z0.rewind();

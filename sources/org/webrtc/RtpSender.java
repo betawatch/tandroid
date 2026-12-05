@@ -3,7 +3,7 @@ package org.webrtc;
 import java.util.List;
 import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
 public class RtpSender {
     private MediaStreamTrack cachedTrack;
@@ -11,7 +11,7 @@ public class RtpSender {
     final NativeLifecycleLock lifecycleLock;
     private boolean ownsTrack = true;
 
-    /* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+    /* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
     interface Natives {
         long getDtmfSender(long j);
 
@@ -108,7 +108,7 @@ public class RtpSender {
     }
 
     public void dispose() {
-        this.lifecycleLock.dispose(new jk9(this, (byte) 18));
+        this.lifecycleLock.dispose(new pl9(this, (byte) 18));
     }
 
     public DtmfSender dtmf() {
@@ -120,27 +120,27 @@ public class RtpSender {
     }
 
     public RtpParameters getParameters() {
-        return (RtpParameters) this.lifecycleLock.call(new dx9((byte) 3));
+        return (RtpParameters) this.lifecycleLock.call(new zv9((byte) 8));
     }
 
     public List<String> getStreams() {
-        return (List) this.lifecycleLock.call(new dx9((byte) 4));
+        return (List) this.lifecycleLock.call(new zv9((byte) 9));
     }
 
     public String id() {
-        return (String) this.lifecycleLock.call(new dx9((byte) 2));
+        return (String) this.lifecycleLock.call(new zv9((byte) 7));
     }
 
     public void setFrameEncryptor(FrameEncryptor frameEncryptor) {
-        this.lifecycleLock.run(new jk9(frameEncryptor, (byte) 16));
+        this.lifecycleLock.run(new pl9(frameEncryptor, (byte) 16));
     }
 
     public boolean setParameters(RtpParameters rtpParameters) {
-        return ((Boolean) this.lifecycleLock.call(new jk9(rtpParameters, (byte) 17))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new pl9(rtpParameters, (byte) 17))).booleanValue();
     }
 
     public void setStreams(List<String> list) {
-        this.lifecycleLock.run(new fx9(list));
+        this.lifecycleLock.run(new my9(list));
     }
 
     public boolean setTrack(MediaStreamTrack mediaStreamTrack, boolean z) {

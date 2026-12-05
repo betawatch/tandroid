@@ -1,101 +1,90 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class xaa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ CharSequence b;
-    public final /* synthetic */ k5 c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ int h;
-    public final /* synthetic */ int n;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class xaa extends FrameLayout implements pp7 {
+    public final e79 a;
+    public final /* synthetic */ zaa b;
 
-    public /* synthetic */ xaa(CharSequence charSequence, k5 k5Var, long j, long j2, boolean z, int i, int i2, byte b) {
-        this.a = b;
-        this.b = charSequence;
-        this.c = k5Var;
-        this.d = j;
-        this.e = j2;
-        this.f = z;
-        this.h = i;
-        this.n = i2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xaa(zaa zaaVar, Context context) {
+        super(context);
+        this.b = zaaVar;
+        this.a = new e79((byte) 3);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r14v0 */
-    /* JADX WARN: Type inference failed for: r14v3 */
-    @Override // java.lang.Runnable
-    public final void run() {
-        u87 u87Var;
-        TLRPC.TL_forumTopic f;
-        TLRPC.Message message;
-        switch (this.a) {
-            case 0:
-                CharSequence charSequence = this.b;
-                k5 k5Var = this.c;
-                long j = this.d;
-                long j2 = this.e;
-                boolean z = this.f;
-                int i = this.h;
-                int i2 = this.n;
-                CharSequence G = dda.G(charSequence);
-                int i3 = k5Var.a;
-                int t1 = ah7.s1(i3).t1();
-                if (G != null && G.length() != 0) {
-                    int ceil = (int) Math.ceil(G.length() / t1);
-                    char c = 0;
-                    int i4 = 1;
-                    if (j == 0 || (f = ah7.s1(i3).j4.f(-j2, j)) == null || (message = f.topicStartMessage) == null) {
-                        u87Var = null;
-                    } else {
-                        u87Var = new u87(i3, message, false, false);
-                        u87Var.p = true;
-                    }
-                    int i5 = 0;
-                    while (i5 < ceil) {
-                        int i6 = i5 + 1;
-                        CharSequence[] charSequenceArr = new CharSequence[i4];
-                        charSequenceArr[c] = G.subSequence(i5 * t1, Math.min(i6 * t1, G.length()));
-                        ArrayList Y = iw6.d0(i3).Y(charSequenceArr, i4, i4);
-                        int i7 = i;
-                        char c2 = c;
-                        boolean z2 = i4;
-                        int i8 = ceil;
-                        CharSequence charSequence2 = G;
-                        int i9 = i2;
-                        int i10 = t1;
-                        u87 u87Var2 = u87Var;
-                        bda b = bda.b(charSequenceArr[c].toString(), j2, u87Var2, u87Var, null, true, null, null, null, z, i7, i9, null, false);
-                        b.w = Y;
-                        if (i5 == 0) {
-                            b.O = 0L;
-                        }
-                        dda.B(i3).q0(b);
-                        G = charSequence2;
-                        u87Var = u87Var2;
-                        i = i7;
-                        i2 = i9;
-                        i5 = i6;
-                        t1 = i10;
-                        c = c2;
-                        i4 = z2;
-                        ceil = i8;
-                    }
-                    break;
-                }
-                break;
-            case 1:
-                Utilities.d.b(new xaa(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 2));
-                break;
-            default:
-                pl.e3(new xaa(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
-                break;
+    @Override // op7
+    public final void k(int i, View view) {
+        this.a.b = 0;
+    }
+
+    @Override // pp7
+    public final void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr) {
+        zaa zaaVar = this.b;
+        ujb ujbVar = zaaVar.r;
+        if (zaaVar.y > 0 || i4 == 0 || i2 != 0) {
+            return;
         }
+        float f = ujbVar.f0;
+        float f2 = i4 + f;
+        if (f2 <= f) {
+            f = f2;
+        }
+        zaaVar.setOffset(f);
+        ujbVar.f0 = f;
+        wc8 currentPeerView = ujbVar.o0.getCurrentPeerView();
+        if (currentPeerView != null) {
+            currentPeerView.invalidate();
+        }
+        jjb jjbVar = ujbVar.w;
+        if (jjbVar != null) {
+            jjbVar.invalidate();
+        }
+    }
+
+    @Override // op7
+    public final boolean n(View view, View view2, int i, int i2) {
+        return this.b.y <= 0 && i == 2;
+    }
+
+    @Override // op7
+    public final void q(View view, View view2, int i, int i2) {
+        this.a.b = i;
+    }
+
+    @Override // op7
+    public final void r(View view, int i, int i2, int[] iArr, int i3) {
+        zaa zaaVar = this.b;
+        ujb ujbVar = zaaVar.r;
+        if (zaaVar.y <= 0) {
+            float f = ujbVar.f0;
+            float f2 = zaaVar.c;
+            if (f >= f2 || i2 <= 0) {
+                return;
+            }
+            float f3 = f + i2;
+            iArr[1] = i2;
+            if (f3 <= f2) {
+                f2 = f3;
+            }
+            zaaVar.setOffset(f2);
+            ujbVar.f0 = f2;
+            wc8 currentPeerView = ujbVar.o0.getCurrentPeerView();
+            if (currentPeerView != null) {
+                currentPeerView.invalidate();
+            }
+            jjb jjbVar = ujbVar.w;
+            if (jjbVar != null) {
+                jjbVar.invalidate();
+            }
+        }
+    }
+
+    @Override // op7
+    public final void m(View view, int i, int i2, int i3, int i4, int i5) {
     }
 }

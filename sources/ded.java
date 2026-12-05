@@ -1,97 +1,133 @@
 // default package
 
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.content.Context;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.locks.ReentrantLock;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ded extends kdd {
-    public final upb b;
-    public final TaskCompletionSource c;
-    public final lpf d;
+public final class ded implements Runnable {
+    public final /* synthetic */ ged a;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ ged c;
+    public final Object d;
 
-    public ded(int i, upb upbVar, TaskCompletionSource taskCompletionSource, lpf lpfVar) {
-        super(i);
-        this.c = taskCompletionSource;
-        this.b = upbVar;
-        this.d = lpfVar;
-        if (i == 2 && upbVar.b) {
-            pf6.i("Best-effort write calls cannot pass methods that should auto-resolve missing features.");
-            throw null;
-        }
+    public /* synthetic */ ded(ged gedVar, Object obj, byte b) {
+        this.b = b;
+        this.c = gedVar;
+        this.a = gedVar;
+        this.d = obj;
     }
 
-    @Override // fed
-    public final void a(Status status) {
-        Exception a;
-        switch (this.d.a) {
-            case 13:
-                a = qxd.a(status);
-                break;
-            default:
-                int i = status.a;
-                int i2 = status.a;
-                String str = status.b;
-                if (i != 8) {
-                    if (str == null) {
-                        str = h4e.a(i2);
+    public final void a() {
+        ura uraVar;
+        Set set;
+        byte b = this.b;
+        int i = 0;
+        Object obj = this.d;
+        ged gedVar = this.c;
+        switch (b) {
+            case 0:
+                c45 c45Var = gedVar.d;
+                hed hedVar = gedVar.a.e;
+                Context context = gedVar.c;
+                dkb dkbVar = new dkb(c45Var);
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = new ArrayList();
+                HashMap hashMap = (HashMap) obj;
+                for (w35 w35Var : hashMap.keySet()) {
+                    if (!w35Var.v() || ((bed) hashMap.get(w35Var)).c) {
+                        arrayList2.add(w35Var);
+                    } else {
+                        arrayList.add(w35Var);
                     }
-                    a = new yk4(str);
+                }
+                int i2 = -1;
+                if (arrayList.isEmpty()) {
+                    int size = arrayList2.size();
+                    while (i < size) {
+                        i2 = dkbVar.z(context, (w35) arrayList2.get(i));
+                        i++;
+                        if (i2 == 0) {
+                        }
+                    }
+                } else {
+                    int size2 = arrayList.size();
+                    while (i < size2) {
+                        i2 = dkbVar.z(context, (w35) arrayList.get(i));
+                        i++;
+                        if (i2 != 0) {
+                        }
+                    }
+                }
+                if (i2 != 0) {
+                    hedVar.sendMessage(hedVar.obtainMessage(1, new ced(this, gedVar, new su2(i2, null, null))));
                     break;
                 } else {
-                    if (str == null) {
-                        str = h4e.a(i2);
+                    if (gedVar.y && (uraVar = gedVar.w) != null) {
+                        uraVar.a(new fh0(uraVar));
                     }
-                    a = new t40(str);
+                    for (w35 w35Var2 : hashMap.keySet()) {
+                        eh0 eh0Var = (eh0) hashMap.get(w35Var2);
+                        if (!w35Var2.v() || dkbVar.z(context, w35Var2) == 0) {
+                            w35Var2.a(eh0Var);
+                        } else {
+                            hedVar.sendMessage(hedVar.obtainMessage(1, new zdd(this, gedVar, eh0Var)));
+                        }
+                    }
                     break;
                 }
+                break;
+            default:
+                oed oedVar = gedVar.a;
+                jed jedVar = oedVar.o;
+                jg4 jg4Var = gedVar.I;
+                if (jg4Var == null) {
+                    set = Collections.EMPTY_SET;
+                } else {
+                    HashSet hashSet = new HashSet((Set) jg4Var.b);
+                    Map map = (Map) jg4Var.d;
+                    for (no noVar : map.keySet()) {
+                        if (!oedVar.i.containsKey(noVar.b)) {
+                            map.get(noVar).getClass();
+                            ucc.d();
+                            break;
+                        }
+                    }
+                    set = hashSet;
+                }
+                jedVar.G = set;
+                ArrayList arrayList3 = (ArrayList) obj;
+                int size3 = arrayList3.size();
+                while (i < size3) {
+                    ((w35) arrayList3.get(i)).j(gedVar.F, oedVar.o.G);
+                    i++;
+                }
+                break;
         }
-        this.c.trySetException(a);
     }
 
-    @Override // fed
-    public final void b(RuntimeException runtimeException) {
-        this.c.trySetException(runtimeException);
-    }
-
-    @Override // fed
-    public final void c(qib qibVar, boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        Map map = (Map) qibVar.c;
-        TaskCompletionSource taskCompletionSource = this.c;
-        map.put(taskCompletionSource, valueOf);
-        taskCompletionSource.getTask().addOnCompleteListener(new jpb(qibVar, taskCompletionSource));
-    }
-
-    @Override // fed
-    public final void d(cdd cddVar) {
-        TaskCompletionSource taskCompletionSource = this.c;
+    @Override // java.lang.Runnable
+    public final void run() {
+        ged gedVar = this.a;
+        ReentrantLock reentrantLock = gedVar.b;
+        reentrantLock.lock();
         try {
-            this.b.c(cddVar.b, taskCompletionSource);
-        } catch (DeadObjectException e) {
-            throw e;
-        } catch (RemoteException e2) {
-            a(fed.e(e2));
-        } catch (RuntimeException e3) {
-            taskCompletionSource.trySetException(e3);
+            try {
+                if (!Thread.interrupted()) {
+                    a();
+                }
+            } catch (RuntimeException e) {
+                hed hedVar = gedVar.a.e;
+                hedVar.sendMessage(hedVar.obtainMessage(2, e));
+            }
+        } finally {
+            reentrantLock.unlock();
         }
-    }
-
-    @Override // kdd
-    public final bb4[] f(cdd cddVar) {
-        return this.b.a;
-    }
-
-    @Override // kdd
-    public final boolean g(cdd cddVar) {
-        return this.b.b;
-    }
-
-    @Override // kdd
-    public final int h(cdd cddVar) {
-        return this.b.c;
     }
 }

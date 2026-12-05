@@ -1,71 +1,97 @@
 // default package
 
-import android.os.Bundle;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ln8 implements View.OnClickListener {
-    public final /* synthetic */ ea7 a;
-    public final /* synthetic */ cw1 b;
-    public final /* synthetic */ mc9 c;
-    public final /* synthetic */ LinearLayout d;
-    public final /* synthetic */ dy5 e;
-    public final /* synthetic */ dy5 f;
-    public final /* synthetic */ pn8 h;
+public final class ln8 extends View {
+    public final Drawable a;
+    public final dn0 b;
+    public final byte c;
+    public mn8 d;
 
-    public ln8(pn8 pn8Var, ea7 ea7Var, cw1 cw1Var, mc9 mc9Var, LinearLayout linearLayout, dy5 dy5Var, dy5 dy5Var2) {
-        this.h = pn8Var;
-        this.a = ea7Var;
-        this.b = cw1Var;
-        this.c = mc9Var;
-        this.d = linearLayout;
-        this.e = dy5Var;
-        this.f = dy5Var2;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ln8(Context context, int i) {
+        super(context);
+        this.b = new dn0(380L, this, j63.h);
+        this.c = i;
+        Drawable e = a10.e(context, R.drawable.outline_poll_attach_24);
+        this.a = e;
+        jwb.x(this, e, lvb.o7, null, PorterDuff.Mode.SRC_IN);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        ea7 ea7Var = this.a;
-        ArrayList arrayList = ea7Var.b;
-        ArrayList arrayList2 = ea7Var.c;
-        if (arrayList2.isEmpty()) {
+    public final void a(mn8 mn8Var, boolean z) {
+        mn8 mn8Var2;
+        mn8 mn8Var3;
+        this.b.a(mn8Var != null, z);
+        if (isAttachedToWindow() && (mn8Var3 = this.d) != null) {
+            mn8Var3.b();
+        }
+        this.d = mn8Var;
+        if (!isAttachedToWindow() || (mn8Var2 = this.d) == null) {
             return;
         }
-        int size = arrayList2.size();
-        pn8 pn8Var = this.h;
-        cw1 cw1Var = this.b;
-        if (size == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
-            TLObject tLObject = (TLObject) arrayList2.get(0);
-            if (tLObject == null) {
-                return;
-            }
-            Bundle bundle = new Bundle();
-            if (tLObject instanceof TLRPC.User) {
-                bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
-            } else if (tLObject instanceof TLRPC.Chat) {
-                bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
-            }
-            cw1Var.presentFragment(new ProfileActivity(bundle, null));
-            pn8Var.b(false);
-            return;
+        mn8Var2.a(this);
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        mn8 mn8Var = this.d;
+        if (mn8Var != null) {
+            mn8Var.a(this);
         }
-        if (mka.X0 > 0 && cw1Var.m1.getKeyboardHeight() < pl.M(20.0f)) {
-            u31 t = new c41(n21.a(pn8Var.getContext()), pn8Var.b).t(pl.U2(qf6.M0(2131748231, null)), null);
-            cw1Var.C1 = t;
-            t.j = 4000;
-            t.j();
-            mka.P(mka.X0 - 1);
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        mn8 mn8Var = this.d;
+        if (mn8Var != null) {
+            mn8Var.b();
         }
-        mc9 mc9Var = this.c;
-        mc9Var.requestLayout();
-        this.d.requestLayout();
-        mc9Var.getAdapter().f();
-        this.e.N(this.f);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float f = this.b.e;
+        if (f < 1.0f) {
+            canvas.save();
+            float f2 = 1.0f - f;
+            canvas.scale(f2, f2, width, height);
+            this.a.draw(canvas);
+            canvas.restore();
+        }
+        if (f > 0.0f) {
+            float f3 = this.c;
+            int M = pl.M(f3);
+            int width2 = (getWidth() - M) / 2;
+            int height2 = (getHeight() - M) / 2;
+            canvas.save();
+            canvas.translate(width2, height2);
+            canvas.scale(f, f, pl.M(f3) / 2.0f, pl.M(f3) / 2.0f);
+            mn8 mn8Var = this.d;
+            if (mn8Var != null) {
+                mn8Var.c(canvas, pl.M(f3), pl.M(f3));
+            }
+            canvas.restore();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        int M = pl.M(24.0f);
+        int i5 = (i - M) / 2;
+        int i6 = (i2 - M) / 2;
+        this.a.setBounds(i5, i6, i5 + M, M + i6);
     }
 }

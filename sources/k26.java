@@ -1,30 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
+import android.view.KeyEvent;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class k26 extends q9b {
-    public final /* synthetic */ u26 A0;
+public final /* synthetic */ class k26 implements l8, bkc {
+    public final /* synthetic */ d36 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k26(u26 u26Var, Context context, PointF pointF, float f, float f2, gsa gsaVar, TLRPC.Document document, Object obj) {
-        super(context, pointF, f, f2, gsaVar, document, obj);
-        this.A0 = u26Var;
+    public /* synthetic */ k26(d36 d36Var) {
+        this.a = d36Var;
     }
 
-    @Override // q9b
-    public final void q(l79 l79Var) {
-        PhotoViewer photoViewer = ((kh8) this.A0).n2;
-        mlc mlcVar = photoViewer.G2;
-        if (mlcVar == null) {
-            return;
+    @Override // bkc
+    public final void h(Object obj, TLRPC.Document document, Boolean bool) {
+        t26 g0 = this.a.g0(obj, document, true);
+        if (bool.booleanValue()) {
+            g0.setScale(1.5f);
         }
-        long S = mlcVar.S();
-        long j = photoViewer.s8;
-        l79Var.Q(S - (j > 0 ? j / 1000 : 0L));
+    }
+
+    @Override // l8
+    public final void m(KeyEvent keyEvent) {
+        d36 d36Var;
+        n8 n8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (n8Var = (d36Var = this.a).L1) != null && n8Var.isShowing()) {
+            d36Var.L1.d(true);
+        }
     }
 }

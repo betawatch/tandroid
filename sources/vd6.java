@@ -1,55 +1,53 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vd6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yd6 b;
+public final class vd6 extends TextView {
+    public int a;
+    public final oo3 b;
 
-    public /* synthetic */ vd6(yd6 yd6Var, byte b) {
-        this.a = b;
-        this.b = yd6Var;
+    public vd6(Context context) {
+        super(context);
+        this.a = -1;
+        this.b = new oo3((byte) 8);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        yd6 yd6Var = this.b;
-        switch (b) {
-            case 0:
-                if (tLObject instanceof TLRPC.Updates) {
-                    ah7.s1(yd6Var.e).Z3((TLRPC.Updates) tLObject, false);
-                    break;
-                }
-                break;
-            case 1:
-                pl.e3(new qw5(this.b, tLObject, tL_error, false, (byte) 14));
-                break;
-            case 2:
-                int i = yd6Var.e;
-                if (!(tLObject instanceof TLRPC.Updates)) {
-                    if (tL_error != null && "GROUPCALL_ALREADY_DISCARDED".equalsIgnoreCase(tL_error.text)) {
-                        pl.e3(new wd6(yd6Var, (byte) 7));
-                        break;
-                    }
-                } else {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    ah7.s1(i).k4(updates.users, false);
-                    ah7.s1(i).d4(updates.chats, false);
-                    ah7.s1(i).Z3(updates, false);
-                    break;
-                }
-                break;
-            default:
-                if (tLObject instanceof TLRPC.Updates) {
-                    ah7.s1(yd6Var.e).Z3((TLRPC.Updates) tLObject, false);
-                    break;
-                }
-                break;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i = this.a;
+        if (i < 0) {
+            i = getLayout() == null ? 0 : (int) getLayout().getLineWidth(0);
+            this.a = i;
         }
+        if (i <= pl.M(100.0f)) {
+            super.onDraw(canvas);
+            return;
+        }
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), rt7.d4, 31);
+        super.onDraw(canvas);
+        canvas.save();
+        RectF rectF = pl.P;
+        rectF.set(getWidth() - pl.M(15.0f), 0.0f, getWidth(), getHeight());
+        this.b.r(canvas, rectF, 2, 1.0f);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(pl.M(100.0f), TLObject.FLAG_31), i2);
+    }
+
+    @Override // android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(charSequence, bufferType);
+        this.a = -1;
     }
 }

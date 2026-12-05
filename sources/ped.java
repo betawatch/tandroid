@@ -1,42 +1,20 @@
 // default package
 
-import android.os.Bundle;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ped implements v35, w35 {
-    public final no a;
-    public final boolean b;
-    public zcd c;
+public abstract class ped {
+    public static final ExecutorService a;
 
-    public ped(no noVar, boolean z) {
-        this.a = noVar;
-        this.b = z;
-    }
-
-    @Override // v35
-    public final void onConnected(Bundle bundle) {
-        u2f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnected(bundle);
-    }
-
-    @Override // w35
-    public final void onConnectionFailed(su2 su2Var) {
-        no noVar = this.a;
-        boolean z = this.b;
-        u2f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        zcd zcdVar = this.c;
-        zcdVar.a.lock();
-        try {
-            zcdVar.m.x1(su2Var, noVar, z);
-        } finally {
-            zcdVar.a.unlock();
-        }
-    }
-
-    @Override // v35
-    public final void onConnectionSuspended(int i) {
-        u2f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnectionSuspended(i);
+    static {
+        sw7 sw7Var = new sw7();
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(2, 2, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), sw7Var);
+        threadPoolExecutor.allowCoreThreadTimeOut(true);
+        a = Executors.unconfigurableExecutorService(threadPoolExecutor);
     }
 }

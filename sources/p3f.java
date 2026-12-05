@@ -1,92 +1,35 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.UUID;
+import android.os.Build;
+import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class p3f {
-    public static byte[] a(UUID uuid, UUID[] uuidArr, byte[] bArr) {
-        int length = (bArr != null ? bArr.length : 0) + 32;
-        if (uuidArr != null) {
-            length += (uuidArr.length << 4) + 4;
-        }
-        ByteBuffer allocate = ByteBuffer.allocate(length);
-        allocate.putInt(length);
-        allocate.putInt(1886614376);
-        allocate.putInt(uuidArr != null ? 16777216 : 0);
-        allocate.putLong(uuid.getMostSignificantBits());
-        allocate.putLong(uuid.getLeastSignificantBits());
-        if (uuidArr != null) {
-            allocate.putInt(uuidArr.length);
-            for (UUID uuid2 : uuidArr) {
-                allocate.putLong(uuid2.getMostSignificantBits());
-                allocate.putLong(uuid2.getLeastSignificantBits());
-            }
-        }
-        if (bArr == null || bArr.length == 0) {
-            allocate.putInt(0);
-        } else {
-            allocate.putInt(bArr.length);
-            allocate.put(bArr);
-        }
-        return allocate.array();
-    }
+    public static Boolean a;
+    public static int b;
 
-    public static d39 b(byte[] bArr) {
-        UUID[] uuidArr;
-        d38 d38Var = new d38(bArr);
-        if (d38Var.c < 32) {
-            return null;
+    public static boolean a() {
+        Boolean bool;
+        int intValue;
+        Boolean bool2 = a;
+        if (bool2 != null) {
+            return bool2.booleanValue();
         }
-        d38Var.N(0);
-        int a = d38Var.a();
-        int m = d38Var.m();
-        if (m != a) {
-            amd.f("PsshAtomUtil", "Advertised atom size (" + m + ") does not match buffer size: " + a);
-            return null;
+        try {
+            Field declaredField = Build.VERSION.class.getDeclaredField("SEM_PLATFORM_INT");
+            declaredField.setAccessible(true);
+            intValue = ((Integer) declaredField.get(null)).intValue();
+        } catch (Exception unused) {
+            bool = Boolean.FALSE;
+            a = bool;
         }
-        int m2 = d38Var.m();
-        if (m2 != 1886614376) {
-            a10.p(m2, "Atom type is not pssh: ", "PsshAtomUtil");
-            return null;
+        if (intValue < 100000) {
+            return false;
         }
-        int e = yz0.e(d38Var.m());
-        if (e > 1) {
-            a10.p(e, "Unsupported pssh version: ", "PsshAtomUtil");
-            return null;
-        }
-        UUID uuid = new UUID(d38Var.u(), d38Var.u());
-        if (e == 1) {
-            int E = d38Var.E();
-            uuidArr = new UUID[E];
-            for (int i = 0; i < E; i++) {
-                uuidArr[i] = new UUID(d38Var.u(), d38Var.u());
-            }
-        } else {
-            uuidArr = null;
-        }
-        int E2 = d38Var.E();
-        int a2 = d38Var.a();
-        if (E2 == a2) {
-            byte[] bArr2 = new byte[E2];
-            d38Var.k(0, E2, bArr2);
-            return new d39(uuid, e, bArr2, uuidArr);
-        }
-        amd.f("PsshAtomUtil", "Atom data size (" + E2 + ") does not match the bytes left: " + a2);
-        return null;
-    }
-
-    public static byte[] c(UUID uuid, byte[] bArr) {
-        d39 b = b(bArr);
-        if (b == null) {
-            return null;
-        }
-        UUID uuid2 = (UUID) b.c;
-        if (uuid.equals(uuid2)) {
-            return b.b;
-        }
-        amd.f("PsshAtomUtil", "UUID mismatch. Expected: " + uuid + ", got: " + uuid2 + ".");
-        return null;
+        b = intValue - 90000;
+        bool = Boolean.TRUE;
+        a = bool;
+        return bool.booleanValue();
     }
 }

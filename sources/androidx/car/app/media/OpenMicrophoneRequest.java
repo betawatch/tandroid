@@ -2,7 +2,7 @@ package androidx.car.app.media;
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class OpenMicrophoneRequest {
     private final CarAudioCallbackDelegate mCarAudioCallbackDelegate;
@@ -17,7 +17,7 @@ public final class OpenMicrophoneRequest {
         return carAudioCallbackDelegate;
     }
 
-    public OpenMicrophoneRequest(py7 py7Var) {
+    public OpenMicrophoneRequest(xz7 xz7Var) {
         throw null;
     }
 }

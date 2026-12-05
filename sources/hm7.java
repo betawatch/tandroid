@@ -1,22 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class hm7 {
-    public byte a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public String l;
-    public String m;
-    public int n;
-    public boolean o;
-    public String p;
+public final class hm7 implements jk7 {
+    public final int a;
+
+    public hm7(int i) {
+        this.a = i;
+    }
+
+    @Override // jk7
+    public final mr4 a() {
+        return null;
+    }
+
+    @Override // jk7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return (obj instanceof hm7) && this.a == ((hm7) obj).a;
+    }
+
+    public final int hashCode() {
+        return this.a;
+    }
+
+    public final String toString() {
+        return "Mp4AlternateGroup: " + this.a;
+    }
+
+    @Override // jk7
+    public final void b(tx6 tx6Var) {
+    }
 }

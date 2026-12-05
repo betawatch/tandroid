@@ -3,7 +3,7 @@
 import android.graphics.Paint;
 import java.util.Random;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class cc1 {
     public float a;
@@ -30,13 +30,13 @@ public final class cc1 {
     public int h = -11318601;
     public final Paint i = new Paint(1);
     public final Random j = new Random();
-    public int y = es7.d4;
+    public int y = rt7.d4;
 
     public final void a() {
         int i = this.h;
         Paint paint = this.i;
         paint.setColor(i);
-        paint.setAlpha((this.g * this.y) / es7.d4);
+        paint.setAlpha((this.g * this.y) / rt7.d4);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:4:0x0027, code lost:
@@ -64,7 +64,7 @@ public final class cc1 {
             f = nextFloat2;
         }
         fArr2[i] = f;
-        this.p[i] = op8.e(random, 0.003f, 0.017f) * this.a;
+        this.p[i] = xq8.e(random, 0.003f, 0.017f) * this.a;
     }
 
     public final void c(int i) {

@@ -1,244 +1,130 @@
 // default package
 
-import java.util.Collections;
+import android.os.SystemClock;
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Task;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class p36 implements ex3 {
-    public final String a;
-    public final int b;
-    public final d38 c;
-    public final af1 d;
-    public v7c e;
-    public String f;
-    public er4 g;
-    public byte h;
-    public int i;
-    public int j;
-    public short k;
-    public long l;
-    public boolean m;
-    public int n;
-    public int o;
-    public int p;
-    public boolean q;
-    public long r;
-    public int s;
-    public long t;
-    public int u;
-    public String v;
+public final class p36 implements n36 {
+    public final qaf a;
+    public final waf b;
+    public final Executor c;
+    public final AtomicReference d;
+    public final CancellationTokenSource e = new CancellationTokenSource();
+    public final ste f;
 
-    public p36(String str, int i) {
-        this.a = str;
-        this.b = i;
-        d38 d38Var = new d38(1024);
-        this.c = d38Var;
-        byte[] bArr = d38Var.a;
-        this.d = new af1(bArr.length, bArr);
-        this.l = -9223372036854775807L;
+    public p36(bje bjeVar, qaf qafVar, Executor executor) {
+        this.a = qafVar;
+        this.c = executor;
+        this.d = new AtomicReference(bjeVar);
+        bjeVar.getClass();
+        this.f = ste.b;
+        this.b = new waf(al7.c().b(), (byte) 0);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:135:0x019d, code lost:
-    
-        if (r23.m != false) goto L67;
-     */
-    /* JADX WARN: Type inference failed for: r1v31, types: [int, short] */
-    @Override // ex3
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(d38 d38Var) {
-        int f;
-        boolean e;
-        this.e.getClass();
-        while (d38Var.a() > 0) {
-            byte b = this.h;
-            if (b != 0) {
-                if (b != 1) {
-                    d38 d38Var2 = this.c;
-                    af1 af1Var = this.d;
-                    if (b == 2) {
-                        int A = ((this.k & (-225)) << 8) | d38Var.A();
-                        this.j = A;
-                        if (A > d38Var2.a.length) {
-                            d38Var2.K(A);
-                            byte[] bArr = d38Var2.a;
-                            af1Var.j(bArr.length, bArr);
-                        }
-                        this.i = 0;
-                        this.h = (byte) 3;
-                    } else {
-                        if (b != 3) {
-                            knb.c();
-                            return;
-                        }
-                        int min = Math.min(d38Var.a(), this.j - this.i);
-                        d38Var.k(this.i, min, af1Var.b);
-                        int i = this.i + min;
-                        this.i = i;
-                        if (i == this.j) {
-                            af1Var.l(0);
-                            if (!af1Var.e()) {
-                                this.m = true;
-                                int f2 = af1Var.f(1);
-                                int f3 = f2 == 1 ? af1Var.f(1) : 0;
-                                this.n = f3;
-                                if (f3 != 0) {
-                                    throw g38.a(null, null);
-                                }
-                                if (f2 == 1) {
-                                    af1Var.f((af1Var.f(2) + 1) << 3);
-                                }
-                                if (!af1Var.e()) {
-                                    throw g38.a(null, null);
-                                }
-                                this.o = af1Var.f(6);
-                                int f4 = af1Var.f(4);
-                                int f5 = af1Var.f(3);
-                                if (f4 != 0 || f5 != 0) {
-                                    throw g38.a(null, null);
-                                }
-                                if (f2 == 0) {
-                                    int i2 = (af1Var.c << 3) + af1Var.d;
-                                    int b2 = af1Var.b();
-                                    h1 j = zo2.j(af1Var, true);
-                                    this.v = j.c;
-                                    this.s = j.a;
-                                    this.u = j.b;
-                                    int b3 = b2 - af1Var.b();
-                                    af1Var.l(i2);
-                                    byte[] bArr2 = new byte[(b3 + 7) / 8];
-                                    af1Var.g(b3, bArr2);
-                                    dr4 dr4Var = new dr4();
-                                    dr4Var.a = this.f;
-                                    dr4Var.r = jk7.n("video/mp2t");
-                                    dr4Var.s = jk7.n("audio/mp4a-latm");
-                                    dr4Var.k = this.v;
-                                    dr4Var.M = this.u;
-                                    dr4Var.O = this.s;
-                                    dr4Var.v = Collections.singletonList(bArr2);
-                                    dr4Var.d = this.a;
-                                    dr4Var.f = this.b;
-                                    er4 er4Var = new er4(dr4Var);
-                                    if (!er4Var.equals(this.g)) {
-                                        this.g = er4Var;
-                                        this.t = 1024000000 / er4Var.P;
-                                        this.e.g(er4Var);
-                                    }
-                                } else {
-                                    int b4 = af1Var.b();
-                                    h1 j2 = zo2.j(af1Var, true);
-                                    this.v = j2.c;
-                                    this.s = j2.a;
-                                    this.u = j2.b;
-                                    af1Var.n(af1Var.f((af1Var.f(2) + 1) << 3) - (b4 - af1Var.b()));
-                                }
-                                int f6 = af1Var.f(3);
-                                this.p = f6;
-                                if (f6 == 0) {
-                                    af1Var.n(8);
-                                } else if (f6 == 1) {
-                                    af1Var.n(9);
-                                } else if (f6 == 3 || f6 == 4 || f6 == 5) {
-                                    af1Var.n(6);
-                                } else {
-                                    if (f6 != 6 && f6 != 7) {
-                                        knb.c();
-                                        return;
-                                    }
-                                    af1Var.n(1);
-                                }
-                                boolean e2 = af1Var.e();
-                                this.q = e2;
-                                this.r = 0L;
-                                if (e2) {
-                                    if (f2 == 1) {
-                                        this.r = af1Var.f((af1Var.f(2) + 1) << 3);
-                                    } else {
-                                        do {
-                                            e = af1Var.e();
-                                            this.r = (this.r << 8) + af1Var.f(8);
-                                        } while (e);
-                                    }
-                                }
-                                if (af1Var.e()) {
-                                    af1Var.n(8);
-                                }
-                            }
-                            if (this.n != 0) {
-                                throw g38.a(null, null);
-                            }
-                            if (this.o != 0) {
-                                throw g38.a(null, null);
-                            }
-                            if (this.p != 0) {
-                                throw g38.a(null, null);
-                            }
-                            int i3 = 0;
-                            do {
-                                f = af1Var.f(8);
-                                i3 += f;
-                            } while (f == 255);
-                            int i4 = (af1Var.c << 3) + af1Var.d;
-                            if ((i4 & 7) == 0) {
-                                d38Var2.N(i4 >> 3);
-                            } else {
-                                af1Var.g(i3 << 3, d38Var2.a);
-                                d38Var2.N(0);
-                            }
-                            this.e.e(i3, d38Var2);
-                            v2f.p(this.l != -9223372036854775807L);
-                            this.e.a(this.l, 1, i3, 0, null);
-                            this.l += this.t;
-                            if (this.q) {
-                                af1Var.n((int) this.r);
-                            }
-                            this.h = (byte) 0;
-                        } else {
-                            continue;
-                        }
-                    }
-                } else {
-                    ?? A2 = d38Var.A();
-                    if ((A2 & es7.A3) == 224) {
-                        this.k = A2;
-                        this.h = (byte) 2;
-                    } else if (A2 != 86) {
-                        this.h = (byte) 0;
-                    }
+    public static final jte e() {
+        egd egdVar = new egd();
+        egdVar.b = Float.valueOf(-1.0f);
+        return new jte(egdVar);
+    }
+
+    @Override // e08
+    public final ab4[] a() {
+        return this.f == ste.b ? f08.a : new ab4[]{f08.b};
+    }
+
+    public final Task c(final String str) {
+        n4f.i(str, "Text can not be null");
+        final bje bjeVar = (bje) this.d.get();
+        n4f.j("LanguageIdentification has been closed", bjeVar != null);
+        final boolean z = !((AtomicBoolean) bjeVar.c).get();
+        return bjeVar.a(this.c, new Callable() { // from class: h6e
+            @Override // java.util.concurrent.Callable
+            public final Object call() {
+                p36 p36Var = p36.this;
+                bje bjeVar2 = bjeVar;
+                String str2 = str;
+                boolean z2 = z;
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                try {
+                    String h = bjeVar2.h(str2.substring(0, Math.min(str2.length(), rt7.d3)));
+                    wyd wydVar = new wyd();
+                    iv2 iv2Var = new iv2();
+                    iv2Var.a = h;
+                    wydVar.a = new cze(iv2Var);
+                    p36Var.d(elapsedRealtime, z2, new f0f(wydVar), yte.b);
+                    return h;
+                } catch (RuntimeException e) {
+                    p36Var.d(elapsedRealtime, z2, null, yte.c);
+                    throw e;
                 }
-            } else if (d38Var.A() == 86) {
-                this.h = (byte) 1;
+            }
+        }, this.e.getToken());
+    }
+
+    @Override // n36, java.io.Closeable, java.lang.AutoCloseable
+    @ly7(f76.ON_DESTROY)
+    public void close() {
+        bje bjeVar = (bje) this.d.getAndSet(null);
+        if (bjeVar == null) {
+            return;
+        }
+        this.e.cancel();
+        bjeVar.g(this.c);
+        ofa ofaVar = new ofa();
+        ofaVar.c = this.f;
+        c0e c0eVar = new c0e((byte) 7);
+        c0eVar.c = e();
+        ofaVar.d = new f1f(c0eVar);
+        ey eyVar = new ey(ofaVar, 1);
+        qaf qafVar = this.a;
+        Task task = qafVar.e;
+        wub.c(1, new ee1(qafVar, eyVar, gue.d, task.isSuccessful() ? (String) task.getResult() : c76.c.a(qafVar.g), (byte) 3));
+    }
+
+    public final void d(long j, boolean z, f0f f0fVar, yte yteVar) {
+        long elapsedRealtime = SystemClock.elapsedRealtime() - j;
+        qaf qafVar = this.a;
+        gue gueVar = gue.b;
+        qafVar.getClass();
+        long elapsedRealtime2 = SystemClock.elapsedRealtime();
+        HashMap hashMap = qafVar.i;
+        if (hashMap.get(gueVar) == null || elapsedRealtime2 - ((Long) hashMap.get(gueVar)).longValue() > 30000) {
+            hashMap.put(gueVar, Long.valueOf(elapsedRealtime2));
+            c0e c0eVar = new c0e((byte) 7);
+            c0eVar.c = e();
+            c0e c0eVar2 = new c0e((byte) 6);
+            c0eVar2.b = Long.valueOf(Long.MAX_VALUE & elapsedRealtime);
+            c0eVar2.d = Boolean.valueOf(z);
+            c0eVar2.c = yteVar;
+            c0eVar.b = new gse(c0eVar2);
+            if (f0fVar != null) {
+                c0eVar.d = f0fVar;
+            }
+            ofa ofaVar = new ofa();
+            ofaVar.c = this.f;
+            ofaVar.d = new f1f(c0eVar);
+            ey eyVar = new ey(ofaVar, 0);
+            Task task = qafVar.e;
+            wub.c(1, new ee1(qafVar, eyVar, gueVar, task.isSuccessful() ? (String) task.getResult() : c76.c.a(qafVar.g), (byte) 3));
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        waf wafVar = this.b;
+        int i = this.f == ste.b ? 24603 : 24602;
+        short s = yteVar.a;
+        long j2 = currentTimeMillis - elapsedRealtime;
+        synchronized (wafVar) {
+            long elapsedRealtime3 = SystemClock.elapsedRealtime();
+            if (wafVar.b.get() == -1 || elapsedRealtime3 - wafVar.b.get() > 1800000) {
+                wafVar.a.i(new trb(0, Arrays.asList(new sk7(i, s, 0, j2, currentTimeMillis, null, null, 0, -1)))).addOnFailureListener(new oi2(wafVar, elapsedRealtime3, (byte) 10));
             }
         }
-    }
-
-    @Override // ex3
-    public final void d() {
-        this.h = (byte) 0;
-        this.l = -9223372036854775807L;
-        this.m = false;
-    }
-
-    @Override // ex3
-    public final void g(int i, long j) {
-        this.l = j;
-    }
-
-    @Override // ex3
-    public final void h(ha4 ha4Var, jcc jccVar) {
-        jccVar.a();
-        jccVar.b();
-        this.e = ha4Var.e0(jccVar.d, 1);
-        jccVar.b();
-        this.f = jccVar.e;
-    }
-
-    @Override // ex3
-    public final void e() {
-    }
-
-    @Override // ex3
-    public final void f() {
     }
 }

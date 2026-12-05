@@ -1,62 +1,84 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
+import android.util.SparseIntArray;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class zub {
-    public final String a;
-    public final String b;
+public final class zub extends d87 {
+    public final /* synthetic */ byte U;
+    public final /* synthetic */ Object V;
 
-    public zub(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ zub(boolean z, SparseIntArray sparseIntArray, byte b) {
+        super(2, z, false, null);
+        this.U = b;
+        this.V = sparseIntArray;
     }
 
-    public static boolean a(zub zubVar, zub zubVar2) {
-        if (zubVar == zubVar2) {
-            return true;
+    @Override // d87
+    public final int g(int i) {
+        byte b = this.U;
+        Object obj = this.V;
+        switch (b) {
+            case 0:
+                SparseIntArray sparseIntArray = (SparseIntArray) obj;
+                int indexOfKey = sparseIntArray.indexOfKey(i);
+                return indexOfKey > 0 ? sparseIntArray.valueAt(indexOfKey) : lvb.hm[i];
+            case 1:
+                return ((SparseIntArray) obj).get(i);
+            default:
+                return super.g(i);
         }
-        if (zubVar == null || zubVar2 == null) {
-            return false;
+    }
+
+    @Override // d87
+    public final int i(int i) {
+        byte b = this.U;
+        Object obj = this.V;
+        switch (b) {
+            case 0:
+                return ((SparseIntArray) obj).get(i);
+            case 1:
+                return ((SparseIntArray) obj).get(i);
+            default:
+                return super.i(i);
         }
-        return zubVar.equals(zubVar2);
     }
 
-    public static zub c(TLRPC.ChatTheme chatTheme) {
-        if (chatTheme instanceof TLRPC.TL_chatTheme) {
-            return new zub(((TLRPC.TL_chatTheme) chatTheme).emoticon, null);
+    @Override // d87
+    public final void o(int i, int i2, int i3) {
+        switch (this.U) {
+            case 2:
+                if (!((cyb) this.V).f2) {
+                    super.o(i, i2, i3);
+                    break;
+                }
+                break;
+            default:
+                super.o(i, i2, i3);
+                break;
         }
-        if (chatTheme instanceof TLRPC.TL_chatThemeUniqueGift) {
-            return new zub(null, ((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift.slug);
+    }
+
+    @Override // d87
+    public final void p(int i, int i2, int i3, int i4, int i5, int i6, boolean z, boolean z2) {
+        switch (this.U) {
+            case 2:
+                if (!((cyb) this.V).f2) {
+                    super.p(i, i2, i3, i4, i5, i6, z, z2);
+                    break;
+                }
+                break;
+            default:
+                super.p(i, i2, i3, i4, i5, i6, z, z2);
+                break;
         }
-        return null;
     }
 
-    public static zub d(String str) {
-        return new zub(str, null);
-    }
-
-    public final boolean b() {
-        return TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b);
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof zub)) {
-            return false;
-        }
-        zub zubVar = (zub) obj;
-        String str = this.a;
-        String replace = str == null ? null : str.replace("️", "");
-        String str2 = zubVar.a;
-        return TextUtils.equals(replace, str2 != null ? str2.replace("️", "") : null) && TextUtils.equals(this.b, zubVar.b);
-    }
-
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = str != null ? str.replace("️", "").hashCode() : 0;
-        String str2 = this.b;
-        return hashCode ^ (str2 != null ? str2.hashCode() : 0);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zub(cyb cybVar, int i, boolean z) {
+        super(i, true, z, null);
+        this.U = (byte) 2;
+        this.V = cybVar;
     }
 }

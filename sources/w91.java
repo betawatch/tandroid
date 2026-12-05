@@ -3,19 +3,24 @@
 import android.view.View;
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class w91 implements oic, pic, lw7 {
+public final /* synthetic */ class w91 implements dkc, ekc, ux7 {
     public final /* synthetic */ ja1 a;
 
     public /* synthetic */ w91(ja1 ja1Var) {
         this.a = ja1Var;
     }
 
-    @Override // pic
-    public final Boolean e(cec cecVar, View view, Integer num, Float f, Float f2) {
+    @Override // ux7
+    public final tad A0(View view, tad tadVar) {
+        return this.a.onInsetsInternal(view, tadVar);
+    }
+
+    @Override // ekc
+    public final Boolean e(rfc rfcVar, View view, Integer num, Float f, Float f2) {
         boolean z;
-        Object obj = cecVar.H;
+        Object obj = rfcVar.H;
         if (obj instanceof ga1) {
             this.a.a0(((ga1) obj).c, (fa1) view);
             z = true;
@@ -25,13 +30,8 @@ public final /* synthetic */ class w91 implements oic, pic, lw7 {
         return Boolean.valueOf(z);
     }
 
-    @Override // oic
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.j0((cec) obj, (View) obj2);
-    }
-
-    @Override // lw7
-    public final d9d p0(View view, d9d d9dVar) {
-        return this.a.onInsetsInternal(view, d9dVar);
+    @Override // dkc
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.j0((rfc) obj, (View) obj2);
     }
 }

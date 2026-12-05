@@ -1,71 +1,13 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class q96 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u96 b;
+public interface q96 {
+    void a();
 
-    public /* synthetic */ q96(u96 u96Var, byte b) {
-        this.a = b;
-        this.b = u96Var;
-    }
+    void e();
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        u96 u96Var = this.b;
-        switch (b) {
-            case 0:
-                if (!u96Var.O) {
-                    if (editable.toString().equals("0")) {
-                        u96Var.G.setText("");
-                        break;
-                    } else {
-                        try {
-                            int parseInt = Integer.parseInt(editable.toString());
-                            if (parseInt <= 100000) {
-                                u96Var.b0(parseInt);
-                                break;
-                            } else {
-                                u96Var.c0();
-                                break;
-                            }
-                        } catch (NumberFormatException unused) {
-                            u96Var.c0();
-                            return;
-                        }
-                    }
-                }
-                break;
-            default:
-                tx3.l(editable, u96Var.L.getPaint().getFontMetricsInt(), false);
-                break;
-        }
-    }
+    void f();
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
+    void h();
 }

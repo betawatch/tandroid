@@ -1,209 +1,107 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class htc extends FrameLayout {
-    public final mpc a;
-    public gtc b;
-    public int c;
-    public final TextView d;
-    public final TextView e;
-    public int f;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class htc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ nt7 c;
+    public final /* synthetic */ Object d;
 
-    public htc(Activity activity, mpc mpcVar) {
-        super(activity);
-        this.a = mpcVar;
-        setWillNotDraw(true);
-        gtc gtcVar = new gtc(activity, mpcVar);
-        this.b = gtcVar;
-        addView(gtcVar, sye.a(53.5f, 53.5f, 1));
-        TextView textView = new TextView(activity);
-        this.d = textView;
-        textView.setGravity(1);
-        textView.setTextSize(1, 11.0f);
-        textView.setTextColor(-1);
-        textView.setImportantForAccessibility(2);
-        addView(textView, sye.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
-        TextView textView2 = new TextView(activity);
-        this.e = textView2;
-        textView2.setGravity(1);
-        textView2.setTextSize(1, 11.0f);
-        textView2.setTextColor(-1);
-        textView2.setImportantForAccessibility(2);
-        addView(textView2, sye.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
-        textView.setVisibility(8);
-        textView2.setVisibility(8);
+    public /* synthetic */ htc(nt7 nt7Var, Object obj, boolean z, byte b) {
+        this.a = b;
+        this.c = nt7Var;
+        this.d = obj;
+        this.b = z;
     }
 
-    public final void a(int i) {
-        this.b.a = new l79(R.raw.bt_to_speaker, i, i, true, null);
-        this.b.b = new l79(R.raw.bt_to_speaker, i, i, true, null);
-        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
-    }
-
-    public final void b(int i, int i2, int i3, boolean z) {
-        gtc gtcVar = new gtc(getContext(), this.a);
-        if (i == R.raw.camera_flip2) {
-            l79 l79Var = new l79(i, i2, i2, true, null);
-            gtcVar.c = l79Var;
-            l79Var.N(gtcVar);
-        } else {
-            gtcVar.a = new l79(i, i2, i2, true, null);
-            l79 l79Var2 = new l79(i, i2, i2, true, null);
-            gtcVar.b = l79Var2;
-            l79Var2.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
-        }
-        gtcVar.a(i3, z, false);
-        gtcVar.setAlpha(0.0f);
-        gtcVar.setOnBtnClickedListener(this.b.y);
-        addView(gtcVar, sye.a(53.5f, 53.5f, 1));
-        gtc gtcVar2 = this.b;
-        this.b = gtcVar;
-        gtcVar.animate().alpha(1.0f).setDuration(250L).start();
-        gtcVar2.animate().alpha(0.0f).setDuration(250L).setListener(new aj8((Object) this, (Object) gtcVar2, (byte) 24)).start();
-    }
-
-    public final void c(int i) {
-        this.b.a = new l79(R.raw.speaker_to_bt, i, i, true, null);
-        this.b.b = new l79(R.raw.speaker_to_bt, i, i, true, null);
-        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0134  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x0149  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x017e  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void d(int i, boolean z, boolean z2) {
-        boolean z3;
-        String M0;
-        TextView textView;
-        int visibility;
-        TextView textView2;
-        if (this.c == i && z == this.b.w) {
-            if (getVisibility() != 0) {
-                setVisibility(0);
-                return;
-            }
-            return;
-        }
-        if (getVisibility() != 0) {
-            setVisibility(0);
-        }
-        int M = pl.M(53.5f);
-        int F = op8.F(i);
-        if (F != 0) {
-            if (F == 1) {
-                int i2 = this.c;
-                if (i2 == 5 || i2 == 4) {
-                    b(R.raw.camera_flip2, M, i, z);
-                    z3 = true;
-                } else if (i2 != 2) {
-                    this.b.c = new l79(R.raw.camera_flip2, M, M, true, null);
-                    gtc gtcVar = this.b;
-                    gtcVar.c.N(gtcVar);
-                }
-            } else if (F != 2) {
-                if (F == 3) {
-                    int i3 = this.c;
-                    if (i3 == 5) {
-                        gtc gtcVar2 = this.b;
-                        z3 = z == gtcVar2.w;
-                        l79 l79Var = z ? gtcVar2.b : gtcVar2.a;
-                        l79Var.N(gtcVar2);
-                        l79Var.u0 = new ctc(this, M, (byte) 1);
-                        l79Var.start();
-                    } else if (i3 == 2) {
-                        b(R.raw.bt_to_speaker, M, i, z);
-                        z3 = true;
-                    } else if (i3 != 4) {
-                        a(M);
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        TLRPC.WallPaperSettings wallPaperSettings;
+        boolean z;
+        TLRPC.WallPaperSettings wallPaperSettings2;
+        TLRPC.WallPaperSettings wallPaperSettings3;
+        TLRPC.Document document;
+        byte b = this.a;
+        boolean z2 = this.b;
+        Object obj = this.d;
+        nt7 nt7Var = this.c;
+        switch (b) {
+            case 0:
+                ((VoIPService) nt7Var).lambda$startConferenceGroupCall$55((ArrayList) obj, z2);
+                break;
+            default:
+                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) nt7Var;
+                TLObject tLObject = (TLObject) obj;
+                ArrayList arrayList = wallpapersListActivity.Y;
+                HashMap hashMap = wallpapersListActivity.Z;
+                boolean z3 = wallpapersListActivity.r;
+                HashMap hashMap2 = wallpapersListActivity.e0;
+                ArrayList arrayList2 = wallpapersListActivity.b0;
+                if (tLObject instanceof TL_account.TL_wallPapers) {
+                    TL_account.TL_wallPapers tL_wallPapers = (TL_account.TL_wallPapers) tLObject;
+                    wallpapersListActivity.d0.clear();
+                    hashMap2.clear();
+                    char c = 2;
+                    boolean z4 = true;
+                    if (z3 != 1 && z3 != 2) {
+                        arrayList2.clear();
+                        hashMap.clear();
+                        arrayList.clear();
+                        arrayList.addAll(tL_wallPapers.wallpapers);
+                        arrayList2.addAll(wallpapersListActivity.c0);
                     }
-                } else if (F == 4) {
-                    int i4 = this.c;
-                    if (i4 == 4) {
-                        gtc gtcVar3 = this.b;
-                        z3 = z == gtcVar3.w;
-                        l79 l79Var2 = z ? gtcVar3.b : gtcVar3.a;
-                        l79Var2.N(gtcVar3);
-                        l79Var2.u0 = new ctc(this, M, (byte) 0);
-                        l79Var2.start();
-                    } else if (i4 == 2) {
-                        b(R.raw.speaker_to_bt, M, i, z);
-                        z3 = true;
-                    } else if (i4 != 5) {
-                        c(M);
+                    int size = tL_wallPapers.wallpapers.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        TLRPC.WallPaper wallPaper = tL_wallPapers.wallpapers.get(i2);
+                        if (!"fqv01SQemVIBAAAApND8LDRUhRU".equals(wallPaper.slug)) {
+                            if ((wallPaper instanceof TLRPC.TL_wallPaper) && !(wallPaper.document instanceof TLRPC.TL_documentEmpty)) {
+                                hashMap.put(wallPaper.slug, wallPaper);
+                                if (wallPaper.pattern && (document = wallPaper.document) != null && !hashMap2.containsKey(Long.valueOf(document.id))) {
+                                    wallpapersListActivity.d0.add(wallPaper);
+                                    hashMap2.put(Long.valueOf(wallPaper.document.id), wallPaper);
+                                }
+                                if (z3 != z4 && ((!(z = wallPaper.pattern) || ((wallPaperSettings3 = wallPaper.settings) != null && wallPaperSettings3.background_color != 0)) && ((z3 != c || z) && (lvb.I.o() || (wallPaperSettings2 = wallPaper.settings) == null || wallPaperSettings2.intensity >= 0)))) {
+                                    arrayList2.add(wallPaper);
+                                }
+                            } else if (wallPaper.settings.background_color != 0 && (lvb.I.o() || (wallPaperSettings = wallPaper.settings) == null || wallPaperSettings.intensity >= 0)) {
+                                TLRPC.WallPaperSettings wallPaperSettings4 = wallPaper.settings;
+                                int i3 = wallPaperSettings4.second_background_color;
+                                d4d d4dVar = (i3 == 0 || (i = wallPaperSettings4.third_background_color) == 0) ? new d4d(wallPaperSettings4.background_color, i3, wallPaperSettings4.rotation, null) : new d4d(wallPaperSettings4.background_color, i3, i, wallPaperSettings4.fourth_background_color, null);
+                                d4dVar.a = wallPaper.slug;
+                                d4dVar.h = wallPaperSettings4.intensity / 100.0f;
+                                d4dVar.f = pl.s1(wallPaperSettings4.rotation, false);
+                                d4dVar.k = wallPaper;
+                                arrayList2.add(d4dVar);
+                            }
+                        }
+                        i2++;
+                        c = 2;
+                        z4 = true;
+                    }
+                    wallpapersListActivity.B0();
+                    wallpapersListActivity.getMessagesStorage().r1(1, tL_wallPapers.wallpapers);
+                }
+                qd qdVar = wallpapersListActivity.M;
+                if (qdVar != null) {
+                    qdVar.dismiss();
+                    if (!z2) {
+                        wallpapersListActivity.G.C0(0);
+                        break;
                     }
                 }
-            } else if (this.c != 3) {
-                this.b.a = new l79(R.raw.video_stop, M, M, true, null);
-                this.b.b = new l79(R.raw.video_stop, M, M, true, null);
-                this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
-                gtc gtcVar4 = this.b;
-                gtcVar4.b.N(gtcVar4);
-            }
-            if (!z3) {
-                this.b.a(i, z, (this.c == 0 || z2) ? false : true);
-            }
-            int F2 = op8.F(i);
-            M0 = F2 == 0 ? F2 != 1 ? F2 != 2 ? F2 != 3 ? F2 != 4 ? "" : qf6.M0(2131742874, null) : qf6.M0(2131743138, null) : z ? qf6.M0(2131742873, null) : qf6.M0(2131742872, null) : qf6.M0(2131743041, null) : z ? qf6.M0(2131742865, null) : qf6.M0(2131742928, null);
-            setContentDescription(M0);
-            textView = this.d;
-            visibility = textView.getVisibility();
-            textView2 = this.e;
-            if (visibility != 8 && textView2.getVisibility() == 8) {
-                textView.setVisibility(0);
-                textView.setText(M0);
-                textView2.setText(M0);
-            } else if (textView2.getText().equals(M0) || !textView.getText().equals(M0)) {
-                textView.animate().alpha(0.0f).translationY(-pl.M(4.0f)).setDuration(140L).setListener(new aj8(this, M0, (byte) 23)).start();
-                textView2.setText(M0);
-                textView2.setVisibility(0);
-                textView2.setAlpha(0.0f);
-                textView2.setTranslationY(pl.M(5.0f));
-                textView2.animate().alpha(1.0f).translationY(0.0f).setDuration(150L).setListener(new kfb(this, (byte) 25)).start();
-            }
-            this.c = i;
+                break;
         }
-        if (this.c != 1) {
-            this.b.a = new l79(R.raw.call_mute, M, M, true, null);
-            this.b.b = new l79(R.raw.call_mute, M, M, true, null);
-            this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
-            gtc gtcVar5 = this.b;
-            gtcVar5.b.N(gtcVar5);
-        }
-        z3 = false;
-        if (!z3) {
-        }
-        int F22 = op8.F(i);
-        if (F22 == 0) {
-        }
-        setContentDescription(M0);
-        textView = this.d;
-        visibility = textView.getVisibility();
-        textView2 = this.e;
-        if (visibility != 8) {
-        }
-        if (textView2.getText().equals(M0)) {
-        }
-        textView.animate().alpha(0.0f).translationY(-pl.M(4.0f)).setDuration(140L).setListener(new aj8(this, M0, (byte) 23)).start();
-        textView2.setText(M0);
-        textView2.setVisibility(0);
-        textView2.setAlpha(0.0f);
-        textView2.setTranslationY(pl.M(5.0f));
-        textView2.animate().alpha(1.0f).translationY(0.0f).setDuration(150L).setListener(new kfb(this, (byte) 25)).start();
-        this.c = i;
-    }
-
-    public void setOnBtnClickedListener(ftc ftcVar) {
-        this.b.setOnBtnClickedListener(ftcVar);
     }
 }

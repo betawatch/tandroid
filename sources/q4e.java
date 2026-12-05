@@ -1,55 +1,37 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
+import java.io.IOException;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class q4e extends mad {
-    public final smd Z() {
-        smd smdVar;
-        Parcel Q = Q(R(), 4);
-        IBinder readStrongBinder = Q.readStrongBinder();
-        if (readStrongBinder == null) {
-            smdVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.ICameraUpdateFactoryDelegate");
-            smdVar = queryLocalInterface instanceof smd ? (smd) queryLocalInterface : new smd(readStrongBinder, "com.google.android.gms.maps.internal.ICameraUpdateFactoryDelegate", (byte) 6);
+public abstract class q4e {
+    protected int zza;
+
+    public final byte[] a() {
+        try {
+            afe afeVar = (afe) this;
+            int e = afeVar.e();
+            byte[] bArr = new byte[e];
+            a9e a9eVar = new a9e(e, bArr);
+            xne a = fne.c.a(afeVar.getClass());
+            wyd wydVar = a9eVar.a;
+            if (wydVar == null) {
+                wydVar = new wyd();
+                Charset charset = fge.a;
+                wydVar.a = a9eVar;
+                a9eVar.a = wydVar;
+            }
+            a.f(afeVar, wydVar);
+            if (e - a9eVar.d == 0) {
+                return bArr;
+            }
+            throw new IllegalStateException("Did not write as much data as expected.");
+        } catch (IOException e2) {
+            ucc.g(wx6.o("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
+            return null;
         }
-        Q.recycle();
-        return smdVar;
     }
 
-    public final r7f a0(zv7 zv7Var) {
-        r7f r7fVar;
-        Parcel R = R();
-        bsd.c(R, zv7Var);
-        R.writeInt(0);
-        Parcel Q = Q(R, 3);
-        IBinder readStrongBinder = Q.readStrongBinder();
-        if (readStrongBinder == null) {
-            r7fVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.IMapViewDelegate");
-            r7fVar = queryLocalInterface instanceof r7f ? (r7f) queryLocalInterface : new r7f(readStrongBinder, "com.google.android.gms.maps.internal.IMapViewDelegate", (byte) 6);
-        }
-        Q.recycle();
-        return r7fVar;
-    }
-
-    public final wse b0() {
-        wse fheVar;
-        Parcel Q = Q(R(), 5);
-        IBinder readStrongBinder = Q.readStrongBinder();
-        int i = jne.b;
-        if (readStrongBinder == null) {
-            fheVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IBitmapDescriptorFactoryDelegate");
-            fheVar = queryLocalInterface instanceof wse ? (wse) queryLocalInterface : new fhe(readStrongBinder, "com.google.android.gms.maps.model.internal.IBitmapDescriptorFactoryDelegate", (byte) 6);
-        }
-        Q.recycle();
-        return fheVar;
-    }
+    public abstract int b(xne xneVar);
 }

@@ -1,47 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class lta implements yj7 {
-    public final float a;
-    public final short b;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public lta(float f, int i) {
-        this.a = f;
-        this.b = i;
+public final class lta extends hnb implements jv4 {
+    @Override // og0
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        return new lta(2, wy2Var);
     }
 
-    @Override // yj7
-    public final er4 a() {
-        return null;
-    }
-
-    @Override // yj7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || lta.class != obj.getClass()) {
-            return false;
-        }
-        lta ltaVar = (lta) obj;
-        return this.a == ltaVar.a && this.b == ltaVar.b;
-    }
-
-    public final int hashCode() {
-        return ((Float.valueOf(this.a).hashCode() + 527) * 31) + this.b;
-    }
-
-    public final String toString() {
-        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
-    }
-
-    @Override // yj7
-    public final void b(jx6 jx6Var) {
+    @Override // jv4
+    public final Object invoke(Object obj, Object obj2) {
+        lta ltaVar = (lta) create((pp4) obj, (wy2) obj2);
+        vgc vgcVar = vgc.a;
+        ltaVar.invokeSuspend(vgcVar);
+        return vgcVar;
     }
 }

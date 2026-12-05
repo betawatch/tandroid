@@ -1,39 +1,62 @@
 // default package
 
-import j$.util.Objects;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowInsetsController;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class wad extends vad {
-    public static final wad s = new wad(new Object[0]);
-    public final transient Object[] r;
+public class wad extends rbf {
+    public final WindowInsetsController a;
+    public final Window b;
 
-    public wad(Object[] objArr) {
-        super((byte) 0);
-        this.r = objArr;
+    public wad(Window window, vp8 vp8Var) {
+        this.a = window.getInsetsController();
+        this.b = window;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        gaf.a(i, 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    @Override // rbf
+    public final void a() {
+        this.a.hide(519);
     }
 
-    @Override // vad, sad
-    public final int h(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
+    @Override // rbf
+    public final void b() {
+        g(16);
+        this.a.setSystemBarsAppearance(0, 16);
     }
 
-    @Override // sad
-    public final Object[] k() {
-        return this.r;
+    @Override // rbf
+    public final void c(boolean z) {
+        if (z) {
+            f(TLObject.FLAG_13);
+            this.a.setSystemBarsAppearance(8, 8);
+        } else {
+            g(TLObject.FLAG_13);
+            this.a.setSystemBarsAppearance(0, 8);
+        }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return 0;
+    @Override // rbf
+    public void d() {
+        this.b.getDecorView().setTag(356039078, 2);
+        g(2048);
+        f(TLObject.FLAG_12);
+    }
+
+    @Override // rbf
+    public final void e() {
+        this.a.show(519);
+    }
+
+    public final void f(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
+    }
+
+    public final void g(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

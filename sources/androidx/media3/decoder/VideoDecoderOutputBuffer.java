@@ -4,9 +4,9 @@ import java.nio.ByteBuffer;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public class VideoDecoderOutputBuffer extends ub3 {
+public class VideoDecoderOutputBuffer extends tb3 {
     public static final int COLORSPACE_BT2020 = 3;
     public static final int COLORSPACE_BT601 = 1;
     public static final int COLORSPACE_BT709 = 2;
@@ -14,10 +14,10 @@ public class VideoDecoderOutputBuffer extends ub3 {
     public int colorspace;
     public ByteBuffer data;
     public long decoderPrivate;
-    public er4 format;
+    public mr4 format;
     public int height;
     public int mode;
-    private final tb3 owner;
+    private final sb3 owner;
     public ByteBuffer supplementalData;
     public int uvStride;
     public int width;
@@ -25,8 +25,8 @@ public class VideoDecoderOutputBuffer extends ub3 {
     public ByteBuffer[] yuvPlanes;
     public int[] yuvStrides;
 
-    public VideoDecoderOutputBuffer(tb3 tb3Var) {
-        this.owner = tb3Var;
+    public VideoDecoderOutputBuffer(sb3 sb3Var) {
+        this.owner = sb3Var;
     }
 
     private static boolean isSafeToMultiply(int i, int i2) {
@@ -150,8 +150,8 @@ public class VideoDecoderOutputBuffer extends ub3 {
         return false;
     }
 
-    @Override // ub3
+    @Override // tb3
     public void release() {
-        this.owner.b(this);
+        this.owner.a(this);
     }
 }

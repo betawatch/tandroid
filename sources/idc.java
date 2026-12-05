@@ -1,36 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class idc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pdc b;
-    public final /* synthetic */ byte[] c;
+import android.util.SparseArray;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ idc(pdc pdcVar, byte[] bArr, byte b) {
-        this.a = b;
-        this.b = pdcVar;
-        this.c = bArr;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class idc extends lp {
+    public final /* synthetic */ qdc c;
+
+    public idc(qdc qdcVar) {
+        this.c = qdcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte[] bArr = this.c;
-        pdc pdcVar = this.b;
-        switch (b) {
-            case 0:
-                pdcVar.s0(bArr);
-                break;
-            default:
-                pdcVar.B0();
-                pdcVar.W = bArr;
-                pdcVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
-                pdc pdcVar2 = new pdc(9, pdcVar.V);
-                pdcVar2.I = pdcVar.I;
-                pdcVar2.H = pdcVar.H;
-                pdcVar.presentFragment(pdcVar2, true);
-                break;
+    @Override // lp
+    public final int i(int i) {
+        qdc qdcVar = this.c;
+        yd9 adapter = qdcVar.n.getAdapter();
+        pdc pdcVar = qdcVar.s;
+        if (adapter == pdcVar) {
+            if ((pdcVar.d.get(i) instanceof Integer) || i >= pdcVar.x) {
+                return pdcVar.w;
+            }
+            return 1;
         }
+        gcb gcbVar = qdcVar.w;
+        SparseArray sparseArray = gcbVar.s;
+        if (i == gcbVar.E || !(sparseArray.get(i) == null || (sparseArray.get(i) instanceof TLRPC.Document))) {
+            return gcbVar.e.a();
+        }
+        return 1;
     }
 }

@@ -1,32 +1,7 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class z33 implements e29 {
-    public final /* synthetic */ byte a;
-    public final oz3 b;
-
-    public /* synthetic */ z33(oz3 oz3Var, byte b) {
-        this.a = b;
-        this.b = oz3Var;
-    }
-
-    @Override // e29
-    public final Object get() {
-        byte b = this.a;
-        oz3 oz3Var = this.b;
-        switch (b) {
-            case 0:
-                return new p17((Context) oz3Var.b, new khe(), new qdf((byte) 28), false, (byte) 26);
-            default:
-                String packageName = ((Context) oz3Var.b).getPackageName();
-                if (packageName != null) {
-                    return packageName;
-                }
-                h7d.j("Cannot return null from a non-@Nullable @Provides method");
-                return null;
-        }
-    }
+public final class z33 extends b43 {
+    public static final z33 b = new z33((byte) 0);
 }

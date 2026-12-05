@@ -4,7 +4,7 @@ import android.animation.ValueAnimator;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.d;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class uo3 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -25,7 +25,7 @@ public final /* synthetic */ class uo3 implements ValueAnimator.AnimatorUpdateLi
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 ChatActivityEnterView chatActivityEnterView = dVar.a;
                 chatActivityEnterView.A1 = floatValue;
-                chatActivityEnterView.w2();
+                chatActivityEnterView.v2();
                 break;
             case 1:
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
@@ -34,8 +34,8 @@ public final /* synthetic */ class uo3 implements ValueAnimator.AnimatorUpdateLi
                 break;
             default:
                 dp3Var.G0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uu1 uu1Var = dp3Var.F0;
-                if (uu1Var != null && !uu1Var.e0()) {
+                tu1 tu1Var = dp3Var.F0;
+                if (tu1Var != null && !tu1Var.e0()) {
                     dp3Var.F0.c0();
                     break;
                 }

@@ -1,25 +1,29 @@
 // default package
 
-import android.graphics.Paint;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class eib {
-    public View a;
-    public ImageReceiver b;
-    public ImageReceiver c;
-    public q79 d;
-    public cib e;
-    public bib f;
-    public View g;
-    public float h;
-    public float i;
-    public Paint j;
-    public float k;
-    public ImageReceiver l;
-    public lcb m;
-    public boolean n;
-    public int o;
+public final class eib implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bjb b;
+
+    public /* synthetic */ eib(bjb bjbVar, byte b) {
+        this.a = b;
+        this.b = bjbVar;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        bjb bjbVar = this.b;
+        switch (b) {
+            case 0:
+                bjbVar.d1.m();
+                break;
+            default:
+                bjbVar.n0();
+                break;
+        }
+    }
 }

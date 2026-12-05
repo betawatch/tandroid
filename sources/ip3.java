@@ -4,7 +4,7 @@ import android.content.SharedPreferences;
 import android.graphics.Color;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public abstract class ip3 {
     public static boolean d;
@@ -18,7 +18,7 @@ public abstract class ip3 {
     public static int a(float f2, float f3, float f4) {
         float f5 = ((f4 % 360.0f) + 360.0f) % 360.0f;
         float f6 = (f5 < 70.0f || f5 > 135.0f) ? 0.0f : f5 < 85.0f ? (f5 - 70.0f) / 15.0f : f5 > 120.0f ? (135.0f - f5) / 15.0f : 1.0f;
-        return f6 <= 0.0f ? g(f2, f3, f4) : g(f2 - (0.04f * f6), zzb.z(f6, 0.4f, 1.0f, f3), (f6 * 12.0f) + f4);
+        return f6 <= 0.0f ? g(f2, f3, f4) : g(f2 - (0.04f * f6), wub.B(f6, 0.4f, 1.0f, f3), (f6 * 12.0f) + f4);
     }
 
     public static int b(double d2) {
@@ -45,7 +45,7 @@ public abstract class ip3 {
             return;
         }
         d = true;
-        SharedPreferences e1 = ah7.e1();
+        SharedPreferences e1 = kh7.e1();
         e = e1.getInt("dict_glow_day2_preset", 0);
         e1.getBoolean("dict_glow_day2_contrast", true);
         c = e1.getInt("dict_glow_day2_rimMode", 1);

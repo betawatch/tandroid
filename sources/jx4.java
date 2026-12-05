@@ -1,112 +1,98 @@
 // default package
 
-import android.os.Environment;
-import android.provider.MediaStore;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
+import android.content.Context;
+import android.view.MotionEvent;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class jx4 {
-    public static volatile jx4 n;
-    public static final pi2 o = new pi2((byte) 2);
-    public final kx4 b;
-    public fx4 d;
-    public boolean e;
-    public boolean f;
-    public boolean i;
-    public boolean j;
-    public final qz0 l;
-    public volatile boolean m;
-    public final wq3 a = new wq3("galleryStore", 10);
-    public final ArrayList c = new ArrayList();
-    public int g = -1;
-    public final ArrayList h = new ArrayList();
-    public final vl4 k = new vl4(this, 12);
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class jx4 extends cx4 {
+    public final /* synthetic */ byte n0 = 0;
+    public final /* synthetic */ Object o0;
 
-    public jx4() {
-        String str;
-        qz0 qz0Var = new qz0();
-        qz0Var.a = -1L;
-        qz0Var.b = -4611686018427387904L;
-        this.l = qz0Var;
-        try {
-            str = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM).getAbsolutePath() + "/Camera/";
-        } catch (Exception e) {
-            ve4.g(e, true);
-            str = null;
-        }
-        this.b = new kx4(new i47(a.b), new ex4(qf6.M0(2131754284, null), qf6.M0(2131754277, null), qf6.M0(2131754272, null), qf6.M0(2131748934, null), o), str);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jx4(int i, Context context, w73 w73Var, float f, String str) {
+        super(i, context, w73Var, null, true, f, false, false);
+        this.o0 = str;
     }
 
-    public static jx4 a() {
-        jx4 jx4Var;
-        jx4 jx4Var2 = n;
-        if (jx4Var2 != null) {
-            return jx4Var2;
+    @Override // cx4
+    public final void a() {
+        switch (this.n0) {
+            case 1:
+                bjb bjbVar = (bjb) this.o0;
+                bjbVar.N0.setTranslationY(bjbVar.n.getMeasuredHeight() - bjbVar.N0.h());
+                mhb mhbVar = bjbVar.r2;
+                if (mhbVar != null) {
+                    mhbVar.run();
+                    bjbVar.r2 = null;
+                    break;
+                }
+                break;
         }
-        synchronized (jx4.class) {
-            jx4Var = n;
-            if (jx4Var == null) {
-                jx4Var = new jx4();
-                n = jx4Var;
-            }
-        }
-        return jx4Var;
     }
 
-    public final void b(int i) {
-        int i2 = 1;
-        this.e = true;
-        if (!this.j) {
-            this.j = true;
-            t63 t63Var = new t63(this, (byte) 1);
-            try {
-                a.b.getContentResolver().registerContentObserver(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, true, t63Var);
-                a.b.getContentResolver().registerContentObserver(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, true, t63Var);
-            } catch (Exception e) {
-                ve4.g(e, true);
-            }
+    @Override // cx4
+    public final void c(boolean z) {
+        switch (this.n0) {
+            case 1:
+                if (((bjb) this.o0).g0 == 0 && z) {
+                    pl.e3(new icb(this, (byte) 14));
+                    break;
+                }
+                break;
         }
-        if (this.d == null && !this.f) {
-            i2 = 2;
-        }
-        d(i2, i);
     }
 
-    public final void c(ix4 ix4Var) {
-        this.c.remove(ix4Var);
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.n0) {
+            case 1:
+                if (motionEvent.getAction() != 0 || motionEvent.getY() >= h()) {
+                    return super.dispatchTouchEvent(motionEvent);
+                }
+                bjb bjbVar = (bjb) this.o0;
+                bjbVar.M0 = true;
+                bjbVar.d(false);
+                return true;
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
     }
 
-    public final void d(int i, int i2) {
-        if (i2 != 0) {
-            Integer valueOf = Integer.valueOf(i2);
-            ArrayList arrayList = this.h;
-            if (!arrayList.contains(valueOf)) {
-                arrayList.add(Integer.valueOf(i2));
-            }
+    @Override // cx4
+    public final String getTitle() {
+        switch (this.n0) {
+            case 0:
+                return (String) this.o0;
+            default:
+                return super.getTitle();
         }
-        this.g = Math.max(this.g, i);
-        if (this.f) {
-            return;
-        }
-        e();
     }
 
-    public final void e() {
-        int i = this.g;
-        if (i < 0) {
-            return;
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        switch (this.n0) {
+            case 1:
+                super.setTranslationY(f);
+                bjb bjbVar = (bjb) this.o0;
+                if (bjbVar.l2) {
+                    float i = Utilities.i(1.0f - (f / (bjbVar.n.getMeasuredHeight() - bjbVar.N0.h())), 1.0f, 0.0f);
+                    bjbVar.r.b(pl.M(-32.0f) * i);
+                    bjbVar.r.setAlpha(1.0f - (0.6f * i));
+                    bjbVar.j0.setAlpha(1.0f - i);
+                    break;
+                }
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
         }
-        this.g = -1;
-        ArrayList arrayList = this.h;
-        int size = arrayList.size();
-        int[] iArr = new int[size];
-        for (int i2 = 0; i2 < size; i2++) {
-            iArr[i2] = ((Integer) arrayList.get(i2)).intValue();
-        }
-        arrayList.clear();
-        this.f = true;
-        this.a.postRunnable(new ob7((Object) this, i, (Object) this.d, this.c.toArray(new ix4[0]), (Object) iArr, (byte) 15));
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jx4(bjb bjbVar, int i, Context context, w73 w73Var, ms6 ms6Var, boolean z, boolean z2, boolean z3) {
+        super(i, context, w73Var, ms6Var, z, 1.39f, z2, z3);
+        this.o0 = bjbVar;
     }
 }

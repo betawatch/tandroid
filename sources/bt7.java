@@ -1,21 +1,17 @@
 // default package
 
-import android.app.Notification;
-import android.app.RemoteInput;
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class bt7 {
-    public static Notification.Action.Builder a(Notification.Action.Builder builder, Bundle bundle) {
-        return builder.addExtras(bundle);
+public final class bt7 extends sb9 {
+    public static final bt7 c;
+
+    static {
+        bt7 bt7Var = new bt7();
+        c = bt7Var;
+        bt7Var.setStackTrace(sb9.b);
     }
 
-    public static Notification.Action.Builder b(Notification.Action.Builder builder, RemoteInput remoteInput) {
-        return builder.addRemoteInput(remoteInput);
-    }
-
-    public static Notification.Action c(Notification.Action.Builder builder) {
-        return builder.build();
+    public static bt7 a() {
+        return sb9.a ? new bt7() : c;
     }
 }

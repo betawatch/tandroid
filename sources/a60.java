@@ -4,20 +4,20 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class a60 extends b60 {
-    public static final Parcelable.Creator<a60> CREATOR = new yse((byte) 25);
-    public final t64 a;
+    public static final Parcelable.Creator<a60> CREATOR = new oue((byte) 25);
+    public final s64 a;
     public final String b;
     public final int c;
 
     public a60(int i, int i2, String str) {
         try {
-            this.a = t64.a(i);
+            this.a = s64.a(i);
             this.b = str;
             this.c = i2;
-        } catch (s64 e) {
+        } catch (r64 e) {
             throw new IllegalArgumentException(e);
         }
     }
@@ -27,7 +27,7 @@ public final class a60 extends b60 {
             return false;
         }
         a60 a60Var = (a60) obj;
-        return p1f.a(this.a, a60Var.a) && p1f.a(this.b, a60Var.b) && p1f.a(Integer.valueOf(this.c), Integer.valueOf(a60Var.c));
+        return k3f.a(this.a, a60Var.a) && k3f.a(this.b, a60Var.b) && k3f.a(Integer.valueOf(this.c), Integer.valueOf(a60Var.c));
     }
 
     public final int hashCode() {
@@ -35,29 +35,29 @@ public final class a60 extends b60 {
     }
 
     public final String toString() {
-        ys9 ys9Var = new ys9(getClass().getSimpleName(), (byte) 26);
+        du9 du9Var = new du9(getClass().getSimpleName(), (byte) 26);
         String valueOf = String.valueOf((int) this.a.a);
-        cod codVar = new cod((byte) 25, false);
-        ((ys9) ys9Var.d).d = codVar;
-        ys9Var.d = codVar;
-        codVar.c = valueOf;
-        codVar.b = "errorCode";
+        spd spdVar = new spd((byte) 25, false);
+        ((du9) du9Var.d).d = spdVar;
+        du9Var.d = spdVar;
+        spdVar.c = valueOf;
+        spdVar.b = "errorCode";
         String str = this.b;
         if (str != null) {
-            ys9Var.B(str, "errorMessage");
+            du9Var.B(str, "errorMessage");
         }
-        return ys9Var.toString();
+        return du9Var.toString();
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
+        int r = q6f.r(parcel, 20293);
         byte b = this.a.a;
-        v4f.q(parcel, 2, 4);
+        q6f.q(parcel, 2, 4);
         parcel.writeInt(b);
-        v4f.l(parcel, 3, this.b);
-        v4f.q(parcel, 4, 4);
+        q6f.l(parcel, 3, this.b);
+        q6f.q(parcel, 4, 4);
         parcel.writeInt(this.c);
-        v4f.s(parcel, r);
+        q6f.s(parcel, r);
     }
 }

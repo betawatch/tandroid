@@ -1,29 +1,36 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
+import android.graphics.Paint;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class xw8 extends URLSpan {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ gx8 b;
+public final class xw8 extends Paint {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xw8(gx8 gx8Var, String str, String str2) {
-        super(str);
-        this.b = gx8Var;
-        this.a = str2;
+    public /* synthetic */ xw8(Object obj, byte b) {
+        super(1);
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        l11.u(this.b.e.getParentActivity(), this.a);
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(true);
+    @Override // android.graphics.Paint
+    public final void setAlpha(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                super.setAlpha(i);
+                ((ProfileActivity) obj).fragmentView.invalidate();
+                break;
+            default:
+                super.setAlpha(i);
+                bv9 bv9Var = (bv9) obj;
+                bv9Var.a.setAlpha(Math.round(i * 0.2f));
+                bv9Var.invalidate();
+                break;
+        }
     }
 }

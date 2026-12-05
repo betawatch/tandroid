@@ -5,18 +5,18 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class c0 extends lc9 {
+public final class c0 extends sd9 {
     public Context c;
     public ArrayList d;
 
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
+    @Override // sd9
+    public final boolean D(ue9 ue9Var) {
         return true;
     }
 
-    @Override // sc9
+    @Override // yd9
     public final int b() {
         ArrayList arrayList = this.d;
         if (arrayList.isEmpty()) {
@@ -25,35 +25,35 @@ public final class c0 extends lc9 {
         return arrayList.size() + 1;
     }
 
-    @Override // sc9
+    @Override // yd9
     public final int d(int i) {
         return i == 0 ? 1 : 0;
     }
 
-    @Override // sc9
-    public final void t(pd9 pd9Var, int i) {
-        if (pd9Var.f == 0) {
-            wub wubVar = (wub) ((ArrayList) this.d.get(i - 1)).get(0);
-            int c = wubVar.e == wtb.Ee ? 0 : wubVar.c();
-            xqb xqbVar = (xqb) pd9Var.a;
-            xqbVar.a.setText(y6f.c(wubVar.e));
-            xqbVar.b = c;
-            xqbVar.setWillNotDraw(c == 0);
-            xqbVar.invalidate();
+    @Override // yd9
+    public final void t(ue9 ue9Var, int i) {
+        if (ue9Var.f == 0) {
+            lwb lwbVar = (lwb) ((ArrayList) this.d.get(i - 1)).get(0);
+            int c = lwbVar.e == lvb.Ee ? 0 : lwbVar.c();
+            ksb ksbVar = (ksb) ue9Var.a;
+            ksbVar.a.setText(s8f.c(lwbVar.e));
+            ksbVar.b = c;
+            ksbVar.setWillNotDraw(c == 0);
+            ksbVar.invalidate();
         }
     }
 
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        View xqbVar;
+    @Override // yd9
+    public final ue9 x(ViewGroup viewGroup, int i) {
+        View ksbVar;
         Context context = this.c;
         if (i != 0) {
-            xqbVar = new View(context);
-            xqbVar.setLayoutParams(new bd9(-1, pl.M(56.0f)));
+            ksbVar = new View(context);
+            ksbVar.setLayoutParams(new ge9(-1, pl.M(56.0f)));
         } else {
-            xqbVar = new xqb(context);
-            xqbVar.setLayoutParams(new bd9(-1, -2));
+            ksbVar = new ksb(context);
+            ksbVar.setLayoutParams(new ge9(-1, -2));
         }
-        return new wb9(xqbVar);
+        return new dd9(ksbVar);
     }
 }

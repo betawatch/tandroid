@@ -1,50 +1,32 @@
 // default package
 
-import android.net.Uri;
-import java.util.Collections;
-import java.util.List;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
 public final class qw6 {
-    public String a;
-    public Uri b;
-    public final rw6 c = new rw6();
-    public final uw6 d = new uw6();
-    public final List e = Collections.EMPTY_LIST;
-    public final ks5 f;
-    public final long g;
-    public final ww6 h;
-    public zw6 i;
+    public final boolean a;
+    public final String b;
+    public final String c;
 
-    public qw6() {
-        is5 is5Var = ks5.b;
-        this.f = te9.e;
-        this.h = new ww6();
-        this.i = zw6.d;
-        this.g = -9223372036854775807L;
+    public qw6(String str, String str2, boolean z) {
+        this.a = z;
+        this.b = str;
+        this.c = str2;
     }
 
-    public final dx6 a() {
-        yw6 yw6Var;
-        uw6 uw6Var = this.d;
-        v2f.p(uw6Var.b == null || uw6Var.a != null);
-        Uri uri = this.b;
-        if (uri != null) {
-            yw6Var = new yw6(uri, null, uw6Var.a != null ? new vw6(uw6Var) : null, null, this.e, null, this.f, this.g);
-        } else {
-            yw6Var = null;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        String str = this.a;
-        if (str == null) {
-            str = "";
+        if (obj == null || qw6.class != obj.getClass()) {
+            return false;
         }
-        String str2 = str;
-        rw6 rw6Var = this.c;
-        rw6Var.getClass();
-        tw6 tw6Var = new tw6(rw6Var);
-        ww6 ww6Var = this.h;
-        ww6Var.getClass();
-        return new dx6(str2, tw6Var, yw6Var, new xw6(ww6Var), lx6.M, this.i);
+        qw6 qw6Var = (qw6) obj;
+        return this.a == qw6Var.a && Objects.equals(this.b, qw6Var.b) && Objects.equals(this.c, qw6Var.c);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.a), this.b, this.c);
     }
 }

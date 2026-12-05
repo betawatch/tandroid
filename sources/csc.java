@@ -1,31 +1,53 @@
 // default package
 
-import android.media.AudioManager;
+import android.content.Intent;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class csc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ AudioManager b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class csc implements n4 {
+    public final /* synthetic */ esc a;
 
-    public /* synthetic */ csc(AudioManager audioManager, byte b) {
-        this.a = b;
-        this.b = audioManager;
+    public csc(esc escVar) {
+        this.a = escVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        AudioManager audioManager = this.b;
-        switch (b) {
-            case 0:
-                VoIPService.lambda$onDestroy$95(audioManager);
-                break;
-            default:
-                VoipAudioManager.lambda$stopBluetooth$2(audioManager);
-                break;
+    public final void a() {
+        esc escVar = this.a;
+        if (escVar.p0 != 17) {
+            if (escVar.b.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
+                escVar.b.requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, 101);
+                return;
+            } else {
+                if (VoIPService.getSharedState() != null) {
+                    escVar.i(new nnc(this, (byte) 7));
+                    return;
+                }
+                return;
+            }
+        }
+        Intent intent = new Intent(escVar.b, (Class<?>) VoIPService.class);
+        intent.putExtra("user_id", escVar.d.id);
+        intent.putExtra("is_outgoing", true);
+        intent.putExtra("start_incall_activity", false);
+        intent.putExtra("video_call", escVar.U0);
+        intent.putExtra("can_video_call", escVar.U0);
+        intent.putExtra("account", escVar.a);
+        try {
+            escVar.b.startService(intent);
+        } catch (Throwable th) {
+            ef4.g(th, true);
+        }
+    }
+
+    public final void b() {
+        esc escVar = this.a;
+        if (escVar.p0 == 17) {
+            escVar.u0.b();
+        } else if (VoIPService.getSharedState() != null) {
+            VoIPService.getSharedState().declineIncomingCall();
+        } else {
+            escVar.u0.b();
         }
     }
 }

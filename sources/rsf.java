@@ -1,37 +1,39 @@
 // default package
 
-import java.util.Iterator;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class rsf extends aof {
-    public final transient htf h;
-    public final transient atf n;
+public final class rsf extends c4 {
+    public static final Parcelable.Creator<rsf> CREATOR = new tsf((byte) 0);
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
 
-    public rsf(htf htfVar, atf atfVar) {
-        super((byte) 2);
-        this.h = htfVar;
-        this.n = atfVar;
+    public rsf(boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = z4;
+        this.e = z5;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.h.get(obj) != null;
-    }
-
-    @Override // ikd
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        q6f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        q6f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        q6f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        q6f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        q6f.s(parcel, r);
     }
 }

@@ -2,9 +2,9 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ad0 implements mv2 {
+public final /* synthetic */ class ad0 implements lv2 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -15,7 +15,7 @@ public final /* synthetic */ class ad0 implements mv2 {
         this.c = obj2;
     }
 
-    @Override // mv2
+    @Override // lv2
     public final void accept(Object obj) {
         boolean z;
         byte b = this.a;
@@ -41,9 +41,9 @@ public final /* synthetic */ class ad0 implements mv2 {
                 }
                 break;
             case 1:
-                qic qicVar = (qic) obj2;
+                fkc fkcVar = (fkc) obj2;
                 if (((fj0) obj3).a == 0) {
-                    pl.e3(new ho0(qicVar, b2));
+                    pl.e3(new ho0(fkcVar, b2));
                     break;
                 }
                 break;
@@ -55,19 +55,19 @@ public final /* synthetic */ class ad0 implements mv2 {
                 }
                 break;
             case 3:
-                ((sgb) obj3).x0((ac8) obj2, (Integer) obj);
+                ((fib) obj3).x0((id8) obj2, (Integer) obj);
                 break;
             case 4:
-                sy4 sy4Var = (sy4) obj2;
+                az4 az4Var = (az4) obj2;
                 int i = ((fj0) obj3).a;
                 z = i == 0;
-                pl.e3(new tv6((Object) sy4Var, z, (Object) (z ? null : bj0.i(i)), (byte) 24));
+                pl.e3(new dw6((Object) az4Var, z, (Object) (z ? null : bj0.i(i)), (byte) 25));
                 break;
             default:
-                hg2 hg2Var = (hg2) obj2;
+                gg2 gg2Var = (gg2) obj2;
                 int i2 = ((fj0) obj3).a;
                 z = i2 == 0;
-                pl.e3(new tv6((Object) hg2Var, z, (Object) (z ? null : bj0.i(i2)), (byte) 25));
+                pl.e3(new dw6((Object) gg2Var, z, (Object) (z ? null : bj0.i(i2)), (byte) 26));
                 break;
         }
     }

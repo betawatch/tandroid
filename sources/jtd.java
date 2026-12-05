@@ -1,20 +1,20 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
 /* loaded from: classes.dex */
-public final class jtd {
-    public static final jtd a;
-    public static final /* synthetic */ jtd[] b;
+public abstract class jtd {
+    public static final /* synthetic */ int a = 0;
 
     static {
-        jtd jtdVar = new jtd("DEFAULT", 0);
-        a = jtdVar;
-        b = new jtd[]{jtdVar, new jtd("SIGNED", 1), new jtd("FIXED", 2)};
+        jtd.class.getClassLoader();
     }
 
-    public static jtd[] values() {
-        return (jtd[]) b.clone();
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

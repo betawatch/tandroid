@@ -4,27 +4,27 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class ry extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ x22 b;
+    public final /* synthetic */ w22 b;
 
-    public /* synthetic */ ry(x22 x22Var, byte b) {
+    public /* synthetic */ ry(w22 w22Var, byte b) {
         this.a = b;
-        this.b = x22Var;
+        this.b = w22Var;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationCancel(Animator animator) {
         byte b = this.a;
-        x22 x22Var = this.b;
+        w22 w22Var = this.b;
         switch (b) {
             case 0:
-                AnimatorSet animatorSet = x22Var.y;
+                AnimatorSet animatorSet = w22Var.y;
                 if (animatorSet != null && animatorSet.equals(animator)) {
-                    x22Var.y = null;
-                    x22Var.E = (byte) 0;
+                    w22Var.y = null;
+                    w22Var.E = (byte) 0;
                     break;
                 }
                 break;
@@ -33,10 +33,10 @@ public final class ry extends AnimatorListenerAdapter {
                 super.onAnimationCancel(animator);
                 break;
             case 2:
-                AnimatorSet animatorSet2 = x22Var.y;
+                AnimatorSet animatorSet2 = w22Var.y;
                 if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    x22Var.y = null;
-                    x22Var.E = (byte) 0;
+                    w22Var.y = null;
+                    w22Var.E = (byte) 0;
                     break;
                 }
                 break;
@@ -45,32 +45,32 @@ public final class ry extends AnimatorListenerAdapter {
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        nva nvaVar;
+        axa axaVar;
         byte b = this.a;
-        x22 x22Var = this.b;
+        w22 w22Var = this.b;
         switch (b) {
             case 0:
-                AnimatorSet animatorSet = x22Var.y;
+                AnimatorSet animatorSet = w22Var.y;
                 if (animatorSet != null && animatorSet.equals(animator)) {
-                    x22Var.y = null;
-                    x22Var.E = (byte) 0;
+                    w22Var.y = null;
+                    w22Var.E = (byte) 0;
                     pl.e3(new c1(this, (byte) 28));
                 }
-                es7.e().k(100, 512);
+                rt7.e().k(rt7.m1, 512);
                 break;
             case 1:
-                if (x22Var.A3 == animator) {
-                    x22Var.A3 = null;
+                if (w22Var.A3 == animator) {
+                    w22Var.A3 = null;
                     break;
                 }
                 break;
             default:
-                AnimatorSet animatorSet2 = x22Var.y;
-                if (animatorSet2 != null && animatorSet2.equals(animator) && (nvaVar = x22Var.R3) != null && !nvaVar.f) {
-                    ko1 ko1Var = x22Var.T3;
-                    x22Var.T3 = null;
-                    if (ko1Var != null) {
-                        ko1Var.run();
+                AnimatorSet animatorSet2 = w22Var.y;
+                if (animatorSet2 != null && animatorSet2.equals(animator) && (axaVar = w22Var.R3) != null && !axaVar.f) {
+                    no1 no1Var = w22Var.T3;
+                    w22Var.T3 = null;
+                    if (no1Var != null) {
+                        no1Var.run();
                         break;
                     }
                 }

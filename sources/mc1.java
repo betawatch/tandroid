@@ -9,20 +9,20 @@ import android.view.KeyEvent;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class mc1 extends a67 {
+public final class mc1 extends k67 {
     public final /* synthetic */ byte W;
     public final /* synthetic */ KeyEvent.Callback a0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mc1(KeyEvent.Callback callback, Context context, long j, e eVar, stb stbVar, byte b) {
-        super(context, j, 0L, eVar, stbVar);
+    public /* synthetic */ mc1(KeyEvent.Callback callback, Context context, long j, e eVar, hvb hvbVar, byte b) {
+        super(context, j, 0L, eVar, hvbVar);
         this.W = b;
         this.a0 = callback;
     }
 
-    @Override // a67
+    @Override // k67
     public final void f(Canvas canvas, Rect rect, float f) {
         switch (this.W) {
             case 0:
@@ -54,7 +54,7 @@ public final class mc1 extends a67 {
         }
     }
 
-    @Override // a67
+    @Override // k67
     public final boolean h() {
         switch (this.W) {
             case 0:
@@ -64,11 +64,11 @@ public final class mc1 extends a67 {
         }
     }
 
-    @Override // a67
+    @Override // k67
     public final void i() {
         switch (this.W) {
             case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((x22) this.a0).p1;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((w22) this.a0).p1;
                 if (chatAttachAlertPhotoLayout != null) {
                     chatAttachAlertPhotoLayout.k0();
                     break;
@@ -77,11 +77,11 @@ public final class mc1 extends a67 {
         }
     }
 
-    @Override // a67
+    @Override // k67
     public final void n(boolean z) {
         switch (this.W) {
             case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((x22) this.a0).p1;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((w22) this.a0).p1;
                 if (chatAttachAlertPhotoLayout != null) {
                     chatAttachAlertPhotoLayout.k0();
                     break;

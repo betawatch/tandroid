@@ -13,10 +13,10 @@ import android.os.SystemClock;
 import android.text.Layout;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class tp3 {
-    public static final k63 J = new k63(0.42d, 0.0d, 0.22d, 1.0d);
+    public static final j63 J = new j63(0.42d, 0.0d, 0.22d, 1.0d);
     public final int[] A;
     public final float B;
     public boolean C;
@@ -26,7 +26,7 @@ public final class tp3 {
     public int[] G;
     public Runnable H;
     public boolean I;
-    public final wy1 b;
+    public final vy1 b;
     public boolean d;
     public long e;
     public float f;
@@ -48,12 +48,12 @@ public final class tp3 {
     public float y;
     public float z;
     public long a = 900;
-    public final f1b c = new f1b(2600);
+    public final s2b c = new s2b(2600);
     public float[] i = new float[0];
     public float[] j = new float[0];
     public final Paint o = new Paint(2);
 
-    public tp3(wy1 wy1Var) {
+    public tp3(vy1 vy1Var) {
         Paint paint = new Paint();
         this.p = paint;
         Paint paint2 = new Paint();
@@ -61,7 +61,7 @@ public final class tp3 {
         this.u = new Matrix();
         this.A = new int[2];
         this.F = 0.06f;
-        this.b = wy1Var;
+        this.b = vy1Var;
         Shader.TileMode tileMode = Shader.TileMode.CLAMP;
         this.r = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, 0, -16777216, tileMode);
         this.s = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, -16777216, 0, tileMode);
@@ -80,15 +80,15 @@ public final class tp3 {
     */
     public final void a(long j) {
         this.a = j;
-        wy1 wy1Var = this.b;
-        Layout layout = wy1Var.getLayout();
+        vy1 vy1Var = this.b;
+        Layout layout = vy1Var.getLayout();
         this.l = 0;
         if (layout != null && layout.getWidth() > 0 && layout.getHeight() > 0) {
             Bitmap bitmap = null;
             try {
                 bitmap = Bitmap.createBitmap(layout.getWidth() + pl.M(4.0f), layout.getHeight(), Bitmap.Config.ARGB_8888);
                 Canvas canvas = new Canvas(bitmap);
-                wy1Var.getPaint().setColor(wy1Var.getCurrentTextColor());
+                vy1Var.getPaint().setColor(vy1Var.getCurrentTextColor());
                 layout.draw(canvas);
                 this.l = f(1100, bitmap, false);
             } catch (Throwable unused) {
@@ -100,26 +100,26 @@ public final class tp3 {
         this.e = SystemClock.uptimeMillis();
         this.I = false;
         this.d = true;
-        wy1Var.invalidate();
+        vy1Var.invalidate();
     }
 
     public final boolean b(float f, float f2, int i, boolean z) {
         c();
-        wy1 wy1Var = this.b;
-        Layout layout = wy1Var.getLayout();
+        vy1 vy1Var = this.b;
+        Layout layout = vy1Var.getLayout();
         if (layout == null || layout.getWidth() <= 0 || layout.getHeight() <= 0) {
             return false;
         }
         try {
             this.h = Bitmap.createBitmap(layout.getWidth() + pl.M(4.0f), layout.getHeight(), Bitmap.Config.ARGB_8888);
             Canvas canvas = new Canvas(this.h);
-            wy1Var.getPaint().setColor(wy1Var.getCurrentTextColor());
+            vy1Var.getPaint().setColor(vy1Var.getCurrentTextColor());
             layout.draw(canvas);
-            this.w = wy1Var.getScrollY();
-            this.x = Math.max(1, (wy1Var.getHeight() - wy1Var.getTotalPaddingTop()) - wy1Var.getTotalPaddingBottom());
+            this.w = vy1Var.getScrollY();
+            this.x = Math.max(1, (vy1Var.getHeight() - vy1Var.getTotalPaddingTop()) - vy1Var.getTotalPaddingBottom());
             this.k = f(1200, this.h, true);
-            wy1Var.getLocationInWindow(this.A);
-            this.y = (op8.A(wy1Var) ? wy1Var.getOffsetY() : 0.0f) + ((wy1Var.getTotalPaddingTop() + r1[1]) - this.w);
+            vy1Var.getLocationInWindow(this.A);
+            this.y = (xq8.A(vy1Var) ? vy1Var.getOffsetY() : 0.0f) + ((vy1Var.getTotalPaddingTop() + r1[1]) - this.w);
             this.f = f;
             this.g = f2;
             int i2 = this.v;
@@ -128,11 +128,11 @@ public final class tp3 {
                 this.v = i;
                 paint.setColorFilter(new PorterDuffColorFilter(this.v, PorterDuff.Mode.SRC_IN));
             }
-            f1b f1bVar = this.c;
-            f1bVar.a();
-            f1bVar.e(z);
-            f1bVar.b = hp3.k(z);
-            f1bVar.R = pl.M(10.0f);
+            s2b s2bVar = this.c;
+            s2bVar.a();
+            s2bVar.e(z);
+            s2bVar.b = hp3.k(z);
+            s2bVar.R = pl.M(10.0f);
             return true;
         } catch (Throwable unused) {
             return false;
@@ -153,7 +153,7 @@ public final class tp3 {
     public final float d(float f) {
         float interpolation = J.getInterpolation(Math.max(0.0f, Math.min(1.0f, (f * 1000.0f) / (this.a - (this.F * 1000.0f)))));
         float f2 = this.f;
-        return en4.z(this.g, f2, interpolation, f2);
+        return tg4.A(this.g, f2, interpolation, f2);
     }
 
     public final void e(LinearGradient linearGradient, float f, float f2) {
@@ -211,13 +211,13 @@ public final class tp3 {
                             }
                         }
                     }
-                    f1b f1bVar = this.c;
-                    if (f1bVar.d() <= f) {
+                    s2b s2bVar = this.c;
+                    if (s2bVar.d() <= f) {
                         int i11 = i8 + 1;
                         if (i11 * 3 <= fArr.length) {
                             float f2 = max;
-                            float d = ((f1bVar.d() - 0.5f) * f2) + i9;
-                            float d2 = ((f1bVar.d() - 0.5f) * f2) + i7;
+                            float d = ((s2bVar.d() - 0.5f) * f2) + i9;
+                            float d2 = ((s2bVar.d() - 0.5f) * f2) + i7;
                             int i12 = i8 * 3;
                             fArr[i12] = d;
                             fArr[i12 + 1] = d2;
@@ -236,7 +236,7 @@ public final class tp3 {
         for (int i13 = 0; i13 < i8; i13++) {
             numArr[i13] = Integer.valueOf(i13);
         }
-        Arrays.sort(numArr, new ko3(fArr, (byte) 2));
+        Arrays.sort(numArr, new do3(fArr, (byte) 2));
         float[] copyOf = Arrays.copyOf(fArr, i8 * 3);
         for (int i14 = 0; i14 < i8; i14++) {
             int i15 = i14 * 3;

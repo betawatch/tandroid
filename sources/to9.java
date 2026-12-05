@@ -1,77 +1,86 @@
 // default package
 
-import android.content.Context;
+import android.view.KeyEvent;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class to9 extends bec {
-    public static final /* synthetic */ int b = 0;
+public final class to9 extends o8f {
+    public final /* synthetic */ bp9 a;
+    public final /* synthetic */ dp9 b;
 
-    static {
-        bec.h(new to9());
+    public to9(dp9 dp9Var, bp9 bp9Var) {
+        this.b = dp9Var;
+        this.a = bp9Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0021, code lost:
-    
-        if ((r2 instanceof org.telegram.tgnet.tl.TL_iv.pageBlockSlideshow) == false) goto L10;
-     */
-    @Override // bec
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        uo9 uo9Var = (uo9) view;
-        kl0 kl0Var = (kl0) cecVar.H;
-        qn9 qn9Var = (qn9) cecVar.I;
-        ArrayList arrayList = uo9Var.E;
-        uo9Var.a = kl0Var;
-        uo9Var.O = qn9Var;
-        uo9Var.c(kl0Var);
-        if (kl0Var != null) {
-            kl0 kl0Var2 = uo9Var.a;
-            if (kl0Var2 != null) {
-                TL_iv.PageBlock pageBlock = kl0Var2.b;
-                if (!(pageBlock instanceof TL_iv.pageBlockCollage)) {
+    @Override // o8f
+    public final void a(boolean z) {
+        this.a.d();
+        dp9 dp9Var = this.b;
+        if (z) {
+            ro9 ro9Var = dp9Var.v3;
+            dp9Var.x3 = ro9Var.B0;
+            dp9Var.y3 = ro9Var.C0;
+            dp9Var.z3 = ro9Var.D0;
+            dp9Var.setEditTextsLocked(true);
+            dp9Var.p3();
+            dp9Var.X2();
+            return;
+        }
+        final int i = dp9Var.x3;
+        final int i2 = dp9Var.y3;
+        final int i3 = dp9Var.z3;
+        dp9Var.x3 = -1;
+        dp9Var.y3 = -1;
+        dp9Var.z3 = 0;
+        boolean z2 = dp9Var.A3;
+        final float f = dp9Var.B3;
+        final float f2 = dp9Var.C3;
+        dp9Var.A3 = false;
+        dp9Var.setEditTextsLocked(false);
+        dp9Var.X2();
+        if (z2) {
+            dp9Var.post(new Runnable() { // from class: so9
+                @Override // java.lang.Runnable
+                public final void run() {
+                    dp9 dp9Var2 = to9.this.b;
+                    for (int i4 = 0; i4 < dp9Var2.getChildCount(); i4++) {
+                        KeyEvent.Callback childAt = dp9Var2.getChildAt(i4);
+                        boolean z3 = childAt instanceof zs9;
+                        float f3 = f;
+                        float f4 = f2;
+                        if (z3) {
+                            zs9 zs9Var = (zs9) childAt;
+                            if (dp9.n4(zs9Var.getEditText(), f3, f4)) {
+                                return;
+                            }
+                            if (zs9Var.l() && dp9.n4(zs9Var.getAuthorEditText(), f3, f4)) {
+                                return;
+                            }
+                        } else if (childAt instanceof am9) {
+                            if (dp9.n4(((am9) childAt).getCaptionEditText(), f3, f4)) {
+                                return;
+                            }
+                        } else if ((childAt instanceof hm9) && dp9.n4(((hm9) childAt).getEditText(), f3, f4)) {
+                            return;
+                        }
+                    }
+                    int i5 = i;
+                    if (i5 >= 0) {
+                        dp9Var2.E4(i5, i3, i2);
+                    }
                 }
-            }
-            if (kl0Var.g == null) {
-                kl0Var.g = new o47();
-            }
+            });
+            return;
         }
-        uo9Var.p();
-        uo9Var.w.b();
-        if (uo9Var.a0 >= arrayList.size()) {
-            uo9Var.a0 = Math.max(0, arrayList.size() - 1);
+        if (i >= 0) {
+            dp9Var.post(new ym2(this, i, i3, i2, (byte) 3));
+            return;
         }
-        uo9Var.b0 = 0.0f;
-        uo9Var.V.e(true, uo9Var.n() ? 1.0f : 0.0f);
-        uo9Var.q(false);
-        uo9Var.requestLayout();
-        uo9Var.invalidate();
-    }
-
-    @Override // bec
-    public final boolean c(cec cecVar, cec cecVar2) {
-        return cecVar.d == cecVar2.d;
-    }
-
-    @Override // bec
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        uo9 uo9Var = new uo9(context, stbVar);
-        uo9Var.setBackground(new em9(wtb.v0(wtb.d6, stbVar)));
-        return uo9Var;
-    }
-
-    @Override // bec
-    public final boolean e(cec cecVar, cec cecVar2) {
-        return cecVar.d == cecVar2.d;
-    }
-
-    @Override // bec
-    public final boolean f() {
-        return false;
+        View findFocus = dp9Var.findFocus();
+        if (findFocus instanceof tm9) {
+            dp9Var.post(new om9((tm9) findFocus, (byte) 2));
+        }
     }
 }

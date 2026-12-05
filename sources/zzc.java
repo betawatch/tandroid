@@ -1,72 +1,34 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class zzc implements jic {
+public final /* synthetic */ class zzc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ k0d b;
+    public final /* synthetic */ WalletEngine2 b;
+    public final /* synthetic */ yjc c;
 
-    public /* synthetic */ zzc(k0d k0dVar, byte b) {
+    public /* synthetic */ zzc(WalletEngine2 walletEngine2, yjc yjcVar, byte b) {
         this.a = b;
-        this.b = k0dVar;
+        this.b = walletEngine2;
+        this.c = yjcVar;
     }
 
-    @Override // jic
-    public final void a(Object obj, Object obj2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        k0d k0dVar = this.b;
+        yjc yjcVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                k0dVar.q0((TL_wallet.walletUserAddress) obj);
+                walletEngine2.lambda$emulateRotateKey$33(yjcVar);
                 break;
             case 1:
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                if (wallettransaction != null) {
-                    k0dVar.f0 = wallettransaction.fee;
-                    k0dVar.D0();
-                    break;
-                }
-                break;
-            case 2:
-                TL_wallet.walletUserAddress walletuseraddress = (TL_wallet.walletUserAddress) obj;
-                k0dVar.r = false;
-                if (!TextUtils.equals((String) obj2, "WALLET_USER_UNAVAILABLE")) {
-                    k0dVar.e = walletuseraddress;
-                    if (walletuseraddress != null) {
-                        k0dVar.h = walletuseraddress.address;
-                    }
-                    wa waVar = k0dVar.a;
-                    if (waVar != null) {
-                        waVar.g3.O(true);
-                    }
-                    k0dVar.C0();
-                    k0dVar.s0();
-                    szc szcVar = k0dVar.w;
-                    if (szcVar != null) {
-                        szcVar.a(k0dVar.h, k0dVar.f);
-                        break;
-                    }
-                } else {
-                    k0dVar.finishFragment();
-                    break;
-                }
-                break;
-            case 3:
-                k0dVar.h0 = (String) obj;
-                k0dVar.i0 = ((Boolean) obj2).booleanValue();
-                k0dVar.Q.setText(k0dVar.h0);
-                k0dVar.Q.setVisibility(TextUtils.isEmpty(k0dVar.h0) ? 8 : 0);
-                k0dVar.E0();
+                walletEngine2.lambda$prepareSendNFT$27(yjcVar);
                 break;
             default:
-                k0dVar.h0 = (String) obj;
-                k0dVar.i0 = ((Boolean) obj2).booleanValue();
-                k0dVar.Q.setText(k0dVar.h0);
-                k0dVar.Q.setVisibility(TextUtils.isEmpty(k0dVar.h0) ? 8 : 0);
-                k0dVar.E0();
+                walletEngine2.lambda$balance$17(yjcVar);
                 break;
         }
     }

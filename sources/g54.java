@@ -16,9 +16,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class g54 implements pv4 {
+public final class g54 implements xv4 {
     public static HashMap E;
     public static final String[] e = {"/dev/socket/genyd", "/dev/socket/baseband_genyd"};
     public static final String[] f = {"goldfish"};
@@ -41,11 +41,11 @@ public final class g54 implements pv4 {
         x = new j5[]{new j5("init.svc.qemud", str), new j5("init.svc.qemu-props", str), new j5("qemu.hw.mainkeys", str), new j5("qemu.sf.fake_camera", str), new j5("qemu.sf.lcd_density", str), new j5("ro.bootloader", str2), new j5("ro.bootmode", str2), new j5("ro.hardware", "goldfish"), new j5("ro.kernel.android.qemud", str), new j5("ro.kernel.qemu.gles", str), new j5("ro.kernel.qemu", "1"), new j5("ro.product.device", "generic"), new j5("ro.product.model", str3), new j5("ro.product.name", str3), new j5("ro.serialno", null)};
     }
 
-    public g54(Window window, cn4 cn4Var) {
+    public g54(Window window, mn4 mn4Var) {
         this.a = false;
         this.b = false;
         this.c = window;
-        this.d = cn4Var;
+        this.d = mn4Var;
     }
 
     /* JADX WARN: Removed duplicated region for block: B:41:0x00d9  */
@@ -85,7 +85,7 @@ public final class g54 implements pv4 {
 
     public static g54 l(Context context) {
         if (context == null) {
-            pf6.i("Context must not be null.");
+            zf6.i("Context must not be null.");
             return null;
         }
         g54 g54Var = y;
@@ -116,15 +116,15 @@ public final class g54 implements pv4 {
     public final boolean b(int i) {
         SparseArray sparseArray = (SparseArray) this.c;
         boolean z = this.b;
-        cw1 cw1Var = (cw1) this.d;
-        ArrayList arrayList = cw1Var.M6;
-        int i2 = i - cw1Var.D0.K;
+        bw1 bw1Var = (bw1) this.d;
+        ArrayList arrayList = bw1Var.M6;
+        int i2 = i - bw1Var.D0.K;
         if (i2 < 0 || i2 >= arrayList.size()) {
             return false;
         }
-        u87 u87Var = (u87) arrayList.get(i2);
-        if (u87Var.U == 0) {
-            return !z ? sparseArray.get(u87Var.f1(), null) == null : sparseArray.get(u87Var.f1(), null) != null;
+        e97 e97Var = (e97) arrayList.get(i2);
+        if (e97Var.U == 0) {
+            return !z ? sparseArray.get(e97Var.f1(), null) == null : sparseArray.get(e97Var.f1(), null) != null;
         }
         return false;
     }
@@ -223,15 +223,15 @@ public final class g54 implements pv4 {
             return;
         }
         this.a = true;
-        vl4 vl4Var = (vl4) this.c;
-        if (vl4Var != null) {
-            vl4Var.run();
+        qk4 qk4Var = (qk4) this.c;
+        if (qk4Var != null) {
+            qk4Var.run();
         }
-        r55 r55Var = (r55) this.d;
-        if (r55Var == null || this.b) {
+        z55 z55Var = (z55) this.d;
+        if (z55Var == null || this.b) {
             return;
         }
-        r55Var.run();
+        z55Var.run();
     }
 
     public final void g() {
@@ -279,7 +279,7 @@ public final class g54 implements pv4 {
             if (z2) {
                 return z2;
             }
-            boolean a = dkd.a();
+            boolean a = tld.a();
             this.b = a;
             return a;
         } catch (Exception unused) {
@@ -288,7 +288,7 @@ public final class g54 implements pv4 {
     }
 
     public final void i() {
-        boolean z = this.a && ((cn4) this.d).run();
+        boolean z = this.a && ((mn4) this.d).run();
         if (z != this.b) {
             this.b = z;
             int i = z ? 1 : -1;
@@ -323,68 +323,68 @@ public final class g54 implements pv4 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void j(float f2, float f3, int i, boolean z) {
-        pd9 L;
-        cw1 cw1Var = (cw1) this.d;
-        ArrayList arrayList = cw1Var.M6;
-        SparseArray[] sparseArrayArr = cw1Var.o6;
-        int i2 = i - cw1Var.D0.K;
+    public final void k(float f2, float f3, int i, boolean z) {
+        ue9 L;
+        bw1 bw1Var = (bw1) this.d;
+        ArrayList arrayList = bw1Var.M6;
+        SparseArray[] sparseArrayArr = bw1Var.o6;
+        int i2 = i - bw1Var.D0.K;
         if (this.b) {
             z = !z;
         }
         if (i2 < 0 || i2 >= arrayList.size()) {
             return;
         }
-        u87 u87Var = (u87) arrayList.get(i2);
+        e97 e97Var = (e97) arrayList.get(i2);
         if (z) {
-            if (sparseArrayArr[0].indexOfKey(u87Var.f1()) >= 0 || sparseArrayArr[1].indexOfKey(u87Var.f1()) >= 0) {
+            if (sparseArrayArr[0].indexOfKey(e97Var.f1()) >= 0 || sparseArrayArr[1].indexOfKey(e97Var.f1()) >= 0) {
                 return;
             }
-        } else if (sparseArrayArr[0].indexOfKey(u87Var.f1()) < 0 && sparseArrayArr[1].indexOfKey(u87Var.f1()) < 0) {
+        } else if (sparseArrayArr[0].indexOfKey(e97Var.f1()) < 0 && sparseArrayArr[1].indexOfKey(e97Var.f1()) < 0) {
             return;
         }
-        if (u87Var.U == 0) {
+        if (e97Var.U == 0) {
             if (z) {
                 if (sparseArrayArr[1].size() + sparseArrayArr[0].size() >= 100) {
                     this.a = true;
-                    L = cw1Var.A0.L(i);
+                    L = bw1Var.A0.L(i);
                     if (L != null) {
                         View view = L.a;
-                        if (view instanceof md2) {
-                            cw1Var.Ra(view, f2, f3, false);
+                        if (view instanceof ld2) {
+                            bw1Var.Ra(view, f2, f3, false);
                             return;
                         }
                     }
-                    cw1Var.D4(u87Var, false, true);
-                    cw1Var.Jc();
-                    cw1Var.Gd(false);
+                    bw1Var.D4(e97Var, false, true);
+                    bw1Var.Kc();
+                    bw1Var.Hd(false);
                 }
             }
             this.a = false;
-            L = cw1Var.A0.L(i);
+            L = bw1Var.A0.L(i);
             if (L != null) {
             }
-            cw1Var.D4(u87Var, false, true);
-            cw1Var.Jc();
-            cw1Var.Gd(false);
+            bw1Var.D4(e97Var, false, true);
+            bw1Var.Kc();
+            bw1Var.Hd(false);
         }
     }
 
-    @Override // pv4
+    @Override // xv4
     public final void onSuccess(Object obj) {
-        v07 v07Var = (v07) obj;
-        w17 w17Var = ((o27) this.d).j;
-        k27 k27Var = new k27(this, v07Var, this.a, this.b, (u07) this.c, (byte) 0);
-        w17Var.getClass();
-        k27Var.run();
+        g17 g17Var = (g17) obj;
+        g27 g27Var = ((y27) this.d).j;
+        u27 u27Var = new u27(this, g17Var, this.a, this.b, (f17) this.c, (byte) 0);
+        g27Var.getClass();
+        u27Var.run();
     }
 
-    public g54(vl4 vl4Var, r55 r55Var) {
-        this.c = vl4Var;
-        this.d = r55Var;
+    public g54(qk4 qk4Var, z55 z55Var) {
+        this.c = qk4Var;
+        this.d = z55Var;
     }
 
-    @Override // pv4
-    public final void k(Throwable th) {
+    @Override // xv4
+    public final void j(Throwable th) {
     }
 }

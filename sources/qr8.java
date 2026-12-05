@@ -1,115 +1,108 @@
 // default package
 
-import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.text.SpannableString;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class qr8 extends FrameLayout {
-    public final int a;
-    public int b;
-    public final b91 c;
-    public final FrameLayout d;
-    public final bdb e;
-    public boolean f;
-    public boolean h;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class qr8 {
+    public static qr8 j;
+    public final pr8 a;
+    public final Paint b;
+    public Paint c;
+    public final Drawable d;
+    public final Drawable e;
+    public or8 f;
+    public or8 g;
+    public final or8 h;
+    public int i;
 
-    public qr8(Activity activity, int i, x73 x73Var) {
-        super(activity);
-        this.b = 1;
-        this.f = false;
-        this.h = false;
-        this.a = i;
-        TLRPC.User f = ygc.h(i).f();
-        b91 b91Var = new b91(this, getContext());
-        this.c = b91Var;
-        lb8 lb8Var = new lb8(getContext(), null);
-        kc0 kc0Var = lb8Var.a;
-        kc0Var.getAvatarDrawable().q(f);
-        kc0Var.g(f, kc0Var.getAvatarDrawable());
-        String r = mhc.r(f);
-        dg0 dg0Var = lb8Var.b;
-        dg0Var.l(tx3.m(r, dg0Var.getPaint().getFontMetricsInt(), false, null, 0), false);
-        lb8Var.b(qf6.M0(2131745709, null), false);
-        b91Var.addView(lb8Var, sye.d(-1, -2.0f, 55, 0.0f, 17.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(activity);
-        imageView.setImageDrawable(getContext().getResources().getDrawable(R.drawable.ic_close_white).mutate());
-        imageView.setPadding(pl.M(8.0f), pl.M(8.0f), pl.M(8.0f), pl.M(8.0f));
-        b91Var.addView(imageView, sye.d(40, 40.0f, 53, 12.0f, 15.0f, 12.0f, 0.0f));
-        addView(b91Var, sye.c(-2.0f, -1));
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        this.d = frameLayout;
-        bdb bdbVar = new bdb(getContext(), x73Var);
-        this.e = bdbVar;
-        bdbVar.s0 = true;
-        bdbVar.setTranslationY(pl.M(8.0f));
-        frameLayout.addView(bdbVar, sye.d(-1, -1.0f, 87, 0.0f, 0.0f, 0.0f, 64.0f));
-        ImageView imageView2 = new ImageView(activity);
-        imageView2.setImageResource(R.drawable.msg_share);
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        imageView2.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        frameLayout.addView(imageView2, sye.d(28, 28.0f, 85, 0.0f, 0.0f, 12.0f, 16.0f));
-        FrameLayout frameLayout2 = new FrameLayout(activity);
-        frameLayout2.setBackground(wtb.b0(pl.M(22.0f), mo2.o(-16777216, es7.F1)));
-        TextView textView = new TextView(activity);
-        textView.setTextSize(1, 18.0f);
-        textView.setTextColor(1694498815);
-        textView.setText(qf6.M0(2131745967, null));
-        frameLayout2.addView(textView, sye.d(-2, -2.0f, 19, 24.0f, 0.0f, 24.0f, 0.0f));
-        ImageView imageView3 = new ImageView(activity);
-        imageView3.setImageResource(R.drawable.input_attach);
-        imageView3.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        frameLayout2.addView(imageView3, sye.d(28, 28.0f, 21, 0.0f, 0.0f, 9.0f, 0.0f));
-        frameLayout.addView(frameLayout2, sye.d(-1, 44.0f, 87, 9.0f, 8.0f, 55.0f, 8.0f));
-        addView(frameLayout, sye.c(-1.0f, -1));
-        b91Var.setAlpha(0.0f);
-        frameLayout.setAlpha(0.0f);
-        setImportantForAccessibility(4);
+    public qr8() {
+        pr8 pr8Var = new pr8(lvb.Ck, lvb.Dk, lvb.Ek, lvb.Fk, null);
+        this.a = pr8Var;
+        pr8 pr8Var2 = new pr8(lvb.Wk, lvb.Xk, -1, -1, null);
+        this.b = pr8Var.f;
+        this.e = a.b.getDrawable(R.drawable.msg_premium_liststar).mutate();
+        this.f = c(a.b.getDrawable(R.drawable.msg_settings_premium), pr8Var);
+        this.h = c(a.b.getDrawable(R.drawable.msg_settings_premium), pr8Var2);
+        this.g = c(a.b.getDrawable(R.drawable.msg_premium_normal), pr8Var);
+        this.d = a.b.getDrawable(R.drawable.msg_premium_liststar).mutate();
+        pr8Var.a();
+        b();
     }
 
-    public final void a(boolean z, boolean z2, FrameLayout frameLayout) {
-        View view;
-        if (z) {
-            if (this.f == z2) {
-                return;
-            }
-            this.f = z2;
-            view = this.c;
-        } else {
-            if (this.h == z2) {
-                return;
-            }
-            this.h = z2;
-            view = this.d;
+    public static or8 c(Drawable drawable, pr8 pr8Var) {
+        if (drawable == null) {
+            return null;
         }
-        view.clearAnimation();
-        view.animate().alpha(z2 ? z ? 0.5f : 0.2f : 0.0f).start();
-        if (frameLayout != null) {
-            frameLayout.clearAnimation();
-            frameLayout.animate().alpha(z2 ? 0.0f : 1.0f).start();
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int minimumHeight = drawable.getMinimumHeight();
+        Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, minimumHeight, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        drawable.setBounds(0, 0, intrinsicWidth, minimumHeight);
+        drawable.draw(canvas);
+        pr8Var.f.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+        pr8Var.d(0, -intrinsicWidth, 0, intrinsicWidth, 0.0f, minimumHeight);
+        canvas.drawRect(0.0f, 0.0f, intrinsicWidth, minimumHeight, pr8Var.f);
+        pr8Var.f.setXfermode(null);
+        int[] iArr = pr8Var.l;
+        or8 or8Var = new or8(a.b.getResources(), createBitmap);
+        or8Var.b = drawable;
+        int[] iArr2 = new int[iArr.length];
+        or8Var.a = iArr2;
+        System.arraycopy(iArr, 0, iArr2, 0, iArr.length);
+        return or8Var;
+    }
+
+    public static qr8 d() {
+        qr8 qr8Var = j;
+        if (qr8Var != null) {
+            return qr8Var;
         }
+        qr8 qr8Var2 = new qr8();
+        j = qr8Var2;
+        return qr8Var2;
     }
 
-    public final void b(CharSequence charSequence) {
-        this.e.b0.b(pm.cloneSpans(new SpannableString(charSequence)), null, null, false, false);
+    public final or8 a(or8 or8Var) {
+        pr8 pr8Var = this.a;
+        int[] iArr = pr8Var.l;
+        int i = iArr[0];
+        int[] iArr2 = or8Var.a;
+        return (i == iArr2[0] && iArr[1] == iArr2[1] && iArr[2] == iArr2[2] && iArr[3] == iArr2[3]) ? or8Var : c(or8Var.b, pr8Var);
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return false;
+    public final void b() {
+        int i = lvb.z9;
+        if (lvb.w0(null, i, false) != this.i) {
+            this.i = lvb.w0(null, i, false);
+            this.e.setColorFilter(new PorterDuffColorFilter(this.i, PorterDuff.Mode.MULTIPLY));
+        }
+        this.f = a(this.f);
+        this.g = a(this.g);
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
+    public final Paint e() {
+        if (!kh7.s1(nic.t0).N3()) {
+            return this.b;
+        }
+        Paint paint = this.c;
+        if (paint == null) {
+            paint = new Paint(1);
+            this.c = paint;
+        }
+        paint.setColor(lvb.w0(null, lvb.Fi, false));
+        return this.c;
+    }
+
+    public final void f(float f, float f2, int i, int i2) {
+        this.a.d(0, f, 0, i, f2, i2);
     }
 }

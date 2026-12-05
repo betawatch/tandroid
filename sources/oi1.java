@@ -1,111 +1,82 @@
 // default package
 
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
+import android.view.MotionEvent;
+import android.view.ViewParent;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class oi1 extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    private final Path e;
-    private final Path f;
-    public boolean h;
-    public boolean n;
-    public final u51 r;
-    public boolean s;
-    public final um w;
-    public final /* synthetic */ pi1 x;
+public final class oi1 extends FrameLayout implements evb {
+    public final hvb a;
+    public final bwb b;
+    public final g96 c;
+    public final int d;
+    public int e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oi1(pi1 pi1Var, Activity activity) {
+    public oi1(int i, hvb hvbVar, Activity activity) {
         super(activity);
-        this.x = pi1Var;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.c = new Paint(1);
-        this.d = new Paint(1);
-        this.e = new Path();
-        this.f = new Path();
-        this.r = new u51(this);
-        this.w = new um(this, 0L, 320L, k63.h);
-        paint.setStyle(Paint.Style.STROKE);
+        this.d = i;
+        this.a = hvbVar;
+        bwb bwbVar = new bwb(activity, hvbVar, (byte) 1);
+        this.b = bwbVar;
+        bwbVar.setPadding(pl.M(6.0f), pl.M(5.0f), pl.M(6.0f), 0);
+        bwbVar.setClipToPadding(false);
+        bwbVar.setAdapter(new mi1(this, activity, hvbVar, i));
+        g96 g96Var = new g96();
+        this.c = g96Var;
+        g96Var.i1(0);
+        bwbVar.setLayoutManager(g96Var);
+        addView(bwbVar, j0f.c(-1.0f, -1));
     }
 
-    public final void a(qg7 qg7Var) {
-        stb stbVar = this.x.a;
-        boolean b = stbVar != null ? stbVar.b() : wtb.I.o();
-        Paint paint = this.c;
-        Paint paint2 = this.b;
-        if (b && qg7Var.g() != qg7Var.f() && qg7Var.i() == qg7Var.f()) {
-            paint2.setColor(qg7Var.e(1, stbVar));
-            paint.setColor(qg7Var.e(0, stbVar));
-        } else {
-            paint2.setColor(qg7Var.e(0, stbVar));
-            paint.setColor(qg7Var.e(1, stbVar));
+    public final void a(int i, boolean z) {
+        bh7 bh7Var = kh7.s1(this.d).H3;
+        int i2 = 0;
+        if (bh7Var != null) {
+            ArrayList arrayList = bh7Var.c;
+            int i3 = 0;
+            while (true) {
+                if (i3 >= arrayList.size()) {
+                    break;
+                }
+                if (((ah7) arrayList.get(i3)).c == i) {
+                    i2 = i3;
+                    break;
+                }
+                i3++;
+            }
         }
-        this.d.setColor(qg7Var.e(2, stbVar));
-        this.h = qg7Var.g() != qg7Var.f();
-        this.n = qg7Var.i() != qg7Var.f();
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        float a = this.r.a(0.05f);
-        canvas.scale(a, a, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        canvas.save();
-        canvas.clipPath(this.e);
-        canvas.drawPaint(this.b);
-        if (this.h) {
-            canvas.drawPath(this.f, this.c);
+        if (i2 != this.e) {
+            this.e = i2;
+            if (!z) {
+                this.c.g1(i2, (pl.q.x - pl.M(56.0f)) / 2);
+            }
+            pl.e0(this.b, new sa((byte) 1, this, z));
         }
-        canvas.restore();
-        if (this.n) {
-            canvas.save();
-            RectF rectF = pl.P;
-            rectF.set((getMeasuredWidth() - pl.M(12.4f)) / 2.0f, (getMeasuredHeight() - pl.M(12.4f)) / 2.0f, (pl.M(12.4f) + getMeasuredWidth()) / 2.0f, (pl.M(12.4f) + getMeasuredHeight()) / 2.0f);
-            canvas.rotate(45.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-            canvas.drawRoundRect(rectF, pl.M(2.33f), pl.M(2.33f), this.d);
-            canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (getParent() != null) {
+            ViewParent parent = getParent();
+            boolean z = true;
+            if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
+                z = false;
+            }
+            parent.requestDisallowInterceptTouchEvent(z);
         }
-        float d = this.w.d(this.s);
-        if (d > 0.0f) {
-            float O = pl.O(2.0f);
-            Paint paint = this.a;
-            paint.setStrokeWidth(O);
-            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, pl.T1((paint.getStrokeWidth() * 0.5f) + pl.M(20.0f), pl.M(20.0f) - (paint.getStrokeWidth() * 2.0f), d), paint);
-        }
-        canvas.restore();
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(pl.M(56.0f), pl.M(56.0f));
-        this.e.rewind();
-        this.e.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, pl.M(20.0f), Path.Direction.CW);
-        this.f.rewind();
-        this.f.moveTo(getMeasuredWidth(), 0.0f);
-        this.f.lineTo(getMeasuredWidth(), getMeasuredHeight());
-        this.f.lineTo(0.0f, getMeasuredHeight());
-        this.f.close();
+    @Override // evb
+    public final void updateColors() {
+        pl.e0(this.b, new y0(this, kh7.s1(this.d).H3, (byte) 15));
     }
 
-    @Override // android.view.View
-    public final void setBackgroundColor(int i) {
-        this.a.setColor(i);
-    }
-
-    @Override // android.view.View
-    public final void setPressed(boolean z) {
-        super.setPressed(z);
-        this.r.c(z);
+    @Override // evb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

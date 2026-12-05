@@ -1,36 +1,23 @@
 // default package
 
-import java.util.HashSet;
-import org.telegram.messenger.voip.VoIPService;
+import android.content.Context;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class yrc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ HashSet c;
-    public final /* synthetic */ String d;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class yrc extends wu8 {
+    public final /* synthetic */ esc W;
 
-    public /* synthetic */ yrc(VoIPService voIPService, HashSet hashSet, String str, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = hashSet;
-        this.d = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yrc(esc escVar, Context context, float f, float f2) {
+        super(context, f, f2);
+        this.W = escVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        HashSet hashSet = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startConferenceGroupCall$53(hashSet, str);
-                break;
-            default:
-                voIPService.lambda$startConferenceGroupCall$45(hashSet, str);
-                break;
-        }
+    @Override // wu8
+    public final int[] getFloatingViewLocation() {
+        int[] iArr = new int[2];
+        esc escVar = this.W;
+        escVar.Z.getLocationOnScreen(iArr);
+        return new int[]{iArr[0], iArr[1], escVar.Z.getMeasuredWidth()};
     }
 }

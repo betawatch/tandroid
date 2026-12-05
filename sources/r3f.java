@@ -1,22 +1,30 @@
 // default package
 
-import android.util.Base64;
-import java.util.LinkedHashMap;
-import org.json.JSONException;
-import org.json.JSONObject;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class r3f {
-    public static byte[] a(JSONObject jSONObject) {
-        LinkedHashMap linkedHashMap = f39.a;
-        String optString = jSONObject.optString("challenge", "");
-        optString.getClass();
-        if (optString.length() == 0) {
-            throw new JSONException("Challenge not found in request or is unexpectedly empty");
+public final class r3f {
+    public final h3f a;
+    public final Integer b;
+
+    public /* synthetic */ r3f(wqb wqbVar) {
+        this.a = (h3f) wqbVar.b;
+        this.b = (Integer) wqbVar.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        byte[] decode = Base64.decode(optString, 11);
-        decode.getClass();
-        return decode;
+        if (!(obj instanceof r3f)) {
+            return false;
+        }
+        r3f r3fVar = (r3f) obj;
+        return k3f.a(this.a, r3fVar.a) && k3f.a(this.b, r3fVar.b) && k3f.a(null, null) && k3f.a(null, null);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

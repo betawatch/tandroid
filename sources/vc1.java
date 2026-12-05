@@ -2,43 +2,43 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class vc1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ehb b;
+    public final /* synthetic */ rib b;
 
-    public /* synthetic */ vc1(ehb ehbVar, byte b) {
+    public /* synthetic */ vc1(rib ribVar, byte b) {
         this.a = b;
-        this.b = ehbVar;
+        this.b = ribVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ehb ehbVar = this.b;
+        rib ribVar = this.b;
         switch (b) {
             case 0:
-                ehbVar.n();
+                ribVar.n();
                 break;
             case 1:
-                ehbVar.K0 = false;
-                ehbVar.L0 = TLObject.FLAG_31;
-                ehbVar.invalidate();
-                ehbVar.S0.setVisibility(0);
-                ehbVar.T0.setVisibility(0);
+                ribVar.K0 = false;
+                ribVar.L0 = TLObject.FLAG_31;
+                ribVar.invalidate();
+                ribVar.S0.setVisibility(0);
+                ribVar.T0.setVisibility(0);
                 break;
             default:
-                ohb ohbVar = ehbVar.S1;
-                dhb dhbVar = ohbVar.Y0;
-                if (dhbVar != null) {
-                    dhbVar.P = false;
-                    dhbVar.b();
-                    dhb dhbVar2 = ohbVar.Y0;
-                    dhbVar2.m(0L);
-                    hyb hybVar = dhbVar2.G;
-                    if (hybVar != null) {
-                        hybVar.setProgress(0L);
+                bjb bjbVar = ribVar.S1;
+                qib qibVar = bjbVar.Y0;
+                if (qibVar != null) {
+                    qibVar.P = false;
+                    qibVar.b();
+                    qib qibVar2 = bjbVar.Y0;
+                    qibVar2.m(0L);
+                    xzb xzbVar = qibVar2.G;
+                    if (xzbVar != null) {
+                        xzbVar.setProgress(0L);
                         break;
                     }
                 }

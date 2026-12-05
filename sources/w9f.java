@@ -1,40 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.content.Context;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class w9f {
-    public static int a(int i) {
-        if (i == 1) {
-            return 0;
+public final class w9f implements maf {
+    public final ArrayList a;
+
+    public w9f(Context context, e9f e9fVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        e9fVar.getClass();
+        arrayList.add(new qbf(context, e9fVar));
+    }
+
+    @Override // maf
+    public final void a(ey eyVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((maf) obj).a(eyVar);
         }
-        if (i == 2) {
-            return 1;
-        }
-        if (i == 4) {
-            return 2;
-        }
-        if (i == 8) {
-            return 3;
-        }
-        if (i == 16) {
-            return 4;
-        }
-        if (i == 32) {
-            return 5;
-        }
-        if (i == 64) {
-            return 6;
-        }
-        if (i == 128) {
-            return 7;
-        }
-        if (i == 256) {
-            return 8;
-        }
-        if (i == 512) {
-            return 9;
-        }
-        pf6.i(ep9.j(i, "type needs to be >= FIRST and <= LAST, type="));
-        return 0;
     }
 }

@@ -1,70 +1,25 @@
 // default package
 
-import android.app.Notification;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Bundle;
-import java.util.ArrayList;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ys7 {
-    public final CharSequence a;
-    public final long b;
-    public final bc8 c;
-    public final Bundle d = new Bundle();
-    public String e;
-    public Uri f;
-
-    public ys7(CharSequence charSequence, long j, bc8 bc8Var) {
-        this.a = charSequence;
-        this.b = j;
-        this.c = bc8Var;
+public final class ys7 extends hi6 implements jt5 {
+    @Override // hi6
+    public final boolean i() {
+        return false;
     }
 
-    public static Bundle[] a(ArrayList arrayList) {
-        Bundle[] bundleArr = new Bundle[arrayList.size()];
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            ys7 ys7Var = (ys7) arrayList.get(i);
-            bc8 bc8Var = ys7Var.c;
-            Bundle bundle = new Bundle();
-            CharSequence charSequence = ys7Var.a;
-            if (charSequence != null) {
-                bundle.putCharSequence("text", charSequence);
-            }
-            bundle.putLong("time", ys7Var.b);
-            bundle.putCharSequence("sender", bc8Var.a);
-            if (Build.VERSION.SDK_INT >= 28) {
-                bundle.putParcelable("sender_person", xs7.a(to.G(bc8Var)));
-            } else {
-                bundle.putBundle("person", bc8Var.b());
-            }
-            String str = ys7Var.e;
-            if (str != null) {
-                bundle.putString(TeXSymbolParser.TYPE_ATTR, str);
-            }
-            Uri uri = ys7Var.f;
-            if (uri != null) {
-                bundle.putParcelable("uri", uri);
-            }
-            bundle.putBundle("extras", ys7Var.d);
-            bundleArr[i] = bundle;
-        }
-        return bundleArr;
+    @Override // jt5
+    public final boolean isActive() {
+        return true;
     }
 
-    public final Notification.MessagingStyle.Message b() {
-        int i = Build.VERSION.SDK_INT;
-        long j = this.b;
-        bc8 bc8Var = this.c;
-        CharSequence charSequence = this.a;
-        Notification.MessagingStyle.Message b = i >= 28 ? xs7.b(charSequence, j, to.G(bc8Var)) : ws7.a(charSequence, j, bc8Var.a);
-        String str = this.e;
-        if (str != null) {
-            ws7.b(b, str, this.f);
-        }
-        return b;
+    @Override // hi6
+    public final String toString() {
+        return super.toString();
+    }
+
+    @Override // jt5
+    public final ys7 b() {
+        return this;
     }
 }

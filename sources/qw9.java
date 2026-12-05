@@ -1,48 +1,36 @@
 // default package
 
-import android.os.SystemClock;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class qw9 implements VideoSink {
-    public volatile pj8 a;
-    public volatile jsc b;
-    public volatile int c;
-    public volatile int d;
-    public volatile long e;
-    public final n99 f = new n99(this, 27);
-    public final /* synthetic */ tw9 h;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class qw9 implements NativeInstance.PayloadCallback, NativeInstance.VideoSourcesCallback {
+    public final /* synthetic */ uw9 a;
 
-    public qw9(tw9 tw9Var) {
-        this.h = tw9Var;
+    public /* synthetic */ qw9(uw9 uw9Var) {
+        this.a = uw9Var;
     }
 
-    public final boolean a(long j) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        return this.e < j ? elapsedRealtime - j < 700 : elapsedRealtime - this.e < 5000;
+    @Override // org.telegram.messenger.voip.NativeInstance.VideoSourcesCallback
+    public final void run(long j, int[] iArr) {
+        uw9 uw9Var = this.a;
+        if (uw9Var.P == null) {
+            return;
+        }
+        TL_phone.getGroupParticipants getgroupparticipants = new TL_phone.getGroupParticipants();
+        getgroupparticipants.call = uw9Var.f;
+        getgroupparticipants.offset = "";
+        int i = 0;
+        while (i < iArr.length) {
+            i = tg4.g(iArr[i], i, 1, getgroupparticipants.sources);
+        }
+        ConnectionsManager.getInstance(uw9Var.e).sendRequest(getgroupparticipants, new gd7((Object) uw9Var, (Object) iArr, j, (byte) 15));
     }
 
-    @Override // org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = elapsedRealtime - this.e > 5000;
-        this.e = elapsedRealtime;
-        int rotatedWidth = videoFrame.getRotatedWidth();
-        int rotatedHeight = videoFrame.getRotatedHeight();
-        if (rotatedWidth != this.c || rotatedHeight != this.d || z) {
-            this.c = rotatedWidth;
-            this.d = rotatedHeight;
-            pl.e3(this.f);
-        }
-        pj8 pj8Var = this.a;
-        jsc jscVar = this.b;
-        if (pj8Var != null) {
-            pj8Var.onFrame(videoFrame);
-        }
-        if (jscVar != null) {
-            jscVar.onFrame(videoFrame);
-        }
+    @Override // org.telegram.messenger.voip.NativeInstance.PayloadCallback
+    public final void run(int i, String str) {
+        this.a.s(i, str);
     }
 }

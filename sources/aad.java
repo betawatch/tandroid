@@ -1,78 +1,85 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.AccelerateInterpolator;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.PathInterpolator;
+import java.util.List;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class aad extends ys2 {
-    public final qh0 k;
+public final class aad extends dad {
+    public static final PathInterpolator e = new PathInterpolator(0.0f, 1.1f, 0.0f, 1.0f);
+    public static final xa4 f = new xa4((byte) 0);
+    public static final DecelerateInterpolator g = new DecelerateInterpolator(1.5f);
+    public static final AccelerateInterpolator h = new AccelerateInterpolator(1.5f);
 
-    public aad(qh0 qh0Var) {
-        this.k = qh0Var;
+    public static void e(View view, ead eadVar) {
+        r9d i = i(view);
+        if (i != null) {
+            i.b(eadVar);
+            return;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                e(viewGroup.getChildAt(i2), eadVar);
+            }
+        }
     }
 
-    public void A(wxb wxbVar) {
-        n(new em6(wxbVar, (byte) 0));
+    public static void f(View view, ead eadVar, tad tadVar, boolean z) {
+        r9d i = i(view);
+        if (i != null) {
+            i.a = tadVar;
+            if (!z) {
+                i.c(eadVar);
+                z = true;
+            }
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                f(viewGroup.getChildAt(i2), eadVar, tadVar, z);
+            }
+        }
     }
 
-    public void B() {
-        y(null, this.k);
+    public static void g(View view, tad tadVar, List list) {
+        r9d i = i(view);
+        if (i != null) {
+            i.d(tadVar, list);
+            return;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                g(viewGroup.getChildAt(i2), tadVar, list);
+            }
+        }
     }
 
-    @Override // qh0
-    public boolean a(dx6 dx6Var) {
-        return this.k.a(dx6Var);
+    public static void h(View view, ead eadVar, wqb wqbVar) {
+        r9d i = i(view);
+        if (i != null) {
+            i.e(eadVar, wqbVar);
+            return;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                h(viewGroup.getChildAt(i2), eadVar, wqbVar);
+            }
+        }
     }
 
-    @Override // qh0
-    public wxb h() {
-        return this.k.h();
-    }
-
-    @Override // qh0
-    public final dx6 i() {
-        return this.k.i();
-    }
-
-    @Override // qh0
-    public boolean j() {
-        return this.k.j();
-    }
-
-    @Override // qh0
-    public final void m(t8c t8cVar) {
-        this.j = hic.q(null);
-        B();
-    }
-
-    @Override // qh0
-    public void t(dx6 dx6Var) {
-        this.k.t(dx6Var);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // ys2
-    public final t37 u(Integer num, t37 t37Var) {
-        return z(t37Var);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // ys2
-    public final long v(long j, Integer num) {
-        return j;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // ys2
-    public final int w(int i, Integer num) {
-        return i;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // ys2
-    public final void x(Integer num, qh0 qh0Var, wxb wxbVar) {
-        A(wxbVar);
-    }
-
-    public t37 z(t37 t37Var) {
-        return t37Var;
+    public static r9d i(View view) {
+        Object tag = view.getTag(R.id.tag_window_insets_animation_callback);
+        if (tag instanceof z9d) {
+            return ((z9d) tag).a;
+        }
+        return null;
     }
 }

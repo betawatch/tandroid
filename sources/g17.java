@@ -1,29 +1,32 @@
 // default package
 
-import android.media.session.MediaSessionManager;
-import android.text.TextUtils;
+import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public class g17 extends c17 {
-    @Override // c17
-    public final q27 c() {
-        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
-        q27 q27Var = new q27();
-        String packageName = currentControllerInfo.getPackageName();
-        if (packageName == null) {
-            h7d.j("package shouldn't be null");
-            return null;
-        }
-        if (TextUtils.isEmpty(packageName)) {
-            pf6.i("packageName should be nonempty");
-            return null;
-        }
-        q27Var.a = new t27(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
-        return q27Var;
+public final class g17 {
+    public final rs5 a;
+    public final int b;
+    public final long c;
+
+    public g17(List list, int i, long j) {
+        this.a = rs5.q(list);
+        this.b = i;
+        this.c = j;
     }
 
-    @Override // c17
-    public final void e(q27 q27Var) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof g17)) {
+            return false;
+        }
+        g17 g17Var = (g17) obj;
+        return this.a.equals(g17Var.a) && this.b == g17Var.b && this.c == g17Var.c;
+    }
+
+    public final int hashCode() {
+        return h1f.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
     }
 }

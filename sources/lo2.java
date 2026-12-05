@@ -13,7 +13,7 @@ import java.lang.reflect.Array;
 import org.telegram.messenger.beta.R;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class lo2 {
     public static final ThreadLocal a = new ThreadLocal();
@@ -87,7 +87,7 @@ public abstract class lo2 {
                 break;
             }
             if (next == 2 && depth <= depth2 && xmlResourceParser.getName().equals("item")) {
-                int[] iArr4 = d79.a;
+                int[] iArr4 = m89.a;
                 ?? obtainAttributes = theme2 == null ? r0.obtainAttributes(attributeSet2, iArr4) : theme2.obtainStyledAttributes(attributeSet2, iArr4, i4, i4);
                 int resourceId = obtainAttributes.getResourceId(i4, -1);
                 if (resourceId != -1) {
@@ -132,16 +132,16 @@ public abstract class lo2 {
                         float f5 = 100.0f;
                         c = (f3 >= 0.0f || f3 > 100.0f) ? (char) 0 : c2;
                         if (f == 1.0f || c != 0) {
-                            int b = yze.b((int) ((Color.alpha(color) * f) + 0.5f), 0, es7.d4);
+                            int b = p1f.b((int) ((Color.alpha(color) * f) + 0.5f), 0, rt7.d4);
                             if (c == 0) {
                                 ya1 a3 = ya1.a(color);
                                 float f6 = a3.a;
                                 float f7 = a3.b;
-                                ipc ipcVar = ipc.k;
+                                xqc xqcVar = xqc.k;
                                 if (f7 < 1.0d || Math.round(f3) <= 0.0d || Math.round(f3) >= 100.0d) {
                                     iArr = trimStateSet;
                                     i2 = depth2;
-                                    a2 = f13.a(f3);
+                                    a2 = e13.a(f3);
                                 } else {
                                     float min = f6 < 0.0f ? 0.0f : Math.min(360.0f, f6);
                                     float f8 = f7;
@@ -160,18 +160,18 @@ public abstract class lo2 {
                                                     i2 = depth2;
                                                     break;
                                                 }
-                                                float z2 = dq1.z(f10, f11, 2.0f, f11);
+                                                float y = cq1.y(f10, f11, 2.0f, f11);
                                                 float f13 = f10;
-                                                int c4 = ya1.b(z2, f8, min).c(ipc.k);
-                                                float b2 = f13.b(Color.red(c4));
-                                                float b3 = f13.b(Color.green(c4));
-                                                float b4 = f13.b(Color.blue(c4));
-                                                float[] fArr = f13.d[c2];
+                                                int c4 = ya1.b(y, f8, min).c(xqc.k);
+                                                float b2 = e13.b(Color.red(c4));
+                                                float b3 = e13.b(Color.green(c4));
+                                                float b4 = e13.b(Color.blue(c4));
+                                                float[] fArr = e13.d[c2];
                                                 float f14 = (b3 * fArr[c2]) + (b2 * fArr[0]);
                                                 float f15 = fArr[2];
                                                 i2 = depth2;
-                                                float z3 = a10.z(b4, f15, f14, 100.0f);
-                                                float cbrt = z3 <= 0.008856452f ? z3 * 903.2963f : (((float) Math.cbrt(z3)) * 116.0f) - 16.0f;
+                                                float z2 = a10.z(b4, f15, f14, 100.0f);
+                                                float cbrt = z2 <= 0.008856452f ? z2 * 903.2963f : (((float) Math.cbrt(z2)) * 116.0f) - 16.0f;
                                                 float abs = Math.abs(f3 - cbrt);
                                                 if (abs < 0.2f) {
                                                     ya1 a4 = ya1.a(c4);
@@ -194,9 +194,9 @@ public abstract class lo2 {
                                                 }
                                                 if (f2 < f3) {
                                                     f10 = f13;
-                                                    f11 = z2;
+                                                    f11 = y;
                                                 } else {
-                                                    f10 = z2;
+                                                    f10 = y;
                                                 }
                                                 depth2 = i2;
                                             }
@@ -208,16 +208,16 @@ public abstract class lo2 {
                                                     ya1Var = ya1Var3;
                                                     f4 = f8;
                                                 }
-                                                f8 = dq1.z(f7, f4, 2.0f, f4);
+                                                f8 = cq1.y(f7, f4, 2.0f, f4);
                                                 trimStateSet = iArr;
                                                 depth2 = i2;
                                                 f5 = 100.0f;
                                             } else {
                                                 if (ya1Var3 != null) {
-                                                    a2 = ya1Var3.c(ipcVar);
+                                                    a2 = ya1Var3.c(xqcVar);
                                                     break;
                                                 }
-                                                f8 = dq1.z(f7, f4, 2.0f, f4);
+                                                f8 = cq1.y(f7, f4, 2.0f, f4);
                                                 trimStateSet = iArr;
                                                 depth2 = i2;
                                                 f5 = 100.0f;
@@ -226,7 +226,7 @@ public abstract class lo2 {
                                         } else {
                                             iArr = trimStateSet;
                                             i2 = depth2;
-                                            a2 = ya1Var == null ? f13.a(f3) : ya1Var.c(ipcVar);
+                                            a2 = ya1Var == null ? e13.a(f3) : ya1Var.c(xqcVar);
                                         }
                                     }
                                 }
@@ -283,7 +283,7 @@ public abstract class lo2 {
                 }
                 if (f == 1.0f) {
                 }
-                int b6 = yze.b((int) ((Color.alpha(color) * f) + 0.5f), 0, es7.d4);
+                int b6 = p1f.b((int) ((Color.alpha(color) * f) + 0.5f), 0, rt7.d4);
                 if (c == 0) {
                 }
                 color = (color & 16777215) | (b6 << 24);

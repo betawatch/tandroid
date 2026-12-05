@@ -1,192 +1,77 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.os.SystemClock;
-import android.os.Trace;
-import java.io.IOException;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
+import android.view.TextureView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class oe6 extends Handler implements Runnable {
-    public final int a;
-    public final pe6 b;
-    public final long c;
-    public me6 d;
-    public IOException e;
-    public int f;
-    public Thread h;
-    public boolean n;
-    public volatile boolean r;
-    public final /* synthetic */ p17 s;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class oe6 implements iy9, TextureView.SurfaceTextureListener {
+    public final al8 a;
+    public volatile Surface b;
+    public boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oe6(p17 p17Var, Looper looper, pe6 pe6Var, me6 me6Var, int i, long j) {
-        super(looper);
-        this.s = p17Var;
-        this.b = pe6Var;
-        this.d = me6Var;
-        this.a = i;
-        this.c = j;
+    public oe6(al8 al8Var) {
+        this.a = al8Var;
+        al8Var.setSurfaceTextureListener(this);
+        SurfaceTexture surfaceTexture = al8Var.getSurfaceTexture();
+        if (surfaceTexture != null) {
+            this.b = new Surface(surfaceTexture);
+        }
     }
 
-    public final void a(boolean z) {
-        this.r = z;
-        this.e = null;
-        if (hasMessages(1)) {
-            this.n = true;
-            removeMessages(1);
-            if (!z) {
-                sendEmptyMessage(2);
+    @Override // iy9
+    public final boolean b() {
+        return true;
+    }
+
+    public final void c(SurfaceTexture surfaceTexture) {
+        if (this.c) {
+            if (surfaceTexture != null) {
+                cx9.I(this, new ka6(surfaceTexture, (byte) 5));
             }
         } else {
-            synchronized (this) {
-                this.n = true;
-                this.b.e();
-                Thread thread = this.h;
-                if (thread != null) {
-                    thread.interrupt();
-                }
-            }
-        }
-        if (z) {
-            this.s.c = null;
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            me6 me6Var = this.d;
-            me6Var.getClass();
-            me6Var.w(this.b, elapsedRealtime, elapsedRealtime - this.c, true);
-            this.d = null;
+            this.c = true;
+            Surface surface = this.b;
+            this.b = null;
+            cx9.I(this, new ne6(surface, surfaceTexture, (byte) 1));
         }
     }
 
-    public final void b() {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.c;
-        me6 me6Var = this.d;
-        me6Var.getClass();
-        me6Var.R0(this.b, elapsedRealtime, j, this.f);
-        this.e = null;
-        p17 p17Var = this.s;
-        bf9 bf9Var = (bf9) p17Var.b;
-        oe6 oe6Var = (oe6) p17Var.c;
-        oe6Var.getClass();
-        bf9Var.execute(oe6Var);
+    @Override // iy9
+    public final Surface getSurface() {
+        return this.b;
     }
 
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        if (this.r) {
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        if (this.c) {
             return;
         }
-        int i = message.what;
-        if (i == 1) {
-            b();
-            return;
-        }
-        if (i == 4) {
-            throw ((Error) message.obj);
-        }
-        this.s.c = null;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.c;
-        me6 me6Var = this.d;
-        me6Var.getClass();
-        if (this.n) {
-            me6Var.w(this.b, elapsedRealtime, j, false);
-            return;
-        }
-        int i2 = message.what;
-        if (i2 == 2) {
-            try {
-                me6Var.f0(this.b, elapsedRealtime, j);
-                return;
-            } catch (RuntimeException e) {
-                amd.d("LoadTask", "Unexpected exception handling load completed", e);
-                this.s.d = new re6(e);
-                return;
-            }
-        }
-        if (i2 == 3) {
-            IOException iOException = (IOException) message.obj;
-            this.e = iOException;
-            int i3 = this.f + 1;
-            this.f = i3;
-            ne6 c2 = me6Var.c2(this.b, elapsedRealtime, j, iOException, i3);
-            byte b = c2.a;
-            if (b == 3) {
-                this.s.d = this.e;
-                return;
-            }
-            if (b != 2) {
-                if (b == 1) {
-                    this.f = 1;
-                }
-                long j2 = c2.b;
-                if (j2 == -9223372036854775807L) {
-                    j2 = Math.min((this.f - 1) * 1000, 5000);
-                }
-                p17 p17Var = this.s;
-                v2f.p(((oe6) p17Var.c) == null);
-                p17Var.c = this;
-                if (j2 > 0) {
-                    sendEmptyMessageDelayed(1, j2);
-                } else {
-                    b();
-                }
-            }
-        }
+        this.b = new Surface(surfaceTexture);
+        cx9.I(this, null);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        boolean z;
-        try {
-            synchronized (this) {
-                z = this.n;
-                this.h = Thread.currentThread();
-            }
-            if (!z) {
-                Trace.beginSection("load:".concat(this.b.getClass().getSimpleName()));
-                try {
-                    this.b.a();
-                    Trace.endSection();
-                } catch (Throwable th) {
-                    Trace.endSection();
-                    throw th;
-                }
-            }
-            synchronized (this) {
-                this.h = null;
-                Thread.interrupted();
-            }
-            if (this.r) {
-                return;
-            }
-            sendEmptyMessage(2);
-        } catch (IOException e) {
-            if (this.r) {
-                return;
-            }
-            obtainMessage(3, e).sendToTarget();
-        } catch (Error e2) {
-            if (!this.r) {
-                amd.d("LoadTask", "Unexpected error loading stream", e2);
-                obtainMessage(4, e2).sendToTarget();
-            }
-            throw e2;
-        } catch (Exception e3) {
-            if (this.r) {
-                return;
-            }
-            amd.d("LoadTask", "Unexpected exception loading stream", e3);
-            obtainMessage(3, new re6(e3)).sendToTarget();
-        } catch (OutOfMemoryError e4) {
-            if (this.r) {
-                return;
-            }
-            amd.d("LoadTask", "OutOfMemory error loading stream", e4);
-            obtainMessage(3, new re6(e4)).sendToTarget();
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        if (this.c) {
+            return false;
         }
+        Surface surface = this.b;
+        this.b = null;
+        cx9.I(this, new ne6(surface, surfaceTexture, (byte) 0));
+        return false;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    }
+
+    @Override // iy9
+    public final void a(int i, int i2) {
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

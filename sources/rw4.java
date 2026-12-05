@@ -1,41 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class rw4 extends bf0 {
-    public final /* synthetic */ byte H;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class rw4 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ an0 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ rw4(Context context, byte b) {
-        super(context);
-        this.H = b;
+    public /* synthetic */ rw4(an0 an0Var, byte b) {
+        this.a = b;
+        this.b = an0Var;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.H) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        an0 an0Var = this.b;
+        switch (b) {
             case 0:
-                int size = View.MeasureSpec.getSize(i);
-                setMeasuredDimension(size, size);
+                ((cx4) an0Var.c).invalidate();
                 break;
             default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.H) {
-            case 1:
-                super.setAlpha(f);
-                setVisibility(f > 0.0f ? 0 : 4);
-                break;
-            default:
-                super.setAlpha(f);
+                ((cx4) an0Var.c).invalidate();
                 break;
         }
     }

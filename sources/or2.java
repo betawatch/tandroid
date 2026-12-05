@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class or2 implements xy2 {
+public final class or2 implements wy2 {
     public static final or2 b = new or2(0);
     public static final or2 c = new or2(1);
     public final /* synthetic */ byte a;
@@ -11,8 +11,8 @@ public final class or2 implements xy2 {
         this.a = b2;
     }
 
-    @Override // xy2
-    public final kz2 getContext() {
+    @Override // wy2
+    public final jz2 getContext() {
         switch (this.a) {
             case 0:
                 throw new IllegalStateException("This continuation is already complete");
@@ -21,7 +21,7 @@ public final class or2 implements xy2 {
         }
     }
 
-    @Override // xy2
+    @Override // wy2
     public final void resumeWith(Object obj) {
         switch (this.a) {
             case 0:

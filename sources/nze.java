@@ -1,46 +1,13 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class nze {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
+    public static final /* synthetic */ int a = 0;
 
     static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length < 0) {
-                throw m0f.b();
-            }
-            if (length > Integer.MAX_VALUE) {
-                throw m0f.a();
-            }
-        } catch (m0f e) {
-            throw new IllegalArgumentException(e);
-        }
-    }
-
-    public static int a(long j) {
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public static uye b(Object obj, Object obj2) {
-        uye uyeVar = (uye) ((xoe) obj);
-        qye qyeVar = (qye) uyeVar.d(5);
-        qyeVar.a(uyeVar);
-        xoe xoeVar = (xoe) obj2;
-        if (qyeVar.a.getClass().isInstance(xoeVar)) {
-            qyeVar.a((uye) xoeVar);
-            return qyeVar.e();
-        }
-        pf6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
+        Logger.getLogger(nze.class.getName());
     }
 }

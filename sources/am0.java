@@ -3,10 +3,10 @@
 import android.graphics.Color;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public class am0 implements zl0 {
-    public final stb a;
+    public final hvb a;
     public final int b;
     public final float c;
     public int d;
@@ -16,17 +16,17 @@ public class am0 implements zl0 {
     public int n;
     public int r;
 
-    public am0(stb stbVar, int i, float f) {
+    public am0(hvb hvbVar, int i, float f) {
         this.n = -1;
-        this.r = uub.b;
-        this.a = stbVar;
+        this.r = jwb.b;
+        this.a = hvbVar;
         this.b = i;
         this.c = f;
         d();
     }
 
     @Override // zl0
-    public final float B0() {
+    public final float C0() {
         if (b()) {
             return pl.O(2.25f);
         }
@@ -42,29 +42,29 @@ public class am0 implements zl0 {
     @Override // zl0
     public int V() {
         a();
-        if (!b() || Color.alpha(wtb.v0(this.n, this.a)) == 0) {
+        if (!b() || Color.alpha(lvb.v0(this.n, this.a)) == 0) {
             return this.f;
         }
         return 0;
     }
 
     public final void a() {
-        if (this.r != uub.b) {
+        if (this.r != jwb.b) {
             d();
         }
     }
 
     public final boolean b() {
-        return this.n >= 0 && wtb.g1(this.a);
+        return this.n >= 0 && lvb.g1(this.a);
     }
 
     public boolean c() {
-        return pl.B(wtb.v0(this.b, this.a)) < 0.721f;
+        return pl.B(lvb.v0(this.b, this.a)) < 0.721f;
     }
 
     public final void d() {
-        this.r = uub.b;
-        this.d = wtb.p1(this.c, wtb.v0(this.b, this.a));
+        this.r = jwb.b;
+        this.d = lvb.p1(this.c, lvb.v0(this.b, this.a));
         if (c()) {
             this.f = 687865855;
             this.h = 352321535;
@@ -79,28 +79,34 @@ public class am0 implements zl0 {
     @Override // zl0
     public final int m0() {
         if (b()) {
-            return wtb.v0(this.n, this.a);
+            return lvb.v0(this.n, this.a);
         }
         return 0;
     }
 
     @Override // zl0
-    public final float m1() {
+    public final float n1() {
         return pl.O(0.6f);
     }
 
     @Override // zl0
-    public final int p1() {
+    public final int q1() {
         if (b()) {
-            return wtb.v0(wtb.ya, this.a);
+            return lvb.v0(lvb.ya, this.a);
         }
         return 0;
     }
 
     @Override // zl0
-    public int v0() {
+    public int t1() {
         a();
-        if (!b() || Color.alpha(wtb.v0(this.n, this.a)) == 0) {
+        return b() ? lvb.v0(lvb.xa, this.a) : this.e;
+    }
+
+    @Override // zl0
+    public int w0() {
+        a();
+        if (!b() || Color.alpha(lvb.v0(this.n, this.a)) == 0) {
             return this.h;
         }
         return 0;
@@ -114,13 +120,7 @@ public class am0 implements zl0 {
         return -1.0f;
     }
 
-    @Override // zl0
-    public int x1() {
-        a();
-        return b() ? wtb.v0(wtb.xa, this.a) : this.e;
-    }
-
-    public am0(int i, stb stbVar) {
-        this(stbVar, i, hc6.e(262144) ? 0.85f : 0.76f);
+    public am0(int i, hvb hvbVar) {
+        this(hvbVar, i, rc6.e(262144) ? 0.85f : 0.76f);
     }
 }

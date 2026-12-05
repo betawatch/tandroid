@@ -1,37 +1,80 @@
 // default package
 
-import android.os.Bundle;
+import java.util.Collections;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ema implements sg5 {
-    public final /* synthetic */ uoa a;
+public final /* synthetic */ class ema implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bqa b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ TLObject f;
 
-    public ema(uoa uoaVar) {
-        this.a = uoaVar;
+    public /* synthetic */ ema(bqa bqaVar, TLRPC.TL_error tL_error, int i, int i2, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = bqaVar;
+        this.c = tL_error;
+        this.d = i;
+        this.e = i2;
+        this.f = tLObject;
     }
 
-    @Override // sg5
-    public final void a(tg5 tg5Var, long j) {
-        Bundle bundle = new Bundle();
-        bundle.putLong("chat_id", j);
-        bundle.putBoolean("just_created_chat", true);
-        tg5Var.presentFragment(new cw1(bundle), true);
-        ina inaVar = this.a.S;
-        e eVar = inaVar.r.y1;
-        if (inaVar.n != 0) {
-            eVar.getConnectionsManager().cancelRequest(inaVar.n, true);
-            inaVar.n = 0;
-        }
-        inaVar.d.clear();
-        inaVar.e = false;
-        inaVar.h = false;
-        inaVar.E(0L);
-        TLRPC.User X1 = eVar.getMessagesController().X1(Long.valueOf(inaVar.F()));
-        if (X1 != null) {
-            eVar.getMessagesController().f3(X1, eVar.getClassGuid(), true, null);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                bqa bqaVar = this.b;
+                rt7.f(bqaVar.y1.getCurrentAccount()).d(new ema(bqaVar, this.c, this.d, this.e, this.f, (byte) 1));
+                break;
+            default:
+                bqa bqaVar2 = this.b;
+                qpa[] qpaVarArr = bqaVar2.w1;
+                if (this.c == null) {
+                    int i = this.e;
+                    qpa qpaVar = qpaVarArr[i];
+                    if (this.d == qpaVar.p) {
+                        TLRPC.TL_messages_searchResultsPositions tL_messages_searchResultsPositions = (TLRPC.TL_messages_searchResultsPositions) this.f;
+                        qpaVar.e.clear();
+                        int size = tL_messages_searchResultsPositions.positions.size();
+                        int i2 = 0;
+                        for (int i3 = 0; i3 < size; i3++) {
+                            TLRPC.TL_searchResultPosition tL_searchResultPosition = tL_messages_searchResultsPositions.positions.get(i3);
+                            int i4 = tL_searchResultPosition.date;
+                            if (i4 != 0) {
+                                bpa bpaVar = new bpa();
+                                bpaVar.c = i4;
+                                bpaVar.d = tL_searchResultPosition.msg_id;
+                                bpaVar.b = tL_searchResultPosition.offset;
+                                bpaVar.a = ag6.e0(i4, true);
+                                qpaVarArr[i].e.add(bpaVar);
+                            }
+                        }
+                        Collections.sort(qpaVarArr[i].e, new cr7((byte) 29));
+                        qpa qpaVar2 = qpaVarArr[i];
+                        qpaVar2.f[0] = tL_messages_searchResultsPositions.count;
+                        qpaVar2.h = true;
+                        if (!qpaVar2.e.isEmpty()) {
+                            while (true) {
+                                xoa[] xoaVarArr = bqaVar2.n0;
+                                if (i2 < xoaVarArr.length) {
+                                    xoa xoaVar = xoaVarArr[i2];
+                                    if (xoaVar.F == i) {
+                                        xoaVar.b = true;
+                                        bqaVar2.I1(xoaVar, true);
+                                    }
+                                    i2++;
+                                }
+                            }
+                        }
+                        bqaVar2.K.f();
+                        break;
+                    }
+                }
+                break;
         }
     }
 }

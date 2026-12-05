@@ -1,57 +1,44 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
-import org.telegram.messenger.WearAuthListenerService;
+import android.content.Context;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class cef extends Handler {
-    public boolean a;
-    public final jbf b;
-    public final /* synthetic */ WearAuthListenerService c;
+public final class cef {
+    public static gsf j;
+    public static final xuf k;
+    public final String a;
+    public final String b;
+    public final tdf c;
+    public final hqa d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cef(WearAuthListenerService wearAuthListenerService, Looper looper) {
-        super(looper);
-        this.c = wearAuthListenerService;
-        this.b = new jbf();
+    static {
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        k = new xuf(objArr);
     }
 
-    public final synchronized void a(String str) {
-        if (this.a) {
-            if (Log.isLoggable("WearableLS", 2)) {
-                Log.v("WearableLS", "unbindService: " + str + ", " + String.valueOf(this.c.a));
-            }
-            try {
-                this.c.unbindService(this.b);
-            } catch (RuntimeException e) {
-                Log.e("WearableLS", "Exception when unbinding from local service", e);
-            }
-            this.a = false;
-        }
-    }
-
-    @Override // android.os.Handler
-    public final void dispatchMessage(Message message) {
-        synchronized (this) {
-            if (!this.a) {
-                if (Log.isLoggable("WearableLS", 2)) {
-                    Log.v("WearableLS", "bindService: ".concat(String.valueOf(this.c.a)));
-                }
-                WearAuthListenerService wearAuthListenerService = this.c;
-                wearAuthListenerService.bindService(wearAuthListenerService.d, this.b, 1);
-                this.a = true;
-            }
-        }
-        try {
-            super.dispatchMessage(message);
-        } finally {
-            if (!hasMessages(0)) {
-                a("dispatch");
-            }
-        }
+    public cef(Context context, hqa hqaVar, tdf tdfVar) {
+        this.a = context.getPackageName();
+        this.b = yo2.a(context);
+        this.d = hqaVar;
+        this.c = tdfVar;
+        fff.O3();
+        this.g = "vision-common";
+        ng9.H0();
+        this.e = ng9.N0(new jl7(this, (byte) 6));
+        ng9.H0();
+        hqaVar.getClass();
+        this.f = ng9.N0(new faf(hqaVar, (byte) 1));
+        xuf xufVar = k;
+        this.h = xufVar.containsKey("vision-common") ? zu3.d(context, (String) xufVar.get("vision-common"), false) : -1;
     }
 }

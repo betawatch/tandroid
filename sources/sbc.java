@@ -1,67 +1,27 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class sbc implements l36, k36 {
+    public final /* synthetic */ ncc a;
+    public final /* synthetic */ e97 b;
+    public final /* synthetic */ u21 c;
+    public final /* synthetic */ qq2 d;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class sbc extends lg4 {
-    public final /* synthetic */ bcc Y;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sbc(bcc bccVar, int i, rbc rbcVar) {
-        super(5, i, rbcVar);
-        this.Y = bccVar;
+    public /* synthetic */ sbc(ncc nccVar, e97 e97Var, u21 u21Var, qq2 qq2Var) {
+        this.a = nccVar;
+        this.b = e97Var;
+        this.c = u21Var;
+        this.d = qq2Var;
     }
 
-    @Override // lg4
-    public final boolean A1() {
-        bcc bccVar = this.Y;
-        return bccVar.n.getAdapter() == bccVar.w;
+    @Override // l36
+    public final void a(String str) {
+        pl.e3(new y3b((Object) this.a, (Object) this.b, (Object) str, (Object) this.c, (Object) this.d, (byte) 9));
     }
 
-    @Override // w86
-    public final boolean X0() {
-        return qf6.a0;
-    }
-
-    @Override // n95, w86, ad9
-    public final int n0(int i, ej2 ej2Var, md9 md9Var) {
-        int i2;
-        View m;
-        bcc bccVar = this.Y;
-        if (bccVar.O) {
-            return super.n0(i, ej2Var, md9Var);
-        }
-        int i3 = 0;
-        if (bccVar.M != null) {
-            return 0;
-        }
-        if (bccVar.N) {
-            while (true) {
-                i2 = 1;
-                if (i3 >= r()) {
-                    break;
-                }
-                rbc rbcVar = bccVar.n;
-                View q = q(i3);
-                rbcVar.getClass();
-                int S = RecyclerView.S(q);
-                if (S < 1) {
-                    i2 = S;
-                    break;
-                }
-                i3++;
-            }
-            if (i2 == 0 && (m = bccVar.r.m(i2)) != null && m.getTop() - i > pl.M(58.0f)) {
-                i = m.getTop() - pl.M(58.0f);
-            }
-        }
-        return super.n0(i, ej2Var, md9Var);
-    }
-
-    @Override // n95, w86, ad9
-    public final boolean x0() {
-        return false;
+    @Override // k36
+    public final void l(Exception exc) {
+        pl.e3(new qza((Object) this.a, (Object) this.b, (Object) this.c, (Object) this.d, (byte) 17));
     }
 }

@@ -1,64 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class fr8 extends FrameLayout implements ptb {
-    public static final /* synthetic */ int f = 0;
-    public final bf0 a;
-    public final er8 b;
-    public final Paint c;
-    public boolean d;
-    public final pc0 e;
+public final class fr8 extends ke9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mr8 b;
 
-    public fr8(Context context, float f2) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = true;
-        this.e = new pc0((stb) null);
-        bf0 bf0Var = new bf0(getContext());
-        this.a = bf0Var;
-        bf0Var.setRoundRadius(pl.M(f2));
-        er8 er8Var = new er8(context);
-        TextPaint textPaint = new TextPaint(1);
-        er8Var.a = textPaint;
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        int i = wtb.a7;
-        textPaint.setColor(wtb.w0(null, i, false));
-        ep9.o(textPaint, pl.M(11.5f));
-        this.b = er8Var;
-        er8Var.setAlpha(0.0f);
-        addView(bf0Var, sye.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
-        addView(er8Var, sye.d(26, 26.0f, 85, 0.0f, 0.0f, 1.0f, 3.0f));
-        paint.setColor(wtb.w0(null, i, false));
+    public /* synthetic */ fr8(mr8 mr8Var, byte b) {
+        this.a = b;
+        this.b = mr8Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - pl.M(2.0f), this.c);
+    @Override // ke9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        mr8 mr8Var = this.b;
+        switch (b) {
+            case 0:
+                mr8Var.b.invalidate();
+                mr8Var.y0();
+                break;
+            default:
+                mr8Var.b.invalidate();
+                mr8Var.y0();
+                break;
         }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // ptb
-    public final void updateColors() {
-        try {
-            this.c.setColor(wtb.w0(null, wtb.a7, false));
-            invalidate();
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
-    }
-
-    @Override // ptb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

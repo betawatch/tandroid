@@ -19,13 +19,13 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
 public abstract class zc1 extends qc1 {
     public static final int[] Q1 = {21600, 43200, 86400, 172800};
-    public nqb A1;
-    public qic B1;
-    public qic C1;
+    public asb A1;
+    public fkc B1;
+    public fkc C1;
     public xc1 D1;
     public float E1;
     public float F1;
@@ -42,7 +42,7 @@ public abstract class zc1 extends qc1 {
     public final ImageView S0;
     public final ImageView T0;
     public final pc1 U0;
-    public dy5 V0;
+    public ny5 V0;
     public boolean W0;
     public int X0;
     public Drawable Y0;
@@ -70,21 +70,21 @@ public abstract class zc1 extends qc1 {
     public final RectF u1;
     public final RectF v1;
     private final Path w1;
-    public nqb x1;
+    public asb x1;
     private Path y1;
     public Paint z1;
 
-    public zc1(Activity activity, FrameLayout frameLayout, psa psaVar, FrameLayout frameLayout2, x73 x73Var, rm0 rm0Var) {
-        super(activity, frameLayout, psaVar, frameLayout2, x73Var, rm0Var);
+    public zc1(Activity activity, FrameLayout frameLayout, bua buaVar, FrameLayout frameLayout2, w73 w73Var, rm0 rm0Var) {
+        super(activity, frameLayout, buaVar, frameLayout2, w73Var, rm0Var);
         this.W0 = true;
         byte b = 0;
         this.X0 = 0;
-        ehb ehbVar = (ehb) this;
-        this.a1 = new yc1(ehbVar, ehbVar);
+        rib ribVar = (rib) this;
+        this.a1 = new yc1(ribVar, ribVar);
         un unVar = new un(false, true, true);
         this.b1 = unVar;
-        k63 k63Var = k63.f;
-        unVar.n(0.16f, 50L, k63Var);
+        j63 j63Var = j63.f;
+        unVar.n(0.16f, 50L, j63Var);
         unVar.w(pl.M(15.0f));
         unVar.x(pl.o());
         unVar.t("0:00.0", true, true);
@@ -106,7 +106,7 @@ public abstract class zc1 extends qc1 {
         el0Var2.b = pl.M(55.0f);
         el0Var2.b();
         this.j1 = getContext().getResources().getDrawable(R.drawable.input_video_pressed).mutate();
-        this.l1 = new um(new vc1(ehbVar, b), 200L, k63Var, 0);
+        this.l1 = new um(new vc1(ribVar, b), 200L, j63Var, 0);
         this.m1 = new Path();
         this.n1 = new Path();
         this.o1 = new Paint(1);
@@ -115,38 +115,38 @@ public abstract class zc1 extends qc1 {
         Paint paint3 = new Paint(1);
         this.r1 = paint3;
         paint3.setStyle(Paint.Style.STROKE);
-        vc1 vc1Var = new vc1(ehbVar, b);
-        k63 k63Var2 = k63.h;
-        this.s1 = new um(vc1Var, 350L, k63Var2);
+        vc1 vc1Var = new vc1(ribVar, b);
+        j63 j63Var2 = j63.h;
+        this.s1 = new um(vc1Var, 350L, j63Var2);
         this.t1 = new RectF();
         this.u1 = new RectF();
         this.v1 = new RectF();
         this.w1 = new Path();
-        this.G1 = new um(this, 0L, 350L, k63Var2);
-        this.H1 = new um(new vc1(ehbVar, b), 420L, k63Var2, 0);
-        this.I1 = new um(this, 0L, 350L, k63Var2);
-        this.J1 = new um(new vc1(ehbVar, b), 350L, k63Var2, 0);
-        this.P1 = new vc1(ehbVar, (byte) 1);
+        this.G1 = new um(this, 0L, 350L, j63Var2);
+        this.H1 = new um(new vc1(ribVar, b), 420L, j63Var2, 0);
+        this.I1 = new um(this, 0L, 350L, j63Var2);
+        this.J1 = new um(new vc1(ribVar, b), 350L, j63Var2, 0);
+        this.P1 = new vc1(ribVar, (byte) 1);
         ImageView imageView = new ImageView(activity);
         this.S0 = imageView;
         imageView.setImageResource(R.drawable.input_video_story);
-        imageView.setBackground(wtb.f0(1090519039, 1, pl.M(18.0f)));
+        imageView.setBackground(lvb.f0(1090519039, 1, pl.M(18.0f)));
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
-        imageView.setContentDescription(qf6.M0(2131754731, null));
-        addView(imageView, sye.d(44, 44.0f, 85, 0.0f, 0.0f, 11.0f, 6.0f));
-        imageView.setOnClickListener(new s91(ehbVar, (byte) 5));
+        imageView.setContentDescription(ag6.M0(2131754731, null));
+        addView(imageView, j0f.d(44, 44.0f, 85, 0.0f, 0.0f, 11.0f, 6.0f));
+        imageView.setOnClickListener(new s91(ribVar, (byte) 5));
         ImageView imageView2 = new ImageView(activity);
         this.T0 = imageView2;
         pc1 pc1Var = new pc1(5);
         this.U0 = pc1Var;
         imageView2.setImageDrawable(pc1Var);
-        imageView2.setBackground(wtb.f0(1090519039, 1, pl.M(18.0f)));
+        imageView2.setBackground(lvb.f0(1090519039, 1, pl.M(18.0f)));
         imageView2.setScaleType(scaleType);
-        imageView2.setContentDescription(qf6.M0(2131744227, null));
+        imageView2.setContentDescription(ag6.M0(2131744185, null));
         A(86400, false);
-        addView(imageView2, sye.d(44, 44.0f, 85, 0.0f, 0.0f, 51.0f, 6.0f));
-        imageView2.setOnClickListener(new c0(ehbVar, frameLayout, x73Var, (byte) 13));
+        addView(imageView2, j0f.d(44, 44.0f, 85, 0.0f, 0.0f, 51.0f, 6.0f));
+        imageView2.setOnClickListener(new c0(ribVar, frameLayout, w73Var, (byte) 13));
     }
 
     public final void A(int i, boolean z) {
@@ -171,15 +171,15 @@ public abstract class zc1 extends qc1 {
     public final void B() {
         if (this.Z0) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.a, getContext());
-            String M0 = qf6.M0(2131744135, null);
+            String M0 = ag6.M0(2131744093, null);
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = M0;
-            qdVar.U = qf6.M0(2131744136, null);
-            alertDialog$Builder.j(qf6.M0(2131746035, null), new bh0(this, (byte) 28));
-            alertDialog$Builder.g(qf6.M0(2131752562, null), null);
+            qdVar.U = ag6.M0(2131744094, null);
+            alertDialog$Builder.j(ag6.M0(2131745995, null), new bh0(this, (byte) 28));
+            alertDialog$Builder.g(ag6.M0(2131752562, null), null);
             TextView textView = (TextView) alertDialog$Builder.o().c(-1);
             if (textView != null) {
-                uub.X(textView, wtb.q7, this.a);
+                jwb.X(textView, lvb.q7, this.a);
             }
         }
     }
@@ -277,10 +277,10 @@ public abstract class zc1 extends qc1 {
                         imageView.setVisibility(4);
                         this.T0.setVisibility(4);
                         yc1Var.g = true;
-                        l79 l79Var = yc1Var.h;
-                        l79Var.P(true, 0.0f);
+                        u89 u89Var = yc1Var.h;
+                        u89Var.P(true, 0.0f);
                         if (yc1Var.f) {
-                            l79Var.start();
+                            u89Var.start();
                         }
                         xc1 xc1Var2 = this.D1;
                         if (xc1Var2 != null) {
@@ -317,10 +317,10 @@ public abstract class zc1 extends qc1 {
         if (getParent() != null) {
             getParent().requestDisallowInterceptTouchEvent(true);
         }
-        ehb ehbVar = (ehb) this;
+        rib ribVar = (rib) this;
         boolean isCameraAllowed = CameraView.isCameraAllowed();
-        ohb ohbVar = ehbVar.S1;
-        if (!isCameraAllowed ? false : ohbVar.Z()) {
+        bjb bjbVar = ribVar.S1;
+        if (!isCameraAllowed ? false : bjbVar.Z()) {
             pl.r(vc1Var);
             this.E1 = motionEvent.getX();
             this.F1 = motionEvent.getY();
@@ -332,9 +332,9 @@ public abstract class zc1 extends qc1 {
             this.L1 = false;
             this.M1 = false;
             yc1Var.g = false;
-            l79 l79Var2 = yc1Var.h;
-            l79Var2.stop();
-            l79Var2.P(true, 0.0f);
+            u89 u89Var2 = yc1Var.h;
+            u89Var2.stop();
+            u89Var2.P(true, 0.0f);
             this.O1 = true;
             this.e1 = System.currentTimeMillis();
             this.K0 = true;
@@ -343,26 +343,26 @@ public abstract class zc1 extends qc1 {
             n();
             xc1 xc1Var3 = new xc1(this, getContext());
             this.D1 = xc1Var3;
-            xc1 xc1Var4 = ohbVar.r1;
+            xc1 xc1Var4 = bjbVar.r1;
             if (xc1Var4 != null) {
                 xc1Var4.a(true);
             }
-            dhb dhbVar = ohbVar.Y0;
-            if (dhbVar != null) {
-                dhbVar.P = true;
-                dhbVar.b();
-                dhb dhbVar2 = ohbVar.Y0;
-                dhbVar2.m(0L);
-                hyb hybVar = dhbVar2.G;
-                if (hybVar != null) {
-                    hybVar.setProgress(0L);
+            qib qibVar = bjbVar.Y0;
+            if (qibVar != null) {
+                qibVar.P = true;
+                qibVar.b();
+                qib qibVar2 = bjbVar.Y0;
+                qibVar2.m(0L);
+                xzb xzbVar = qibVar2.G;
+                if (xzbVar != null) {
+                    xzbVar.setProgress(0L);
                 }
             }
-            xc1Var3.n = new op0(ehbVar, xc1Var3, (byte) 6);
-            xc1Var3.r = new vc1(ehbVar, b);
-            bhb bhbVar = ohbVar.i0;
-            ohbVar.r1 = xc1Var3;
-            bhbVar.addView(xc1Var3, sye.c(-1.0f, -1));
+            xc1Var3.n = new op0(ribVar, xc1Var3, (byte) 6);
+            xc1Var3.r = new vc1(ribVar, b);
+            oib oibVar = bjbVar.i0;
+            bjbVar.r1 = xc1Var3;
+            oibVar.addView(xc1Var3, j0f.c(-1.0f, -1));
             return true;
         }
         return true;
@@ -370,12 +370,12 @@ public abstract class zc1 extends qc1 {
 
     @Override // qc1
     public int getCaptionDefaultLimit() {
-        return ah7.s1(this.V).n4.s1.f();
+        return kh7.s1(this.V).n4.t1.f();
     }
 
     @Override // qc1
     public int getCaptionPremiumLimit() {
-        return ah7.s1(this.V).n4.t1.f();
+        return kh7.s1(this.V).n4.u1.f();
     }
 
     public int getTimelineHeight() {
@@ -433,7 +433,7 @@ public abstract class zc1 extends qc1 {
                 paint = c;
                 f = 12.0f;
                 f3 = f6;
-                canvas.saveLayerAlpha(rectF.left, rectF.top, rectF.right, rectF.bottom, es7.d4, 31);
+                canvas.saveLayerAlpha(rectF.left, rectF.top, rectF.right, rectF.bottom, rt7.d4, 31);
                 canvas3 = canvas;
             } else {
                 f = 12.0f;
@@ -443,7 +443,7 @@ public abstract class zc1 extends qc1 {
             }
             if (f3 > 0.0f) {
                 if (this.x1 == null) {
-                    this.x1 = new nqb(qf6.M0(2131745025, null), 15.0f, null);
+                    this.x1 = new asb(ag6.M0(2131744985, null), 15.0f, null);
                 }
                 if (this.y1 == null) {
                     Path path = new Path();
@@ -459,30 +459,30 @@ public abstract class zc1 extends qc1 {
                 }
                 this.z1.setStrokeWidth(pl.M(1.33f));
                 this.x1.p = (int) ((rectF.width() - pl.M(116.0f)) - unVar.c());
-                float z = x07.z(1.0f, this.c1, pl.M(6.0f) * sin, (rectF.centerX() - ((this.x1.j() + pl.M(11.33f)) / 2.0f)) - (pl.T1(this.c1, 1.0f, d2) * (rectF.width() / 6.0f)));
-                int p1 = wtb.p1(f3, paint != null ? -1 : -2130706433);
+                float B = wx6.B(1.0f, this.c1, pl.M(6.0f) * sin, (rectF.centerX() - ((this.x1.j() + pl.M(11.33f)) / 2.0f)) - (pl.T1(this.c1, 1.0f, d2) * (rectF.width() / 6.0f)));
+                int p1 = lvb.p1(f3, paint != null ? -1 : -2130706433);
                 canvas3.save();
-                canvas3.translate(z, rectF.centerY() - pl.M(5.0f));
+                canvas3.translate(B, rectF.centerY() - pl.M(5.0f));
                 this.z1.setColor(p1);
                 canvas3.drawPath(this.y1, this.z1);
                 canvas3.restore();
                 str = null;
                 f4 = 15.0f;
-                this.x1.c(z + pl.M(11.33f), rectF.centerY(), 1.0f, p1, canvas3);
+                this.x1.c(B + pl.M(11.33f), rectF.centerY(), 1.0f, p1, canvas3);
             } else {
                 f4 = 15.0f;
                 str = null;
             }
             if (d2 > 0.0f) {
-                nqb nqbVar = this.A1;
-                if (nqbVar == null) {
-                    nqbVar = new nqb(qf6.M0(2131752543, str), f4, pl.o());
-                    this.A1 = nqbVar;
+                asb asbVar = this.A1;
+                if (asbVar == null) {
+                    asbVar = new asb(ag6.M0(2131752543, str), f4, pl.o());
+                    this.A1 = asbVar;
                 }
-                nqbVar.p = (int) ((rectF.width() - pl.M(116.0f)) - unVar.c());
+                asbVar.p = (int) ((rectF.width() - pl.M(116.0f)) - unVar.c());
                 float width = ((rectF.width() / 4.0f) * f5) + (rectF.centerX() - (this.A1.j() / 2.0f));
                 canvas2 = canvas;
-                this.A1.c(width, rectF.centerY(), 1.0f, wtb.p1(d2, paint != null ? -1 : -2130706433), canvas2);
+                this.A1.c(width, rectF.centerY(), 1.0f, lvb.p1(d2, paint != null ? -1 : -2130706433), canvas2);
                 this.u1.set(width - pl.M(f), rectF.top, this.A1.j() + width + pl.M(f), rectF.bottom);
             } else {
                 canvas2 = canvas;
@@ -511,10 +511,10 @@ public abstract class zc1 extends qc1 {
         float d2 = umVar2.d(z2);
         float e = this.l1.e(false, this.k1);
         float f5 = 1.0f - d;
-        float z3 = en4.z(1.0f, this.c1, pl.M(30.0f) * e, pl.M(41.0f)) * f5 * f;
-        float T1 = pl.T1(x07.z(1.0f, d2, getWidth() * 0.35f * this.c1, rectF.right - pl.M(20.0f)), rectF.left + pl.M(20.0f), d);
+        float A = tg4.A(1.0f, this.c1, pl.M(30.0f) * e, pl.M(41.0f)) * f5 * f;
+        float T1 = pl.T1(wx6.B(1.0f, d2, getWidth() * 0.35f * this.c1, rectF.right - pl.M(20.0f)), rectF.left + pl.M(20.0f), d);
         float M = rectF.bottom - pl.M(20.0f);
-        boolean e2 = hc6.e(360928);
+        boolean e2 = rc6.e(360928);
         Paint paint = this.g1;
         if (e2) {
             float M2 = pl.M(47.0f);
@@ -532,15 +532,15 @@ public abstract class zc1 extends qc1 {
             el0Var2.b = (pl.M(12.0f) * 0.6f) + pl.M(50.0f);
             el0Var2.e(e, 1.01f);
             el0Var.e(e, 1.02f);
-            paint3.setColor(wtb.p1(0.15f * f, paint.getColor()));
+            paint3.setColor(lvb.p1(0.15f * f, paint.getColor()));
             canvas.save();
-            float f6 = z3 / el0Var2.a;
+            float f6 = A / el0Var2.a;
             canvas.scale(f6, f6, T1, M);
             el0Var2.a(T1, M, canvas, paint3);
             canvas.restore();
-            paint2.setColor(wtb.p1(0.3f * f, paint.getColor()));
+            paint2.setColor(lvb.p1(0.3f * f, paint.getColor()));
             canvas.save();
-            float f7 = z3 / el0Var.a;
+            float f7 = A / el0Var.a;
             canvas.scale(f7, f7, T1, M);
             el0Var.a(T1, M, canvas, paint2);
             canvas.restore();
@@ -549,7 +549,7 @@ public abstract class zc1 extends qc1 {
             f3 = d2;
             f4 = f5;
         }
-        float min = Math.min(z3, pl.M(55.0f));
+        float min = Math.min(A, pl.M(55.0f));
         float f8 = f * 255.0f;
         paint.setAlpha((int) f8);
         canvas.drawCircle(T1, M, min, paint);
@@ -572,40 +572,40 @@ public abstract class zc1 extends qc1 {
         canvas.restore();
         float f9 = umVar.c;
         float f10 = umVar2.c;
-        float y = en4.y(1.0f, f9, pl.T1(this.s1.d(this.c1 < 0.4f), f2, f10), f);
+        float z3 = tg4.z(1.0f, f9, pl.T1(this.s1.d(this.c1 < 0.4f), f2, f10), f);
         float M4 = rectF.right - pl.M(20.0f);
-        float W1 = (pl.W1(f10, pl.M(50.0f), pl.M(36.0f)) * y) / 2.0f;
+        float W1 = (pl.W1(f10, pl.M(50.0f), pl.M(36.0f)) * z3) / 2.0f;
         float f11 = 1.0f - f10;
-        float T12 = pl.T1(((rectF.bottom - pl.M(80.0f)) - W1) - ((pl.M(120.0f) * this.d1) * f11), rectF.bottom - pl.M(20.0f), 1.0f - y);
-        float M5 = (pl.M(36.0f) * y) / 2.0f;
+        float T12 = pl.T1(((rectF.bottom - pl.M(80.0f)) - W1) - ((pl.M(120.0f) * this.d1) * f11), rectF.bottom - pl.M(20.0f), 1.0f - z3);
+        float M5 = (pl.M(36.0f) * z3) / 2.0f;
         RectF rectF3 = this.t1;
         rectF3.set(M4 - M5, T12 - W1, M5 + M4, W1 + T12);
         float W12 = pl.W1(f10, pl.M(18.0f), pl.M(14.0f));
         float M6 = pl.M(1.0f);
         float M7 = pl.M(0.66f);
-        int p1 = wtb.p1(y, TLObject.FLAG_29);
+        int p1 = lvb.p1(z3, TLObject.FLAG_29);
         Paint paint4 = this.p1;
         paint4.setShadowLayer(M6, 0.0f, M7, p1);
         paint4.setColor(0);
         canvas.drawRoundRect(rectF3, W12, W12, paint4);
-        Paint c = this.S.c(y);
+        Paint c = this.S.c(z3);
         if (c == null) {
             Paint paint5 = this.o1;
             paint5.setColor(TLObject.FLAG_30);
-            paint5.setAlpha((int) (64.0f * y));
+            paint5.setAlpha((int) (64.0f * z3));
             canvas.drawRoundRect(rectF3, W12, W12, paint5);
         } else {
             canvas.drawRoundRect(rectF3, W12, W12, c);
             Paint paint6 = this.e;
-            paint6.setAlpha((int) (51.0f * y));
+            paint6.setAlpha((int) (51.0f * z3));
             canvas.drawRoundRect(rectF3, W12, W12, paint6);
         }
         canvas.save();
-        canvas.scale(y, y, M4, T12);
-        int p12 = wtb.p1(y, -1);
+        canvas.scale(z3, z3, M4, T12);
+        int p12 = lvb.p1(z3, -1);
         Paint paint7 = this.q1;
         paint7.setColor(p12);
-        int p13 = wtb.p1(y * f11, -1);
+        int p13 = lvb.p1(z3 * f11, -1);
         Paint paint8 = this.r1;
         paint8.setColor(p13);
         float W13 = pl.W1(f10, pl.M(15.33f), pl.M(13.0f));
@@ -679,12 +679,12 @@ public abstract class zc1 extends qc1 {
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         yc1 yc1Var = this.a1;
-        l79 l79Var = yc1Var.h;
+        u89 u89Var = yc1Var.h;
         yc1Var.f = true;
         if (yc1Var.g) {
-            l79Var.start();
+            u89Var.start();
         }
-        l79Var.N(yc1Var.i);
+        u89Var.N(yc1Var.i);
     }
 
     @Override // qc1, android.view.ViewGroup, android.view.View
@@ -692,9 +692,9 @@ public abstract class zc1 extends qc1 {
         super.onDetachedFromWindow();
         yc1 yc1Var = this.a1;
         yc1Var.f = false;
-        l79 l79Var = yc1Var.h;
-        l79Var.stop();
-        l79Var.N(null);
+        u89 u89Var = yc1Var.h;
+        u89Var.stop();
+        u89Var.N(null);
     }
 
     public void setAmplitude(double d) {
@@ -706,16 +706,16 @@ public abstract class zc1 extends qc1 {
         int i = z ? R.drawable.input_video_story_remove : R.drawable.input_video_story;
         ImageView imageView = this.S0;
         imageView.setImageResource(i);
-        imageView.setContentDescription(qf6.M0(z ? 2131754783 : 2131754731, null));
+        imageView.setContentDescription(ag6.M0(z ? 2131754783 : 2131754731, null));
         this.Z0 = z;
     }
 
-    public void setOnPeriodUpdate(qic qicVar) {
-        this.B1 = qicVar;
+    public void setOnPeriodUpdate(fkc fkcVar) {
+        this.B1 = fkcVar;
     }
 
-    public void setOnPremiumHint(qic qicVar) {
-        this.C1 = qicVar;
+    public void setOnPremiumHint(fkc fkcVar) {
+        this.C1 = fkcVar;
     }
 
     public void setPeriod(int i) {

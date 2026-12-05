@@ -1,326 +1,190 @@
 // default package
 
-import android.os.AsyncTask;
-import android.os.SystemClock;
+import android.graphics.drawable.Drawable;
+import j$.util.Objects;
 import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.InputStream;
-import java.io.InterruptedIOException;
-import java.io.RandomAccessFile;
-import java.net.HttpURLConnection;
-import java.net.SocketException;
-import java.net.SocketTimeoutException;
-import java.net.URL;
-import java.net.UnknownHostException;
-import java.util.List;
-import java.util.Map;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class yq5 extends AsyncTask {
-    public final rq5 a;
-    public RandomAccessFile b;
-    public long c;
-    public long d;
-    public boolean e;
-    public final String f;
-    public HttpURLConnection g;
-    public final /* synthetic */ dr5 h;
+public final class yq5 {
+    public final /* synthetic */ kr5 A;
+    public Runnable b;
+    public boolean c;
+    public String d;
+    public String e;
+    public String f;
+    public String g;
+    public h5a h;
+    public lr5 i;
+    public Object j;
+    public long k;
+    public byte l;
+    public int m;
+    public int n;
+    public int o;
+    public File p;
+    public File q;
+    public File r;
+    public xq5 s;
+    public fr5 t;
+    public zq5 u;
+    public boolean a = true;
+    public final ArrayList v = new ArrayList();
+    public final ArrayList w = new ArrayList();
+    public final ArrayList x = new ArrayList();
+    public final ArrayList y = new ArrayList();
+    public final ArrayList z = new ArrayList();
 
-    public yq5(dr5 dr5Var, rq5 rq5Var, String str) {
-        this.h = dr5Var;
-        this.e = true;
-        this.a = rq5Var;
-        this.c = 0L;
-        this.f = str;
+    public yq5(kr5 kr5Var) {
+        this.A = kr5Var;
     }
 
-    public final void a(long j, long j2) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (j != j2) {
-            long j3 = this.d;
-            if (j3 != 0 && j3 >= elapsedRealtime - 100) {
-                return;
-            }
+    public final void a(ImageReceiver imageReceiver, String str, String str2, int i, int i2) {
+        ArrayList arrayList = this.v;
+        int indexOf = arrayList.indexOf(imageReceiver);
+        ArrayList arrayList2 = this.w;
+        if (indexOf >= 0 && Objects.equals(((ImageReceiver) arrayList.get(indexOf)).R, str)) {
+            arrayList2.set(indexOf, Integer.valueOf(i2));
+            return;
         }
-        this.d = elapsedRealtime;
-        Utilities.d.b(new xq5(this, j, j2, (byte) 0));
+        arrayList.add(imageReceiver);
+        arrayList2.add(Integer.valueOf(i2));
+        this.x.add(str);
+        this.y.add(str2);
+        this.z.add(Integer.valueOf(i));
+        this.A.k.put(imageReceiver.A(i), this);
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(17:0|1|(7:99|100|(1:145)|104|(1:106)|107|(15:109|111|112|4|(6:34|35|(1:43)|45|(3:49|50|(1:58))|(4:63|64|65|(4:68|69|(3:71|(3:73|74|75)(1:77)|76)(3:78|79|(4:81|82|(1:84)|86))|66)))|6|7|(1:9)|11|12|(1:14)|(2:26|27)|(1:22)|23|24))|3|4|(0)|6|7|(0)|11|12|(0)|(0)|(3:18|20|22)|23|24|(1:(0))) */
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x018b, code lost:
-    
-        r2 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x018c, code lost:
-    
-        ve4.g(r2, true);
-     */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0193 A[Catch: all -> 0x0196, TRY_LEAVE, TryCatch #3 {all -> 0x0196, blocks: (B:12:0x018f, B:14:0x0193), top: B:11:0x018f }] */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x01a2  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0198 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x00eb A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0185 A[Catch: all -> 0x018b, TRY_LEAVE, TryCatch #5 {all -> 0x018b, blocks: (B:7:0x0181, B:9:0x0185), top: B:6:0x0181 }] */
-    @Override // android.os.AsyncTask
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object doInBackground(Object[] objArr) {
-        InputStream inputStream;
-        boolean z;
-        InputStream inputStream2;
-        int i;
-        b4d b4dVar;
-        HttpURLConnection httpURLConnection;
-        List<String> list;
-        String str;
-        int responseCode;
-        File file;
-        HttpURLConnection httpURLConnection2;
-        RandomAccessFile randomAccessFile;
-        boolean isCancelled = isCancelled();
-        rq5 rq5Var = this.a;
-        boolean z2 = false;
-        z2 = false;
-        z2 = false;
-        z2 = false;
-        z2 = false;
-        z2 = false;
-        if (!isCancelled) {
-            try {
-                String str2 = rq5Var.i.g;
-                if ((str2.startsWith("https://static-maps") || str2.startsWith("https://maps.googleapis")) && (((i = ah7.s1(rq5Var.o).h3) == 3 || i == 4) && (b4dVar = (b4d) this.h.A.get(str2)) != null)) {
-                    TLRPC.TL_upload_getWebFile tL_upload_getWebFile = new TLRPC.TL_upload_getWebFile();
-                    tL_upload_getWebFile.location = b4dVar.b;
-                    tL_upload_getWebFile.offset = 0;
-                    tL_upload_getWebFile.limit = 0;
-                    ConnectionsManager.getInstance(rq5Var.o).sendRequest(tL_upload_getWebFile, new og2(z2 ? (byte) 1 : (byte) 0));
-                }
-                String str3 = this.f;
-                if (str3 != null) {
-                    str2 = str3;
-                }
-                HttpURLConnection httpURLConnection3 = (HttpURLConnection) new URL(str2).openConnection();
-                this.g = httpURLConnection3;
-                httpURLConnection3.addRequestProperty("User-Agent", "Mozilla/5.0 (iPhone; CPU iPhone OS 10_0 like Mac OS X) AppleWebKit/602.1.38 (KHTML, like Gecko) Version/10.0 Mobile/14A5297c Safari/602.1");
-                this.g.setConnectTimeout(5000);
-                this.g.setReadTimeout(5000);
-                this.g.setInstanceFollowRedirects(true);
-            } catch (Throwable th) {
-                th = th;
-                inputStream = null;
+    public final void b(ImageReceiver imageReceiver) {
+        ArrayList arrayList;
+        int i = this.m;
+        int i2 = 0;
+        while (true) {
+            int size = this.v.size();
+            arrayList = this.v;
+            if (i2 >= size) {
+                break;
             }
-            if (!isCancelled()) {
-                this.g.connect();
-                inputStream2 = this.g.getInputStream();
-                try {
-                    this.b = new RandomAccessFile(rq5Var.q, "rws");
-                } catch (Throwable th2) {
-                    inputStream = inputStream2;
-                    th = th2;
-                    if (th instanceof SocketTimeoutException) {
-                        if (a.r()) {
-                            this.e = false;
-                        }
-                    } else if (th instanceof UnknownHostException) {
-                        this.e = false;
-                    } else if (th instanceof SocketException) {
-                        if (th.getMessage() != null && th.getMessage().contains("ECONNRESET")) {
-                            this.e = false;
-                        }
-                    } else if (th instanceof FileNotFoundException) {
-                        this.e = false;
-                    } else if (!(th instanceof InterruptedIOException)) {
-                        z = true;
-                        ve4.g(th, z);
-                        inputStream2 = inputStream;
-                        if (!isCancelled()) {
-                        }
-                        randomAccessFile = this.b;
-                        if (randomAccessFile != null) {
-                        }
-                        httpURLConnection2 = this.g;
-                        if (httpURLConnection2 != null) {
-                        }
-                        if (inputStream2 != null) {
-                        }
-                        if (z2) {
-                        }
-                        return Boolean.valueOf(z2);
-                    }
-                    z = false;
-                    ve4.g(th, z);
-                    inputStream2 = inputStream;
-                    if (!isCancelled()) {
-                    }
-                    randomAccessFile = this.b;
-                    if (randomAccessFile != null) {
-                    }
-                    httpURLConnection2 = this.g;
-                    if (httpURLConnection2 != null) {
-                    }
-                    if (inputStream2 != null) {
-                    }
-                    if (z2) {
-                    }
-                    return Boolean.valueOf(z2);
+            ImageReceiver imageReceiver2 = (ImageReceiver) arrayList.get(i2);
+            if (imageReceiver2 == null || imageReceiver2 == imageReceiver) {
+                this.v.remove(i2);
+                this.w.remove(i2);
+                this.x.remove(i2);
+                this.y.remove(i2);
+                i = ((Integer) this.z.remove(i2)).intValue();
+                if (imageReceiver2 != null) {
+                    this.A.k.remove(imageReceiver2.A(i));
                 }
-                if (!isCancelled()) {
+                i2--;
+            }
+            i2++;
+        }
+        if (arrayList.isEmpty()) {
+            if (this.i != null && !this.A.w.containsKey(this.d)) {
+                lr5 lr5Var = this.i;
+                if (lr5Var.f != null) {
+                    ze4.H(this.o).e(null, null, null, this.i.f, this.g, null);
+                } else if (lr5Var.i != null) {
+                    ze4.H(this.o).g(this.i.i);
+                } else if (lr5Var.h != null) {
+                    ze4.H(this.o).e(null, this.i.h, null, null, null, null);
+                } else if (lr5Var.v != null) {
+                    ze4.H(this.o).e(null, null, this.i.v, null, null, null);
+                }
+            }
+            zq5 zq5Var = this.u;
+            if (zq5Var != null) {
+                kr5 kr5Var = this.A;
+                if (i == 1) {
+                    kr5Var.q.a(zq5Var);
+                } else {
+                    ((yq3) kr5Var.p.b).remove(zq5Var);
+                    py2 py2Var = this.A.p;
+                    Runnable runnable = this.b;
+                    if (runnable == null) {
+                        py2Var.getClass();
+                    } else {
+                        ((yq3) py2Var.b).remove(runnable);
+                    }
+                }
+                zq5 zq5Var2 = this.u;
+                synchronized (zq5Var2.b) {
                     try {
-                        HttpURLConnection httpURLConnection4 = this.g;
-                        if (httpURLConnection4 != null && (responseCode = httpURLConnection4.getResponseCode()) != 200 && responseCode != 202 && responseCode != 304) {
-                            this.e = false;
+                        zq5Var2.d = true;
+                        Thread thread = zq5Var2.a;
+                        if (thread != null) {
+                            thread.interrupt();
                         }
-                    } catch (Exception e) {
-                        ve4.g(e, false);
-                    }
-                    if (this.c == 0 && (httpURLConnection = this.g) != null) {
-                        try {
-                            Map<String, List<String>> headerFields = httpURLConnection.getHeaderFields();
-                            if (headerFields != null && (list = headerFields.get("content-Length")) != null && !list.isEmpty() && (str = list.get(0)) != null) {
-                                this.c = Utilities.z(str).intValue();
-                            }
-                        } catch (Exception e2) {
-                            ve4.g(e2, true);
-                        }
-                    }
-                    if (inputStream2 != null) {
-                        try {
-                            byte[] bArr = new byte[TLObject.FLAG_13];
-                            int i2 = 0;
-                            while (!isCancelled()) {
-                                try {
-                                    int read = inputStream2.read(bArr);
-                                    if (read > 0) {
-                                        i2 += read;
-                                        this.b.write(bArr, 0, read);
-                                        long j = this.c;
-                                        if (j != 0) {
-                                            a(i2, j);
-                                        }
-                                    } else if (read == -1) {
-                                        try {
-                                            long j2 = this.c;
-                                            if (j2 != 0) {
-                                                a(j2, j2);
-                                            }
-                                            z2 = true;
-                                        } catch (Exception e3) {
-                                            e = e3;
-                                            z2 = true;
-                                            ve4.g(e, true);
-                                            randomAccessFile = this.b;
-                                            if (randomAccessFile != null) {
-                                            }
-                                            httpURLConnection2 = this.g;
-                                            if (httpURLConnection2 != null) {
-                                            }
-                                            if (inputStream2 != null) {
-                                            }
-                                            if (z2) {
-                                            }
-                                            return Boolean.valueOf(z2);
-                                        } catch (Throwable th3) {
-                                            th = th3;
-                                            z2 = true;
-                                            ve4.g(th, true);
-                                            randomAccessFile = this.b;
-                                            if (randomAccessFile != null) {
-                                            }
-                                            httpURLConnection2 = this.g;
-                                            if (httpURLConnection2 != null) {
-                                            }
-                                            if (inputStream2 != null) {
-                                            }
-                                            if (z2) {
-                                            }
-                                            return Boolean.valueOf(z2);
-                                        }
-                                    }
-                                } catch (Exception e4) {
-                                    e = e4;
-                                }
-                            }
-                        } catch (Throwable th4) {
-                            th = th4;
-                        }
+                    } catch (Exception unused) {
                     }
                 }
-                randomAccessFile = this.b;
-                if (randomAccessFile != null) {
-                    randomAccessFile.close();
-                    this.b = null;
-                }
-                httpURLConnection2 = this.g;
-                if (httpURLConnection2 != null) {
-                    httpURLConnection2.disconnect();
-                }
-                if (inputStream2 != null) {
-                    try {
-                        inputStream2.close();
-                    } catch (Throwable th5) {
-                        ve4.g(th5, true);
-                    }
-                }
-                if (z2 && (file = rq5Var.q) != null && !file.renameTo(rq5Var.p)) {
-                    rq5Var.p = rq5Var.q;
-                }
-                return Boolean.valueOf(z2);
+                this.u = null;
+            }
+            fr5 fr5Var = this.t;
+            if (fr5Var != null) {
+                this.A.n.remove(fr5Var);
+                this.t.cancel(true);
+                this.t = null;
+            }
+            xq5 xq5Var = this.s;
+            if (xq5Var != null) {
+                this.A.o.remove(xq5Var);
+                this.s.cancel(true);
+                this.s = null;
+            }
+            String str = this.e;
+            if (str != null) {
+                this.A.g.remove(str);
+            }
+            String str2 = this.e;
+            if (str2 != null) {
+                this.A.h.remove(str2);
+            }
+            String str3 = this.d;
+            if (str3 != null) {
+                this.A.i.remove(str3);
+                this.A.j.remove(kr5.j(this.d));
             }
         }
-        inputStream2 = null;
-        if (!isCancelled()) {
-        }
-        randomAccessFile = this.b;
-        if (randomAccessFile != null) {
-        }
-        httpURLConnection2 = this.g;
-        if (httpURLConnection2 != null) {
-        }
-        if (inputStream2 != null) {
-        }
-        if (z2) {
-            rq5Var.p = rq5Var.q;
-        }
-        return Boolean.valueOf(z2);
     }
 
-    @Override // android.os.AsyncTask
-    public final void onCancelled() {
-        this.h.s.c(new vq5(this, (byte) 0), this.a.a ? 1L : 0L);
-        Utilities.d.b(new vq5(this, (byte) 1));
-    }
-
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        Boolean bool = (Boolean) obj;
-        byte b = 0;
-        if (bool.booleanValue() || !this.e) {
-            dr5 dr5Var = this.h;
-            rq5 rq5Var = this.a;
-            String str = rq5Var.e;
-            File file = rq5Var.p;
-            ThreadLocal threadLocal = dr5.I;
-            dr5Var.s.b(new yw2(dr5Var, str, 0, file, (byte) 1));
+    public final void c(Drawable drawable, String str) {
+        yq5 yq5Var;
+        kr5 kr5Var;
+        ArrayList arrayList = this.w;
+        ArrayList arrayList2 = this.v;
+        if (drawable != null) {
+            yq5Var = this;
+            pl.e3(new l05((Object) yq5Var, (Object) drawable, (Object) new ArrayList(arrayList2), (Object) new ArrayList(arrayList), (Object) str, (byte) 8));
         } else {
-            dr5 dr5Var2 = this.h;
-            String str2 = this.a.e;
-            ThreadLocal threadLocal2 = dr5.I;
-            dr5Var2.s.b(new hq5(dr5Var2, str2, b));
+            yq5Var = this;
         }
-        Utilities.d.b(new wq5(this, bool, b));
-        this.h.s.c(new vq5(this, (byte) 2), this.a.a ? 1L : 0L);
-    }
-
-    public yq5(dr5 dr5Var, rq5 rq5Var, long j) {
-        this.h = dr5Var;
-        this.e = true;
-        this.a = rq5Var;
-        this.c = j;
+        int i = 0;
+        while (true) {
+            int size = arrayList2.size();
+            kr5Var = yq5Var.A;
+            if (i >= size) {
+                break;
+            }
+            kr5Var.k.remove(((ImageReceiver) arrayList2.get(i)).A(yq5Var.m));
+            i++;
+        }
+        arrayList2.clear();
+        arrayList.clear();
+        String str2 = yq5Var.e;
+        if (str2 != null) {
+            kr5Var.g.remove(str2);
+        }
+        String str3 = yq5Var.e;
+        if (str3 != null) {
+            kr5Var.h.remove(str3);
+        }
+        String str4 = yq5Var.d;
+        if (str4 != null) {
+            kr5Var.i.remove(str4);
+            kr5Var.j.remove(kr5.j(yq5Var.d));
+        }
     }
 }

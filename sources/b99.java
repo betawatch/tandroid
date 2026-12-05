@@ -1,162 +1,102 @@
 // default package
 
+import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class b99 extends j64 {
-    public final /* synthetic */ byte n;
-    public RectF r;
+public class b99 extends FrameLayout {
+    public final TextView a;
+    public final RadioButton b;
+    public boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b99(zu9 zu9Var, Context context) {
-        super(zu9Var, context);
-        this.n = (byte) 1;
-        this.r = new RectF();
+    public b99(Context context, hvb hvbVar) {
+        super(context);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        jwb.X(textView, lvb.G6, hvbVar);
+        xq8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity((ag6.a0 ? 5 : 3) | 16);
+        addView(textView, j0f.d(-1, -1.0f, (ag6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        RadioButton radioButton = new RadioButton(context);
+        this.b = radioButton;
+        radioButton.setSize(pl.M(20.0f));
+        jwb.O(radioButton, lvb.g7, lvb.h7, hvbVar);
+        boolean z = ag6.a0;
+        addView(radioButton, j0f.d(22, 22.0f, (z ? 3 : 5) | 48, z ? 22 : 0, 14.0f, z ? 0 : 22, 0.0f));
     }
 
-    @Override // j64
-    public final int a(float f, float f2) {
-        switch (this.n) {
-            case 0:
-                float M = pl.M(1.0f);
-                float M2 = pl.M(19.5f);
-                float f3 = M + M2;
-                float f4 = f3 * 2.0f;
-                float z = dq1.z(getMeasuredHeight(), f4, 2.0f, f3);
-                if (f <= f3 - M2 || f2 <= z - M2 || f >= f3 + M2 || f2 >= z + M2) {
-                    if (f <= ((getMeasuredWidth() - f4) + f3) - M2 || f2 <= z - M2 || f >= (getMeasuredWidth() - f4) + f3 + M2 || f2 >= z + M2) {
-                        if (Math.pow(f2 - r6, 2.0d) + Math.pow(f - r6, 2.0d) < Math.pow(getMeasuredWidth() / 2.0f, 2.0d)) {
-                        }
-                    }
-                }
-                break;
-            case 1:
-                float M3 = pl.M(1.0f);
-                float M4 = pl.M(19.5f);
-                float f5 = M3 + M4;
-                float f6 = f5 * 2.0f;
-                float z2 = dq1.z(getMeasuredHeight(), f6, 2.0f, f5);
-                if (f <= f5 - M4 || f2 <= z2 - M4 || f >= f5 + M4 || f2 >= z2 + M4) {
-                    if (f <= ((getMeasuredWidth() - f6) + f5) - M4 || f2 <= z2 - M4 || f >= (getMeasuredWidth() - f6) + f5 + M4 || f2 >= z2 + M4) {
-                        if (Math.pow(f2 - r6, 2.0d) + Math.pow(f - r6, 2.0d) < Math.pow(getMeasuredWidth() / 2.0f, 2.0d)) {
-                        }
-                    }
-                }
-                break;
-            default:
-                float M5 = pl.M(1.0f);
-                float M6 = pl.M(19.5f);
-                float f7 = M5 + M6;
-                float f8 = f7 * 2.0f;
-                float z3 = dq1.z(getMeasuredHeight(), f8, 2.0f, f7);
-                if (f <= f7 - M6 || f2 <= z3 - M6 || f >= f7 + M6 || f2 >= z3 + M6) {
-                    if (f <= ((getMeasuredWidth() - f8) + f7) - M6 || f2 <= z3 - M6 || f >= (getMeasuredWidth() - f8) + f7 + M6 || f2 >= z3 + M6) {
-                        if (Math.pow(f2 - r6, 2.0d) + Math.pow(f - r6, 2.0d) < Math.pow(getMeasuredWidth() / 2.0f, 2.0d)) {
-                        }
-                    }
-                }
-                break;
+    public final void a(boolean z, boolean z2) {
+        this.b.a(z, z2);
+    }
+
+    public final void b(ArrayList arrayList, boolean z) {
+        super.setEnabled(z);
+        RadioButton radioButton = this.b;
+        TextView textView = this.a;
+        if (arrayList == null) {
+            textView.setAlpha(z ? 1.0f : 0.5f);
+            radioButton.setAlpha(z ? 1.0f : 0.5f);
+        } else {
+            float[] fArr = {z ? 1.0f : 0.5f};
+            Property property = View.ALPHA;
+            arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, fArr));
+            arrayList.add(ObjectAnimator.ofFloat(radioButton, (Property<RadioButton, Float>) property, z ? 1.0f : 0.5f));
         }
-        return 0;
+    }
+
+    public final void c(String str, boolean z, boolean z2) {
+        this.a.setText(str);
+        this.b.a(z, false);
+        this.c = z2;
+        setWillNotDraw(!z2);
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        byte b = this.n;
-        Paint paint = this.c;
-        Paint paint2 = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = this.r;
-                super.onDraw(canvas);
-                int saveCount = canvas.getSaveCount();
-                float showAlpha = getShowAlpha();
-                if (showAlpha > 0.0f) {
-                    if (showAlpha < 1.0f) {
-                        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (showAlpha * 255.0f), 31);
-                    }
-                    float M = pl.M(1.0f);
-                    float O = pl.O(5.66f);
-                    float M2 = M + O + pl.M(15.0f);
-                    float measuredWidth = (getMeasuredWidth() / 2) - M2;
-                    float f = (2.0f * measuredWidth) + M2;
-                    rectF.set(M2, M2, f, f);
-                    Paint paint3 = this.a;
-                    canvas.drawArc(rectF, 0.0f, 180.0f, false, paint3);
-                    canvas.drawArc(rectF, 180.0f, 180.0f, false, paint3);
-                    float f2 = measuredWidth + M2;
-                    canvas.drawCircle(M2, f2, O, paint);
-                    canvas.drawCircle(M2, f2, O - pl.M(1.0f), paint2);
-                    canvas.drawCircle(f, f2, O, paint);
-                    canvas.drawCircle(f, f2, O - pl.M(1.0f), paint2);
-                    canvas.restoreToCount(saveCount);
-                    break;
-                }
-                break;
-            case 1:
-                RectF rectF2 = this.r;
-                super.onDraw(canvas);
-                int saveCount2 = canvas.getSaveCount();
-                float showAlpha2 = getShowAlpha();
-                if (showAlpha2 > 0.0f) {
-                    if (showAlpha2 < 1.0f) {
-                        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (showAlpha2 * 255.0f), 31);
-                    }
-                    float M3 = pl.M(1.0f);
-                    float O2 = pl.O(5.66f);
-                    float M4 = M3 + O2 + pl.M(15.0f);
-                    float measuredWidth2 = (getMeasuredWidth() / 2.0f) - M4;
-                    float f3 = (2.0f * measuredWidth2) + M4;
-                    rectF2.set(M4, M4, f3, f3);
-                    Paint paint4 = this.a;
-                    canvas.drawArc(rectF2, 0.0f, 180.0f, false, paint4);
-                    canvas.drawArc(rectF2, 180.0f, 180.0f, false, paint4);
-                    float f4 = measuredWidth2 + M4;
-                    canvas.drawCircle(M4, f4, O2, paint);
-                    canvas.drawCircle(M4, f4, O2 - pl.M(1.0f), paint2);
-                    canvas.drawCircle(f3, f4, O2, paint);
-                    canvas.drawCircle(f3, f4, O2 - pl.M(1.0f), paint2);
-                    canvas.restoreToCount(saveCount2);
-                    break;
-                }
-                break;
-            default:
-                RectF rectF3 = this.r;
-                super.onDraw(canvas);
-                int saveCount3 = canvas.getSaveCount();
-                float showAlpha3 = getShowAlpha();
-                if (showAlpha3 > 0.0f) {
-                    if (showAlpha3 < 1.0f) {
-                        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (showAlpha3 * 255.0f), 31);
-                    }
-                    float M5 = pl.M(1.0f);
-                    float O3 = pl.O(5.66f);
-                    float M6 = M5 + O3 + pl.M(15.0f);
-                    float measuredWidth3 = (getMeasuredWidth() / 2) - M6;
-                    float f5 = (2.0f * measuredWidth3) + M6;
-                    rectF3.set(M6, M6, f5, f5);
-                    Paint paint5 = this.a;
-                    canvas.drawArc(rectF3, 0.0f, 180.0f, false, paint5);
-                    canvas.drawArc(rectF3, 180.0f, 180.0f, false, paint5);
-                    float f6 = measuredWidth3 + M6;
-                    canvas.drawCircle(M6, f6, O3, paint);
-                    canvas.drawCircle(M6, f6, O3 - pl.M(1.0f), paint2);
-                    canvas.drawCircle(f5, f6, O3, paint);
-                    canvas.drawCircle(f5, f6, O3 - pl.M(1.0f), paint2);
-                    canvas.restoreToCount(saveCount3);
-                    break;
-                }
-                break;
+        if (this.c) {
+            canvas.drawLine(ag6.a0 ? 0.0f : pl.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ag6.a0 ? pl.M(20.0f) : 0), getMeasuredHeight() - 1, lvb.j0);
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ b99(k64 k64Var, Context context, byte b) {
-        super(k64Var, context);
-        this.n = b;
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.b.f);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), pl.M(50.0f) + (this.c ? 1 : 0));
+        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - pl.M(34.0f);
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(pl.M(22.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pl.M(22.0f), TLObject.FLAG_30));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+    }
+
+    public void setRadioIcon(Drawable drawable) {
+        this.b.setIcon(drawable);
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
+    }
+
+    public b99(Context context) {
+        this(context, null);
     }
 }

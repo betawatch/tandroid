@@ -1,25 +1,19 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
-
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class cyd {
-    public static final fzd a = new fzd();
-    public static final gzd b = new gzd();
+public final class cyd implements gx7 {
+    public static final cyd a = new cyd();
 
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) cbe.l(j, obj);
-        if (list instanceof xxd) {
-            unmodifiableList = ((xxd) list).g();
-        } else if (fzd.c.isAssignableFrom(list.getClass())) {
-            return;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        }
-        cbe.d(j, obj, unmodifiableList);
+    static {
+        wub.z(wub.p(ild.class, new akd(1)));
     }
 
-    public abstract void b(eud eudVar, eud eudVar2, long j);
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

@@ -1,64 +1,47 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.view.View;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class a5a implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class a5a implements ux7, nd {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ y6a b;
+    public final /* synthetic */ d5a b;
 
-    public /* synthetic */ a5a(y6a y6aVar, byte b) {
+    public /* synthetic */ a5a(d5a d5aVar, byte b) {
         this.a = b;
-        this.b = y6aVar;
+        this.b = d5aVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // ux7
+    public final tad A0(View view, tad tadVar) {
+        nu5 I0 = pl.I0(tadVar, false);
+        d5a d5aVar = this.b;
+        d5aVar.e = I0;
+        d5aVar.c.setPadding(I0.a, I0.b, I0.c, I0.d);
+        d5aVar.b.requestLayout();
+        return tad.b;
+    }
+
+    @Override // nd
+    public final void n(qd qdVar, int i) {
         byte b = this.a;
-        y6a y6aVar = this.b;
+        d5a d5aVar = this.b;
         switch (b) {
-            case 0:
-                y6aVar.getClass();
-                y6aVar.E(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
             case 1:
-                s5a s5aVar = y6aVar.b0;
-                float floatValue = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                y6aVar.setTranslationY((1.0f - floatValue) * pl.M(8.0f));
-                View view = y6aVar.n0;
-                if (view != null) {
-                    view.setAlpha(floatValue);
-                }
-                i82 i82Var = y6aVar.o0;
-                if (i82Var != null) {
-                    i82Var.setAlpha(floatValue * floatValue);
-                }
-                s5aVar.setAlpha(floatValue);
-                s5aVar.invalidate();
-                y6aVar.invalidate();
-                break;
-            case 2:
-                y6aVar.l();
-                break;
-            default:
-                View view2 = y6aVar.u0;
-                if (view2 != null) {
-                    view2.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                }
-                int v = wtb.v(wtb.v0(wtb.G8, y6aVar.a1), mo2.o(-16777216, (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f)));
-                View view3 = y6aVar.n0;
-                if (view3 != null) {
-                    view3.getBackground().setColorFilter(new PorterDuffColorFilter(v, PorterDuff.Mode.MULTIPLY));
-                }
-                i82 i82Var2 = y6aVar.o0;
-                if (i82Var2 != null) {
-                    i82Var2.getBackground().setColorFilter(new PorterDuffColorFilter(v, PorterDuff.Mode.MULTIPLY));
+                qd qdVar2 = d5aVar.d0;
+                if (qdVar2 != null) {
+                    qdVar2.dismiss();
                     break;
                 }
+                break;
+            default:
+                qd qdVar3 = d5aVar.d0;
+                if (qdVar3 != null) {
+                    qdVar3.dismiss();
+                    d5aVar.d0 = null;
+                }
+                d5aVar.dismiss();
                 break;
         }
     }

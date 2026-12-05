@@ -1,39 +1,84 @@
 // default package
 
 import android.app.Activity;
+import android.app.Application;
 import android.os.Build;
-import android.text.TextUtils;
-import java.util.Arrays;
-import java.util.HashSet;
+import android.os.Handler;
+import java.lang.reflect.Method;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class n9 extends es {
-    public static void v(Activity activity, String[] strArr, int i) {
-        HashSet hashSet = new HashSet();
-        for (int i2 = 0; i2 < strArr.length; i2++) {
-            if (TextUtils.isEmpty(strArr[i2])) {
-                pf6.i(a10.k(new StringBuilder("Permission request for permissions "), Arrays.toString(strArr), " must not contain null or empty values"));
-                return;
-            }
-            if (Build.VERSION.SDK_INT < 33 && TextUtils.equals(strArr[i2], "android.permission.POST_NOTIFICATIONS")) {
-                hashSet.add(Integer.valueOf(i2));
-            }
-        }
-        int size = hashSet.size();
-        String[] strArr2 = size > 0 ? new String[strArr.length - size] : strArr;
-        if (size > 0) {
-            if (size == strArr.length) {
-                return;
-            }
-            int i3 = 0;
-            for (int i4 = 0; i4 < strArr.length; i4++) {
-                if (!hashSet.contains(Integer.valueOf(i4))) {
-                    strArr2[i3] = strArr[i4];
-                    i3++;
+public final /* synthetic */ class n9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Activity b;
+
+    public /* synthetic */ n9(Activity activity, byte b) {
+        this.a = b;
+        this.b = activity;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        Object obj;
+        byte b = this.a;
+        Activity activity = this.b;
+        switch (b) {
+            case 0:
+                if (!activity.isFinishing()) {
+                    Handler handler = q9.g;
+                    Method method = q9.f;
+                    int i = Build.VERSION.SDK_INT;
+                    if (i < 28) {
+                        if (((i != 26 && i != 27) || method != null) && (q9.e != null || q9.d != null)) {
+                            try {
+                                Object obj2 = q9.c.get(activity);
+                                if (obj2 != null && (obj = q9.b.get(activity)) != null) {
+                                    Application application = activity.getApplication();
+                                    p9 p9Var = new p9(activity);
+                                    application.registerActivityLifecycleCallbacks(p9Var);
+                                    handler.post(new syd(p9Var, obj2, (byte) 1));
+                                    try {
+                                        if (i == 26 || i == 27) {
+                                            Boolean bool = Boolean.FALSE;
+                                            method.invoke(obj, obj2, null, null, 0, bool, null, null, bool, bool);
+                                        } else {
+                                            activity.recreate();
+                                        }
+                                        handler.post(new yv4(application, p9Var, (byte) 2));
+                                        break;
+                                    } catch (Throwable th) {
+                                        handler.post(new yv4(application, p9Var, (byte) 2));
+                                        throw th;
+                                    }
+                                }
+                            } catch (Throwable unused) {
+                            }
+                        }
+                        activity.recreate();
+                        break;
+                    } else {
+                        activity.recreate();
+                        break;
+                    }
                 }
-            }
+                break;
+            case 1:
+                int i2 = ChatActivityEnterView.Y7;
+                pl.M3(activity);
+                break;
+            case 2:
+                l11.u(activity, "https://promote.telegram.org/guidelines");
+                break;
+            case 3:
+                l11.u(activity, "https://promote.telegram.org/guidelines");
+                break;
+            case 4:
+                l11.u(activity, "https://promote.telegram.org/guidelines");
+                break;
+            default:
+                l11.u(activity, ag6.M0(2131744564, null));
+                break;
         }
-        activity.requestPermissions(strArr, i);
     }
 }

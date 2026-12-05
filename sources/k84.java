@@ -1,33 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class k84 implements ac6, lv2 {
+public final /* synthetic */ class k84 implements kc6 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
+    public final /* synthetic */ t84 b;
 
-    public /* synthetic */ k84(float f, byte b) {
+    public /* synthetic */ k84(t84 t84Var, byte b) {
         this.a = b;
-        this.b = f;
+        this.b = t84Var;
     }
 
-    @Override // lv2
-    public final void accept(Object obj) {
+    @Override // kc6
+    public final void invoke(Object obj) {
         byte b = this.a;
-        float f = this.b;
-        ul8 ul8Var = (ul8) obj;
+        t84 t84Var = this.b;
+        om8 om8Var = (om8) obj;
         switch (b) {
-            case 1:
-                ul8Var.e(f);
+            case 2:
+                om8Var.K(t84Var.P);
                 break;
             default:
-                ul8Var.R(f);
+                om8Var.C(t84Var.R);
                 break;
         }
-    }
-
-    @Override // ac6
-    public final void invoke(Object obj) {
-        ((hl8) obj).q(this.b);
     }
 }

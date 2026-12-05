@@ -1,223 +1,57 @@
 // default package
 
-import android.util.Pair;
-import java.nio.ByteOrder;
-import java.util.Arrays;
-import java.util.List;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class w2d implements fa4 {
-    public ha4 a;
-    public v7c b;
-    public byte c;
-    public long d;
-    public u2d e;
-    public int f;
-    public long g;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class w2d extends FrameLayout implements evb {
+    public final hvb a;
+    public final bf0 b;
+    public final TextView c;
+    public final TextView d;
 
-    /* JADX WARN: Removed duplicated region for block: B:59:0x01c9  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x01d6  */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x022a  */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x0240  */
-    @Override // fa4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int b(ga4 ga4Var, u21 u21Var) {
-        byte[] bArr;
-        int i;
-        int i2;
-        byte[] bArr2;
-        int F;
-        int i3;
-        this.b.getClass();
-        String str = hic.a;
-        byte b = this.c;
-        if (b == 0) {
-            v2f.p(((cd3) ga4Var).d == 0);
-            int i4 = this.f;
-            if (i4 != -1) {
-                ((cd3) ga4Var).l(i4, false);
-                this.c = (byte) 4;
-                return 0;
-            }
-            cd3 cd3Var = (cd3) ga4Var;
-            if (!apd.a(cd3Var)) {
-                throw g38.a("Unsupported or unrecognized wav file type.", null);
-            }
-            cd3Var.l((int) (cd3Var.e() - cd3Var.d), false);
-            this.c = (byte) 1;
-            return 0;
-        }
-        long j = -1;
-        if (b == 1) {
-            d38 d38Var = new d38(8);
-            x2d a = x2d.a((cd3) ga4Var, d38Var);
-            if (a.a != 1685272116) {
-                ((cd3) ga4Var).f = 0;
-            } else {
-                cd3 cd3Var2 = (cd3) ga4Var;
-                cd3Var2.a(8, false);
-                d38Var.N(0);
-                cd3Var2.d(d38Var.a, 0, 8, false);
-                j = d38Var.p();
-                cd3Var2.l(((int) a.b) + 8, false);
-            }
-            this.d = j;
-            this.c = (byte) 2;
-            return 0;
-        }
-        if (b != 2) {
-            if (b != 3) {
-                if (b != 4) {
-                    knb.c();
-                    return 0;
-                }
-                v2f.p(this.g != -1);
-                long j2 = this.g - ((cd3) ga4Var).d;
-                u2d u2dVar = this.e;
-                u2dVar.getClass();
-                return u2dVar.a((cd3) ga4Var, j2) ? -1 : 0;
-            }
-            ((cd3) ga4Var).f = 0;
-            cd3 cd3Var3 = (cd3) ga4Var;
-            x2d b2 = apd.b(1684108385, cd3Var3, new d38(8));
-            cd3Var3.l(8, false);
-            Pair create = Pair.create(Long.valueOf(cd3Var3.d), Long.valueOf(b2.b));
-            this.f = ((Long) create.first).intValue();
-            long longValue = ((Long) create.second).longValue();
-            long j3 = this.d;
-            if (j3 != -1 && longValue == 4294967295L) {
-                longValue = j3;
-            }
-            long j4 = this.f + longValue;
-            this.g = j4;
-            long j5 = cd3Var3.c;
-            if (j5 != -1 && j4 > j5) {
-                amd.f("WavExtractor", "Data exceeds input length: " + this.g + ", " + j5);
-                this.g = j5;
-            }
-            u2d u2dVar2 = this.e;
-            u2dVar2.getClass();
-            u2dVar2.c(this.f, this.g);
-            this.c = (byte) 4;
-            return 0;
-        }
-        d38 d38Var2 = new d38(16);
-        long j6 = apd.b(1718449184, (cd3) ga4Var, d38Var2).b;
-        v2f.p(j6 >= 16);
-        cd3 cd3Var4 = (cd3) ga4Var;
-        cd3Var4.d(d38Var2.a, 0, 16, false);
-        d38Var2.N(0);
-        int t = d38Var2.t();
-        int t2 = d38Var2.t();
-        int s = d38Var2.s();
-        d38Var2.s();
-        int t3 = d38Var2.t();
-        int t4 = d38Var2.t();
-        int i5 = ((int) j6) - 16;
-        if (i5 > 0) {
-            bArr = new byte[i5];
-            cd3Var4.d(bArr, 0, i5, false);
-            if (t == 65534 && i5 == 24) {
-                d38 d38Var3 = new d38(bArr);
-                d38Var3.t();
-                int t5 = d38Var3.t();
-                if (t5 != 0 && t5 != t4) {
-                    throw g38.d("validBits ( " + t5 + ")  != bitsPerSample( " + t4 + ") are not supported");
-                }
-                int s2 = d38Var3.s();
-                if ((s2 >> 18) != 0 || (s2 != 0 && Integer.bitCount(s2) != t2)) {
-                    throw g38.d("Channel mask " + s2 + " is invalid or does not match channel count " + t2);
-                }
-                int t6 = d38Var3.t();
-                byte[] bArr3 = new byte[14];
-                d38Var3.k(0, 14, bArr3);
-                if (!Arrays.equals(bArr3, apd.a) && !Arrays.equals(bArr3, apd.b)) {
-                    throw g38.d("invalid wav format extension guid");
-                }
-                i2 = s2;
-                bArr2 = bArr;
-                i = t6;
-                cd3Var4.l((int) (cd3Var4.e() - cd3Var4.d), false);
-                st9 st9Var = new st9(i, t2, s, t3, t4, i2, bArr2);
-                if (i != 17) {
-                    this.e = new t2d(this.a, this.b, st9Var);
-                } else if (i == 6) {
-                    this.e = new v2d(this.a, this.b, st9Var, "audio/g711-alaw", -1);
-                } else if (i == 7) {
-                    this.e = new v2d(this.a, this.b, st9Var, "audio/g711-mlaw", -1);
-                } else {
-                    if (i != 1) {
-                        if (i == 3) {
-                            F = hic.C(t4, ByteOrder.LITTLE_ENDIAN);
-                            i3 = F;
-                            if (i3 == 0) {
-                            }
-                        } else if (i != 65534) {
-                            i3 = 0;
-                            if (i3 == 0) {
-                                throw g38.d("Unsupported WAV format type: " + i);
-                            }
-                            this.e = new v2d(this.a, this.b, st9Var, "audio/raw", i3);
-                        }
-                    }
-                    F = hic.F(t4, ByteOrder.LITTLE_ENDIAN);
-                    i3 = F;
-                    if (i3 == 0) {
-                    }
-                }
-                this.c = (byte) 3;
-                return 0;
-            }
-        } else {
-            bArr = hic.b;
-        }
-        i = t;
-        i2 = 0;
-        bArr2 = bArr;
-        cd3Var4.l((int) (cd3Var4.e() - cd3Var4.d), false);
-        st9 st9Var2 = new st9(i, t2, s, t3, t4, i2, bArr2);
-        if (i != 17) {
-        }
-        this.c = (byte) 3;
-        return 0;
+    public w2d(Context context, hvb hvbVar) {
+        super(context);
+        this.a = hvbVar;
+        bf0 bf0Var = new bf0(context);
+        this.b = bf0Var;
+        bf0Var.setRoundRadius(pl.M(10.0f));
+        addView(bf0Var, j0f.d(28, 28.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, j0f.d(-1, -2.0f, 23, 62.0f, 0.0f, 20.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        TextView m = xq8.m(linearLayout, textView, j0f.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2), context);
+        this.d = m;
+        m.setTextSize(1, 14.0f);
+        linearLayout.addView(m, j0f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+        updateColors();
     }
 
-    @Override // fa4
-    public final boolean c(ga4 ga4Var) {
-        return apd.a((cd3) ga4Var);
+    @Override // evb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(lvb.G6));
+        hashSet.add(Integer.valueOf(lvb.z6));
     }
 
-    @Override // fa4
-    public final void d(long j, long j2) {
-        this.c = j == 0 ? (byte) 0 : (byte) 4;
-        u2d u2dVar = this.e;
-        if (u2dVar != null) {
-            u2dVar.b(j2);
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(58.0f), TLObject.FLAG_30));
     }
 
-    @Override // fa4
-    public final List e() {
-        is5 is5Var = ks5.b;
-        return te9.e;
-    }
-
-    @Override // fa4
-    public final void f(ha4 ha4Var) {
-        this.a = ha4Var;
-        this.b = ha4Var.e0(0, 1);
-        ha4Var.B();
-    }
-
-    @Override // fa4
-    public final fa4 a() {
-        return this;
-    }
-
-    @Override // fa4
-    public final void release() {
+    @Override // evb
+    public final void updateColors() {
+        int i = lvb.G6;
+        hvb hvbVar = this.a;
+        this.c.setTextColor(lvb.v0(i, hvbVar));
+        this.d.setTextColor(lvb.v0(lvb.z6, hvbVar));
     }
 }

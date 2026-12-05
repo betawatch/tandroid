@@ -1,22 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class oaf {
-    public static String a(int i) {
-        if (i == 100) {
-            return "HIGH_ACCURACY";
+    public static final Object a(a1a a1aVar, a1a a1aVar2, jv4 jv4Var) {
+        Object pr2Var;
+        Object C;
+        try {
+            gfc.a(2, jv4Var);
+            pr2Var = jv4Var.invoke(a1aVar2, a1aVar);
+        } catch (Throwable th) {
+            pr2Var = new pr2(th, false);
         }
-        if (i == 102) {
-            return "BALANCED_POWER_ACCURACY";
+        sz2 sz2Var = sz2.a;
+        if (pr2Var == sz2Var || (C = a1aVar.C(pr2Var)) == lnd.b) {
+            return sz2Var;
         }
-        if (i == 104) {
-            return "LOW_POWER";
+        if (C instanceof pr2) {
+            throw ((pr2) C).a;
         }
-        if (i == 105) {
-            return "PASSIVE";
-        }
-        zf8.d();
-        return null;
+        return lnd.a(C);
     }
 }

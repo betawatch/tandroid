@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-final class zzcu extends yy2 {
+final class zzcu extends xy2 {
     long zza;
     double zzb;
     Object zzc;
@@ -13,11 +13,11 @@ final class zzcu extends yy2 {
     /* synthetic */ Object zzf;
     final /* synthetic */ zzcx zzg;
     int zzh;
-    yd9 zzi;
+    df9 zzi;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzcu(zzcx zzcxVar, xy2 xy2Var) {
-        super(xy2Var);
+    public zzcu(zzcx zzcxVar, wy2 wy2Var) {
+        super(wy2Var);
         this.zzg = zzcxVar;
     }
 

@@ -1,34 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.os.Bundle;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class aha extends bec {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class aha {
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public final int a;
+    public final Bundle b;
+    public final long c;
+    public final nga d;
 
     static {
-        bec.h(new aha());
+        String str = wjc.a;
+        e = "0";
+        f = "1";
+        g = "2";
+        h = "3";
     }
 
-    @Override // bec
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        ((bha) view).set(cecVar.A);
+    public aha(int i, Bundle bundle, long j, nga ngaVar) {
+        boolean z = true;
+        if (ngaVar != null && i >= 0 && i != 1) {
+            z = false;
+        }
+        q4f.f(z);
+        this.a = i;
+        this.b = new Bundle(bundle);
+        this.c = j;
+        if (ngaVar == null && i < 0) {
+            ngaVar = new nga(i);
+        }
+        this.d = ngaVar;
     }
 
-    @Override // bec
-    public final boolean c(cec cecVar, cec cecVar2) {
-        return cecVar.A == cecVar2.A;
+    public static aha a(Bundle bundle) {
+        nga ngaVar;
+        int i = bundle.getInt(e, -1);
+        Bundle o = wjc.o(bundle.getBundle(f));
+        long j = bundle.getLong(g, SystemClock.elapsedRealtime());
+        Bundle bundle2 = bundle.getBundle(h);
+        if (bundle2 != null) {
+            int i2 = bundle2.getInt(nga.d, 1000);
+            String string = bundle2.getString(nga.e, "");
+            Bundle o2 = wjc.o(bundle2.getBundle(nga.f));
+            if (o2 == null) {
+                o2 = Bundle.EMPTY;
+            }
+            ngaVar = new nga(string, i2, o2);
+        } else {
+            ngaVar = i != 0 ? new nga(i) : null;
+        }
+        nga ngaVar2 = ngaVar;
+        if (o == null) {
+            o = Bundle.EMPTY;
+        }
+        return new aha(i, o, j, ngaVar2);
     }
 
-    @Override // bec
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new bha(context, stbVar);
-    }
-
-    @Override // bec
-    public final boolean e(cec cecVar, cec cecVar2) {
-        return cecVar.d == cecVar2.d;
+    public aha(int i) {
+        this(i, Bundle.EMPTY, SystemClock.elapsedRealtime(), null);
     }
 }

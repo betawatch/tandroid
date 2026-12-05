@@ -1,25 +1,25 @@
 // default package
 
-import java.util.concurrent.CancellationException;
+import android.net.Uri;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class p4e {
-    public static final p4e b;
-    public static final p4e c;
-    public final CancellationException a;
-
-    static {
-        if (ggf.d) {
-            c = null;
-            b = null;
-        } else {
-            c = new p4e(null);
-            b = new p4e(null);
+public abstract class p4e {
+    public static Uri a(Uri uri) {
+        if (!uri.isHierarchical() || uri.getQueryParameter("CMCD") == null) {
+            return uri;
         }
-    }
-
-    public p4e(CancellationException cancellationException) {
-        this.a = cancellationException;
+        Uri.Builder buildUpon = uri.buildUpon();
+        buildUpon.clearQuery();
+        for (String str : uri.getQueryParameterNames()) {
+            if (!str.equals("CMCD")) {
+                Iterator<String> it = uri.getQueryParameters(str).iterator();
+                while (it.hasNext()) {
+                    buildUpon.appendQueryParameter(str, it.next());
+                }
+            }
+        }
+        return buildUpon.build();
     }
 }

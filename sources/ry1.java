@@ -1,34 +1,54 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.util.Property;
+import android.view.View;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ry1 extends ua7 {
-    public final /* synthetic */ byte E0;
-    public final /* synthetic */ Object F0;
+public final class ry1 extends Property {
+    public final /* synthetic */ byte a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ry1(Object obj, Context context, stb stbVar, byte b) {
-        super(context, stbVar);
-        this.E0 = b;
-        this.F0 = obj;
+    public /* synthetic */ ry1(Class cls, String str, byte b) {
+        super(cls, str);
+        this.a = b;
     }
 
-    @Override // ua7
-    public final void m(long j) {
-        byte b = this.E0;
-        Object obj = this.F0;
-        switch (b) {
+    @Override // android.util.Property
+    public final Object get(Object obj) {
+        switch (this.a) {
             case 0:
-                ((ChatActivityEnterView) obj).setEffectId(j);
+                return Integer.valueOf(Math.round(((View) obj).getTranslationY()));
+            case 1:
+                return Float.valueOf(((ld2) obj).Ad);
+            case 2:
+                return Float.valueOf(((uj8) obj).a);
+            case 3:
+                return Float.valueOf(((za9) obj).w);
+            default:
+                return Float.valueOf(((gyb) obj).h);
+        }
+    }
+
+    @Override // android.util.Property
+    public final void set(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                ((View) obj).setTranslationY(((Integer) obj2).intValue());
+                break;
+            case 1:
+                ((ld2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
+                break;
+            case 2:
+                ((uj8) obj).b(((Float) obj2).floatValue());
+                break;
+            case 3:
+                ((za9) obj).setTransitionProgress(((Float) obj2).floatValue());
                 break;
             default:
-                x22 x22Var = (x22) obj;
-                z12 z12Var = x22Var.R1;
-                x22Var.W1 = j;
-                z12Var.setEffect(j);
+                gyb gybVar = (gyb) obj;
+                gybVar.h = ((Float) obj2).floatValue();
+                gybVar.invalidate();
                 break;
         }
     }

@@ -1,25 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class xd3 {
-    public pd9 a;
-    public pd9 b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public class xd3 {
+    public final ue9 a;
+    public final int b;
     public final int c;
     public final int d;
     public final int e;
-    public final int f;
 
-    public xd3(pd9 pd9Var, pd9 pd9Var2, int i, int i2, int i3, int i4) {
-        this.a = pd9Var;
-        this.b = pd9Var2;
-        this.c = i;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
-    }
-
-    public final String toString() {
-        return "ChangeInfo{oldHolder=" + this.a + ", newHolder=" + this.b + ", fromX=" + this.c + ", fromY=" + this.d + ", toX=" + this.e + ", toY=" + this.f + '}';
+    public xd3(ue9 ue9Var, int i, int i2, int i3, int i4) {
+        this.a = ue9Var;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 }

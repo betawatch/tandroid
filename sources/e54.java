@@ -5,7 +5,7 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.Set;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class e54 implements Set, Serializable {
     public static final e54 a = new e54();
@@ -79,7 +79,7 @@ public final class e54 implements Set, Serializable {
     @Override // java.util.Set, java.util.Collection
     public final Object[] toArray(Object[] objArr) {
         objArr.getClass();
-        return lb3.c(this, objArr);
+        return kb3.c(this, objArr);
     }
 
     public final String toString() {
@@ -88,6 +88,6 @@ public final class e54 implements Set, Serializable {
 
     @Override // java.util.Set, java.util.Collection
     public final Object[] toArray() {
-        return lb3.b(this);
+        return kb3.b(this);
     }
 }

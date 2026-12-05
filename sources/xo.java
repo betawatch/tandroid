@@ -14,34 +14,34 @@ import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.widget.AutoCompleteTextView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public class xo extends AutoCompleteTextView implements xyb {
+public class xo extends AutoCompleteTextView implements m0c {
     public static final int[] d = {R.attr.popupBackground};
-    public final kx4 a;
+    public final sx4 a;
     public final cr b;
-    public final o17 c;
+    public final y17 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public xo(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
-        vyb.a(context);
-        ywb.a(getContext(), this);
-        ys9 v = ys9.v(getContext(), attributeSet, d, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
-        if (((TypedArray) v.c).hasValue(0)) {
-            setDropDownBackgroundDrawable(v.o(0));
+        k0c.a(context);
+        pyb.a(getContext(), this);
+        du9 u = du9.u(getContext(), attributeSet, d, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
+        if (((TypedArray) u.c).hasValue(0)) {
+            setDropDownBackgroundDrawable(u.l(0));
         }
-        v.y();
-        kx4 kx4Var = new kx4(this);
-        this.a = kx4Var;
-        kx4Var.h(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
+        u.x();
+        sx4 sx4Var = new sx4(this);
+        this.a = sx4Var;
+        sx4Var.h(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
         cr crVar = new cr(this);
         this.b = crVar;
         crVar.f(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
         crVar.b();
-        o17 o17Var = new o17(this, (byte) 4);
-        this.c = o17Var;
-        o17Var.G(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
+        y17 y17Var = new y17(this, (byte) 4);
+        this.c = y17Var;
+        y17Var.K(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
         KeyListener keyListener = getKeyListener();
         if (keyListener instanceof NumberKeyListener) {
             return;
@@ -50,9 +50,9 @@ public class xo extends AutoCompleteTextView implements xyb {
         boolean isClickable = super.isClickable();
         boolean isLongClickable = super.isLongClickable();
         int inputType = super.getInputType();
-        KeyListener F = o17Var.F(keyListener);
-        if (F != keyListener) {
-            super.setKeyListener(F);
+        KeyListener J = y17Var.J(keyListener);
+        if (J != keyListener) {
+            super.setKeyListener(J);
             super.setRawInputType(inputType);
             super.setFocusable(isFocusable);
             super.setClickable(isClickable);
@@ -63,9 +63,9 @@ public class xo extends AutoCompleteTextView implements xyb {
     @Override // android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            kx4Var.b();
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            sx4Var.b();
         }
         cr crVar = this.b;
         if (crVar != null) {
@@ -75,21 +75,21 @@ public class xo extends AutoCompleteTextView implements xyb {
 
     @Override // android.widget.TextView
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return x6f.d(super.getCustomSelectionActionModeCallback());
+        return r8f.d(super.getCustomSelectionActionModeCallback());
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            return kx4Var.f();
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            return sx4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            return kx4Var.g();
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            return sx4Var.g();
         }
         return null;
     }
@@ -105,25 +105,25 @@ public class xo extends AutoCompleteTextView implements xyb {
     @Override // android.widget.TextView, android.view.View
     public InputConnection onCreateInputConnection(EditorInfo editorInfo) {
         InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
-        uxd.a(editorInfo, onCreateInputConnection, this);
-        return this.c.H(onCreateInputConnection, editorInfo);
+        kzd.a(editorInfo, onCreateInputConnection, this);
+        return this.c.L(onCreateInputConnection, editorInfo);
     }
 
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            kx4Var.i();
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            sx4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            kx4Var.j(i);
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            sx4Var.j(i);
         }
     }
 
@@ -147,45 +147,45 @@ public class xo extends AutoCompleteTextView implements xyb {
 
     @Override // android.widget.TextView
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(x6f.e(callback, this));
+        super.setCustomSelectionActionModeCallback(r8f.e(callback, this));
     }
 
     @Override // android.widget.AutoCompleteTextView
     public void setDropDownBackgroundResource(int i) {
-        setDropDownBackgroundDrawable(vxd.a(getContext(), i));
+        setDropDownBackgroundDrawable(lzd.a(getContext(), i));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
-        this.c.R(z);
+        this.c.S(z);
     }
 
     @Override // android.widget.TextView
     public void setKeyListener(KeyListener keyListener) {
-        super.setKeyListener(this.c.F(keyListener));
+        super.setKeyListener(this.c.J(keyListener));
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            kx4Var.p(colorStateList);
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            sx4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        kx4 kx4Var = this.a;
-        if (kx4Var != null) {
-            kx4Var.q(mode);
+        sx4 sx4Var = this.a;
+        if (sx4Var != null) {
+            sx4Var.q(mode);
         }
     }
 
-    @Override // xyb
+    @Override // m0c
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         cr crVar = this.b;
         crVar.l(colorStateList);
         crVar.b();
     }
 
-    @Override // xyb
+    @Override // m0c
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         cr crVar = this.b;
         crVar.m(mode);

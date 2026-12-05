@@ -1,160 +1,194 @@
 // default package
 
+import android.content.Context;
+import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
+import java.util.ArrayList;
 import java.util.TreeSet;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class m23 implements Runnable {
-    public final /* synthetic */ int E;
-    public final /* synthetic */ he F;
+    public final /* synthetic */ boolean[] E;
+    public final /* synthetic */ fkc F;
     public final /* synthetic */ ly0 G;
+    public final /* synthetic */ he H;
+    public final /* synthetic */ hvb I;
+    public final /* synthetic */ tsb J;
+    public final /* synthetic */ Context K;
     public final /* synthetic */ boolean[] a;
     public final /* synthetic */ int[] b;
-    public final /* synthetic */ ft6 c;
-    public final /* synthetic */ String[] d;
-    public final /* synthetic */ b61 e;
-    public final /* synthetic */ cw3 f;
-    public final /* synthetic */ TreeSet h;
-    public final /* synthetic */ ex2 n;
-    public final /* synthetic */ grb r;
-    public final /* synthetic */ stb s;
-    public final /* synthetic */ int[] w;
-    public final /* synthetic */ Runnable[] x;
-    public final /* synthetic */ int[] y;
+    public final /* synthetic */ dw3 c;
+    public final /* synthetic */ TreeSet d;
+    public final /* synthetic */ String[] e;
+    public final /* synthetic */ l23 f;
+    public final /* synthetic */ dw3 h;
+    public final /* synthetic */ int[] n;
+    public final /* synthetic */ pt6 r;
+    public final /* synthetic */ b61 s;
+    public final /* synthetic */ boolean w;
+    public final /* synthetic */ int x;
+    public final /* synthetic */ TLRPC.User y;
 
-    public /* synthetic */ m23(boolean[] zArr, int[] iArr, ft6 ft6Var, String[] strArr, b61 b61Var, cw3 cw3Var, TreeSet treeSet, ex2 ex2Var, grb grbVar, stb stbVar, int[] iArr2, Runnable[] runnableArr, int[] iArr3, int i, he heVar, ly0 ly0Var) {
+    public /* synthetic */ m23(boolean[] zArr, int[] iArr, dw3 dw3Var, TreeSet treeSet, String[] strArr, l23 l23Var, dw3 dw3Var2, int[] iArr2, pt6 pt6Var, b61 b61Var, boolean z, int i, TLRPC.User user, boolean[] zArr2, fkc fkcVar, ly0 ly0Var, he heVar, hvb hvbVar, tsb tsbVar, Context context) {
         this.a = zArr;
         this.b = iArr;
-        this.c = ft6Var;
-        this.d = strArr;
-        this.e = b61Var;
-        this.f = cw3Var;
-        this.h = treeSet;
-        this.n = ex2Var;
-        this.r = grbVar;
-        this.s = stbVar;
-        this.w = iArr2;
-        this.x = runnableArr;
-        this.y = iArr3;
-        this.E = i;
-        this.F = heVar;
+        this.c = dw3Var;
+        this.d = treeSet;
+        this.e = strArr;
+        this.f = l23Var;
+        this.h = dw3Var2;
+        this.n = iArr2;
+        this.r = pt6Var;
+        this.s = b61Var;
+        this.w = z;
+        this.x = i;
+        this.y = user;
+        this.E = zArr2;
+        this.F = fkcVar;
         this.G = ly0Var;
+        this.H = heVar;
+        this.I = hvbVar;
+        this.J = tsbVar;
+        this.K = context;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
+        final dw3 dw3Var = this.h;
+        cw3 cw3Var = dw3Var.d;
         final boolean[] zArr = this.a;
-        if (zArr[0] || this.b[0] >= 0) {
+        if (zArr[0]) {
             return;
         }
-        this.c.run();
-        final String[] strArr = this.d;
-        strArr[0] = null;
-        final b61 b61Var = this.e;
-        b61Var.setLoading(false);
-        b61Var.setEnabled(false);
-        String charSequence = this.f.getText().toString();
-        StringBuilder r = en4.r(charSequence);
-        boolean a = q23.a(charSequence, "bot");
-        final TreeSet treeSet = this.h;
-        r.append((a || q23.c(charSequence, treeSet) != null) ? "" : "bot");
-        final String sb = r.toString();
-        boolean isEmpty = TextUtils.isEmpty(charSequence);
-        final ex2 ex2Var = this.n;
-        if (isEmpty) {
-            ex2Var.run();
-            return;
-        }
-        int length = sb.length();
-        final grb grbVar = this.r;
-        final stb stbVar = this.s;
-        if (length < 4 || sb.length() > 32) {
-            grbVar.setText(qf6.M0(sb.length() < 4 ? 2131743292 : 2131743293, null));
-            uub.X(grbVar.getTextView(), wtb.q7, stbVar);
-            return;
-        }
-        grbVar.setText(qf6.M0(2131743304, null));
-        uub.X(grbVar.getTextView(), wtb.B6, stbVar);
-        final int[] iArr = this.w;
-        final int i = iArr[0];
-        final Runnable[] runnableArr = this.x;
-        final int[] iArr2 = this.y;
-        final int i2 = this.E;
-        final he heVar = this.F;
-        final ly0 ly0Var = this.G;
-        Runnable runnable = new Runnable() { // from class: i23
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b = 0;
-                runnableArr[0] = null;
-                final boolean[] zArr2 = zArr;
-                if (zArr2[0]) {
-                    return;
-                }
-                final int[] iArr3 = iArr;
-                int i3 = iArr3[0];
-                final int i4 = i;
-                if (i4 == i3) {
-                    TL_bots.checkUsername checkusername = new TL_bots.checkUsername();
-                    final String str = sb;
-                    checkusername.username = str;
-                    final int i5 = i2;
-                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i5);
-                    qc qcVar = new qc(b);
-                    final int[] iArr4 = iArr2;
-                    final String[] strArr2 = strArr;
-                    final b61 b61Var2 = b61Var;
-                    final ex2 ex2Var2 = ex2Var;
-                    final TreeSet treeSet2 = treeSet;
-                    final he heVar2 = heVar;
-                    final stb stbVar2 = stbVar;
-                    final grb grbVar2 = grbVar;
-                    final ly0 ly0Var2 = ly0Var;
-                    iArr4[0] = connectionsManager.sendRequestTyped(checkusername, qcVar, new jic() { // from class: k23
-                        @Override // jic
-                        public final void a(Object obj, Object obj2) {
-                            TLRPC.Bool bool = (TLRPC.Bool) obj;
-                            TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                            if (zArr2[0]) {
-                                return;
+        final int[] iArr = this.b;
+        if (iArr[0] < 0) {
+            final dw3 dw3Var2 = this.c;
+            String charSequence = dw3Var2.getText().toString();
+            StringBuilder s = tg4.s(charSequence);
+            boolean a = p23.a(charSequence, "bot");
+            final TreeSet treeSet = this.d;
+            s.append((a || p23.c(charSequence, treeSet) != null) ? "" : "bot");
+            String sb = s.toString();
+            final String[] strArr = this.e;
+            if (!TextUtils.equals(strArr[0], sb)) {
+                this.f.run();
+                return;
+            }
+            String trim = cw3Var.getText().toString().trim();
+            boolean isEmpty = TextUtils.isEmpty(trim);
+            final int[] iArr2 = this.n;
+            if (isEmpty) {
+                int i = -iArr2[0];
+                iArr2[0] = i;
+                pl.C3(i, dw3Var, null);
+                return;
+            }
+            this.r.run();
+            final b61 b61Var = this.s;
+            b61Var.setLoading(true);
+            b61Var.setEnabled(false);
+            cw3Var.setEnabled(false);
+            dw3Var2.d.setEnabled(false);
+            final TL_bots.createBot createbot = new TL_bots.createBot();
+            createbot.via_deeplink = this.w;
+            createbot.username = strArr[0];
+            createbot.name = trim;
+            final int i2 = this.x;
+            kh7 s1 = kh7.s1(i2);
+            final TLRPC.User user = this.y;
+            createbot.manager_id = s1.q1(user);
+            ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
+            qc qcVar = new qc((byte) 0);
+            final boolean[] zArr2 = this.E;
+            final fkc fkcVar = this.F;
+            final ly0 ly0Var = this.G;
+            final he heVar = this.H;
+            final hvb hvbVar = this.I;
+            final tsb tsbVar = this.J;
+            final Context context = this.K;
+            iArr[0] = connectionsManager.sendRequestTyped(createbot, qcVar, new yjc() { // from class: i23
+                @Override // yjc
+                public final void a(Object obj, Object obj2) {
+                    String r;
+                    TLRPC.User user2 = (TLRPC.User) obj;
+                    TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                    if (zArr[0]) {
+                        return;
+                    }
+                    iArr[0] = -1;
+                    b61 b61Var2 = b61Var;
+                    b61Var2.setLoading(false);
+                    b61Var2.setEnabled(true);
+                    dw3Var.d.setEnabled(true);
+                    dw3Var2.d.setEnabled(true);
+                    int i3 = i2;
+                    ly0 ly0Var2 = ly0Var;
+                    if (user2 != null) {
+                        zArr2[0] = true;
+                        kh7.s1(i3).j4(user2, false, false);
+                        ArrayList arrayList = new ArrayList();
+                        arrayList.add(user2);
+                        ak7.a0(i3).o1(arrayList, null, false, false);
+                        fkcVar.a(user2);
+                        ly0Var2.dismiss();
+                        return;
+                    }
+                    if (tL_error != null) {
+                        String str = createbot.username;
+                        String str2 = tL_error.text;
+                        TreeSet treeSet2 = treeSet;
+                        he heVar2 = heVar;
+                        hvb hvbVar2 = hvbVar;
+                        CharSequence d = p23.d(i3, str, treeSet2, str2, heVar2, hvbVar2);
+                        if (d != null) {
+                            strArr[0] = null;
+                            b61Var2.setEnabled(false);
+                            tsb tsbVar2 = tsbVar;
+                            tsbVar2.setText(d);
+                            jwb.X(tsbVar2.getTextView(), lvb.q7, hvbVar2);
+                            int[] iArr3 = iArr2;
+                            int i4 = -iArr3[0];
+                            iArr3[0] = i4;
+                            pl.C3(i4, tsbVar2, null);
+                        } else if ("BOT_CREATE_LIMIT_EXCEEDED".equalsIgnoreCase(tL_error.text)) {
+                            tr trVar = kh7.s1(i3).n4;
+                            boolean p = nic.h(i3).p();
+                            c41 c41Var = new c41(ly0Var2.E, hvbVar2);
+                            String M0 = ag6.M0(2131751692, null);
+                            SpannableStringBuilder M2 = pl.M2(p ? ag6.a0(null, null, 2131751695, Integer.valueOf(trVar.Z.f())) : ag6.a0(null, null, 2131751694, Integer.valueOf(trVar.Z.f()), Integer.valueOf(trVar.Y.f())), lvb.v0(lvb.xj, hvbVar2), new yx0(ly0Var2, (byte) 3));
+                            yw2 yw2Var = new yw2(ly0Var2, context, (byte) 7);
+                            int t = pl.t(M2, "@BotFather");
+                            if (t >= 0) {
+                                M2.setSpan(new r1((Object) hvbVar2, (Runnable) yw2Var, (byte) 6), t, t + 10, 33);
                             }
-                            if (i4 == iArr3[0]) {
-                                iArr4[0] = -1;
-                                boolean z = bool instanceof TLRPC.TL_boolTrue;
-                                String str2 = str;
-                                b61 b61Var3 = b61Var2;
-                                if (z) {
-                                    strArr2[0] = str2;
-                                    b61Var3.setEnabled(true);
-                                    ex2Var2.run();
-                                    return;
+                            u31 I = c41Var.I(R.raw.error, M0, M2);
+                            I.j = 8000;
+                            I.j();
+                        } else {
+                            String str3 = tL_error.text;
+                            if (str3 != null && str3.startsWith("FLOOD_WAIT_")) {
+                                new c41(ly0Var2.E, hvbVar2).I(R.raw.error, ag6.M0(2131751692, null), ag6.a0(null, null, 2131751693, ag6.z(Integer.parseInt(tL_error.text.substring(11))))).j();
+                            } else if ("MANAGER_PERMISSION_MISSING".equalsIgnoreCase(tL_error.text)) {
+                                TLRPC.User user3 = user;
+                                if (TextUtils.isEmpty(bjc.p(user3))) {
+                                    r = bjc.r(user3);
+                                } else {
+                                    r = "@" + bjc.p(user3);
                                 }
-                                String str3 = tL_error == null ? "USERNAME_OCCUPIED" : tL_error.text;
-                                int i6 = i5;
-                                TreeSet treeSet3 = treeSet2;
-                                he heVar3 = heVar2;
-                                stb stbVar3 = stbVar2;
-                                CharSequence d = q23.d(i6, str2, treeSet3, str3, heVar3, stbVar3);
-                                CharSequence M0 = d != null ? d : qf6.M0(2131751684, null);
-                                grb grbVar3 = grbVar2;
-                                grbVar3.setText(M0);
-                                uub.X(grbVar3.getTextView(), wtb.q7, stbVar3);
-                                if (d != null || tL_error == null) {
-                                    return;
-                                }
-                                b61Var3.setEnabled(true);
-                                op8.u(ly0Var2.E, stbVar3, tL_error, false);
+                                new c41(ly0Var2.E, hvbVar2).Q(R.raw.error, 36, pl.N2(lvb.v0(lvb.xj, hvbVar2), ag6.a0(null, null, 2131751687, r))).j();
+                            } else {
+                                xq8.u(ly0Var2.E, hvbVar2, tL_error, false);
                             }
                         }
-                    });
+                        pl.v1(ly0Var2.getCurrentFocus());
+                    }
                 }
-            }
-        };
-        runnableArr[0] = runnable;
-        pl.f3(runnable, 300L);
+            }, 1024);
+        }
     }
 }

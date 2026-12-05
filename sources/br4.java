@@ -1,34 +1,20 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
+import android.graphics.Typeface;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public class br4 extends CharacterStyle implements UpdateAppearance {
-    public int a;
-    public int b;
-    public float c;
-    public final stb d;
-
-    public br4(int i, stb stbVar) {
-        this.c = 1.0f;
-        this.b = i;
-        this.d = stbVar;
-    }
-
-    @Override // android.text.style.CharacterStyle
-    public void updateDrawState(TextPaint textPaint) {
-        this.a = wtb.p1(this.c, wtb.v0(this.b, this.d));
-        int color = textPaint.getColor();
-        int i = this.a;
-        if (color != i) {
-            textPaint.setColor(i);
-        }
-    }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class br4 {
+    public final Typeface a;
+    public final int b;
 
     public br4(int i) {
-        this(i, null);
+        this.a = null;
+        this.b = i;
+    }
+
+    public br4(Typeface typeface) {
+        this.a = typeface;
+        this.b = 0;
     }
 }

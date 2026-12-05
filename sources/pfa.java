@@ -1,23 +1,130 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.content.Context;
+import android.os.Parcel;
+import android.os.RemoteException;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public interface pfa {
-    void a(iea ieaVar, int i);
+public abstract class pfa {
+    public static final ui6 b = new ui6("Session", null);
+    public final hnd a;
 
-    void b(iea ieaVar);
+    public pfa(Context context, String str, String str2) {
+        hnd hndVar;
+        try {
+            hndVar = sjd.b(context).b0(str, str2, new qid(this));
+        } catch (RemoteException | pl7 e) {
+            sjd.a.a(e, "Unable to call %s on %s.", "newSessionImpl", okd.class.getSimpleName());
+            hndVar = null;
+        }
+        this.a = hndVar;
+    }
 
-    void c(iea ieaVar, int i);
+    public final String a() {
+        n4f.e("Must be called from the main thread.");
+        hnd hndVar = this.a;
+        if (hndVar != null) {
+            try {
+                umd umdVar = (umd) hndVar;
+                Parcel T = umdVar.T(umdVar.R(), 3);
+                String readString = T.readString();
+                T.recycle();
+                return readString;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "getSessionId", hnd.class.getSimpleName());
+            }
+        }
+        return null;
+    }
 
-    void d(iea ieaVar);
+    public final boolean b() {
+        n4f.e("Must be called from the main thread.");
+        hnd hndVar = this.a;
+        if (hndVar != null) {
+            try {
+                umd umdVar = (umd) hndVar;
+                Parcel T = umdVar.T(umdVar.R(), 5);
+                int i = itd.a;
+                boolean z = T.readInt() != 0;
+                T.recycle();
+                return z;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "isConnected", hnd.class.getSimpleName());
+            }
+        }
+        return false;
+    }
 
-    void f(iea ieaVar, boolean z);
+    public final boolean c() {
+        n4f.e("Must be called from the main thread.");
+        hnd hndVar = this.a;
+        if (hndVar != null) {
+            try {
+                umd umdVar = (umd) hndVar;
+                Parcel T = umdVar.T(umdVar.R(), 6);
+                int i = itd.a;
+                boolean z = T.readInt() != 0;
+                T.recycle();
+                return z;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "isConnecting", hnd.class.getSimpleName());
+            }
+        }
+        return false;
+    }
 
-    void j(iea ieaVar, int i);
+    public final void d(int i) {
+        hnd hndVar = this.a;
+        if (hndVar == null) {
+            return;
+        }
+        try {
+            umd umdVar = (umd) hndVar;
+            Parcel R = umdVar.R();
+            R.writeInt(i);
+            umdVar.V(R, 13);
+        } catch (RemoteException e) {
+            b.a(e, "Unable to call %s on %s.", "notifySessionEnded", hnd.class.getSimpleName());
+        }
+    }
 
-    void k(iea ieaVar, int i);
+    public final int e() {
+        n4f.e("Must be called from the main thread.");
+        hnd hndVar = this.a;
+        if (hndVar != null) {
+            try {
+                umd umdVar = (umd) hndVar;
+                Parcel T = umdVar.T(umdVar.R(), 17);
+                int readInt = T.readInt();
+                T.recycle();
+                if (readInt >= 211100000) {
+                    umd umdVar2 = (umd) hndVar;
+                    Parcel T2 = umdVar2.T(umdVar2.R(), 18);
+                    int readInt2 = T2.readInt();
+                    T2.recycle();
+                    return readInt2;
+                }
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "getSessionStartType", hnd.class.getSimpleName());
+            }
+        }
+        return 0;
+    }
 
-    void m(iea ieaVar, String str);
-
-    void o(iea ieaVar, String str);
+    public final dp5 f() {
+        hnd hndVar = this.a;
+        if (hndVar != null) {
+            try {
+                umd umdVar = (umd) hndVar;
+                Parcel T = umdVar.T(umdVar.R(), 1);
+                dp5 T2 = ix7.T(T.readStrongBinder());
+                T.recycle();
+                return T2;
+            } catch (RemoteException e) {
+                b.a(e, "Unable to call %s on %s.", "getWrappedObject", hnd.class.getSimpleName());
+            }
+        }
+        return null;
+    }
 }

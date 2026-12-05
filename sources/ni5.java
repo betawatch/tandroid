@@ -1,43 +1,42 @@
 // default package
 
-import android.animation.ValueAnimator;
+import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class ni5 implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ni5 implements gr3 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pi5 b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ ni5(pi5 pi5Var, byte b) {
+    public /* synthetic */ ni5(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = pi5Var;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        jw1 jw1Var;
-        su suVar;
-        byte b = this.a;
-        pi5 pi5Var = this.b;
-        switch (b) {
+    @Override // gr3
+    public final void dispose() {
+        switch (this.a) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pi5Var.x = floatValue;
-                pi5Var.e.setTranslationY(floatValue * pl.M(48.0f));
-                pi5Var.e.setPadding(0, 0, 0, (int) (pi5Var.x * pl.M(48.0f)));
-                break;
+                oi5 oi5Var = (oi5) this.b;
+                oi5Var.c.removeCallbacks((a0c) this.c);
+                return;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pi5Var.F = floatValue2;
-                pi5Var.n.setScaleX(pl.T1(0.95f, 1.0f, floatValue2));
-                pi5Var.n.setScaleY(pl.T1(0.95f, 1.0f, pi5Var.F));
-                ks1 ks1Var = pi5Var.f;
-                if (ks1Var != null && (jw1Var = ks1Var.a) != null && (suVar = jw1Var.a4) != null) {
-                    suVar.setScaleX(pl.T1(1.0f, 0.95f, pi5Var.F));
-                    pi5Var.f.a.a4.setScaleY(pl.T1(1.0f, 0.95f, pi5Var.F));
+                String str = (String) this.b;
+                pn7 pn7Var = (pn7) this.c;
+                synchronized (qn7.b) {
+                    LinkedHashMap linkedHashMap = qn7.c;
+                    qn7 qn7Var = (qn7) linkedHashMap.get(str);
+                    if (qn7Var != null) {
+                        qn7Var.a.remove(pn7Var);
+                        if (qn7Var.a.isEmpty()) {
+                            linkedHashMap.remove(str);
+                            qn7Var.stopWatching();
+                        }
+                    }
                 }
-                pi5Var.h.setAlpha(pi5Var.F);
-                break;
+                return;
         }
     }
 }

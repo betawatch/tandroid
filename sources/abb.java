@@ -1,30 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class abb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xbb b;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
 
-    public /* synthetic */ abb(xbb xbbVar, byte b) {
-        this.a = b;
-        this.b = xbbVar;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class abb extends CharacterStyle implements UpdateAppearance {
+    public final int a;
+    public final hvb b;
+
+    public abb(int i, hvb hvbVar) {
+        this.a = i;
+        this.b = hvbVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xbb xbbVar = this.b;
-        switch (b) {
-            case 0:
-                xbbVar.s = true;
-                xbbVar.l.edit().putBoolean("read_loaded", true).apply();
-                break;
-            case 1:
-            default:
-                xbbVar.R = false;
-                xbbVar.S = null;
-                break;
-        }
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(lvb.v0(this.a, this.b));
+        textPaint.setUnderlineText(true);
     }
 }

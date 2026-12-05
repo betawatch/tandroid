@@ -1,60 +1,71 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class i9b extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ k9b c;
+public final class i9b {
+    public final cm a;
+    public qo2 b;
 
-    public /* synthetic */ i9b(k9b k9bVar, boolean z, byte b) {
-        this.a = b;
-        this.c = k9bVar;
-        this.b = z;
+    public i9b(int i, View view) {
+        this.a = new cm(pl.M(i), view);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        k9b k9bVar = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    k9bVar.h.setVisibility(4);
-                    break;
-                }
-                break;
-            default:
-                if (!z) {
-                    k9bVar.y.setVisibility(4);
-                    break;
-                }
-                break;
-        }
+    public final cm a(TLObject tLObject, int i, boolean z) {
+        return tLObject instanceof TLRPC.User ? b((TLRPC.User) tLObject, null, i, z) : tLObject instanceof TLRPC.Chat ? b(null, (TLRPC.Chat) tLObject, i, z) : b(null, null, i, z);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
-        k9b k9bVar = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                if (z) {
-                    k9bVar.h.setVisibility(0);
-                    break;
+    public final cm b(TLRPC.User user, TLRPC.Chat chat, int i, boolean z) {
+        cm cmVar = this.a;
+        if (chat != null) {
+            if (chat.verified) {
+                qo2 qo2Var = this.b;
+                if (qo2Var == null) {
+                    qo2Var = new qo2(lvb.e1, lvb.i1);
                 }
-                break;
-            default:
-                if (z) {
-                    k9bVar.y.setVisibility(0);
-                    break;
-                }
-                break;
+                this.b = qo2Var;
+                cmVar.g(qo2Var, z);
+                cmVar.k(null);
+                return cmVar;
+            }
+            if (uh3.f(chat.emoji_status) != 0) {
+                cmVar.j(uh3.f(chat.emoji_status), z);
+                cmVar.k(Integer.valueOf(i));
+                return cmVar;
+            }
         }
+        if (user != null) {
+            if (user.verified) {
+                qo2 qo2Var2 = this.b;
+                if (qo2Var2 == null) {
+                    qo2Var2 = new qo2(lvb.e1, lvb.i1);
+                }
+                this.b = qo2Var2;
+                cmVar.g(qo2Var2, z);
+                cmVar.k(null);
+                return cmVar;
+            }
+            if (uh3.f(user.emoji_status) != 0) {
+                cmVar.j(uh3.f(user.emoji_status), z);
+                cmVar.k(Integer.valueOf(i));
+                return cmVar;
+            }
+            if (user.premium) {
+                cmVar.g(qr8.d().e, z);
+                cmVar.k(Integer.valueOf(i));
+                return cmVar;
+            }
+        }
+        cmVar.g(null, z);
+        cmVar.k(null);
+        return cmVar;
+    }
+
+    public i9b(FrameLayout frameLayout) {
+        this(18, frameLayout);
     }
 }

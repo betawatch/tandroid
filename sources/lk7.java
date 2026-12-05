@@ -1,45 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import java.util.Arrays;
+import java.util.List;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class lk7 {
-    public final vk7 a;
-    public final int b;
-    public final int c;
-    public final byte d;
-    public final lk7 e;
-    public final int f;
+    public final jk7[] a;
+    public final long b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public lk7(qk4 qk4Var, vk7 vk7Var, int i, int i2, int i3, lk7 lk7Var, yjc yjcVar) {
-        this.a = vk7Var;
-        this.b = i;
-        vk7 vk7Var2 = vk7.h;
-        int i4 = (vk7Var == vk7Var2 || lk7Var == null) ? i2 : lk7Var.c;
-        this.c = i4;
-        this.d = i3;
-        this.e = lk7Var;
-        boolean z = false;
-        int i5 = lk7Var != null ? lk7Var.f : 0;
-        if ((vk7Var == vk7Var2 && lk7Var == null && i4 != 0) || (lk7Var != null && i4 != lk7Var.c)) {
-            z = true;
+    public lk7(List list) {
+        this((jk7[]) list.toArray(new jk7[0]));
+    }
+
+    public final lk7 a(jk7... jk7VarArr) {
+        if (jk7VarArr.length == 0) {
+            return this;
         }
-        i5 = (lk7Var == null || vk7Var != lk7Var.a || z) ? i5 + vk7Var.a(yjcVar) + 4 : i5;
-        int ordinal = vk7Var.ordinal();
-        if (ordinal != 1) {
-            if (ordinal == 2) {
-                i5 += i3 != 1 ? 11 : 6;
-            } else if (ordinal == 4) {
-                i5 += ((String) qk4Var.b).substring(i, i3 + i).getBytes(((av3) qk4Var.c).a[i2].charset()).length << 3;
-                if (z) {
-                    i5 += 12;
-                }
-            } else if (ordinal == 6) {
-                i5 += 13;
+        String str = wjc.a;
+        jk7[] jk7VarArr2 = this.a;
+        Object[] copyOf = Arrays.copyOf(jk7VarArr2, jk7VarArr2.length + jk7VarArr.length);
+        System.arraycopy(jk7VarArr, 0, copyOf, jk7VarArr2.length, jk7VarArr.length);
+        return new lk7(this.b, (jk7[]) copyOf);
+    }
+
+    public final lk7 b(lk7 lk7Var) {
+        return lk7Var == null ? this : a(lk7Var.a);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && lk7.class == obj.getClass()) {
+            lk7 lk7Var = (lk7) obj;
+            if (Arrays.equals(this.a, lk7Var.a) && this.b == lk7Var.b) {
+                return true;
             }
-        } else {
-            i5 += i3 != 1 ? i3 == 2 ? 7 : 10 : 4;
         }
-        this.f = i5;
+        return false;
+    }
+
+    public final int hashCode() {
+        return h1f.b(this.b) + (Arrays.hashCode(this.a) * 31);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("entries=");
+        sb.append(Arrays.toString(this.a));
+        long j = this.b;
+        sb.append(j == -9223372036854775807L ? "" : wx6.n(j, ", presentationTimeUs="));
+        return sb.toString();
+    }
+
+    public lk7(long j, jk7... jk7VarArr) {
+        this.b = j;
+        this.a = jk7VarArr;
+    }
+
+    public lk7(jk7... jk7VarArr) {
+        this(-9223372036854775807L, jk7VarArr);
     }
 }

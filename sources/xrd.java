@@ -1,11 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class xrd {
-    public static final /* synthetic */ int a = 0;
-
-    static {
-        xrd.class.getClassLoader();
-    }
+    public static final ab4[] a = {new ab4("app_client", 4), new ab4("carrier_auth", 1), new ab4("wear3_oem_companion", 1), new ab4("wear_consent", 2), new ab4("wear_consent_recordoptin", 1), new ab4("wear_consent_supervised", 1), new ab4("wear_fast_pair_account_key_sync", 1), new ab4("wear_get_related_configs", 1), new ab4("wear_get_node_id", 1), new ab4("wear_retry_connection", 1), new ab4("wear_set_cloud_sync_setting_by_node", 1), new ab4("wear_update_config", 1), new ab4("wear_update_connection_retry_strategy", 1), new ab4("wearable_services", 1)};
 }

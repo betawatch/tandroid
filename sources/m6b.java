@@ -1,82 +1,132 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.TextUtils;
+import android.text.style.ImageSpan;
 import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashMap;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class m6b extends woc {
-    public boolean W;
-    public final /* synthetic */ p7b a0;
+public final class m6b extends LinearLayout {
+    public static HashMap F;
+    public boolean E;
+    public final int a;
+    public final pc0 b;
+    public final bf0 c;
+    public final bf0 d;
+    public int e;
+    public final TextView f;
+    public final LinearLayout.LayoutParams h;
+    public final ya6 n;
+    public final TextView r;
+    public final TextView s;
+    public final SpannableString w;
+    public final SpannableString x;
+    public boolean y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m6b(p7b p7bVar, Activity activity) {
-        super(activity, null);
-        this.a0 = p7bVar;
+    public m6b(int i, hvb hvbVar, Context context) {
+        super(context);
+        this.e = 1;
+        this.a = i;
+        setOrientation(0);
+        b91 b91Var = new b91(this, context, hvbVar);
+        addView(b91Var, j0f.p(72, -1, 0.0f, rt7.z1));
+        bf0 bf0Var = new bf0(context);
+        this.d = bf0Var;
+        bf0Var.setRoundRadius(pl.M(46.0f));
+        b91Var.addView(bf0Var, j0f.d(46, 46.0f, 16, 13.0f, 0.0f, 13.0f, 0.0f));
+        this.b = new pc0((hvb) null);
+        bf0 bf0Var2 = new bf0(context);
+        this.c = bf0Var2;
+        bf0Var2.setRoundRadius(pl.M(46.0f));
+        b91Var.addView(bf0Var2, j0f.d(46, 46.0f, 16, 13.0f, 0.0f, 13.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(19);
+        addView(linearLayout, j0f.p(-2, -1, 1.0f, rt7.D1));
+        TextView textView = new TextView(context);
+        this.f = textView;
+        textView.setTypeface(pl.o());
+        int i2 = lvb.G6;
+        jwb.X(textView, i2, hvbVar);
+        textView.setTextSize(1, 16.0f);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setSingleLine(true);
+        LinearLayout.LayoutParams k = j0f.k(0.0f, 0.0f, 0.0f, 4.33f, -1, -2);
+        this.h = k;
+        linearLayout.addView(textView, k);
+        ya6 ya6Var = new ya6(context, null);
+        this.n = ya6Var;
+        jwb.X(ya6Var, i2, hvbVar);
+        ya6Var.setTextSize(1, 13.0f);
+        ya6Var.setEllipsize(truncateAt);
+        ya6Var.setSingleLine(true);
+        linearLayout.addView(ya6Var, j0f.k(0.0f, 0.0f, 0.0f, 0.33f, -1, -2));
+        TextView textView2 = new TextView(context);
+        this.r = textView2;
+        jwb.X(textView2, lvb.z6, hvbVar);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setEllipsize(truncateAt);
+        textView2.setSingleLine(true);
+        linearLayout.addView(textView2, j0f.o(-1, -2));
+        TextView textView3 = new TextView(context);
+        this.s = textView3;
+        textView3.setTypeface(pl.o());
+        textView3.setTextSize(1, 15.3f);
+        textView3.setGravity(5);
+        addView(textView3, j0f.q(-2, -2, 0.0f, 21, 8, 0, 20, 0));
+        SpannableString spannableString = new SpannableString("⭐️");
+        this.w = spannableString;
+        Drawable e = a10.e(context, R.drawable.star_small_inner);
+        e.setBounds(0, 0, pl.M(21.0f), pl.M(21.0f));
+        spannableString.setSpan(new ImageSpan(e), 0, spannableString.length(), 33);
+        SpannableString spannableString2 = new SpannableString("TON");
+        this.x = spannableString2;
+        no2 no2Var = new no2(0, a10.e(context, R.drawable.mini_gram_72));
+        no2Var.d = false;
+        no2Var.c(pl.M(18.0f));
+        no2Var.s = pl.M(0.5f);
+        spannableString2.setSpan(no2Var, 0, spannableString2.length(), 33);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            p7b p7bVar = this.a0;
-            if (p7bVar.k0 != null) {
-                View currentView = getCurrentView();
-                kk1 kk1Var = p7bVar.k0;
-                if (currentView == kk1Var) {
-                    boolean H = kk1Var.H(motionEvent.getX() - p7bVar.k0.getX(), motionEvent.getY() - p7bVar.k0.getY());
-                    kk1Var.Q0 = H;
-                    if (H && kk1Var.a1.b.canScrollHorizontally(-1)) {
-                        z = true;
-                        this.W = z;
-                    }
-                }
-            }
-            z = false;
-            this.W = z;
+    public static qo2 a(int i, String str) {
+        if (i != 44) {
+            return aga.a(i, str);
         }
-        try {
-            boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
-            if (actionMasked != 1 && actionMasked != 3) {
-                return dispatchTouchEvent;
-            }
-            this.W = false;
-            return dispatchTouchEvent;
-        } catch (Throwable th) {
-            if (actionMasked == 1 || actionMasked == 3) {
-                this.W = false;
-            }
-            throw th;
+        HashMap hashMap = F;
+        if (hashMap == null) {
+            hashMap = new HashMap();
+            F = hashMap;
+        }
+        qo2 qo2Var = (qo2) hashMap.get(str);
+        if (qo2Var != null) {
+            return qo2Var;
+        }
+        HashMap hashMap2 = F;
+        qo2 a = aga.a(44, str);
+        hashMap2.put(str, a);
+        return a;
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.E) {
+            canvas.drawRect(ag6.a0 ? 0.0f : pl.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ag6.a0 ? pl.M(72.0f) : 0), getMeasuredHeight(), lvb.j0);
         }
     }
 
-    @Override // woc, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return !this.W && super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // woc, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.W && A(motionEvent);
-    }
-
-    @Override // woc
-    public final void t() {
-        p7b p7bVar = this.a0;
-        p7bVar.p0(p7bVar.i0.getCurrentPosition(), true);
-        p7bVar.q0(false, 0.0f);
-    }
-
-    @Override // woc
-    public final void v(boolean z) {
-        p7b p7bVar = this.a0;
-        float positionAnimated = p7bVar.i0.getPositionAnimated();
-        p7bVar.q0(!z, positionAnimated);
-        if (z) {
-            return;
-        }
-        p7bVar.p0(Math.round(positionAnimated), true);
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(this.y ? 71.0f : 58.0f), TLObject.FLAG_30));
     }
 }

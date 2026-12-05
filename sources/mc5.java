@@ -1,149 +1,33 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Shader;
-import android.os.SystemClock;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class mc5 extends ura {
-    public LinearGradient N0;
-    public int O0;
-    public final Matrix P0;
-    public float Q0;
-    public float R0;
-    public float S0;
-    public float T0;
-    public float U0;
-    public long V0;
-    public final /* synthetic */ fd5 W0;
+public final class mc5 implements nt7 {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ k5 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mc5(fd5 fd5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.W0 = fd5Var;
-        this.P0 = new Matrix();
-        this.Q0 = -1.0f;
+    public mc5(long j, LaunchActivity launchActivity, k5 k5Var) {
+        this.a = j;
+        this.b = launchActivity;
+        this.c = k5Var;
     }
 
-    @Override // ura
-    public final void d(int i) {
-        super.d(i);
-        int textWidth = getTextWidth();
-        if (textWidth != this.O0) {
-            float f = textWidth;
-            this.U0 = 1.3f * f;
-            float textHeight = getTextHeight();
-            float f2 = f * 2.0f;
-            int w0 = wtb.w0(null, wtb.Zh, false);
-            int w02 = wtb.w0(null, wtb.bi, false);
-            int i2 = wtb.ai;
-            this.N0 = new LinearGradient(0.0f, textHeight, f2, 0.0f, new int[]{w0, w02, wtb.w0(null, i2, false), wtb.w0(null, i2, false)}, new float[]{0.0f, 0.38f, 0.76f, 1.0f}, Shader.TileMode.CLAMP);
-            getPaint().setShader(this.N0);
-            this.O0 = textWidth;
+    @Override // nt7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        le2 le2Var;
+        TLRPC.GroupCall groupCall;
+        if (VoIPService.getSharedInstance() != null) {
+            rt7.e().n(this, rt7.w2);
+            VoIPService sharedInstance = VoIPService.getSharedInstance();
+            if (sharedInstance == null || (le2Var = sharedInstance.groupCall) == null || (groupCall = le2Var.b) == null || groupCall.id != this.a || this.b.isFinishing()) {
+                return;
+            }
+            nd5.N0(this.b, this.c, null, null, false, null);
         }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0060  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x00bc  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x008e  */
-    @Override // ura, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onDraw(Canvas canvas) {
-        float f;
-        long j;
-        float f2;
-        float f3;
-        float h;
-        float f4;
-        if (this.N0 != null) {
-            fd5 fd5Var = this.W0;
-            me2 me2Var = fd5Var.P2;
-            if (me2Var != null && me2Var.k()) {
-                long currentTimeMillis = (fd5Var.P2.b.schedule_date * 1000) - ConnectionsManager.getInstance(fd5Var.j1.a).getCurrentTimeMillis();
-                if (currentTimeMillis < 0) {
-                    f = 1.0f;
-                } else if (currentTimeMillis < 5000) {
-                    f = 1.0f - (currentTimeMillis / 5000.0f);
-                }
-                Matrix matrix = this.P0;
-                matrix.reset();
-                matrix.postTranslate((-this.O0) * 0.7f * f, 0.0f);
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                j = elapsedRealtime - this.V0;
-                if (j > 20) {
-                    j = 17;
-                }
-                this.V0 = elapsedRealtime;
-                f2 = this.S0;
-                if (f2 != 0.0f || this.T0 >= f2) {
-                    SecureRandom secureRandom = Utilities.b;
-                    this.S0 = secureRandom.nextInt(es7.d3) + 1500;
-                    this.T0 = 0.0f;
-                    f3 = this.Q0;
-                    if (f3 == -1.0f) {
-                        f3 = ((secureRandom.nextInt(100) - 50) * 0.2f) / 50.0f;
-                        this.Q0 = f3;
-                    }
-                    this.R0 = f3;
-                    this.Q0 = ((secureRandom.nextInt(100) - 50) * 0.2f) / 50.0f;
-                }
-                float f5 = j;
-                h = zt2.h(f5 * 0.02f, fd5Var.E2, 1.0f * f5, this.T0);
-                this.T0 = h;
-                f4 = this.S0;
-                if (h > f4) {
-                    this.T0 = f4;
-                    h = f4;
-                }
-                float interpolation = k63.g.getInterpolation(h / f4);
-                float f6 = this.U0;
-                float f7 = this.R0;
-                matrix.postTranslate(((((this.Q0 - f7) * interpolation) + f7) * f6) - (f6 / 2.0f), 0.0f);
-                this.N0.setLocalMatrix(matrix);
-                invalidate();
-            }
-            f = 0.0f;
-            Matrix matrix2 = this.P0;
-            matrix2.reset();
-            matrix2.postTranslate((-this.O0) * 0.7f * f, 0.0f);
-            long elapsedRealtime2 = SystemClock.elapsedRealtime();
-            j = elapsedRealtime2 - this.V0;
-            if (j > 20) {
-            }
-            this.V0 = elapsedRealtime2;
-            f2 = this.S0;
-            if (f2 != 0.0f) {
-            }
-            SecureRandom secureRandom2 = Utilities.b;
-            this.S0 = secureRandom2.nextInt(es7.d3) + 1500;
-            this.T0 = 0.0f;
-            f3 = this.Q0;
-            if (f3 == -1.0f) {
-            }
-            this.R0 = f3;
-            this.Q0 = ((secureRandom2.nextInt(100) - 50) * 0.2f) / 50.0f;
-            float f52 = j;
-            h = zt2.h(f52 * 0.02f, fd5Var.E2, 1.0f * f52, this.T0);
-            this.T0 = h;
-            f4 = this.S0;
-            if (h > f4) {
-            }
-            float interpolation2 = k63.g.getInterpolation(h / f4);
-            float f62 = this.U0;
-            float f72 = this.R0;
-            matrix2.postTranslate(((((this.Q0 - f72) * interpolation2) + f72) * f62) - (f62 / 2.0f), 0.0f);
-            this.N0.setLocalMatrix(matrix2);
-            invalidate();
-        }
-        super.onDraw(canvas);
     }
 }

@@ -1,158 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class m29 extends Drawable {
-    public final Drawable a;
-    public final Drawable b;
-    public final Paint c;
-    public final RectF d;
+public final class m29 {
+    public Paint a;
+    public Paint b;
+    public float c;
+    public int d;
     public int e;
-    public long f;
-    public float g;
-    public boolean h;
-    public boolean i;
+    public float f;
 
-    public m29(Context context) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = new RectF();
-        this.e = 0;
-        this.a = a10.e(context, R.drawable.outline_shield_plain_24);
-        this.b = a10.e(context, R.drawable.outline_shield_check);
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(pl.M(1.66f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        this.f = SystemClock.elapsedRealtime();
-    }
-
-    public final void a(Drawable drawable) {
-        Rect bounds = getBounds();
-        drawable.setBounds(dq1.A(2, bounds.centerX(), drawable), dq1.y(2, bounds.centerY(), drawable), dq1.w(2, bounds.centerX(), drawable), dq1.j(2, bounds.centerY(), drawable));
-    }
-
-    public final void b(boolean z, boolean z2, boolean z3) {
-        this.i = z;
-        this.h = z2;
-        this.f = SystemClock.elapsedRealtime();
-        if (!z3) {
-            this.g = this.h ? 1.0f : 0.0f;
+    public final void a(float f) {
+        this.c = f;
+        if (f < 0.0f) {
+            this.c = 0.0f;
+        } else if (f > 1.0f) {
+            this.c = 1.0f;
         }
-        invalidateSelf();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:14:0x00a3  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x00b6  */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        boolean z;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.f;
-        this.f = elapsedRealtime;
-        boolean z2 = this.i;
-        Drawable drawable = this.a;
-        if (!z2) {
-            a(drawable);
-            drawable.draw(canvas);
-        } else if (!this.h || this.g != 1.0f) {
-            a(drawable);
-            drawable.draw(canvas);
-            int i = (int) ((1.0f - this.g) * 255.0f);
-            Paint paint = this.c;
-            paint.setAlpha(i);
-            this.e += (int) ((360 * j) / 1000.0f);
-            int width = getBounds().width();
-            int height = getBounds().height();
-            int M = pl.M(4.0f);
-            RectF rectF = this.d;
-            rectF.set((width / 2) - M, (height / 2) - M, r0 + M + M, r4 + M + M);
-            canvas2 = canvas;
-            canvas2.drawArc(rectF, this.e - 90, 90.0f, false, paint);
-            invalidateSelf();
-            if (this.i && (this.h || this.g != 0.0f)) {
-                int i2 = (int) (this.g * 255.0f);
-                Drawable drawable2 = this.b;
-                drawable2.setAlpha(i2);
-                a(drawable2);
-                drawable2.draw(canvas2);
-            }
-            z = this.h;
-            float f = this.g;
-            if (z) {
-                if (f != 0.0f) {
-                    float f2 = f - (j / 300.0f);
-                    this.g = f2;
-                    if (f2 < 0.0f) {
-                        this.g = 0.0f;
-                    }
-                    invalidateSelf();
-                    return;
-                }
-                return;
-            }
-            if (f != 1.0f) {
-                float f3 = (j / 300.0f) + f;
-                this.g = f3;
-                if (f3 > 1.0f) {
-                    this.g = 1.0f;
-                }
-                invalidateSelf();
-                return;
-            }
-            return;
-        }
-        canvas2 = canvas;
-        if (this.i) {
-            int i22 = (int) (this.g * 255.0f);
-            Drawable drawable22 = this.b;
-            drawable22.setAlpha(i22);
-            a(drawable22);
-            drawable22.draw(canvas2);
-        }
-        z = this.h;
-        float f4 = this.g;
-        if (z) {
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return pl.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return pl.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
-        this.c.setColorFilter(colorFilter);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
     }
 }

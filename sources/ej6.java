@@ -1,43 +1,48 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.PasscodeActivity;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ej6 extends rl2 {
-    public final /* synthetic */ byte h;
-    public final /* synthetic */ Object n;
+public final /* synthetic */ class ej6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pk6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ej6(byte b, Context context, Object obj) {
-        super(context);
-        this.h = b;
-        this.n = obj;
+    public /* synthetic */ ej6(pk6 pk6Var, byte b) {
+        this.a = b;
+        this.b = pk6Var;
     }
 
-    @Override // rl2
-    public final void a() {
-        byte b = this.h;
-        Object obj = this.n;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        pk6 pk6Var = this.b;
         switch (b) {
             case 0:
-                ((gj6) obj).h(null);
+                pk6Var.N.m();
                 break;
             case 1:
-                ((yj6) obj).h(null);
+                pk6Var.O = null;
+                pk6Var.P = null;
+                pk6Var.o(true);
+                pk6Var.e.n(null, null, pk6Var.f, null);
+                ej1 ej1Var = pk6Var.n;
+                u89 u89Var = pk6Var.K;
+                ej1Var.setAnimation(u89Var);
+                u89Var.I(0);
+                pk6Var.M = true;
                 break;
             case 2:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (!passcodeActivity.F) {
-                    postDelayed(new pf7(this, (byte) 24), 260L);
-                    break;
-                } else {
-                    passcodeActivity.u0();
+                pk6Var.M = true;
+                break;
+            default:
+                EditTextBoldCursor editTextBoldCursor = pk6Var.c;
+                if (editTextBoldCursor != null) {
+                    editTextBoldCursor.requestFocus();
+                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                    pl.G3(editTextBoldCursor);
                     break;
                 }
-            default:
-                ((pdc) obj).H0();
                 break;
         }
     }

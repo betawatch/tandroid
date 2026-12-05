@@ -28,7 +28,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class sc implements Runnable {
     public final /* synthetic */ byte a;
@@ -78,10 +78,10 @@ public final /* synthetic */ class sc implements Runnable {
                 }
             case 3:
                 int i5 = AppStartReceiver.a;
-                mka.s();
-                if (mka.q.length() > 0) {
-                    mka.v = true;
-                    mka.x();
+                tla.s();
+                if (tla.q.length() > 0) {
+                    tla.v = true;
+                    tla.x();
                 }
                 a.w();
                 return;
@@ -89,7 +89,7 @@ public final /* synthetic */ class sc implements Runnable {
                 Utilities.e.b(new sc((byte) 7));
                 return;
             case 5:
-                boolean z2 = ve4.j;
+                boolean z2 = ef4.j;
                 StringBuilder sb = new StringBuilder();
                 for (Map.Entry<Thread, StackTraceElement[]> entry : Thread.getAllStackTraces().entrySet()) {
                     Thread key = entry.getKey();
@@ -104,9 +104,9 @@ public final /* synthetic */ class sc implements Runnable {
                     }
                     sb.append("\n\n");
                 }
-                ve4.d("ANR thread dump\n".concat(sb.toString()));
-                ve4.j();
-                ve4.c(false);
+                ef4.d("ANR thread dump\n".concat(sb.toString()));
+                ef4.j();
+                ef4.c(false);
                 return;
             case 6:
                 a.w();
@@ -116,8 +116,8 @@ public final /* synthetic */ class sc implements Runnable {
                 Context context = a.b;
                 ExecutorService executorService = DictationLid.a;
                 if (context != null) {
-                    for (mo3 mo3Var : DictationAsr.T()) {
-                        if (DictationAsr.z(mo3Var) && DictationAsr.G(mo3Var)) {
+                    for (mo3 mo3Var : DictationAsr.W()) {
+                        if (DictationAsr.B(mo3Var) && DictationAsr.I(mo3Var)) {
                             DictationLid.a(context, true, false);
                             return;
                         }
@@ -132,9 +132,9 @@ public final /* synthetic */ class sc implements Runnable {
                 }
                 if (e21.a) {
                     a.k();
-                    ve4.b("No valid Google Play Services APK found.");
+                    ef4.b("No valid Google Play Services APK found.");
                 }
-                mka.g = "__NO_GOOGLE_PLAY_SERVICES__";
+                tla.g = "__NO_GOOGLE_PLAY_SERVICES__";
                 a.k();
                 PushListenerController.sendRegistrationToServer(2, null);
                 return;
@@ -150,7 +150,7 @@ public final /* synthetic */ class sc implements Runnable {
                             arrayList.add(((Bitmap[]) xpVar.d)[i]);
                         }
                         ((Bitmap[]) xpVar.d)[i] = null;
-                        ((bs5[]) xpVar.c)[i] = null;
+                        ((is5[]) xpVar.c)[i] = null;
                         i++;
                     }
                     if (arrayList != null) {
@@ -169,7 +169,7 @@ public final /* synthetic */ class sc implements Runnable {
                 ArrayList arrayList2 = new ArrayList();
                 LongSparseArray longSparseArray2 = new LongSparseArray();
                 try {
-                    File file = new File(qe4.A(4), "webhistory.dat");
+                    File file = new File(ze4.A(4), "webhistory.dat");
                     if (file.exists()) {
                         SerializedData serializedData = new SerializedData(file);
                         long readInt64 = serializedData.readInt64(true);
@@ -181,20 +181,20 @@ public final /* synthetic */ class sc implements Runnable {
                         }
                     }
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ef4.g(e, true);
                 }
                 pl.e3(new x30(arrayList2, longSparseArray2, (byte) 28));
                 return;
             case 13:
                 try {
-                    File file2 = new File(qe4.A(4), "webhistory.dat");
+                    File file2 = new File(ze4.A(4), "webhistory.dat");
                     if (!file2.exists()) {
                         file2.createNewFile();
                     }
-                    long size = x0e.c.size();
+                    long size = n2e.c.size();
                     SerializedData serializedData2 = new SerializedData(true);
                     serializedData2.writeInt64(size);
-                    ArrayList arrayList3 = x0e.c;
+                    ArrayList arrayList3 = n2e.c;
                     int size2 = arrayList3.size();
                     int i6 = 0;
                     while (i6 < size2) {
@@ -204,7 +204,7 @@ public final /* synthetic */ class sc implements Runnable {
                     }
                     SerializedData serializedData3 = new SerializedData(serializedData2.length());
                     serializedData3.writeInt64(size);
-                    ArrayList arrayList4 = x0e.c;
+                    ArrayList arrayList4 = n2e.c;
                     int size3 = arrayList4.size();
                     while (i < size3) {
                         Object obj2 = arrayList4.get(i);
@@ -217,11 +217,11 @@ public final /* synthetic */ class sc implements Runnable {
                         fileOutputStream.close();
                         return;
                     } catch (Exception e2) {
-                        ve4.g(e2, true);
+                        ef4.g(e2, true);
                         return;
                     }
                 } catch (Exception e3) {
-                    ve4.g(e3, true);
+                    ef4.g(e3, true);
                     return;
                 }
             case 14:
@@ -237,8 +237,8 @@ public final /* synthetic */ class sc implements Runnable {
                 e Q = LaunchActivity.Q();
                 if (Q != null) {
                     Bundle bundle = new Bundle();
-                    bundle.putLong("user_id", ygc.h(Q.getCurrentAccount()).e());
-                    Q.presentFragment(new cw1(bundle));
+                    bundle.putLong("user_id", nic.h(Q.getCurrentAccount()).e());
+                    Q.presentFragment(new bw1(bundle));
                     return;
                 }
                 return;
@@ -246,19 +246,19 @@ public final /* synthetic */ class sc implements Runnable {
                 e Q2 = LaunchActivity.Q();
                 if (Q2 != null) {
                     Bundle bundle2 = new Bundle();
-                    bundle2.putLong("user_id", ygc.h(Q2.getCurrentAccount()).e());
+                    bundle2.putLong("user_id", nic.h(Q2.getCurrentAccount()).e());
                     bundle2.putInt("chatMode", 1);
-                    Q2.presentFragment(new cw1(bundle2));
+                    Q2.presentFragment(new bw1(bundle2));
                     return;
                 }
                 return;
             case 17:
-                ca9.b(true);
+                jb9.b(true);
                 return;
             case 18:
-                es7 e4 = es7.e();
+                rt7 e4 = rt7.e();
                 Boolean bool = Boolean.TRUE;
-                e4.k(es7.q4, Boolean.FALSE, bool, bool);
+                e4.k(rt7.s4, Boolean.FALSE, bool, bool);
                 return;
             case 19:
                 int i7 = ChatActivityEnterView.Y7;
@@ -270,13 +270,13 @@ public final /* synthetic */ class sc implements Runnable {
                 MediaController.z().F0(0, 0, false, false);
                 return;
             case 22:
-                es7.e().k(100, 512);
+                rt7.e().k(rt7.m1, 512);
                 return;
             case 23:
-                PhotoViewer.r0().z(false, false);
+                PhotoViewer.r0().B(false, false);
                 return;
             case 24:
-                PhotoViewer.r0().z(false, false);
+                PhotoViewer.r0().B(false, false);
                 return;
             case 25:
                 ConnectionsManager.lambda$onProxyError$19();
@@ -286,15 +286,15 @@ public final /* synthetic */ class sc implements Runnable {
             case 27:
                 return;
             case 28:
-                z7b.y0();
+                m9b.y0();
                 return;
             default:
                 return;
         }
         while (i < 4) {
-            if (ygc.h(i).o()) {
+            if (nic.h(i).o()) {
                 ConnectionsManager.getInstance(i).resumeNetworkMaybe();
-                Utilities.e.b(new nw2(jx2.r(i), b));
+                Utilities.e.b(new mw2(ix2.r(i), b));
             }
             i++;
         }

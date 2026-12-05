@@ -1,108 +1,51 @@
 // default package
 
+import android.graphics.Canvas;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class l5c extends lc9 {
-    public final /* synthetic */ n5c c;
+public final class l5c extends FrameLayout implements evb {
+    public boolean a;
+    public bf0 b;
+    public TextView c;
+    public TextView d;
 
-    public l5c(n5c n5cVar) {
-        this.c = n5cVar;
+    @Override // evb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(lvb.c9));
     }
 
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
-        int i = pd9Var.f;
-        return i == 3 || i == 2;
-    }
-
-    @Override // sc9
-    public final int b() {
-        n5c n5cVar = this.c;
-        if (n5cVar.o0) {
-            return 0;
-        }
-        return n5cVar.n0;
-    }
-
-    @Override // sc9
-    public final int d(int i) {
-        n5c n5cVar = this.c;
-        if (i == n5cVar.k0 || i == n5cVar.h0) {
-            return 1;
-        }
-        if (i < n5cVar.i0 || i >= n5cVar.j0) {
-            return (i < n5cVar.l0 || i >= n5cVar.m0) ? 0 : 3;
-        }
-        return 2;
-    }
-
-    @Override // sc9
-    public final void t(pd9 pd9Var, int i) {
-        int i2;
-        View view = pd9Var.a;
-        n5c n5cVar = this.c;
-        r5c r5cVar = n5cVar.w0;
-        if (d(i) == 1) {
-            i95 i95Var = (i95) view;
-            if (i == n5cVar.h0) {
-                i95Var.setText(qf6.M0(2131743634, null));
-            }
-            if (i == n5cVar.k0) {
-                i95Var.setText(qf6.M0(2131745468, null));
-            }
-        }
-        if (d(i) == 2) {
-            z3c z3cVar = (z3c) view;
-            z3cVar.setTopic((TLRPC.TL_forumTopic) n5cVar.f0.get(i - n5cVar.i0));
-            z3cVar.d = i != n5cVar.j0 - 1;
-        }
-        if (d(i) == 3) {
-            u87 u87Var = (u87) n5cVar.g0.get(i - n5cVar.l0);
-            o5c o5cVar = (o5c) view;
-            o5cVar.b5 = i != n5cVar.m0 - 1;
-            i2 = ((e) r5cVar).currentAccount;
-            long c2 = u87.c2(i2, u87Var.k, true, false);
-            if (c2 == 0) {
-                c2 = 1;
-            }
-            TLRPC.TL_forumTopic f = r5cVar.s.f(r5cVar.a, c2);
-            if (f != null) {
-                o5cVar.h0(f, u87.B0(u87Var.k), u87Var, false, false);
-                o5cVar.setTopicIcon(f);
-            } else {
-                ve4.b("cant find topic " + c2);
-            }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.a) {
+            canvas.drawLine(pl.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, lvb.j0);
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r5v4, types: [nh3, o5c] */
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        FrameLayout frameLayout;
-        boolean z;
-        r5c r5cVar = this.c.w0;
-        if (i == 1) {
-            frameLayout = new i95(viewGroup.getContext(), null);
-        } else if (i == 2) {
-            frameLayout = new z3c(viewGroup.getContext());
-        } else {
-            if (i != 3) {
-                el4.i("unsupported view type");
-                return null;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(56.0f), TLObject.FLAG_30));
+    }
+
+    @Override // evb
+    public final void updateColors() {
+        bf0 bf0Var = this.b;
+        if (bf0Var != null) {
+            try {
+                if (bf0Var.getImageReceiver() == null || !(bf0Var.getImageReceiver().t() instanceof sr4)) {
+                    return;
+                }
+                ((sr4) bf0Var.getImageReceiver().t()).a(lvb.w0(null, lvb.c9, false));
+                bf0Var.invalidate();
+            } catch (Exception e) {
+                ef4.g(e, true);
             }
-            ?? o5cVar = new o5c(r5cVar, viewGroup.getContext(), true);
-            z = ((e) r5cVar).inPreviewMode;
-            o5cVar.l0 = z;
-            frameLayout = o5cVar;
         }
-        frameLayout.setLayoutParams(new bd9(-1, -2));
-        return new wb9(frameLayout);
     }
 }

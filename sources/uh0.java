@@ -4,37 +4,37 @@ import android.os.SystemClock;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class uh0 implements g94 {
+public abstract class uh0 implements f94 {
     public static final ta g = new ta(7);
-    public final r7c a;
+    public final f9c a;
     public final int b;
     public final int[] c;
-    public final er4[] d;
+    public final mr4[] d;
     public final long[] e;
     public int f;
 
-    public uh0(int i, r7c r7cVar, int[] iArr) {
-        er4[] er4VarArr;
+    public uh0(int i, f9c f9cVar, int[] iArr) {
+        mr4[] mr4VarArr;
         int i2 = 0;
-        v2f.p(iArr.length > 0);
-        r7cVar.getClass();
-        this.a = r7cVar;
+        q4f.p(iArr.length > 0);
+        f9cVar.getClass();
+        this.a = f9cVar;
         int length = iArr.length;
         this.b = length;
-        this.d = new er4[length];
+        this.d = new mr4[length];
         int i3 = 0;
         while (true) {
             int length2 = iArr.length;
-            er4VarArr = this.d;
+            mr4VarArr = this.d;
             if (i3 >= length2) {
                 break;
             }
-            er4VarArr[i3] = r7cVar.d[iArr[i3]];
+            mr4VarArr[i3] = f9cVar.d[iArr[i3]];
             i3++;
         }
-        Arrays.sort(er4VarArr, g);
+        Arrays.sort(mr4VarArr, g);
         this.c = new int[this.b];
         while (true) {
             int i4 = this.b;
@@ -42,26 +42,26 @@ public abstract class uh0 implements g94 {
                 this.e = new long[i4];
                 return;
             } else {
-                this.c[i2] = r7cVar.a(this.d[i2]);
+                this.c[i2] = f9cVar.a(this.d[i2]);
                 i2++;
             }
         }
     }
 
-    @Override // g94
+    @Override // f94
     public final boolean a(int i, long j) {
         return this.e[i] > j;
     }
 
-    @Override // g94
-    public final r7c c() {
+    @Override // f94
+    public final f9c c() {
         return this.a;
     }
 
-    @Override // g94
-    public final int e(er4 er4Var) {
+    @Override // f94
+    public final int e(mr4 mr4Var) {
         for (int i = 0; i < this.b; i++) {
-            if (this.d[i] == er4Var) {
+            if (this.d[i] == mr4Var) {
                 return i;
             }
         }
@@ -81,13 +81,13 @@ public abstract class uh0 implements g94 {
         return false;
     }
 
-    @Override // g94
+    @Override // f94
     public final void f() {
         Arrays.fill(this.e, 0L);
     }
 
-    @Override // g94
-    public final boolean g(long j, hj2 hj2Var, List list) {
+    @Override // f94
+    public final boolean g(long j, gj2 gj2Var, List list) {
         return false;
     }
 
@@ -101,37 +101,37 @@ public abstract class uh0 implements g94 {
         return hashCode;
     }
 
-    @Override // g94
-    public final er4 i(int i) {
+    @Override // f94
+    public final mr4 i(int i) {
         return this.d[i];
     }
 
-    @Override // g94
+    @Override // f94
     public final int j(int i) {
         return this.c[i];
     }
 
-    @Override // g94
+    @Override // f94
     public int k(long j, List list) {
         return list.size();
     }
 
-    @Override // g94
+    @Override // f94
     public final int length() {
         return this.c.length;
     }
 
-    @Override // g94
+    @Override // f94
     public final int m() {
         return this.c[d()];
     }
 
-    @Override // g94
-    public final er4 n() {
+    @Override // f94
+    public final mr4 n() {
         return this.d[d()];
     }
 
-    @Override // g94
+    @Override // f94
     public final boolean p(int i, long j) {
         long elapsedRealtime = SystemClock.elapsedRealtime();
         boolean a = a(i, elapsedRealtime);
@@ -144,11 +144,11 @@ public abstract class uh0 implements g94 {
             return false;
         }
         long[] jArr = this.e;
-        jArr[i] = Math.max(jArr[i], hic.a(elapsedRealtime, j));
+        jArr[i] = Math.max(jArr[i], wjc.a(elapsedRealtime, j));
         return true;
     }
 
-    @Override // g94
+    @Override // f94
     public final int u(int i) {
         for (int i2 = 0; i2 < this.b; i2++) {
             if (this.c[i2] == i) {
@@ -158,27 +158,27 @@ public abstract class uh0 implements g94 {
         return -1;
     }
 
-    @Override // g94
+    @Override // f94
     public void enable() {
     }
 
-    @Override // g94
+    @Override // f94
     public void l() {
     }
 
-    @Override // g94
+    @Override // f94
     public final void s() {
     }
 
-    @Override // g94
+    @Override // f94
     public final void t() {
     }
 
-    @Override // g94
+    @Override // f94
     public final void h(boolean z) {
     }
 
-    @Override // g94
+    @Override // f94
     public void q(float f) {
     }
 }

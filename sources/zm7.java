@@ -1,63 +1,64 @@
 // default package
 
-import android.os.ParcelFileDescriptor;
-import androidx.datastore.core.NativeSharedCounter;
-import java.io.File;
-import java.io.IOException;
+import android.content.Context;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class zm7 extends y26 implements lu4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ cn7 c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class zm7 extends t9a {
+    public final /* synthetic */ byte L;
+    public boolean M;
+    public final /* synthetic */ mz0 N;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zm7(cn7 cn7Var, byte b) {
-        super(0);
-        this.b = b;
-        this.c = cn7Var;
+    public /* synthetic */ zm7(mz0 mz0Var, Context context, hvb hvbVar, byte b) {
+        super(context, hvbVar);
+        this.L = b;
+        this.N = mz0Var;
     }
 
-    @Override // lu4
-    public final Object invoke() {
-        ParcelFileDescriptor parcelFileDescriptor;
-        byte b = this.b;
-        cn7 cn7Var = this.c;
+    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        byte b = this.L;
+        mz0 mz0Var = this.N;
         switch (b) {
             case 0:
-                System.loadLibrary("datastore_shared_counter");
-                File file = new File(cn7Var.b.getAbsolutePath() + cn7Var.e);
-                cn7.f(file);
-                try {
-                    parcelFileDescriptor = ParcelFileDescriptor.open(file, 939524096);
-                    try {
-                        int fd = parcelFileDescriptor.getFd();
-                        NativeSharedCounter nativeSharedCounter = nka.b;
-                        if (nativeSharedCounter.nativeTruncateFile(fd) != 0) {
-                            throw new IOException("Failed to truncate counter file");
-                        }
-                        long nativeCreateSharedCounter = nativeSharedCounter.nativeCreateSharedCounter(fd);
-                        if (nativeCreateSharedCounter < 0) {
-                            throw new IOException("Failed to mmap counter file");
-                        }
-                        nka nkaVar = new nka(nativeCreateSharedCounter);
-                        parcelFileDescriptor.close();
-                        return nkaVar;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (parcelFileDescriptor != null) {
-                            parcelFileDescriptor.close();
-                        }
-                        throw th;
+                super.onLayout(z, i, i2, i3, i4);
+                cn7 cn7Var = (cn7) mz0Var;
+                cn7Var.c2 = pl.M(64.0f) + getMeasuredHeight();
+                cn7Var.b2.G();
+                boolean z2 = this.M;
+                boolean z3 = cn7Var.d;
+                if (z2 != z3) {
+                    this.M = z3;
+                    if (z3) {
+                        td9 td9Var = cn7Var.j1;
+                        i96 i96Var = new i96(cn7Var.getContext(), 2, 0.6f);
+                        i96Var.a = 1;
+                        i96Var.p = pl.M(36.0f);
+                        td9Var.getLayoutManager().v0(i96Var);
+                        break;
                     }
-                } catch (Throwable th2) {
-                    th = th2;
-                    parcelFileDescriptor = null;
                 }
+                break;
             default:
-                File file2 = new File(cn7Var.b.getAbsolutePath() + cn7Var.d);
-                cn7.f(file2);
-                return file2;
+                super.onLayout(z, i, i2, i3, i4);
+                ijc ijcVar = (ijc) mz0Var;
+                ijcVar.g2 = pl.M(64.0f) + getMeasuredHeight();
+                ijcVar.f2.G();
+                boolean z4 = this.M;
+                boolean z5 = ijcVar.d;
+                if (z4 != z5) {
+                    this.M = z5;
+                    if (z5) {
+                        td9 td9Var2 = ijcVar.j1;
+                        i96 i96Var2 = new i96(ijcVar.getContext(), 2, 0.6f);
+                        i96Var2.a = 1;
+                        i96Var2.p = pl.M(36.0f);
+                        td9Var2.getLayoutManager().v0(i96Var2);
+                        break;
+                    }
+                }
+                break;
         }
     }
 }

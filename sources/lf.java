@@ -8,7 +8,7 @@ import org.json.JSONObject;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class lf implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -40,7 +40,7 @@ public final /* synthetic */ class lf implements DialogInterface.OnDismissListen
                 }
                 break;
             case 1:
-                ((qic) obj3).a(Integer.valueOf(((ji) obj).getValue() + (((hi) obj2).getValue() * 60)));
+                ((fkc) obj3).a(Integer.valueOf(((ji) obj).getValue() + (((hi) obj2).getValue() * 60)));
                 break;
             case 2:
                 e eVar2 = (e) obj2;
@@ -80,30 +80,30 @@ public final /* synthetic */ class lf implements DialogInterface.OnDismissListen
                 break;
             case 5:
                 int i = ChatActivityEnterView.Y7;
-                ((lc) obj2).Q.remove((d02) obj);
+                ((lc) obj2).Q.remove((c02) obj);
                 ((ChatActivityEnterView) obj3).M0 = null;
                 break;
             case 6:
-                sl6 sl6Var = (sl6) obj3;
+                cm6 cm6Var = (cm6) obj3;
                 boolean[] zArr2 = (boolean[]) obj;
-                if (sl6Var.d0 == ((qd) obj2)) {
-                    sl6Var.d0 = null;
+                if (cm6Var.d0 == ((qd) obj2)) {
+                    cm6Var.d0 = null;
                 }
-                if (!zArr2[0] && sl6Var.o()) {
-                    sl6Var.t(false);
+                if (!zArr2[0] && cm6Var.o()) {
+                    cm6Var.t(false);
                     break;
                 }
                 break;
             case 7:
-                pl.v1((az8) obj2);
-                pl.X2((Activity) obj, ((pz8) obj3).a.getClassGuid());
+                pl.v1((h09) obj2);
+                pl.X2((Activity) obj, ((w09) obj3).a.getClassGuid());
                 break;
             default:
                 boolean[] zArr3 = (boolean[]) obj2;
-                qic qicVar = (qic) obj;
+                fkc fkcVar = (fkc) obj;
                 if (!((boolean[]) obj3)[0] && !zArr3[0]) {
                     zArr3[0] = true;
-                    qicVar.a("USER_DECLINED");
+                    fkcVar.a("USER_DECLINED");
                     break;
                 }
                 break;

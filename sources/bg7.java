@@ -1,37 +1,41 @@
 // default package
 
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class bg7 extends a81 {
-    public final /* synthetic */ ah7 e;
+public final /* synthetic */ class bg7 implements fkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kh7 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bg7(ah7 ah7Var) {
-        super(3600000);
-        this.e = ah7Var;
+    public /* synthetic */ bg7(kh7 kh7Var, byte b) {
+        this.a = b;
+        this.b = kh7Var;
     }
 
-    @Override // a81
-    public final void e(int i, Object obj, jic jicVar) {
-        pj7.a0(i).a.b(new fn3(i, jicVar, (byte) 28));
-    }
-
-    @Override // a81
-    public final void f(int i, Object obj, long j, z71 z71Var) {
-        TL_account.getWebBrowserSettings getwebbrowsersettings = new TL_account.getWebBrowserSettings();
-        getwebbrowsersettings.hash = j;
-        this.e.getConnectionsManager().sendRequestTyped(getwebbrowsersettings, new qc((byte) 0), new ax4((Object) z71Var, (byte) 21));
-    }
-
-    @Override // a81
-    public final void g(int i, Object obj, Object obj2) {
-        pj7.a0(i).a.b(new fn3(i, (TL_account.TL_webBrowserSettings) obj2, (byte) 29));
-    }
-
-    @Override // a81
-    public final boolean j(Object obj) {
-        return false;
+    @Override // fkc
+    public final void a(Object obj) {
+        byte b = this.a;
+        kh7 kh7Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.messages_AvailableEffects messages_availableeffects = (TLRPC.messages_AvailableEffects) obj;
+                if (kh7Var.Z4 != messages_availableeffects) {
+                    kh7Var.Z4 = messages_availableeffects;
+                    if (messages_availableeffects != null) {
+                        em.g(kh7Var.currentAccount).f(kh7Var.Z4.documents);
+                    }
+                    kh7Var.getNotificationCenter().k(rt7.x3, new Object[0]);
+                }
+                kh7Var.Y4 = false;
+                break;
+            case 1:
+                pl.e3(new fd7(kh7Var, (TLRPC.TL_help_appConfig) obj, (byte) 0));
+                break;
+            default:
+                pl.e3(new zc7(kh7Var, (TL_account.TL_webBrowserSettings) obj, (byte) 1));
+                break;
+        }
     }
 }

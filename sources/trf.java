@@ -1,72 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class trf implements asf {
-    public final qof a;
-    public final ksf b;
+public final class trf implements irf {
+    public final p66 a;
+    public final crf b;
 
-    public trf(ksf ksfVar, vpf vpfVar, qof qofVar) {
-        this.b = ksfVar;
-        this.a = qofVar;
-    }
-
-    @Override // asf
-    public final void a(Object obj) {
-        this.b.getClass();
-        jsf jsfVar = ((cqf) obj).zzc;
-        if (jsfVar.d) {
-            jsfVar.d = false;
+    public trf(Context context, crf crfVar) {
+        this.b = crfVar;
+        p61 p61Var = p61.e;
+        vcc.b(context);
+        scc c = vcc.a().c(p61Var);
+        if (p61.d.contains(new r54("json"))) {
+            new p66(new gbf(c, (byte) 6));
         }
-        obj.getClass();
-        throw new ClassCastException();
+        this.a = new p66(new gbf(c, (byte) 7));
     }
 
-    @Override // asf
-    public final boolean b(cqf cqfVar, cqf cqfVar2) {
+    @Override // irf
+    public final void a(ey eyVar) {
         this.b.getClass();
-        return cqfVar.zzc.equals(cqfVar2.zzc);
-    }
-
-    @Override // asf
-    public final void c(Object obj, Object obj2) {
-        bsf.o(this.b, obj, obj2);
-    }
-
-    @Override // asf
-    public final int d(cqf cqfVar) {
-        this.b.getClass();
-        jsf jsfVar = cqfVar.zzc;
-        int i = jsfVar.c;
-        if (i != -1) {
-            return i;
-        }
-        jsfVar.c = 0;
-        return 0;
-    }
-
-    @Override // asf
-    public final int e(cqf cqfVar) {
-        this.b.getClass();
-        cqfVar.zzc.getClass();
-        return 506991;
-    }
-
-    @Override // asf
-    public final boolean f(Object obj) {
-        zt2.u(obj);
-        throw null;
-    }
-
-    @Override // asf
-    public final void g(Object obj, gxd gxdVar) {
-        zt2.u(obj);
-        throw null;
-    }
-
-    @Override // asf
-    public final cqf zzc() {
-        qof qofVar = this.a;
-        return qofVar instanceof cqf ? (cqf) ((cqf) qofVar).h(4, null) : ((bqf) ((cqf) qofVar).h(5, null)).b();
+        ((tcc) this.a.get()).a(eyVar.b ? na0.a(eyVar.k()) : new na0(null, eyVar.k(), gt8.b, null), new xob((byte) 27));
     }
 }

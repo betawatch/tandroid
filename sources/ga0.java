@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ga0 extends t13 {
+public final class ga0 extends s13 {
     public final ha0 a;
     public final String b;
     public final String c;
@@ -19,10 +19,10 @@ public final class ga0 extends t13 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof t13)) {
+        if (!(obj instanceof s13)) {
             return false;
         }
-        ga0 ga0Var = (ga0) ((t13) obj);
+        ga0 ga0Var = (ga0) ((s13) obj);
         return this.a.equals(ga0Var.a) && this.b.equals(ga0Var.b) && this.c.equals(ga0Var.c) && this.d == ga0Var.d;
     }
 
@@ -40,6 +40,6 @@ public final class ga0 extends t13 {
         sb.append(", parameterValue=");
         sb.append(this.c);
         sb.append(", templateVersion=");
-        return x07.p(sb, this.d, "}");
+        return wx6.q(sb, this.d, "}");
     }
 }

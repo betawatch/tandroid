@@ -1,52 +1,115 @@
 // default package
 
-import android.content.Context;
-import android.util.SparseArray;
+import j$.util.DesugarCollections;
+import java.io.UnsupportedEncodingException;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
+import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class mi5 extends uoa {
-    public final /* synthetic */ pi5 z2;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class mi5 extends h2 {
+    public static final /* synthetic */ qj4 E;
+    public static final /* synthetic */ qj4 F;
+    public static final /* synthetic */ qj4 G;
+    public static final /* synthetic */ qj4 x;
+    public static final /* synthetic */ qj4 y;
+    public String e;
+    public String f;
+    public long h;
+    public long n;
+    public long r;
+    public boolean s;
+    public long w;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mi5(pi5 pi5Var, Context context, moa moaVar, pi5 pi5Var2, li5 li5Var, stb stbVar) {
-        super(context, 0L, moaVar, 0, null, null, null, 8, 0, pi5Var2, li5Var, 0, stbVar, null);
-        this.z2 = pi5Var;
+    static {
+        ua4 ua4Var = new ua4(mi5.class, "HandlerBox.java");
+        x = ua4Var.e(ua4Var.d("getHandlerType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        y = ua4Var.e(ua4Var.d("setName", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "name", "void"));
+        E = ua4Var.e(ua4Var.d("setHandlerType", "com.coremedia.iso.boxes.HandlerBox", "java.lang.String", "handlerType", "void"));
+        F = ua4Var.e(ua4Var.d("getName", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        ua4Var.e(ua4Var.d("getHumanReadableTrackType", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        G = ua4Var.e(ua4Var.d("toString", "com.coremedia.iso.boxes.HandlerBox", "", "", "java.lang.String"));
+        HashMap hashMap = new HashMap();
+        hashMap.put("odsm", "ObjectDescriptorStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("crsm", "ClockReferenceStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("sdsm", "SceneDescriptionStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("m7sm", "MPEG7Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("ocsm", "ObjectContentInfoStream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("ipsm", "IPMP Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("mjsm", "MPEG-J Stream - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        hashMap.put("mdir", "Apple Meta Data iTunes Reader");
+        hashMap.put("mp7b", "MPEG-7 binary XML");
+        hashMap.put("mp7t", "MPEG-7 XML");
+        hashMap.put("vide", "Video Track");
+        hashMap.put("soun", "Sound Track");
+        hashMap.put("hint", "Hint Track");
+        hashMap.put("appl", "Apple specific");
+        hashMap.put("meta", "Timed Metadata track - defined in ISO/IEC JTC1/SC29/WG11 - CODING OF MOVING PICTURES AND AUDIO");
+        DesugarCollections.unmodifiableMap(hashMap);
     }
 
-    @Override // uoa
-    public final int getInitialTab() {
-        return 8;
+    @Override // h2, z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.w = lye.g(byteBuffer);
+        this.e = lye.b(byteBuffer);
+        this.h = lye.g(byteBuffer);
+        this.n = lye.g(byteBuffer);
+        this.r = lye.g(byteBuffer);
+        if (byteBuffer.remaining() <= 0) {
+            this.s = false;
+            return;
+        }
+        byte[] bArr = new byte[byteBuffer.remaining()];
+        byteBuffer.get(bArr);
+        try {
+            String str = new String(bArr, "UTF-8");
+            this.f = str;
+            if (!str.endsWith(WebViewProviderFactoryBoundaryInterface.MULTI_COOKIE_VALUE_SEPARATOR)) {
+                this.s = false;
+            } else {
+                this.f = zt2.m(1, 0, this.f);
+                this.s = true;
+            }
+        } catch (UnsupportedEncodingException e) {
+            throw new Error(e);
+        }
     }
 
-    @Override // uoa
-    public final String getStoriesHashtag() {
-        return this.z2.b;
+    @Override // h2, z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt((int) this.w);
+        byteBuffer.put(vx5.d(this.e));
+        byteBuffer.putInt((int) this.h);
+        byteBuffer.putInt((int) this.n);
+        byteBuffer.putInt((int) this.r);
+        String str = this.f;
+        if (str != null) {
+            byteBuffer.put(xaf.a(str));
+        }
+        if (this.s) {
+            byteBuffer.put((byte) 0);
+        }
     }
 
-    @Override // uoa
-    public final String getStoriesHashtagUsername() {
-        return this.z2.c;
+    @Override // z1
+    public final long getContentSize() {
+        boolean z = this.s;
+        String str = this.f;
+        return z ? xaf.b(str) + 25 : xaf.b(str) + 24;
     }
 
-    @Override // uoa
-    public final boolean u0() {
-        return true;
-    }
-
-    @Override // uoa
-    public final void N0(SparseArray sparseArray) {
-    }
-
-    @Override // uoa
-    public final void V0(boolean z) {
-    }
-
-    @Override // uoa
-    public final void X0(float f) {
-    }
-
-    @Override // uoa
-    public final void p1(boolean z) {
+    public final String toString() {
+        s6d b = ua4.b(G, this, this);
+        qi9.a().getClass();
+        qi9.b(b);
+        StringBuilder sb = new StringBuilder("HandlerBox[handlerType=");
+        cq1.s(ua4.b(x, this, this));
+        sb.append(this.e);
+        sb.append(";name=");
+        cq1.s(ua4.b(F, this, this));
+        return a10.k(sb, this.f, "]");
     }
 }

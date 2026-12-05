@@ -1,33 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class i3c extends fpc {
-    public boolean a = false;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ j3c c;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public i3c(j3c j3cVar, int i) {
-        this.c = j3cVar;
-        this.b = i;
+public enum i3c extends f4c {
+    public i3c() {
+        super("CommentEndBang", 49);
     }
 
-    @Override // fpc, epc
-    public final void a() {
-        this.a = true;
-    }
-
-    @Override // fpc, epc
-    public final void b() {
-        this.c.a.setVisibility(0);
-    }
-
-    @Override // epc
-    public final void c() {
-        if (this.a) {
+    @Override // f4c
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        f1c f1cVar = p1cVar.n;
+        char d = jl1Var.d();
+        e3c e3cVar = f4c.k0;
+        if (d == 0) {
+            p1cVar.m(this);
+            StringBuilder sb = f1cVar.e;
+            sb.append("--!");
+            sb.append((char) 65533);
+            p1cVar.c = e3cVar;
             return;
         }
-        this.c.a.setVisibility(this.b);
+        if (d == '-') {
+            f1cVar.e.append("--!");
+            p1cVar.c = f4c.l0;
+            return;
+        }
+        a2c a2cVar = f4c.a;
+        if (d == '>') {
+            p1cVar.i();
+            p1cVar.c = a2cVar;
+        } else if (d == 65535) {
+            p1cVar.l(this);
+            p1cVar.i();
+            p1cVar.c = a2cVar;
+        } else {
+            StringBuilder sb2 = f1cVar.e;
+            sb2.append("--!");
+            sb2.append(d);
+            p1cVar.c = e3cVar;
+        }
     }
 }

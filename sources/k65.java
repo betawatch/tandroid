@@ -1,16 +1,26 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class k65 implements AutoCloseable {
-    public TL_wallet.sendTransfer a;
-    public n65 b;
-    public byte[] c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class k65 extends PasscodeActivity {
+    public final /* synthetic */ boolean[] X;
+    public final /* synthetic */ fkc Y;
 
-    @Override // java.lang.AutoCloseable
-    public final void close() {
-        this.b.close();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k65(boolean[] zArr, fkc fkcVar) {
+        super(3);
+        this.X = zArr;
+        this.Y = fkcVar;
+    }
+
+    @Override // org.telegram.ui.PasscodeActivity, org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        if (this.X[0]) {
+            return;
+        }
+        this.Y.a("PASSCODE_FAILED");
     }
 }

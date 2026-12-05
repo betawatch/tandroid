@@ -1,129 +1,60 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.Arrays;
+import java.util.Collection;
 import java.util.Iterator;
-import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class tn7 {
-    public final LinkedHashMap a;
-    public final if9 b;
+public final class tn7 extends r3 {
+    public final r3 e;
+    public final yi4 f;
 
-    public tn7(LinkedHashMap linkedHashMap, boolean z) {
-        this.a = linkedHashMap;
-        this.b = new if9(z);
+    public tn7(r3 r3Var, yi4 yi4Var) {
+        r3Var.getClass();
+        this.e = r3Var;
+        this.f = yi4Var;
     }
 
-    public final Map a() {
-        q28 q28Var;
-        Set<Map.Entry> entrySet = this.a.entrySet();
-        int b = vo6.b(mn2.c(entrySet, 10));
-        if (b < 16) {
-            b = 16;
-        }
-        LinkedHashMap linkedHashMap = new LinkedHashMap(b);
-        for (Map.Entry entry : entrySet) {
-            Object value = entry.getValue();
-            if (value instanceof byte[]) {
-                byte[] bArr = (byte[]) value;
-                q28Var = new q28(entry.getKey(), Arrays.copyOf(bArr, bArr.length));
-            } else {
-                q28Var = new q28(entry.getKey(), entry.getValue());
-            }
-            linkedHashMap.put(q28Var.a, q28Var.b);
-        }
-        Map unmodifiableMap = DesugarCollections.unmodifiableMap(linkedHashMap);
-        unmodifiableMap.getClass();
-        return unmodifiableMap;
-    }
-
+    @Override // r3
     public final void b() {
-        if (((AtomicBoolean) this.b.b).get()) {
-            knb.g("Do mutate preferences once returned to DataStore.");
-        }
+        this.e.b();
     }
 
-    public final void c(fp8 fp8Var, Object obj) {
-        fp8Var.getClass();
-        d(fp8Var, obj);
+    @Override // r3
+    public final Map d() {
+        return new dp6(this.e.a(), new mq6(this, (byte) 14));
     }
 
-    public final void d(fp8 fp8Var, Object obj) {
-        fp8Var.getClass();
-        b();
-        LinkedHashMap linkedHashMap = this.a;
-        if (obj == null) {
-            b();
-            linkedHashMap.remove(fp8Var);
-        } else if (obj instanceof Set) {
-            Set unmodifiableSet = DesugarCollections.unmodifiableSet(kn2.m((Set) obj));
-            unmodifiableSet.getClass();
-            linkedHashMap.put(fp8Var, unmodifiableSet);
-        } else if (!(obj instanceof byte[])) {
-            linkedHashMap.put(fp8Var, obj);
-        } else {
-            byte[] bArr = (byte[]) obj;
-            linkedHashMap.put(fp8Var, Arrays.copyOf(bArr, bArr.length));
-        }
+    @Override // r3
+    public final Collection e() {
+        return new q3(this, (byte) 0);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:23:0x005c A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:24:? A[LOOP:0: B:10:0x0026->B:24:?, LOOP_END, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean equals(Object obj) {
-        boolean z;
-        if (obj instanceof tn7) {
-            LinkedHashMap linkedHashMap = ((tn7) obj).a;
-            LinkedHashMap linkedHashMap2 = this.a;
-            if (linkedHashMap != linkedHashMap2) {
-                if (linkedHashMap.size() == linkedHashMap2.size()) {
-                    if (!linkedHashMap.isEmpty()) {
-                        for (Map.Entry entry : linkedHashMap.entrySet()) {
-                            Object obj2 = linkedHashMap2.get(entry.getKey());
-                            if (obj2 != null) {
-                                Object value = entry.getValue();
-                                if (!(value instanceof byte[])) {
-                                    z = qv5.a(value, obj2);
-                                } else if ((obj2 instanceof byte[]) && Arrays.equals((byte[]) value, (byte[]) obj2)) {
-                                    z = true;
-                                }
-                                if (z) {
-                                }
-                            }
-                            z = false;
-                            if (z) {
-                            }
-                        }
-                    }
-                }
-            }
-            return true;
-        }
-        return false;
+    @Override // r3
+    public final Set f() {
+        return this.e.j();
     }
 
-    public final int hashCode() {
-        Iterator it = this.a.entrySet().iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object value = ((Map.Entry) it.next()).getValue();
-            i += value instanceof byte[] ? Arrays.hashCode((byte[]) value) : value.hashCode();
-        }
-        return i;
+    @Override // r3
+    public final Iterator h() {
+        return new vy5(this.e.g().iterator(), new ap6(this.f));
     }
 
-    public final String toString() {
-        return kn2.f(this.a.entrySet(), ",\n", "{\n", "\n}", tf4.d, 24);
+    @Override // r3
+    public final Collection i(Object obj) {
+        return a1f.b((List) this.e.i(obj), new yo6(this.f, obj));
     }
 
-    public /* synthetic */ tn7(boolean z) {
-        this(new LinkedHashMap(), z);
+    @Override // r3
+    public final boolean k(Object obj, Object obj2) {
+        return i(obj).remove(obj2);
+    }
+
+    @Override // r3
+    public final int l() {
+        return this.e.l();
     }
 }

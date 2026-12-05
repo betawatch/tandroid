@@ -6,7 +6,7 @@ import android.text.TextPaint;
 import android.text.style.CharacterStyle;
 import android.text.style.UpdateAppearance;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class gq3 extends CharacterStyle implements UpdateAppearance {
     public final long a;
@@ -27,7 +27,7 @@ public final class gq3 extends CharacterStyle implements UpdateAppearance {
         textPaint.setColor(mo2.f(jq3.b(Math.max(0.0f, Math.min(1.0f, (uptimeMillis - this.a) / 750.0f))), this.c, this.d));
         if (this.b > 0) {
             float max = 1.0f - Math.max(0.0f, Math.min(1.0f, (uptimeMillis - r5) / 220.0f));
-            textPaint.setAlpha((int) (Color.alpha(r2) * dq1.v(max, max, max, 1.0f)));
+            textPaint.setAlpha((int) (Color.alpha(r2) * cq1.g(max, max, max, 1.0f)));
         }
     }
 }

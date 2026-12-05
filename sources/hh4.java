@@ -1,34 +1,43 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_chatlists;
+import android.view.KeyEvent;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hh4 implements qic {
+public final /* synthetic */ class hh4 implements TextView.OnEditorActionListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hi4 b;
+    public final /* synthetic */ AlertDialog$Builder b;
 
-    public /* synthetic */ hh4(hi4 hi4Var, byte b) {
+    public /* synthetic */ hh4(AlertDialog$Builder alertDialog$Builder, byte b) {
         this.a = b;
-        this.b = hi4Var;
+        this.b = alertDialog$Builder;
     }
 
-    @Override // qic
-    public final void a(Object obj) {
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
         byte b = this.a;
-        hi4 hi4Var = this.b;
+        AlertDialog$Builder alertDialog$Builder = this.b;
         switch (b) {
             case 0:
-                hi4Var.finishFragment();
-                break;
+                pl.v1(textView);
+                alertDialog$Builder.a.c(-1).callOnClick();
+                return false;
             case 1:
-            case 3:
-                hi4Var.s0((TL_chatlists.TL_exportedChatlistInvite) obj);
-                break;
+                pl.v1(textView);
+                alertDialog$Builder.a.c(-1).callOnClick();
+                return false;
             case 2:
+                pl.v1(textView);
+                alertDialog$Builder.a.c(-1).callOnClick();
+                return false;
             default:
-                hi4Var.r0((TL_chatlists.TL_exportedChatlistInvite) obj);
-                break;
+                if (i != 5) {
+                    return false;
+                }
+                alertDialog$Builder.a.c(-1).callOnClick();
+                return true;
         }
     }
 }

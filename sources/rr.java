@@ -3,7 +3,7 @@
 import java.util.function.IntSupplier;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class rr implements IntSupplier {
     public final /* synthetic */ byte a;
@@ -20,9 +20,9 @@ public final /* synthetic */ class rr implements IntSupplier {
         Object obj = this.b;
         switch (b) {
             case 0:
-                return ((tr) obj).v3.f() << 1;
+                return ((tr) obj).w3.f() << 1;
             case 1:
-                return ((tr) obj).x3.f() << 1;
+                return ((tr) obj).y3.f() << 1;
             case 2:
                 return ConnectionsManager.getInstance(((tr) obj).b).isTestBackend() ? 5 : 20;
             case 3:
@@ -32,7 +32,7 @@ public final /* synthetic */ class rr implements IntSupplier {
             case 5:
                 return ConnectionsManager.getInstance(((tr) obj).b).isTestBackend() ? 10 : 30;
             default:
-                return mo2.f(((ow9) obj).U, -1290001879, 1375731712);
+                return mo2.f(((wx9) obj).U, -1290001879, 1375731712);
         }
     }
 }

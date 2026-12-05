@@ -4,23 +4,23 @@ import android.view.KeyEvent;
 import android.view.View;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kt implements gj8, cc9, k8 {
+public final /* synthetic */ class kt implements ok8, jd9, l8 {
     public final /* synthetic */ o a;
 
     public /* synthetic */ kt(o oVar) {
         this.a = oVar;
     }
 
-    @Override // gj8
-    public final void a(float[] fArr) {
+    @Override // ok8
+    public final void b(float[] fArr) {
         o oVar = this.a;
         fArr[0] = oVar.K0;
         fArr[1] = oVar.v0[0].b.getMeasuredHeight();
     }
 
-    @Override // cc9
+    @Override // jd9
     public final boolean c(int i, View view) {
         if (!(view instanceof vv)) {
             return false;
@@ -30,11 +30,11 @@ public final /* synthetic */ class kt implements gj8, cc9, k8 {
         return true;
     }
 
-    @Override // k8
-    public final void j(KeyEvent keyEvent) {
+    @Override // l8
+    public final void m(KeyEvent keyEvent) {
         o oVar;
-        m8 m8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (oVar = this.a).I) != null && m8Var.isShowing()) {
+        n8 n8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (n8Var = (oVar = this.a).I) != null && n8Var.isShowing()) {
             oVar.I.d(true);
         }
     }

@@ -1,39 +1,56 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
+import android.app.Activity;
+import android.content.Context;
+import android.os.Handler;
+import android.view.View;
+import android.view.Window;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class ks4 implements Runnable {
-    public final /* synthetic */ FragmentContextView a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class ks4 extends qve implements jpc, p76, m0a, pt4 {
+    public final Activity a;
+    public final Context b;
+    public final Handler c;
+    public final mt4 d;
+    public final /* synthetic */ ls4 e;
 
-    public ks4(FragmentContextView fragmentContextView) {
-        this.a = fragmentContextView;
+    public ks4(ls4 ls4Var) {
+        this.e = ls4Var;
+        Handler handler = new Handler();
+        this.a = ls4Var;
+        this.b = ls4Var;
+        this.c = handler;
+        this.d = new mt4();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        FragmentContextView fragmentContextView = this.a;
-        e eVar = fragmentContextView.h;
-        if (fragmentContextView.g0 == null || !(eVar instanceof cw1)) {
-            fragmentContextView.l0 = false;
-            return;
-        }
-        me2 groupCall = fragmentContextView.n.getGroupCall();
-        if (groupCall == null || !groupCall.k()) {
-            fragmentContextView.h0 = false;
-            fragmentContextView.l0 = false;
-            return;
-        }
-        int currentTime = groupCall.b.schedule_date - eVar.getConnectionsManager().getCurrentTime();
-        String G = currentTime >= 86400 ? qf6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]) : pl.k0(currentTime);
-        un unVar = fragmentContextView.j0;
-        if (!fragmentContextView.i0) {
-            G = qf6.M0(2131743075, null);
-        }
-        unVar.t(G, true, true);
-        pl.f3(fragmentContextView.m0, 1000L);
-        fragmentContextView.r.invalidate();
+    @Override // qve
+    public final View b(int i) {
+        return this.e.findViewById(i);
+    }
+
+    @Override // qve
+    public final boolean c() {
+        Window window = this.e.getWindow();
+        return (window == null || window.peekDecorView() == null) ? false : true;
+    }
+
+    @Override // jpc
+    public final ipc f() {
+        return this.e.f();
+    }
+
+    @Override // m0a
+    public final bp g() {
+        return (bp) this.e.e.d;
+    }
+
+    @Override // p76
+    public final r76 m() {
+        return this.e.L;
+    }
+
+    @Override // pt4
+    public final void a() {
     }
 }

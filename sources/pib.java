@@ -1,16 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class pib implements nd0 {
-    public final String a;
+import android.app.Activity;
+import android.widget.FrameLayout;
 
-    public pib(String str) {
-        this.a = str;
-    }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class pib extends bn2 {
+    public final /* synthetic */ bjb y0;
 
-    @Override // nd0
-    public final int getType() {
-        return 1852994675;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pib(bjb bjbVar, Activity activity, rm0 rm0Var, FrameLayout frameLayout, w73 w73Var) {
+        super(activity, rm0Var, frameLayout, w73Var);
+        this.y0 = bjbVar;
     }
 }

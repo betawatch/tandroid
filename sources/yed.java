@@ -1,19 +1,17 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class yed extends cp5 {
-    public final /* synthetic */ TaskCompletionSource b;
+public final class yed {
+    public final sk7 a;
+    public final int b;
+    public final long c;
+    public final int d;
 
-    public yed(TaskCompletionSource taskCompletionSource) {
-        this.b = taskCompletionSource;
-    }
-
-    @Override // cp5
-    public final void T(Status status) {
-        p6f.a(status, null, this.b);
+    public yed(sk7 sk7Var, int i, long j, int i2) {
+        this.a = sk7Var;
+        this.b = i;
+        this.c = j;
+        this.d = i2;
     }
 }

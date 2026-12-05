@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public abstract class wp7 {
-    public static final vp7 a;
-    public static final vp7 b;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Executor;
 
-    static {
-        y19 y19Var = y19.c;
-        vp7 vp7Var = null;
-        try {
-            vp7Var = (vp7) Class.forName("androidx.datastore.preferences.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        a = vp7Var;
-        b = new vp7();
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class wp7 {
+    public final WeakReference a;
+    public final Executor b;
+    public final /* synthetic */ vx2 c;
+
+    public wp7(vx2 vx2Var, jc3 jc3Var, Executor executor) {
+        this.c = vx2Var;
+        this.a = new WeakReference(jc3Var);
+        this.b = executor;
     }
 }

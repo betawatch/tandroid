@@ -10,27 +10,27 @@ import com.google.android.gms.tasks.TaskCompletionSource;
 import com.google.android.play.core.common.PlayCoreDialogWrapperActivity;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-final class as extends xbd {
+final class as extends mdd {
     final TaskCompletionSource a;
-    final pad b;
-    private final ybd c;
+    final ecd b;
+    private final ndd c;
     private final String d;
     private final k e;
     private final Activity f;
 
-    public as(Context context, k kVar, Activity activity, TaskCompletionSource taskCompletionSource, pad padVar) {
+    public as(Context context, k kVar, Activity activity, TaskCompletionSource taskCompletionSource, ecd ecdVar) {
         super("com.google.android.play.core.integrity.protocol.IRequestDialogCallback");
-        this.c = new ybd("RequestDialogCallbackImpl");
+        this.c = new ndd("RequestDialogCallbackImpl");
         this.d = context.getPackageName();
         this.e = kVar;
         this.a = taskCompletionSource;
         this.f = activity;
-        this.b = padVar;
+        this.b = ecdVar;
     }
 
-    @Override // xbd
+    @Override // mdd
     public final void b(Bundle bundle) {
         this.b.d(this.a);
         this.c.b("onRequestDialog(%s)", this.d);
@@ -41,11 +41,11 @@ final class as extends xbd {
         }
         PendingIntent pendingIntent = (PendingIntent) bundle.getParcelable("dialog.intent");
         if (pendingIntent == null) {
-            ybd ybdVar = this.c;
+            ndd nddVar = this.c;
             Object[] objArr = {this.d};
-            ybdVar.getClass();
+            nddVar.getClass();
             if (Log.isLoggable("PlayCore", 6)) {
-                Log.e("PlayCore", ybd.d(ybdVar.a, "onRequestDialog(%s): got null dialog intent", objArr));
+                Log.e("PlayCore", ndd.d(nddVar.a, "onRequestDialog(%s): got null dialog intent", objArr));
             }
             this.a.trySetResult(0);
             return;
@@ -54,11 +54,11 @@ final class as extends xbd {
         intent.putExtra("confirmation_intent", pendingIntent);
         intent.setFlags(TLObject.FLAG_29);
         intent.putExtra("result_receiver", new ar(this, this.b.a()));
-        ybd ybdVar2 = this.c;
+        ndd nddVar2 = this.c;
         Object[] objArr2 = new Object[0];
-        ybdVar2.getClass();
+        nddVar2.getClass();
         if (Log.isLoggable("PlayCore", 3)) {
-            Log.d("PlayCore", ybd.d(ybdVar2.a, "Starting dialog intent...", objArr2));
+            Log.d("PlayCore", ndd.d(nddVar2.a, "Starting dialog intent...", objArr2));
         }
         this.f.startActivityForResult(intent, 0);
     }

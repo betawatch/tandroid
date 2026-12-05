@@ -1,76 +1,35 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.ui.Wallet.c;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class jzc implements jic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nzc b;
-    public final /* synthetic */ k11 c;
-    public final /* synthetic */ c d;
+public final class jzc extends AnimatorListenerAdapter {
+    public final /* synthetic */ w22 a;
+    public final /* synthetic */ vzc b;
+    public final /* synthetic */ kzc c;
 
-    public /* synthetic */ jzc(nzc nzcVar, k11 k11Var, c cVar, byte b) {
-        this.a = b;
-        this.b = nzcVar;
-        this.c = k11Var;
-        this.d = cVar;
+    public jzc(kzc kzcVar, w22 w22Var, vzc vzcVar) {
+        this.c = kzcVar;
+        this.a = w22Var;
+        this.b = vzcVar;
     }
 
-    @Override // jic
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        c cVar = this.d;
-        k11 k11Var = this.c;
-        nzc nzcVar = this.b;
-        switch (b) {
-            case 0:
-                n65 n65Var = (n65) obj;
-                String str = (String) obj2;
-                k11Var.c(false);
-                if (n65Var != null) {
-                    vzc vzcVar = new vzc();
-                    vzcVar.h = true;
-                    ArrayList arrayList = vzcVar.a;
-                    arrayList.clear();
-                    if (!n65Var.d()) {
-                        arrayList.addAll(n65Var.f());
-                    }
-                    vzcVar.a0();
-                    vzcVar.f = new jmc(nzcVar, cVar, (byte) 29);
-                    nzcVar.presentFragment(vzcVar);
-                    break;
-                } else {
-                    c41.b0(nzcVar).f0(str != null ? str : "NULL_ERROR", false);
-                    break;
-                }
-            default:
-                k65 k65Var = (k65) obj;
-                String str2 = (String) obj2;
-                k11Var.c(false);
-                if (k65Var != null) {
-                    if (!nzcVar.f) {
-                        nzcVar.e.add(k65Var);
-                        vzc vzcVar2 = new vzc();
-                        n65 n65Var2 = k65Var.b;
-                        ArrayList arrayList2 = vzcVar2.a;
-                        arrayList2.clear();
-                        if (!n65Var2.d()) {
-                            arrayList2.addAll(n65Var2.f());
-                        }
-                        vzcVar2.a0();
-                        vzcVar2.f = new lyc(nzcVar, cVar, k65Var, (byte) 4);
-                        nzcVar.presentFragment(vzcVar2);
-                        break;
-                    } else {
-                        k65Var.close();
-                        break;
-                    }
-                } else {
-                    c41.b0(nzcVar).f0(str2 != null ? str2 : "NULL_ERROR", false);
-                    break;
-                }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        this.c.a(false);
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        this.c.a(true);
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        if (this.a != null) {
+            pl.v1(this.b);
         }
     }
 }

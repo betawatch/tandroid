@@ -1,19 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class su5 {
-    public final boolean a;
-    public final int b;
-    public final int c;
-    public final long d;
-    public final long e;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class su5 implements l39, w8a {
+    public final Object a;
 
-    public su5(int i, int i2, long j, long j2, boolean z) {
-        this.a = z;
-        this.b = i;
-        this.c = i2;
-        this.d = j;
-        this.e = j2;
+    public final Object a() {
+        if (krd.b == null) {
+            krd.b = new t40();
+        }
+        synchronized (krd.a) {
+        }
+        throw new IllegalStateException("Must call PhenotypeContext.setContext() first");
+    }
+
+    @Override // l39
+    public final Object get() {
+        return this.a;
     }
 }

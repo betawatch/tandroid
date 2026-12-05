@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class k24 implements eoc {
+public final class k24 implements tpc {
     public final /* synthetic */ boolean a;
     public final /* synthetic */ s44 b;
 
@@ -11,7 +11,7 @@ public final class k24 implements eoc {
         this.a = z;
     }
 
-    @Override // eoc
+    @Override // tpc
     public final void a(int i) {
         s44 s44Var = this.b;
         h24 h24Var = s44Var.h;
@@ -21,7 +21,7 @@ public final class k24 implements eoc {
             int i2 = currentItem == 2 ? 1 : currentItem == 1 ? 2 : 0;
             if (s44Var.B1 != i2) {
                 s44Var.B1 = i2;
-                ah7.d1().edit().putInt("selected_page", i2).commit();
+                kh7.d1().edit().putInt("selected_page", i2).commit();
             }
         }
         s44Var.L(i == 0, true);
@@ -53,7 +53,7 @@ public final class k24 implements eoc {
         }
     }
 
-    @Override // eoc
+    @Override // tpc
     public final void b(float f, int i, int i2) {
         s44 s44Var = this.b;
         g44 g44Var = s44Var.H0;
@@ -128,7 +128,7 @@ public final class k24 implements eoc {
         s44Var.Z();
     }
 
-    @Override // eoc
+    @Override // tpc
     public final void c(int i) {
     }
 }

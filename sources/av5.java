@@ -1,12 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class av5 extends j5d {
+public final class av5 {
+    public final boolean a;
     public final int b;
+    public final int c;
+    public final long d;
+    public final long e;
 
-    public av5(int i) {
-        super(20, "The end of the stream has been reached unexpectedly.");
+    public av5(int i, int i2, long j, long j2, boolean z) {
+        this.a = z;
         this.b = i;
+        this.c = i2;
+        this.d = j;
+        this.e = j2;
     }
 }

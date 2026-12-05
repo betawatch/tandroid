@@ -9,9 +9,9 @@ import android.view.ViewGroup;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ks0 implements um5 {
+public final /* synthetic */ class ks0 implements bn5 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -20,13 +20,13 @@ public final /* synthetic */ class ks0 implements um5 {
         this.b = obj;
     }
 
-    @Override // um5
-    public final void a(nkb nkbVar, RectF rectF) {
+    @Override // bn5
+    public final void a(amb ambVar, RectF rectF) {
         byte b = this.a;
-        nkbVar.b = true;
+        ambVar.b = true;
     }
 
-    @Override // um5
+    @Override // bn5
     public final void e(Canvas canvas, RectF rectF) {
         byte b = this.a;
         Object obj = this.b;
@@ -59,38 +59,38 @@ public final /* synthetic */ class ks0 implements um5 {
                 }
                 break;
             case 2:
-                ((wg1) obj).Z(canvas, rectF);
+                ((vg1) obj).Z(canvas, rectF);
                 break;
             case 3:
-                x22 x22Var = (x22) obj;
-                Paint paint = x22Var.d4;
-                if (x22Var.d != null) {
-                    yy yyVar = x22Var.f3;
+                w22 w22Var = (w22) obj;
+                Paint paint = w22Var.d4;
+                if (w22Var.d != null) {
+                    yy yyVar = w22Var.f3;
                     float f = yyVar.h;
                     float f2 = yyVar.u;
                     float f3 = yyVar.i;
                     float max = Math.max(f2, rectF.bottom);
                     if (max > f2 && f3 > f) {
-                        paint.setColor(x22Var.f4);
-                        paint.setAlpha((int) (Color.alpha(x22Var.f4) * 1.0f));
+                        paint.setColor(w22Var.f4);
+                        paint.setAlpha((int) (Color.alpha(w22Var.f4) * 1.0f));
                         canvas.drawRect(f, f2, f3, max, paint);
                     }
-                    int childCount = x22Var.d.getChildCount();
+                    int childCount = w22Var.d.getChildCount();
                     for (int i = 0; i < childCount; i++) {
-                        View childAt = x22Var.d.getChildAt(i);
-                        if (childAt instanceof l22) {
-                            l22 l22Var = (l22) childAt;
-                            k22 k22Var = l22Var.I;
-                            if (l22Var.getVisibility() == 0 && l22Var.getAlpha() > 0.0f) {
+                        View childAt = w22Var.d.getChildAt(i);
+                        if (childAt instanceof k22) {
+                            k22 k22Var = (k22) childAt;
+                            j22 j22Var = k22Var.I;
+                            if (k22Var.getVisibility() == 0 && k22Var.getAlpha() > 0.0f) {
                                 if (yyVar.m) {
                                     canvas.save();
                                     float f4 = yyVar.h;
                                     float f5 = yyVar.u;
                                     canvas.clipRect(f4, f5, yyVar.i, Math.max(f5, rectF.bottom));
-                                    sl0.c(canvas, rectF, l22Var, k22Var);
+                                    sl0.c(canvas, rectF, k22Var, j22Var);
                                     canvas.restore();
                                 } else {
-                                    sl0.c(canvas, rectF, l22Var, k22Var);
+                                    sl0.c(canvas, rectF, k22Var, j22Var);
                                 }
                             }
                         }
@@ -108,12 +108,12 @@ public final /* synthetic */ class ks0 implements um5 {
                 sl0.a(a24Var, canvas, rectF, a24Var, s44Var);
                 break;
             case 5:
-                ((wg6) obj).e0(canvas, rectF);
+                ((gh6) obj).e0(canvas, rectF);
                 break;
             case 6:
                 PremiumPreviewFragment premiumPreviewFragment = (PremiumPreviewFragment) obj;
-                mc9 mc9Var = premiumPreviewFragment.a;
-                sl0.a(mc9Var, canvas, rectF, mc9Var, premiumPreviewFragment.e0);
+                td9 td9Var = premiumPreviewFragment.a;
+                sl0.a(td9Var, canvas, rectF, td9Var, premiumPreviewFragment.e0);
                 break;
             case 7:
                 RectF rectF3 = ProfileActivity.a7;
@@ -124,49 +124,49 @@ public final /* synthetic */ class ks0 implements um5 {
                 break;
             case 8:
                 RectF rectF4 = ProfileActivity.a7;
-                tx8 tx8Var = ((ProfileActivity) obj).d1;
-                int i2 = tx8.R;
-                tx8Var.P = true;
-                tx8Var.draw(canvas);
-                tx8Var.P = false;
+                az8 az8Var = ((ProfileActivity) obj).d1;
+                int i2 = az8.R;
+                az8Var.P = true;
+                az8Var.draw(canvas);
+                az8Var.P = false;
                 break;
             case 9:
-                iv8 iv8Var = (iv8) obj;
-                xk0 xk0Var = iv8Var.S2;
+                pw8 pw8Var = (pw8) obj;
+                xk0 xk0Var = pw8Var.S2;
                 if (xk0Var != null) {
                     xk0Var.e(canvas, rectF);
                     break;
                 } else {
-                    yb9 yb9Var = iv8Var.H2;
-                    if (yb9Var != null) {
-                        yb9Var.e(canvas, rectF);
+                    fd9 fd9Var = pw8Var.H2;
+                    if (fd9Var != null) {
+                        fd9Var.e(canvas, rectF);
                         break;
                     }
                 }
                 break;
             case 10:
-                c7a c7aVar = (c7a) obj;
-                mc9 mc9Var2 = c7aVar.j1;
-                sl0.b(mc9Var2, canvas, rectF, mc9Var2, c7aVar.b, es7.d4);
+                k8a k8aVar = (k8a) obj;
+                td9 td9Var2 = k8aVar.j1;
+                sl0.b(td9Var2, canvas, rectF, td9Var2, k8aVar.b, rt7.d4);
                 break;
             case 11:
-                zja zjaVar = (zja) obj;
-                zia ziaVar = zjaVar.w1;
-                sl0.a(ziaVar, canvas, rectF, ziaVar, zjaVar.b);
+                fla flaVar = (fla) obj;
+                gka gkaVar = flaVar.w1;
+                sl0.a(gkaVar, canvas, rectF, gkaVar, flaVar.b);
                 break;
             default:
-                ywc ywcVar = (ywc) obj;
-                wa waVar = ywcVar.a;
-                sl0.a(waVar, canvas, rectF, waVar, (ViewGroup) ywcVar.fragmentView);
-                mwc mwcVar = ywcVar.e;
-                if (mwcVar != null && ywcVar.n != null && mwcVar.getVisibility() == 0 && ywcVar.e.getAlpha() > 0.0f) {
+                pyc pycVar = (pyc) obj;
+                wa waVar = pycVar.a;
+                sl0.a(waVar, canvas, rectF, waVar, (ViewGroup) pycVar.fragmentView);
+                dyc dycVar = pycVar.e;
+                if (dycVar != null && pycVar.n != null && dycVar.getVisibility() == 0 && pycVar.e.getAlpha() > 0.0f) {
                     int save = canvas.save();
-                    canvas.translate(ywcVar.n.getX() + ywcVar.e.getLeft(), ywcVar.n.getY() + ywcVar.e.getTop());
-                    canvas.concat(ywcVar.e.getMatrix());
-                    if (ywcVar.e.getAlpha() < 1.0f) {
-                        canvas.saveLayerAlpha(0.0f, 0.0f, ywcVar.e.getWidth(), ywcVar.e.getHeight(), (int) (ywcVar.e.getAlpha() * 255.0f));
+                    canvas.translate(pycVar.n.getX() + pycVar.e.getLeft(), pycVar.n.getY() + pycVar.e.getTop());
+                    canvas.concat(pycVar.e.getMatrix());
+                    if (pycVar.e.getAlpha() < 1.0f) {
+                        canvas.saveLayerAlpha(0.0f, 0.0f, pycVar.e.getWidth(), pycVar.e.getHeight(), (int) (pycVar.e.getAlpha() * 255.0f));
                     }
-                    ywcVar.e.draw(canvas);
+                    pycVar.e.draw(canvas);
                     canvas.restoreToCount(save);
                     break;
                 }

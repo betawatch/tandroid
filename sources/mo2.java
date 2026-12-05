@@ -2,7 +2,7 @@
 
 import android.graphics.Color;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public abstract class mo2 {
     public static final ThreadLocal a = new ThreadLocal();
@@ -86,7 +86,7 @@ public abstract class mo2 {
     }
 
     public static void c(int i, int i2, int i3, float[] fArr) {
-        float z;
+        float y;
         float abs;
         float f = i / 255.0f;
         float f2 = i2 / 255.0f;
@@ -96,13 +96,13 @@ public abstract class mo2 {
         float f4 = max - min;
         float f5 = (max + min) / 2.0f;
         if (max == min) {
-            z = 0.0f;
+            y = 0.0f;
             abs = 0.0f;
         } else {
-            z = max == f ? ((f2 - f3) / f4) % 6.0f : max == f2 ? dq1.z(f3, f, f4, 2.0f) : dq1.z(f, f2, f4, 4.0f);
+            y = max == f ? ((f2 - f3) / f4) % 6.0f : max == f2 ? cq1.y(f3, f, f4, 2.0f) : cq1.y(f, f2, f4, 4.0f);
             abs = f4 / (1.0f - Math.abs((2.0f * f5) - 1.0f));
         }
-        float f6 = (z * 60.0f) % 360.0f;
+        float f6 = (y * 60.0f) % 360.0f;
         if (f6 < 0.0f) {
             f6 += 360.0f;
         }
@@ -113,7 +113,7 @@ public abstract class mo2 {
 
     public static void d(int i, int i2, int i3, double[] dArr) {
         if (dArr.length != 3) {
-            pf6.i("outXyz must have a length of 3.");
+            zf6.i("outXyz must have a length of 3.");
             return;
         }
         double d = i / 255.0d;
@@ -141,7 +141,7 @@ public abstract class mo2 {
 
     public static double g(int i, int i2) {
         if (Color.alpha(i2) != 255) {
-            l32.b(Integer.toHexString(i2), "background can not be translucent: #");
+            k32.b(Integer.toHexString(i2), "background can not be translucent: #");
             return 0.0d;
         }
         if (Color.alpha(i) < 255) {
@@ -165,13 +165,13 @@ public abstract class mo2 {
 
     public static int i(float f, int i, int i2) {
         int alpha = Color.alpha(i2);
-        int i3 = es7.d4;
+        int i3 = rt7.d4;
         if (alpha != 255) {
-            l32.b(Integer.toHexString(i2), "background can not be translucent: #");
+            k32.b(Integer.toHexString(i2), "background can not be translucent: #");
             return 0;
         }
         double d = f;
-        if (g(o(i, es7.d4), i2) < d) {
+        if (g(o(i, rt7.d4), i2) < d) {
             return -1;
         }
         int i4 = 0;
@@ -192,7 +192,7 @@ public abstract class mo2 {
         double d2 = dArr[1];
         double d3 = dArr[2];
         if (dArr.length != 3) {
-            pf6.i("outLab must have a length of 3.");
+            zf6.i("outLab must have a length of 3.");
             return;
         }
         double n = n(d / 95.047d);
@@ -206,7 +206,7 @@ public abstract class mo2 {
     public static int k(int i, int i2) {
         int alpha = Color.alpha(i2);
         int alpha2 = Color.alpha(i);
-        int i3 = 255 - (((255 - alpha2) * (255 - alpha)) / es7.d4);
+        int i3 = 255 - (((255 - alpha2) * (255 - alpha)) / rt7.d4);
         return Color.argb(i3, l(Color.red(i), alpha2, Color.red(i2), alpha, i3), l(Color.green(i), alpha2, Color.green(i2), alpha, i3), l(Color.blue(i), alpha2, Color.blue(i2), alpha, i3));
     }
 
@@ -214,14 +214,14 @@ public abstract class mo2 {
         if (i5 == 0) {
             return 0;
         }
-        return dq1.i(es7.d4, i2, i3 * i4, (i * es7.d4) * i2) / (i5 * es7.d4);
+        return cq1.i(rt7.d4, i2, i3 * i4, (i * rt7.d4) * i2) / (i5 * rt7.d4);
     }
 
     public static int m(int i) {
         if (i < 0) {
             return 0;
         }
-        return Math.min(i, es7.d4);
+        return Math.min(i, rt7.d4);
     }
 
     public static double n(double d) {
@@ -232,7 +232,7 @@ public abstract class mo2 {
         if (i2 >= 0 && i2 <= 255) {
             return (i & 16777215) | (i2 << 24);
         }
-        pf6.i("alpha must be between 0 and 255.");
+        zf6.i("alpha must be between 0 and 255.");
         return 0;
     }
 }

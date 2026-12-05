@@ -1,184 +1,173 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.Layout;
+import android.text.TextUtils;
+import java.math.RoundingMode;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class y7d extends Layout {
-    public final x7d a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class y7d implements ea4 {
+    public static final Pattern i = Pattern.compile("LOCAL:([^,]+)");
+    public static final Pattern j = Pattern.compile("MPEGTS:(-?\\d+)");
+    public final String a;
+    public final h0c b;
+    public final arf d;
+    public final boolean e;
+    public ga4 f;
+    public int h;
+    public final l48 c = new l48();
+    public byte[] g = new byte[1024];
 
-    public y7d(x7d x7dVar) {
-        super(x7dVar.a, z7d.b, Math.max(1, x7dVar.d), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f);
-        this.a = x7dVar;
+    public y7d(String str, h0c h0cVar, arf arfVar, boolean z) {
+        this.a = str;
+        this.b = h0cVar;
+        this.d = arfVar;
+        this.e = z;
     }
 
-    @Override // android.text.Layout
-    public final int getBottomPadding() {
-        return 0;
-    }
-
-    @Override // android.text.Layout
-    public final int getEllipsisCount(int i) {
-        return 0;
-    }
-
-    @Override // android.text.Layout
-    public final int getEllipsisStart(int i) {
-        return 0;
-    }
-
-    @Override // android.text.Layout
-    public final boolean getLineContainsTab(int i) {
-        return false;
-    }
-
-    @Override // android.text.Layout
-    public final int getLineCount() {
-        return this.a.g.length;
-    }
-
-    @Override // android.text.Layout
-    public final int getLineDescent(int i) {
-        return 0;
-    }
-
-    @Override // android.text.Layout
-    public final Layout.Directions getLineDirections(int i) {
-        return null;
-    }
-
-    @Override // android.text.Layout
-    public final int getLineForOffset(int i) {
-        int i2 = 0;
+    @Override // ea4
+    public final int b(fa4 fa4Var, u21 u21Var) {
+        String n;
+        this.f.getClass();
+        int i2 = (int) ((bd3) fa4Var).c;
+        int i3 = this.h;
+        byte[] bArr = this.g;
+        if (i3 == bArr.length) {
+            bArr = Arrays.copyOf(bArr, ((i2 != -1 ? i2 : bArr.length) * 3) / 2);
+            this.g = bArr;
+        }
+        int i4 = this.h;
+        int read = ((bd3) fa4Var).read(bArr, i4, bArr.length - i4);
+        if (read != -1) {
+            int i5 = this.h + read;
+            this.h = i5;
+            if (i2 == -1 || i5 != i2) {
+                return 0;
+            }
+        }
+        l48 l48Var = new l48(this.g);
+        z7d.d(l48Var);
+        String n2 = l48Var.n(StandardCharsets.UTF_8);
+        long j2 = 0;
+        long j3 = 0;
         while (true) {
-            x7d x7dVar = this.a;
-            if (i2 >= x7dVar.g.length) {
-                return r2.length - 1;
-            }
-            int i3 = i2 + 1;
-            if (i < x7dVar.e[i3]) {
-                return i2;
-            }
-            i2 = i3;
-        }
-    }
-
-    @Override // android.text.Layout
-    public final float getLineLeft(int i) {
-        return this.a.g[Math.max(0, Math.min(i, r1.length - 1))][0];
-    }
-
-    @Override // android.text.Layout
-    public final float getLineMax(int i) {
-        return getLineRight(i);
-    }
-
-    @Override // android.text.Layout
-    public final float getLineRight(int i) {
-        return this.a.g[Math.max(0, Math.min(i, r1.length - 1))][r1.length - 1];
-    }
-
-    @Override // android.text.Layout
-    public final int getLineStart(int i) {
-        x7d x7dVar = this.a;
-        return x7dVar.e[Math.max(0, Math.min(i, x7dVar.g.length))];
-    }
-
-    @Override // android.text.Layout
-    public final int getLineTop(int i) {
-        x7d x7dVar = this.a;
-        return x7dVar.f[Math.max(0, Math.min(i, x7dVar.g.length))];
-    }
-
-    @Override // android.text.Layout
-    public final float getLineWidth(int i) {
-        return getLineRight(i) - getLineLeft(i);
-    }
-
-    @Override // android.text.Layout
-    public final int getOffsetForHorizontal(int i, float f) {
-        x7d x7dVar = this.a;
-        int max = Math.max(0, Math.min(i, x7dVar.g.length - 1));
-        float[] fArr = x7dVar.g[max];
-        int[] iArr = x7dVar.e;
-        int i2 = iArr[max + 1] - iArr[max];
-        int i3 = 0;
-        for (int i4 = 0; i4 <= i2 && i4 < fArr.length; i4++) {
-            if (i4 < i2) {
-                int i5 = i4 + 1;
-                if (f >= (fArr[i4] + fArr[i5]) / 2.0f) {
-                    i3 = i5;
+            Matcher matcher = null;
+            if (TextUtils.isEmpty(n2)) {
+                while (true) {
+                    String n3 = l48Var.n(StandardCharsets.UTF_8);
+                    if (n3 == null) {
+                        break;
+                    }
+                    if (z7d.a.matcher(n3).matches()) {
+                        do {
+                            n = l48Var.n(StandardCharsets.UTF_8);
+                            if (n != null) {
+                            }
+                        } while (!n.isEmpty());
+                    } else {
+                        Matcher matcher2 = x7d.a.matcher(n3);
+                        if (matcher2.matches()) {
+                            matcher = matcher2;
+                            break;
+                        }
+                    }
                 }
-            }
-        }
-        if (i3 == i2 && i2 > 0 && max < r1.length - 1 && Character.isWhitespace(x7dVar.a.charAt((iArr[max] + i2) - 1))) {
-            i3--;
-        }
-        return iArr[max] + i3;
-    }
-
-    @Override // android.text.Layout
-    public final int getParagraphDirection(int i) {
-        return 1;
-    }
-
-    @Override // android.text.Layout
-    public final float getPrimaryHorizontal(int i) {
-        int lineForOffset = getLineForOffset(i);
-        x7d x7dVar = this.a;
-        return x7dVar.g[lineForOffset][Math.max(0, Math.min(i - x7dVar.e[lineForOffset], r1.length - 1))];
-    }
-
-    @Override // android.text.Layout
-    public final float getSecondaryHorizontal(int i) {
-        return getPrimaryHorizontal(i);
-    }
-
-    @Override // android.text.Layout
-    public final void getSelectionPath(int i, int i2, Path path) {
-        Path path2;
-        path.reset();
-        if (i != i2) {
-            if (i2 < i) {
-                i2 = i;
-                i = i2;
-            }
-            int lineForOffset = getLineForOffset(i);
-            int lineForOffset2 = getLineForOffset(i2);
-            int i3 = lineForOffset;
-            while (i3 <= lineForOffset2) {
-                float primaryHorizontal = i3 == lineForOffset ? getPrimaryHorizontal(i) : getLineLeft(i3);
-                float primaryHorizontal2 = i3 == lineForOffset2 ? getPrimaryHorizontal(i2) : getLineRight(i3);
-                if (primaryHorizontal2 > primaryHorizontal) {
-                    path2 = path;
-                    path2.addRect(primaryHorizontal, getLineTop(i3), primaryHorizontal2, getLineTop(i3 + 1), Path.Direction.CW);
-                } else {
-                    path2 = path;
+                if (matcher == null) {
+                    g(0L);
+                    return -1;
                 }
-                i3++;
-                path = path2;
+                String group = matcher.group(1);
+                group.getClass();
+                long c = z7d.c(group);
+                String str = wjc.a;
+                long b = this.b.b(wjc.b0((j2 + c) - j3, 90000L, 1000000L, RoundingMode.DOWN) % 8589934592L);
+                j9c g = g(b - c);
+                byte[] bArr2 = this.g;
+                int i6 = this.h;
+                l48 l48Var2 = this.c;
+                l48Var2.L(i6, bArr2);
+                g.e(this.h, l48Var2);
+                g.a(b, 1, this.h, 0, null);
+                return -1;
             }
+            if (n2.startsWith("X-TIMESTAMP-MAP")) {
+                Matcher matcher3 = i.matcher(n2);
+                if (!matcher3.find()) {
+                    throw o48.a("X-TIMESTAMP-MAP doesn't contain local timestamp: ".concat(n2), null);
+                }
+                Matcher matcher4 = j.matcher(n2);
+                if (!matcher4.find()) {
+                    throw o48.a("X-TIMESTAMP-MAP doesn't contain media timestamp: ".concat(n2), null);
+                }
+                String group2 = matcher3.group(1);
+                group2.getClass();
+                j3 = z7d.c(group2);
+                String group3 = matcher4.group(1);
+                group3.getClass();
+                long parseLong = Long.parseLong(group3);
+                String str2 = wjc.a;
+                j2 = wjc.b0(parseLong, 1000000L, 90000L, RoundingMode.DOWN);
+            }
+            n2 = l48Var.n(StandardCharsets.UTF_8);
         }
     }
 
-    @Override // android.text.Layout
-    public final int getTopPadding() {
-        return 0;
+    @Override // ea4
+    public final boolean c(fa4 fa4Var) {
+        bd3 bd3Var = (bd3) fa4Var;
+        bd3Var.d(this.g, 0, 6, false);
+        byte[] bArr = this.g;
+        l48 l48Var = this.c;
+        l48Var.L(6, bArr);
+        if (z7d.a(l48Var)) {
+            return true;
+        }
+        bd3Var.d(this.g, 6, 3, false);
+        l48Var.L(9, this.g);
+        return z7d.a(l48Var);
     }
 
-    @Override // android.text.Layout
-    public final boolean isRtlCharAt(int i) {
-        return false;
+    @Override // ea4
+    public final void d(long j2, long j3) {
+        throw new IllegalStateException();
     }
 
-    @Override // android.text.Layout
-    public final void draw(Canvas canvas, Path path, Paint paint, int i) {
+    @Override // ea4
+    public final List e() {
+        ps5 ps5Var = rs5.b;
+        return yf9.e;
     }
 
-    @Override // android.text.Layout
-    public final void draw(Canvas canvas) {
+    @Override // ea4
+    public final void f(ga4 ga4Var) {
+        if (this.e) {
+            ga4Var = new bl4(ga4Var, this.d);
+        }
+        this.f = ga4Var;
+        ga4Var.m0(new od0(-9223372036854775807L));
+    }
+
+    public final j9c g(long j2) {
+        j9c e0 = this.f.e0(0, 3);
+        lr4 lr4Var = new lr4();
+        lr4Var.s = uk7.n("text/vtt");
+        lr4Var.d = this.a;
+        lr4Var.x = j2;
+        wub.w(lr4Var, e0);
+        this.f.B();
+        return e0;
+    }
+
+    @Override // ea4
+    public final ea4 a() {
+        return this;
+    }
+
+    @Override // ea4
+    public final void release() {
     }
 }

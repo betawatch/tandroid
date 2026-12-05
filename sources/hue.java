@@ -1,103 +1,79 @@
 // default package
 
-import android.opengl.GLES20;
-import android.opengl.GLES30;
-import android.util.AtomicFile;
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
-import java.io.FileOutputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import android.graphics.PorterDuff;
+import android.view.GestureDetector;
+import android.view.ViewConfiguration;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
 public abstract class hue {
-    public static int a(int i, String str) {
-        int glCreateShader = GLES20.glCreateShader(i);
-        GLES20.glShaderSource(glCreateShader, str);
-        GLES20.glCompileShader(glCreateShader);
-        int[] iArr = new int[1];
-        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
-        if (iArr[0] != 0) {
-            return glCreateShader;
-        }
-        String glGetShaderInfoLog = GLES20.glGetShaderInfoLog(glCreateShader);
-        GLES20.glDeleteShader(glCreateShader);
-        knb.g(glGetShaderInfoLog);
-        return 0;
-    }
+    public static no4 a;
 
-    public static boolean b(int i, AtomicFile atomicFile) {
-        DataInputStream dataInputStream;
-        if (!atomicFile.getBaseFile().isFile()) {
-            return false;
-        }
-        try {
-            dataInputStream = new DataInputStream(atomicFile.openRead());
-            try {
-            } finally {
+    public static void a(LaunchActivity launchActivity, boolean z, boolean z2) {
+        no4 no4Var = a;
+        byte b = 1;
+        if (z != (no4Var != null)) {
+            if (z) {
+                no4 no4Var2 = new no4(launchActivity);
+                no4Var2.r = new io4(no4Var2, (byte) 3);
+                no4Var2.F = new ArrayList();
+                lo4 lo4Var = new lo4(no4Var2);
+                no4Var2.e = launchActivity.getSharedPreferences("floating_debug", 0);
+                no4Var2.G = ViewConfiguration.get(launchActivity).getScaledTouchSlop();
+                or3 or3Var = new or3(launchActivity, lo4Var);
+                ((GestureDetector) or3Var.a).setIsLongpressEnabled(false);
+                fu fuVar = new fu(no4Var2, launchActivity, or3Var, (byte) 14);
+                no4Var2.a = fuVar;
+                ImageView imageView = new ImageView(launchActivity);
+                imageView.setImageResource(R.drawable.device_phone_android);
+                jwb.s(imageView, lvb.O9, null, PorterDuff.Mode.SRC_IN);
+                fuVar.addView(imageView);
+                fuVar.setVisibility(8);
+                no4Var2.addView(fuVar, j0f.c(56.0f, 56));
+                LinearLayout linearLayout = new LinearLayout(launchActivity);
+                no4Var2.x = linearLayout;
+                linearLayout.setOrientation(1);
+                linearLayout.setVisibility(8);
+                TextView textView = new TextView(launchActivity);
+                no4Var2.y = textView;
+                textView.setTextSize(1, 20.0f);
+                textView.setText(ag6.M0(2131751603, null));
+                textView.setTypeface(pl.o());
+                textView.setPadding(pl.M(24.0f), pl.M(19.0f), pl.M(24.0f), pl.M(19.0f));
+                linearLayout.addView(textView, j0f.o(-1, -2));
+                td9 td9Var = new td9(launchActivity, null);
+                no4Var2.E = td9Var;
+                td9Var.setLayoutManager(new g96());
+                td9Var.setAdapter(new q30(no4Var2, launchActivity));
+                td9Var.setOnItemClickListener(new fk4(no4Var2, b));
+                linearLayout.addView(td9Var, j0f.l(1.0f, -1, 0));
+                no4Var2.addView(linearLayout, j0f.d(-1, -1.0f, 0, 8.0f, 8.0f, 8.0f, 8.0f));
+                no4Var2.d();
+                no4Var2.setFitsSystemWindows(true);
+                no4Var2.setWillNotDraw(false);
+                a = no4Var2;
+                launchActivity.v0.addView(no4Var2, new FrameLayout.LayoutParams(-1, -1));
+                no4 no4Var3 = a;
+                no4Var3.a.setVisibility(0);
+                axa axaVar = new axa(new zn4(0.0f));
+                axaVar.m = cq1.k(1000.0f, 750.0f, 0.75f);
+                axaVar.b(new g20(no4Var3, (byte) 4));
+                axaVar.h();
+            } else {
+                no4Var.getClass();
+                launchActivity.v0.removeView(a);
+                a = null;
             }
-        } catch (Exception unused) {
-        }
-        if (dataInputStream.readInt() != 1145524273) {
-            throw new IllegalStateException("Invalid program cache");
-        }
-        int readInt = dataInputStream.readInt();
-        int readInt2 = dataInputStream.readInt();
-        if (readInt2 <= 0 || readInt2 > 16777216) {
-            throw new IllegalStateException("Invalid binary length");
-        }
-        int[] iArr = new int[1];
-        byte[] bArr = new byte[readInt2];
-        dataInputStream.readFully(bArr);
-        if (dataInputStream.read() != -1) {
-            throw new IllegalStateException("Invalid binary size");
-        }
-        ByteBuffer order = ByteBuffer.allocateDirect(readInt2).order(ByteOrder.nativeOrder());
-        order.put(bArr).position(0);
-        while (GLES20.glGetError() != 0) {
-        }
-        GLES30.glProgramBinary(i, readInt, order, readInt2);
-        int glGetError = GLES20.glGetError();
-        GLES20.glGetProgramiv(i, 35714, iArr, 0);
-        if (glGetError == 0 && iArr[0] != 0) {
-            dataInputStream.close();
-            return true;
-        }
-        dataInputStream.close();
-        atomicFile.delete();
-        return false;
-    }
-
-    public static void c(int i, AtomicFile atomicFile) {
-        FileOutputStream fileOutputStream = null;
-        try {
-            int[] iArr = new int[1];
-            int[] iArr2 = new int[1];
-            GLES20.glGetProgramiv(i, 34625, iArr, 0);
-            int i2 = iArr[0];
-            if (i2 <= 0 || i2 > 16777216) {
-                return;
-            }
-            ByteBuffer order = ByteBuffer.allocateDirect(i2).order(ByteOrder.nativeOrder());
-            GLES30.glGetProgramBinary(i, iArr[0], iArr, 0, iArr2, 0, order);
-            int i3 = iArr[0];
-            if (i3 > 0) {
-                byte[] bArr = new byte[i3];
-                order.position(0);
-                order.get(bArr);
-                fileOutputStream = atomicFile.startWrite();
-                DataOutputStream dataOutputStream = new DataOutputStream(fileOutputStream);
-                dataOutputStream.writeInt(1145524273);
-                dataOutputStream.writeInt(iArr2[0]);
-                dataOutputStream.writeInt(i3);
-                dataOutputStream.write(bArr);
-                dataOutputStream.flush();
-                atomicFile.finishWrite(fileOutputStream);
-            }
-        } catch (Exception unused) {
-            if (fileOutputStream != null) {
-                atomicFile.failWrite(fileOutputStream);
+            if (z2) {
+                tla.s1 = z;
+                tla.x();
             }
         }
     }

@@ -1,134 +1,35 @@
 // default package
 
 import android.content.Context;
-import java.lang.ref.ReferenceQueue;
-import java.util.Set;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class wmd implements ks2, sje, xu3 {
+public final /* synthetic */ class wmd implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ snd b;
 
-    public /* synthetic */ wmd(byte b) {
+    public /* synthetic */ wmd(snd sndVar, byte b) {
         this.a = b;
+        this.b = sndVar;
     }
 
-    public static boolean b(int i, byte[] bArr) {
-        int i2;
-        int i3 = 0;
-        while (true) {
-            if (i3 >= i) {
-                break;
-            }
-            if (bArr[i3] >= 0) {
-                i3++;
-            } else {
-                while (i3 < i) {
-                    int i4 = i3 + 1;
-                    i2 = bArr[i3];
-                    if (i2 < 0) {
-                        if (i2 >= -32) {
-                            if (i2 >= -16) {
-                                if (i4 < i - 2) {
-                                    int i5 = i3 + 2;
-                                    int i6 = bArr[i4];
-                                    if (i6 <= -65) {
-                                        if ((((i6 + es7.w1) + (i2 << 28)) >> 30) == 0) {
-                                            int i7 = i3 + 3;
-                                            if (bArr[i5] <= 65471) {
-                                                i3 += 4;
-                                                if (bArr[i7] > 65471) {
-                                                }
-                                            }
-                                        }
-                                    }
-                                    i2 = -1;
-                                    break;
-                                }
-                                i2 = psf.a(bArr, i4, i);
-                                break;
-                            }
-                            if (i4 < i - 1) {
-                                int i8 = i3 + 2;
-                                char c = bArr[i4];
-                                if (c <= 65471 && ((i2 != -32 || c >= 65440) && (i2 != -19 || c < 65440))) {
-                                    i3 += 3;
-                                    if (bArr[i8] > 65471) {
-                                    }
-                                }
-                                i2 = -1;
-                                break;
-                            }
-                            i2 = psf.a(bArr, i4, i);
-                            break;
-                        }
-                        if (i4 < i) {
-                            if (i2 >= -62) {
-                                i3 += 2;
-                                if (bArr[i4] > 65471) {
-                                }
-                            }
-                            i2 = -1;
-                            break;
-                        }
-                        break;
-                    }
-                    i3 = i4;
-                }
-            }
-        }
-        i2 = 0;
-        return i2 == 0;
-    }
-
-    @Override // ks2
-    public final Object X(sn2 sn2Var) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        snd sndVar = this.b;
+        switch (b) {
             case 0:
-                return new rk7();
+                wqb wqbVar = sndVar.e;
+                t07 t07Var = (t07) wqbVar.c;
+                if (t07Var == null) {
+                    t07Var = t07.d((Context) wqbVar.b);
+                    wqbVar.c = t07Var;
+                }
+                t07Var.h(sndVar);
+                break;
             default:
-                fk2 fk2Var = new fk2();
-                fw fwVar = new fw((byte) 15);
-                ReferenceQueue referenceQueue = fk2Var.a;
-                Set set = fk2Var.b;
-                set.add(new syd(fk2Var, referenceQueue, set, fwVar));
-                Thread thread = new Thread(new cxd(referenceQueue, set, (byte) 16), "MlKitCleaner");
-                thread.setDaemon(true);
-                thread.start();
-                return fk2Var;
+                sndVar.n();
+                break;
         }
-    }
-
-    @Override // xu3
-    public final pd0 a(Context context, String str, wu3 wu3Var) {
-        pd0 pd0Var = new pd0();
-        pd0Var.a = wu3Var.b(context, str);
-        int i = 1;
-        int a = wu3Var.a(context, str, true);
-        pd0Var.b = a;
-        int i2 = pd0Var.a;
-        if (i2 == 0) {
-            i2 = 0;
-            if (a == 0) {
-                i = 0;
-                pd0Var.c = i;
-                return pd0Var;
-            }
-        }
-        if (a < i2) {
-            i = -1;
-        }
-        pd0Var.c = i;
-        return pd0Var;
-    }
-
-    @Override // sje
-    public final cme zzb(Class cls) {
-        throw new IllegalStateException("This should never be called.");
-    }
-
-    @Override // sje
-    public final boolean zzc(Class cls) {
-        return false;
     }
 }

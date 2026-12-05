@@ -1,80 +1,62 @@
 // default package
 
-import java.util.ListIterator;
+import android.util.LongSparseArray;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class n2e extends vfc implements ListIterator {
-    public final int b;
-    public int c;
-    public final v2e d;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public abstract class n2e {
+    public static boolean a;
+    public static boolean b;
+    public static ArrayList c;
+    public static LongSparseArray d;
+    public static ArrayList e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n2e(v2e v2eVar, int i) {
-        super((byte) 11);
-        int size = v2eVar.size();
-        if (i < 0 || i > size) {
-            yt3.g(vcf.c(i, size, "index"));
-            throw null;
+    public static ArrayList a(fkc fkcVar) {
+        boolean z;
+        if (fkcVar == null || b) {
+            z = false;
+        } else {
+            ArrayList arrayList = e;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                e = arrayList;
+            }
+            arrayList.add(fkcVar);
+            z = true;
         }
-        this.b = size;
-        this.c = i;
-        this.d = v2eVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            w95.o();
+        b();
+        if (z) {
             return null;
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
+        return c;
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            w95.o();
-            return null;
+    public static void b() {
+        if (a || b) {
+            return;
         }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
+        a = true;
+        c = new ArrayList();
+        d = new LongSparseArray();
+        Utilities.e.b(new sc((byte) 12));
     }
 
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public static void c(m11 m11Var) {
+        if (m11Var == null || m11Var.d == null) {
+            return;
+        }
+        b();
+        m11 m11Var2 = (m11) d.get(m11Var.a);
+        if (m11Var2 != null) {
+            m11Var2.d = m11Var.d;
+        } else {
+            c.add(m11Var);
+            d.put(m11Var.a, m11Var);
+        }
+        byte b2 = 11;
+        pl.r(new sc(b2));
+        pl.f3(new sc(b2), 1000L);
     }
 }

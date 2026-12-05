@@ -4,10 +4,11 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class gs extends BroadcastReceiver {
     public final /* synthetic */ byte a;
@@ -27,11 +28,11 @@ public final class gs extends BroadcastReceiver {
                 boolean p = a.p();
                 for (int i = 0; i < 4; i++) {
                     ConnectionsManager.getInstance(i).checkConnection();
-                    qe4.K.b(new xgc((byte) 17, qe4.H(i), p));
+                    ze4.K.b(new mic((byte) 17, ze4.H(i), p));
                 }
                 break;
             case 1:
-                hc6.h(intent);
+                rc6.h(intent);
                 break;
             case 2:
                 if ("android.media.AUDIO_BECOMING_NOISY".equals(intent.getAction())) {
@@ -39,21 +40,24 @@ public final class gs extends BroadcastReceiver {
                     break;
                 }
                 break;
-            default:
+            case 3:
                 if (intent.getAction().equals("android.intent.action.SCREEN_OFF")) {
                     if (e21.a) {
-                        ve4.b("screen off");
+                        ef4.b("screen off");
                     }
-                    ConnectionsManager.getInstance(ygc.t0).setAppPaused(true, true);
+                    ConnectionsManager.getInstance(nic.t0).setAppPaused(true, true);
                     a.w = false;
                 } else if (intent.getAction().equals("android.intent.action.SCREEN_ON")) {
                     if (e21.a) {
-                        ve4.b("screen on");
+                        ef4.b("screen on");
                     }
-                    ConnectionsManager.getInstance(ygc.t0).setAppPaused(false, true);
+                    ConnectionsManager.getInstance(nic.t0).setAppPaused(false, true);
                     a.w = true;
                 }
-                es7.e().k(es7.N4, new Object[0]);
+                rt7.e().k(rt7.P4, new Object[0]);
+                break;
+            default:
+                Utilities.d.b(new cl6((byte) 29));
                 break;
         }
     }

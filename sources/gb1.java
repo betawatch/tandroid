@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gb1 implements tu3 {
+public final /* synthetic */ class gb1 implements uu3 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ mb1 b;
 
@@ -11,8 +11,8 @@ public final /* synthetic */ class gb1 implements tu3 {
         this.b = mb1Var;
     }
 
-    @Override // tu3
-    public final void a(nva nvaVar, float f, float f2) {
+    @Override // uu3
+    public final void a(axa axaVar, float f, float f2) {
         byte b = this.a;
         mb1 mb1Var = this.b;
         switch (b) {

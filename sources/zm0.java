@@ -12,19 +12,19 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zm0 implements qic {
+public final /* synthetic */ class zm0 implements fkc {
     public final /* synthetic */ byte a;
 
-    public /* synthetic */ zm0(yi1 yi1Var) {
+    public /* synthetic */ zm0(xi1 xi1Var) {
         this.a = (byte) 3;
     }
 
-    @Override // qic
+    @Override // fkc
     public final void a(Object obj) {
-        u87 messageObject;
-        u87 messageObject2;
+        e97 messageObject;
+        e97 messageObject2;
         switch (this.a) {
             case 0:
                 View view = (View) obj;
@@ -38,27 +38,27 @@ public final /* synthetic */ class zm0 implements qic {
             case 2:
                 break;
             case 3:
-                yi1.f1((View) obj);
+                xi1.f1((View) obj);
                 break;
             case 4:
                 View view2 = (View) obj;
-                if ((view2 instanceof md2) && (messageObject = ((md2) view2).getMessageObject()) != null) {
+                if ((view2 instanceof ld2) && (messageObject = ((ld2) view2).getMessageObject()) != null) {
                     messageObject.M1 = true;
+                    messageObject.H = true;
                     break;
                 }
                 break;
             case 5:
                 View view3 = (View) obj;
-                if ((view3 instanceof md2) && (messageObject2 = ((md2) view3).getMessageObject()) != null) {
+                if ((view3 instanceof ld2) && (messageObject2 = ((ld2) view3).getMessageObject()) != null) {
                     messageObject2.M1 = true;
-                    messageObject2.H = true;
                     break;
                 }
                 break;
             case 6:
                 View view4 = (View) obj;
-                if (view4 instanceof g69) {
-                    ((g69) view4).c.invalidate();
+                if (view4 instanceof p79) {
+                    ((p79) view4).c.invalidate();
                     break;
                 }
                 break;
@@ -72,7 +72,7 @@ public final /* synthetic */ class zm0 implements qic {
                 ((View) obj).setTranslationY(0.0f);
                 break;
             case 9:
-                ((ni3) ((View) obj)).invalidate();
+                ((mi3) ((View) obj)).invalidate();
                 break;
             case 10:
                 break;
@@ -89,10 +89,10 @@ public final /* synthetic */ class zm0 implements qic {
                 ((View) obj).invalidate();
                 break;
             case 13:
-                ((f95) obj).a();
+                ((n95) obj).a();
                 break;
             case 14:
-                ((f95) obj).b();
+                ((n95) obj).b();
                 break;
             case 15:
                 ((Boolean) obj).getClass();
@@ -108,13 +108,13 @@ public final /* synthetic */ class zm0 implements qic {
                 break;
             case 18:
                 View view8 = (View) obj;
-                if (view8 instanceof e57) {
-                    e57 e57Var = (e57) view8;
-                    e57Var.b.invalidate();
-                    e57Var.c.invalidate();
+                if (view8 instanceof o57) {
+                    o57 o57Var = (o57) view8;
+                    o57Var.b.invalidate();
+                    o57Var.c.invalidate();
                     break;
-                } else if (view8 instanceof g69) {
-                    ((g69) view8).c.invalidate();
+                } else if (view8 instanceof p79) {
+                    ((p79) view8).c.invalidate();
                     break;
                 } else {
                     view8.invalidate();
@@ -129,7 +129,7 @@ public final /* synthetic */ class zm0 implements qic {
                         break;
                     }
                 } else {
-                    pl.e3(new sk6((byte) 7));
+                    pl.e3(new cl6((byte) 7));
                     break;
                 }
                 break;
@@ -149,32 +149,32 @@ public final /* synthetic */ class zm0 implements qic {
                 break;
             case 23:
                 View view9 = (View) obj;
-                if (view9 instanceof g69) {
-                    ((g69) view9).d.a(false, true);
+                if (view9 instanceof p79) {
+                    ((p79) view9).d.a(false, true);
                     break;
                 }
                 break;
             case 24:
                 HashSet hashSet = (HashSet) obj;
-                String str = qf6.D0().B.f;
-                hashSet.addAll(pj9.c0());
-                SharedPreferences.Editor edit = ah7.e1().edit();
+                String str = ag6.D0().B.f;
+                hashSet.addAll(vk9.c0());
+                SharedPreferences.Editor edit = kh7.e1().edit();
                 if (hashSet.size() == 1 && TextUtils.equals((CharSequence) hashSet.iterator().next(), str)) {
                     edit.remove("translate_button_restricted_languages");
                 } else {
                     edit.putStringSet("translate_button_restricted_languages", hashSet);
                 }
                 edit.putInt("translate_button_restricted_languages_version", 2).apply();
-                pj9.s = false;
+                vk9.s = false;
                 for (int i = 0; i < 4; i++) {
                     try {
-                        ah7.s1(i).l4.f();
+                        kh7.s1(i).l4.g();
                     } catch (Exception unused) {
                     }
                 }
                 break;
             case 25:
-                es7.e().k(((Boolean) obj).booleanValue() ? 99 : 100, 4);
+                rt7.e().k(((Boolean) obj).booleanValue() ? 101 : rt7.m1, 4);
                 break;
             case 26:
                 View view10 = (View) obj;
@@ -185,15 +185,15 @@ public final /* synthetic */ class zm0 implements qic {
                 break;
             case 28:
                 View view11 = (View) obj;
-                if (view11 instanceof r8b) {
-                    ((r8b) view11).a(true);
+                if (view11 instanceof eab) {
+                    ((eab) view11).a(true);
                     break;
                 }
                 break;
             default:
                 View view12 = (View) obj;
-                if (view12 instanceof r8b) {
-                    ((r8b) view12).c(true);
+                if (view12 instanceof eab) {
+                    ((eab) view12).c(true);
                     break;
                 }
                 break;

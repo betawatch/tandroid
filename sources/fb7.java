@@ -1,37 +1,95 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class fb7 implements w0a {
+    public final by4 a;
+    public final ihc b;
+    public final x94 c;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class fb7 {
-    public final wj a;
-    public final long b;
-
-    public fb7(wj wjVar, long j) {
-        this.a = wjVar;
-        this.b = j;
+    public fb7(ihc ihcVar, x94 x94Var, by4 by4Var) {
+        this.b = ihcVar;
+        x94Var.getClass();
+        this.c = x94Var;
+        this.a = by4Var;
     }
 
-    public static fb7 a() {
-        return new fb7(wj.h(0L, xj.a), 0L);
+    @Override // w0a
+    public final by4 a() {
+        by4 by4Var = this.a;
+        return xq8.A(by4Var) ? by4Var.i() : ((zx4) by4Var.c(5)).b();
     }
 
-    public static fb7 b(TLRPC.SuggestedPost suggestedPost) {
-        return suggestedPost == null ? a() : new fb7(wj.m(suggestedPost.price), suggestedPost.schedule_date);
+    @Override // w0a
+    public final void b(Object obj, Object obj2) {
+        z0a.k(this.b, obj, obj2);
     }
 
-    public final TLRPC.SuggestedPost c() {
-        TLRPC.SuggestedPost suggestedPost = new TLRPC.SuggestedPost();
-        wj wjVar = this.a;
-        if (wjVar != null && !wjVar.l()) {
-            suggestedPost.price = wjVar.q();
+    @Override // w0a
+    public final void c(Object obj) {
+        this.b.getClass();
+        hhc hhcVar = ((by4) obj).unknownFields;
+        if (hhcVar.e) {
+            hhcVar.e = false;
         }
-        long j = this.b;
-        if (j > 0) {
-            suggestedPost.schedule_date = (int) j;
-            suggestedPost.flags |= 1;
+        this.c.getClass();
+        zt2.t(obj);
+        throw null;
+    }
+
+    @Override // w0a
+    public final boolean d(Object obj) {
+        this.c.getClass();
+        zt2.t(obj);
+        throw null;
+    }
+
+    @Override // w0a
+    public final boolean e(by4 by4Var, by4 by4Var2) {
+        this.b.getClass();
+        return by4Var.unknownFields.equals(by4Var2.unknownFields);
+    }
+
+    @Override // w0a
+    public final int f(by4 by4Var) {
+        this.b.getClass();
+        return by4Var.unknownFields.hashCode();
+    }
+
+    @Override // w0a
+    public final int g(by4 by4Var) {
+        this.b.getClass();
+        hhc hhcVar = by4Var.unknownFields;
+        int i = hhcVar.d;
+        if (i != -1) {
+            return i;
         }
-        return suggestedPost;
+        int i2 = 0;
+        for (int i3 = 0; i3 < hhcVar.a; i3++) {
+            int i4 = hhcVar.b[i3] >>> 3;
+            m61 m61Var = (m61) hhcVar.c[i3];
+            int h = om2.h(i4) + om2.g(2) + (om2.g(1) << 1);
+            int g = om2.g(3);
+            int size = m61Var.size();
+            i2 += om2.h(size) + size + g + h;
+        }
+        hhcVar.d = i2;
+        return i2;
+    }
+
+    @Override // w0a
+    public final void h(Object obj, ag0 ag0Var, w94 w94Var) {
+        this.b.getClass();
+        ihc.a(obj);
+        this.c.getClass();
+        obj.getClass();
+        throw new ClassCastException();
+    }
+
+    @Override // w0a
+    public final void i(Object obj, p35 p35Var) {
+        this.c.getClass();
+        zt2.t(obj);
+        throw null;
     }
 }

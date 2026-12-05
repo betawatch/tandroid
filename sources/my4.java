@@ -1,30 +1,34 @@
 // default package
 
-import android.os.Bundle;
-import org.json.JSONObject;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class my4 extends i43 {
-    public final String e;
+public final class my4 implements s7b {
+    public final jkc a;
+    public final TaskCompletionSource b;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public my4(String str) {
-        super("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", r2, new Bundle(), false, e54.a);
-        Bundle bundle = new Bundle();
-        bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
-        this.e = str;
-        if (str.length() != 0) {
-            try {
-                new JSONObject(str);
-                return;
-            } catch (Exception unused) {
+    public my4(jkc jkcVar, TaskCompletionSource taskCompletionSource) {
+        this.a = jkcVar;
+        this.b = taskCompletionSource;
+    }
+
+    @Override // s7b
+    public final boolean a(Exception exc) {
+        this.b.trySetException(exc);
+        return true;
+    }
+
+    @Override // s7b
+    public final boolean b(gb0 gb0Var) {
+        if (gb0Var.b == 4 && !this.a.a(gb0Var)) {
+            String str = gb0Var.c;
+            if (str != null) {
+                this.b.setResult(new xa0(gb0Var.e, gb0Var.f, str));
+                return true;
             }
+            b8d.i("Null token");
         }
-        pf6.i("credentialJson must not be empty, and must be a valid JSON");
-        throw null;
+        return false;
     }
 }

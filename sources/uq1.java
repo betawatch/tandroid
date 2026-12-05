@@ -1,23 +1,52 @@
 // default package
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class uq1 extends p04 {
-    public final /* synthetic */ cw1 M1;
+public final class uq1 extends n8 {
+    public final /* synthetic */ za9 p;
+    public final /* synthetic */ bw1 q;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uq1(cw1 cw1Var, e eVar, Activity activity, stb stbVar, ArrayList arrayList) {
-        super(eVar, activity, stbVar, arrayList);
-        this.M1 = cw1Var;
+    public uq1(bw1 bw1Var, ig1 ig1Var, za9 za9Var) {
+        super(ig1Var, -2, -2);
+        this.q = bw1Var;
+        this.p = za9Var;
     }
 
-    @Override // p04, ly0, android.app.Dialog, android.content.DialogInterface, yg0
+    @Override // n8
+    public final void d(boolean z) {
+        super.d(z);
+        za9 za9Var = this.p;
+        if (za9Var != null) {
+            za9Var.a(z);
+        }
+    }
+
+    @Override // n8, android.widget.PopupWindow
     public final void dismiss() {
-        super.dismiss();
-        this.M1.y6(false, true, 0.0f);
+        d(true);
+        bw1 bw1Var = this.q;
+        if (bw1Var.i9 == this) {
+            u31 u31Var = u31.x;
+            u31 u31Var2 = bw1Var.C1;
+            if (u31Var == u31Var2 && u31Var2 != null) {
+                u31Var2.b();
+                bw1Var.C1 = null;
+            }
+            bw1Var.i9 = null;
+            bw1Var.n9 = null;
+            bw1Var.m9 = null;
+            bw1Var.C0.R = true;
+            if (bw1Var.j9) {
+                bw1Var.y6(false, true, 0.0f);
+            } else {
+                bw1Var.j9 = true;
+            }
+            ns1 ns1Var = bw1Var.a0;
+            if (ns1Var == null || ns1Var.getEditField() == null) {
+                return;
+            }
+            bw1Var.a0.getEditField().setAllowDrawCursor(true);
+        }
     }
 }

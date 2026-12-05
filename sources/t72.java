@@ -1,32 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class t72 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p82 b;
-    public final /* synthetic */ int c;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ t72(p82 p82Var, int i, byte b) {
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class t72 implements a62, nd {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fkc b;
+
+    public /* synthetic */ t72(fkc fkcVar, byte b) {
         this.a = b;
-        this.b = p82Var;
-        this.c = i;
+        this.b = fkcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // a62
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        this.b.a(new tn8(messageMedia));
+    }
+
+    @Override // nd
+    public final void n(qd qdVar, int i) {
         byte b = this.a;
-        int i = this.c;
-        p82 p82Var = this.b;
+        fkc fkcVar = this.b;
         switch (b) {
-            case 0:
-                p82Var.v0(i, null);
-                break;
             case 1:
-                p82Var.r0(i);
+                if (fkcVar != null) {
+                    fkcVar.a(Boolean.FALSE);
+                    break;
+                }
                 break;
             default:
-                p82Var.v0(i, null);
+                fkcVar.a(qdVar.g(i, true, true));
                 break;
         }
     }

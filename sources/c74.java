@@ -1,24 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class c74 extends e74 {
-    public final wb1 c;
-    public final /* synthetic */ g74 d;
+public final class c74 extends d74 {
+    public final a0c c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c74(g74 g74Var, long j, wb1 wb1Var) {
+    public c74(long j, a0c a0cVar) {
         super(j);
-        this.d = g74Var;
-        this.c = wb1Var;
+        this.c = a0cVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        this.c.C(this.d);
+        this.c.run();
     }
 
-    @Override // e74
+    @Override // d74
     public final String toString() {
         return super.toString() + this.c;
     }

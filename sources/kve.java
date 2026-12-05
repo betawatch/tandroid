@@ -1,22 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public enum kve {
-    b(0),
-    c(1),
-    d(2),
-    e(3);
+public final class kve {
+    public static final su5 a;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    kve(int i) {
-        this.a = i;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return Integer.toString(this.a);
+    static {
+        int i = lvd.r;
+        Object[] objArr = tyd.F;
+        new yzd("FIDO");
+        a = new su5(Boolean.FALSE);
     }
 }

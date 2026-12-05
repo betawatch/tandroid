@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class oj {
     public final int a;
@@ -16,7 +16,7 @@ public final class oj {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public oj(stb stbVar) {
+    public oj(hvb hvbVar) {
         this(r11, r12, r13, r14, r15, r16, r17, r18, r19);
         int i;
         int w0;
@@ -27,17 +27,17 @@ public final class oj {
         int i6;
         int i7;
         int i8;
-        if (stbVar != null) {
-            int g = stbVar.g(wtb.j5);
-            int g2 = stbVar.g(wtb.h5);
-            stbVar.g(wtb.Aj);
-            int g3 = stbVar.g(wtb.Ej);
-            int g4 = stbVar.g(wtb.E8);
-            int g5 = stbVar.g(wtb.G8);
-            int g6 = stbVar.g(wtb.i6);
-            int g7 = stbVar.g(wtb.Ji);
-            int g8 = stbVar.g(wtb.Fi);
-            w0 = stbVar.g(wtb.Hi);
+        if (hvbVar != null) {
+            int g = hvbVar.g(lvb.j5);
+            int g2 = hvbVar.g(lvb.h5);
+            hvbVar.g(lvb.Aj);
+            int g3 = hvbVar.g(lvb.Ej);
+            int g4 = hvbVar.g(lvb.E8);
+            int g5 = hvbVar.g(lvb.G8);
+            int g6 = hvbVar.g(lvb.i6);
+            int g7 = hvbVar.g(lvb.Ji);
+            int g8 = hvbVar.g(lvb.Fi);
+            w0 = hvbVar.g(lvb.Hi);
             i = g;
             i2 = g2;
             i3 = g3;
@@ -47,17 +47,17 @@ public final class oj {
             i7 = g7;
             i8 = g8;
         } else {
-            int w02 = wtb.w0(null, wtb.j5, false);
-            int w03 = wtb.w0(null, wtb.h5, false);
-            wtb.w0(null, wtb.Aj, false);
-            int w04 = wtb.w0(null, wtb.Ej, false);
-            int w05 = wtb.w0(null, wtb.E8, false);
-            int w06 = wtb.w0(null, wtb.G8, false);
-            int w07 = wtb.w0(null, wtb.i6, false);
-            int w08 = wtb.w0(null, wtb.Ji, false);
-            int w09 = wtb.w0(null, wtb.Fi, false);
+            int w02 = lvb.w0(null, lvb.j5, false);
+            int w03 = lvb.w0(null, lvb.h5, false);
+            lvb.w0(null, lvb.Aj, false);
+            int w04 = lvb.w0(null, lvb.Ej, false);
+            int w05 = lvb.w0(null, lvb.E8, false);
+            int w06 = lvb.w0(null, lvb.G8, false);
+            int w07 = lvb.w0(null, lvb.i6, false);
+            int w08 = lvb.w0(null, lvb.Ji, false);
+            int w09 = lvb.w0(null, lvb.Fi, false);
             i = w02;
-            w0 = wtb.w0(null, wtb.Hi, false);
+            w0 = lvb.w0(null, lvb.Hi, false);
             i2 = w03;
             i3 = w04;
             i4 = w05;

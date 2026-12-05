@@ -1,32 +1,21 @@
 // default package
 
-import android.animation.ValueAnimator;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class mq8 implements n93 {
+    public final n93 a;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mq8 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qq8 b;
-
-    public /* synthetic */ mq8(qq8 qq8Var, byte b) {
-        this.a = b;
-        this.b = qq8Var;
+    public mq8(n93 n93Var) {
+        this.a = n93Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        qq8 qq8Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qq8Var.E2.getLayoutParams().height = pl.W1(floatValue, qq8Var.F2[0].getHeight(), qq8Var.F2[1].getHeight());
-                qq8Var.E2.requestLayout();
-                break;
-            default:
-                qq8Var.x2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qq8Var.c.invalidate();
-                break;
-        }
+    @Override // n93
+    public final Object a(jv4 jv4Var, xy2 xy2Var) {
+        return this.a.a(new lq8(jv4Var, null, (byte) 0), xy2Var);
+    }
+
+    @Override // n93
+    public final op4 getData() {
+        return this.a.getData();
     }
 }

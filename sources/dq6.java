@@ -1,129 +1,90 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
 import android.util.SparseArray;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class dq6 extends uoa {
-    public final /* synthetic */ eq6 z2;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class dq6 implements s5a {
+    public final hj2 a;
+    public final SparseArray b;
+    public final long c;
+    public final int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dq6(eq6 eq6Var, Context context, long j, moa moaVar, TLRPC.ChatFull chatFull, TLRPC.UserFull userFull, int i, eq6 eq6Var2, cq6 cq6Var, stb stbVar, jm0 jm0Var) {
-        super(context, j, moaVar, 0, null, chatFull, userFull, i, 0, eq6Var2, cq6Var, 0, stbVar, jm0Var);
-        this.z2 = eq6Var;
-    }
-
-    @Override // uoa
-    public final boolean I() {
-        eq6 eq6Var = this.z2;
-        return eq6Var.d0() || eq6Var.a == 3;
-    }
-
-    @Override // uoa
-    public final void N0(SparseArray sparseArray) {
-        int size = sparseArray.size();
-        eq6 eq6Var = this.z2;
-        eq6Var.w = sparseArray;
-        b61 b61Var = eq6Var.O;
-        if (b61Var != null) {
-            b61Var.setEnabled(size > 0);
-            eq6Var.O.c(size, true);
-            if (eq6Var.S.getClosestTab() == 8) {
-                eq6Var.O.i(qf6.G(size, "ArchiveStories", new Object[0]), true, true);
+    public dq6(SparseArray sparseArray, long j, int i, long j2, long j3) {
+        hj2 hj2Var;
+        int i2;
+        this.b = sparseArray;
+        this.c = j;
+        this.d = i;
+        List list = (List) sparseArray.get(i);
+        if (list == null || list.isEmpty()) {
+            hj2Var = null;
+        } else {
+            int size = list.size();
+            int[] iArr = new int[size];
+            long[] jArr = new long[size];
+            long[] jArr2 = new long[size];
+            long[] jArr3 = new long[size];
+            int i3 = 0;
+            for (int i4 = 0; i4 < size; i4++) {
+                cq6 cq6Var = (cq6) list.get(i4);
+                jArr3[i4] = cq6Var.a;
+                jArr[i4] = cq6Var.b;
             }
-        }
-    }
-
-    @Override // uoa
-    public final void V0(boolean z) {
-        int i;
-        eq6 eq6Var = this.z2;
-        Activity parentActivity = eq6Var.getParentActivity();
-        i = ((e) eq6Var).classGuid;
-        pl.A2(parentActivity, i);
-    }
-
-    @Override // uoa
-    public final void W0() {
-        super.W0();
-        this.z2.f0();
-    }
-
-    @Override // uoa
-    public final void X0(float f) {
-        eq6 eq6Var = this.z2;
-        if (eq6Var.a != 1) {
-            return;
-        }
-        int i = Math.round(f - 8.0f) > 0 ? 1 : 0;
-        in6 in6Var = eq6Var.K;
-        if (in6Var != null && eq6Var.M != i) {
-            eq6Var.M = i;
-            in6Var.r(eq6Var.L[i], true);
-        }
-        eq6Var.g0(true);
-    }
-
-    @Override // uoa
-    public final int getInitialTab() {
-        return this.z2.T;
-    }
-
-    @Override // uoa
-    public final String getStoriesHashtag() {
-        return this.z2.h;
-    }
-
-    @Override // uoa
-    public final String getStoriesHashtagUsername() {
-        return this.z2.n;
-    }
-
-    @Override // uoa
-    public final boolean k0() {
-        eq6 eq6Var = this.z2;
-        return eq6Var.a == 0 && eq6Var.e == eq6Var.getUserConfig().e() && eq6Var.f == 0;
-    }
-
-    @Override // uoa
-    public final boolean l0() {
-        return this.z2.d0();
-    }
-
-    @Override // uoa
-    public final boolean n0() {
-        return this.z2.a == 2;
-    }
-
-    @Override // uoa
-    public final void p1(boolean z) {
-        if (this.F1 != z) {
-            super.p1(z);
-            eq6 eq6Var = this.z2;
-            if (eq6Var.d0()) {
-                if (z) {
-                    w1(null);
+            while (true) {
+                i2 = size - 1;
+                if (i3 >= i2) {
+                    break;
                 }
-                this.R1 = z;
+                int i5 = i3 + 1;
+                iArr[i3] = (int) (jArr[i5] - jArr[i3]);
+                jArr2[i3] = jArr3[i5] - jArr3[i3];
+                i3 = i5;
             }
-            dn0 dn0Var = eq6Var.P;
-            if (dn0Var != null) {
-                dn0Var.a(z, true);
+            int i6 = i2;
+            while (i6 > 0 && jArr3[i6] >= j) {
+                i6--;
             }
+            iArr[i6] = (int) ((j2 + j3) - jArr[i6]);
+            jArr2[i6] = j - jArr3[i6];
+            if (i6 < i2) {
+                qnd.f("MatroskaExtractor", "Discarding trailing cue points with timestamps greater than total duration.");
+                int i7 = i6 + 1;
+                iArr = Arrays.copyOf(iArr, i7);
+                jArr = Arrays.copyOf(jArr, i7);
+                jArr2 = Arrays.copyOf(jArr2, i7);
+                jArr3 = Arrays.copyOf(jArr3, i7);
+            }
+            hj2Var = new hj2(iArr, jArr, jArr2, jArr3);
         }
+        this.a = hj2Var;
     }
 
-    @Override // uoa
-    public final boolean s() {
-        return !this.z2.d0();
+    @Override // s5a
+    public final boolean c() {
+        List list = (List) this.b.get(this.d);
+        return (list == null || list.isEmpty()) ? false : true;
     }
 
-    @Override // uoa
-    public final boolean w0() {
-        return this.z2.d0();
+    @Override // s5a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // s5a
+    public final r5a e(long j) {
+        hj2 hj2Var = this.a;
+        if (hj2Var != null) {
+            return hj2Var.e(j);
+        }
+        u5a u5aVar = u5a.c;
+        return new r5a(u5aVar, u5aVar);
+    }
+
+    @Override // s5a
+    public final long h() {
+        return this.c;
     }
 }

@@ -1,31 +1,71 @@
 // default package
 
-import android.view.KeyEvent;
-import org.telegram.tgnet.TLRPC;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import java.util.HashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class b26 implements k8, mic {
-    public final /* synthetic */ u26 a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class b26 {
+    public final HashMap a = new HashMap();
+    public final short b;
 
-    public /* synthetic */ b26(u26 u26Var) {
-        this.a = u26Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public b26(int i) {
+        this.b = i;
     }
 
-    @Override // mic
-    public final void g(Object obj, TLRPC.Document document, Boolean bool) {
-        k26 g0 = this.a.g0(obj, document, true);
-        if (bool.booleanValue()) {
-            g0.setScale(1.5f);
+    public static String b(int i, String str) {
+        if (str != null) {
+            str = str.trim();
+            if (str.length() > i) {
+                return str.substring(0, i);
+            }
         }
+        return str;
     }
 
-    @Override // k8
-    public final void j(KeyEvent keyEvent) {
-        u26 u26Var;
-        m8 m8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (u26Var = this.a).L1) != null && m8Var.isShowing()) {
-            u26Var.L1.d(true);
+    public final synchronized Map a() {
+        return DesugarCollections.unmodifiableMap(new HashMap(this.a));
+    }
+
+    public final synchronized boolean c(String str, String str2) {
+        String b = b(this.b, str);
+        if (this.a.size() >= 64 && !this.a.containsKey(b)) {
+            Log.w("FirebaseCrashlytics", "Ignored entry \"" + str + "\" when adding custom keys. Maximum allowable: 64", null);
+            return false;
+        }
+        String b2 = b(this.b, str2);
+        String str3 = (String) this.a.get(b);
+        if (str3 == null ? b2 == null : str3.equals(b2)) {
+            return false;
+        }
+        HashMap hashMap = this.a;
+        if (str2 == null) {
+            b2 = "";
+        }
+        hashMap.put(b, b2);
+        return true;
+    }
+
+    public final synchronized void d(Map map) {
+        int i = 0;
+        for (Map.Entry entry : map.entrySet()) {
+            String str = (String) entry.getKey();
+            if (str == null) {
+                throw new IllegalArgumentException("Custom attribute key must not be null.");
+            }
+            String b = b(this.b, str);
+            if (this.a.size() < 64 || this.a.containsKey(b)) {
+                String str2 = (String) entry.getValue();
+                this.a.put(b, str2 == null ? "" : b(this.b, str2));
+            } else {
+                i++;
+            }
+        }
+        if (i > 0) {
+            Log.w("FirebaseCrashlytics", "Ignored " + i + " entries when adding custom keys. Maximum allowable: 64", null);
         }
     }
 }

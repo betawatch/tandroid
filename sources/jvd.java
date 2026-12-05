@@ -1,88 +1,36 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class jvd implements hyd {
-    public static final Object d = new Object();
-    public static final h66 e = new h66(b0e.class, (byte) 3);
-    public static final boolean f;
-    public static final kcf h;
-    public volatile Object a;
-    public volatile vud b;
-    public volatile dvd c;
+public final class jvd extends esd {
+    public final transient Object[] c;
+    public final transient boolean d;
+    public final transient int e;
 
-    static {
-        boolean z;
-        kcf bvdVar;
-        Throwable th;
-        Throwable th2;
-        try {
-            z = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
-        } catch (SecurityException unused) {
-            z = false;
-        }
-        f = z;
-        String property = System.getProperty("java.runtime.name", "");
-        Throwable th3 = null;
-        if (property == null || property.contains("Android")) {
-            try {
-                bvdVar = new cvd();
-            } catch (Error | Exception e2) {
-                try {
-                    bvdVar = new avd();
-                } catch (Error | Exception e3) {
-                    th3 = e3;
-                    bvdVar = new bvd();
-                }
-                th = th3;
-                th2 = e2;
-            }
-        } else {
-            try {
-                bvdVar = new avd();
-            } catch (NoClassDefFoundError unused2) {
-                bvdVar = new bvd();
-            }
-        }
-        th = null;
-        th2 = null;
-        h = bvdVar;
-        if (th != null) {
-            h66 h66Var = e;
-            Logger c = h66Var.c();
-            Level level = Level.SEVERE;
-            c.logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "UnsafeAtomicHelper is broken!", th2);
-            h66Var.c().logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "AtomicReferenceFieldUpdaterAtomicHelper is broken!", th);
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public jvd(int i, int i2, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+        this.e = i2;
     }
 
-    public final void a(dvd dvdVar) {
-        dvdVar.a = null;
-        while (true) {
-            dvd dvdVar2 = this.c;
-            if (dvdVar2 != dvd.c) {
-                dvd dvdVar3 = null;
-                while (dvdVar2 != null) {
-                    dvd dvdVar4 = dvdVar2.b;
-                    if (dvdVar2.a != null) {
-                        dvdVar3 = dvdVar2;
-                    } else if (dvdVar3 != null) {
-                        dvdVar3.b = dvdVar4;
-                        if (dvdVar3.a == null) {
-                            break;
-                        }
-                    } else if (h.g(this, dvdVar2, dvdVar4)) {
-                    }
-                    dvdVar2 = dvdVar4;
-                }
-                return;
-            }
-            return;
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        jdf.a(i, this.e);
+        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    public abstract Throwable d();
+    @Override // nrd
+    public final boolean l() {
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.e;
+    }
 }

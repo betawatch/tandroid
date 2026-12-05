@@ -1,18 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class w4c extends jy5 {
-    public final /* synthetic */ r5c T;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class w4c extends uqc {
+    public boolean a = false;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ x4c c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w4c(r5c r5cVar, q5c q5cVar) {
-        super(q5cVar);
-        this.T = r5cVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public w4c(x4c x4cVar, int i) {
+        this.c = x4cVar;
+        this.b = i;
     }
 
-    @Override // jy5
-    public final boolean r() {
-        return this.T.y > 0;
+    @Override // uqc, tqc
+    public final void a() {
+        this.a = true;
+    }
+
+    @Override // uqc, tqc
+    public final void b() {
+        this.c.a.setVisibility(0);
+    }
+
+    @Override // tqc
+    public final void c() {
+        if (this.a) {
+            return;
+        }
+        this.c.a.setVisibility(this.b);
     }
 }

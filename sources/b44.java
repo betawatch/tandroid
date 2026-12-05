@@ -8,7 +8,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.ImageView;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class b44 extends ImageView {
     public int a;
@@ -16,23 +16,23 @@ public final class b44 extends ImageView {
     public boolean c;
     public pm d;
     public g34 e;
-    public final gr5[] f;
+    public final nr5[] f;
     public float h;
     public ValueAnimator n;
 
     public b44(Context context) {
         super(context);
-        this.f = new gr5[2];
+        this.f = new nr5[2];
         setScaleType(ImageView.ScaleType.CENTER);
-        int i = wtb.i6;
-        fg0 Y = wtb.Y(wtb.w0(null, i, false), pl.M(2.0f), pl.M(2.0f));
-        qub M = uub.M(i);
+        int i = lvb.i6;
+        fg0 Y = lvb.Y(lvb.w0(null, i, false), pl.M(2.0f), pl.M(2.0f));
+        fwb M = jwb.M(i);
         setBackground(Y);
-        uub.j(this, Y, null, M, null);
+        jwb.j(this, Y, null, M, null);
     }
 
-    public final void a(px3 px3Var, boolean z) {
-        setImageDrawable(px3Var);
+    public final void a(qx3 qx3Var, boolean z) {
+        setImageDrawable(qx3Var);
         this.c = z;
     }
 
@@ -86,8 +86,8 @@ public final class b44 extends ImageView {
             if (f != 0.0f) {
                 ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
                 this.n = ofFloat;
-                ofFloat.addUpdateListener(new ht1(this, (byte) 27));
-                this.n.addListener(new fi2(this, (byte) 20));
+                ofFloat.addUpdateListener(new gt1(this, (byte) 27));
+                this.n.addListener(new ei2(this, (byte) 20));
                 a10.o(5.0f, this.n);
                 this.n.setDuration(350L);
                 this.n.start();

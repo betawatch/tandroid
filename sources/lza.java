@@ -1,127 +1,158 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-import android.view.View;
+import android.os.Bundle;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class lza extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final RadialGradient[] d;
-    public final Matrix e;
-    public final um f;
-    public final RadialGradient h;
-    private final Path n;
-    public int r;
-    public int s;
+public final /* synthetic */ class lza implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ d2b b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ TLRPC.TL_error f;
+    public final /* synthetic */ long h;
+    public final /* synthetic */ Object n;
 
-    public lza(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new Paint(1);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = new RadialGradient[2];
-        this.e = new Matrix();
-        this.f = new um(1.0f, this, 0L, 420L, k63.h);
-        this.h = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{0, -1, -1, 0}, new float[]{0.15f, 0.35f, 0.65f, 0.88f}, Shader.TileMode.CLAMP);
-        this.n = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+    public /* synthetic */ lza(d2b d2bVar, qd qdVar, TLObject tLObject, long j, long j2, long j3, TLRPC.TL_error tL_error) {
+        this.b = d2bVar;
+        this.n = qdVar;
+        this.c = tLObject;
+        this.d = j;
+        this.e = j2;
+        this.h = j3;
+        this.f = tL_error;
     }
 
-    public final void a(int i, int i2) {
-        if (this.r == i && this.s == i2) {
-            return;
-        }
-        RadialGradient[] radialGradientArr = this.d;
-        radialGradientArr[0] = radialGradientArr[1];
-        this.r = i;
-        this.s = i2;
-        radialGradientArr[1] = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.f.e(true, 0.0f);
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2 = 1.0f;
-        float e = this.f.e(false, 1.0f);
-        float currentTimeMillis = ((System.currentTimeMillis() % 15000) / 15000.0f) * 360.0f;
-        if (getAlpha() > 0.0f) {
-            invalidate();
-        }
-        Paint.Style style = Paint.Style.STROKE;
-        Paint paint = this.b;
-        paint.setStyle(style);
-        paint.setStrokeWidth(pl.M(2.0f));
-        this.n.rewind();
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float min = Math.min(getWidth(), getHeight()) / 2.0f;
-        for (int i = 0; i < 6; i++) {
-            float h = zt2.h(i, 60.0f, 12.5f, currentTimeMillis);
-            this.n.moveTo(width, height);
-            double d = ((h - 12.5f) / 180.0f) * 3.141592653589793d;
-            this.n.lineTo((((float) Math.cos(d)) * min) + width, (((float) Math.sin(d)) * min) + height);
-            double d2 = ((h + 12.5f) / 180.0f) * 3.141592653589793d;
-            this.n.lineTo((((float) Math.cos(d2)) * min) + width, (((float) Math.sin(d2)) * min) + height);
-            this.n.lineTo(width, height);
-        }
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), es7.d4, 31);
-        int i2 = 0;
-        while (true) {
-            RadialGradient[] radialGradientArr = this.d;
-            int length = radialGradientArr.length;
-            Matrix matrix = this.e;
-            if (i2 >= length) {
-                matrix.reset();
-                float f3 = min / 100.0f;
-                matrix.postScale(f3, f3);
-                matrix.postTranslate(width, height);
-                RadialGradient radialGradient = this.h;
-                radialGradient.setLocalMatrix(matrix);
-                Paint paint2 = this.c;
-                paint2.setShader(radialGradient);
-                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint2);
-                canvas.restore();
-                return;
-            }
-            if (radialGradientArr[i2] == null) {
-                f = e;
-            } else {
-                f = e;
-                float pow = (float) Math.pow(f2 - Math.abs(i2 - e), 0.5d);
-                if (pow > 0.0f) {
-                    matrix.reset();
-                    float f4 = min / 100.0f;
-                    matrix.postScale(f4, f4);
-                    matrix.postTranslate(width, height);
-                    radialGradientArr[i2].setLocalMatrix(matrix);
-                    RadialGradient radialGradient2 = radialGradientArr[i2];
-                    Paint paint3 = this.a;
-                    paint3.setShader(radialGradient2);
-                    float f5 = pow * 255.0f;
-                    paint3.setAlpha((int) (0.3f * f5));
-                    paint.setShader(radialGradientArr[i2]);
-                    paint.setAlpha((int) f5);
-                    canvas.drawPath(this.n, paint3);
-                    canvas.drawPath(this.n, paint);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = 1;
+        switch (this.a) {
+            case 0:
+                d2b d2bVar = this.b;
+                qd qdVar = (qd) this.n;
+                TLObject tLObject = this.c;
+                long j = this.d;
+                long j2 = this.e;
+                long j3 = this.h;
+                TLRPC.TL_error tL_error = this.f;
+                d2bVar.getClass();
+                qdVar.b(400L);
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
+                        if (tL_error == null) {
+                            d2bVar.j().t(ag6.M0(2131743475, null), null).k(false);
+                            break;
+                        } else {
+                            d2bVar.j().t(c41.W(tL_error.text), null).k(false);
+                            break;
+                        }
+                    } else {
+                        d2bVar.dismiss();
+                        o4b.v(d2bVar.a, false).M(j);
+                        if (j < 0) {
+                            Bundle bundle = new Bundle();
+                            bundle.putLong("chat_id", -j);
+                            bundle.putBoolean("start_from_monetization", true);
+                            c9b c9bVar = new c9b(bundle);
+                            ju0.g(d2bVar.a).h(j, true);
+                            ju0.g(d2bVar.a).l(j);
+                            c9bVar.whenFullyVisible(new uxa(c9bVar, j3, (byte) 2));
+                            S.presentFragment(c9bVar);
+                            break;
+                        } else {
+                            TLRPC.UserFull Y1 = kh7.s1(d2bVar.a).Y1(j2);
+                            if (Y1 != null) {
+                                int max = Math.max(0, Y1.stargifts_count - 1);
+                                Y1.stargifts_count = max;
+                                if (max <= 0) {
+                                    Y1.flags2 &= -257;
+                                }
+                            }
+                            o4b.v(d2bVar.a, false).L();
+                            o4b.v(d2bVar.a, false).Q(true);
+                            if (!(S instanceof t6b)) {
+                                t6b t6bVar = new t6b();
+                                t6bVar.whenFullyVisible(new uxa(t6bVar, j3, (byte) 1));
+                                S.presentFragment(t6bVar);
+                                break;
+                            } else {
+                                c41.b0(S).I(R.raw.stars_topup, ag6.M0(2131750172, null), ag6.H(',', "Gift2Converted", (int) j3)).k(true);
+                                break;
+                            }
+                        }
+                    }
                 }
-            }
-            i2++;
-            e = f;
-            f2 = 1.0f;
+                break;
+            default:
+                d2b d2bVar2 = this.b;
+                TLObject tLObject2 = this.c;
+                long j4 = this.d;
+                long j5 = this.e;
+                fkc fkcVar = (fkc) this.n;
+                TLRPC.TL_error tL_error2 = this.f;
+                long j6 = this.h;
+                if (!(tLObject2 instanceof TLRPC.TL_payments_paymentResult)) {
+                    if (tL_error2 != null && "BALANCE_TOO_LOW".equals(tL_error2.text)) {
+                        if (!kh7.s1(d2bVar2.a).j5()) {
+                            d2bVar2.b2.setLoading(false);
+                            o4b.d0(d2bVar2.getContext(), d2bVar2.H0);
+                            break;
+                        } else {
+                            o4b v = o4b.v(d2bVar2.a, false);
+                            l40 l40Var = new l40(d2bVar2, j6, j4, fkcVar, (byte) 15);
+                            v.e = false;
+                            v.n(l40Var, false, true);
+                            v.e = true;
+                            break;
+                        }
+                    } else {
+                        fkcVar.a(tL_error2);
+                        d2bVar2.j().g0(tL_error2, false);
+                        break;
+                    }
+                } else {
+                    TLRPC.TL_payments_paymentResult tL_payments_paymentResult = (TLRPC.TL_payments_paymentResult) tLObject2;
+                    kh7.s1(d2bVar2.a).k4(tL_payments_paymentResult.updates.users, false);
+                    kh7.s1(d2bVar2.a).d4(tL_payments_paymentResult.updates.chats, false);
+                    o4b.v(d2bVar2.a, false).Q(false);
+                    o4b.v(d2bVar2.a, false).M(j4);
+                    o4b.v(d2bVar2.a, false).M(j5);
+                    o4b.v(d2bVar2.a, false).L();
+                    fkcVar.a(null);
+                    e S2 = LaunchActivity.S();
+                    if (S2 != null) {
+                        if (j4 < 0 || j5 < 0) {
+                            u31 I = c41.b0(S2).I(R.raw.forward, ag6.M0(2131749835, null), pl.U2(ag6.a0(null, null, 2131749836, d2bVar2.n1(), uh3.s(j4))));
+                            I.u = true;
+                            I.j();
+                        } else {
+                            bw1 ga = bw1.ga(j4);
+                            ga.whenFullyVisible(new tza(d2bVar2, ga, j4, (byte) 1));
+                            S2.presentFragment(ga);
+                        }
+                    }
+                    Utilities.d.b(new wza(d2bVar2, tL_payments_paymentResult, b));
+                    break;
+                }
+                break;
         }
+    }
+
+    public /* synthetic */ lza(d2b d2bVar, TLObject tLObject, long j, long j2, fkc fkcVar, TLRPC.TL_error tL_error, long j3) {
+        this.b = d2bVar;
+        this.c = tLObject;
+        this.d = j;
+        this.e = j2;
+        this.n = fkcVar;
+        this.f = tL_error;
+        this.h = j3;
     }
 }

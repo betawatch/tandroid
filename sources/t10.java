@@ -3,9 +3,9 @@
 import android.view.View;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t10 implements m7, cc9 {
+public final /* synthetic */ class t10 implements n7, jd9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ g30 b;
 
@@ -14,7 +14,7 @@ public final /* synthetic */ class t10 implements m7, cc9 {
         this.b = g30Var;
     }
 
-    @Override // cc9
+    @Override // jd9
     public final boolean c(int i, View view) {
         if (!(view instanceof h30)) {
             return false;
@@ -28,8 +28,8 @@ public final /* synthetic */ class t10 implements m7, cc9 {
         return true;
     }
 
-    @Override // m7
-    public final void k(int i) {
+    @Override // n7
+    public final void h(int i) {
         byte b = this.a;
         g30 g30Var = this.b;
         switch (b) {
@@ -45,27 +45,27 @@ public final /* synthetic */ class t10 implements m7, cc9 {
                 break;
             case 1:
                 if (i == 1 || i == 2) {
-                    boolean z = mka.J0;
-                    if ((z && i == 1) || (mka.I0 && i == 2)) {
+                    boolean z = tla.J0;
+                    if ((z && i == 1) || (tla.I0 && i == 2)) {
                         MediaController.z().n0(0);
                     } else {
                         MediaController.z().n0(i);
                     }
                     g30Var.p1.f();
-                    if (z != mka.J0) {
+                    if (z != tla.J0) {
                         g30Var.n1.G0();
                         g30Var.H0(false);
                     }
                 } else if (i == 4) {
-                    if (mka.N0 == 1) {
-                        mka.D(0);
+                    if (tla.N0 == 1) {
+                        tla.D(0);
                     } else {
-                        mka.D(1);
+                        tla.D(1);
                     }
-                } else if (mka.N0 == 2) {
-                    mka.D(0);
+                } else if (tla.N0 == 2) {
+                    tla.D(0);
                 } else {
-                    mka.D(2);
+                    tla.D(2);
                 }
                 g30Var.S0();
                 break;

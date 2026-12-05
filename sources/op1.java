@@ -1,36 +1,31 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class op1 implements RequestDelegate {
+public final /* synthetic */ class op1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cw1 b;
-    public final /* synthetic */ TLRPC.TL_attachMenuBot c;
-    public final /* synthetic */ TLRPC.User d;
+    public final /* synthetic */ pz b;
 
-    public /* synthetic */ op1(cw1 cw1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user, byte b) {
+    public /* synthetic */ op1(pz pzVar, byte b) {
         this.a = b;
-        this.b = cw1Var;
-        this.c = tL_attachMenuBot;
-        this.d = user;
+        this.b = pzVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        TLRPC.User user = this.d;
-        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
-        cw1 cw1Var = this.b;
+        pz pzVar = this.b;
         switch (b) {
             case 0:
-                pl.e3(new tp1(cw1Var, tL_error, tL_attachMenuBot, user));
+                pl.G3(pzVar);
                 break;
             default:
-                pl.e3(new tp1(cw1Var, tL_attachMenuBot, tL_error, user));
+                kn8 kn8Var = (kn8) pzVar.g2;
+                ld2 ld2Var = kn8Var.n;
+                if (ld2Var != null && ld2Var.getDelegate() != null) {
+                    kn8Var.n.getDelegate().m1(kn8Var.n, false);
+                    break;
+                }
                 break;
         }
     }

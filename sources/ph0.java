@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class ph0 implements gq6 {
+public abstract class ph0 implements rq6 {
     public final long a;
     public final long b;
     public long c;
@@ -16,11 +16,11 @@ public abstract class ph0 implements gq6 {
     public final void b() {
         long j = this.c;
         if (j < this.a || j > this.b) {
-            w95.o();
+            ea5.o();
         }
     }
 
-    @Override // gq6
+    @Override // rq6
     public final boolean next() {
         long j = this.c + 1;
         this.c = j;

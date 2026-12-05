@@ -1,179 +1,230 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class pp8 extends tx4 {
-    public static final int BOOLEAN_FIELD_NUMBER = 1;
-    public static final int BYTES_FIELD_NUMBER = 8;
-    private static final pp8 DEFAULT_INSTANCE;
-    public static final int DOUBLE_FIELD_NUMBER = 7;
-    public static final int FLOAT_FIELD_NUMBER = 2;
-    public static final int INTEGER_FIELD_NUMBER = 3;
-    public static final int LONG_FIELD_NUMBER = 4;
-    private static volatile f38 PARSER = null;
-    public static final int STRING_FIELD_NUMBER = 5;
-    public static final int STRING_SET_FIELD_NUMBER = 6;
-    private int valueCase_ = 0;
-    private Object value_;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.PopupNotificationActivity;
 
-    static {
-        pp8 pp8Var = new pp8();
-        DEFAULT_INSTANCE = pp8Var;
-        tx4.j(pp8.class, pp8Var);
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class pp8 implements zz1 {
+    public final /* synthetic */ PopupNotificationActivity a;
+
+    public pp8(PopupNotificationActivity popupNotificationActivity) {
+        this.a = popupNotificationActivity;
     }
 
-    public static pp8 n() {
-        return DEFAULT_INSTANCE;
-    }
-
-    public static np8 v() {
-        return (np8) ((rx4) DEFAULT_INSTANCE.c(5));
-    }
-
-    public final void A(int i) {
-        this.valueCase_ = 3;
-        this.value_ = Integer.valueOf(i);
-    }
-
-    public final void B(long j) {
-        this.valueCase_ = 4;
-        this.value_ = Long.valueOf(j);
-    }
-
-    public final void C(String str) {
-        this.valueCase_ = 5;
-        this.value_ = str;
-    }
-
-    public final void D(mp8 mp8Var) {
-        this.value_ = mp8Var;
-        this.valueCase_ = 6;
-    }
-
-    @Override // tx4
-    public final Object c(int i) {
-        f38 f38Var;
-        switch (op8.F(i)) {
-            case 0:
-                return (byte) 1;
-            case 1:
-                return null;
-            case 2:
-                return new f89(DEFAULT_INSTANCE, "\u0001\b\u0001\u0000\u0001\b\b\u0000\u0000\u0000\u0001:\u0000\u00024\u0000\u00037\u0000\u00045\u0000\u0005;\u0000\u0006<\u0000\u00073\u0000\b=\u0000", new Object[]{"value_", "valueCase_", mp8.class});
-            case 3:
-                return new pp8();
-            case 4:
-                return new np8(DEFAULT_INSTANCE);
-            case 5:
-                return DEFAULT_INSTANCE;
-            case 6:
-                f38 f38Var2 = PARSER;
-                if (f38Var2 != null) {
-                    return f38Var2;
-                }
-                synchronized (pp8.class) {
-                    f38Var = PARSER;
-                    if (f38Var == null) {
-                        f38Var = new sx4();
-                        PARSER = f38Var;
-                    }
-                }
-                return f38Var;
-            default:
-                h7d.b();
-                return null;
-        }
-    }
-
-    public final boolean l() {
-        if (this.valueCase_ == 1) {
-            return ((Boolean) this.value_).booleanValue();
-        }
-        return false;
-    }
-
-    public final m61 m() {
-        return this.valueCase_ == 8 ? (m61) this.value_ : m61.c;
-    }
-
-    public final double o() {
-        if (this.valueCase_ == 7) {
-            return ((Double) this.value_).doubleValue();
-        }
-        return 0.0d;
-    }
-
-    public final float p() {
-        if (this.valueCase_ == 2) {
-            return ((Float) this.value_).floatValue();
-        }
-        return 0.0f;
-    }
-
-    public final int q() {
-        if (this.valueCase_ == 3) {
-            return ((Integer) this.value_).intValue();
-        }
+    @Override // zz1
+    public final int A0() {
         return 0;
     }
 
-    public final long r() {
-        if (this.valueCase_ == 4) {
-            return ((Long) this.value_).longValue();
+    @Override // zz1
+    public final TL_stories.StoryItem E0() {
+        return null;
+    }
+
+    @Override // zz1
+    public final boolean F0(long j) {
+        return false;
+    }
+
+    @Override // zz1
+    public final boolean G0() {
+        return false;
+    }
+
+    @Override // zz1
+    public final qv1 J() {
+        return null;
+    }
+
+    @Override // zz1
+    public final boolean S0() {
+        return false;
+    }
+
+    @Override // zz1
+    public final boolean b0() {
+        return true;
+    }
+
+    @Override // zz1
+    public final boolean d1() {
+        return false;
+    }
+
+    @Override // zz1
+    public final void h1() {
+        PopupNotificationActivity popupNotificationActivity = this.a;
+        e97 e97Var = popupNotificationActivity.R;
+        if (e97Var != null) {
+            kh7.s1(e97Var.K1).Q4(0, popupNotificationActivity.L, e97.B0(popupNotificationActivity.R.k), 0L, null);
         }
-        return 0L;
     }
 
-    public final String s() {
-        return this.valueCase_ == 5 ? (String) this.value_ : "";
+    @Override // zz1
+    public final boolean i() {
+        return false;
     }
 
-    public final mp8 t() {
-        return this.valueCase_ == 6 ? (mp8) this.value_ : mp8.m();
+    @Override // zz1
+    public final int j() {
+        return 0;
     }
 
-    public final int u() {
-        switch (this.valueCase_) {
-            case 0:
-                return 9;
-            case 1:
-                return 1;
-            case 2:
-                return 2;
-            case 3:
-                return 3;
-            case 4:
-                return 4;
-            case 5:
-                return 5;
-            case 6:
-                return 6;
-            case 7:
-                return 7;
-            case 8:
-                return 8;
-            default:
-                return 0;
+    @Override // zz1
+    public final TLRPC.Peer k() {
+        return null;
+    }
+
+    @Override // zz1
+    public final void w(CharSequence charSequence, boolean z, int i, int i2, long j) {
+        PopupNotificationActivity popupNotificationActivity = this.a;
+        ArrayList arrayList = popupNotificationActivity.b0;
+        if (popupNotificationActivity.R == null) {
+            return;
         }
+        int i3 = popupNotificationActivity.T;
+        if (i3 >= 0 && i3 < arrayList.size()) {
+            arrayList.remove(popupNotificationActivity.T);
+        }
+        kh7.s1(popupNotificationActivity.R.K1).r3(e97.B0(popupNotificationActivity.R.k), popupNotificationActivity.R.f1(), Math.max(0, popupNotificationActivity.R.f1()), popupNotificationActivity.R.k.date, true, 0L, 0, true, 0);
+        popupNotificationActivity.R = null;
+        popupNotificationActivity.f();
     }
 
-    public final void w(boolean z) {
-        this.valueCase_ = 1;
-        this.value_ = Boolean.valueOf(z);
+    @Override // zz1
+    public final TLRPC.TL_channels_sendAsPeers x() {
+        return null;
     }
 
-    public final void x(m61 m61Var) {
-        this.valueCase_ = 8;
-        this.value_ = m61Var;
+    @Override // zz1
+    public final void B() {
     }
 
-    public final void y(double d) {
-        this.valueCase_ = 7;
-        this.value_ = Double.valueOf(d);
+    @Override // zz1
+    public final void C(boolean z) {
     }
 
-    public final void z(float f) {
-        this.valueCase_ = 2;
-        this.value_ = Float.valueOf(f);
+    @Override // zz1
+    public final void C1(int i) {
+    }
+
+    @Override // zz1
+    public final void D1() {
+    }
+
+    @Override // zz1
+    public final void E1(boolean z) {
+    }
+
+    @Override // zz1
+    public final void I() {
+    }
+
+    @Override // zz1
+    public final void I1() {
+    }
+
+    @Override // zz1
+    public final void L() {
+    }
+
+    @Override // zz1
+    public final void M0() {
+    }
+
+    @Override // zz1
+    public final void P1() {
+    }
+
+    @Override // zz1
+    public final void R1() {
+    }
+
+    @Override // zz1
+    public final void V0() {
+    }
+
+    @Override // zz1
+    public final void W0() {
+    }
+
+    @Override // zz1
+    public final void Y0() {
+    }
+
+    @Override // zz1
+    public final void c() {
+    }
+
+    @Override // zz1
+    public final void c1(CharSequence charSequence) {
+    }
+
+    @Override // zz1
+    public final void e() {
+    }
+
+    @Override // zz1
+    public final void e0() {
+    }
+
+    @Override // zz1
+    public final void e1() {
+    }
+
+    @Override // zz1
+    public final void f0() {
+    }
+
+    @Override // zz1
+    public final void m() {
+    }
+
+    @Override // zz1
+    public final void n(float f) {
+    }
+
+    @Override // zz1
+    public final void o(boolean z) {
+    }
+
+    @Override // zz1
+    public final void p0() {
+    }
+
+    @Override // zz1
+    public final void q() {
+    }
+
+    @Override // zz1
+    public final void v() {
+    }
+
+    @Override // zz1
+    public final void y1() {
+    }
+
+    @Override // zz1
+    public final void z0(int i) {
+    }
+
+    @Override // zz1
+    public final void y(float f, int i) {
+    }
+
+    @Override // zz1
+    public final void I0(CharSequence charSequence, boolean z, boolean z2) {
+    }
+
+    @Override // zz1
+    public final void a1(View view, CharSequence charSequence, boolean z) {
+    }
+
+    @Override // zz1
+    public final void F1(int i, int i2, int i3, long j, long j2, boolean z) {
     }
 }

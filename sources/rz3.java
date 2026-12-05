@@ -6,9 +6,9 @@ import android.text.Spannable;
 import android.widget.TextView;
 import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class rz3 extends hz3 {
+public final class rz3 extends iz3 {
     public final WeakReference a;
     public final WeakReference b;
 
@@ -17,7 +17,7 @@ public final class rz3 extends hz3 {
         this.b = new WeakReference(sz3Var);
     }
 
-    @Override // hz3
+    @Override // iz3
     public final void a() {
         InputFilter[] filters;
         int length;
@@ -30,7 +30,7 @@ public final class rz3 extends hz3 {
             if (inputFilter2 == inputFilter) {
                 if (textView.isAttachedToWindow()) {
                     CharSequence text = textView.getText();
-                    kz3 a = kz3.a();
+                    lz3 a = lz3.a();
                     if (text == null) {
                         length = 0;
                     } else {

@@ -1,241 +1,149 @@
 // default package
 
-import android.view.ViewGroup;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.os.Build;
+import android.text.SpannableStringBuilder;
+import android.view.ContextThemeWrapper;
+import android.view.View;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class cab implements ny2 {
-    public final /* synthetic */ nab a;
+public abstract class cab extends b61 {
+    public final vm0 m0;
+    public final RectF n0;
+    public byte o0;
+    public final sab p0;
+    public final hvb q0;
+    public int r0;
+    public boolean s0;
 
-    public cab(nab nabVar) {
-        this.a = nabVar;
+    public cab(sab sabVar, ContextThemeWrapper contextThemeWrapper, hvb hvbVar, rm0 rm0Var) {
+        super(hvbVar, contextThemeWrapper, false);
+        this.n0 = new RectF();
+        this.r0 = 8;
+        this.q0 = hvbVar;
+        this.p0 = sabVar;
+        this.m0 = new vm0(rm0Var, this, 0, true);
+        setWillNotDraw(false);
+        setTextColor(-1);
+        setFlickeringLoading(true);
+        this.d.x(pl.o());
+        removeView(this.r);
+        setForeground(lvb.Y(lvb.p1(0.08f, -1), 8, 8));
+        setPadding(pl.M(24.0f), 0, pl.M(24.0f), 0);
     }
 
-    @Override // ny2
-    public final boolean A() {
-        return true;
-    }
-
-    @Override // ny2
-    public final boolean B(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // ny2
-    public final void C(TLRPC.Document document) {
-        nab nabVar = this.a;
-        nabVar.I1.documents.remove(document);
-        boolean isEmpty = nabVar.I1.documents.isEmpty();
-        if (isEmpty) {
-            nabVar.dismiss();
+    @Override // b61, android.view.View
+    public void onDraw(Canvas canvas) {
+        boolean z = this.i0;
+        RectF rectF = this.n0;
+        if (z) {
+            float c = this.d.c() + getPaddingLeft() + getPaddingRight();
+            rectF.set((getMeasuredWidth() - c) / 2.0f, 0.0f, (getMeasuredWidth() + c) / 2.0f, getMeasuredHeight());
+        } else {
+            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
         }
-        nabVar.j1.f();
-        qd qdVar = new qd(3, nabVar.H0, nabVar.getContext());
-        qdVar.q(350L);
-        TLRPC.TL_stickers_removeStickerFromSet tL_stickers_removeStickerFromSet = new TLRPC.TL_stickers_removeStickerFromSet();
-        tL_stickers_removeStickerFromSet.sticker = iw6.c0(document, "").document;
-        ConnectionsManager.getInstance(nabVar.a).sendRequest(tL_stickers_removeStickerFromSet, new xj1((Object) this, isEmpty, (Object) qdVar, (byte) 14));
+        super.onDraw(canvas);
     }
 
-    @Override // ny2
-    public final String D(boolean z) {
-        return null;
-    }
-
-    @Override // ny2
-    public final boolean H() {
-        return true;
-    }
-
-    @Override // ny2
-    public final dy5 J(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override // ny2
-    public final void K(wca wcaVar) {
-        this.a.H0(wcaVar);
-    }
-
-    @Override // ny2
-    public final boolean M() {
-        return false;
-    }
-
-    @Override // ny2
-    public final boolean R(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // ny2
-    public final Boolean T(TLRPC.Document document) {
-        return null;
-    }
-
-    @Override // ny2
-    public final boolean U() {
-        return false;
-    }
-
-    @Override // ny2
-    public final long a() {
-        e eVar = this.a.B1;
-        if (eVar instanceof cw1) {
-            return ((cw1) eVar).a();
+    @Override // b61, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (this.s0) {
+            i = View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.d.c()), TLObject.FLAG_30);
         }
-        return 0L;
+        super.onMeasure(i, i2);
     }
 
-    @Override // ny2
-    public final boolean b() {
-        kab kabVar = this.a.R1;
-        return kabVar != null && kabVar.b();
-    }
-
-    @Override // ny2
-    public final boolean c() {
-        kab kabVar = this.a.R1;
-        return kabVar != null && kabVar.c();
-    }
-
-    @Override // ny2
-    public final TLRPC.TL_messageMediaPoll d() {
-        return null;
-    }
-
-    @Override // ny2
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // ny2
-    public final boolean f() {
-        return this.a.N1 != null;
-    }
-
-    @Override // ny2
-    public final TLRPC.PollAnswer g() {
-        return null;
-    }
-
-    @Override // ny2
-    public final boolean h() {
-        TLRPC.StickerSet stickerSet;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.a.I1;
-        return tL_messages_stickerSet == null || (stickerSet = tL_messages_stickerSet.set) == null || !stickerSet.emojis;
-    }
-
-    @Override // ny2
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // ny2
-    public final boolean j(int i) {
-        return this.a.R1 != null;
-    }
-
-    @Override // ny2
-    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
-        nab nabVar = this.a;
-        kab kabVar = nabVar.R1;
-        if (kabVar == null) {
-            return;
+    @Override // android.view.View
+    public void setAlpha(float f) {
+        pab[] pabVarArr;
+        sab sabVar = this.p0;
+        if (!sabVar.E || (pabVarArr = sabVar.I) == null || pabVarArr.length <= 0) {
+            f = 0.0f;
         }
-        kabVar.e(document, str, obj, null, nabVar.Y1, z, i, 0);
-        nabVar.dismiss();
+        super.setAlpha(f);
     }
 
-    @Override // ny2
-    public final void m(TLRPC.Document document) {
-        nab nabVar = this.a;
-        nab.B0(nabVar.B1, nabVar.I1, document);
+    public void setCancelState(boolean z) {
+        this.o0 = (byte) 2;
+        i(ag6.M0(2131752562, null), z, true);
     }
 
-    @Override // ny2
-    public final boolean n() {
-        return false;
+    public void setCutOutState(boolean z) {
+        this.o0 = (byte) 0;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        no2 no2Var = new no2(R.drawable.media_magic_cut, 0);
+        no2Var.c(pl.M(22.0f));
+        no2Var.r = pl.M(1.0f);
+        no2Var.s = pl.M(2.0f);
+        no2Var.H = 1.2f;
+        spannableStringBuilder.setSpan(no2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ag6.M0(2131745352, null));
+        i(spannableStringBuilder, z, true);
     }
 
-    @Override // ny2
-    public final boolean t() {
-        return true;
+    public void setEraseState(boolean z) {
+        this.o0 = (byte) 3;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        no2 no2Var = new no2(R.drawable.media_button_erase, 0);
+        no2Var.c(pl.M(20.0f));
+        no2Var.r = pl.M(-3.0f);
+        spannableStringBuilder.setSpan(no2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ag6.M0(2131745350, null));
+        i(spannableStringBuilder, z, true);
     }
 
-    @Override // ny2
-    public final u87 x() {
-        return null;
+    public void setOutlineState(boolean z) {
+        this.o0 = (byte) 6;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        no2 no2Var = new no2(R.drawable.media_sticker_stroke, 0);
+        no2Var.c(pl.M(20.0f));
+        no2Var.r = pl.M(-3.0f);
+        spannableStringBuilder.setSpan(no2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ag6.M0(2131745349, null));
+        i(spannableStringBuilder, z, true);
     }
 
-    @Override // ny2
-    public final boolean y() {
-        return false;
+    public void setRad(int i) {
+        this.r0 = i;
+        setForeground(lvb.Y(lvb.v0(lvb.i6, this.q0), i, i));
     }
 
-    @Override // ny2
-    public final void G(TLRPC.Document document) {
+    public void setRestoreState(boolean z) {
+        this.o0 = (byte) 4;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        no2 no2Var = new no2(R.drawable.media_button_restore, 0);
+        no2Var.c(pl.M(20.0f));
+        no2Var.r = pl.M(-3.0f);
+        spannableStringBuilder.setSpan(no2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ag6.M0(2131745348, null));
+        i(spannableStringBuilder, z, true);
     }
 
-    @Override // ny2
-    public final void N() {
+    public void setUndoCutState(boolean z) {
+        this.o0 = (byte) 1;
     }
 
-    @Override // ny2
-    public final void P() {
+    public void setUndoState(boolean z) {
+        this.o0 = (byte) 5;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
+        no2 no2Var = new no2(R.drawable.photo_undo2, 0);
+        no2Var.c(pl.M(20.0f));
+        no2Var.r = pl.M(-3.0f);
+        spannableStringBuilder.setSpan(no2Var, 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) ag6.M0(2131745346, null));
+        i(spannableStringBuilder, z, true);
     }
 
-    @Override // ny2
-    public final void S(String str) {
-    }
-
-    @Override // ny2
-    public final void l(String str) {
-    }
-
-    @Override // ny2
-    public final void o(TLRPC.Document document) {
-    }
-
-    @Override // ny2
-    public final void p() {
-    }
-
-    @Override // ny2
-    public final void q() {
-    }
-
-    @Override // ny2
-    public final void r(TLRPC.Document document) {
-    }
-
-    @Override // ny2
-    public final void v(String str) {
-    }
-
-    @Override // ny2
-    public final void z(TLRPC.Document document) {
-    }
-
-    @Override // ny2
-    public final void L(Object obj, Object obj2) {
-    }
-
-    @Override // ny2
-    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // ny2
-    public final void s(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override // ny2
-    public final void E(CharSequence charSequence, String str, uy1 uy1Var) {
-    }
-
-    @Override // ny2
-    public final void u(Object obj, Object obj2, boolean z, int i, int i2) {
+    @Override // android.view.View
+    public void setVisibility(int i) {
+        if (Build.VERSION.SDK_INT < 24) {
+            super.setVisibility(8);
+        } else {
+            super.setVisibility(i);
+        }
     }
 }

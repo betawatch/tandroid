@@ -1,39 +1,37 @@
 // default package
 
-import android.view.View;
-import android.view.WindowInsets;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public class y8d extends x8d {
-    public static final d9d r;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class y8d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z8d b;
 
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        r = d9d.h(null, windowInsets);
+    public /* synthetic */ y8d(z8d z8dVar, byte b) {
+        this.a = b;
+        this.b = z8dVar;
     }
 
-    public y8d(d9d d9dVar, WindowInsets windowInsets) {
-        super(d9dVar, windowInsets);
-    }
-
-    @Override // u8d, a9d
-    public gu5 f(int i) {
-        return gu5.c(this.c.getInsets(b9d.a(i)));
-    }
-
-    @Override // u8d, a9d
-    public gu5 g(int i) {
-        return gu5.c(this.c.getInsetsIgnoringVisibility(b9d.a(i)));
-    }
-
-    @Override // u8d, a9d
-    public boolean p(int i) {
-        return this.c.isVisible(b9d.a(i));
-    }
-
-    @Override // u8d, a9d
-    public final void d(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        z8d z8dVar = this.b;
+        switch (b) {
+            case 0:
+                z zVar = z8dVar.e;
+                if (zVar != null) {
+                    zVar.f(z8dVar.w);
+                    break;
+                }
+                break;
+            default:
+                z zVar2 = z8dVar.e;
+                if (zVar2 != null) {
+                    zVar2.f(z8dVar.w);
+                    break;
+                }
+                break;
+        }
     }
 }

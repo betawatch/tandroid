@@ -5,9 +5,9 @@ import android.graphics.Canvas;
 import android.graphics.Path;
 import android.view.View;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class h00 extends m0b {
+public final class h00 extends z1b {
     Path H0;
     public final float[] I0;
     public final /* synthetic */ short J0;
@@ -15,15 +15,15 @@ public final class h00 extends m0b {
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     /* JADX WARN: Multi-variable type inference failed */
-    public h00(m00 m00Var, Context context, stb stbVar, f00 f00Var, w10 w10Var, w10 w10Var2, w10 w10Var3, w10 w10Var4, w10 w10Var5, w10 w10Var6, int i) {
-        super(context, stbVar, f00Var, w10Var, null, w10Var2, w10Var3, w10Var4, w10Var5, w10Var6);
+    public h00(m00 m00Var, Context context, hvb hvbVar, f00 f00Var, w10 w10Var, w10 w10Var2, w10 w10Var3, w10 w10Var4, w10 w10Var5, w10 w10Var6, int i) {
+        super(context, hvbVar, f00Var, w10Var, null, w10Var2, w10Var3, w10Var4, w10Var5, w10Var6);
         this.K0 = m00Var;
         this.J0 = i;
         this.H0 = new Path();
         this.I0 = new float[8];
     }
 
-    @Override // m0b, android.view.ViewGroup, android.view.View
+    @Override // z1b, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         canvas.save();
         canvas.clipPath(this.H0);
@@ -39,12 +39,12 @@ public final class h00 extends m0b {
         return super.drawChild(canvas, view, j);
     }
 
-    @Override // m0b
+    @Override // z1b
     public final int getFinalHeight() {
         return pl.M(this.J0);
     }
 
-    @Override // m0b
+    @Override // z1b
     public final float getRealHeight() {
         return pl.M(this.J0);
     }
@@ -58,7 +58,7 @@ public final class h00 extends m0b {
         }
     }
 
-    @Override // m0b
+    @Override // z1b
     public final void k(int i) {
         this.K0.T1.setRibbonColor(i);
     }

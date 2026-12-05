@@ -1,30 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public enum vk7 {
-    c(new int[]{0, 0, 0}, 0),
-    d(new int[]{10, 12, 14}, 1),
-    e(new int[]{9, 11, 13}, 2),
-    f(new int[]{0, 0, 0}, 3),
-    h(new int[]{8, 16, 16}, 4),
-    n(new int[]{0, 0, 0}, 7),
-    r(new int[]{8, 10, 12}, 8),
-    s(new int[]{0, 0, 0}, 5),
-    w(new int[]{0, 0, 0}, 9),
-    x(new int[]{8, 10, 12}, 13);
+public final class vk7 {
+    public final char a;
+    public final int b;
+    public final vk7 c;
+    public final int d;
 
-    public final int[] a;
-    public final byte b;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    vk7(int[] iArr, int i) {
-        this.a = iArr;
+    public vk7(char c, bv3 bv3Var, int i, vk7 vk7Var) {
+        char c2 = c == 65535 ? (char) 1000 : c;
+        this.a = c2;
         this.b = i;
-    }
-
-    public final int a(yjc yjcVar) {
-        byte b = yjcVar.a;
-        return this.a[b <= 9 ? (char) 0 : b <= 26 ? (char) 1 : (char) 2];
+        this.c = vk7Var;
+        int length = c2 == 1000 ? 1 : String.valueOf(c).getBytes(bv3Var.a[i].charset()).length;
+        length = (vk7Var == null ? 0 : vk7Var.b) != i ? length + 3 : length;
+        this.d = vk7Var != null ? length + vk7Var.d : length;
     }
 }

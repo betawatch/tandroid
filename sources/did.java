@@ -1,48 +1,132 @@
 // default package
 
-import android.content.Context;
+import android.os.Binder;
 import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
-import java.util.HashMap;
+import android.util.Log;
+import com.google.android.gms.common.data.DataHolder;
+import org.telegram.messenger.WearAuthListenerService;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class did {
-    public static final ki6 a = new ki6("CastDynamiteModule", null);
+public final class did extends acd {
+    public volatile int b;
+    public final /* synthetic */ WearAuthListenerService c;
 
-    public static wid a(Context context, me1 me1Var, aod aodVar, HashMap hashMap) {
-        wid midVar;
-        yid b = b(context);
-        zv7 zv7Var = new zv7(context.getApplicationContext());
-        Parcel R = b.R();
-        srd.d(R, zv7Var);
-        srd.c(R, me1Var);
-        srd.d(R, aodVar);
-        R.writeMap(hashMap);
-        Parcel T = b.T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i = sid.b;
-        if (readStrongBinder == null) {
-            midVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastContext");
-            midVar = queryLocalInterface instanceof wid ? (wid) queryLocalInterface : new mid(readStrongBinder, "com.google.android.gms.cast.framework.ICastContext", (byte) 3);
-        }
-        T.recycle();
-        return midVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public did(WearAuthListenerService wearAuthListenerService) {
+        super("com.google.android.gms.wearable.internal.IWearableListener", (byte) 12);
+        this.c = wearAuthListenerService;
+        this.b = -1;
     }
 
-    public static yid b(Context context) {
-        try {
-            IBinder b = yu3.c(context, yu3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
-            if (b == null) {
-                return null;
+    public final boolean T(Runnable runnable, String str, Object obj) {
+        if (Log.isLoggable("WearableLS", 3)) {
+            Log.d("WearableLS", String.format("%s: %s %s", str, this.c.a.toString(), obj));
+        }
+        int callingUid = Binder.getCallingUid();
+        if (callingUid != this.b) {
+            if (rye.a(this.c).b() && naf.b(callingUid, this.c, "com.google.android.wearable.app.cn")) {
+                this.b = callingUid;
+            } else {
+                if (!naf.a(this.c, callingUid)) {
+                    Log.e("WearableLS", "Caller is not GooglePlayServices; caller UID: " + callingUid);
+                    return false;
+                }
+                this.b = callingUid;
             }
-            IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.cast.framework.internal.ICastDynamiteModule");
-            return queryLocalInterface instanceof yid ? (yid) queryLocalInterface : new yid(b, "com.google.android.gms.cast.framework.internal.ICastDynamiteModule", (byte) 3);
-        } catch (vu3 e) {
-            throw new el7(e);
+        }
+        synchronized (this.c.f) {
+            WearAuthListenerService wearAuthListenerService = this.c;
+            if (wearAuthListenerService.h) {
+                return false;
+            }
+            wearAuthListenerService.b.post(runnable);
+            return true;
+        }
+    }
+
+    @Override // acd
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        qae qaeVar;
+        byte b = 20;
+        if (i == 13) {
+            fie fieVar = (fie) aud.a(parcel, fie.CREATOR);
+            IBinder readStrongBinder = parcel.readStrongBinder();
+            if (readStrongBinder == null) {
+                qaeVar = null;
+            } else {
+                IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IRpcResponseCallback");
+                qaeVar = queryLocalInterface instanceof qae ? (qae) queryLocalInterface : new qae(readStrongBinder, "com.google.android.gms.wearable.internal.IRpcResponseCallback", (byte) 9);
+            }
+            aud.b(parcel);
+            T(new syd(this, fieVar, qaeVar, b), "onRequestReceived", fieVar);
+            return true;
+        }
+        if (i == 14) {
+            aud.b(parcel);
+            return true;
+        }
+        boolean z = false;
+        switch (i) {
+            case 1:
+                DataHolder dataHolder = (DataHolder) aud.a(parcel, DataHolder.CREATOR);
+                aud.b(parcel);
+                Runnable ppdVar = new ppd(this, dataHolder);
+                try {
+                    String valueOf = String.valueOf(dataHolder);
+                    int i2 = dataHolder.n;
+                    StringBuilder sb = new StringBuilder();
+                    sb.append(valueOf);
+                    sb.append(", rows=");
+                    sb.append(i2);
+                    return !T(ppdVar, "onDataItemChanged", sb.toString()) ? true : true;
+                } finally {
+                    dataHolder.close();
+                }
+            case 2:
+                Object obj = (fie) aud.a(parcel, fie.CREATOR);
+                aud.b(parcel);
+                T(new yv4(this, obj, z, (byte) 23), "onMessageReceived", obj);
+                return true;
+            case 3:
+                Object obj2 = (wle) aud.a(parcel, wle.CREATOR);
+                aud.b(parcel);
+                T(new fw((Binder) this, obj2, (byte) 17), "onPeerConnected", obj2);
+                return true;
+            case 4:
+                Object obj3 = (wle) aud.a(parcel, wle.CREATOR);
+                aud.b(parcel);
+                T(new fw((Binder) this, obj3, (byte) 18), "onPeerDisconnected", obj3);
+                return true;
+            case 5:
+                Object createTypedArrayList = parcel.createTypedArrayList(wle.CREATOR);
+                aud.b(parcel);
+                T(new fw((Binder) this, createTypedArrayList, (byte) 19), "onConnectedNodes", createTypedArrayList);
+                return true;
+            case 6:
+                Object obj4 = (j9f) aud.a(parcel, j9f.CREATOR);
+                aud.b(parcel);
+                T(new fw((Binder) this, obj4, (byte) 21), "onNotificationReceived", obj4);
+                return true;
+            case 7:
+                Object obj5 = (vpd) aud.a(parcel, vpd.CREATOR);
+                aud.b(parcel);
+                T(new yv4(this, obj5, z, (byte) 25), "onChannelEvent", obj5);
+                return true;
+            case 8:
+                Object obj6 = (pld) aud.a(parcel, pld.CREATOR);
+                aud.b(parcel);
+                T(new fw(this, obj6, b), "onConnectedCapabilityChanged", obj6);
+                return true;
+            case 9:
+                Object obj7 = (que) aud.a(parcel, que.CREATOR);
+                aud.b(parcel);
+                T(new fw((Binder) this, obj7, (byte) 22), "onEntityUpdate", obj7);
+                return true;
+            default:
+                return false;
         }
     }
 }

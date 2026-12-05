@@ -1,48 +1,21 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class yzb extends c4 {
-    public static final Parcelable.Creator<yzb> CREATOR = new ukd((byte) 9);
-    public final wzb a;
-    public final String b;
+public final class yzb extends zr4 {
+    public final nx6 f;
 
-    static {
-        new yzb("supported", null);
-        new yzb("not-supported", null);
+    public yzb(nzb nzbVar, nx6 nx6Var) {
+        super(nzbVar);
+        this.f = nx6Var;
     }
 
-    public yzb(String str, String str2) {
-        u2f.h(str);
-        try {
-            this.a = wzb.a(str);
-            this.b = str2;
-        } catch (xzb e) {
-            throw new IllegalArgumentException(e);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof yzb)) {
-            return false;
-        }
-        yzb yzbVar = (yzb) obj;
-        return ubf.a(this.a, yzbVar.a) && ubf.a(this.b, yzbVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.l(parcel, 2, this.a.a);
-        v4f.l(parcel, 3, this.b);
-        v4f.s(parcel, r);
+    @Override // zr4, nzb
+    public final mzb m(int i, mzb mzbVar, long j) {
+        super.m(i, mzbVar, j);
+        nx6 nx6Var = this.f;
+        mzbVar.b = nx6Var;
+        ix6 ix6Var = nx6Var.b;
+        return mzbVar;
     }
 }

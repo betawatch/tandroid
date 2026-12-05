@@ -10,15 +10,16 @@ import org.telegram.SQLite.SQLiteException;
 import org.telegram.SQLite.SQLitePreparedStatement;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Dictation.DictationLid;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class lp3 implements Runnable {
-    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ byte a = 3;
     public final /* synthetic */ int b;
     public final /* synthetic */ long c;
     public final /* synthetic */ boolean d;
@@ -33,27 +34,30 @@ public final /* synthetic */ class lp3 implements Runnable {
         this.b = i;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x00b1  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x00b6  */
-    /* JADX WARN: Removed duplicated region for block: B:19:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x00bd  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00c2  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00d9  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00de  */
+    /* JADX WARN: Removed duplicated region for block: B:29:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x00e5  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x00ea  */
     @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
         TL_stories.StoryItem storyItem;
+        SQLiteDatabase sQLiteDatabase;
+        StringBuilder sb;
         SQLiteCursor queryFinalized;
+        Throwable th;
         byte b = this.a;
-        r4 = null;
-        r4 = null;
-        r4 = null;
-        r4 = null;
+        r3 = null;
+        r3 = null;
+        r3 = null;
+        r3 = null;
         SQLitePreparedStatement sQLitePreparedStatement = null;
-        fcb a = null;
-        int i = this.b;
+        udb a = null;
         long j = this.c;
+        int i = this.b;
         boolean z = this.d;
         Object obj = this.f;
         Object obj2 = this.e;
@@ -84,44 +88,62 @@ public final /* synthetic */ class lp3 implements Runnable {
                         storyItem.dialogId = j;
                         e Q = LaunchActivity.Q();
                         if (Q != null) {
-                            if (Q instanceof sl3) {
+                            if (Q instanceof rl3) {
                                 try {
-                                    a = fcb.a(((sl3) Q).F0.h);
+                                    a = udb.a(((rl3) Q).F0.h);
                                 } catch (Exception unused) {
                                 }
                             }
-                            fcb fcbVar = a;
+                            udb udbVar = a;
                             Q.getOrCreateStoryViewer().z();
                             ArrayList arrayList = new ArrayList();
                             arrayList.add(Long.valueOf(j));
                             if (z) {
                                 Q.getOrCreateStoryViewer().w1 = true;
                             }
-                            Q.getOrCreateStoryViewer().K(launchActivity, storyItem, arrayList, 0, null, null, fcbVar, false);
+                            Q.getOrCreateStoryViewer().K(launchActivity, storyItem, arrayList, 0, null, null, udbVar, false);
                             return;
                         }
                         return;
                     }
                 }
-                c41.Y().Q(R.raw.error, 36, qf6.M0(2131744243, null)).k(false);
+                c41.Y().Q(R.raw.error, 36, ag6.M0(2131744201, null)).k(false);
                 return;
             case 2:
-                pj7 pj7Var = (pj7) obj2;
+                ak7 ak7Var = (ak7) obj2;
                 String str2 = (String) obj;
                 if (z) {
                     try {
-                        SQLiteDatabase sQLiteDatabase = pj7Var.b;
-                        StringBuilder sb = new StringBuilder();
+                        sQLiteDatabase = ak7Var.b;
+                        sb = new StringBuilder();
                         Locale locale = Locale.US;
+                    } catch (SQLiteException e) {
+                        e = e;
+                        queryFinalized = null;
+                        e.printStackTrace();
+                        if (sQLitePreparedStatement != null) {
+                        }
+                        if (queryFinalized == null) {
+                        }
+                    } catch (Throwable th2) {
+                        th = th2;
+                        queryFinalized = null;
+                        if (sQLitePreparedStatement != null) {
+                        }
+                        if (queryFinalized != null) {
+                        }
+                        throw th;
+                    }
+                    try {
                         sb.append("SELECT " + str2 + " FROM dialogs WHERE did = ");
                         sb.append(j);
                         queryFinalized = sQLiteDatabase.queryFinalized(sb.toString(), new Object[0]);
                         try {
                             try {
-                                r2 = queryFinalized.next() ? Math.max(0, queryFinalized.intValue(0)) : 0;
+                                r1 = queryFinalized.next() ? Math.max(0, queryFinalized.intValue(0)) : 0;
                                 queryFinalized.dispose();
-                            } catch (SQLiteException e) {
-                                e = e;
+                            } catch (SQLiteException e2) {
+                                e = e2;
                                 e.printStackTrace();
                                 if (sQLitePreparedStatement != null) {
                                     sQLitePreparedStatement.dispose();
@@ -132,8 +154,8 @@ public final /* synthetic */ class lp3 implements Runnable {
                                 }
                                 return;
                             }
-                        } catch (Throwable th) {
-                            th = th;
+                        } catch (Throwable th3) {
+                            th = th3;
                             if (sQLitePreparedStatement != null) {
                                 sQLitePreparedStatement.dispose();
                             }
@@ -142,11 +164,16 @@ public final /* synthetic */ class lp3 implements Runnable {
                             }
                             throw th;
                         }
-                    } catch (SQLiteException e2) {
-                        e = e2;
+                    } catch (SQLiteException e3) {
+                        e = e3;
                         queryFinalized = null;
-                    } catch (Throwable th2) {
-                        th = th2;
+                        e.printStackTrace();
+                        if (sQLitePreparedStatement != null) {
+                        }
+                        if (queryFinalized == null) {
+                        }
+                    } catch (Throwable th4) {
+                        th = th4;
                         queryFinalized = null;
                         if (sQLitePreparedStatement != null) {
                         }
@@ -155,8 +182,8 @@ public final /* synthetic */ class lp3 implements Runnable {
                         throw th;
                     }
                 }
-                int i3 = r2 + i;
-                SQLiteDatabase sQLiteDatabase2 = pj7Var.getMessagesStorage().b;
+                int i3 = r1 + i;
+                SQLiteDatabase sQLiteDatabase2 = ak7Var.getMessagesStorage().b;
                 Locale locale2 = Locale.US;
                 SQLitePreparedStatement executeFast = sQLiteDatabase2.executeFast("UPDATE dialogs SET " + str2 + " = ? WHERE did = ?");
                 try {
@@ -165,45 +192,61 @@ public final /* synthetic */ class lp3 implements Runnable {
                     executeFast.step();
                     executeFast.dispose();
                     return;
-                } catch (SQLiteException e3) {
-                    e = e3;
-                    queryFinalized = null;
+                } catch (SQLiteException e4) {
+                    e = e4;
                     sQLitePreparedStatement = executeFast;
+                    queryFinalized = null;
                     e.printStackTrace();
                     if (sQLitePreparedStatement != null) {
                     }
                     if (queryFinalized == null) {
                     }
-                } catch (Throwable th3) {
-                    th = th3;
-                    queryFinalized = null;
+                } catch (Throwable th5) {
+                    th = th5;
                     sQLitePreparedStatement = executeFast;
+                    queryFinalized = null;
                     if (sQLitePreparedStatement != null) {
                     }
                     if (queryFinalized != null) {
                     }
                     throw th;
                 }
+            case 3:
+                ((ak7) obj2).F1(this.c, (List) obj, this.d, true, this.b);
+                return;
             default:
-                ((pj7) obj2).F1(this.c, (List) obj, this.d, true, this.b);
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                fkc fkcVar = (fkc) obj;
+                if (tL_error != null && z && "HIDDEN_CHANNELS_LIMIT".equals(tL_error.text)) {
+                    es7.e(i).g.remove(Long.valueOf(j));
+                }
+                fkcVar.a(tL_error);
                 return;
         }
     }
 
-    public /* synthetic */ lp3(pj7 pj7Var, long j, List list, boolean z, int i) {
-        this.e = pj7Var;
+    public /* synthetic */ lp3(ak7 ak7Var, long j, List list, boolean z, int i) {
+        this.e = ak7Var;
         this.c = j;
         this.f = list;
         this.d = z;
         this.b = i;
     }
 
-    public /* synthetic */ lp3(pj7 pj7Var, boolean z, String str, long j, int i, String str2) {
-        this.e = pj7Var;
+    public /* synthetic */ lp3(ak7 ak7Var, boolean z, String str, long j, int i, String str2) {
+        this.e = ak7Var;
         this.d = z;
         this.f = str;
         this.c = j;
         this.b = i;
+    }
+
+    public /* synthetic */ lp3(TLRPC.TL_error tL_error, boolean z, int i, long j, fkc fkcVar) {
+        this.e = tL_error;
+        this.d = z;
+        this.b = i;
+        this.c = j;
+        this.f = fkcVar;
     }
 
     public /* synthetic */ lp3(LaunchActivity launchActivity, TLObject tLObject, int i, long j, boolean z) {

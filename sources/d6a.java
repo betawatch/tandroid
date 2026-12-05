@@ -1,79 +1,64 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.math.RoundingMode;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class d6a extends FrameLayout {
-    public final TextView a;
-    public final o79 b;
-    public final ImageView c;
-    public float d;
-    public ValueAnimator e;
-    public final /* synthetic */ y6a f;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class d6a extends b6a {
+    public final du9 j;
+    public final du9 k;
+    public final long l;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d6a(y6a y6aVar, Context context, boolean z) {
-        super(context);
-        this.f = y6aVar;
-        LinearLayout i = ep9.i(context, 0);
-        addView(i, sye.e(-2, -2, z ? 3 : 17));
-        o79 o79Var = new o79(context);
-        this.b = o79Var;
-        o79Var.f(R.raw.unlock_icon, 20, 20, null);
-        int i2 = wtb.Lf;
-        stb stbVar = y6aVar.a1;
-        uub.s(o79Var, i2, stbVar, PorterDuff.Mode.SRC_ATOP);
-        i.addView(o79Var, sye.o(20, 20));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        uub.X(textView, i2, stbVar);
-        textView.setTypeface(pl.o());
-        textView.setTextSize(1, 14.0f);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setLines(1);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        i.addView(textView, sye.r(-2, -2, 17));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setImageResource(R.drawable.msg_close);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        uub.s(imageView, wtb.Nf, stbVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, sye.e(24, 24, 21));
+    public d6a(g99 g99Var, long j, long j2, long j3, long j4, long j5, ArrayList arrayList, long j6, du9 du9Var, du9 du9Var2, long j7, long j8) {
+        super(g99Var, j, j2, j3, j5, arrayList, j6, j7, j8);
+        this.j = du9Var;
+        this.k = du9Var2;
+        this.l = j4;
     }
 
-    public final void a(String str, boolean z) {
-        this.a.setText(str);
-        b(z);
+    @Override // g6a
+    public final g6a a() {
+        return new d6a(this.a, this.b, 0L, this.d, this.l, this.e, this.f, this.i, this.j, this.k, this.g, this.h);
     }
 
-    public final void b(boolean z) {
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.e = null;
+    @Override // g6a
+    public final g99 b(li9 li9Var) {
+        du9 du9Var = this.j;
+        if (du9Var == null) {
+            return this.a;
         }
-        this.d = z ? 1.0f : 0.0f;
-        float M = (1.0f - this.d) * pl.M(-8.0f);
-        o79 o79Var = this.b;
-        o79Var.setTranslationX(M);
-        this.a.setTranslationX((1.0f - this.d) * pl.M(-8.0f));
-        o79Var.setAlpha(this.d);
+        mr4 mr4Var = li9Var.a;
+        return new g99(0L, -1L, du9Var.f(mr4Var.k, 0L, 0L, mr4Var.a));
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(30.0f), TLObject.FLAG_30));
+    @Override // b6a
+    public final long e(long j) {
+        if (this.f != null) {
+            return r0.size();
+        }
+        long j2 = this.l;
+        if (j2 != -1) {
+            return (j2 - this.d) + 1;
+        }
+        if (j == -9223372036854775807L) {
+            return -1L;
+        }
+        BigInteger multiply = BigInteger.valueOf(j).multiply(BigInteger.valueOf(this.b));
+        BigInteger multiply2 = BigInteger.valueOf(this.e).multiply(BigInteger.valueOf(1000000L));
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        int i = si0.a;
+        return new BigDecimal(multiply).divide(new BigDecimal(multiply2), 0, roundingMode).toBigIntegerExact().longValue();
+    }
+
+    @Override // b6a
+    public final g99 i(ji9 ji9Var, long j) {
+        ArrayList arrayList = this.f;
+        long j2 = j - this.d;
+        long j3 = arrayList != null ? ((e6a) arrayList.get((int) j2)).a : j2 * this.e;
+        mr4 mr4Var = ji9Var.a;
+        return new g99(0L, -1L, this.k.f(mr4Var.k, j, j3, mr4Var.a));
     }
 }

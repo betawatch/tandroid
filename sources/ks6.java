@@ -1,81 +1,29 @@
 // default package
 
-import android.util.Pair;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class ks6 {
-    public final int a;
-    public TLRPC.TL_inputDocument b;
-    public long c = -9223372036854775807L;
-    public final ArrayList d = new ArrayList();
-    public final rc6 e = new rc6(this, (byte) 17);
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ks6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ float c;
 
-    public ks6(int i) {
-        this.a = i;
+    public /* synthetic */ ks6(String str, float f, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = f;
     }
 
-    public final void a() {
-        if (this.b == null) {
-            return;
-        }
-        d();
-        this.b = null;
-    }
-
-    public final long b() {
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        long j = 0;
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Pair pair = (Pair) obj;
-            j += ((Long) pair.second).longValue() - ((Long) pair.first).longValue();
-        }
-        return j;
-    }
-
-    public final void c(long j, long j2) {
-        ArrayList arrayList;
-        int i = 0;
-        while (true) {
-            arrayList = this.d;
-            if (i >= arrayList.size() || ((Long) ((Pair) arrayList.get(i)).first).longValue() > j) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
                 break;
-            } else {
-                i++;
-            }
+            default:
+                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
+                break;
         }
-        arrayList.add(i, new Pair(Long.valueOf(j), Long.valueOf(j2)));
-        int max = Math.max(0, i - 1);
-        while (max < arrayList.size() - 1) {
-            Pair pair = (Pair) arrayList.get(max);
-            int i2 = max + 1;
-            Pair pair2 = (Pair) arrayList.get(i2);
-            if (((Long) pair.second).longValue() >= ((Long) pair2.first).longValue()) {
-                arrayList.set(max, new Pair((Long) pair.first, Long.valueOf(Math.max(((Long) pair.second).longValue(), ((Long) pair2.second).longValue()))));
-                arrayList.remove(i2);
-            } else {
-                max = i2;
-            }
-        }
-    }
-
-    public final void d() {
-        pl.r(this.e);
-        if (this.b == null || b() < 3000) {
-            return;
-        }
-        TLRPC.TL_messages_reportMusicListen tL_messages_reportMusicListen = new TLRPC.TL_messages_reportMusicListen();
-        tL_messages_reportMusicListen.id = this.b;
-        tL_messages_reportMusicListen.listened_duration = (int) Math.round(b() / 1000.0d);
-        ConnectionsManager.getInstance(this.a).sendRequest(tL_messages_reportMusicListen, null);
-        this.c = -9223372036854775807L;
-        this.d.clear();
     }
 }

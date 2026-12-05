@@ -4,7 +4,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class jf0 extends ng0 {
     @Override // ng0
@@ -30,14 +30,14 @@ public final class jf0 extends ng0 {
         float f6;
         int i3;
         Canvas canvas2 = canvas;
-        ql1 ql1Var = this.i0;
-        if (ql1Var == null) {
+        pl1 pl1Var = this.i0;
+        if (pl1Var == null) {
             return;
         }
         float f7 = this.G0;
-        wl1 wl1Var = this.h0;
-        float f8 = wl1Var.l;
-        float f9 = wl1Var.k;
+        vl1 vl1Var = this.h0;
+        float f8 = vl1Var.l;
+        float f9 = vl1Var.k;
         float f10 = f7 / (f8 - f9);
         float f11 = (f9 * f10) - ng0.l1;
         int i4 = 1;
@@ -45,8 +45,8 @@ public final class jf0 extends ng0 {
         int i6 = 0;
         int i7 = i5 < 0 ? 0 : i5;
         int i8 = this.H + 1;
-        if (i8 > ((pl1) ql1Var.d.get(0)).a.length - 1) {
-            i8 = ((pl1) this.i0.d.get(0)).a.length - 1;
+        if (i8 > ((ol1) pl1Var.d.get(0)).a.length - 1) {
+            i8 = ((ol1) this.i0.d.get(0)).a.length - 1;
         }
         int i9 = i8;
         canvas2.save();
@@ -60,14 +60,14 @@ public final class jf0 extends ng0 {
         if (b == 2) {
             this.g0 = true;
             this.w0 = 0.0f;
-            x8c x8cVar = this.A0;
-            float f15 = x8cVar.f;
+            lac lacVar = this.A0;
+            float f15 = lacVar.f;
             f2 = 1.0f - f15;
-            canvas2.scale((f15 * 2.0f) + 1.0f, 1.0f, x8cVar.d, x8cVar.e);
+            canvas2.scale((f15 * 2.0f) + 1.0f, 1.0f, lacVar.d, lacVar.e);
         } else if (b == 1) {
-            x8c x8cVar2 = this.A0;
-            f2 = x8cVar2.f;
-            canvas2.scale(f2, 1.0f, x8cVar2.d, x8cVar2.e);
+            lac lacVar2 = this.A0;
+            f2 = lacVar2.f;
+            canvas2.scale(f2, 1.0f, lacVar2.d, lacVar2.e);
         } else {
             f = 1.0f;
             i = 0;
@@ -142,7 +142,7 @@ public final class jf0 extends ng0 {
                         paint2.setStrokeWidth(f17);
                         paint2.setAlpha(i16);
                         canvas2.drawLine(f25, f20, f25, getMeasuredHeight() - this.s, paint2);
-                        paint2.setAlpha(es7.d4);
+                        paint2.setAlpha(rt7.d4);
                     }
                 } else {
                     i2 = i;
@@ -200,8 +200,8 @@ public final class jf0 extends ng0 {
                 super.onDraw(canvas);
                 return;
             } else {
-                l(canvas, (tl1) arrayList.get(i2));
-                p(canvas, (tl1) arrayList.get(this.o0));
+                l(canvas, (sl1) arrayList.get(i2));
+                p(canvas, (sl1) arrayList.get(this.o0));
                 i = this.o0 + 1;
             }
         }

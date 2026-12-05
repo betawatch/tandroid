@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class h04 extends FrameLayout {
     public final /* synthetic */ p04 E;
@@ -47,9 +47,9 @@ public final class h04 extends FrameLayout {
         this.h = new ArrayList();
         this.n = new ArrayList();
         this.r = new ArrayList();
-        k63 k63Var = k63.h;
-        this.s = new um(this, 0L, 350L, k63Var);
-        this.y = new um(this, 0L, 320L, k63Var);
+        j63 j63Var = j63.h;
+        this.s = new um(this, 0L, 350L, j63Var);
+        this.y = new um(this, 0L, 320L, j63Var);
     }
 
     public final void a() {
@@ -85,13 +85,13 @@ public final class h04 extends FrameLayout {
         PorterDuffColorFilter porterDuffColorFilter;
         Canvas canvas2 = canvas;
         p04 p04Var = this.E;
-        tj2 tj2Var = p04Var.v1;
+        sj2 sj2Var = p04Var.v1;
         uw uwVar = p04Var.m1;
         if (this.d) {
-            int v0 = wtb.v0(wtb.h5, p04Var.H0);
+            int v0 = lvb.v0(lvb.h5, p04Var.H0);
             Paint paint = this.a;
             paint.setColor(v0);
-            wtb.m(paint);
+            lvb.m(paint);
             this.b.reset();
             float y0 = p04Var.y0();
             float d = this.s.d(y0 <= ((float) p04Var.b.getPaddingTop()));
@@ -134,12 +134,12 @@ public final class h04 extends FrameLayout {
                 this.c = Boolean.valueOf(z);
                 p04Var.E0(z);
             }
-            wtb.s0.setColor(wtb.v0(wtb.zj, p04Var.H0));
-            wtb.s0.setAlpha((int) (yze.a(T1 / pl.M(f), 0.0f, 1.0f) * wtb.s0.getAlpha()));
+            lvb.s0.setColor(lvb.v0(lvb.zj, p04Var.H0));
+            lvb.s0.setAlpha((int) (p1f.a(T1 / pl.M(f), 0.0f, 1.0f) * lvb.s0.getAlpha()));
             int M4 = pl.M(36.0f);
             float M5 = T1 + pl.M(10.0f);
             rectF.set((getMeasuredWidth() - M4) / 2, M5, (getMeasuredWidth() + M4) / 2, pl.M(4.0f) + M5);
-            canvas2.drawRoundRect(rectF, pl.M(f2), pl.M(f2), wtb.s0);
+            canvas2.drawRoundRect(rectF, pl.M(f2), pl.M(f2), lvb.s0);
             p04Var.o1.setVisibility((uwVar.canScrollVertically(1) || p04Var.r1.getVisibility() == 0) ? 0 : 4);
             if (uwVar != null) {
                 canvas2.save();
@@ -179,7 +179,7 @@ public final class h04 extends FrameLayout {
                             f3 = f8;
                             em emVar = (em) p04Var.h1.get(pmVar.getDocumentId());
                             if (emVar != null) {
-                                int v02 = wtb.v0(wtb.G6, p04Var.H0);
+                                int v02 = lvb.v0(lvb.G6, p04Var.H0);
                                 if (v02 != p04Var.K1 || (porterDuffColorFilter = p04Var.J1) == null) {
                                     p04Var.K1 = v02;
                                     f4 = f9;
@@ -191,7 +191,7 @@ public final class h04 extends FrameLayout {
                                 emVar.setColorFilter(porterDuffColorFilter);
                                 ArrayList arrayList4 = (ArrayList) sparseArray.get(childAt.getTop());
                                 if (arrayList4 == null) {
-                                    arrayList4 = !arrayList.isEmpty() ? (ArrayList) en4.l(1, arrayList) : new ArrayList();
+                                    arrayList4 = !arrayList.isEmpty() ? (ArrayList) tg4.m(1, arrayList) : new ArrayList();
                                     sparseArray.put(childAt.getTop(), arrayList4);
                                 }
                                 arrayList4.add(i04Var);
@@ -250,7 +250,7 @@ public final class h04 extends FrameLayout {
                             g04Var = new g04(this);
                             g04Var.l(7);
                         } else {
-                            g04Var = (g04) en4.l(1, arrayList2);
+                            g04Var = (g04) tg4.m(1, arrayList2);
                         }
                         g04Var.N = S;
                         g04Var.e();
@@ -283,9 +283,9 @@ public final class h04 extends FrameLayout {
                     int width = getWidth() / 2;
                     int height = (getHeight() + ((int) M5)) / 2;
                     int M6 = pl.M(16.0f);
-                    tj2Var.setAlpha((int) ((f11 - uwVar.getAlpha()) * f12));
-                    tj2Var.setBounds(width - M6, height - M6, width + M6, height + M6);
-                    tj2Var.draw(canvas2);
+                    sj2Var.setAlpha((int) ((f11 - uwVar.getAlpha()) * f12));
+                    sj2Var.setBounds(width - M6, height - M6, width + M6, height + M6);
+                    sj2Var.draw(canvas2);
                     invalidate();
                 }
             }

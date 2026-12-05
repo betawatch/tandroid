@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class cje implements xv7 {
-    public static final cje a = new cje();
+import android.os.Bundle;
 
-    static {
-        zzb.y(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, new nhd(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class cje extends lhd {
+    public final /* synthetic */ gh0 g;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cje(gh0 gh0Var, int i, Bundle bundle) {
+        super(gh0Var, i, bundle);
+        this.g = gh0Var;
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // lhd
+    public final boolean a() {
+        this.g.o.a(su2.f);
+        return true;
+    }
+
+    @Override // lhd
+    public final void b(su2 su2Var) {
+        gh0 gh0Var = this.g;
+        gh0Var.o.a(su2Var);
+        gh0Var.s(su2Var);
     }
 }

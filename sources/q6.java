@@ -3,7 +3,7 @@
 import android.graphics.drawable.Drawable;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class q6 {
     public r6 a;
@@ -13,12 +13,12 @@ public final class q6 {
     public int e;
     public Drawable f;
     public int g;
-    public stb h;
+    public hvb h;
     public float i;
     public Boolean j;
     public Boolean k;
     public byte l;
-    public r7 m;
+    public s7 m;
     public ArrayList n;
 
     public final void a() {
@@ -44,7 +44,7 @@ public final class q6 {
                     i2++;
                 }
             }
-            r7 f = r6Var.f(childCount, this.b, this.c, null, this.e, this.f, this.g, null, this.h);
+            s7 f = r6Var.f(childCount, this.b, this.c, null, this.e, this.f, this.g, null, this.h);
             this.m = f;
             f.setVisibility(this.l);
             String str = this.d;
@@ -66,7 +66,7 @@ public final class q6 {
                 while (i < size) {
                     Object obj = arrayList2.get(i);
                     i++;
-                    ((qic) obj).a(this.m);
+                    ((fkc) obj).a(this.m);
                 }
                 this.n = null;
             }
@@ -74,9 +74,9 @@ public final class q6 {
     }
 
     public final void b(im1 im1Var) {
-        r7 r7Var = this.m;
-        if (r7Var != null) {
-            im1Var.a(r7Var);
+        s7 s7Var = this.m;
+        if (s7Var != null) {
+            im1Var.a(s7Var);
             return;
         }
         ArrayList arrayList = this.n;
@@ -89,17 +89,17 @@ public final class q6 {
 
     public final void c() {
         this.k = Boolean.FALSE;
-        r7 r7Var = this.m;
-        if (r7Var != null) {
-            r7Var.S = false;
+        s7 s7Var = this.m;
+        if (s7Var != null) {
+            s7Var.S = false;
         }
     }
 
     public final void d() {
         this.j = Boolean.TRUE;
-        r7 r7Var = this.m;
-        if (r7Var != null) {
-            r7Var.T = true;
+        s7 s7Var = this.m;
+        if (s7Var != null) {
+            s7Var.T = true;
         }
     }
 
@@ -110,9 +110,9 @@ public final class q6 {
             if (i == 0) {
                 a();
             }
-            r7 r7Var = this.m;
-            if (r7Var != null) {
-                r7Var.setVisibility(i);
+            s7 s7Var = this.m;
+            if (s7Var != null) {
+                s7Var.setVisibility(i);
             }
         }
     }

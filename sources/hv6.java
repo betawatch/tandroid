@@ -1,67 +1,49 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hv6 implements RequestDelegate {
+public final /* synthetic */ class hv6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ iw6 b;
-    public final /* synthetic */ byte c;
+    public final /* synthetic */ sw6 b;
+    public final /* synthetic */ ArrayList c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ hv6(iw6 iw6Var, int i, byte b) {
+    public /* synthetic */ hv6(sw6 sw6Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = iw6Var;
-        this.c = i;
+        this.b = sw6Var;
+        this.c = arrayList;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = 2;
-        byte b2 = 7;
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        sw6 sw6Var = this.b;
+        switch (b) {
             case 0:
-                iw6 iw6Var = this.b;
-                Long[] lArr = iw6Var.G0;
-                Long valueOf = Long.valueOf(System.currentTimeMillis() / 1000);
-                byte b3 = this.c;
-                lArr[b3] = valueOf;
-                if (!(tLObject instanceof TL_account.TL_emojiStatusesNotModified)) {
-                    if (tLObject instanceof TL_account.TL_emojiStatuses) {
-                        TL_account.TL_emojiStatuses tL_emojiStatuses = (TL_account.TL_emojiStatuses) tLObject;
-                        iw6Var.E0[b3] = tL_emojiStatuses.hash;
-                        iw6Var.F0[b3] = tL_emojiStatuses.statuses;
-                        iw6Var.getMessagesStorage().a.b(new le4(iw6Var, b3, tL_emojiStatuses, b2));
-                        pl.e3(new ht6(iw6Var, b));
-                        break;
-                    }
-                } else {
-                    iw6Var.I0[b3] = false;
-                    break;
-                }
-                break;
-            case 1:
-                this.b.A1(this.c, tLObject instanceof TLRPC.TL_messages_savedGifs ? ((TLRPC.TL_messages_savedGifs) tLObject).gifs : null, true, 0, true);
+                sw6Var.getNotificationCenter().k(59, Long.valueOf(e97.B0(((e97) arrayList.get(0)).k)), null, Boolean.TRUE, arrayList, null, 0, -1, Boolean.FALSE);
                 break;
             default:
-                byte b4 = this.c;
-                if (b4 == 3 || b4 == 7) {
-                    if (tLObject instanceof TLRPC.TL_messages_stickers) {
-                        r2 = ((TLRPC.TL_messages_stickers) tLObject).stickers;
+                try {
+                    ArrayList arrayList2 = new ArrayList();
+                    ArrayList arrayList3 = new ArrayList();
+                    lm6 lm6Var = new lm6();
+                    lm6 lm6Var2 = new lm6();
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        try {
+                            ak7.c((TLRPC.Message) arrayList.get(i), lm6Var, lm6Var2);
+                        } catch (Exception e) {
+                            sw6Var.getMessagesStorage().p(e, true);
+                        }
                     }
-                } else if (b4 == 2) {
-                    if (tLObject instanceof TLRPC.TL_messages_favedStickers) {
-                        r2 = ((TLRPC.TL_messages_favedStickers) tLObject).stickers;
-                    }
-                } else if (tLObject instanceof TLRPC.TL_messages_recentStickers) {
-                    r2 = ((TLRPC.TL_messages_recentStickers) tLObject).stickers;
+                    sw6Var.getMessagesStorage().L0(lm6Var, lm6Var2, arrayList2, arrayList3, 0);
+                    break;
+                } catch (Exception e2) {
+                    ef4.g(e2, true);
+                    return;
                 }
-                this.b.A1(b4, r2, false, 0, true);
-                break;
         }
     }
 }

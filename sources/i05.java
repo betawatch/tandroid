@@ -1,47 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.text.TextUtils;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class i05 extends bec {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class i05 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t05 b;
 
-    static {
-        bec.h(new i05());
+    public /* synthetic */ i05(t05 t05Var, byte b) {
+        this.a = b;
+        this.b = t05Var;
     }
 
-    @Override // bec
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        p8a p8aVar = (p8a) view;
-        qo2 qo2Var = cecVar.l;
-        CharSequence charSequence = cecVar.m;
-        CharSequence charSequence2 = cecVar.n;
-        p8aVar.x.setVisibility(8);
-        p8aVar.I = null;
-        p8aVar.J = null;
-        bf0 bf0Var = p8aVar.c;
-        bf0Var.setRoundRadius(pl.M(20.0f));
-        bf0Var.setImageDrawable(qo2Var);
-        dg0 dg0Var = p8aVar.d;
-        dg0Var.k(charSequence);
-        boolean[] zArr = p8aVar.s;
-        zArr[0] = false;
-        p8aVar.setSubtitle(charSequence2);
-        uub.W(p8aVar.e, zArr[0] ? wtb.n5 : wtb.r5, p8aVar.a);
-        ei2 ei2Var = p8aVar.w;
-        if (ei2Var != null) {
-            ei2Var.setAlpha(1.0f);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        t05 t05Var = this.b;
+        switch (b) {
+            case 0:
+                String str = t05Var.g2;
+                if (!TextUtils.isEmpty(str)) {
+                    TLRPC.TL_contacts_search tL_contacts_search = new TLRPC.TL_contacts_search();
+                    tL_contacts_search.q = str;
+                    tL_contacts_search.limit = 50;
+                    t05Var.h2 = ConnectionsManager.getInstance(t05Var.a).sendRequest(tL_contacts_search, new ry3(t05Var, str, (byte) 8));
+                    break;
+                }
+                break;
+            case 1:
+                t05Var.dismiss();
+                break;
+            case 2:
+                t05Var.e2.O(false);
+                break;
+            default:
+                e eVar = t05Var.n1;
+                if (eVar != null) {
+                    zg0 zg0Var = new zg0();
+                    zg0Var.a = true;
+                    eVar.showAsSheet(new PrivacyControlActivity(11, false), zg0Var);
+                    break;
+                }
+                break;
         }
-        dg0Var.i(null);
-        p8aVar.setDivider(z);
-    }
-
-    @Override // bec
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        p8a p8aVar = new p8a(context, false, false, stbVar, false);
-        p8aVar.setCellBackgroundVisible(false);
-        return p8aVar;
     }
 }

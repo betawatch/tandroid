@@ -1,58 +1,48 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class f99 extends zc9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s99 b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class f99 extends h61 {
+    public final long d;
 
-    public /* synthetic */ f99(s99 s99Var, byte b) {
-        this.a = b;
-        this.b = s99Var;
+    public f99(InputStream inputStream, long j, long j2) {
+        super(inputStream, j);
+        this.d = j + j2;
     }
 
-    @Override // zc9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, md9 md9Var) {
-        byte b = this.a;
-        s99 s99Var = this.b;
-        switch (b) {
-            case 0:
-                super.d(rect, view, recyclerView, md9Var);
-                if (!s99Var.n()) {
-                    int S = RecyclerView.S(view);
-                    if (S == 0) {
-                        rect.left = pl.M(6.0f);
-                    }
-                    rect.right = pl.M(4.0f);
-                    if (S == s99Var.b0.b() - 1) {
-                        if ((!s99Var.V.isEmpty() && !ah7.s1(s99Var.K).N3()) || s99Var.n()) {
-                            rect.right = pl.M(2.0f);
-                            break;
-                        } else {
-                            rect.right = pl.M(6.0f);
-                            break;
-                        }
-                    }
-                } else {
-                    rect.left = 0;
-                    rect.right = 0;
-                    break;
-                }
-                break;
-            default:
-                int S2 = RecyclerView.S(view);
-                if (S2 == 0) {
-                    rect.left = pl.M(8.0f);
-                }
-                if (S2 == s99Var.b0.b() - 1) {
-                    rect.right = pl.M(8.0f);
-                    break;
-                }
-                break;
+    public final long e() {
+        return this.d - this.b;
+    }
+
+    @Override // h61, java.io.FilterInputStream, java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        long j = this.b;
+        long j2 = i2 + j;
+        long j3 = this.d;
+        if (j2 <= j3 || (i2 = (int) (j3 - j)) != 0) {
+            return super.read(bArr, i, i2);
         }
+        return -1;
+    }
+
+    @Override // h61, java.io.FilterInputStream, java.io.InputStream
+    public final long skip(long j) {
+        long j2 = this.b;
+        long j3 = j2 + j;
+        long j4 = this.d;
+        if (j3 > j4) {
+            j = (int) (j4 - j2);
+        }
+        return super.skip(j);
+    }
+
+    @Override // h61, java.io.FilterInputStream, java.io.InputStream
+    public final int read() {
+        if (this.b == this.d) {
+            return -1;
+        }
+        return super.read();
     }
 }

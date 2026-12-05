@@ -7,9 +7,9 @@ import android.widget.LinearLayout;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class rz extends LinearLayout implements as7 {
+public final class rz extends LinearLayout implements nt7 {
     public final bf0 a;
     public final vn b;
     public final vn c;
@@ -17,20 +17,20 @@ public final class rz extends LinearLayout implements as7 {
     public final no2[] e;
     public boolean f;
 
-    public rz(Context context, stb stbVar) {
+    public rz(Context context, hvb hvbVar) {
         super(context);
         this.e = new no2[1];
         setOrientation(0);
         vn vnVar = new vn(context, false, false, false);
         this.c = vnVar;
-        int i = wtb.G6;
-        uub.U(vnVar, i, stbVar);
+        int i = lvb.G6;
+        jwb.U(vnVar, i, hvbVar);
         vnVar.setTextSize(pl.M(15.0f));
         vnVar.setPadding(pl.M(12.0f), 0, pl.M(12.0f), 0);
         vnVar.setEllipsizeByGradient(true);
         vn vnVar2 = new vn(context, false, false, false);
         this.d = vnVar2;
-        uub.U(vnVar2, wtb.y6, stbVar);
+        jwb.U(vnVar2, lvb.y6, hvbVar);
         vnVar2.setTextSize(pl.M(15.0f));
         bf0 bf0Var = new bf0(context);
         this.a = bf0Var;
@@ -38,13 +38,13 @@ public final class rz extends LinearLayout implements as7 {
         this.b = vnVar3;
         vnVar3.setTextSize(pl.M(15.0f));
         vnVar3.setPadding(pl.M(20.0f), 0, 0, 0);
-        uub.U(vnVar3, i, stbVar);
+        jwb.U(vnVar3, i, hvbVar);
         vnVar3.setTypeface(pl.o());
         vnVar3.setGravity(17);
-        addView(vnVar3, sye.p(66, -2, 0.0f, 16));
-        addView(bf0Var, sye.p(32, 32, 0.0f, 16));
-        addView(vnVar, sye.p(0, -2, 1.0f, 16));
-        addView(vnVar2, sye.q(-2, -2, 0.0f, 16, 0, 0, 20, 0));
+        addView(vnVar3, j0f.p(66, -2, 0.0f, 16));
+        addView(bf0Var, j0f.p(32, 32, 0.0f, 16));
+        addView(vnVar, j0f.p(0, -2, 1.0f, 16));
+        addView(vnVar2, j0f.q(-2, -2, 0.0f, 16, 0, 0, 20, 0));
     }
 
     public final void a(int i, boolean z, boolean z2) {
@@ -61,24 +61,24 @@ public final class rz extends LinearLayout implements as7 {
             return;
         }
         if (i == 1) {
-            vnVar.c(tx3.o("🥇", vnVar.getPaint().getFontMetricsInt(), 20, null), z2, true);
+            vnVar.c(ux3.o("🥇", vnVar.getPaint().getFontMetricsInt(), 20, null), z2, true);
         } else if (i == 2) {
-            vnVar.c(tx3.o("🥈", vnVar.getPaint().getFontMetricsInt(), 20, null), z2, true);
+            vnVar.c(ux3.o("🥈", vnVar.getPaint().getFontMetricsInt(), 20, null), z2, true);
         } else if (i == 3) {
-            vnVar.c(tx3.o("🥉", vnVar.getPaint().getFontMetricsInt(), 20, null), z2, true);
+            vnVar.c(ux3.o("🥉", vnVar.getPaint().getFontMetricsInt(), 20, null), z2, true);
         }
     }
 
     public final void b(TLRPC.User user) {
-        pc0 pc0Var = new pc0((stb) null);
+        pc0 pc0Var = new pc0((hvb) null);
         pc0Var.q(user);
         bf0 bf0Var = this.a;
         bf0Var.g(user, pc0Var);
         bf0Var.setRoundRadius(pl.M(16.0f));
-        this.c.setText(mhc.r(user));
+        this.c.setText(bjc.r(user));
     }
 
-    @Override // as7
+    @Override // nt7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         this.b.invalidate();
     }
@@ -87,20 +87,20 @@ public final class rz extends LinearLayout implements as7 {
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
         if (this.f) {
-            canvas.drawLine(pl.M(112.0f), getMeasuredHeight() - 1, getMeasuredWidth() - pl.M(16.0f), getMeasuredHeight(), wtb.j0);
+            canvas.drawLine(pl.M(112.0f), getMeasuredHeight() - 1, getMeasuredWidth() - pl.M(16.0f), getMeasuredHeight(), lvb.j0);
         }
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        es7.e().b(this, es7.l4);
+        rt7.e().b(this, rt7.n4);
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        es7.e().n(this, es7.l4);
+        rt7.e().n(this, rt7.n4);
     }
 
     @Override // android.widget.LinearLayout, android.view.View

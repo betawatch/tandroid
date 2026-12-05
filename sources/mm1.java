@@ -1,40 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mm1 implements iic {
+public final /* synthetic */ class mm1 implements xjc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cw1 b;
+    public final /* synthetic */ bw1 b;
 
-    public /* synthetic */ mm1(cw1 cw1Var, byte b) {
+    public /* synthetic */ mm1(bw1 bw1Var, byte b) {
         this.a = b;
-        this.b = cw1Var;
+        this.b = bw1Var;
     }
 
-    @Override // iic
+    @Override // xjc
     public final Object run() {
         byte b = this.a;
-        cw1 cw1Var = this.b;
+        bw1 bw1Var = this.b;
         switch (b) {
             case 0:
-                return cw1Var.getSimpleMenuOverlay();
+                return bw1Var.getSimpleMenuOverlay();
             default:
-                if (hc6.e(65536) && ftb.c()) {
-                    ftb ftbVar = cw1Var.y0;
-                    if (ftbVar == null || ftbVar.e) {
-                        if (cw1Var.getParentActivity() != null && ftb.c() && cw1Var.A0 != null && cw1Var.m1 != null) {
-                            ftb ftbVar2 = cw1Var.y0;
-                            if (ftbVar2 != null) {
-                                pl.D2(ftbVar2);
+                if (rc6.e(65536) && tub.c()) {
+                    tub tubVar = bw1Var.y0;
+                    if (tubVar == null || tubVar.e) {
+                        if (bw1Var.getParentActivity() != null && tub.c() && bw1Var.A0 != null && bw1Var.m1 != null) {
+                            tub tubVar2 = bw1Var.y0;
+                            if (tubVar2 != null) {
+                                pl.D2(tubVar2);
                             }
-                            ftb ftbVar3 = new ftb(cw1Var.getParentActivity(), new lk1(cw1Var, r1, (byte) 4));
-                            cw1Var.y0 = ftbVar3;
-                            ftb[] ftbVarArr = {ftbVar3};
-                            qu1 qu1Var = cw1Var.m1;
-                            qu1Var.addView(ftbVar3, qu1Var.indexOfChild(cw1Var.A0) + 1, sye.c(-1.0f, -1));
+                            tub tubVar3 = new tub(bw1Var.getParentActivity(), new kk1(bw1Var, r1, (byte) 4));
+                            bw1Var.y0 = tubVar3;
+                            tub[] tubVarArr = {tubVar3};
+                            pu1 pu1Var = bw1Var.m1;
+                            pu1Var.addView(tubVar3, pu1Var.indexOfChild(bw1Var.A0) + 1, j0f.c(-1.0f, -1));
                         }
                     }
-                    return cw1Var.y0;
+                    return bw1Var.y0;
                 }
                 return null;
         }

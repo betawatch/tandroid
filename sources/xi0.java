@@ -2,9 +2,9 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xi0 implements aj0, r39 {
+public final /* synthetic */ class xi0 implements aj0, a59 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ bj0 b;
 
@@ -13,13 +13,13 @@ public final /* synthetic */ class xi0 implements aj0, r39 {
         this.b = bj0Var;
     }
 
-    @Override // r39
+    @Override // a59
     public final void a(fj0 fj0Var, List list) {
         this.b.m(fj0Var, list, null);
     }
 
     @Override // aj0
-    public final void f(fj0 fj0Var, List list) {
+    public final void b(fj0 fj0Var, List list) {
         byte b = this.a;
         this.b.n(fj0Var, list);
     }

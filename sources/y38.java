@@ -1,46 +1,37 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class y38 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z38 b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class y38 implements Serializable {
+    public final Object a;
+    public final Object b;
 
-    public /* synthetic */ y38(z38 z38Var, byte b) {
-        this.a = b;
-        this.b = z38Var;
+    public y38(Object obj, Object obj2) {
+        this.a = obj;
+        this.b = obj2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        z38 z38Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = (AnimatorSet) z38Var.e;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    z38Var.e = null;
-                    break;
-                }
-                break;
-            case 1:
-                AnimatorSet animatorSet2 = (AnimatorSet) z38Var.e;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    z38Var.e = null;
-                    break;
-                }
-                break;
-            default:
-                AnimatorSet animatorSet3 = (AnimatorSet) z38Var.e;
-                if (animatorSet3 != null && animatorSet3.equals(animator)) {
-                    z38Var.e = null;
-                    break;
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof y38)) {
+            return false;
+        }
+        y38 y38Var = (y38) obj;
+        return yv5.a(this.a, y38Var.a) && yv5.a(this.b, y38Var.b);
+    }
+
+    public final int hashCode() {
+        Object obj = this.a;
+        int hashCode = (obj == null ? 0 : obj.hashCode()) * 31;
+        Object obj2 = this.b;
+        return hashCode + (obj2 != null ? obj2.hashCode() : 0);
+    }
+
+    public final String toString() {
+        return "(" + this.a + ", " + this.b + ')';
     }
 }

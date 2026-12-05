@@ -1,44 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.ScrollView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class qbc extends n1a {
-    public final /* synthetic */ bcc f;
+public final class qbc extends ScrollView {
+    public Drawable a;
+    public um b;
+    public boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qbc(bcc bccVar, Context context, stb stbVar) {
-        super(context, 14.0f, stbVar);
-        this.f = bccVar;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float e = this.b.e(false, canScrollVertically(-1) ? 1.0f : 0.0f) * 0.5f;
+        if (e > 0.0f) {
+            Drawable drawable = this.a;
+            if (drawable == null) {
+                drawable = getContext().getResources().getDrawable(R.drawable.header_shadow);
+                this.a = drawable;
+            }
+            drawable.setBounds(0, getScrollY(), getWidth(), this.a.getIntrinsicHeight() + getScrollY());
+            this.a.setAlpha((int) (e * 255.0f));
+            this.a.draw(canvas);
+        }
     }
 
-    @Override // n1a
-    public final void a(String str) {
-        uab uabVar = this.f.w;
-        tab tabVar = uabVar.T;
-        int i = uabVar.c;
-        if (uabVar.O != 0) {
-            ConnectionsManager.getInstance(i).cancelRequest(uabVar.O, true);
-            uabVar.O = 0;
+    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
+    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
+        super.onNestedScroll(view, i, i2, i3, i4);
+        boolean canScrollVertically = canScrollVertically(-1);
+        if (this.c != canScrollVertically) {
+            invalidate();
+            this.c = canScrollVertically;
         }
-        if (uabVar.P != 0) {
-            ConnectionsManager.getInstance(i).cancelRequest(uabVar.P, true);
-            uabVar.P = 0;
-        }
-        if (TextUtils.isEmpty(str)) {
-            uabVar.S = null;
-            uabVar.G.clear();
-            uabVar.J.clear();
-            uabVar.F.clear();
-            uabVar.e.b(false);
-            uabVar.f();
-        } else {
-            uabVar.S = str.toLowerCase();
-        }
-        pl.r(tabVar);
-        pl.f3(tabVar, 300L);
     }
 }

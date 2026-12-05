@@ -1,42 +1,56 @@
 // default package
 
-import android.text.Spanned;
+import android.content.Context;
+import android.text.TextPaint;
 import android.text.style.ClickableSpan;
 import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i0b implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m0b b;
+public final class i0b extends ClickableSpan {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ hvb d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ String f;
+    public final /* synthetic */ String h;
 
-    public /* synthetic */ i0b(m0b m0bVar, byte b) {
-        this.a = b;
-        this.b = m0bVar;
+    public i0b(boolean[] zArr, int i, Context context, hvb hvbVar, long j, String str, String str2) {
+        this.a = zArr;
+        this.b = i;
+        this.c = context;
+        this.d = hvbVar;
+        this.e = j;
+        this.f = str;
+        this.h = str2;
     }
 
-    @Override // android.view.View.OnClickListener
+    @Override // android.text.style.ClickableSpan
     public final void onClick(View view) {
-        View.OnClickListener onClickListener;
-        byte b = this.a;
-        m0b m0bVar = this.b;
-        switch (b) {
-            case 0:
-                CharSequence text = m0bVar.w.getText();
-                if (text instanceof Spanned) {
-                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class);
-                    if (clickableSpanArr.length > 0) {
-                        clickableSpanArr[0].onClick(view);
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (m0bVar.P.getVisibility() == 0 && (onClickListener = m0bVar.a0) != null) {
-                    onClickListener.onClick(view);
-                    break;
-                }
-                break;
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
         }
+        zArr[0] = true;
+        int i = this.b;
+        f fVar = new f(zArr, i, this.c, this.d, (byte) 9);
+        long j = this.e;
+        String str = this.f;
+        if (j != 0) {
+            fVar.a(Long.valueOf(j), str);
+            return;
+        }
+        TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
+        getuniquestargift.slug = this.h.concat("-1");
+        ConnectionsManager.getInstance(i).sendRequest(getuniquestargift, new oza(fVar, str, (byte) 1));
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(textPaint.linkColor);
+        textPaint.setUnderlineText(false);
     }
 }

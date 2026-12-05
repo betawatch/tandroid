@@ -1,57 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lf2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nf2 b;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-    public /* synthetic */ lf2(nf2 nf2Var, byte b) {
-        this.a = b;
-        this.b = nf2Var;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class lf2 extends za9 {
+    public float n1;
+    public long o1;
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        long min = Math.min(16L, System.currentTimeMillis() - this.o1);
+        this.o1 = System.currentTimeMillis();
+        RectF rectF = pl.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.saveLayerAlpha(rectF, (int) (this.n1 * 255.0f), 31);
+        super.draw(canvas);
+        canvas.restore();
+        if (!isEnabled()) {
+            float f = this.n1;
+            if (f != 0.0f) {
+                this.n1 = cq1.w(min, 150.0f, f, 0.0f);
+                invalidate();
+                if (this.n1 == 0.0f) {
+                    setVisibility(8);
+                    return;
+                }
+                return;
+            }
+        }
+        if (isEnabled()) {
+            float f2 = this.n1;
+            if (f2 != 1.0f) {
+                this.n1 = wx6.A(min, 150.0f, f2, 1.0f);
+                invalidate();
+            }
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        nf2 nf2Var = this.b;
-        switch (b) {
-            case 0:
-                nf2Var.c(true);
-                break;
-            default:
-                nf2Var.e = nf2Var.b();
-                byte b2 = nf2Var.f;
-                byte b3 = nf2Var.h;
-                cw1 cw1Var = nf2Var.a;
-                if (nf2Var.b == null) {
-                    mf2 mf2Var = new mf2((cw1Var.getUserConfig().e() > cw1Var.a() ? 1 : (cw1Var.getUserConfig().e() == cw1Var.a() ? 0 : -1)) == 0 ? 3 : 0, cw1Var.getCurrentAccount(), cw1Var.getResourceProvider(), nf2Var.getContext(), nf2Var.a);
-                    mf2Var.n1 = 1.0f;
-                    mf2Var.setWillNotDraw(false);
-                    nf2Var.b = mf2Var;
-                    int M = pl.M(4.0f) + (qf6.a0 ? (byte) 0 : b3);
-                    int M2 = pl.M(4.0f);
-                    int M3 = pl.M(4.0f);
-                    if (!qf6.a0) {
-                        b3 = 0;
-                    }
-                    mf2Var.setPadding(M, M2, M3 + b3, pl.M(b2));
-                    nf2Var.b.setDelegate(new ls9(nf2Var, (byte) 21));
-                    nf2Var.b.setClipChildren(false);
-                    nf2Var.b.setClipToPadding(false);
-                    nf2Var.addView(nf2Var.b, sye.e(-2, b2 + 70, 5));
-                }
-                nf2Var.c(false);
-                if (!nf2Var.b.isEnabled()) {
-                    nf2Var.y = false;
-                    nf2Var.b.setTransitionProgress(1.0f);
-                    break;
-                } else {
-                    nf2Var.y = true;
-                    nf2Var.b.m(nf2Var.e, cw1Var.s8, true);
-                    nf2Var.b.p(false);
-                    break;
-                }
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        if (i != 8 || this.n1 == 0.0f) {
+            return;
         }
+        this.n1 = 0.0f;
     }
 }

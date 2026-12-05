@@ -1,139 +1,90 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
+import android.view.ViewConfiguration;
+import java.lang.reflect.Field;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ir8 extends View {
-    public final /* synthetic */ jr8 a;
+public final class ir8 extends vpc {
+    public final /* synthetic */ mr8 A0;
+    public long x0;
+    public boolean y0;
+    public final hr8 z0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ir8(jr8 jr8Var, Context context) {
+    public ir8(mr8 mr8Var, Context context) {
         super(context);
-        this.a = jr8Var;
+        this.A0 = mr8Var;
+        try {
+            Field declaredField = vpc.class.getDeclaredField("r");
+            declaredField.setAccessible(true);
+            hr8 hr8Var = new hr8(this, getContext());
+            this.z0 = hr8Var;
+            declaredField.set(this, hr8Var);
+        } catch (Exception e) {
+            ef4.g(e, true);
+        }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00a6  */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00ca  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x00ed  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0148  */
-    /* JADX WARN: Removed duplicated region for block: B:43:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x00f8  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00d5  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x00b4  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x0095  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0051  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        ImageReceiver imageReceiver;
-        boolean z;
-        boolean z2;
-        super.draw(canvas);
-        jr8 jr8Var = this.a;
-        xp8 xp8Var = jr8Var.w;
-        ImageReceiver imageReceiver2 = jr8Var.c;
-        ImageReceiver imageReceiver3 = jr8Var.d;
-        if (jr8Var.s) {
-            imageReceiver2.d0(er5.b(jr8Var.r), null, nr3.f(jr8Var.r, wtb.a7, 0.5f, null), "webp", null, 1);
-            if (u87.X3(jr8Var.r)) {
-                imageReceiver = imageReceiver3;
-                imageReceiver.b0(er5.d(u87.G1(jr8Var.r), jr8Var.r), "140_140", null, null, "tgs", null, 1);
-                if (!jr8Var.e) {
-                    if (jr8Var.h == 0.0f) {
-                        jr8Var.h = 1.0f;
-                        if (imageReceiver.y() != null) {
-                            imageReceiver.y().J(0, false, false);
-                        }
+    public final boolean A(MotionEvent motionEvent) {
+        hr8 hr8Var;
+        if (motionEvent.getAction() == 0) {
+            this.x0 = System.currentTimeMillis();
+            return true;
+        }
+        if (motionEvent.getAction() == 1) {
+            if (System.currentTimeMillis() - this.x0 <= ViewConfiguration.getTapTimeout() && (hr8Var = this.z0) != null && hr8Var.isFinished()) {
+                this.y0 = true;
+                float x = motionEvent.getX();
+                float width = getWidth() * 0.45f;
+                mr8 mr8Var = this.A0;
+                int i = mr8Var.w1;
+                if (x <= width) {
+                    int i2 = i - 1;
+                    if (i2 >= 0) {
+                        x(i2, true);
                     }
-                    if (imageReceiver.y() != null) {
-                        imageReceiver.y().start();
-                    }
-                    if (imageReceiver.y() != null && imageReceiver.y().w() && xp8Var.v3) {
-                        pl.r(xp8Var.m3);
-                        pl.f3(xp8Var.m3, 0L);
-                    }
-                } else if (imageReceiver.y() != null) {
-                    imageReceiver.y().stop();
+                } else if (i + 1 < mr8Var.j1.size()) {
+                    x(mr8Var.w1 + 1, true);
                 }
-                if (jr8Var.f) {
-                    if (imageReceiver2.y() != null) {
-                        imageReceiver2.y().stop();
-                    }
-                } else if (imageReceiver2.y() != null) {
-                    imageReceiver2.y().start();
-                }
-                z = jr8Var.f;
-                float f = jr8Var.n;
-                if (z) {
-                    if (f != 0.0f) {
-                        jr8Var.n = f - 0.10666667f;
-                        invalidate();
-                    }
-                } else if (f != 1.0f) {
-                    jr8Var.n = f + 0.10666667f;
-                    invalidate();
-                }
-                jr8Var.n = Utilities.i(jr8Var.n, 1.0f, 0.0f);
-                z2 = jr8Var.e;
-                float f2 = jr8Var.h;
-                if (z2) {
-                    if (f2 != 0.0f) {
-                        jr8Var.h = f2 - 0.10666667f;
-                        invalidate();
-                    }
-                } else if (f2 != 1.0f) {
-                    jr8Var.h = f2 + 0.10666667f;
-                    invalidate();
-                }
-                jr8Var.h = Utilities.i(jr8Var.h, 1.0f, 0.0f);
-                float f3 = xp8Var.s3 * 0.45f;
-                float f4 = 1.499267f * f3;
-                float measuredWidth = getMeasuredWidth() - f4;
-                float measuredHeight = (getMeasuredHeight() - f4) / 2.0f;
-                float f5 = f4 - f3;
-                imageReceiver2.i0((f5 - (0.02f * f4)) + measuredWidth, (f5 / 2.0f) + measuredHeight, f3, f3);
-                imageReceiver2.setAlpha((jr8Var.n * 0.7f) + 0.3f);
-                imageReceiver2.h(canvas, null);
-                if (jr8Var.h == 0.0f) {
-                    imageReceiver.i0(measuredWidth, measuredHeight, f4, f4);
-                    imageReceiver.setAlpha(jr8Var.h);
-                    imageReceiver.h(canvas, null);
-                    return;
-                }
-                return;
+                this.y0 = false;
+                return false;
             }
+        } else if (motionEvent.getAction() == 3) {
+            this.x0 = -1L;
         }
-        imageReceiver = imageReceiver3;
-        if (!jr8Var.e) {
+        return false;
+    }
+
+    @Override // vpc, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        try {
+            A(motionEvent);
+            return super.onInterceptTouchEvent(motionEvent);
+        } catch (Exception unused) {
+            return false;
         }
-        if (jr8Var.f) {
+    }
+
+    @Override // vpc, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int M = pl.M(100.0f);
+        if (getChildCount() > 0) {
+            getChildAt(0).measure(i, 0);
+            M = getChildAt(0).getMeasuredHeight();
         }
-        z = jr8Var.f;
-        float f6 = jr8Var.n;
-        if (z) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M + this.A0.B1, TLObject.FLAG_30));
+    }
+
+    @Override // vpc, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.A0.r1) {
+            return false;
         }
-        jr8Var.n = Utilities.i(jr8Var.n, 1.0f, 0.0f);
-        z2 = jr8Var.e;
-        float f22 = jr8Var.h;
-        if (z2) {
-        }
-        jr8Var.h = Utilities.i(jr8Var.h, 1.0f, 0.0f);
-        float f32 = xp8Var.s3 * 0.45f;
-        float f42 = 1.499267f * f32;
-        float measuredWidth2 = getMeasuredWidth() - f42;
-        float measuredHeight2 = (getMeasuredHeight() - f42) / 2.0f;
-        float f52 = f42 - f32;
-        imageReceiver2.i0((f52 - (0.02f * f42)) + measuredWidth2, (f52 / 2.0f) + measuredHeight2, f32, f32);
-        imageReceiver2.setAlpha((jr8Var.n * 0.7f) + 0.3f);
-        imageReceiver2.h(canvas, null);
-        if (jr8Var.h == 0.0f) {
-        }
+        return super.onTouchEvent(motionEvent) || A(motionEvent);
     }
 }

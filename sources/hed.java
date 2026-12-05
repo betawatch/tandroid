@@ -1,42 +1,74 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+import java.util.concurrent.locks.ReentrantLock;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class hed extends hcd {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ TaskCompletionSource d;
+public final class hed extends qf9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ hed(jd4 jd4Var, TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 0);
-        this.c = b;
-        this.d = taskCompletionSource;
+    public /* synthetic */ hed(Object obj, Looper looper, byte b) {
+        super(looper, (byte) 1);
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // hcd
-    public final void T(Status status, al7 al7Var) {
-        switch (this.c) {
+    @Override // android.os.Handler
+    public final void handleMessage(Message message) {
+        switch (this.a) {
             case 0:
-                p6f.b(status, al7Var, this.d);
-                break;
+                jed jedVar = (jed) this.b;
+                int i = message.what;
+                if (i == 1) {
+                    ReentrantLock reentrantLock = jedVar.b;
+                    reentrantLock.lock();
+                    try {
+                        if (jedVar.e()) {
+                            jedVar.i();
+                        }
+                        return;
+                    } finally {
+                        reentrantLock.unlock();
+                    }
+                }
+                if (i == 2) {
+                    jedVar.g();
+                    return;
+                }
+                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
+                sb.append("Unknown message id: ");
+                sb.append(i);
+                Log.w("GoogleApiClientImpl", sb.toString());
+                return;
             default:
-                super.T(status, al7Var);
-                break;
-        }
-    }
-
-    @Override // hcd
-    public final void V(Status status, cl7 cl7Var) {
-        switch (this.c) {
-            case 1:
-                p6f.b(status, cl7Var, this.d);
-                break;
-            default:
-                super.V(status, cl7Var);
-                break;
+                int i2 = message.what;
+                if (i2 != 1) {
+                    if (i2 == 2) {
+                        throw ((RuntimeException) message.obj);
+                    }
+                    StringBuilder sb2 = new StringBuilder(String.valueOf(i2).length() + 20);
+                    sb2.append("Unknown message id: ");
+                    sb2.append(i2);
+                    Log.w("GACStateManager", sb2.toString());
+                    return;
+                }
+                ned nedVar = (ned) message.obj;
+                oed oedVar = (oed) this.b;
+                nedVar.getClass();
+                oedVar.a.lock();
+                try {
+                    if (oedVar.m == nedVar.a) {
+                        nedVar.a();
+                    }
+                    return;
+                } finally {
+                    oedVar.a.unlock();
+                }
         }
     }
 }

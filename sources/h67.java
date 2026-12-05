@@ -1,9 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public interface h67 {
-    void g(e67 e67Var, i67 i67Var);
+import android.graphics.Paint;
+import org.telegram.tgnet.TLRPC;
 
-    void o(e67 e67Var, i67 i67Var);
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public interface h67 {
+    void F0(String str);
+
+    Paint.FontMetricsInt X();
+
+    void k0(TLRPC.TL_document tL_document, String str, Object obj);
+
+    void w(TLRPC.BotInlineResult botInlineResult, boolean z, int i);
+
+    void y0(int i, int i2, CharSequence charSequence, boolean z);
 }

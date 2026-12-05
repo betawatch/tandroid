@@ -1,20 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public enum s1c extends q2c {
+public enum s1c extends f4c {
     public s1c() {
-        super("CharacterReferenceInRcdata", 3);
-    }
-
-    @Override // q2c
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        int[] c = a0cVar.c(null, false);
-        if (c == null) {
-            a0cVar.f('&');
-        } else {
-            a0cVar.h(new String(c, 0, c.length));
-        }
-        a0cVar.c = q2c.c;
+        super("RCDATAEndTagOpen", 11);
     }
 }

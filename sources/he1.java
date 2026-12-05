@@ -6,18 +6,18 @@ import java.util.Arrays;
 import java.util.Set;
 import java.util.UUID;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class he1 implements ko {
     public final CastDevice a;
-    public final btf b;
+    public final ruf b;
     public final Bundle c;
     public final String d = UUID.randomUUID().toString();
 
-    public /* synthetic */ he1(p17 p17Var) {
-        this.a = (CastDevice) p17Var.b;
-        this.b = (btf) p17Var.c;
-        this.c = (Bundle) p17Var.d;
+    public /* synthetic */ he1(z17 z17Var) {
+        this.a = (CastDevice) z17Var.b;
+        this.b = (ruf) z17Var.c;
+        this.c = (Bundle) z17Var.d;
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:28:0x0055, code lost:
@@ -35,7 +35,7 @@ public final class he1 implements ko {
             return false;
         }
         he1 he1Var = (he1) obj;
-        if (p1f.a(this.a, he1Var.a)) {
+        if (k3f.a(this.a, he1Var.a)) {
             Bundle bundle = he1Var.c;
             Bundle bundle2 = this.c;
             if (bundle2 != null && bundle != null) {
@@ -43,11 +43,11 @@ public final class he1 implements ko {
                     Set<String> keySet = bundle2.keySet();
                     if (keySet.containsAll(bundle.keySet())) {
                         for (String str : keySet) {
-                            if (!p1f.a(bundle2.get(str), bundle.get(str))) {
+                            if (!k3f.a(bundle2.get(str), bundle.get(str))) {
                                 break;
                             }
                         }
-                        if (p1f.a(this.d, he1Var.d)) {
+                        if (k3f.a(this.d, he1Var.d)) {
                             return true;
                         }
                     }

@@ -1,68 +1,54 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.app.Activity;
+import android.app.Application;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public abstract class tha extends LinearLayout {
-    public TextView a;
-    public oa6 b;
-    public TextView c;
-    public TextView d;
-    public int e;
-    public int f;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class tha implements Application.ActivityLifecycleCallbacks {
+    public final uqa a;
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    public tha(uqa uqaVar) {
+        uqaVar.getClass();
+        this.a = uqaVar;
     }
 
-    public void setType(int i) {
-        int i2 = this.f;
-        TextView textView = this.c;
-        oa6 oa6Var = this.b;
-        TextView textView2 = this.a;
-        TextView textView3 = this.d;
-        this.e = i;
-        if (i != 0) {
-            if (i == 1) {
-                textView2.setText(qf6.M0(2131742344, null));
-                oa6Var.setText(qf6.M0(2131742343, null));
-                textView.setText(qf6.M0(2131742341, null));
-                textView3.setVisibility(0);
-                textView3.setText(qf6.M0(2131742342, null));
-                return;
-            }
-            if (i == 2) {
-                textView2.setText(qf6.M0(2131749289, null));
-                oa6Var.setText(qf6.M0(2131749290, null));
-                textView.setText(qf6.M0(2131749291, null));
-                textView3.setVisibility(8);
-                return;
-            }
-            return;
-        }
-        textView2.setText(qf6.a0(null, null, 2131752113, zzb.k(new StringBuilder("+"), ah7.s1(i2).X1(Long.valueOf(ygc.h(i2).n)).phone, fc8.g())));
-        String M0 = qf6.M0(2131752112, null);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
-        int indexOf = M0.indexOf("**");
-        int lastIndexOf = M0.lastIndexOf("**");
-        if (indexOf >= 0 && lastIndexOf >= 0 && indexOf != lastIndexOf) {
-            spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 2, (CharSequence) "");
-            spannableStringBuilder.replace(indexOf, indexOf + 2, (CharSequence) "");
-            try {
-                spannableStringBuilder.setSpan(new gec(qf6.M0(2131752111, null), (psb) null), indexOf, lastIndexOf - 2, 33);
-            } catch (Exception e) {
-                ve4.g(e, true);
-            }
-        }
-        oa6Var.setText(spannableStringBuilder);
-        textView.setText(qf6.M0(2131752109, null));
-        textView3.setVisibility(0);
-        textView3.setText(qf6.M0(2131752110, null));
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityDestroyed(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityPaused(Activity activity) {
+        activity.getClass();
+        this.a.a();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityResumed(Activity activity) {
+        activity.getClass();
+        this.a.b();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+        activity.getClass();
+        bundle.getClass();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStarted(Activity activity) {
+        activity.getClass();
+    }
+
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public final void onActivityStopped(Activity activity) {
+        activity.getClass();
     }
 }

@@ -10,19 +10,19 @@ import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class jv extends View implements yrb, qw {
-    public final tm5 a;
+public final class jv extends View implements ltb, qw {
+    public final an5 a;
     public final qx b;
     public ow c;
     public TL_iv.pageBlockKicker d;
     public int e;
     public int f;
 
-    public jv(Activity activity, tm5 tm5Var, qx qxVar) {
+    public jv(Activity activity, an5 an5Var, qx qxVar) {
         super(activity);
-        this.a = tm5Var;
+        this.a = an5Var;
         this.b = qxVar;
     }
 
@@ -32,7 +32,7 @@ public final class jv extends View implements yrb, qw {
         if (owVar == null) {
             return -1;
         }
-        return op8.h(this.a, 18.0f, owVar.m() + owVar.s);
+        return xq8.h(this.a, 18.0f, owVar.m() + owVar.s);
     }
 
     @Override // qw
@@ -41,7 +41,7 @@ public final class jv extends View implements yrb, qw {
         if (owVar == null) {
             return -1;
         }
-        return op8.C(this.a, 18.0f, owVar.n() + owVar.s);
+        return xq8.C(this.a, 18.0f, owVar.n() + owVar.s);
     }
 
     @Override // qw
@@ -50,14 +50,14 @@ public final class jv extends View implements yrb, qw {
         if (owVar == null) {
             return -1;
         }
-        return op8.C(this.a, 18.0f, owVar.o() + owVar.s);
+        return xq8.C(this.a, 18.0f, owVar.o() + owVar.s);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return op8.a(this);
+        return xq8.a(this);
     }
 
-    @Override // yrb
+    @Override // ltb
     public final void k(ArrayList arrayList) {
         ow owVar = this.c;
         if (owVar != null) {
@@ -114,8 +114,8 @@ public final class jv extends View implements yrb, qw {
         jv jvVar;
         int i3;
         int size = View.MeasureSpec.getSize(i);
-        tm5 tm5Var = this.a;
-        tm5Var.getClass();
+        an5 an5Var = this.a;
+        an5Var.getClass();
         this.e = pl.M(18.0f);
         TL_iv.pageBlockKicker pageblockkicker = this.d;
         if (pageblockkicker != null) {
@@ -127,16 +127,16 @@ public final class jv extends View implements yrb, qw {
                 i3 = 0;
             }
             TL_iv.RichText richText = this.d.text;
-            tm5 tm5Var2 = this.a;
-            int h = op8.h(tm5Var2, 36.0f, size);
+            an5 an5Var2 = this.a;
+            int h = xq8.h(an5Var2, 36.0f, size);
             int i4 = this.f;
             TL_iv.pageBlockKicker pageblockkicker2 = this.d;
             qx qxVar = this.b;
             jvVar = this;
-            ow n = o.n(tm5Var2, jvVar, null, richText, h, i4, pageblockkicker2, (qxVar == null || !qxVar.H) ? Layout.Alignment.ALIGN_NORMAL : g6b.a(), 0, this.b);
+            ow n = o.n(an5Var2, jvVar, null, richText, h, i4, pageblockkicker2, (qxVar == null || !qxVar.H) ? Layout.Alignment.ALIGN_NORMAL : u7b.a(), 0, this.b);
             jvVar.c = n;
             if (n != null) {
-                tm5Var.getClass();
+                an5Var.getClass();
                 i3 += jvVar.c.d.getHeight() + pl.M(16.0f);
                 ow owVar = jvVar.c;
                 owVar.s = jvVar.e;

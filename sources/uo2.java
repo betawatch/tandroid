@@ -2,9 +2,9 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class uo2 extends sp5 {
+public final class uo2 extends zp5 {
     public final String b;
     public final String c;
     public final String d;
@@ -28,12 +28,12 @@ public final class uo2 extends sp5 {
     }
 
     public final int hashCode() {
-        int i = zt2.i(zt2.i(527, 31, this.b), 31, this.c);
+        int j = zt2.j(zt2.j(527, 31, this.b), 31, this.c);
         String str = this.d;
-        return i + (str != null ? str.hashCode() : 0);
+        return j + (str != null ? str.hashCode() : 0);
     }
 
-    @Override // sp5
+    @Override // zp5
     public final String toString() {
         return this.a + ": language=" + this.b + ", description=" + this.c + ", text=" + this.d;
     }

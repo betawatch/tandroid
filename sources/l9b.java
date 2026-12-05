@@ -1,33 +1,30 @@
 // default package
 
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class l9b extends LinearLayout {
-    public TextView a;
-    public boolean b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class l9b extends FrameLayout {
+    public final /* synthetic */ float a;
+    public final /* synthetic */ m9b b;
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        View view;
-        int measuredHeight;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-        if (!this.b || (view = (View) getParent()) == null || getMeasuredHeight() >= (measuredHeight = ((view.getMeasuredHeight() - view.getPaddingBottom()) - view.getPaddingTop()) - pl.M(24.0f))) {
-            return;
-        }
-        setMeasuredDimension(getMeasuredWidth(), measuredHeight);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l9b(m9b m9bVar, Context context, float f) {
+        super(context);
+        this.b = m9bVar;
+        this.a = f;
     }
 
-    public void setAddOnClickListener(View.OnClickListener onClickListener) {
-        this.a.setOnClickListener(onClickListener);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        u31.a(this.b.c, new ty(this, (byte) 19));
     }
 
-    public void setIsLast(boolean z) {
-        this.b = z;
-        requestLayout();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        u31.h(this.b.c);
     }
 }

@@ -1,57 +1,60 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public abstract class de6 {
+    public final jx7 a;
+    public boolean b;
+    public int c = -1;
+    public final /* synthetic */ do7 d;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class de6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Surface b;
-    public final /* synthetic */ SurfaceTexture c;
-
-    public /* synthetic */ de6(Surface surface, SurfaceTexture surfaceTexture, byte b) {
-        this.a = b;
-        this.b = surface;
-        this.c = surfaceTexture;
+    public de6(do7 do7Var, jx7 jx7Var) {
+        this.d = do7Var;
+        this.a = jx7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        SurfaceTexture surfaceTexture = this.c;
-        Surface surface = this.b;
-        switch (b) {
-            case 0:
-                if (surface != null) {
-                    surface.release();
+    public final void a(boolean z) {
+        if (z != this.b) {
+            this.b = z;
+            int i = z ? 1 : -1;
+            do7 do7Var = this.d;
+            int i2 = do7Var.c;
+            do7Var.c = i + i2;
+            if (!do7Var.d) {
+                do7Var.d = true;
+                while (true) {
+                    try {
+                        int i3 = do7Var.c;
+                        if (i2 == i3) {
+                            break;
+                        }
+                        boolean z2 = i2 == 0 && i3 > 0;
+                        boolean z3 = i2 > 0 && i3 == 0;
+                        if (z2) {
+                            do7Var.e();
+                        } else if (z3) {
+                            do7Var.f();
+                        }
+                        i2 = i3;
+                    } finally {
+                        do7Var.d = false;
+                    }
                 }
-                surfaceTexture.release();
-                break;
-            case 1:
-                if (surface != null) {
-                    surface.release();
-                }
-                if (surfaceTexture != null) {
-                    surfaceTexture.release();
-                    break;
-                }
-                break;
-            case 2:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                break;
-            case 3:
-                pl.e3(new de6(surface, surfaceTexture, (byte) 4));
-                break;
-            default:
-                if (surface != null) {
-                    surface.release();
-                }
-                surfaceTexture.release();
-                break;
+            }
+            if (this.b) {
+                do7Var.c(this);
+            }
         }
+    }
+
+    public boolean d(p76 p76Var) {
+        return false;
+    }
+
+    public boolean e() {
+        return true;
+    }
+
+    public void c() {
     }
 }

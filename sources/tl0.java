@@ -5,7 +5,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class tl0 implements Runnable {
     public boolean a;
@@ -43,16 +43,16 @@ public final class tl0 implements Runnable {
                     ul0Var.i[i2] = new Canvas(ul0Var.f[i2]);
                     ul0Var.i[i2].scale(i / ul0Var.e[i2].getWidth(), i3 / ul0Var.e[i2].getHeight());
                 } catch (Throwable th) {
-                    ve4.g(th, true);
+                    ef4.g(th, true);
                 }
             }
             Bitmap[] bitmapArr2 = ul0Var.f;
             if (i2 == 1) {
-                bitmapArr2[i2].eraseColor(wtb.v0(wtb.d6, ul0Var.y));
+                bitmapArr2[i2].eraseColor(lvb.v0(lvb.d6, ul0Var.y));
             } else {
                 bitmapArr2[i2].eraseColor(0);
             }
-            paint.setAlpha(es7.d4);
+            paint.setAlpha(rt7.d4);
             Utilities.stackBlurBitmap(ul0Var.e[i2], 15);
             Canvas canvas = ul0Var.i[i2];
             if (canvas != null) {

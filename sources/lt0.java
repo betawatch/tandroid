@@ -3,7 +3,7 @@
 import android.text.SpannableStringBuilder;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class lt0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -27,10 +27,10 @@ public final /* synthetic */ class lt0 implements Runnable {
                 ub ubVar = zt0Var.b0;
                 if (currentTime >= i) {
                     ubVar.g(null, true);
-                    zt0Var.b0.i(f5b.Z0(false, zt0Var.Y ? qf6.M0(2131752942, null) : qf6.H(' ', "BotStarsButtonWithdrawShort", (int) zt0Var.Z), zt0Var.d0), true, true);
+                    zt0Var.b0.i(t6b.Z0(false, zt0Var.Y ? ag6.M0(2131752942, null) : ag6.H(' ', "BotStarsButtonWithdrawShort", (int) zt0Var.Z), zt0Var.d0), true, true);
                     break;
                 } else {
-                    ubVar.i(qf6.M0(2131752941, null), true, true);
+                    ubVar.i(ag6.M0(2131752941, null), true, true);
                     if (zt0Var.s0 == null) {
                         zt0Var.s0 = new SpannableStringBuilder("l");
                         no2 no2Var = new no2(R.drawable.mini_switch_lock, 0);
@@ -44,7 +44,7 @@ public final /* synthetic */ class lt0 implements Runnable {
                     if (u31Var != null) {
                         y21 y21Var = u31Var.e;
                         if ((y21Var instanceof b31) && y21Var.isAttachedToWindow()) {
-                            ep9.q(null, null, 2131752925, new Object[]{zt0.x0(zt0Var.Q - currentTime)}, ((b31) zt0Var.k0.e).b);
+                            io9.q(null, null, 2131752925, new Object[]{zt0.x0(zt0Var.Q - currentTime)}, ((b31) zt0Var.k0.e).b);
                         }
                     }
                     pl.r(lt0Var);
@@ -56,16 +56,16 @@ public final /* synthetic */ class lt0 implements Runnable {
                 zt0Var.u0();
                 break;
             case 2:
-                l11.u(zt0Var.getParentActivity(), qf6.M0(2131752929, null));
+                l11.u(zt0Var.getParentActivity(), ag6.M0(2131752929, null));
                 break;
             case 3:
                 zt0Var.s0();
                 break;
             case 4:
-                l11.u(zt0Var.getParentActivity(), qf6.M0(2131753005, null));
+                l11.u(zt0Var.getParentActivity(), ag6.M0(2131753005, null));
                 break;
             case 5:
-                l11.u(zt0Var.getParentActivity(), qf6.M0(2131753025, null));
+                l11.u(zt0Var.getParentActivity(), ag6.M0(2131753025, null));
                 break;
             default:
                 zt0Var.c0.setLoading(false);

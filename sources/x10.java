@@ -5,35 +5,35 @@ import org.telegram.messenger.MediaController;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class x10 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ g30 b;
-    public final /* synthetic */ u87 c;
+    public final /* synthetic */ e97 c;
 
-    public /* synthetic */ x10(g30 g30Var, u87 u87Var, byte b) {
+    public /* synthetic */ x10(g30 g30Var, e97 e97Var, byte b) {
         this.a = b;
         this.b = g30Var;
-        this.c = u87Var;
+        this.c = e97Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        u87 u87Var = this.c;
+        e97 e97Var = this.c;
         g30 g30Var = this.b;
         switch (b) {
             case 0:
-                vg7 vg7Var = g30Var.l2;
-                if (vg7Var != null) {
-                    TLRPC.Document a = vg7Var.a();
-                    vg7Var.c.remove(u87Var);
-                    if (vg7Var.a() != a) {
-                        vg7Var.e();
+                fh7 fh7Var = g30Var.l2;
+                if (fh7Var != null) {
+                    TLRPC.Document a = fh7Var.a();
+                    fh7Var.c.remove(e97Var);
+                    if (fh7Var.a() != a) {
+                        fh7Var.e();
                     }
                     if (!g30Var.l2.c.isEmpty()) {
-                        es7.f(g30Var.a).k(es7.V3, g30Var.l2);
+                        rt7.f(g30Var.a).k(rt7.X3, g30Var.l2);
                         break;
                     } else {
                         MediaController.z().k();
@@ -44,28 +44,28 @@ public final /* synthetic */ class x10 implements Runnable {
                 break;
             default:
                 LaunchActivity launchActivity = g30Var.v2;
-                int i = ygc.t0;
+                int i = nic.t0;
                 int i2 = g30Var.a;
                 if (i != i2) {
                     launchActivity.N0(i2);
                 }
                 Bundle bundle = new Bundle();
-                long B0 = u87.B0(u87Var.k);
-                if (vh3.B(B0)) {
+                long B0 = e97.B0(e97Var.k);
+                if (uh3.B(B0)) {
                     bundle.putInt("enc_id", (int) (B0 & 4294967295L));
-                } else if (vh3.D(B0)) {
+                } else if (uh3.D(B0)) {
                     bundle.putLong("user_id", B0);
                 } else {
-                    TLRPC.Chat M0 = ah7.s1(g30Var.a).M0(Long.valueOf(-B0));
+                    TLRPC.Chat M0 = kh7.s1(g30Var.a).M0(Long.valueOf(-B0));
                     if (M0 != null && M0.migrated_to != null) {
                         bundle.putLong("migrated_to", B0);
                         B0 = -M0.migrated_to.channel_id;
                     }
                     bundle.putLong("chat_id", -B0);
                 }
-                bundle.putInt("message_id", u87Var.f1());
-                es7.f(g30Var.a).k(4, new Object[0]);
-                launchActivity.u0(new cw1(bundle), false, false);
+                bundle.putInt("message_id", e97Var.f1());
+                rt7.f(g30Var.a).k(4, new Object[0]);
+                launchActivity.u0(new bw1(bundle), false, false);
                 g30Var.dismiss();
                 break;
         }

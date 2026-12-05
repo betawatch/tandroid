@@ -2,12 +2,12 @@
 
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class ua1 {
     public Serializable a;
     public wa1 b;
-    public dj9 c;
+    public jk9 c;
     public boolean d;
 
     public final void a() {
@@ -22,7 +22,7 @@ public final class ua1 {
     }
 
     public final void finalize() {
-        dj9 dj9Var;
+        jk9 jk9Var;
         wa1 wa1Var = this.b;
         if (wa1Var != null) {
             va1 va1Var = wa1Var.b;
@@ -30,9 +30,9 @@ public final class ua1 {
                 va1Var.l(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: " + this.a, (byte) 2));
             }
         }
-        if (this.d || (dj9Var = this.c) == null) {
+        if (this.d || (jk9Var = this.c) == null) {
             return;
         }
-        dj9Var.k(null);
+        jk9Var.k(null);
     }
 }

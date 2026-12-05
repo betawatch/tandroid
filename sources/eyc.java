@@ -1,62 +1,40 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class eyc extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class eyc extends FrameLayout {
+    public View a;
+    public float b;
+    public int c;
+    public final et1 d;
+    public final /* synthetic */ pyc e;
 
-    public /* synthetic */ eyc(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eyc(pyc pycVar, Context context) {
+        super(context);
+        this.e = pycVar;
+        this.d = new et1(this, (byte) 9);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                fyc fycVar = (fyc) obj;
-                fycVar.J = null;
-                fycVar.j0 = 1.0f;
-                fycVar.i0 = 0.0f;
-                fycVar.h0 = 0.0f;
-                fycVar.b();
-                break;
-            case 1:
-                tzc tzcVar = (tzc) obj;
-                EditTextBoldCursor editTextBoldCursor = tzcVar.b;
-                if (tzcVar.s == animator) {
-                    tzcVar.s = null;
-                    tzcVar.a.setVisibility(tzcVar.E ? 4 : 0);
-                    editTextBoldCursor.setVisibility(tzcVar.E ? 0 : 4);
-                    if (tzcVar.E && !tzcVar.F) {
-                        editTextBoldCursor.requestFocus();
-                        pl.G3(editTextBoldCursor);
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                j0d j0dVar = (j0d) obj;
-                j0dVar.n = null;
-                j0dVar.d.setVisibility(j0dVar.x ? 4 : 0);
-                j0dVar.f.setVisibility(j0dVar.y ? 0 : 4);
-                break;
-            case 3:
-                ((z4d) obj).f0 = null;
-                break;
-            case 4:
-                ((a6d) ((fv) obj).b).c.setVisibility(4);
-                break;
-            default:
-                ((iad) obj).L = null;
-                break;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        getViewTreeObserver().addOnPreDrawListener(this.d);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        getViewTreeObserver().removeOnPreDrawListener(this.d);
+        super.onDetachedFromWindow();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.e.b1();
     }
 }

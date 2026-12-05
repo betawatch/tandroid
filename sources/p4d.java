@@ -1,15 +1,17 @@
 // default package
 
-import java.util.HashMap;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class p4d {
-    public final int a;
-    public final HashMap b = new HashMap();
-    public final HashMap c = new HashMap();
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class p4d extends FrameLayout implements evb {
+    @Override // evb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(lvb.a7));
+    }
 
-    public p4d(int i) {
-        this.a = i;
+    @Override // evb
+    public final void updateColors() {
     }
 }

@@ -1,72 +1,61 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class p6d {
-    public final ByteBuffer a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final int[] e;
-    public final int[] f;
-    public final String[] g;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class p6d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s6d b;
+    public final /* synthetic */ r6d c;
 
-    public p6d(ByteBuffer byteBuffer, int i, boolean z, int i2, int[] iArr, int[] iArr2) {
-        this.a = byteBuffer;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
-        this.e = iArr;
-        this.f = iArr2;
-        this.g = new String[iArr.length];
+    public /* synthetic */ p6d(s6d s6dVar, r6d r6dVar, byte b) {
+        this.a = b;
+        this.b = s6dVar;
+        this.c = r6dVar;
     }
 
-    public static IllegalArgumentException a() {
-        return new IllegalArgumentException("Display list");
-    }
-
-    public static p6d b(byte[] bArr) {
-        if (bArr.length < 24 || (bArr.length & 3) != 0) {
-            throw a();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        r6d r6dVar = this.c;
+        s6d s6dVar = this.b;
+        switch (b) {
+            case 0:
+                if (((r6d) s6dVar.c) == r6dVar) {
+                    s6dVar.d = null;
+                    s6dVar.p(r6dVar);
+                    break;
+                }
+                break;
+            case 1:
+                if (((r6d) s6dVar.c) == r6dVar) {
+                    p6d p6dVar = (p6d) s6dVar.d;
+                    if (p6dVar != null) {
+                        pl.r(p6dVar);
+                        s6dVar.d = null;
+                    }
+                    int i = r6dVar.d;
+                    if (i != 0) {
+                        p6d p6dVar2 = new p6d(s6dVar, r6dVar, (byte) 2);
+                        s6dVar.e = p6dVar2;
+                        pl.f3(p6dVar2, 20000L);
+                        dv2 dv2Var = r6dVar.a;
+                        ((ConnectionsManager) dv2Var.b).checkWebProxyInternal(r6dVar.b, i, new q6d(s6dVar, r6dVar));
+                        break;
+                    } else {
+                        s6dVar.p(r6dVar);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (((r6d) s6dVar.c) == r6dVar) {
+                    s6dVar.e = null;
+                    s6dVar.p(r6dVar);
+                    break;
+                }
+                break;
         }
-        ByteBuffer order = ByteBuffer.wrap(bArr).order(ByteOrder.LITTLE_ENDIAN);
-        if (order.getInt(0) != 1279547220 || order.getInt(4) != 1) {
-            throw a();
-        }
-        int i = order.getInt(8);
-        int i2 = order.getInt(12);
-        long j = order.getInt(16) << 2;
-        if (i < 0 || i > 200000 || j < 20 || 4 + j > bArr.length) {
-            throw a();
-        }
-        int i3 = (int) j;
-        int i4 = order.getInt(i3);
-        int i5 = i3 + 4;
-        if (i4 < 0 || i4 > i || i4 > (bArr.length - i5) / 4) {
-            throw a();
-        }
-        int[] iArr = new int[i4];
-        int i6 = i5;
-        int[] iArr2 = new int[i4];
-        for (int i7 = 0; i7 < i4; i7++) {
-            int i8 = i6 + 4;
-            if (i8 > bArr.length) {
-                throw a();
-            }
-            int i9 = order.getInt(i6);
-            if (i9 < 0 || i9 > (bArr.length - i6) - 4) {
-                throw a();
-            }
-            iArr[i7] = i8;
-            iArr2[i7] = i9;
-            i6 += ((i9 + 3) & (-4)) + 4;
-        }
-        if (i6 <= bArr.length) {
-            return new p6d(order, i, (i2 & 1) != 0, i3, iArr, iArr2);
-        }
-        throw a();
     }
 }

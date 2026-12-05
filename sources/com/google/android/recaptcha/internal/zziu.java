@@ -4,22 +4,22 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class zziu extends zzit {
-    private final bv4 zza;
+    private final jv4 zza;
     private final String zzb;
 
-    public zziu(bv4 bv4Var, String str, Object obj) {
+    public zziu(jv4 jv4Var, String str, Object obj) {
         super(obj);
-        this.zza = bv4Var;
+        this.zza = jv4Var;
         this.zzb = str;
     }
 
     @Override // com.google.android.recaptcha.internal.zzit
     public final boolean zza(Object obj, Method method, Object[] objArr) {
         List list;
-        if (!qv5.a(method.getName(), this.zzb)) {
+        if (!yv5.a(method.getName(), this.zzb)) {
             return false;
         }
         zzyu zzf = zzyx.zzf();
@@ -35,9 +35,9 @@ public final class zziu extends zzit {
         }
         zzf.zze(list);
         zzyx zzyxVar = (zzyx) zzf.zzk();
-        bv4 bv4Var = this.zza;
+        jv4 jv4Var = this.zza;
         byte[] zzd = zzyxVar.zzd();
-        bv4Var.invoke(objArr, zzpp.zzh().zzi(zzd, 0, zzd.length));
+        jv4Var.invoke(objArr, zzpp.zzh().zzi(zzd, 0, zzd.length));
         return true;
     }
 }

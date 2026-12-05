@@ -1,34 +1,29 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.media.metrics.LogSessionId;
+import android.os.Build;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class vm8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cn8 b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class vm8 {
+    public static final vm8 c;
+    public final String a;
+    public final um8 b;
 
-    public /* synthetic */ vm8(cn8 cn8Var, byte b) {
-        this.a = b;
-        this.b = cn8Var;
+    static {
+        new vm8("");
+        c = new vm8("preload");
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        cn8 cn8Var = this.b;
-        switch (b) {
-            case 0:
-                cn8Var.S.setTranslationY(0.0f);
-                break;
-            case 1:
-                cn8Var.S.setTranslationY(0.0f);
-                break;
-            default:
-                cn8Var.S.setTranslationY(0.0f);
-                cn8Var.n0();
-                break;
-        }
+    public vm8(String str) {
+        this.a = str;
+        this.b = Build.VERSION.SDK_INT >= 31 ? new um8() : null;
+    }
+
+    public final synchronized LogSessionId a() {
+        um8 um8Var;
+        um8Var = this.b;
+        um8Var.getClass();
+        return um8Var.a;
     }
 }

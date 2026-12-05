@@ -1,92 +1,154 @@
 // default package
 
-import java.util.Arrays;
-import org.telegram.tgnet.ConnectionsManager;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.text.TextUtils;
+import android.util.Log;
+import com.google.android.gms.cast.CastDevice;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public enum qmd {
-    b(-999),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF18(-3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF27(-2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF36(-1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF44(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF52(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF60(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF70(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF83(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF96(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF109(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF122(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF133(8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF148(11),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF163(12);
+public final class qmd extends m07 {
+    public static final ui6 b = new ui6("MediaRouterCallback", null);
+    public final kld a;
 
-    public static final ztd c;
-    public final int a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v4, types: [int] */
-    /* JADX WARN: Type inference failed for: r2v8 */
-    /* JADX WARN: Type inference failed for: r2v9 */
-    static {
-        boolean z = false;
-        xp xpVar = new xp((byte) 19, z);
-        xpVar.c = new Object[8];
-        xpVar.b = 0;
-        qmd[] values = values();
-        int length = values.length;
-        for (?? r2 = z; r2 < length; r2++) {
-            qmd qmdVar = values[r2];
-            Integer valueOf = Integer.valueOf(qmdVar.a);
-            int i = xpVar.b + 1;
-            Object[] objArr = (Object[]) xpVar.c;
-            int length2 = objArr.length;
-            int i2 = i << 1;
-            if (i2 > length2) {
-                if (i2 > length2) {
-                    length2 = length2 + (length2 >> 1) + 1;
-                    length2 = length2 < i2 ? Integer.highestOneBit(i2 - 1) << 1 : length2;
-                    if (length2 < 0) {
-                        length2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                    }
-                }
-                objArr = Arrays.copyOf(objArr, length2);
-                xpVar.c = objArr;
-            }
-            int i3 = xpVar.b;
-            int i4 = i3 << 1;
-            objArr[i4] = valueOf;
-            objArr[i4 + 1] = qmdVar;
-            xpVar.b = i3 + 1;
-        }
-        sqd sqdVar = (sqd) xpVar.d;
-        if (sqdVar != null) {
-            throw sqdVar.a();
-        }
-        ztd c2 = ztd.c(xpVar.b, (Object[]) xpVar.c, xpVar);
-        sqd sqdVar2 = (sqd) xpVar.d;
-        if (sqdVar2 != null) {
-            throw sqdVar2.a();
-        }
-        c = c2;
+    public qmd(kld kldVar) {
+        n4f.h(kldVar);
+        this.a = kldVar;
     }
 
-    qmd(int i) {
-        this.a = i;
+    @Override // m07
+    public final void d(r07 r07Var) {
+        try {
+            kld kldVar = this.a;
+            String str = r07Var.c;
+            Bundle bundle = r07Var.s;
+            Parcel R = kldVar.R();
+            R.writeString(str);
+            itd.c(R, bundle);
+            kldVar.V(R, 1);
+        } catch (RemoteException e) {
+            b.a(e, "Unable to call %s on %s.", "onRouteAdded", kld.class.getSimpleName());
+        }
+    }
+
+    @Override // m07
+    public final void e(r07 r07Var) {
+        try {
+            kld kldVar = this.a;
+            String str = r07Var.c;
+            Bundle bundle = r07Var.s;
+            Parcel R = kldVar.R();
+            R.writeString(str);
+            itd.c(R, bundle);
+            kldVar.V(R, 2);
+        } catch (RemoteException e) {
+            b.a(e, "Unable to call %s on %s.", "onRouteChanged", kld.class.getSimpleName());
+        }
+    }
+
+    @Override // m07
+    public final void f(r07 r07Var) {
+        try {
+            kld kldVar = this.a;
+            String str = r07Var.c;
+            Bundle bundle = r07Var.s;
+            Parcel R = kldVar.R();
+            R.writeString(str);
+            itd.c(R, bundle);
+            kldVar.V(R, 3);
+        } catch (RemoteException e) {
+            b.a(e, "Unable to call %s on %s.", "onRouteRemoved", kld.class.getSimpleName());
+        }
+    }
+
+    @Override // m07
+    public final void h(t07 t07Var, r07 r07Var, int i) {
+        CastDevice b2;
+        String str;
+        CastDevice b3;
+        kld kldVar = this.a;
+        Integer valueOf = Integer.valueOf(i);
+        String str2 = r07Var.c;
+        ui6 ui6Var = b;
+        Log.i(ui6Var.a, ui6Var.d("onRouteSelected with reason = %d, routeId = %s", valueOf, str2));
+        if (r07Var.l != 1) {
+            return;
+        }
+        if (str2 != null) {
+            try {
+                if (str2.endsWith("-groupRoute") && (b2 = CastDevice.b(r07Var.s)) != null) {
+                    String str3 = b2.a;
+                    if (str3.startsWith("__cast_nearby__")) {
+                        str3 = str3.substring(16);
+                    }
+                    t07.b();
+                    ArrayList arrayList = t07.c().j;
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        r07 r07Var2 = (r07) obj;
+                        str = r07Var2.c;
+                        if (str != null && !str.endsWith("-groupRoute") && (b3 = CastDevice.b(r07Var2.s)) != null) {
+                            String str4 = b3.a;
+                            if (str4.startsWith("__cast_nearby__")) {
+                                str4 = str4.substring(16);
+                            }
+                            if (TextUtils.equals(str4, str3)) {
+                                ui6Var.b("routeId is changed from %s to %s", str2, str);
+                                break;
+                            }
+                        }
+                    }
+                }
+            } catch (RemoteException e) {
+                ui6Var.a(e, "Unable to call %s on %s.", "onRouteSelected", kld.class.getSimpleName());
+                return;
+            }
+        }
+        str = str2;
+        Parcel T = kldVar.T(kldVar.R(), 7);
+        int readInt = T.readInt();
+        T.recycle();
+        Bundle bundle = r07Var.s;
+        if (readInt < 220400000) {
+            Parcel R = kldVar.R();
+            R.writeString(str);
+            itd.c(R, bundle);
+            kldVar.V(R, 4);
+            return;
+        }
+        Parcel R2 = kldVar.R();
+        R2.writeString(str);
+        R2.writeString(str2);
+        itd.c(R2, bundle);
+        kldVar.V(R2, 8);
+    }
+
+    @Override // m07
+    public final void j(t07 t07Var, r07 r07Var, int i) {
+        Integer valueOf = Integer.valueOf(i);
+        String str = r07Var.c;
+        ui6 ui6Var = b;
+        Log.i(ui6Var.a, ui6Var.d("onRouteUnselected with reason = %d, routeId = %s", valueOf, str));
+        if (r07Var.l != 1) {
+            ui6Var.b("skip route unselection for non-cast route", new Object[0]);
+            return;
+        }
+        try {
+            kld kldVar = this.a;
+            Bundle bundle = r07Var.s;
+            Parcel R = kldVar.R();
+            R.writeString(str);
+            itd.c(R, bundle);
+            R.writeInt(i);
+            kldVar.V(R, 6);
+        } catch (RemoteException e) {
+            ui6Var.a(e, "Unable to call %s on %s.", "onRouteUnselected", kld.class.getSimpleName());
+        }
     }
 }

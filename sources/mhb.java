@@ -1,55 +1,38 @@
 // default package
 
-import android.view.ScaleGestureDetector;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class mhb extends ScaleGestureDetector.SimpleOnScaleGestureListener {
-    public final /* synthetic */ nhb a;
+public final /* synthetic */ class mhb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bjb b;
+    public final /* synthetic */ boolean c;
 
-    public mhb(nhb nhbVar) {
-        this.a = nhbVar;
+    public /* synthetic */ mhb(bjb bjbVar, boolean z, byte b) {
+        this.a = b;
+        this.b = bjbVar;
+        this.c = z;
     }
 
-    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
-    public final boolean onScale(ScaleGestureDetector scaleGestureDetector) {
-        tgb tgbVar;
-        nhb nhbVar = this.a;
-        ohb ohbVar = nhbVar.y0;
-        if (!nhbVar.u0 || (tgbVar = ohbVar.C0) == null || ohbVar.g0 != 0 || tgbVar.s || ohbVar.B0.getFilledProgress() >= 1.0f) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        bjb bjbVar = this.b;
+        switch (b) {
+            case 0:
+                bjbVar.S = null;
+                bjbVar.e = false;
+                bjbVar.p(z);
+                break;
+            case 1:
+                bjbVar.d(z);
+                break;
+            default:
+                if (!z) {
+                    bjbVar.K0.b(false, false);
+                    break;
+                }
+                break;
         }
-        float scaleFactor = ohbVar.U1 + ((scaleGestureDetector.getScaleFactor() - 1.0f) * 0.75f);
-        ohbVar.U1 = scaleFactor;
-        ohbVar.U1 = Utilities.i(scaleFactor, 1.0f, 0.0f);
-        ohbVar.C0.setZoom(ohbVar.U1);
-        iad iadVar = ohbVar.W0;
-        if (iadVar != null) {
-            iadVar.b(false, ohbVar.U1);
-        }
-        ohbVar.j0(true);
-        return true;
-    }
-
-    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
-    public final boolean onScaleBegin(ScaleGestureDetector scaleGestureDetector) {
-        nhb nhbVar = this.a;
-        ohb ohbVar = nhbVar.y0;
-        if (ohbVar.C0 == null || ohbVar.g0 != 0 || ohbVar.L0) {
-            return false;
-        }
-        nhbVar.u0 = true;
-        return super.onScaleBegin(scaleGestureDetector);
-    }
-
-    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
-    public final void onScaleEnd(ScaleGestureDetector scaleGestureDetector) {
-        nhb nhbVar = this.a;
-        nhbVar.u0 = false;
-        ohb ohbVar = nhbVar.y0;
-        ohbVar.d(false);
-        ohbVar.c();
-        super.onScaleEnd(scaleGestureDetector);
     }
 }

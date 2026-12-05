@@ -11,7 +11,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.ui.ExternalActionActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class v91 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -23,15 +23,15 @@ public final /* synthetic */ class v91 implements RequestDelegate {
     public final /* synthetic */ Object g;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ v91(int i, TLRPC.InputGroupCall inputGroupCall, String[] strArr, FrameLayout frameLayout, oa6 oa6Var, ly0 ly0Var, stb stbVar) {
+    public /* synthetic */ v91(int i, TLRPC.InputGroupCall inputGroupCall, String[] strArr, FrameLayout frameLayout, ya6 ya6Var, ly0 ly0Var, hvb hvbVar) {
         this.a = (byte) 0;
         this.b = i;
         this.c = inputGroupCall;
         this.d = strArr;
         this.e = frameLayout;
-        this.f = oa6Var;
+        this.f = ya6Var;
         this.g = ly0Var;
-        this.h = stbVar;
+        this.h = hvbVar;
     }
 
     @Override // org.telegram.tgnet.RequestDelegate
@@ -48,17 +48,17 @@ public final /* synthetic */ class v91 implements RequestDelegate {
                 TLRPC.InputGroupCall inputGroupCall = (TLRPC.InputGroupCall) obj6;
                 String[] strArr = (String[]) obj5;
                 FrameLayout frameLayout = (FrameLayout) obj4;
-                oa6 oa6Var = (oa6) obj3;
+                ya6 ya6Var = (ya6) obj3;
                 ly0 ly0Var = (ly0) obj2;
-                stb stbVar = (stb) obj;
+                hvb hvbVar = (hvb) obj;
                 boolean z = tLObject instanceof TLRPC.Updates;
                 int i = this.b;
                 if (z) {
-                    ah7.s1(i).Z3((TLRPC.Updates) tLObject, false);
+                    kh7.s1(i).Z3((TLRPC.Updates) tLObject, false);
                 }
                 TL_phone.exportGroupCallInvite exportgroupcallinvite = new TL_phone.exportGroupCallInvite();
                 exportgroupcallinvite.call = inputGroupCall;
-                ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, new go0((Object) strArr, (Object) frameLayout, (Object) oa6Var, (Object) ly0Var, (Object) stbVar, (byte) 2));
+                ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, new go0((Object) strArr, (Object) frameLayout, (Object) ya6Var, (Object) ly0Var, (Object) hvbVar, (byte) 2));
                 break;
             case 1:
                 ExternalActionActivity externalActionActivity = (ExternalActionActivity) obj6;
@@ -70,7 +70,7 @@ public final /* synthetic */ class v91 implements RequestDelegate {
                 ArrayList arrayList = ExternalActionActivity.y;
                 TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) tLObject;
                 if (authorizationform == null) {
-                    pl.e3(new ex2(externalActionActivity, qdVar, tL_error, (byte) 22));
+                    pl.e3(new dx2(externalActionActivity, qdVar, tL_error, (byte) 22));
                     break;
                 } else {
                     TL_account.getPassword getpassword = new TL_account.getPassword();
@@ -85,7 +85,7 @@ public final /* synthetic */ class v91 implements RequestDelegate {
                 pl.e3(new yk0((ExternalActionActivity) obj6, (qd) obj5, tLObject, this.b, (TL_account.authorizationForm) obj4, (TL_account.getAuthorizationForm) obj3, str3, str4));
                 break;
             default:
-                pl.e3(new cz1((bl6) obj6, tLObject, tL_error, (cu8) obj5, this.b, (gu8) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj));
+                pl.e3(new bz1((ml6) obj6, tLObject, tL_error, (kv8) obj5, this.b, (nv8) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj));
                 break;
         }
     }

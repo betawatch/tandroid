@@ -1,16 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class nib implements nd0 {
-    public final er4 a;
+import android.content.Context;
 
-    public nib(er4 er4Var) {
-        this.a = er4Var;
-    }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class nib extends p53 {
+    public final /* synthetic */ bjb G;
 
-    @Override // nd0
-    public final int getType() {
-        return 1718776947;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nib(bjb bjbVar, Context context, qib qibVar) {
+        super(context, qibVar);
+        this.G = bjbVar;
     }
 }

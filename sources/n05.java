@@ -1,44 +1,30 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class n05 implements qic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i15 b;
+public final class n05 extends qfc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ n05(i15 i15Var, byte b) {
-        this.a = b;
-        this.b = i15Var;
+    static {
+        qfc.h(new n05());
     }
 
-    @Override // qic
-    public final void a(Object obj) {
-        byte b = this.a;
-        i15 i15Var = this.b;
-        switch (b) {
-            case 0:
-                i15Var.q2.setTitleMinSideInset(pl.M(6.0f) + ((Integer) obj).intValue());
-                break;
-            default:
-                List list = (List) obj;
-                if (i15Var.getContext() != null && !i15Var.I) {
-                    ArrayList c = mo0.c(1, list);
-                    i15Var.Q1 = c;
-                    List d = mo0.d(c);
-                    i15Var.Q1 = d;
-                    if (!((ArrayList) d).isEmpty()) {
-                        i15Var.W0();
-                        lfc lfcVar = i15Var.P1;
-                        if (lfcVar != null) {
-                            lfcVar.O(true);
-                            break;
-                        }
-                    }
-                }
-                break;
-        }
+    @Override // qfc
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+        w9a w9aVar = (w9a) view;
+        TLRPC.Chat chat = (TLRPC.Chat) rfcVar.H;
+        w9aVar.h(chat.participants_count, chat);
+        w9aVar.setDivider(z);
+    }
+
+    @Override // qfc
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
+        w9a w9aVar = new w9a(context, false, false, hvbVar, false);
+        w9aVar.setCellBackgroundVisible(false);
+        return w9aVar;
     }
 }

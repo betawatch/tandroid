@@ -13,7 +13,7 @@ import android.graphics.Typeface;
 import android.view.View;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public class ClippingImageView extends View {
     public static final float[] R = new float[8];
@@ -40,7 +40,7 @@ public class ClippingImageView extends View {
     public int n;
     public final RectF r;
     public final Paint s;
-    public hr5 w;
+    public or5 w;
     public final Matrix x;
     public boolean y;
 
@@ -64,14 +64,14 @@ public class ClippingImageView extends View {
     }
 
     public Bitmap getBitmap() {
-        hr5 hr5Var = this.w;
-        if (hr5Var != null) {
-            return hr5Var.c;
+        or5 or5Var = this.w;
+        if (or5Var != null) {
+            return or5Var.c;
         }
         return null;
     }
 
-    public hr5 getBitmapHolder() {
+    public or5 getBitmapHolder() {
         return this.w;
     }
 
@@ -120,14 +120,14 @@ public class ClippingImageView extends View {
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        hr5 hr5Var;
+        or5 or5Var;
         Bitmap bitmap;
         float height;
         float width;
         float height2;
         boolean z;
         float[] fArr;
-        if (getVisibility() != 0 || (hr5Var = this.w) == null || (bitmap = hr5Var.c) == null || bitmap.isRecycled()) {
+        if (getVisibility() != 0 || (or5Var = this.w) == null || (bitmap = or5Var.c) == null || bitmap.isRecycled()) {
             return;
         }
         float scaleY = getScaleY();
@@ -253,7 +253,7 @@ public class ClippingImageView extends View {
             try {
                 canvas.drawBitmap(this.w.c, matrix2, this.s);
             } catch (Exception e) {
-                ve4.g(e, true);
+                ef4.g(e, true);
             }
         }
         canvas.restore();
@@ -355,20 +355,20 @@ public class ClippingImageView extends View {
         invalidate();
     }
 
-    public void setImageBitmap(hr5 hr5Var) {
+    public void setImageBitmap(or5 or5Var) {
         Bitmap bitmap;
         Bitmap bitmap2;
-        hr5 hr5Var2 = this.w;
-        if (hr5Var2 != null) {
-            hr5Var2.a();
+        or5 or5Var2 = this.w;
+        if (or5Var2 != null) {
+            or5Var2.a();
             this.F = null;
         }
-        if (hr5Var != null && ((bitmap2 = hr5Var.c) == null || bitmap2.isRecycled())) {
-            hr5Var = null;
+        if (or5Var != null && ((bitmap2 = or5Var.c) == null || bitmap2.isRecycled())) {
+            or5Var = null;
         }
-        this.w = hr5Var;
-        if (hr5Var != null && (bitmap = hr5Var.c) != null) {
-            this.I.set(0.0f, 0.0f, bitmap != null ? bitmap.getWidth() : 0, hr5Var.c != null ? r4.getHeight() : 0);
+        this.w = or5Var;
+        if (or5Var != null && (bitmap = or5Var.c) != null) {
+            this.I.set(0.0f, 0.0f, bitmap != null ? bitmap.getWidth() : 0, or5Var.c != null ? r4.getHeight() : 0);
             Bitmap bitmap3 = this.w.c;
             Shader.TileMode tileMode = Shader.TileMode.CLAMP;
             BitmapShader bitmapShader = new BitmapShader(bitmap3, tileMode, tileMode);

@@ -1,24 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public enum rj7 implements v19 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    c(3);
-
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    rj7(int i) {
-        this.a = i;
-    }
-
-    @Override // v19
-    public final int a() {
-        return this.a;
-    }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public interface rj7 {
+    void g(boolean z);
 }

@@ -1,36 +1,63 @@
 // default package
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class u57 extends lp {
-    public final /* synthetic */ a67 c;
+public final class u57 implements Comparator {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ ArrayList b;
 
-    public u57(a67 a67Var) {
-        this.c = a67Var;
+    public u57(ArrayList arrayList, ArrayList arrayList2) {
+        this.a = arrayList;
+        this.b = arrayList2;
     }
 
-    @Override // lp
-    public final int i(int i) {
-        a67 a67Var = this.c;
-        q57 q57Var = a67Var.f;
-        if (i == 0) {
-            return 100;
+    public final int a(z57 z57Var) {
+        TLRPC.Document document = z57Var.a;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i2 >= arrayList.size()) {
+                while (true) {
+                    ArrayList arrayList2 = this.b;
+                    if (i >= Math.min(20, arrayList2.size())) {
+                        return -1;
+                    }
+                    if (((TLRPC.Document) arrayList2.get(i)).id == document.id) {
+                        return (arrayList2.size() - i) + 1000000;
+                    }
+                    i++;
+                }
+            } else {
+                if (((TLRPC.Document) arrayList.get(i2)).id == document.id) {
+                    return i2 + 2000000;
+                }
+                i2++;
+            }
         }
-        int i2 = i - 1;
-        Object J = q57Var.J(i2);
-        if (J instanceof TLRPC.TL_inlineBotSwitchPM) {
-            return 100;
+    }
+
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        z57 z57Var = (z57) obj;
+        z57 z57Var2 = (z57) obj2;
+        boolean L2 = e97.L2(z57Var.a, true);
+        if (L2 == e97.L2(z57Var2.a, true)) {
+            int a = a(z57Var);
+            int a2 = a(z57Var2);
+            if (a > a2) {
+                return -1;
+            }
+            if (a >= a2) {
+                return 0;
+            }
+        } else if (L2) {
+            return -1;
         }
-        if (J instanceof TLRPC.Document) {
-            return 20;
-        }
-        if (q57Var.I() != null || q57Var.V != null) {
-            i = i2;
-        }
-        t57 t57Var = a67Var.d;
-        t57Var.z1();
-        return t57Var.R.get(i);
+        return 1;
     }
 }

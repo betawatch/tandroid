@@ -1,49 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g1b implements jic {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ jic c;
-    public final /* synthetic */ qic d;
+public final class g1b {
+    public final xj a;
+    public final TLRPC.TL_payments_paymentFormStarGift b;
+    public final wj c;
 
-    public /* synthetic */ g1b(qic qicVar, boolean[] zArr, jic jicVar) {
-        this.d = qicVar;
-        this.b = zArr;
-        this.c = jicVar;
-    }
-
-    @Override // jic
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        qic qicVar = this.d;
-        jic jicVar = this.c;
-        boolean[] zArr = this.b;
-        Long l = (Long) obj;
-        Boolean bool = (Boolean) obj2;
-        switch (b) {
-            case 0:
-                if (qicVar != null) {
-                    qicVar.a(Boolean.TRUE);
-                }
-                zArr[0] = true;
-                jicVar.a(bool.booleanValue() ? "paid" : "failed", l);
-                break;
-            default:
-                zArr[0] = true;
-                jicVar.a(bool.booleanValue() ? "paid" : "failed", l);
-                if (qicVar != null) {
-                    qicVar.a(Boolean.TRUE);
-                    break;
-                }
-                break;
+    public g1b(xj xjVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift) {
+        long j;
+        this.a = xjVar;
+        this.b = tL_payments_paymentFormStarGift;
+        o4b[][] o4bVarArr = o4b.S;
+        if (tL_payments_paymentFormStarGift != null) {
+            ArrayList<TLRPC.TL_labeledPrice> arrayList = tL_payments_paymentFormStarGift.invoice.prices;
+            int size = arrayList.size();
+            int i = 0;
+            j = 0;
+            while (i < size) {
+                TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
+                i++;
+                j += tL_labeledPrice.amount;
+            }
+        } else {
+            j = 0;
         }
-    }
-
-    public /* synthetic */ g1b(boolean[] zArr, jic jicVar, qic qicVar) {
-        this.b = zArr;
-        this.c = jicVar;
-        this.d = qicVar;
+        xj xjVar2 = xj.a;
+        if (xjVar == xjVar2) {
+            this.c = wj.h(j, xjVar2);
+            return;
+        }
+        xj xjVar3 = xj.b;
+        if (xjVar == xjVar3) {
+            this.c = wj.j(j, xjVar3);
+        } else {
+            this.c = wj.j(0L, xjVar2);
+        }
     }
 }

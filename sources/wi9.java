@@ -1,48 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import java.util.Comparator;
+import org.telegram.tgnet.tl.TL_stars;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class wi9 implements as7 {
-    public final int a;
-    public final t2b b;
-    public final pi9 c;
-    public ui9 d;
-    public boolean e;
+public final /* synthetic */ class wi9 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ek9 b;
 
-    public wi9(int i, long j) {
-        this.a = i;
-        t2b t2bVar = new t2b(i, 0L, false);
-        this.b = t2bVar;
-        t2bVar.p = j;
-        pi9 pi9Var = new pi9(i, j, new lm7(this, (byte) 28));
-        pi9Var.y = true;
-        this.c = pi9Var;
+    public /* synthetic */ wi9(ek9 ek9Var, byte b) {
+        this.a = b;
+        this.b = ek9Var;
     }
 
-    public final void a() {
-        if (this.e) {
-            return;
-        }
-        es7.f(this.a).b(this, es7.H3);
-        this.b.a();
-        this.c.o(false);
-        this.e = true;
-    }
-
-    public final void b() {
-        if (this.e) {
-            es7.f(this.a).n(this, es7.H3);
-            this.b.f();
-            this.c.i();
-            this.e = false;
-        }
-    }
-
-    @Override // as7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ui9 ui9Var;
-        if (i == es7.H3 && objArr[1] == this.b && (ui9Var = this.d) != null) {
-            ui9Var.run();
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        ek9 ek9Var = this.b;
+        switch (b) {
+            case 0:
+                vj9 vj9Var = ek9Var.e;
+                Integer num = (Integer) vj9Var.o.get(Integer.valueOf(((TL_stars.starGiftAttributeBackdrop) obj).backdrop_id));
+                Integer num2 = (Integer) vj9Var.o.get(Integer.valueOf(((TL_stars.starGiftAttributeBackdrop) obj2).backdrop_id));
+                if (num == null) {
+                    return 1;
+                }
+                if (num2 != null) {
+                    return num2.intValue() - num.intValue();
+                }
+                return -1;
+            case 1:
+                vj9 vj9Var2 = ek9Var.e;
+                Integer num3 = (Integer) vj9Var2.n.get(Long.valueOf(((TL_stars.starGiftAttributeModel) obj).document.id));
+                Integer num4 = (Integer) vj9Var2.n.get(Long.valueOf(((TL_stars.starGiftAttributeModel) obj2).document.id));
+                if (num3 == null) {
+                    return 1;
+                }
+                if (num4 != null) {
+                    return num4.intValue() - num3.intValue();
+                }
+                return -1;
+            default:
+                vj9 vj9Var3 = ek9Var.e;
+                Integer num5 = (Integer) vj9Var3.p.get(Long.valueOf(((TL_stars.starGiftAttributePattern) obj).document.id));
+                Integer num6 = (Integer) vj9Var3.p.get(Long.valueOf(((TL_stars.starGiftAttributePattern) obj2).document.id));
+                if (num5 == null) {
+                    return 1;
+                }
+                if (num6 != null) {
+                    return num6.intValue() - num5.intValue();
+                }
+                return -1;
         }
     }
 }

@@ -1,33 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ok6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wk6 b;
-    public final /* synthetic */ int c;
+import android.view.View;
 
-    public /* synthetic */ ok6(wk6 wk6Var, int i, byte b) {
-        this.a = b;
-        this.b = wk6Var;
-        this.c = i;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class ok6 implements View.OnAttachStateChangeListener {
+    public boolean b;
+    public final /* synthetic */ pk6 d;
+    public long a = System.currentTimeMillis();
+    public final nk6 c = new nk6(this, (byte) 0);
+
+    public ok6(pk6 pk6Var) {
+        this.d = pk6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        wk6 wk6Var = this.b;
-        switch (b) {
-            case 0:
-                pl.e3(new ok6(wk6Var, i, (byte) 1));
-                break;
-            case 1:
-                wk6Var.z(i);
-                break;
-            default:
-                wk6Var.f.f[i].E(1.0f);
-                break;
-        }
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        this.b = true;
+        view.post(this.c);
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        this.b = false;
+        view.removeCallbacks(this.c);
     }
 }

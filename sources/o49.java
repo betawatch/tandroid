@@ -1,328 +1,368 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.SweepGradient;
-import android.os.Build;
-import java.util.HashMap;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.ResultReceiver;
+import android.util.Base64;
+import android.util.Log;
+import com.google.android.gms.fido.common.Transport;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public abstract class o49 {
-    public static Bitmap a;
-    public static BitmapShader b;
-    public static final Paint c = new Paint(2);
-    public static final Paint d = new Paint(3);
-    public static final RectF e = new RectF();
-    public static final Matrix f = new Matrix();
-    public static final HashMap g = new HashMap();
-    public static final SweepGradient[] h = new SweepGradient[4];
-    public static int i = -1;
-    public static final Paint j = new Paint(2);
-    public static final Rect k = new Rect();
-    public static final RectF l = new RectF();
-    public static final int[] m = new int[4];
-    public static final int[] n = new int[4];
-    public static final float[] o = new float[4];
-    public static final float[] p = new float[4];
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class o49 extends c4 {
+    public static final Parcelable.Creator<o49> CREATOR = new shd((byte) 23);
+    public final r49 a;
+    public final u49 b;
+    public final byte[] c;
+    public final ArrayList d;
+    public final Double e;
+    public final ArrayList f;
+    public final c60 h;
+    public final Integer n;
+    public final o1c r;
+    public final dz s;
+    public final v50 w;
+    public final String x;
+    public final ResultReceiver y;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r12v8 */
-    /* JADX WARN: Type inference failed for: r13v15 */
-    /* JADX WARN: Type inference failed for: r13v2 */
-    /* JADX WARN: Type inference failed for: r13v3 */
-    /* JADX WARN: Type inference failed for: r15v0 */
-    /* JADX WARN: Type inference failed for: r15v1 */
-    /* JADX WARN: Type inference failed for: r15v4 */
-    /* JADX WARN: Type inference failed for: r21v7 */
-    /* JADX WARN: Type inference failed for: r21v8 */
-    /* JADX WARN: Type inference failed for: r22v1 */
-    /* JADX WARN: Type inference failed for: r22v2 */
-    /* JADX WARN: Type inference failed for: r22v3 */
-    /* JADX WARN: Type inference failed for: r33v2 */
-    /* JADX WARN: Type inference failed for: r33v3 */
-    /* JADX WARN: Type inference failed for: r33v4 */
-    public static boolean a(float f2, float f3, int i2, Canvas canvas, RectF rectF) {
-        float f4;
-        float f5;
-        float f6;
-        ?? r33;
-        ?? r22;
-        float f7;
-        float f8;
-        long j2;
-        if (Build.VERSION.SDK_INT < 29) {
+    public o49(r49 r49Var, u49 u49Var, byte[] bArr, ArrayList arrayList, Double d, ArrayList arrayList2, c60 c60Var, Integer num, o1c o1cVar, String str, v50 v50Var, String str2, ResultReceiver resultReceiver) {
+        this.y = resultReceiver;
+        if (str2 != null) {
+            try {
+                o49 b = b(new JSONObject(str2));
+                this.a = b.a;
+                this.b = b.b;
+                this.c = b.c;
+                this.d = b.d;
+                this.e = b.e;
+                this.f = b.f;
+                this.h = b.h;
+                this.n = b.n;
+                this.r = b.r;
+                this.s = b.s;
+                this.w = b.w;
+                this.x = str2;
+                return;
+            } catch (JSONException e) {
+                throw new IllegalArgumentException(e);
+            }
+        }
+        n4f.h(r49Var);
+        this.a = r49Var;
+        n4f.h(u49Var);
+        this.b = u49Var;
+        n4f.h(bArr);
+        this.c = bArr;
+        n4f.h(arrayList);
+        this.d = arrayList;
+        this.e = d;
+        this.f = arrayList2;
+        this.h = c60Var;
+        this.n = num;
+        this.r = o1cVar;
+        if (str != null) {
+            try {
+                this.s = dz.a(str);
+            } catch (cz e2) {
+                throw new IllegalArgumentException(e2);
+            }
+        } else {
+            this.s = null;
+        }
+        this.w = v50Var;
+        this.x = null;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:101:0x0283  */
+    /* JADX WARN: Removed duplicated region for block: B:104:0x029f  */
+    /* JADX WARN: Removed duplicated region for block: B:107:0x02bc  */
+    /* JADX WARN: Removed duplicated region for block: B:110:0x02d8  */
+    /* JADX WARN: Removed duplicated region for block: B:113:0x02f3  */
+    /* JADX WARN: Removed duplicated region for block: B:116:0x030f  */
+    /* JADX WARN: Removed duplicated region for block: B:119:0x032b  */
+    /* JADX WARN: Removed duplicated region for block: B:136:0x0337  */
+    /* JADX WARN: Removed duplicated region for block: B:137:0x0321  */
+    /* JADX WARN: Removed duplicated region for block: B:138:0x0305  */
+    /* JADX WARN: Removed duplicated region for block: B:139:0x02e9  */
+    /* JADX WARN: Removed duplicated region for block: B:140:0x02ce  */
+    /* JADX WARN: Removed duplicated region for block: B:141:0x02b2  */
+    /* JADX WARN: Removed duplicated region for block: B:142:0x0295  */
+    /* JADX WARN: Removed duplicated region for block: B:143:0x0279  */
+    /* JADX WARN: Removed duplicated region for block: B:144:0x025d  */
+    /* JADX WARN: Removed duplicated region for block: B:90:0x020f  */
+    /* JADX WARN: Removed duplicated region for block: B:98:0x0267  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static o49 b(JSONObject jSONObject) {
+        ArrayList arrayList;
+        c60 c60Var;
+        v50 v50Var;
+        dz dzVar;
+        int i;
+        wkd wkdVar;
+        wkd b;
+        upf upfVar;
+        dsf dsfVar;
+        JSONArray jSONArray;
+        String str;
+        ArrayList arrayList2;
+        JSONArray jSONArray2;
+        String str2;
+        rqd rqdVar;
+        JSONObject jSONObject2 = jSONObject.getJSONObject("rp");
+        String str3 = "id";
+        r49 r49Var = new r49(jSONObject2.getString("id"), jSONObject2.getString("name"), jSONObject2.has("icon") ? jSONObject2.optString("icon") : null);
+        JSONObject jSONObject3 = jSONObject.getJSONObject("user");
+        u49 u49Var = new u49(jSONObject3.getString("name"), a1e.a(jSONObject3.getString("id")), jSONObject3.has("icon") ? jSONObject3.optString("icon") : null, jSONObject3.optString("displayName"));
+        byte[] a = a1e.a(jSONObject.getString("challenge"));
+        n4f.h(a);
+        JSONArray jSONArray3 = jSONObject.getJSONArray("pubKeyCredParams");
+        ArrayList arrayList3 = new ArrayList();
+        for (int i2 = 0; i2 < jSONArray3.length(); i2++) {
+            JSONObject jSONObject4 = jSONArray3.getJSONObject(i2);
+            try {
+                rqdVar = new zqd(new q49(jSONObject4.getString(TeXSymbolParser.TYPE_ATTR), jSONObject4.getInt("alg")));
+            } catch (IllegalArgumentException unused) {
+                rqdVar = ynd.a;
+            }
+            if (rqdVar.b()) {
+                arrayList3.add(rqdVar.a());
+            }
+        }
+        Double valueOf = jSONObject.has("timeout") ? Double.valueOf(jSONObject.getDouble("timeout") / 1000.0d) : null;
+        int i3 = 11;
+        if (jSONObject.has("excludeCredentials")) {
+            JSONArray jSONArray4 = jSONObject.getJSONArray("excludeCredentials");
+            ArrayList arrayList4 = new ArrayList();
+            int i4 = 0;
+            while (i4 < jSONArray4.length()) {
+                JSONObject jSONObject5 = jSONArray4.getJSONObject(i4);
+                Parcelable.Creator<p49> creator = p49.CREATOR;
+                String string = jSONObject5.getString(TeXSymbolParser.TYPE_ATTR);
+                byte[] decode = Base64.decode(jSONObject5.getString(str3), i3);
+                if (!jSONObject5.has("transports") || (jSONArray2 = jSONObject5.getJSONArray("transports")) == null) {
+                    jSONArray = jSONArray4;
+                    str = str3;
+                    arrayList2 = null;
+                } else {
+                    HashSet hashSet = new HashSet(jSONArray2.length());
+                    jSONArray = jSONArray4;
+                    int i5 = 0;
+                    while (i5 < jSONArray2.length()) {
+                        String string2 = jSONArray2.getString(i5);
+                        if (string2 == null || string2.isEmpty()) {
+                            str2 = str3;
+                        } else {
+                            str2 = str3;
+                            try {
+                                hashSet.add(Transport.a(string2));
+                            } catch (occ unused2) {
+                                Log.w("Transport", "Ignoring unrecognized transport ".concat(string2));
+                            }
+                        }
+                        i5++;
+                        str3 = str2;
+                    }
+                    str = str3;
+                    arrayList2 = new ArrayList(hashSet);
+                }
+                arrayList4.add(new p49(string, decode, arrayList2));
+                i4++;
+                jSONArray4 = jSONArray;
+                str3 = str;
+                i3 = 11;
+            }
+            arrayList = arrayList4;
+        } else {
+            arrayList = null;
+        }
+        if (jSONObject.has("authenticatorSelection")) {
+            JSONObject jSONObject6 = jSONObject.getJSONObject("authenticatorSelection");
+            c60Var = new c60(jSONObject6.has("authenticatorAttachment") ? jSONObject6.optString("authenticatorAttachment") : null, jSONObject6.has("requireResidentKey") ? Boolean.valueOf(jSONObject6.optBoolean("requireResidentKey")) : null, jSONObject6.has("userVerification") ? jSONObject6.optString("userVerification") : null, jSONObject6.has("residentKey") ? jSONObject6.optString("residentKey") : null);
+        } else {
+            c60Var = null;
+        }
+        if (jSONObject.has("extensions")) {
+            JSONObject jSONObject7 = jSONObject.getJSONObject("extensions");
+            td4 td4Var = jSONObject7.has("fidoAppIdExtension") ? new td4(jSONObject7.getJSONObject("fidoAppIdExtension").getString("appid")) : null;
+            if (jSONObject7.has("appid")) {
+                td4Var = new td4(jSONObject7.getString("appid"));
+            }
+            td4 td4Var2 = td4Var;
+            if (!jSONObject7.has("prf")) {
+                i = 0;
+                if (jSONObject7.has("prfAlreadyHashed")) {
+                    b = wkd.b(jSONObject7.getJSONObject("prfAlreadyHashed"), true);
+                } else {
+                    wkdVar = null;
+                    if (jSONObject7.has("cableAuthenticationExtension")) {
+                        upfVar = null;
+                    } else {
+                        JSONArray jSONArray5 = jSONObject7.getJSONArray("cableAuthenticationExtension");
+                        ArrayList arrayList5 = new ArrayList();
+                        while (i < jSONArray5.length()) {
+                            JSONObject jSONObject8 = jSONArray5.getJSONObject(i);
+                            arrayList5.add(new imf(jSONObject8.getLong("version"), Base64.decode(jSONObject8.getString("clientEid"), 11), Base64.decode(jSONObject8.getString("authenticatorEid"), 11), Base64.decode(jSONObject8.getString("sessionPreKey"), 11)));
+                            i++;
+                        }
+                        upfVar = new upf(arrayList5);
+                    }
+                    jjc jjcVar = !jSONObject7.has("userVerificationMethodExtension") ? new jjc(jSONObject7.getJSONObject("userVerificationMethodExtension").getBoolean("uvm")) : null;
+                    tuf tufVar = !jSONObject7.has("google_multiAssertionExtension") ? new tuf(jSONObject7.getJSONObject("google_multiAssertionExtension").getBoolean("requestForMultiAssertion")) : null;
+                    mid midVar = !jSONObject7.has("google_sessionIdExtension") ? new mid(jSONObject7.getJSONObject("google_sessionIdExtension").getInt("sessionId")) : null;
+                    yid yidVar = !jSONObject7.has("google_silentVerificationExtension") ? new yid(jSONObject7.getJSONObject("google_silentVerificationExtension").getBoolean("silentVerification")) : null;
+                    if (jSONObject7.has("devicePublicKeyExtension")) {
+                        dsfVar = null;
+                    } else {
+                        jSONObject7.getJSONObject("devicePublicKeyExtension").getBoolean("devicePublicKey");
+                        dsfVar = new dsf();
+                    }
+                    v50Var = new v50(td4Var2, upfVar, jjcVar, tufVar, midVar, yidVar, dsfVar, !jSONObject7.has("google_tunnelServerIdExtension") ? new rjd(jSONObject7.getJSONObject("google_tunnelServerIdExtension").getString("tunnelServerId")) : null, !jSONObject7.has("google_thirdPartyPaymentExtension") ? new a55(jSONObject7.getJSONObject("google_thirdPartyPaymentExtension").getBoolean("thirdPartyPayment")) : null, wkdVar, !jSONObject7.has("txAuthSimple") ? new ind(jSONObject7.getString("txAuthSimple")) : null, null);
+                }
+            } else {
+                if (jSONObject7.has("prfAlreadyHashed")) {
+                    throw new JSONException("both prf and prfAlreadyHashed extensions found");
+                }
+                i = 0;
+                b = wkd.b(jSONObject7.getJSONObject("prf"), false);
+            }
+            wkdVar = b;
+            if (jSONObject7.has("cableAuthenticationExtension")) {
+            }
+            if (!jSONObject7.has("userVerificationMethodExtension")) {
+            }
+            if (!jSONObject7.has("google_multiAssertionExtension")) {
+            }
+            if (!jSONObject7.has("google_sessionIdExtension")) {
+            }
+            if (!jSONObject7.has("google_silentVerificationExtension")) {
+            }
+            if (jSONObject7.has("devicePublicKeyExtension")) {
+            }
+            v50Var = new v50(td4Var2, upfVar, jjcVar, tufVar, midVar, yidVar, dsfVar, !jSONObject7.has("google_tunnelServerIdExtension") ? new rjd(jSONObject7.getJSONObject("google_tunnelServerIdExtension").getString("tunnelServerId")) : null, !jSONObject7.has("google_thirdPartyPaymentExtension") ? new a55(jSONObject7.getJSONObject("google_thirdPartyPaymentExtension").getBoolean("thirdPartyPayment")) : null, wkdVar, !jSONObject7.has("txAuthSimple") ? new ind(jSONObject7.getString("txAuthSimple")) : null, null);
+        } else {
+            v50Var = null;
+        }
+        if (jSONObject.has("attestation")) {
+            try {
+                dzVar = dz.a(jSONObject.getString("attestation"));
+            } catch (cz e) {
+                Log.w("PKCCreationOptions", "Invalid AttestationConveyancePreference", e);
+                dzVar = dz.b;
+            }
+        } else {
+            dzVar = null;
+        }
+        return new o49(r49Var, u49Var, a, arrayList3, valueOf, arrayList, c60Var, null, null, dzVar == null ? null : dzVar.a, v50Var, null, null);
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof o49)) {
             return false;
         }
-        float f9 = 0.004f;
-        boolean z = true;
-        if (f3 <= 0.004f) {
-            return true;
+        o49 o49Var = (o49) obj;
+        ArrayList arrayList = o49Var.f;
+        ArrayList arrayList2 = o49Var.d;
+        if (!k3f.a(this.a, o49Var.a) || !k3f.a(this.b, o49Var.b) || !Arrays.equals(this.c, o49Var.c) || !k3f.a(this.e, o49Var.e)) {
+            return false;
         }
-        int i3 = i;
-        SweepGradient[] sweepGradientArr = h;
-        float[][] fArr = dod.a;
-        int i4 = 4;
-        HashMap hashMap = g;
-        if (i3 != 1) {
-            i = 1;
-            hashMap.clear();
-            int i5 = 0;
-            while (i5 < i4) {
-                float[] fArr2 = fArr[i5];
-                float f10 = f9;
-                int[] iArr = new int[73];
-                float[] fArr3 = new float[73];
-                int i6 = 0;
-                for (int i7 = 73; i6 < i7; i7 = 73) {
-                    boolean z2 = z;
-                    SweepGradient[] sweepGradientArr2 = sweepGradientArr;
-                    double radians = Math.toRadians(i6 * 5);
-                    int i8 = i4;
-                    HashMap hashMap2 = hashMap;
-                    float pow = (float) Math.pow(Math.abs(Math.cos(radians)), fArr2[6]);
-                    float f11 = (((float) Math.sin(radians)) < 0.0f ? fArr2[11] : fArr2[12]) / 100.0f;
-                    iArr[i6] = ((int) ((Math.max(0.0f, Math.min(1.0f, (((fArr2[5] / 100.0f) - f11) * pow) + f11)) * 255.0f) + 0.5f)) << 24;
-                    fArr3[i6] = i6 / 72.0f;
-                    i6++;
-                    z = z2;
-                    sweepGradientArr = sweepGradientArr2;
-                    i4 = i8;
-                    hashMap = hashMap2;
-                }
-                sweepGradientArr[i5] = new SweepGradient(0.0f, 0.0f, iArr, fArr3);
-                i5++;
-                f9 = f10;
-                z = z;
-            }
+        ArrayList arrayList3 = this.d;
+        if (!arrayList3.containsAll(arrayList2) || !arrayList2.containsAll(arrayList3)) {
+            return false;
         }
-        float f12 = f9;
-        boolean z3 = z;
-        SweepGradient[] sweepGradientArr3 = sweepGradientArr;
-        int i9 = i4;
-        HashMap hashMap3 = hashMap;
-        float[] fArr4 = fArr[i2];
-        float O = pl.O(fArr4[8]);
-        float f13 = rectF.left + O;
-        float f14 = rectF.top + O;
-        float f15 = rectF.right - O;
-        float f16 = rectF.bottom - O;
-        float f17 = f15 - f13;
-        float f18 = f16 - f14;
-        if (f17 >= 1.0f) {
-            if (f18 < 1.0f) {
-                return z3;
+        ArrayList arrayList4 = this.f;
+        if (arrayList4 == null) {
+            if (arrayList != null) {
+                return false;
             }
-            float min = Math.min(Math.max(0.0f, f2 - O), Math.min(f17, f18) / 2.0f);
-            float O2 = pl.O(fArr4[i9]);
-            float max = Math.max(pl.O(fArr4[0]), pl.O(fArr4[2]));
-            int ceil = ((int) Math.ceil(O2)) + 2;
-            int ceil2 = ((int) Math.ceil(max + min)) + 1;
-            int round = Math.round(f17);
-            int round2 = Math.round(f18);
-            int i10 = (ceil2 << 1) + 2;
-            ?? r13 = round >= i10 ? z3 ? 1 : 0 : false;
-            ?? r15 = round2 >= i10 ? z3 ? 1 : 0 : false;
-            if (r13 != false) {
-                round = i10;
-            }
-            if (r15 != false) {
-                round2 = i10;
-            }
-            ?? r12 = r15;
-            long round3 = (((i2 << 56) ^ (Math.round(4.0f * min) << 32)) ^ (round << 16)) ^ round2;
-            Bitmap bitmap = (Bitmap) hashMap3.get(Long.valueOf(round3));
-            if (bitmap == null) {
-                float[] fArr5 = fArr[i2];
-                int i11 = ceil << 1;
-                f4 = f13;
-                bitmap = Bitmap.createBitmap(round + i11, i11 + round2, Bitmap.Config.ARGB_8888);
-                Canvas canvas2 = new Canvas(bitmap);
-                f5 = f14;
-                float f19 = ceil;
-                RectF rectF2 = new RectF(f19, f19, round + ceil, round2 + ceil);
-                float O3 = pl.O(fArr5[i9]);
-                if (O3 > 0.05f) {
-                    Matrix matrix = new Matrix();
-                    f6 = f15;
-                    matrix.setScale(rectF2.width() / Math.max(1.0f, rectF2.height()), 1.0f);
-                    matrix.postTranslate(rectF2.centerX(), rectF2.centerY());
-                    SweepGradient sweepGradient = sweepGradientArr3[i2];
-                    sweepGradient.setLocalMatrix(matrix);
-                    Paint paint = new Paint(z3 ? 1 : 0);
-                    paint.setStyle(Paint.Style.STROKE);
-                    paint.setStrokeWidth(O3);
-                    paint.setShader(sweepGradient);
-                    RectF rectF3 = new RectF(rectF2);
-                    float f20 = (-O3) / 2.0f;
-                    rectF3.inset(f20, f20);
-                    float f21 = (O3 / 2.0f) + min;
-                    canvas2.drawRoundRect(rectF3, f21, f21, paint);
-                } else {
-                    f6 = f15;
-                }
-                Paint paint2 = new Paint(1);
-                paint2.setColor(-1);
-                Path path = new Path();
-                Path path2 = new Path();
-                RectF rectF4 = new RectF();
-                r33 = r12;
-                r22 = r13;
-                int i12 = 0;
-                while (i12 < 2) {
-                    if (i12 == 0) {
-                        float O4 = pl.O(fArr5[0]);
-                        f8 = fArr5[1];
-                        f7 = O4;
-                    } else {
-                        f7 = -pl.O(fArr5[2]);
-                        f8 = fArr5[3];
-                    }
-                    int i13 = i12;
-                    float f22 = f8 / 100.0f;
-                    if (f22 <= f12 || Math.abs(f7) < 0.1f) {
-                        j2 = round3;
-                    } else {
-                        path.rewind();
-                        j2 = round3;
-                        Path.Direction direction = Path.Direction.CW;
-                        path.addRoundRect(rectF2, min, min, direction);
-                        rectF4.set(rectF2);
-                        rectF4.offset(0.0f, f7);
-                        path2.rewind();
-                        path2.addRoundRect(rectF4, min, min, direction);
-                        canvas2.save();
-                        vy.f(canvas2, path2);
-                        paint2.setAlpha(Math.round(Math.min(1.0f, f22) * 255.0f));
-                        canvas2.drawPath(path, paint2);
-                        canvas2.restore();
-                    }
-                    i12 = i13 + 1;
-                    round3 = j2;
-                }
-                bitmap.prepareToDraw();
-                hashMap3.put(Long.valueOf(round3), bitmap);
-            } else {
-                f4 = f13;
-                f5 = f14;
-                f6 = f15;
-                r33 = r12;
-                r22 = r13;
-            }
-            int width = bitmap.getWidth();
-            int height = bitmap.getHeight();
-            int i14 = r22 != false ? 3 : 1;
-            int i15 = r33 != false ? 3 : 1;
-            int[] iArr2 = m;
-            iArr2[0] = 0;
-            float f23 = ceil;
-            float[] fArr6 = o;
-            fArr6[0] = f4 - f23;
-            if (r22 != false) {
-                iArr2[1] = ceil + ceil2;
-                iArr2[2] = (width - ceil) - ceil2;
-                float f24 = ceil2;
-                fArr6[1] = f4 + f24;
-                fArr6[2] = f6 - f24;
-            }
-            iArr2[i14] = width;
-            fArr6[i14] = f6 + f23;
-            int[] iArr3 = n;
-            iArr3[0] = 0;
-            float[] fArr7 = p;
-            fArr7[0] = f5 - f23;
-            if (r33 != false) {
-                iArr3[1] = ceil + ceil2;
-                iArr3[2] = (height - ceil) - ceil2;
-                float f25 = ceil2;
-                fArr7[1] = f5 + f25;
-                fArr7[2] = f16 - f25;
-            }
-            iArr3[i15] = height;
-            fArr7[i15] = f16 + f23;
-            int min2 = (int) (Math.min(1.0f, f3) * 255.0f);
-            Paint paint3 = j;
-            paint3.setAlpha(min2);
-            int i16 = 0;
-            while (i16 < i15) {
-                int i17 = 0;
-                while (i17 < i14) {
-                    int i18 = iArr2[i17];
-                    int i19 = iArr3[i16];
-                    int i20 = i17 + 1;
-                    int i21 = iArr2[i20];
-                    int i22 = i16 + 1;
-                    int i23 = iArr3[i22];
-                    int i24 = i16;
-                    Rect rect = k;
-                    rect.set(i18, i19, i21, i23);
-                    float f26 = fArr6[i17];
-                    float f27 = fArr7[i24];
-                    float f28 = fArr6[i20];
-                    float f29 = fArr7[i22];
-                    RectF rectF5 = l;
-                    rectF5.set(f26, f27, f28, f29);
-                    canvas.drawBitmap(bitmap, rect, rectF5, paint3);
-                    i17 = i20;
-                    i16 = i24;
-                }
-                i16++;
-            }
+        } else if (arrayList == null || !arrayList4.containsAll(arrayList) || !arrayList.containsAll(arrayList4)) {
+            return false;
         }
-        return true;
+        return k3f.a(this.h, o49Var.h) && k3f.a(this.n, o49Var.n) && k3f.a(this.r, o49Var.r) && k3f.a(this.s, o49Var.s) && k3f.a(this.w, o49Var.w) && k3f.a(this.x, o49Var.x);
     }
 
-    public static void b(Canvas canvas, RectF rectF, float f2) {
-        float f3 = rectF.left;
-        float f4 = rectF.top;
-        float f5 = rectF.right;
-        float min = Math.min(rectF.height(), pl.M(40.0f)) + f4;
-        RectF rectF2 = e;
-        rectF2.set(f3, f4, f5, min);
-        int max = (int) (Math.max(0.0f, Math.min(1.0f, f2)) * 255.0f * 0.3125f);
-        Paint paint = c;
-        paint.setAlpha(max);
-        canvas.drawBitmap(d(), (Rect) null, rectF2, paint);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, Integer.valueOf(Arrays.hashCode(this.c)), this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x});
     }
 
-    public static void c(Canvas canvas, RectF rectF, float f2, float f3) {
-        Bitmap d2 = d();
-        BitmapShader bitmapShader = b;
-        Paint paint = d;
-        if (bitmapShader == null) {
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            BitmapShader bitmapShader2 = new BitmapShader(d2, tileMode, tileMode);
-            b = bitmapShader2;
-            paint.setShader(bitmapShader2);
-        }
-        float width = rectF.width() / d2.getWidth();
-        float min = Math.min(rectF.height(), pl.M(40.0f)) / d2.getHeight();
-        Matrix matrix = f;
-        matrix.setScale(width, min);
-        matrix.postTranslate(rectF.left, rectF.top);
-        b.setLocalMatrix(matrix);
-        paint.setAlpha((int) (Math.max(0.0f, Math.min(1.0f, f3)) * 255.0f * 0.3125f));
-        canvas.drawRoundRect(rectF, f2, f2, paint);
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        String valueOf2 = String.valueOf(this.b);
+        String b = a1e.b(this.c);
+        String valueOf3 = String.valueOf(this.d);
+        String valueOf4 = String.valueOf(this.f);
+        String valueOf5 = String.valueOf(this.h);
+        String valueOf6 = String.valueOf(this.r);
+        String valueOf7 = String.valueOf(this.s);
+        String valueOf8 = String.valueOf(this.w);
+        StringBuilder m = wub.m("PublicKeyCredentialCreationOptions{\n rp=", valueOf, ", \n user=", valueOf2, ", \n challenge=");
+        wx6.v(m, b, ", \n parameters=", valueOf3, ", \n timeoutSeconds=");
+        m.append(this.e);
+        m.append(", \n excludeList=");
+        m.append(valueOf4);
+        m.append(", \n authenticatorSelection=");
+        m.append(valueOf5);
+        m.append(", \n requestId=");
+        m.append(this.n);
+        m.append(", \n tokenBinding=");
+        m.append(valueOf6);
+        m.append(", \n attestationConveyancePreference=");
+        m.append(valueOf7);
+        m.append(", \n authenticationExtensions=");
+        m.append(valueOf8);
+        m.append("}");
+        return m.toString();
     }
 
-    public static Bitmap d() {
-        Bitmap bitmap = a;
-        if (bitmap != null) {
-            return bitmap;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.k(parcel, 2, this.a, i);
+        q6f.k(parcel, 3, this.b, i);
+        q6f.c(parcel, 4, this.c);
+        q6f.p(parcel, 5, this.d);
+        Double d = this.e;
+        if (d != null) {
+            q6f.q(parcel, 6, 8);
+            parcel.writeDouble(d.doubleValue());
         }
-        int[] iArr = new int[64];
-        for (int i2 = 0; i2 < 64; i2++) {
-            iArr[i2] = (((int) (((1.0f - ((i2 + 0.5f) / 64.0f)) * 64.0f) + 0.5f)) << 24) | 16777215;
+        q6f.p(parcel, 7, this.f);
+        q6f.k(parcel, 8, this.h, i);
+        q6f.i(parcel, 9, this.n);
+        q6f.k(parcel, 10, this.r, i);
+        dz dzVar = this.s;
+        q6f.l(parcel, 11, dzVar == null ? null : dzVar.a);
+        q6f.k(parcel, 12, this.w, i);
+        q6f.l(parcel, 13, this.x);
+        q6f.k(parcel, 14, this.y, i);
+        q6f.s(parcel, r);
+    }
+
+    public o49(String str) {
+        try {
+            o49 b = b(new JSONObject(str));
+            this.a = b.a;
+            this.b = b.b;
+            this.c = b.c;
+            this.d = b.d;
+            this.e = b.e;
+            this.f = b.f;
+            this.h = b.h;
+            this.n = b.n;
+            this.r = b.r;
+            this.s = b.s;
+            this.w = b.w;
+            this.x = str;
+        } catch (JSONException e) {
+            throw new IllegalArgumentException(e);
         }
-        Bitmap createBitmap = Bitmap.createBitmap(iArr, 1, 64, Bitmap.Config.ARGB_8888);
-        a = createBitmap;
-        return createBitmap;
     }
 }

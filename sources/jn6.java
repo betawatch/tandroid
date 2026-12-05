@@ -1,129 +1,120 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.tgnet.TLObject;
+import java.io.DataInputStream;
+import java.io.EOFException;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public class jn6 extends FrameLayout {
-    public final ura a;
-    public final ura b;
-    public final ImageView c;
-    public boolean d;
-    public int e;
-    public int f;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public abstract class jn6 {
+    public final /* synthetic */ byte a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
 
-    public jn6(Context context) {
-        super(context);
-        this.e = 0;
-        this.f = 71;
-        ura uraVar = new ura(context);
-        this.a = uraVar;
-        uub.W(uraVar, wtb.G6, null);
-        uraVar.setTextSize(16);
-        uraVar.setGravity(qf6.a0 ? 5 : 3);
-        addView(uraVar);
-        ura uraVar2 = new ura(context);
-        this.b = uraVar2;
-        uub.W(uraVar2, wtb.I6, null);
-        uraVar2.setTextSize(16);
-        uraVar2.setGravity(qf6.a0 ? 3 : 5);
-        addView(uraVar2);
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        uub.s(imageView, wtb.m6, null, PorterDuff.Mode.MULTIPLY);
-        addView(imageView);
+    public jn6(h61 h61Var, jn6 jn6Var, String str) {
+        this.a = (byte) 0;
+        this.b = h61Var;
+        this.c = jn6Var;
+        this.d = str;
+        this.e = new DataInputStream(h61Var);
     }
 
-    public final void a(int i, int i2) {
-        ura uraVar = this.a;
-        uub.W(uraVar, i2, null);
-        uraVar.setTag(Integer.valueOf(i2));
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        ImageView imageView = this.c;
-        uub.s(imageView, i, null, mode);
-        imageView.setTag(Integer.valueOf(i));
+    public void a(qyd qydVar) {
+        qydVar.v(this);
     }
 
-    public final void b(int i, int i2, String str, boolean z) {
-        this.a.l(str, false);
-        this.b.setVisibility(4);
-        int M = pl.M(i2);
-        ImageView imageView = this.c;
-        imageView.setPadding(0, M, 0, 0);
-        imageView.setImageResource(i);
-        this.d = z;
-        setWillNotDraw(!z);
-    }
-
-    public int getFullHeight() {
-        return pl.M(56.0f);
-    }
-
-    public ura getTextView() {
-        return this.a;
-    }
-
-    public ura getValueTextView() {
-        return this.b;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            int i = this.e;
-            if (i != 0) {
-                wtb.k0.setColor(wtb.w0(null, i, false));
-            }
-            canvas.drawLine(pl.M(this.f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, this.e != 0 ? wtb.k0 : wtb.j0);
+    public final void b(jn6 jn6Var) {
+        jn6Var.g();
+        jn6Var.e(this);
+        jn6 jn6Var2 = (jn6) this.d;
+        if (jn6Var2 == null) {
+            this.c = jn6Var;
+            this.d = jn6Var;
+        } else {
+            jn6Var2.f = jn6Var;
+            jn6Var.e = jn6Var2;
+            this.d = jn6Var;
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = i4 - i2;
-        int i6 = i3 - i;
-        ura uraVar = this.b;
-        int textHeight = (i5 - uraVar.getTextHeight()) / 2;
-        int M = qf6.a0 ? pl.M(24.0f) : 0;
-        uraVar.layout(M, textHeight, uraVar.getMeasuredWidth() + M, uraVar.getMeasuredHeight() + textHeight);
-        ura uraVar2 = this.a;
-        int textHeight2 = (i5 - uraVar2.getTextHeight()) / 2;
-        int M2 = !qf6.a0 ? pl.M(this.f) : pl.M(24.0f);
-        uraVar2.layout(M2, textHeight2, uraVar2.getMeasuredWidth() + M2, uraVar2.getMeasuredHeight() + textHeight2);
-        int M3 = pl.M(9.0f);
-        boolean z2 = qf6.a0;
-        ImageView imageView = this.c;
-        int M4 = !z2 ? pl.M(21.0f) : (i6 - imageView.getMeasuredWidth()) - pl.M(21.0f);
-        imageView.layout(M4, M3, imageView.getMeasuredWidth() + M4, imageView.getMeasuredHeight() + M3);
+    public final in6 c() {
+        h61 h61Var = (h61) this.b;
+        DataInputStream dataInputStream = (DataInputStream) this.e;
+        in6 in6Var = (in6) this.f;
+        if (in6Var != null) {
+            while (in6Var.i() > 0) {
+                if (((f99) ((h61) in6Var.b)).skip(in6Var.i()) == 0) {
+                    throw new EOFException("Cannot skip atom");
+                }
+            }
+        }
+        int readInt = dataInputStream.readInt();
+        byte[] bArr = new byte[4];
+        dataInputStream.readFully(bArr);
+        in6 in6Var2 = new in6(readInt == 1 ? new f99(h61Var, 16L, dataInputStream.readLong() - 16) : new f99(h61Var, 8L, readInt - 8), this, new String(bArr, "ISO8859_1"), (byte) 0);
+        this.f = in6Var2;
+        return in6Var2;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int M = pl.M(48.0f);
-        this.b.measure(op8.f(24.0f, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pl.M(20.0f), TLObject.FLAG_30));
-        this.a.measure(op8.f(this.f + 24, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(pl.M(20.0f), TLObject.FLAG_30));
-        this.c.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31));
-        setMeasuredDimension(size, getFullHeight() + (this.d ? 1 : 0));
+    public final in6 d(String str) {
+        in6 c = c();
+        String str2 = (String) c.d;
+        if (str2.matches(str)) {
+            return c;
+        }
+        zt3.d(tg4.r("atom type mismatch, expected ", str, ", got ", str2));
+        return null;
     }
 
-    public void setDividerColor(int i) {
-        this.e = i;
+    public void e(jn6 jn6Var) {
+        this.b = jn6Var;
     }
 
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
+    public String f() {
+        return "";
     }
 
-    public void setTextLeft(int i) {
-        this.f = i;
-        requestLayout();
+    public final void g() {
+        jn6 jn6Var = (jn6) this.e;
+        if (jn6Var != null) {
+            jn6Var.f = (jn6) this.f;
+        } else {
+            jn6 jn6Var2 = (jn6) this.b;
+            if (jn6Var2 != null) {
+                jn6Var2.c = (jn6) this.f;
+            }
+        }
+        jn6 jn6Var3 = (jn6) this.f;
+        if (jn6Var3 != null) {
+            jn6Var3.e = jn6Var;
+        } else {
+            jn6 jn6Var4 = (jn6) this.b;
+            if (jn6Var4 != null) {
+                jn6Var4.d = jn6Var;
+            }
+        }
+        this.b = null;
+        this.f = null;
+        this.e = null;
+    }
+
+    public String toString() {
+        switch (this.a) {
+            case 1:
+                return getClass().getSimpleName() + "{" + f() + "}";
+            default:
+                return super.toString();
+        }
+    }
+
+    public jn6() {
+        this.a = (byte) 1;
+        this.b = null;
+        this.c = null;
+        this.d = null;
+        this.e = null;
+        this.f = null;
     }
 }

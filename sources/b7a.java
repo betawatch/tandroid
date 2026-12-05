@@ -1,31 +1,36 @@
 // default package
 
-import android.os.Build;
+import android.graphics.Outline;
+import android.graphics.Rect;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class b7a implements c25, b25 {
-    public final /* synthetic */ c7a a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class b7a extends ViewOutlineProvider {
+    public final Rect a = new Rect();
+    public final /* synthetic */ Integer b;
+    public final /* synthetic */ g8a c;
 
-    public /* synthetic */ b7a(c7a c7aVar) {
-        this.a = c7aVar;
+    public b7a(g8a g8aVar, Integer num) {
+        this.c = g8aVar;
+        this.b = num;
     }
 
-    @Override // c25
-    public final int g() {
-        return wtb.v0(wtb.d6, this.a.H0);
-    }
-
-    @Override // b25
-    public final void o(int i) {
-        c7a c7aVar = this.a;
-        vs3 vs3Var = c7aVar.c2;
-        if (Build.VERSION.SDK_INT < 31 || vs3Var == null) {
-            return;
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        g8a g8aVar = this.c;
+        byte b = g8aVar.e1;
+        float width = (this.b == null ? view.getWidth() / 2.0f : r2.intValue()) + pl.M(20.0f);
+        float width2 = (view.getWidth() - view.getPaddingLeft()) - view.getPaddingRight();
+        float height = (view.getHeight() - view.getPaddingBottom()) - view.getPaddingTop();
+        boolean m = g8aVar.m();
+        Rect rect = this.a;
+        if (m) {
+            rect.set((int) ((width - (g8aVar.b1 * width)) + view.getPaddingLeft()), (int) tg4.A(1.0f, g8aVar.c1, pl.M(b), tg4.A(1.0f, g8aVar.c1, height, view.getPaddingTop())), (int) (((width2 - width) * g8aVar.b1) + view.getPaddingLeft() + width), (int) tg4.A(1.0f, g8aVar.c1, pl.M(b), view.getPaddingTop() + height));
+        } else {
+            rect.set((int) ((width - (g8aVar.b1 * width)) + view.getPaddingLeft()), view.getPaddingTop(), (int) (((width2 - width) * g8aVar.b1) + view.getPaddingLeft() + width), (int) ((height * g8aVar.c1) + view.getPaddingTop()));
         }
-        if (a0e.a(i, 4)) {
-            vs3Var.h(c7aVar.V0.e());
-        }
-        vs3Var.e(c7aVar.e2, c7aVar.b.getWidth(), c7aVar.b.getHeight());
+        outline.setRoundRect(rect, pl.M(12.0f));
     }
 }

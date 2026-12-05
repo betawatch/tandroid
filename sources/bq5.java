@@ -1,96 +1,143 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import java.io.Closeable;
-import java.io.InputStream;
-import java.net.URL;
-import java.net.URLConnection;
-import java.util.ArrayDeque;
-import java.util.concurrent.Future;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import com.google.android.gms.tasks.Tasks;
+import j$.util.Objects;
+import java.util.Locale;
+import java.util.UUID;
+import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class bq5 implements Closeable {
-    public final URL a;
-    public volatile Future b;
-    public Task c;
+public final class bq5 {
+    public static final Pattern g = Pattern.compile("[^\\p{Alnum}]");
+    public static final String h = "\\Q/\\E";
+    public final qu5 a;
+    public final Context b;
+    public final String c;
+    public final vl4 d;
+    public final o83 e;
+    public va0 f;
 
-    public bq5(URL url) {
-        this.a = url;
+    public bq5(Context context, String str, vl4 vl4Var, o83 o83Var) {
+        if (context == null) {
+            zf6.i("appContext must not be null");
+            throw null;
+        }
+        if (str == null) {
+            zf6.i("appIdentifier must not be null");
+            throw null;
+        }
+        this.b = context;
+        this.c = str;
+        this.d = vl4Var;
+        this.e = o83Var;
+        this.a = new qu5();
     }
 
-    public final Bitmap a() {
-        byte[] a;
-        boolean isLoggable = Log.isLoggable("FirebaseMessaging", 4);
-        URL url = this.a;
-        if (isLoggable) {
-            Log.i("FirebaseMessaging", "Starting download of: " + url);
+    public final synchronized String a(String str, SharedPreferences sharedPreferences) {
+        String lowerCase;
+        lowerCase = g.matcher(UUID.randomUUID().toString()).replaceAll("").toLowerCase(Locale.US);
+        String str2 = "Created new Crashlytics installation ID: " + lowerCase + " for FID: " + str;
+        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+            Log.v("FirebaseCrashlytics", str2, null);
         }
-        URLConnection openConnection = url.openConnection();
-        if (openConnection.getContentLength() > 1048576) {
-            yt3.e("Content-Length exceeds max size of 1048576");
-            return null;
+        sharedPreferences.edit().putString("crashlytics.installation.id", lowerCase).putString("firebase.installation.id", str).apply();
+        return lowerCase;
+    }
+
+    /* JADX WARN: Can't wrap try/catch for region: R(11:0|1|(2:3|(1:5))|6|(7:18|19|9|10|11|12|13)|8|9|10|11|12|13) */
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0072, code lost:
+    
+        r0 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:17:0x0073, code lost:
+    
+        android.util.Log.w("FirebaseCrashlytics", "Error getting Firebase installation id.", r0);
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final rl4 b(boolean z) {
+        String str;
+        String str2 = null;
+        if (!((Boolean) new f23(0, z17.s, g23.class, "isNotMainThread", "isNotMainThread()Z", 0, (byte) 2).invoke()).booleanValue()) {
+            String str3 = "Must not be called on a main thread, was called on " + Thread.currentThread().getName() + '.';
+            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                Log.d("FirebaseCrashlytics", str3, null);
+            }
         }
-        InputStream inputStream = openConnection.getInputStream();
-        try {
-            h61 h61Var = new h61(inputStream);
-            ArrayDeque arrayDeque = new ArrayDeque(20);
-            int i = 128;
-            int i2 = 0;
-            loop0: while (true) {
-                if (i2 < 2147483639) {
-                    int min = Math.min(i, 2147483639 - i2);
-                    byte[] bArr = new byte[min];
-                    arrayDeque.add(bArr);
-                    int i3 = 0;
-                    while (i3 < min) {
-                        int read = h61Var.read(bArr, i3, min - i3);
-                        if (read == -1) {
-                            a = q1e.a(arrayDeque, i2);
-                            break loop0;
-                        }
-                        i3 += read;
-                        i2 += read;
-                    }
-                    long j = i * (i < 4096 ? 4 : 2);
-                    i = j > 2147483647L ? ConnectionsManager.DEFAULT_DATACENTER_ID : j < -2147483648L ? TLObject.FLAG_31 : (int) j;
+        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+        vl4 vl4Var = this.d;
+        if (z) {
+            try {
+                str = ((xa0) Tasks.await(((ul4) vl4Var).f(), 10000L, timeUnit)).a;
+            } catch (Exception e) {
+                Log.w("FirebaseCrashlytics", "Error getting Firebase authentication token.", e);
+            }
+            str2 = (String) Tasks.await(((ul4) vl4Var).e(), 10000L, timeUnit);
+            return new rl4(str2, str);
+        }
+        str = null;
+        str2 = (String) Tasks.await(((ul4) vl4Var).e(), 10000L, timeUnit);
+        return new rl4(str2, str);
+    }
+
+    public final synchronized va0 c() {
+        String str;
+        va0 va0Var = this.f;
+        if (va0Var != null && (va0Var.b != null || !this.e.a())) {
+            return this.f;
+        }
+        aje ajeVar = aje.b;
+        ajeVar.k("Determining Crashlytics installation ID...");
+        SharedPreferences sharedPreferences = this.b.getSharedPreferences("com.google.firebase.crashlytics", 0);
+        String string = sharedPreferences.getString("firebase.installation.id", null);
+        ajeVar.k("Cached Firebase Installation ID: " + string);
+        if (this.e.a()) {
+            rl4 b = b(false);
+            ajeVar.k("Fetched Firebase Installation ID: " + b.a);
+            if (b.a == null) {
+                if (string == null) {
+                    str = "SYN_" + UUID.randomUUID().toString();
                 } else {
-                    if (h61Var.read() != -1) {
-                        throw new OutOfMemoryError("input is too large to fit in a byte array");
-                    }
-                    a = q1e.a(arrayDeque, 2147483639);
+                    str = string;
                 }
+                b = new rl4(str, null);
             }
-            if (inputStream != null) {
-                inputStream.close();
+            if (Objects.equals(b.a, string)) {
+                this.f = new va0(sharedPreferences.getString("crashlytics.installation.id", null), b.a, b.b);
+            } else {
+                this.f = new va0(a(b.a, sharedPreferences), b.a, b.b);
             }
-            if (Log.isLoggable("FirebaseMessaging", 2)) {
-                Log.v("FirebaseMessaging", "Downloaded " + a.length + " bytes from " + url);
-            }
-            if (a.length > 1048576) {
-                yt3.e("Image exceeds max size of 1048576");
-                return null;
-            }
-            Bitmap decodeByteArray = BitmapFactory.decodeByteArray(a, 0, a.length);
-            if (decodeByteArray == null) {
-                jg.f(url, "Failed to decode image: ");
-                return null;
-            }
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "Successfully downloaded image: " + url);
-            }
-            return decodeByteArray;
-        } finally {
+        } else if (string == null || !string.startsWith("SYN_")) {
+            this.f = new va0(a("SYN_" + UUID.randomUUID().toString(), sharedPreferences), null, null);
+        } else {
+            this.f = new va0(sharedPreferences.getString("crashlytics.installation.id", null), null, null);
         }
+        ajeVar.k("Install IDs: " + this.f);
+        return this.f;
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        this.b.cancel(true);
+    public final String d() {
+        String str;
+        qu5 qu5Var = this.a;
+        Context context = this.b;
+        synchronized (qu5Var) {
+            String str2 = qu5Var.a;
+            if (str2 == null) {
+                String installerPackageName = context.getPackageManager().getInstallerPackageName(context.getPackageName());
+                if (installerPackageName == null) {
+                    installerPackageName = "";
+                }
+                str2 = installerPackageName;
+                qu5Var.a = str2;
+            }
+            str = "".equals(str2) ? null : qu5Var.a;
+        }
+        return str;
     }
 }

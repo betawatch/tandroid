@@ -1,23 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class kyb extends tz9 implements Runnable {
-    public final long f;
+import android.content.DialogInterface;
 
-    public kyb(long j, xy2 xy2Var) {
-        super(xy2Var, xy2Var.getContext());
-        this.f = j;
-    }
-
-    @Override // c2, qz5
-    public final String D() {
-        return super.D() + "(timeMillis=" + this.f + ')';
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        yoe.b(this.d);
-        i(new jyb("Timed out waiting for " + this.f + " ms", this));
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kyb implements DialogInterface.OnCancelListener {
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
     }
 }

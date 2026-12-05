@@ -1,83 +1,26 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class sq1 implements dc9 {
-    public final /* synthetic */ cw1 a;
+public final class sq1 implements tp8 {
+    public boolean a = true;
+    public final /* synthetic */ za9 b;
 
-    public sq1(cw1 cw1Var) {
-        this.a = cw1Var;
+    public sq1(za9 za9Var) {
+        this.b = za9Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:34:0x008c  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x007b  */
-    @Override // dc9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean h(float f, float f2, int i, View view) {
-        boolean z;
-        boolean z2;
-        a aVar;
-        View view2;
-        boolean z3;
-        cw1 cw1Var = this.a;
-        ru1 ru1Var = cw1Var.w9;
-        if ((ru1Var == null || !ru1Var.z) && !cw1Var.A7()) {
-            z = ((e) cw1Var).inPreviewMode;
-            if (!z && !cw1Var.ob) {
-                cw1Var.R4 = true;
-                if (view instanceof fm1) {
-                    fm1 fm1Var = (fm1) view;
-                    u87 messageObject = fm1Var.getMessageObject();
-                    if (messageObject != null) {
-                        if (!(messageObject.k.action instanceof TLRPC.TL_messageActionSetMessagesTTL) && fm1Var.getMessageObject().D != 21 && !fm1Var.getMessageObject().X4() && fm1Var.getMessageObject().D != 30) {
-                            z2 = false;
-                            aVar = ((e) cw1Var).actionBar;
-                            if (!aVar.B() || (cw1Var.b8() && !z2)) {
-                                view2 = view;
-                                cw1Var.Ra(view2, f, f2, view2 instanceof md2 ? !((md2) view2).E2(f) : false);
-                                z3 = true;
-                            } else {
-                                z3 = cw1Var.Y5(view, false, true, f, f2, true, true, false);
-                                view2 = view;
-                            }
-                            if (view2 instanceof md2) {
-                                md2 md2Var = (md2) view2;
-                                if (md2Var.getMessageObject() != null && md2Var.getMessageObject().D != 27) {
-                                    cw1Var.Ec(i);
-                                    return true;
-                                }
-                            }
-                            return z3;
-                        }
-                    }
-                }
-                z2 = true;
-                aVar = ((e) cw1Var).actionBar;
-                if (aVar.B()) {
-                }
-                view2 = view;
-                cw1Var.Ra(view2, f, f2, view2 instanceof md2 ? !((md2) view2).E2(f) : false);
-                z3 = true;
-                if (view2 instanceof md2) {
-                }
-                return z3;
+    @Override // tp8
+    public final void a(float f, float f2) {
+        za9 za9Var = this.b;
+        if (f == 0.0f && !this.a) {
+            za9Var.p(false);
+            this.a = true;
+        } else if (f == 1.0f && this.a) {
+            za9Var.setAlpha(1.0f - f2);
+            if (f2 == 1.0f) {
+                this.a = false;
             }
         }
-        return false;
-    }
-
-    @Override // dc9
-    public final void g() {
-    }
-
-    @Override // dc9
-    public final void l(float f) {
     }
 }

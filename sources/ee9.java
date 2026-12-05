@@ -1,22 +1,21 @@
 // default package
 
-import java.io.Serializable;
-import java.util.regex.Pattern;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ee9 implements Serializable {
-    public final Pattern a;
-
-    public ee9(String str) {
-        Pattern compile = Pattern.compile(str);
-        compile.getClass();
-        this.a = compile;
+public abstract class ee9 {
+    public void d(Rect rect, View view, RecyclerView recyclerView, re9 re9Var) {
+        ((ge9) view.getLayoutParams()).b();
+        rect.set(0, 0, 0, 0);
     }
 
-    public final String toString() {
-        String pattern = this.a.toString();
-        pattern.getClass();
-        return pattern;
+    public void f(Canvas canvas, RecyclerView recyclerView) {
+    }
+
+    public void g(Canvas canvas, RecyclerView recyclerView) {
     }
 }

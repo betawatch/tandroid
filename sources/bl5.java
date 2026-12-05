@@ -1,73 +1,34 @@
 // default package
 
-import java.util.List;
-import java.util.Map;
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class bl5 extends gl5 {
-    public final byte d;
-    public final long e;
-    public final boolean f;
-    public final boolean g;
-    public final long h;
-    public final boolean i;
-    public final int j;
-    public final long k;
-    public final int l;
-    public final long m;
-    public final long n;
-    public final boolean o;
-    public final boolean p;
-    public final jt3 q;
-    public final ks5 r;
-    public final ks5 s;
-    public final os5 t;
-    public final long u;
-    public final al5 v;
-    public final ks5 w;
-    public final yk5 x;
+public final class bl5 {
+    public final String a;
+    public Uri c;
+    public Uri d;
+    public boolean j;
+    public Boolean o;
+    public String p;
+    public String q;
+    public String t;
+    public final HashMap b = new HashMap();
+    public long e = -9223372036854775807L;
+    public long f = -9223372036854775807L;
+    public long g = -9223372036854775807L;
+    public long h = -9223372036854775807L;
+    public ArrayList i = new ArrayList();
+    public long k = -9223372036854775807L;
+    public long l = -9223372036854775807L;
+    public ArrayList m = new ArrayList();
+    public ArrayList n = new ArrayList();
+    public long r = -9223372036854775807L;
+    public long s = -9223372036854775807L;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public bl5(int i, String str, List list, long j, boolean z, long j2, boolean z2, int i2, long j3, int i3, long j4, long j5, boolean z3, boolean z4, boolean z5, jt3 jt3Var, List list2, List list3, al5 al5Var, Map map, List list4, yk5 yk5Var) {
-        super(str, list, z3);
-        long j6;
-        this.d = i;
-        this.h = j2;
-        this.g = z;
-        this.i = z2;
-        this.j = i2;
-        this.k = j3;
-        this.l = i3;
-        this.m = j4;
-        this.n = j5;
-        this.o = z4;
-        this.p = z5;
-        this.q = jt3Var;
-        this.r = ks5.q(list2);
-        this.s = ks5.q(list3);
-        this.t = os5.b(map);
-        this.w = ks5.q(list4);
-        this.x = yk5Var;
-        if (!list3.isEmpty()) {
-            wk5 wk5Var = (wk5) xwe.b(list3);
-            j6 = wk5Var.e + wk5Var.c;
-            this.u = j6;
-        } else if (list2.isEmpty()) {
-            this.u = 0L;
-            j6 = 0;
-        } else {
-            yk5 yk5Var2 = (yk5) xwe.b(list2);
-            j6 = yk5Var2.e + yk5Var2.c;
-            this.u = j6;
-        }
-        this.e = j != -9223372036854775807L ? j >= 0 ? Math.min(j6, j) : Math.max(0L, j6 + j) : -9223372036854775807L;
-        this.f = j >= 0;
-        this.v = al5Var;
-    }
-
-    @Override // bj4
-    public final Object a(List list) {
-        return this;
+    public bl5(String str) {
+        this.a = str;
     }
 }

@@ -1,64 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import j$.util.Objects;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class k2f extends kde {
-    private static final k2f zzb;
-    private int zzd;
-    private int zze;
-    private boolean zzf;
-    private long zzg;
-    private boolean zzh;
-    private int zzi;
-
-    static {
-        k2f k2fVar = new k2f();
-        zzb = k2fVar;
-        kde.k(k2f.class, k2fVar);
-    }
-
-    public static /* synthetic */ void n(k2f k2fVar, boolean z) {
-        k2fVar.zzd |= 8;
-        k2fVar.zzh = z;
-    }
-
-    public static /* synthetic */ void o(k2f k2fVar, int i) {
-        k2fVar.zzd |= 16;
-        k2fVar.zzi = i;
-    }
-
-    public static /* synthetic */ void p(k2f k2fVar, long j) {
-        k2fVar.zzd |= 4;
-        k2fVar.zzg = j;
-    }
-
-    public static /* synthetic */ void q(k2f k2fVar) {
-        k2fVar.zzd |= 2;
-        k2fVar.zzf = true;
-    }
-
-    public static c2f r() {
-        return (c2f) zzb.f();
-    }
-
-    @Override // kde
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class k2f {
+    public static String a(ArrayList arrayList) {
+        int size = arrayList.size();
+        boolean z = false;
+        String str = null;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            String str2 = ((k9c) obj).a.g.t;
+            if (uk7.m(str2)) {
+                return "video/mp4";
+            }
+            if (uk7.i(str2)) {
+                z = true;
+            } else if (uk7.k(str2)) {
+                if (Objects.equals(str2, "image/heic")) {
+                    str = "image/heif";
+                } else if (Objects.equals(str2, "image/avif")) {
+                    str = "image/avif";
+                }
+            }
         }
-        if (i2 == 2) {
-            return new cme(zzb, "\u0004\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001င\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
-        }
-        if (i2 == 3) {
-            return new k2f();
-        }
-        if (i2 == 4) {
-            return new c2f(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+        return z ? "audio/mp4" : str != null ? str : "application/mp4";
     }
 }

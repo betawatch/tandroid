@@ -1,39 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lt1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mt1 b;
+import android.content.Context;
+import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ lt1(mt1 mt1Var, byte b) {
-        this.a = b;
-        this.b = mt1Var;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class lt1 extends ga7 {
+    public final /* synthetic */ bw1 I;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lt1(bw1 bw1Var, Context context, bw1 bw1Var2, jm0 jm0Var, i97 i97Var, TLRPC.User user, TLRPC.Chat chat, int i, ca7 ca7Var, int i2, boolean z) {
+        super(context, bw1Var2, jm0Var, i97Var, user, chat, i, ca7Var, i2, z);
+        this.I = bw1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        mt1 mt1Var = this.b;
-        switch (b) {
-            case 0:
-                os1 os1Var = mt1Var.I.a0;
-                if (os1Var != null) {
-                    os1Var.n1();
-                    break;
-                }
-                break;
-            default:
-                os1 os1Var2 = mt1Var.I.a0;
-                if (os1Var2 != null) {
-                    os1Var2.U0 = false;
-                    pz1 pz1Var = os1Var2.V0;
-                    if (pz1Var != null) {
-                        pz1Var.s(false);
-                        break;
+    @Override // ga7
+    public final void b() {
+        e97 e97Var;
+        qv1 qv1Var;
+        bw1 bw1Var = this.I;
+        qv1 qv1Var2 = bw1Var.D5;
+        if (qv1Var2 == null || (e97Var = qv1Var2.a) == null || !((qv1Var = bw1Var.x5.d) == null || qv1Var.a == null || e97Var.f1() == bw1Var.x5.d.a.f1())) {
+            bw1Var.D5 = bw1Var.x5.d;
+        }
+    }
+
+    @Override // ga7
+    public final void c(boolean z) {
+        int i;
+        boolean z2;
+        g97 g97Var;
+        a(false);
+        bw1 bw1Var = this.I;
+        i97 i97Var = bw1Var.x5;
+        if (i97Var != null) {
+            if (!z) {
+                bw1Var.E5 = true;
+            }
+            g97 g97Var2 = i97Var.b;
+            if (g97Var2 != null) {
+                int size = g97Var2.e.size();
+                i = 0;
+                z2 = false;
+                for (int i2 = 0; i2 < size; i2++) {
+                    e97 e97Var = (e97) bw1Var.x5.b.e.get(i2);
+                    if (e97Var.D4()) {
+                        i = 3;
+                    } else if (e97Var.T3()) {
+                        if (i != 2) {
+                            i = e97Var.Z3() ? 2 : 1;
+                        }
+                    } else if (e97Var.A3()) {
+                        z2 = true;
                     }
+                    bw1Var.o6[0].put(e97Var.f1(), e97Var);
                 }
-                break;
+            } else {
+                i = 0;
+                z2 = false;
+            }
+            Bundle j = tg4.j(3, "onlySelect", "dialogsType", true);
+            j.putBoolean("quote", !z);
+            boolean z3 = (z || (g97Var = bw1Var.x5.a) == null || g97Var.e.isEmpty() || bw1Var.x5.d != null) ? false : true;
+            j.putBoolean("reply_to", z3);
+            if (z3) {
+                bw1Var.Wa(j, (e97) bw1Var.x5.a.e.get(0));
+            }
+            j.putInt("hasPoll", i);
+            j.putBoolean("hasInvoice", z2);
+            g97 g97Var3 = bw1Var.x5.b;
+            j.putInt("messagesCount", g97Var3 != null ? g97Var3.e.size() : 0);
+            j.putBoolean("canSelectTopics", true);
+            rl3 rl3Var = new rl3(j);
+            rl3Var.E2 = bw1Var;
+            bw1Var.presentFragment(rl3Var);
         }
     }
 }

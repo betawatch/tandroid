@@ -2,44 +2,29 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class or1 implements ij7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
+public final class or1 implements rj7 {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ pr1 b;
 
-    public /* synthetic */ or1(byte b, Object obj, boolean z) {
-        this.a = b;
-        this.c = obj;
-        this.b = z;
+    public or1(pr1 pr1Var, boolean z) {
+        this.b = pr1Var;
+        this.a = z;
     }
 
-    @Override // ij7
-    public final void a(int i) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                cw1 cw1Var = ((qr1) obj).b;
-                if (i > 0 && cw1Var.getParentActivity() != null) {
-                    c41.b0(cw1Var).m(this.b ? b41.H : b41.J, i, 0, 0, cw1Var.Da).j();
-                    break;
-                }
-                break;
-            default:
-                pr1 pr1Var = (pr1) obj;
-                cw1 cw1Var2 = pr1Var.b.b;
-                if (i < 50) {
-                    cw1Var2.Ha(cw1Var2.s4, true);
-                    break;
-                } else {
-                    TLRPC.Chat chat = cw1Var2.e;
-                    TLRPC.User user = cw1Var2.f;
-                    boolean z = this.b;
-                    rj.r(cw1Var2, true, chat, user, false, false, false, z, new se1(pr1Var, z));
-                    break;
-                }
+    @Override // rj7
+    public final void g(boolean z) {
+        bw1 bw1Var = this.b.b;
+        if (z) {
+            TLRPC.User user = bw1Var.f;
+            boolean z2 = this.a;
+            if (user != null || z2) {
+                ak7 messagesStorage = bw1Var.getMessagesStorage();
+                messagesStorage.a.b(new aj7(messagesStorage, bw1Var.l6, new nr1((byte) 1, this, z2), (byte) 0));
+                return;
+            }
         }
+        bw1Var.Ha(bw1Var.s4, z);
     }
 }

@@ -1,22 +1,186 @@
 // default package
 
 import android.os.Bundle;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class k07 {
-    public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final Bundle e;
+public final class k07 implements n63 {
+    public ArrayList a;
 
-    public k07(j07 j07Var) {
-        this.a = j07Var.a;
-        this.b = j07Var.b;
-        this.c = j07Var.c;
-        this.d = j07Var.d;
-        Bundle bundle = j07Var.e;
-        this.e = bundle == null ? Bundle.EMPTY : new Bundle(bundle);
+    public k07(byte b) {
+        switch (b) {
+            case 2:
+                this.a = new ArrayList();
+                break;
+            default:
+                this.a = new ArrayList();
+                break;
+        }
+    }
+
+    @Override // n63
+    public final long a(long j) {
+        ArrayList arrayList = this.a;
+        if (arrayList.isEmpty()) {
+            return Long.MIN_VALUE;
+        }
+        if (j < ((o63) arrayList.get(0)).b) {
+            return ((o63) arrayList.get(0)).b;
+        }
+        for (int i = 1; i < arrayList.size(); i++) {
+            long j2 = ((o63) arrayList.get(i)).b;
+            if (j < j2) {
+                long j3 = ((o63) arrayList.get(i - 1)).d;
+                return (j3 == -9223372036854775807L || j3 <= j || j3 >= j2) ? j2 : j3;
+            }
+        }
+        long j4 = ((o63) oye.b(arrayList)).d;
+        if (j4 == -9223372036854775807L || j >= j4) {
+            return Long.MIN_VALUE;
+        }
+        return j4;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x002d  */
+    @Override // n63
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean b(o63 o63Var, long j) {
+        boolean z;
+        int size;
+        ArrayList arrayList = this.a;
+        long j2 = o63Var.b;
+        q4f.f(j2 != -9223372036854775807L);
+        if (j2 <= j) {
+            long j3 = o63Var.d;
+            if (j3 == -9223372036854775807L || j < j3) {
+                z = true;
+                for (size = arrayList.size() - 1; size >= 0; size--) {
+                    if (j2 >= ((o63) arrayList.get(size)).b) {
+                        arrayList.add(size + 1, o63Var);
+                        return z;
+                    }
+                    if (((o63) arrayList.get(size)).b <= j) {
+                        z = false;
+                    }
+                }
+                arrayList.add(0, o63Var);
+                return z;
+            }
+        }
+        z = false;
+        while (size >= 0) {
+        }
+        arrayList.add(0, o63Var);
+        return z;
+    }
+
+    @Override // n63
+    public final rs5 c(long j) {
+        int h = h(j);
+        if (h == 0) {
+            ps5 ps5Var = rs5.b;
+            return yf9.e;
+        }
+        o63 o63Var = (o63) this.a.get(h - 1);
+        long j2 = o63Var.d;
+        if (j2 == -9223372036854775807L || j < j2) {
+            return o63Var.a;
+        }
+        ps5 ps5Var2 = rs5.b;
+        return yf9.e;
+    }
+
+    @Override // n63
+    public final void clear() {
+        this.a.clear();
+    }
+
+    @Override // n63
+    public final long d(long j) {
+        ArrayList arrayList = this.a;
+        if (arrayList.isEmpty() || j < ((o63) arrayList.get(0)).b) {
+            return -9223372036854775807L;
+        }
+        for (int i = 1; i < arrayList.size(); i++) {
+            long j2 = ((o63) arrayList.get(i)).b;
+            if (j == j2) {
+                return j2;
+            }
+            if (j < j2) {
+                o63 o63Var = (o63) arrayList.get(i - 1);
+                long j3 = o63Var.d;
+                return (j3 == -9223372036854775807L || j3 > j) ? o63Var.b : j3;
+            }
+        }
+        o63 o63Var2 = (o63) oye.b(arrayList);
+        long j4 = o63Var2.d;
+        return (j4 == -9223372036854775807L || j < j4) ? o63Var2.b : j4;
+    }
+
+    @Override // n63
+    public final void e(long j) {
+        ArrayList arrayList = this.a;
+        int h = h(j);
+        if (h == 0) {
+            return;
+        }
+        long j2 = ((o63) arrayList.get(h - 1)).d;
+        if (j2 == -9223372036854775807L || j2 >= j) {
+            h--;
+        }
+        arrayList.subList(0, h).clear();
+    }
+
+    public final void f(ArrayList arrayList) {
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            String str = (String) obj;
+            if (str == null) {
+                zf6.i("category must not be null");
+                return;
+            }
+            ArrayList arrayList2 = this.a;
+            if (arrayList2 == null) {
+                arrayList2 = new ArrayList();
+                this.a = arrayList2;
+            }
+            if (!arrayList2.contains(str)) {
+                this.a.add(str);
+            }
+        }
+    }
+
+    public final l07 g() {
+        if (this.a == null) {
+            return l07.c;
+        }
+        Bundle bundle = new Bundle();
+        bundle.putStringArrayList("controlCategories", this.a);
+        return new l07(bundle, this.a);
+    }
+
+    public final int h(long j) {
+        ArrayList arrayList = this.a;
+        for (int i = 0; i < arrayList.size(); i++) {
+            if (j < ((o63) arrayList.get(i)).b) {
+                return i;
+            }
+        }
+        return arrayList.size();
+    }
+
+    public final synchronized List i() {
+        return DesugarCollections.unmodifiableList(new ArrayList(this.a));
     }
 }

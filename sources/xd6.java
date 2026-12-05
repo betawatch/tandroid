@@ -1,132 +1,70 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class xd6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yd6 b;
-    public final /* synthetic */ int c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class xd6 extends FrameLayout {
+    public final ud6 a;
+    public final bf0 b;
+    public final pc0 c;
+    public final ImageView d;
+    public final vd6 e;
+    public zd6 f;
 
-    public /* synthetic */ xd6(yd6 yd6Var, int i, byte b) {
-        this.a = b;
-        this.b = yd6Var;
-        this.c = i;
+    public xd6(Context context) {
+        super(context);
+        x6f.a(this);
+        ud6 ud6Var = new ud6(this, context);
+        this.a = ud6Var;
+        ud6Var.setOrientation(0);
+        addView(ud6Var, j0f.d(-2, -2.0f, rt7.D1, 0.0f, 0.0f, 6.0f, 0.0f));
+        this.c = new pc0((hvb) null);
+        bf0 bf0Var = new bf0(context);
+        this.b = bf0Var;
+        bf0Var.setRoundRadius(pl.M(11.0f));
+        ud6Var.addView(bf0Var, j0f.q(22, 22, 0.0f, 51, 3, 2, 7, 2));
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setVisibility(8);
+        ud6Var.addView(imageView, j0f.t(18, 18, 19, 0, 0, 3, 0));
+        vd6 vd6Var = new vd6(context);
+        this.e = vd6Var;
+        vd6Var.setLines(1);
+        vd6Var.setSingleLine();
+        vd6Var.setTextColor(-1);
+        vd6Var.setTextSize(1, 14.0f);
+        vd6Var.setTypeface(pl.o());
+        ud6Var.addView(vd6Var, j0f.t(-2, -2, 16, 0, 0, 7, 0));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:36:0x00cd A[LOOP:3: B:35:0x00cb->B:36:0x00cd, LOOP_END] */
-    @Override // org.telegram.tgnet.RequestDelegate
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int size;
-        int i;
-        TLRPC.GroupCall groupCall;
-        switch (this.a) {
-            case 0:
-                yd6 yd6Var = this.b;
-                int i2 = this.c;
-                yd6Var.getClass();
-                pl.e3(new w76((Object) yd6Var, i2, (Object) tLObject, (Object) tL_error, (byte) 1));
-                break;
-            default:
-                yd6 yd6Var2 = this.b;
-                int i3 = this.c;
-                byte b = 0;
-                yd6Var2.F = false;
-                if (!(tLObject instanceof TLRPC.Updates)) {
-                    if (tL_error != null) {
-                        if (!"GROUPCALL_INVALID".equalsIgnoreCase(tL_error.text)) {
-                            yd6Var2.w(tL_error);
-                            break;
-                        } else {
-                            pl.e3(new wd6(yd6Var2, (byte) 4));
-                            break;
-                        }
-                    }
-                } else {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    ah7.s1(yd6Var2.e).k4(updates.users, false);
-                    ah7.s1(yd6Var2.e).d4(updates.chats, false);
-                    ArrayList y0 = ah7.y0(updates, TL_update.TL_updateGroupCall.class);
-                    int size2 = y0.size();
-                    int i4 = 0;
-                    while (i4 < size2) {
-                        Object obj = y0.get(i4);
-                        i4++;
-                        yd6Var2.s = ((TL_update.TL_updateGroupCall) obj).call;
-                    }
-                    pl.e3(new y96(yd6Var2, ah7.z0(updates, TL_update.TL_updateGroupCallMessage.class), (byte) 8));
-                    ah7.s1(yd6Var2.e).Z3(updates, false);
-                    boolean z = yd6Var2.q() || ((groupCall = yd6Var2.s) != null && groupCall.rtmp_stream);
-                    ArrayList y02 = ah7.y0(updates, TL_update.TL_updateGroupCallParticipants.class);
-                    int size3 = y02.size();
-                    int i5 = 0;
-                    while (i5 < size3) {
-                        Object obj2 = y02.get(i5);
-                        i5++;
-                        TL_update.TL_updateGroupCallParticipants tL_updateGroupCallParticipants = (TL_update.TL_updateGroupCallParticipants) obj2;
-                        if (tL_updateGroupCallParticipants.call.id == yd6Var2.j() && !z) {
-                            int i6 = 0;
-                            while (true) {
-                                if (i6 < tL_updateGroupCallParticipants.participants.size()) {
-                                    if (vh3.n(tL_updateGroupCallParticipants.participants.get(i6).peer) == yd6Var2.b) {
-                                        yd6Var2.y = tL_updateGroupCallParticipants.participants.get(i6);
-                                    } else {
-                                        i6++;
-                                    }
-                                }
-                            }
-                            if (yd6Var2.y != null) {
-                                ArrayList y03 = ah7.y0(updates, TL_update.TL_updateGroupCallConnection.class);
-                                size = y03.size();
-                                TLRPC.TL_dataJSON tL_dataJSON = null;
-                                i = 0;
-                                while (i < size) {
-                                    Object obj3 = y03.get(i);
-                                    i++;
-                                    tL_dataJSON = ((TL_update.TL_updateGroupCallConnection) obj3).params;
-                                }
-                                op8.q(yd6Var2.f.id, new StringBuilder("[LivePlayer] joined call "));
-                                yd6Var2.x = true;
-                                if (!yd6Var2.w || !yd6Var2.c()) {
-                                    TL_phone.leaveGroupCall leavegroupcall = new TL_phone.leaveGroupCall();
-                                    leavegroupcall.call = yd6Var2.f;
-                                    leavegroupcall.source = i3;
-                                    ConnectionsManager.getInstance(yd6Var2.e).sendRequest(leavegroupcall, new vd6(yd6Var2, b));
-                                    break;
-                                } else {
-                                    yd6Var2.y(tL_dataJSON, z);
-                                    pl.e3(new wd6(yd6Var2, (byte) 0));
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                    ArrayList y032 = ah7.y0(updates, TL_update.TL_updateGroupCallConnection.class);
-                    size = y032.size();
-                    TLRPC.TL_dataJSON tL_dataJSON2 = null;
-                    i = 0;
-                    while (i < size) {
-                    }
-                    op8.q(yd6Var2.f.id, new StringBuilder("[LivePlayer] joined call "));
-                    yd6Var2.x = true;
-                    if (!yd6Var2.w) {
-                    }
-                    TL_phone.leaveGroupCall leavegroupcall2 = new TL_phone.leaveGroupCall();
-                    leavegroupcall2.call = yd6Var2.f;
-                    leavegroupcall2.source = i3;
-                    ConnectionsManager.getInstance(yd6Var2.e).sendRequest(leavegroupcall2, new vd6(yd6Var2, b));
-                }
-                break;
+    public void set(zd6 zd6Var) {
+        this.f = zd6Var;
+        long j = zd6Var.b;
+        int i = nic.t0;
+        bf0 bf0Var = this.b;
+        pc0 pc0Var = this.c;
+        if (j >= 0) {
+            TLRPC.User X1 = kh7.s1(i).X1(Long.valueOf(zd6Var.b));
+            pc0Var.q(X1);
+            bf0Var.g(X1, pc0Var);
+        } else {
+            TLRPC.Chat M0 = kh7.s1(i).M0(Long.valueOf(-zd6Var.b));
+            pc0Var.p(M0);
+            bf0Var.g(M0, pc0Var);
         }
+        int i2 = zd6Var.e;
+        ImageView imageView = this.d;
+        if (i2 > 0) {
+            imageView.setImageDrawable(new ff1(getContext(), zd6Var.e));
+            imageView.setVisibility(0);
+        } else {
+            imageView.setVisibility(8);
+        }
+        this.e.setText(uh3.k(nic.t0, zd6Var.b));
+        this.a.invalidate();
     }
 }

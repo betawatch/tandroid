@@ -1,187 +1,65 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import android.text.style.CharacterStyle;
-import android.view.ViewConfiguration;
-import java.util.ArrayList;
+import android.text.TextUtils;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class pa6 {
-    public static final ArrayList s = new ArrayList();
+public final class pa6 extends TLObject {
+    public static final /* synthetic */ int j = 0;
     public int a;
-    public int b;
-    public Paint c;
-    public Paint d;
-    public int e;
-    public int f;
-    public final CharacterStyle i;
-    public final float j;
-    public final float k;
-    public Rect m;
-    public float n;
-    public final long q;
-    public final ArrayList g = new ArrayList();
-    public int h = 0;
-    private final Path l = new Path();
-    public long o = -1;
-    public long p = -1;
-    public final boolean r = !hc6.e(360928);
+    public String b;
+    public String c;
+    public TLRPC.WebPage d;
+    public boolean e;
+    public boolean f = true;
+    public int i;
 
-    public pa6(CharacterStyle characterStyle, stb stbVar, float f, float f2, int i) {
-        this.i = characterStyle;
-        d(wtb.v0(wtb.Ce, stbVar));
-        this.j = f;
-        this.k = f2;
-        this.q = (long) Math.min(ViewConfiguration.getTapTimeout() * 1.8f, ViewConfiguration.getLongPressTimeout() * 0.8f);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.a = readInt32;
+        this.e = (readInt32 & 8) != 0;
+        this.f = (readInt32 & 16) != 0;
+        this.c = inputSerializedData.readString(z);
+        if ((this.a & 1) != 0) {
+            this.d = TLRPC.WebPage.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if ((this.a & 2) != 0) {
+            this.b = inputSerializedData.readString(z);
+        }
+        if ((this.a & 4) != 0) {
+            this.i = inputSerializedData.readInt32(z);
+        }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final boolean a(Canvas canvas) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        float f;
-        boolean z4 = this.r;
-        int M = z4 ? 0 : pl.M(4.0f);
-        boolean z5 = this.a != M;
-        if (this.c == null) {
-            Paint paint = new Paint(1);
-            this.c = paint;
-            paint.setStyle(Paint.Style.FILL_AND_STROKE);
-            this.c.setColor(this.b);
-            this.e = Color.alpha(this.b);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-625858389);
+        TLRPC.WebPage webPage = this.d;
+        int i = this.a;
+        this.a = webPage != null ? i | 1 : i & (-2);
+        boolean isEmpty = TextUtils.isEmpty(this.b);
+        int i2 = this.a;
+        int i3 = !isEmpty ? i2 | 2 : i2 & (-3);
+        this.a = i3;
+        int i4 = this.e ? i3 | 8 : i3 & (-9);
+        this.a = i4;
+        int i5 = this.f ? i4 | 16 : i4 & (-17);
+        this.a = i5;
+        outputSerializedData.writeInt32(i5);
+        outputSerializedData.writeString(this.c);
+        if ((this.a & 1) != 0) {
+            this.d.serializeToStream(outputSerializedData);
         }
-        if (this.d == null) {
-            Paint paint2 = new Paint(1);
-            this.d = paint2;
-            paint2.setStyle(Paint.Style.FILL_AND_STROKE);
-            this.d.setColor(this.b);
-            this.f = Color.alpha(this.b);
+        if ((this.a & 2) != 0) {
+            outputSerializedData.writeString(this.b);
         }
-        if (z5) {
-            this.a = M;
-            Paint paint3 = this.c;
-            if (M <= 0) {
-                paint3.setPathEffect(null);
-                this.d.setPathEffect(null);
-            } else {
-                paint3.setPathEffect(new CornerPathEffect(this.a));
-                this.d.setPathEffect(new CornerPathEffect(this.a));
-            }
-        }
-        Rect rect = this.m;
-        float f2 = this.k;
-        float f3 = this.j;
-        ArrayList arrayList = this.g;
-        if (rect != null || this.h <= 0) {
-            z = 0;
-            z2 = z4;
-            z3 = true;
-            f = f3;
-        } else {
-            ea6 ea6Var = (ea6) arrayList.get(0);
-            RectF rectF = pl.P;
-            ea6Var.computeBounds(rectF, false);
-            this.m = new Rect((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-            for (int i = 1; i < this.h; i++) {
-                ea6 ea6Var2 = (ea6) arrayList.get(i);
-                RectF rectF2 = pl.P;
-                ea6Var2.computeBounds(rectF2, false);
-                Rect rect2 = this.m;
-                rect2.left = Math.min(rect2.left, (int) rectF2.left);
-                Rect rect3 = this.m;
-                rect3.top = Math.min(rect3.top, (int) rectF2.top);
-                Rect rect4 = this.m;
-                rect4.right = Math.max(rect4.right, (int) rectF2.right);
-                Rect rect5 = this.m;
-                rect5.bottom = Math.max(rect5.bottom, (int) rectF2.bottom);
-            }
-            z = 0;
-            z2 = z4;
-            z3 = true;
-            f = f3;
-            this.n = (float) Math.sqrt(Math.max(Math.max(Math.pow(this.m.top - f2, 2.0d) + Math.pow(this.m.left - f3, 2.0d), Math.pow(this.m.top - f2, 2.0d) + Math.pow(this.m.right - f3, 2.0d)), Math.max(Math.pow(this.m.bottom - f2, 2.0d) + Math.pow(this.m.left - f3, 2.0d), Math.pow(this.m.bottom - f2, 2.0d) + Math.pow(this.m.right - f3, 2.0d))));
-        }
-        if (z2) {
-            for (int i2 = z; i2 < this.h; i2++) {
-                canvas.drawPath((Path) arrayList.get(i2), this.d);
-            }
-            return z;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = this.o;
-        if (j < 0) {
-            this.o = elapsedRealtime;
-            j = elapsedRealtime;
-        }
-        float interpolation = k63.f.getInterpolation(Math.min(1.0f, (elapsedRealtime - j) / this.q));
-        float min = 1.0f - (this.p < 0 ? 0.0f : Math.min(1.0f, Math.max(0.0f, ((elapsedRealtime - 75) - r11) / 100.0f)));
-        this.c.setAlpha((int) (Math.min(1.0f, interpolation * 5.0f) * this.e * 0.2f * min));
-        this.c.setStrokeWidth(Math.min(1.0f, 0.0f) * pl.M(5.0f));
-        for (int i3 = z; i3 < this.h; i3++) {
-            ((ea6) arrayList.get(i3)).a();
-            canvas.drawPath((Path) arrayList.get(i3), this.c);
-        }
-        this.d.setAlpha((int) (this.f * 0.8f * min));
-        this.d.setStrokeWidth(Math.min(1.0f, 0.0f) * pl.M(5.0f));
-        if (interpolation < 1.0f) {
-            float f4 = interpolation * this.n;
-            canvas.save();
-            this.l.reset();
-            this.l.addCircle(f, f2, f4, Path.Direction.CW);
-            canvas.clipPath(this.l);
-            for (int i4 = z; i4 < this.h; i4++) {
-                canvas.drawPath((Path) arrayList.get(i4), this.d);
-            }
-            canvas.restore();
-        } else {
-            for (int i5 = z; i5 < this.h; i5++) {
-                canvas.drawPath((Path) arrayList.get(i5), this.d);
-            }
-        }
-        return (interpolation < 1.0f || this.p >= 0) ? z3 : z;
-    }
-
-    public final ea6 b() {
-        ArrayList arrayList = s;
-        ea6 ea6Var = !arrayList.isEmpty() ? (ea6) arrayList.remove(0) : new ea6(true);
-        ea6Var.c = !this.r;
-        ea6Var.reset();
-        ArrayList arrayList2 = this.g;
-        arrayList2.add(ea6Var);
-        this.h = arrayList2.size();
-        return ea6Var;
-    }
-
-    public final void c() {
-        ArrayList arrayList = this.g;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        s.addAll(arrayList);
-        arrayList.clear();
-        this.h = 0;
-    }
-
-    public final void d(int i) {
-        this.b = i;
-        Paint paint = this.c;
-        if (paint != null) {
-            paint.setColor(i);
-            this.e = Color.alpha(i);
-        }
-        Paint paint2 = this.d;
-        if (paint2 != null) {
-            paint2.setColor(i);
-            this.f = Color.alpha(i);
+        if ((this.a & 4) != 0) {
+            outputSerializedData.writeInt32(this.i);
         }
     }
 }

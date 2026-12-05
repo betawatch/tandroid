@@ -1,41 +1,20 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.content.Context;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class izc implements qic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nzc b;
+public final class izc extends pzc {
+    public final /* synthetic */ kzc E;
 
-    public /* synthetic */ izc(nzc nzcVar, byte b) {
-        this.a = b;
-        this.b = nzcVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public izc(kzc kzcVar, Context context, gzc gzcVar) {
+        super(context, gzcVar, 2);
+        this.E = kzcVar;
     }
 
-    @Override // qic
-    public final void a(Object obj) {
-        byte b = this.a;
-        nzc nzcVar = this.b;
-        switch (b) {
-            case 0:
-                nzcVar.h0((qic) obj);
-                break;
-            case 1:
-                String str = (String) obj;
-                if (str == null) {
-                    u31 I = c41.b0(nzcVar).I(R.raw.contact_check, qf6.M0(2131742822, null), qf6.M0(2131742820, null));
-                    I.j = 5000;
-                    I.j();
-                    nzcVar.a.g3.O(true);
-                    break;
-                } else {
-                    c41.b0(nzcVar).f0(str, false);
-                    break;
-                }
-            default:
-                nzcVar.e0((Boolean) obj);
-                break;
-        }
+    @Override // pzc
+    public final void a() {
+        this.E.s = true;
     }
 }

@@ -1,50 +1,621 @@
 // default package
 
-import android.view.ViewPropertyAnimator;
+import android.app.Activity;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.util.Log;
+import android.util.SparseIntArray;
+import android.view.View;
+import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.SuccessContinuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
+import com.google.firebase.messaging.FirebaseMessaging;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.ContactsActivity;
+import org.telegram.ui.DataSettingsActivity;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+import org.telegram.ui.NotificationsSettingsActivity;
+import org.telegram.ui.p;
+import org.webrtc.AddIceObserver;
+import org.webrtc.DataChannel;
+import org.webrtc.IceCandidate;
+import org.webrtc.MediaStreamTrack;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.RTCStatsCollectorCallback;
+import org.webrtc.RtpReceiver;
+import org.webrtc.RtpSender;
+import org.webrtc.RtpTransceiver;
+import org.webrtc.StatsObserver;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bw2 implements Runnable {
+public final /* synthetic */ class bw2 implements nd, Continuation, OnFailureListener, bob, if3, ikc, qp3, pw6, SuccessContinuation, id9, zx, kv2, NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativeRunnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ContactsActivity b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ bw2(ContactsActivity contactsActivity, byte b) {
-        this.a = b;
-        this.b = contactsActivity;
+    public /* synthetic */ bw2(z43 z43Var, CancellationSignal cancellationSignal, Executor executor, f43 f43Var) {
+        this.a = (byte) 2;
+        this.b = cancellationSignal;
+        this.c = executor;
+        this.d = f43Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // qp3
+    public final void a(long j, long j2) {
+        String str = (String) this.b;
+        mo3 mo3Var = (mo3) this.c;
+        long[] jArr = (long[]) this.d;
+        long[] jArr2 = (long[]) DictationAsr.i.get(str);
+        if (jArr2 != null) {
+            jArr2[0] = j;
+            if (j2 > 0) {
+                jArr2[1] = j2;
+            }
+        }
+        if (j2 > 0) {
+            if (mo3Var != null) {
+                mo3Var.n = Math.min(1.0f, j / j2);
+            }
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            if (elapsedRealtime - jArr[0] > 100) {
+                jArr[0] = elapsedRealtime;
+                DictationAsr.p();
+            }
+        }
+    }
+
+    @Override // kv2
+    public final void accept(Object obj) {
+        xp xpVar = (xp) this.b;
+        ((h47) obj).k(xpVar.b, (d47) this.c, (rx6) this.d);
+    }
+
+    @Override // zx
+    public final gc6 apply(Object obj) {
         byte b = this.a;
-        ContactsActivity contactsActivity = this.b;
+        byte b2 = 11;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        Object obj4 = this.b;
         switch (b) {
-            case 0:
-                contactsActivity.f0 = null;
+            case 16:
+                g27 g27Var = (g27) obj4;
+                Handler handler = g27Var.l;
+                kq6 kq6Var = new kq6(g27Var, (f17) obj3, new ll6(g27Var, (m37) obj2, (g17) obj, (byte) 12));
+                aha ahaVar = new aha(0);
+                String str = wjc.a;
+                aia aiaVar = new aia();
+                wjc.X(handler, new hyb(aiaVar, kq6Var, ahaVar, b2));
+                return aiaVar;
+            default:
+                g27 g27Var2 = (g27) obj4;
+                f17 f17Var = (f17) obj3;
+                Handler handler2 = g27Var2.l;
+                kq6 kq6Var2 = new kq6(g27Var2, f17Var, new w27(g27Var2, (v37) obj2, f17Var, (List) obj, (byte) 1));
+                aha ahaVar2 = new aha(0);
+                String str2 = wjc.a;
+                aia aiaVar2 = new aia();
+                wjc.X(handler2, new hyb(aiaVar2, kq6Var2, ahaVar2, b2));
+                return aiaVar2;
+        }
+    }
+
+    @Override // ikc
+    public final void b(int i, TLObject tLObject) {
+        lg3 lg3Var = (lg3) this.b;
+        ArrayList arrayList = (ArrayList) this.c;
+        ArrayList arrayList2 = (ArrayList) this.d;
+        long d = uh3.d(tLObject);
+        int size = arrayList.size();
+        int i2 = 0;
+        for (int i3 = 0; i3 < size; i3++) {
+            kh7.s1(lg3Var.a).f0(-lg3Var.P1.id, ((Integer) arrayList.get(i3)).intValue(), d);
+        }
+        int size2 = arrayList2.size();
+        while (i2 < size2) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            kh7.s1(lg3Var.a).f0(lg3Var.T1, ((Integer) obj).intValue(), d);
+        }
+    }
+
+    public final boolean c(TLRPC.Message message) {
+        p pVar = (p) this.b;
+        zo5 zo5Var = (zo5) this.c;
+        Activity activity = (Activity) this.d;
+        if (e97.C1(message.peer_id) != pVar.m0.id || !(message.action instanceof TLRPC.TL_messageActionPaymentSent)) {
+            return false;
+        }
+        pl.e3(new w27(pVar, zo5Var, activity, message, (byte) 16));
+        return true;
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
+    public final Object call() {
+        DataChannel lambda$createDataChannel$3;
+        RtpTransceiver lambda$addTransceiver$29;
+        Boolean lambda$getStats$32;
+        RtpSender lambda$addTrack$25;
+        RtpTransceiver lambda$addTransceiver$30;
+        byte b = this.a;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        PeerConnection peerConnection = (PeerConnection) this.b;
+        switch (b) {
+            case 22:
+                lambda$createDataChannel$3 = peerConnection.lambda$createDataChannel$3((String) obj2, (DataChannel.Init) obj);
+                return lambda$createDataChannel$3;
+            case 23:
+            case 24:
+            case 27:
+            default:
+                lambda$addTransceiver$30 = peerConnection.lambda$addTransceiver$30((MediaStreamTrack.MediaType) obj2, (RtpTransceiver.RtpTransceiverInit) obj);
+                return lambda$addTransceiver$30;
+            case 25:
+                lambda$addTransceiver$29 = peerConnection.lambda$addTransceiver$29((MediaStreamTrack) obj2, (RtpTransceiver.RtpTransceiverInit) obj);
+                return lambda$addTransceiver$29;
+            case 26:
+                lambda$getStats$32 = peerConnection.lambda$getStats$32((MediaStreamTrack) obj2, (StatsObserver) obj);
+                return lambda$getStats$32;
+            case 28:
+                lambda$addTrack$25 = peerConnection.lambda$addTrack$25((MediaStreamTrack) obj2, (List) obj);
+                return lambda$addTrack$25;
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // pw6
+    public final void e(String str, ArrayList arrayList) {
+        int i;
+        int i2;
+        ArrayList<TLRPC.Document> arrayList2;
+        int i3;
+        ArrayList arrayList3;
+        ArrayList arrayList4;
+        ArrayList arrayList5 = arrayList;
+        byte b = this.a;
+        int i4 = 0;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
+        switch (b) {
+            case 8:
+                sy3 sy3Var = (sy3) obj3;
+                sw6 sw6Var = (sw6) obj;
+                ArrayList arrayList6 = sy3Var.h;
+                SparseIntArray sparseIntArray = sy3Var.E;
+                ArrayList arrayList7 = sy3Var.n;
+                ty3 ty3Var = sy3Var.O;
+                ArrayList arrayList8 = sy3Var.w;
+                HashSet hashSet = sy3Var.M;
+                ArrayList arrayList9 = sy3Var.s;
+                if (TextUtils.equals((String) obj2, sy3Var.I)) {
+                    ArrayList j = ux3.j(sy3Var.I, null);
+                    for (int i5 = 0; i5 < j.size(); i5++) {
+                        try {
+                            ow6 ow6Var = new ow6();
+                            ow6Var.a = ((sx3) j.get(i5)).c.toString();
+                            arrayList5.add(ow6Var);
+                        } catch (Exception unused) {
+                        }
+                    }
+                    sy3Var.y = 0;
+                    arrayList9.clear();
+                    arrayList8.clear();
+                    sparseIntArray.clear();
+                    arrayList7.clear();
+                    int i6 = 1;
+                    sy3Var.y++;
+                    arrayList9.add(null);
+                    arrayList8.add(0L);
+                    if (ty3Var.a == 0) {
+                        hashSet.clear();
+                        for (int i7 = 0; i7 < arrayList5.size(); i7++) {
+                            ow6 ow6Var2 = (ow6) arrayList5.get(i7);
+                            String str2 = ow6Var2.a;
+                            if (str2 != null && !str2.startsWith("animated_") && (arrayList4 = (ArrayList) sy3Var.d.get(ow6Var2.a)) != null) {
+                                hashSet.addAll(arrayList4);
+                            }
+                        }
+                        arrayList8.addAll(hashSet);
+                        for (int i8 = 0; i8 < hashSet.size(); i8++) {
+                            arrayList9.add(null);
+                        }
+                        sy3Var.y = hashSet.size() + sy3Var.y;
+                        i = 0;
+                        i2 = 1;
+                    } else {
+                        HashMap hashMap = sw6Var.e0;
+                        int i9 = 0;
+                        while (i9 < arrayList5.size()) {
+                            ow6 ow6Var3 = (ow6) arrayList5.get(i9);
+                            int i10 = i4;
+                            String str3 = ow6Var3.a;
+                            if (str3 == null || str3.startsWith("animated_") || (arrayList3 = (ArrayList) hashMap.get(ow6Var3.a)) == null || arrayList3.isEmpty()) {
+                                i3 = i6;
+                            } else {
+                                i3 = i6;
+                                for (int i11 = i10; i11 < arrayList3.size(); i11++) {
+                                    TLRPC.Document document = (TLRPC.Document) arrayList3.get(i11);
+                                    if (document != null && !arrayList9.contains(document)) {
+                                        arrayList9.add(document);
+                                        sy3Var.y++;
+                                    }
+                                }
+                            }
+                            i9++;
+                            i6 = i3;
+                            i4 = i10;
+                        }
+                        i = i4;
+                        i2 = i6;
+                        ArrayList arrayList10 = sw6Var.t0[i];
+                        int i12 = i;
+                        while (i12 < arrayList5.size()) {
+                            ow6 ow6Var4 = (ow6) arrayList5.get(i12);
+                            String str4 = ow6Var4.a;
+                            if (str4 != null && !str4.startsWith("animated_")) {
+                                for (int i13 = i; i13 < arrayList10.size(); i13++) {
+                                    TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList10.get(i13);
+                                    if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
+                                        arrayList2 = ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents;
+                                    } else if (!stickerSetCovered.covers.isEmpty()) {
+                                        arrayList2 = stickerSetCovered.covers;
+                                    } else if (stickerSetCovered.cover != null) {
+                                        ArrayList<TLRPC.Document> arrayList11 = new ArrayList<>();
+                                        arrayList11.add(stickerSetCovered.cover);
+                                        arrayList2 = arrayList11;
+                                    }
+                                    for (int i14 = i; i14 < arrayList2.size(); i14++) {
+                                        String V = e97.V(arrayList2.get(i14), null, null);
+                                        if (V != null && V.contains(ow6Var4.a)) {
+                                            arrayList9.add(arrayList2.get(i14));
+                                            sy3Var.y++;
+                                        }
+                                    }
+                                }
+                            }
+                            i12++;
+                            arrayList5 = arrayList;
+                        }
+                    }
+                    String K3 = pl.K3((sy3Var.I + "").toLowerCase());
+                    for (int i15 = i; i15 < arrayList6.size(); i15++) {
+                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) arrayList6.get(i15);
+                        if (tL_messages_stickerSet != null && tL_messages_stickerSet.set != null) {
+                            String K32 = pl.K3((tL_messages_stickerSet.set.title + "").toLowerCase());
+                            if (K32.startsWith(K3) || K32.contains(" ".concat(K3))) {
+                                int size = arrayList7.size();
+                                arrayList7.add(tL_messages_stickerSet);
+                                sparseIntArray.put(sy3Var.y, size);
+                                arrayList9.add(null);
+                                sy3Var.y++;
+                                arrayList9.addAll(tL_messages_stickerSet.documents);
+                                sy3Var.y = tL_messages_stickerSet.documents.size() + sy3Var.y;
+                            }
+                        }
+                    }
+                    int i16 = i2;
+                    boolean z = (arrayList8.size() > i16 || arrayList9.size() > i16) ? i : i16;
+                    sy3Var.x = z;
+                    if (z != 0) {
+                        sy3Var.y += i16;
+                    } else {
+                        sy3Var.L += i16;
+                    }
+                    sy3Var.J = sy3Var.I;
+                    sy3Var.f();
+                    jy3 jy3Var = ty3Var.b;
+                    int i17 = jy3.q3;
+                    boolean z2 = i;
+                    jy3Var.F1(z2 ? 1 : 0, z2 ? 1 : 0);
+                    ty3Var.f.c(z2);
+                    ty3Var.e.n(z2);
+                    break;
+                }
+                break;
+            case 9:
+                Runnable runnable = (Runnable) obj;
+                s34 s34Var = ((r34) obj3).a;
+                if (((String) obj2).equals(s34Var.w)) {
+                    s34Var.x = str;
+                    s34Var.n.addAll(arrayList5);
+                    runnable.run();
+                    break;
+                }
                 break;
             default:
-                ua4 ua4Var = contactsActivity.a;
-                ua4Var.c(contactsActivity.r ? 0.0f : 1.0f);
-                gw2 gw2Var = contactsActivity.b;
-                float f = ua4Var.f;
-                ArrayList arrayList = gw2Var.O;
-                gw2Var.M = f;
-                byte b2 = 0;
-                for (int i = 0; i < arrayList.size(); i++) {
-                    ((r66) arrayList.get(i)).setLetterProgress(f);
-                }
-                contactsActivity.b.Y(contactsActivity.r ? 1 : 2, false);
-                contactsActivity.d.z0(0);
-                ViewPropertyAnimator withEndAction = contactsActivity.d.animate().alpha(1.0f).setDuration(220L).setInterpolator(k63.h).withEndAction(new bw2(contactsActivity, b2));
-                contactsActivity.f0 = withEndAction;
-                withEndAction.start();
-                if (contactsActivity.r) {
-                    ua4Var.e = (byte) 80;
-                    ua4Var.a(1.0f);
+                m44 m44Var = (m44) obj3;
+                HashMap hashMap2 = (HashMap) obj2;
+                Runnable runnable2 = (Runnable) obj;
+                HashMap hashMap3 = m44Var.f;
+                if (m44Var.x.N == m44Var.b) {
+                    int size2 = arrayList5.size();
+                    while (i4 < size2) {
+                        String str5 = ((ow6) arrayList5.get(i4)).a;
+                        ArrayList arrayList12 = (ArrayList) hashMap2.get(str5);
+                        if (arrayList12 != null && !arrayList12.isEmpty() && !hashMap3.containsKey(arrayList12)) {
+                            hashMap3.put(arrayList12, str5);
+                            m44Var.h.add(arrayList12);
+                        }
+                        i4++;
+                    }
+                    runnable2.run();
                     break;
                 }
                 break;
         }
+    }
+
+    @Override // id9
+    public final boolean e0(View view) {
+        return false;
+    }
+
+    @Override // id9
+    public final void f(float f, float f2, int i, View view) {
+        ((nd5) this.b).e1((LaunchActivity) this.c, (le2) this.d, view, i);
+    }
+
+    @Override // bob
+    public final Object i() {
+        qe3 qe3Var = (qe3) this.b;
+        rb0 rb0Var = (rb0) this.c;
+        pa0 pa0Var = (pa0) this.d;
+        uy9 uy9Var = qe3Var.d;
+        uy9Var.getClass();
+        gt8 gt8Var = rb0Var.c;
+        String str = pa0Var.a;
+        String str2 = rb0Var.a;
+        String c = b1f.c("SQLiteEventStore");
+        if (Log.isLoggable(c, 3)) {
+            Log.d(c, "Storing event with priority=" + gt8Var + ", name=" + str + " for destination " + str2);
+        }
+        ((Long) uy9Var.c(new wa8((Object) uy9Var, (Object) pa0Var, (Object) rb0Var, (byte) 8))).getClass();
+        qe3Var.a.E(rb0Var, 1, false);
+        return null;
+    }
+
+    @Override // if3
+    public final yf9 k(int i, f9c f9cVar, int[] iArr) {
+        gf3 gf3Var = (gf3) this.b;
+        String str = (String) this.c;
+        String str2 = (String) this.d;
+        os5 p = rs5.p();
+        for (int i2 = 0; i2 < f9cVar.a; i2++) {
+            p.c(new hf3(i, f9cVar, i2, gf3Var, iArr[i2], str, str2));
+        }
+        return p.f();
+    }
+
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        byte b = this.a;
+        byte b2 = 2;
+        byte b3 = 0;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
+        switch (b) {
+            case 0:
+                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
+                ((ContactsActivity) obj3).g0((TLRPC.User) obj2, false, editTextBoldCursor != null ? editTextBoldCursor.getText().toString() : "0");
+                break;
+            case 3:
+                DataSettingsActivity dataSettingsActivity = (DataSettingsActivity) obj3;
+                dataSettingsActivity.getClass();
+                tla.d0 = (String) obj2;
+                tla.x();
+                tla.a = false;
+                dataSettingsActivity.s0(dataSettingsActivity.n);
+                kr5.z().e(new a93(dataSettingsActivity, b2));
+                ((AlertDialog$Builder) obj).a.M0.run();
+                break;
+            case 11:
+                EditTextBoldCursor editTextBoldCursor2 = (EditTextBoldCursor) obj;
+                pl.v1(editTextBoldCursor2);
+                ((AlertDialog$Builder) obj2).a.M0.run();
+                nh4 nh4Var = ((lh4) obj3).F.c;
+                nh4Var.d.title = editTextBoldCursor2.getText().toString();
+                nh4Var.i0(true);
+                TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite = nh4Var.d;
+                if (nh4Var.F != 0) {
+                    nh4Var.getConnectionsManager().cancelRequest(nh4Var.F, true);
+                    nh4Var.F = 0;
+                }
+                TL_chatlists.TL_chatlists_editExportedInvite tL_chatlists_editExportedInvite = new TL_chatlists.TL_chatlists_editExportedInvite();
+                TL_chatlists.TL_inputChatlistDialogFilter tL_inputChatlistDialogFilter = new TL_chatlists.TL_inputChatlistDialogFilter();
+                tL_chatlists_editExportedInvite.chatlist = tL_inputChatlistDialogFilter;
+                tL_inputChatlistDialogFilter.filter_id = nh4Var.c.a;
+                tL_chatlists_editExportedInvite.slug = nh4Var.e0();
+                tL_chatlists_editExportedInvite.revoked = tL_exportedChatlistInvite.revoked;
+                tL_chatlists_editExportedInvite.flags |= 2;
+                tL_chatlists_editExportedInvite.title = tL_exportedChatlistInvite.title;
+                nh4Var.F = nh4Var.getConnectionsManager().sendRequest(tL_chatlists_editExportedInvite, new yg4(nh4Var, b3));
+                fkc fkcVar = nh4Var.y;
+                if (fkcVar != null) {
+                    fkcVar.a(tL_exportedChatlistInvite);
+                    break;
+                }
+                break;
+            case 14:
+                EditTextBoldCursor editTextBoldCursor3 = (EditTextBoldCursor) obj;
+                pl.v1(editTextBoldCursor3);
+                ((oc5) obj3).b.P2.z(editTextBoldCursor3.getText().toString());
+                ((AlertDialog$Builder) obj2).a.M0.run();
+                break;
+            case 15:
+                u86 u86Var = (u86) obj3;
+                ArrayList arrayList = (ArrayList) obj;
+                TLRPC.User user = (TLRPC.User) obj2;
+                u86Var.dismiss();
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i2);
+                    kh7.s1(u86Var.a).b4(chat, false);
+                    kh7.s1(u86Var.a).d0(chat.id, user);
+                }
+                break;
+            case 19:
+                a67 a67Var = (a67) obj3;
+                TLRPC.User user2 = (TLRPC.User) obj2;
+                ((boolean[]) obj)[0] = true;
+                if (user2 != null) {
+                    kh7.s1(a67Var.f).Z3.edit().putBoolean("inlinegeo_" + user2.id, true).commit();
+                    a67Var.G();
+                    break;
+                }
+                break;
+            default:
+                NotificationsSettingsActivity notificationsSettingsActivity = (NotificationsSettingsActivity) obj3;
+                notificationsSettingsActivity.getClass();
+                notificationsSettingsActivity.presentFragment(new NotificationsCustomSettingsActivity(-1, (ArrayList) obj2, (ArrayList) obj, false));
+                break;
+        }
+    }
+
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        qy4 py4Var;
+        CancellationSignal cancellationSignal = (CancellationSignal) this.b;
+        Executor executor = (Executor) this.c;
+        f43 f43Var = (f43) this.d;
+        exc.getClass();
+        if (exc instanceof oo) {
+            int statusCode = ((oo) exc).getStatusCode();
+            if (statusCode == 16) {
+                py4Var = new ny4(exc.getMessage());
+            } else if (p43.b.contains(Integer.valueOf(statusCode))) {
+                py4Var = new ry4(exc.getMessage());
+            } else {
+                py4Var = new py4("Get digital credential failed, failure: " + exc, (byte) 2);
+            }
+        } else {
+            py4Var = new py4("Get digital credential failed, failure: " + exc, (byte) 2);
+        }
+        CredentialProviderPlayServicesImpl.Companion.getClass();
+        if (c53.a(cancellationSignal)) {
+            return;
+        }
+        executor.execute(new y43(f43Var, py4Var, (byte) 0));
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        PeerConnection peerConnection = (PeerConnection) this.b;
+        switch (b) {
+            case 23:
+                peerConnection.lambda$getStats$37((RtpReceiver) obj2, (RTCStatsCollectorCallback) obj);
+                break;
+            case 24:
+                peerConnection.lambda$getStats$35((RtpSender) obj2, (RTCStatsCollectorCallback) obj);
+                break;
+            default:
+                peerConnection.lambda$addIceCandidate$14((IceCandidate) obj2, (AddIceObserver) obj);
+                break;
+        }
+    }
+
+    @Override // com.google.android.gms.tasks.SuccessContinuation
+    public final Task then(Object obj) {
+        FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.b;
+        String str = (String) this.c;
+        k30 k30Var = (k30) this.d;
+        String str2 = (String) obj;
+        e59 c = FirebaseMessaging.c(firebaseMessaging.b);
+        ml4 ml4Var = firebaseMessaging.a;
+        ml4Var.a();
+        String d = "[DEFAULT]".equals(ml4Var.b) ? "" : ml4Var.d();
+        String a = firebaseMessaging.i.a();
+        synchronized (c) {
+            String b = k30.b(System.currentTimeMillis(), str2, a);
+            if (b != null) {
+                SharedPreferences.Editor edit = ((SharedPreferences) c.b).edit();
+                edit.putString(d + "|T|" + str + "|*", b);
+                edit.commit();
+            }
+        }
+        if (firebaseMessaging.d.q() || k30Var == null || !str2.equals((String) k30Var.b)) {
+            ml4 ml4Var2 = firebaseMessaging.a;
+            ml4Var2.a();
+            String str3 = ml4Var2.b;
+            if ("[DEFAULT]".equals(str3)) {
+                if (Log.isLoggable("FirebaseMessaging", 3)) {
+                    StringBuilder sb = new StringBuilder("Invoking onNewToken for app: ");
+                    ml4Var2.a();
+                    sb.append(str3);
+                    Log.d("FirebaseMessaging", sb.toString());
+                }
+                boolean q = firebaseMessaging.d.q();
+                Intent intent = new Intent();
+                intent.putExtra("token", str2);
+                if (q) {
+                    intent.setAction("com.google.firebase.messaging.FCM_REGISTERED");
+                } else {
+                    intent.setAction("com.google.firebase.messaging.NEW_TOKEN");
+                }
+                new y17(firebaseMessaging.b, (byte) 1).P(intent);
+            }
+        }
+        return Tasks.forResult(str2);
+    }
+
+    public /* synthetic */ bw2(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+    }
+
+    public /* synthetic */ bw2(Object obj, Object obj2, Object obj3, boolean z, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = obj2;
+        this.c = obj3;
+    }
+
+    @Override // id9
+    public final void H(View view, float f, float f2) {
+    }
+
+    @Override // com.google.android.gms.tasks.Continuation
+    public final Object then(Task task) {
+        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) this.b;
+        AtomicBoolean atomicBoolean = (AtomicBoolean) this.c;
+        CancellationTokenSource cancellationTokenSource = (CancellationTokenSource) this.d;
+        if (task.isSuccessful()) {
+            taskCompletionSource.trySetResult(task.getResult());
+        } else if (task.getException() != null) {
+            taskCompletionSource.trySetException(task.getException());
+        } else if (atomicBoolean.getAndSet(true)) {
+            cancellationTokenSource.cancel();
+        }
+        return Tasks.forResult(null);
     }
 }

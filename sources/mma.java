@@ -1,37 +1,36 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class mma extends kka {
-    public final /* synthetic */ uoa m0;
+public final /* synthetic */ class mma implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bqa b;
+    public final /* synthetic */ boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mma(uoa uoaVar, Context context) {
-        super(context);
-        this.m0 = uoaVar;
+    public /* synthetic */ mma(bqa bqaVar, boolean z, byte b) {
+        this.a = b;
+        this.b = bqaVar;
+        this.c = z;
     }
 
-    @Override // kka
-    public final boolean d(u87 u87Var) {
-        long playlistTopicId;
-        uoa uoaVar = this.m0;
-        joa[] joaVarArr = uoaVar.w1;
-        if (u87.R4(u87Var.k) || u87Var.h4()) {
-            boolean V = MediaController.z().V(u87Var);
-            MediaController.z().u0(V ? joaVarArr[4].a : null, false);
-            return V;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        bqa bqaVar = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    bqaVar.p0.setVisibility(8);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    bqaVar.t0.setVisibility(8);
+                    break;
+                }
+                break;
         }
-        if (!u87Var.J3()) {
-            return false;
-        }
-        MediaController z = MediaController.z();
-        ArrayList arrayList = joaVarArr[4].a;
-        long j = uoaVar.f1;
-        playlistTopicId = uoaVar.getPlaylistTopicId();
-        return z.q0(arrayList, u87Var, j, true, null, playlistTopicId);
     }
 }

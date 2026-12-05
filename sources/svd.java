@@ -1,19 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
-public final class svd implements xv7 {
-    public static final svd a = new svd();
+public abstract class svd implements Cloneable {
+    public final uvd a;
+    public uvd b;
+    public boolean c = false;
 
-    static {
-        zzb.y(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, new nhd(1)), 2)), 3)));
+    public svd(uvd uvdVar) {
+        this.a = uvdVar;
+        this.b = (uvd) uvdVar.a(4);
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final void a(uvd uvdVar) {
+        b();
+        uvd uvdVar2 = this.b;
+        r6e r6eVar = r6e.c;
+        r6eVar.getClass();
+        r6eVar.a(uvdVar2.getClass()).d(uvdVar2, uvdVar);
+    }
+
+    public final void b() {
+        if (this.c) {
+            uvd uvdVar = (uvd) this.b.a(4);
+            uvd uvdVar2 = this.b;
+            r6e r6eVar = r6e.c;
+            r6eVar.getClass();
+            r6eVar.a(uvdVar.getClass()).d(uvdVar, uvdVar2);
+            this.b = uvdVar;
+            this.c = false;
         }
-        throw null;
+    }
+
+    public final uvd c() {
+        boolean z = this.c;
+        uvd uvdVar = this.b;
+        if (z) {
+            return uvdVar;
+        }
+        r6e r6eVar = r6e.c;
+        r6eVar.getClass();
+        r6eVar.a(uvdVar.getClass()).b(uvdVar);
+        this.c = true;
+        return this.b;
+    }
+
+    public final /* synthetic */ Object clone() {
+        svd svdVar = (svd) this.a.a(5);
+        svdVar.a(c());
+        return svdVar;
     }
 }

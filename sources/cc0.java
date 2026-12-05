@@ -14,10 +14,10 @@ import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class cc0 extends psa {
-    public final w59 q0;
+public final class cc0 extends bua {
+    public final e79 q0;
     public final /* synthetic */ mc0 r0;
     public boolean s0;
     public boolean t0;
@@ -30,10 +30,10 @@ public final class cc0 extends psa {
         super(context, null);
         this.w0 = mc0Var;
         this.r0 = mc0Var;
-        this.q0 = new w59((byte) 3);
+        this.q0 = new e79((byte) 3);
     }
 
-    @Override // psa, android.view.ViewGroup, android.view.View
+    @Override // bua, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         Canvas canvas2;
         int save = canvas.save();
@@ -100,7 +100,7 @@ public final class cc0 extends psa {
         if (view != aVar || mc0Var.O <= 0.0f) {
             canvas2 = canvas;
         } else {
-            paint.setColor(wtb.w0(null, wtb.d6, false));
+            paint.setColor(lvb.w0(null, lvb.d6, false));
             paint.setAlpha((int) (mc0Var.O * 255.0f));
             canvas2 = canvas;
             canvas2.drawRect(0.0f, 0.0f, view.getMeasuredWidth(), view.getMeasuredHeight(), paint);
@@ -137,9 +137,9 @@ public final class cc0 extends psa {
             if (mc0Var.V) {
                 mc0Var.n0(false, 0.0f);
                 mc0Var.a.setExpanded(false);
-                addView(mc0Var.a, 0, sye.c(-1.0f, -1));
+                addView(mc0Var.a, 0, j0f.c(-1.0f, -1));
             } else {
-                mc0Var.r.addView(mc0Var.a, 0, sye.c(-2.0f, -1));
+                mc0Var.r.addView(mc0Var.a, 0, j0f.c(-2.0f, -1));
             }
             pl.X2(mc0Var.getParentActivity(), mc0Var.getClassGuid());
         }
@@ -171,8 +171,8 @@ public final class cc0 extends psa {
             } else {
                 i3 = 0;
             }
-            kub kubVar = mc0Var.r;
-            kubVar.setTranslationY((kubVar.getTranslationY() + ((ViewGroup.MarginLayoutParams) mc0Var.r.getLayoutParams()).topMargin) - i3);
+            zvb zvbVar = mc0Var.r;
+            zvbVar.setTranslationY((zvbVar.getTranslationY() + ((ViewGroup.MarginLayoutParams) mc0Var.r.getLayoutParams()).topMargin) - i3);
             ((ViewGroup.MarginLayoutParams) mc0Var.r.getLayoutParams()).topMargin = i3;
             boolean z4 = mc0Var.M;
             if (!mc0Var.V) {

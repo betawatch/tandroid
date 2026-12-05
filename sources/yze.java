@@ -1,13 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.os.Parcel;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class yze {
-    public static float a(float f, float f2, float f3) {
-        return f < f2 ? f2 : f > f3 ? f3 : f;
+public abstract class yze extends acd implements e5f {
+    public yze() {
+        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
     }
 
-    public static int b(int i, int i2, int i3) {
-        return i < i2 ? i2 : i > i3 ? i3 : i;
+    @Override // acd
+    public final boolean e(Parcel parcel, int i) {
+        if (i != 1) {
+            if (i != 2) {
+                return false;
+            }
+            zze();
+            return true;
+        }
+        uie uieVar = (uie) qtd.a(parcel, uie.CREATOR);
+        qtd.b(parcel);
+        t(uieVar);
+        return true;
     }
 }

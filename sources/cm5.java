@@ -1,25 +1,205 @@
 // default package
 
-import java.util.regex.Pattern;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.HorizontalScrollView;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class cm5 extends rt5 {
-    public static final Pattern e = Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>]|<!---->|<!--(?:-?[^>-])(?:-?[^-])*-->|[<][?].*?[?][>]|<![A-Z]+\\s+[^>]*>|<!\\[CDATA\\[[\\s\\S]*?\\]\\]>)", 2);
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class cm5 extends HorizontalScrollView {
+    public static final RectF w = new RectF();
+    public final hvb a;
+    public final um b;
+    public final um c;
+    public final LinearLayout d;
+    public final Paint e;
+    public final TextPaint f;
+    public boolean h;
+    public int n;
+    private final Path r;
+    private final Path s;
 
-    @Override // rt5
-    public final zm6 b() {
-        String a = a(e);
-        if (a == null) {
-            return null;
-        }
-        ol2 ol2Var = new ol2((byte) 1);
-        ol2Var.h = a;
-        return ol2Var;
+    public cm5(Context context, hvb hvbVar) {
+        super(context);
+        final byte b = 1;
+        this.e = new Paint(1);
+        TextPaint textPaint = new TextPaint(1);
+        this.f = textPaint;
+        this.r = new Path();
+        this.s = new Path();
+        this.a = hvbVar;
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.d = linearLayout;
+        final byte b2 = 0;
+        linearLayout.setLayerType(0, null);
+        linearLayout.setOrientation(0);
+        addView(linearLayout, j0f.x(-1, -1, 8388611));
+        textPaint.setTextSize(pl.M(13.0f));
+        textPaint.setTypeface(pl.o());
+        um umVar = new um(new Runnable(this) { // from class: bm5
+            public final /* synthetic */ cm5 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b3 = b2;
+                int i = 0;
+                cm5 cm5Var = this.b;
+                switch (b3) {
+                    case 0:
+                        cm5Var.invalidate();
+                        LinearLayout linearLayout2 = cm5Var.d;
+                        linearLayout2.invalidate();
+                        while (i < linearLayout2.getChildCount()) {
+                            linearLayout2.getChildAt(i).invalidate();
+                            i++;
+                        }
+                        break;
+                    default:
+                        cm5Var.invalidate();
+                        LinearLayout linearLayout3 = cm5Var.d;
+                        linearLayout3.invalidate();
+                        while (i < linearLayout3.getChildCount()) {
+                            linearLayout3.getChildAt(i).invalidate();
+                            i++;
+                        }
+                        break;
+                }
+            }
+        });
+        this.b = umVar;
+        umVar.g = 180L;
+        um umVar2 = new um(new Runnable(this) { // from class: bm5
+            public final /* synthetic */ cm5 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b3 = b;
+                int i = 0;
+                cm5 cm5Var = this.b;
+                switch (b3) {
+                    case 0:
+                        cm5Var.invalidate();
+                        LinearLayout linearLayout2 = cm5Var.d;
+                        linearLayout2.invalidate();
+                        while (i < linearLayout2.getChildCount()) {
+                            linearLayout2.getChildAt(i).invalidate();
+                            i++;
+                        }
+                        break;
+                    default:
+                        cm5Var.invalidate();
+                        LinearLayout linearLayout3 = cm5Var.d;
+                        linearLayout3.invalidate();
+                        while (i < linearLayout3.getChildCount()) {
+                            linearLayout3.getChildAt(i).invalidate();
+                            i++;
+                        }
+                        break;
+                }
+            }
+        });
+        this.c = umVar2;
+        umVar2.g = 180L;
+        setVerticalScrollBarEnabled(false);
+        setHorizontalScrollBarEnabled(false);
     }
 
-    @Override // rt5
-    public final char c() {
-        return '<';
+    public final void a(int i, boolean z) {
+        this.n = i;
+        LinearLayout linearLayout = this.d;
+        boolean z2 = !z;
+        this.b.e(z2, linearLayout.getChildAt(i).getLeft());
+        this.c.e(z2, linearLayout.getChildAt(i).getRight());
+    }
+
+    public final void b(ArrayList arrayList, tj7 tj7Var) {
+        LinearLayout linearLayout = this.d;
+        linearLayout.removeAllViews();
+        for (int i = 0; i < arrayList.size(); i++) {
+            CharSequence charSequence = (CharSequence) arrayList.get(i);
+            tb tbVar = new tb(getContext(), (byte) 16);
+            tbVar.setDrawingCacheEnabled(false);
+            tbVar.setOnClickListener(new ie((Object) this, i, (Object) tj7Var, (byte) 8));
+            tbVar.setPadding(pl.M(12.0f), pl.M(5.0f), pl.M(12.0f), pl.M(5.0f));
+            LinearLayout.LayoutParams o = j0f.o(-2, -2);
+            if (i < arrayList.size() - 1) {
+                o.rightMargin = pl.M(4.0f);
+            }
+            tbVar.b = new asb(charSequence, this.f);
+            linearLayout.addView(tbVar, o);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float c = this.b.c();
+        float c2 = this.c.c();
+        float measuredHeight = getMeasuredHeight();
+        RectF rectF = w;
+        rectF.set(c, 0.0f, c2, measuredHeight);
+        this.r.rewind();
+        Path path = this.r;
+        float M = pl.M(13.0f);
+        float M2 = pl.M(13.0f);
+        Path.Direction direction = Path.Direction.CW;
+        path.addRoundRect(rectF, M, M2, direction);
+        this.r.close();
+        this.s.rewind();
+        Path path2 = this.s;
+        LinearLayout linearLayout = this.d;
+        path2.addRect(0.0f, 0.0f, linearLayout.getMeasuredWidth(), getMeasuredHeight(), direction);
+        this.s.addRoundRect(rectF, pl.M(13.0f), pl.M(13.0f), Path.Direction.CCW);
+        this.s.close();
+        boolean z = this.h;
+        hvb hvbVar = this.a;
+        int p1 = z ? lvb.p1(0.1f, lvb.v0(lvb.Fi, hvbVar)) : lvb.v0(lvb.y6, hvbVar) & 520093695;
+        Paint paint = this.e;
+        paint.setColor(p1);
+        canvas.drawPath(this.r, paint);
+        int v0 = lvb.v0(lvb.y6, hvbVar);
+        TextPaint textPaint = this.f;
+        textPaint.setColor(v0);
+        canvas.save();
+        canvas.clipPath(this.s);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+        textPaint.setColor(this.h ? lvb.v0(lvb.Fi, hvbVar) : lvb.v0(lvb.Y8, hvbVar));
+        canvas.save();
+        canvas.clipPath(this.r);
+        for (int i = 0; i < linearLayout.getChildCount(); i++) {
+            View childAt = linearLayout.getChildAt(i);
+            if (rectF.right >= childAt.getLeft() && rectF.left <= childAt.getRight()) {
+                canvas.save();
+                canvas.translate(childAt.getLeft(), childAt.getTop());
+                childAt.draw(canvas);
+                canvas.restore();
+            }
+        }
+        canvas.restore();
+    }
+
+    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        a(this.n, false);
+    }
+
+    public void setAccent(boolean z) {
+        this.h = z;
     }
 }

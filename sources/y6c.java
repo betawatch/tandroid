@@ -1,35 +1,13 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class y6c extends fd9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ j7c b;
+public final class y6c {
+    public final byte a;
+    public byte b;
 
-    public /* synthetic */ y6c(j7c j7cVar, byte b) {
-        this.a = b;
-        this.b = j7cVar;
-    }
-
-    @Override // fd9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        j7c j7cVar = this.b;
-        switch (b) {
-            case 0:
-                if (j7cVar.i()) {
-                    j7cVar.j();
-                    break;
-                }
-                break;
-            default:
-                if (j7cVar.i()) {
-                    j7cVar.j();
-                    break;
-                }
-                break;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public y6c(int i) {
+        this.a = i;
     }
 }

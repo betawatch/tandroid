@@ -27,7 +27,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.a;
 import org.telegram.ui.Components.d;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class gp3 extends View {
     public boolean A0;
@@ -70,7 +70,7 @@ public final class gp3 extends View {
     public final Paint U0;
     private final Path V;
     public ep3 V0;
-    public l79 W;
+    public u89 W;
     public hm0 W0;
     private final Path X0;
     public Paint Y0;
@@ -78,7 +78,7 @@ public final class gp3 extends View {
     public final dp3 a;
     public int a0;
     public float a1;
-    public wx1 b;
+    public vx1 b;
     public final Paint b0;
     public long b1;
     public a c;
@@ -141,15 +141,15 @@ public final class gp3 extends View {
         this.s = new RectF();
         this.w = new RectF();
         this.x = new float[2];
-        k63 k63Var = k63.g;
-        this.F = new um(this, 0L, 220L, k63Var);
-        k63 k63Var2 = k63.h;
-        this.G = new um(this, 0L, 320L, k63Var2);
-        k63 k63Var3 = k63.j;
-        this.H = new um(this, 0L, 200L, k63Var3);
-        this.I = new um(this, 0L, 300L, k63Var2);
-        this.J = new um(this, 0L, 200L, k63Var3);
-        this.K = new um(this, 0L, 160L, k63Var2);
+        j63 j63Var = j63.g;
+        this.F = new um(this, 0L, 220L, j63Var);
+        j63 j63Var2 = j63.h;
+        this.G = new um(this, 0L, 320L, j63Var2);
+        j63 j63Var3 = j63.j;
+        this.H = new um(this, 0L, 200L, j63Var3);
+        this.I = new um(this, 0L, 300L, j63Var2);
+        this.J = new um(this, 0L, 200L, j63Var3);
+        this.K = new um(this, 0L, 160L, j63Var2);
         this.L = 0;
         this.P = new float[3];
         this.Q = -1;
@@ -160,8 +160,8 @@ public final class gp3 extends View {
         this.d0 = new Paint(1);
         this.e0 = new Paint(1);
         this.f0 = new Paint(1);
-        this.g0 = new um(this, 0L, 320L, new k63(0.25d, 0.1d, 0.25d, 1.0d));
-        this.h0 = new um(this, 0L, 150L, k63Var);
+        this.g0 = new um(this, 0L, 320L, new j63(0.25d, 0.1d, 0.25d, 1.0d));
+        this.h0 = new um(this, 0L, 150L, j63Var);
         this.m0 = new RectF();
         this.n0 = new RectF();
         this.o0 = new int[2];
@@ -170,9 +170,9 @@ public final class gp3 extends View {
         this.x0 = new Matrix();
         this.z0 = new float[5];
         this.K0 = new int[2];
-        this.M0 = new um(this, 0L, 220L, k63Var);
-        this.N0 = new um(this, 0L, 420L, k63Var3);
-        this.O0 = new um(this, 0L, 260L, k63Var);
+        this.M0 = new um(this, 0L, 220L, j63Var);
+        this.N0 = new um(this, 0L, 420L, j63Var3);
+        this.O0 = new um(this, 0L, 260L, j63Var);
         this.P0 = new Paint(1);
         this.Q0 = new RectF();
         this.S0 = new Matrix();
@@ -313,7 +313,7 @@ public final class gp3 extends View {
         fp3 fp3Var = this.d1;
         int[] iArr3 = this.o0;
         if (fp3Var != null) {
-            dp3 dp3Var = (dp3) ((ap3) fp3Var).b;
+            dp3 dp3Var = (dp3) ((ap3) fp3Var).a;
             RectF rectF2 = this.n0;
             if (dp3Var.p(rectF2)) {
                 getLocationInWindow(iArr3);
@@ -360,7 +360,7 @@ public final class gp3 extends View {
                     paint.setShadowLayer(O, 0.0f, O2, mo2.o(-16777216, (int) (f14 * f10)));
                 } else {
                     f4 = 1.0f;
-                    paint.setShadowLayer(pl.O(1.0f), 0.0f, pl.O(0.33333334f), mo2.o(-16777216, (int) ((this.p0 ? es7.m1 : 51) * min)));
+                    paint.setShadowLayer(pl.O(1.0f), 0.0f, pl.O(0.33333334f), mo2.o(-16777216, (int) ((this.p0 ? rt7.m1 : 51) * min)));
                 }
                 paint.setColor(16777216);
                 this.X0.rewind();
@@ -395,7 +395,7 @@ public final class gp3 extends View {
                     canvas2 = canvas;
                     int saveLayerAlpha = canvas2.saveLayerAlpha(f18, f20, f22, f24, (int) (((this.l0 || this.p0) ? min : min * min) * 255.0f));
                     this.W0.setBounds(((int) f17) - M2, ((int) f19) - M2, ((int) f21) + M2, ((int) f23) + M2);
-                    this.W0.setAlpha(es7.d4);
+                    this.W0.setAlpha(rt7.d4);
                     this.W0.draw(canvas2);
                     if (this.Y0 == null) {
                         Paint paint2 = new Paint(1);
@@ -446,7 +446,7 @@ public final class gp3 extends View {
                     canvas2.drawCircle(f3, f13, T14, paint3);
                     paint3.setAlpha(alpha);
                     float f25 = f3;
-                    n25.a(canvas2, f3 - T14, f13 - T14, f3 + T14, f13 + T14, T14, this.p0, this.a1 * min, this.Z0);
+                    v25.a(canvas2, f3 - T14, f13 - T14, f3 + T14, f13 + T14, T14, this.p0, this.a1 * min, this.Z0);
                     float max2 = Math.max(0.0f, Math.min(1.0f, this.a1));
                     if (max2 <= 0.01f || this.V0 == null) {
                         iArr2 = iArr;
@@ -457,8 +457,8 @@ public final class gp3 extends View {
                         getLocationInWindow(iArr2);
                         int b = ((vo3) this.V0).b(iArr2[0] + f25, (iArr2[1] + f13) - T14);
                         int b2 = ((vo3) this.V0).b(iArr2[0] + f25, iArr2[1] + f13 + T14);
-                        i2 = b != 0 ? mo2.f(zzb.f(this.Z0, 0.2f, 0.8f, max2), -1, g(b)) : -1;
-                        i3 = b2 != 0 ? mo2.f(zzb.f(this.Z0, 0.2f, 0.8f, max2), -1, g(b2)) : -1;
+                        i2 = b != 0 ? mo2.f(wub.A(this.Z0, 0.2f, 0.8f, max2), -1, g(b)) : -1;
+                        i3 = b2 != 0 ? mo2.f(wub.A(this.Z0, 0.2f, 0.8f, max2), -1, g(b2)) : -1;
                     }
                     f8 = f13;
                     f9 = f25;
@@ -466,7 +466,7 @@ public final class gp3 extends View {
                     canvas2 = canvas;
                     c(canvas2, f9, f8, T14 - pl.O(f7), 90.0f, i3, min * (this.p0 ? 0.35f : 0.45f));
                 }
-                max = Math.max(0.0f, Math.min(1.0f, (f5 - 0.15f) / f7)) * min * (this.l0 ? 1.0f : dq1.x(f6, 0.4f, 1.0f, 0.0f));
+                max = Math.max(0.0f, Math.min(1.0f, (f5 - 0.15f) / f7)) * min * (this.l0 ? 1.0f : cq1.w(f6, 0.4f, 1.0f, 0.0f));
                 if (max <= 0.0f) {
                     ep3 ep3Var = this.V0;
                     Paint paint5 = this.e0;
@@ -524,7 +524,7 @@ public final class gp3 extends View {
         }
         if (this.p0) {
         }
-        max = Math.max(0.0f, Math.min(1.0f, (f5 - 0.15f) / f7)) * min2 * (this.l0 ? 1.0f : dq1.x(f6, 0.4f, 1.0f, 0.0f));
+        max = Math.max(0.0f, Math.min(1.0f, (f5 - 0.15f) / f7)) * min2 * (this.l0 ? 1.0f : cq1.w(f6, 0.4f, 1.0f, 0.0f));
         if (max <= 0.0f) {
         }
     }
@@ -653,7 +653,7 @@ public final class gp3 extends View {
         float f4;
         float f5;
         float f6;
-        l79 l79Var;
+        u89 u89Var;
         boolean z2;
         boolean z3;
         int i;
@@ -673,7 +673,7 @@ public final class gp3 extends View {
         float f15;
         float min;
         float d;
-        float z4;
+        float A;
         long j2;
         float f16;
         um umVar2;
@@ -692,7 +692,7 @@ public final class gp3 extends View {
         float f27;
         float f28;
         View view;
-        boolean z5;
+        boolean z4;
         float f29;
         Drawable drawable;
         ?? r3;
@@ -710,7 +710,7 @@ public final class gp3 extends View {
             return;
         }
         float f33 = this.M;
-        this.M = en4.z(this.N, f33, 0.2f, f33);
+        this.M = tg4.A(this.N, f33, 0.2f, f33);
         long uptimeMillis = SystemClock.uptimeMillis();
         float d5 = this.K.d(this.Q >= 0);
         long uptimeMillis2 = SystemClock.uptimeMillis();
@@ -730,32 +730,32 @@ public final class gp3 extends View {
             j4 = min3 + 1;
             this.G0 = j4;
         }
-        boolean z6 = this.E;
+        boolean z5 = this.E;
         um umVar3 = this.G;
-        if (!z6 || this.L0) {
+        if (!z5 || this.L0) {
             z = true;
         } else {
-            float d6 = x07.d(min3 - j4, 170.0f, 1.0f, 0.0f);
+            float x = wx6.x(min3 - j4, 170.0f, 1.0f, 0.0f);
             z = true;
-            umVar3.e(true, d6 < 0.5f ? zzb.B(d6, 4.0f, d6, d6) : 1.0f - (((float) Math.pow((d6 * (-2.0f)) + 2.0f, 3.0d)) / 2.0f));
+            umVar3.e(true, x < 0.5f ? wub.C(x, 4.0f, x, x) : 1.0f - (((float) Math.pow((x * (-2.0f)) + 2.0f, 3.0d)) / 2.0f));
         }
-        boolean z7 = this.L0;
+        boolean z6 = this.L0;
         um umVar4 = this.M0;
-        float d7 = z7 ? (1.0f - umVar4.d(z)) * umVar3.c : umVar3.d(this.E);
-        boolean z8 = this.R;
-        float f34 = d7 * ((z8 && this.E) ? 1.0f : d4);
+        float d6 = z6 ? (1.0f - umVar4.d(z)) * umVar3.c : umVar3.d(this.E);
+        boolean z7 = this.R;
+        float f34 = d6 * ((z7 && this.E) ? 1.0f : d4);
         RectF rectF = this.r;
         int[] iArr = this.o0;
         float[] fArr = this.x;
-        if ((f34 > 0.0f || (z8 && this.E)) && a(this.b, fArr)) {
+        if ((f34 > 0.0f || (z7 && this.E)) && a(this.b, fArr)) {
             float f35 = fArr[0];
             float f36 = fArr[1];
             f = 255.0f;
             f2 = 0.0f;
             rectF.set(f35 - pl.M(22.0f), f36 - pl.M(22.0f), pl.M(22.0f) + f35, pl.M(22.0f) + f36);
-            boolean z9 = this.L0;
-            float f37 = z9 ? umVar4.c : 0.0f;
-            if (z9) {
+            boolean z8 = this.L0;
+            float f37 = z8 ? umVar4.c : 0.0f;
+            if (z8) {
                 f35 = fArr[0];
                 f36 = fArr[1];
                 f4 = f37 * 30.0f;
@@ -776,7 +776,7 @@ public final class gp3 extends View {
                     f4 = (-90.0f) * (1.0f - f34);
                     T1 = pl.T1(0.35f, 1.0f, f34);
                 } else {
-                    T1 = pl.T1(0.5f, 1.0f, k63.k.getInterpolation(f34));
+                    T1 = pl.T1(0.5f, 1.0f, j63.k.getInterpolation(f34));
                     f4 = 0.0f;
                 }
             }
@@ -800,30 +800,30 @@ public final class gp3 extends View {
             canvas.save();
             if (this.W == null) {
                 try {
-                    l79 l79Var2 = new l79(R.raw.chat_audio_record_delete_outline, pl.M(28.0f), pl.M(28.0f), false, null);
-                    this.W = l79Var2;
-                    l79Var2.F(true);
+                    u89 u89Var2 = new u89(R.raw.chat_audio_record_delete_outline, pl.M(28.0f), pl.M(28.0f), false, null);
+                    this.W = u89Var2;
+                    u89Var2.F(true);
                     this.W.N(this);
                     this.W.J(0, false, false);
                     this.a0 = 0;
                 } catch (Throwable unused) {
-                    l79Var = null;
+                    u89Var = null;
                 }
             }
-            l79Var = this.W;
-            if (l79Var != null) {
+            u89Var = this.W;
+            if (u89Var != null) {
                 canvas.rotate(f4 * 0.25f, f35, f36);
                 canvas.scale(f39, f39, f35, f36);
                 if (this.a0 != paint2.getColor()) {
                     this.a0 = paint2.getColor();
-                    l79Var.setColorFilter(new PorterDuffColorFilter(this.a0 | (-16777216), PorterDuff.Mode.SRC_IN));
+                    u89Var.setColorFilter(new PorterDuffColorFilter(this.a0 | (-16777216), PorterDuff.Mode.SRC_IN));
                 }
                 int M = pl.M(14.0f);
                 int i6 = (int) f35;
                 int i7 = (int) f36;
-                l79Var.setBounds(i6 - M, i7 - M, i6 + M, i7 + M);
-                l79Var.setAlpha(paint2.getAlpha());
-                l79Var.draw(canvas);
+                u89Var.setBounds(i6 - M, i7 - M, i6 + M, i7 + M);
+                u89Var.setAlpha(paint2.getAlpha());
+                u89Var.draw(canvas);
             } else {
                 canvas.rotate(f4, f35, f36);
                 this.V.rewind();
@@ -853,7 +853,7 @@ public final class gp3 extends View {
             fp3 fp3Var = this.d1;
             float[] fArr2 = this.z0;
             if (fp3Var != null) {
-                ChatActivityEnterView chatActivityEnterView = ((dp3) ((ap3) fp3Var).b).f.a;
+                ChatActivityEnterView chatActivityEnterView = ((dp3) ((ap3) fp3Var).a).f.a;
                 chatActivityEnterView.H1 = SystemClock.uptimeMillis() + 1500;
                 if (chatActivityEnterView.H0(fArr2)) {
                     z2 = true;
@@ -875,8 +875,8 @@ public final class gp3 extends View {
                         height = f45 - i9;
                         O2 = f46;
                     }
-                    float d8 = this.H.d(this.L != 0 ? true : z3);
-                    float d9 = this.I.d(this.L != 1 ? true : z3);
+                    float d7 = this.H.d(this.L != 0 ? true : z3);
+                    float d8 = this.I.d(this.L != 1 ? true : z3);
                     j = this.b1;
                     um umVar5 = this.J;
                     int i10 = i;
@@ -891,8 +891,8 @@ public final class gp3 extends View {
                     } else {
                         f7 = O2;
                         float f47 = f2;
-                        float d10 = x07.d(uptimeMillis - j, this.c1, 1.0f, f47);
-                        if (d10 >= 1.0f) {
+                        float x2 = wx6.x(uptimeMillis - j, this.c1, 1.0f, f47);
+                        if (x2 >= 1.0f) {
                             f8 = width;
                             this.b1 = 0L;
                             this.L = 2;
@@ -905,11 +905,11 @@ public final class gp3 extends View {
                         } else {
                             f8 = width;
                             f9 = f47;
-                            interpolation = k63.j.getInterpolation(d10);
+                            interpolation = j63.j.getInterpolation(x2);
                         }
                     }
-                    float d11 = interpolation < f9 ? interpolation : umVar5.d(this.L == 2 ? true : z3);
-                    float interpolation2 = k63.k.getInterpolation(Math.min(1.0f, d4));
+                    float d9 = interpolation < f9 ? interpolation : umVar5.d(this.L == 2 ? true : z3);
+                    float interpolation2 = j63.k.getInterpolation(Math.min(1.0f, d4));
                     if (!this.A0 || this.L0) {
                         f10 = 1.0f;
                         f11 = 1.0f;
@@ -919,8 +919,8 @@ public final class gp3 extends View {
                     }
                     float f48 = f11 * (this.Q != 2 ? f10 - (0.08f * f5) : f10);
                     float f49 = f7 * f48;
-                    boolean z10 = z2;
-                    cos = !this.A0 ? (float) (0.5d - (Math.cos(x07.d(this.H0 - this.F0, 340.0f, 1.0f, 0.0f) * 3.141592653589793d) * 0.5d)) : 1.0f;
+                    boolean z9 = z2;
+                    cos = !this.A0 ? (float) (0.5d - (Math.cos(wx6.x(this.H0 - this.F0, 340.0f, 1.0f, 0.0f) * 3.141592653589793d) * 0.5d)) : 1.0f;
                     this.m1 = f8;
                     this.n1 = height;
                     if (cos >= 1.0f) {
@@ -934,24 +934,24 @@ public final class gp3 extends View {
                     float f50 = f49;
                     f13 = height;
                     f14 = interpolation;
-                    f15 = d11;
+                    f15 = d9;
                     this.s.set(f12 - pl.M(24.0f), f13 - pl.M(24.0f), pl.M(24.0f) + f12, pl.M(24.0f) + f13);
                     min = (!this.A0 || this.L0) ? !this.y ? 1.0f : d4 : Math.min(1.0f, d4 * 1.6f);
                     d = !this.L0 ? umVar4.d(true) : 0.0f;
                     float f51 = this.O;
-                    z4 = en4.z(0.0f, f51, 0.25f, f51);
-                    this.O = z4;
-                    if (z4 <= 0.01f) {
-                        f16 = d8;
+                    A = tg4.A(0.0f, f51, 0.25f, f51);
+                    this.O = A;
+                    if (A <= 0.01f) {
+                        f16 = d7;
                         float O3 = (pl.O(0.3f) * ((float) Math.sin(uptimeMillis / 240.0d))) + (pl.O(1.8f) * this.O) + pl.O(0.8f) + f50;
                         j2 = uptimeMillis;
-                        int f52 = (int) zzb.f(this.O, 0.3f, 0.22f, min * f);
+                        int A2 = (int) wub.A(this.O, 0.3f, 0.22f, min * f);
                         Paint paint3 = this.f;
-                        paint3.setAlpha(f52);
+                        paint3.setAlpha(A2);
                         canvas.drawCircle(f12, f13, O3, paint3);
                     } else {
                         j2 = uptimeMillis;
-                        f16 = d8;
+                        f16 = d7;
                     }
                     if (this.L0 || min >= 1.0f) {
                         umVar2 = umVar;
@@ -981,7 +981,7 @@ public final class gp3 extends View {
                     canvas.drawCircle(f19, f20, f50, paint4);
                     paint4.setColor(color2);
                     paint4.setAlpha(alpha);
-                    float f53 = f21 * cos;
+                    float f52 = f21 * cos;
                     if (interpolation < f9) {
                         d2 = 1.0f - f14;
                     } else if (this.L0) {
@@ -989,26 +989,26 @@ public final class gp3 extends View {
                     } else {
                         d2 = 1.0f - umVar6.d((this.L == 2 && this.l1) ? true : z3);
                     }
-                    f22 = f53 * d2;
+                    f22 = f52 * d2;
                     if (f22 > 0.01f || this.q0 == 0) {
                         f23 = f21;
                         f24 = d;
                         f25 = f18;
                         f26 = 0.62f;
                     } else {
-                        boolean z11 = this.p0;
+                        boolean z10 = this.p0;
                         Paint paint5 = this.f0;
-                        if (z11) {
+                        if (z10) {
                             f26 = 0.62f;
                             LinearGradient linearGradient = this.s0;
                             f25 = f18;
                             Paint paint6 = this.v0;
                             f27 = 0.4f;
                             Paint paint7 = this.w0;
-                            if (linearGradient == null || this.y0 != z11) {
-                                this.y0 = z11;
+                            if (linearGradient == null || this.y0 != z10) {
+                                this.y0 = z10;
                                 f23 = f21;
-                                LinearGradient linearGradient2 = new LinearGradient(-1.0f, 0.0f, 1.0f, 0.0f, new int[]{this.r0, z11 ? hp3.e(-13649665) : -15363400, this.q0}, (float[]) null, Shader.TileMode.MIRROR);
+                                LinearGradient linearGradient2 = new LinearGradient(-1.0f, 0.0f, 1.0f, 0.0f, new int[]{this.r0, z10 ? hp3.e(-13649665) : -15363400, this.q0}, (float[]) null, Shader.TileMode.MIRROR);
                                 this.s0 = linearGradient2;
                                 paint5.setShader(linearGradient2);
                                 f32 = f22;
@@ -1024,11 +1024,11 @@ public final class gp3 extends View {
                                 f23 = f21;
                                 f32 = f22;
                             }
-                            float f54 = (j2 % 5000) / 5000.0f;
+                            float f53 = (j2 % 5000) / 5000.0f;
                             Matrix matrix = this.x0;
-                            matrix.setTranslate(f54 * 4.0f, 0.0f);
-                            float f55 = 2.6f * f50;
-                            matrix.postScale(f55, f55);
+                            matrix.setTranslate(f53 * 4.0f, 0.0f);
+                            float f54 = 2.6f * f50;
+                            matrix.postScale(f54, f54);
                             matrix.postRotate(35.0f);
                             matrix.postTranslate(f19, f20);
                             this.s0.setLocalMatrix(matrix);
@@ -1036,10 +1036,10 @@ public final class gp3 extends View {
                             paint5.setAlpha(i13);
                             canvas.drawCircle(f19, f20, f50, paint5);
                             f24 = d;
-                            float sin = 0.06f * f50 * ((float) Math.sin(f54 * 3.141592653589793d * 2.0d));
-                            float f56 = f50 * 0.62f;
-                            matrix.setScale(1.35f * f50, f56);
-                            matrix.postTranslate(f19 + sin, f20 - f56);
+                            float sin = 0.06f * f50 * ((float) Math.sin(f53 * 3.141592653589793d * 2.0d));
+                            float f55 = f50 * 0.62f;
+                            matrix.setScale(1.35f * f50, f55);
+                            matrix.postTranslate(f19 + sin, f20 - f55);
                             this.t0.setLocalMatrix(matrix);
                             paint6.setAlpha(i13);
                             canvas.drawCircle(f19, f20, f50, paint6);
@@ -1050,12 +1050,12 @@ public final class gp3 extends View {
                             paint7.setAlpha(i13);
                             canvas.drawCircle(f19, f20, f50 - pl.O(0.4f), paint7);
                             if (cos < 1.0f && this.J0 != null) {
-                                float f57 = cos / 0.5f;
-                                min2 = 1.0f - Math.min(1.0f, f57);
+                                float f56 = cos / 0.5f;
+                                min2 = 1.0f - Math.min(1.0f, f56);
                                 if (min2 <= 0.0f) {
                                     int intrinsicWidth = this.J0.getIntrinsicWidth();
                                     int intrinsicHeight = this.J0.getIntrinsicHeight();
-                                    float T13 = pl.T1(1.0f, 0.6f, Math.min(1.0f, f57));
+                                    float T13 = pl.T1(1.0f, 0.6f, Math.min(1.0f, f56));
                                     canvas.save();
                                     canvas.scale(T13, T13, f19, f20);
                                     int i14 = (int) (f19 - (intrinsicWidth / f25));
@@ -1066,15 +1066,15 @@ public final class gp3 extends View {
                                     canvas.restore();
                                 } else {
                                     f28 = 1.0f;
-                                    float g = cos < f28 ? 1.0f : dq1.g(cos, f27, 0.6f, 0.0f);
+                                    float B = cos < f28 ? 1.0f : zt2.B(cos, f27, 0.6f, 0.0f);
                                     if (this.L0) {
                                         view = null;
                                     } else {
                                         ?? r2 = this.c;
-                                        if (op8.A(r2)) {
+                                        if (xq8.A(r2)) {
                                             for (?? r32 = z3; r32 < r2.getChildCount(); r32++) {
                                                 View childAt = r2.getChildAt(r32);
-                                                if ((childAt instanceof k02) && childAt.getWidth() > 0) {
+                                                if ((childAt instanceof j02) && childAt.getWidth() > 0) {
                                                     view2 = childAt;
                                                     break;
                                                 }
@@ -1083,10 +1083,10 @@ public final class gp3 extends View {
                                         view2 = null;
                                         view = view2;
                                     }
-                                    z5 = this.L0;
-                                    if (z5 || view == null || f24 <= 0.0f) {
+                                    z4 = this.L0;
+                                    if (z4 || view == null || f24 <= 0.0f) {
                                         f29 = f24;
-                                        if (z5 && (drawable = this.J0) != null && f29 > 0.0f) {
+                                        if (z4 && (drawable = this.J0) != null && f29 > 0.0f) {
                                             int intrinsicWidth2 = drawable.getIntrinsicWidth();
                                             int intrinsicHeight2 = this.J0.getIntrinsicHeight();
                                             float T14 = pl.T1(0.6f, 1.0f, f29);
@@ -1106,37 +1106,37 @@ public final class gp3 extends View {
                                         float T15 = pl.T1(0.6f, 1.0f, f29);
                                         int saveLayerAlpha = canvas.saveLayerAlpha(f19 - f50, f20 - f50, f19 + f50, f20 + f50, (int) (f29 * f * f23));
                                         canvas.scale(T15, T15, f19, f20);
-                                        ep9.m(view.getHeight(), f25, f20, f19 - (view.getWidth() / f25), canvas);
+                                        io9.m(view.getHeight(), f25, f20, f19 - (view.getWidth() / f25), canvas);
                                         view.draw(canvas);
                                         canvas.restoreToCount(saveLayerAlpha);
                                     }
                                     if (i3 >= 0) {
                                         canvas.restoreToCount(i3);
                                     }
-                                    if (f16 <= 0.0f || d9 > 0.0f) {
-                                        float max = d9 / Math.max(0.001f, f16 + d9);
+                                    if (f16 <= 0.0f || d8 > 0.0f) {
+                                        float max = d8 / Math.max(0.001f, f16 + d8);
                                         r3 = z3;
                                         while (r3 < 3) {
-                                            double d12 = j2;
-                                            double d13 = (double) r3;
+                                            double d10 = j2;
+                                            double d11 = (double) r3;
                                             int i18 = r3;
-                                            float sin2 = (((float) Math.sin((d12 / 260.0d) + d13)) * 0.05f) + dq1.h((float) Math.sin((1.9d * d13) + (d12 / ((r3 * 37) + 150.0d))), 0.18f, f26, this.M, 0.28f);
+                                            float sin2 = (((float) Math.sin((d10 / 260.0d) + d11)) * 0.05f) + cq1.h((float) Math.sin((1.9d * d11) + (d10 / ((r3 * 37) + 150.0d))), 0.18f, f26, this.M, 0.28f);
                                             float[] fArr3 = this.P;
-                                            fArr3[i18] = en4.z(Math.max(0.2f, Math.min(1.0f, sin2)), fArr3[i18], 0.3f, fArr3[i18]);
-                                            float max2 = (((float) Math.max(0.0d, Math.sin((d12 / 200.0d) - (0.9d * d13)))) * 0.45f) + 0.55f;
+                                            fArr3[i18] = tg4.A(Math.max(0.2f, Math.min(1.0f, sin2)), fArr3[i18], 0.3f, fArr3[i18]);
+                                            float max2 = (((float) Math.max(0.0d, Math.sin((d10 / 200.0d) - (0.9d * d11)))) * 0.45f) + 0.55f;
                                             float O4 = pl.O(3.2f) * f48;
                                             float T16 = pl.T1((pl.O(10.0f) * fArr3[i18]) + pl.O(6.5f), pl.O(4.2f), max) * f48;
                                             float T17 = (pl.T1(pl.O(6.0f), pl.O(6.5f), max) * (i18 - 1) * f48) + f19;
-                                            float f58 = O4 / 2.0f;
-                                            float f59 = T16 / 2.0f;
+                                            float f57 = O4 / 2.0f;
+                                            float f58 = T16 / 2.0f;
                                             RectF rectF2 = this.w;
-                                            rectF2.set(T17 - f58, f20 - f59, T17 + f58, f59 + f20);
-                                            float f60 = f16;
-                                            int T18 = (int) (pl.T1(1.0f, max2, max) * Math.max(f60, d9) * (1.0f - f29) * f17 * f * g);
+                                            rectF2.set(T17 - f57, f20 - f58, T17 + f57, f58 + f20);
+                                            float f59 = f16;
+                                            int T18 = (int) (pl.T1(1.0f, max2, max) * Math.max(f59, d8) * (1.0f - f29) * f17 * f * B);
                                             Paint paint8 = this.h;
                                             paint8.setAlpha(T18);
-                                            canvas.drawRoundRect(rectF2, f58, f58, paint8);
-                                            f16 = f60;
+                                            canvas.drawRoundRect(rectF2, f57, f57, paint8);
+                                            f16 = f59;
                                             r3 = i18 + 1;
                                             f26 = 0.62f;
                                         }
@@ -1153,19 +1153,19 @@ public final class gp3 extends View {
                                         float T19 = pl.T1(0.7f, 1.0f, d3) * pl.O(8.5f);
                                         this.Q0.set(f19 - T19, f20 - T19, f19 + T19, T19 + f20);
                                         long j5 = j2 - this.R0;
-                                        float f61 = ((j5 % 1400) / 1400.0f) * 2.0f;
-                                        float min5 = Math.min(1.0f, f61);
-                                        float z12 = zzb.z(min5, 2.0f, 3.0f, min5 * min5);
-                                        float max3 = Math.max(0.0f, f61 - 1.0f);
-                                        float f62 = ((j5 / 1400) % 18) * 220.0f;
-                                        float z13 = (zzb.z(max3, 2.0f, 3.0f, max3 * max3) * 220.0f) + f62;
-                                        canvas.drawArc(this.Q0, (((((j5 % 6000) / 6000.0f) * 360.0f) * 5.0f) + z13) % 360.0f, (((z12 * 220.0f) + f62) + 30.0f) - z13, false, paint9);
+                                        float f60 = ((j5 % 1400) / 1400.0f) * 2.0f;
+                                        float min5 = Math.min(1.0f, f60);
+                                        float B2 = wub.B(min5, 2.0f, 3.0f, min5 * min5);
+                                        float max3 = Math.max(0.0f, f60 - 1.0f);
+                                        float f61 = ((j5 / 1400) % 18) * 220.0f;
+                                        float B3 = (wub.B(max3, 2.0f, 3.0f, max3 * max3) * 220.0f) + f61;
+                                        canvas.drawArc(this.Q0, (((((j5 % 6000) / 6000.0f) * 360.0f) * 5.0f) + B3) % 360.0f, (((B2 * 220.0f) + f61) + 30.0f) - B3, false, paint9);
                                     }
                                     if (f15 > 0.0f) {
                                         Drawable drawable2 = this.n;
                                         int intrinsicWidth3 = drawable2.getIntrinsicWidth();
                                         int intrinsicHeight3 = drawable2.getIntrinsicHeight();
-                                        if (z10) {
+                                        if (z9) {
                                             i5 = i10;
                                             i4 = i11;
                                         } else {
@@ -1185,7 +1185,7 @@ public final class gp3 extends View {
                                         if (T110 != f30) {
                                             canvas.scale(T110, T110, (intrinsicWidth3 / 2.0f) + i5, (intrinsicHeight3 / 2.0f) + i4);
                                         }
-                                        drawable2.setAlpha((int) zzb.B(f15, f, f31, f17));
+                                        drawable2.setAlpha((int) wub.C(f15, f, f31, f17));
                                         drawable2.draw(canvas);
                                         canvas.restore();
                                     }
@@ -1196,11 +1196,11 @@ public final class gp3 extends View {
                             }
                             if (this.L0) {
                             }
-                            z5 = this.L0;
-                            if (z5) {
+                            z4 = this.L0;
+                            if (z4) {
                             }
                             f29 = f24;
-                            if (z5) {
+                            if (z4) {
                                 int intrinsicWidth22 = drawable.getIntrinsicWidth();
                                 int intrinsicHeight22 = this.J0.getIntrinsicHeight();
                                 float T142 = pl.T1(0.6f, 1.0f, f29);
@@ -1217,7 +1217,7 @@ public final class gp3 extends View {
                             }
                             if (f16 <= 0.0f) {
                             }
-                            float max4 = d9 / Math.max(0.001f, f16 + d9);
+                            float max4 = d8 / Math.max(0.001f, f16 + d8);
                             r3 = z3;
                             while (r3 < 3) {
                             }
@@ -1245,8 +1245,8 @@ public final class gp3 extends View {
                     }
                     f27 = 0.4f;
                     if (cos < 1.0f) {
-                        float f572 = cos / 0.5f;
-                        min2 = 1.0f - Math.min(1.0f, f572);
+                        float f562 = cos / 0.5f;
+                        min2 = 1.0f - Math.min(1.0f, f562);
                         if (min2 <= 0.0f) {
                         }
                     }
@@ -1255,17 +1255,17 @@ public final class gp3 extends View {
                     }
                     if (this.L0) {
                     }
-                    z5 = this.L0;
-                    if (z5) {
+                    z4 = this.L0;
+                    if (z4) {
                     }
                     f29 = f24;
-                    if (z5) {
+                    if (z4) {
                     }
                     if (i3 >= 0) {
                     }
                     if (f16 <= 0.0f) {
                     }
-                    float max42 = d9 / Math.max(0.001f, f16 + d9);
+                    float max42 = d8 / Math.max(0.001f, f16 + d8);
                     r3 = z3;
                     while (r3 < 3) {
                     }
@@ -1280,8 +1280,8 @@ public final class gp3 extends View {
             z2 = false;
             if (z2) {
             }
-            float d82 = this.H.d(this.L != 0 ? true : z3);
-            float d92 = this.I.d(this.L != 1 ? true : z3);
+            float d72 = this.H.d(this.L != 0 ? true : z3);
+            float d82 = this.I.d(this.L != 1 ? true : z3);
             j = this.b1;
             um umVar52 = this.J;
             int i102 = i;
@@ -1292,14 +1292,14 @@ public final class gp3 extends View {
             }
             if (interpolation < f9) {
             }
-            float interpolation22 = k63.k.getInterpolation(Math.min(1.0f, d4));
+            float interpolation22 = j63.k.getInterpolation(Math.min(1.0f, d4));
             if (this.A0) {
             }
             f10 = 1.0f;
             f11 = 1.0f;
             float f482 = f11 * (this.Q != 2 ? f10 - (0.08f * f5) : f10);
             float f492 = f7 * f482;
-            boolean z102 = z2;
+            boolean z92 = z2;
             if (!this.A0) {
             }
             this.m1 = f8;
@@ -1309,16 +1309,16 @@ public final class gp3 extends View {
             float f502 = f492;
             f13 = height;
             f14 = interpolation;
-            f15 = d11;
+            f15 = d9;
             this.s.set(f12 - pl.M(24.0f), f13 - pl.M(24.0f), pl.M(24.0f) + f12, pl.M(24.0f) + f13);
             if (this.A0) {
             }
             if (!this.L0) {
             }
             float f512 = this.O;
-            z4 = en4.z(0.0f, f512, 0.25f, f512);
-            this.O = z4;
-            if (z4 <= 0.01f) {
+            A = tg4.A(0.0f, f512, 0.25f, f512);
+            this.O = A;
+            if (A <= 0.01f) {
             }
             if (this.L0) {
             }
@@ -1338,10 +1338,10 @@ public final class gp3 extends View {
             canvas.drawCircle(f19, f20, f502, paint42);
             paint42.setColor(color22);
             paint42.setAlpha(alpha2);
-            float f532 = f21 * cos;
+            float f522 = f21 * cos;
             if (interpolation < f9) {
             }
-            f22 = f532 * d2;
+            f22 = f522 * d2;
             if (f22 > 0.01f) {
             }
             f23 = f21;
@@ -1356,17 +1356,17 @@ public final class gp3 extends View {
             }
             if (this.L0) {
             }
-            z5 = this.L0;
-            if (z5) {
+            z4 = this.L0;
+            if (z4) {
             }
             f29 = f24;
-            if (z5) {
+            if (z4) {
             }
             if (i3 >= 0) {
             }
             if (f16 <= 0.0f) {
             }
-            float max422 = d92 / Math.max(0.001f, f16 + d92);
+            float max422 = d82 / Math.max(0.001f, f16 + d82);
             r3 = z3;
             while (r3 < 3) {
             }

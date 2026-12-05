@@ -9,7 +9,7 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class zzch {
     public zzch() {
@@ -45,9 +45,9 @@ public final class zzch {
     }
 
     private static final Map zzb() {
-        q28[] q28VarArr = {new q28(0, zzvs.zzb), new q28(1, zzvs.zzc), new q28(2, zzvs.zzd), new q28(3, zzvs.zze), new q28(4, zzvs.zzf), new q28(5, zzvs.zzg), new q28(6, zzvs.zzh), new q28(7, zzvs.zzi), new q28(8, zzvs.zzj), new q28(9, zzvs.zzk), new q28(10, zzvs.zzl), new q28(11, zzvs.zzm), new q28(12, zzvs.zzn), new q28(13, zzvs.zzo), new q28(14, zzvs.zzp), new q28(15, zzvs.zzq)};
-        LinkedHashMap linkedHashMap = new LinkedHashMap(vo6.b(16));
-        vo6.d(linkedHashMap, q28VarArr);
+        y38[] y38VarArr = {new y38(0, zzvs.zzb), new y38(1, zzvs.zzc), new y38(2, zzvs.zzd), new y38(3, zzvs.zze), new y38(4, zzvs.zzf), new y38(5, zzvs.zzg), new y38(6, zzvs.zzh), new y38(7, zzvs.zzi), new y38(8, zzvs.zzj), new y38(9, zzvs.zzk), new y38(10, zzvs.zzl), new y38(11, zzvs.zzm), new y38(12, zzvs.zzn), new y38(13, zzvs.zzo), new y38(14, zzvs.zzp), new y38(15, zzvs.zzq)};
+        LinkedHashMap linkedHashMap = new LinkedHashMap(fp6.b(16));
+        fp6.d(linkedHashMap, y38VarArr);
         linkedHashMap.put(17, zzvs.zzs);
         linkedHashMap.put(16, zzvs.zzr);
         int i = Build.VERSION.SDK_INT;

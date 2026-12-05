@@ -1,33 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zw5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l7 b;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-    public /* synthetic */ zw5(l7 l7Var, byte b) {
-        this.a = b;
-        this.b = l7Var;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class zw5 implements da6 {
+    public final /* synthetic */ ax5 a;
+
+    public zw5(ax5 ax5Var) {
+        this.a = ax5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        l7 l7Var = this.b;
-        switch (b) {
-            case 0:
-                pl.G3(l7Var);
-                break;
-            case 1:
-                pl.G3(l7Var);
-                break;
-            case 2:
-                pl.G3(l7Var);
-                break;
-            default:
-                pl.G3(l7Var);
-                break;
+    @Override // da6
+    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
+        int i;
+        mg1 mg1Var = this.a.a.c.Z1;
+        if (mg1Var != null) {
+            TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = new TLRPC.TL_channelAdminLogEvent();
+            TLRPC.TL_channelAdminLogEventActionExportedInviteEdit tL_channelAdminLogEventActionExportedInviteEdit = new TLRPC.TL_channelAdminLogEventActionExportedInviteEdit();
+            tL_channelAdminLogEventActionExportedInviteEdit.new_invite = tL_chatInviteExported;
+            tL_channelAdminLogEventActionExportedInviteEdit.prev_invite = tL_chatInviteExported;
+            tL_channelAdminLogEvent.action = tL_channelAdminLogEventActionExportedInviteEdit;
+            tL_channelAdminLogEvent.date = (int) (System.currentTimeMillis() / 1000);
+            xg1 xg1Var = mg1Var.a;
+            tL_channelAdminLogEvent.user_id = nic.h(xg1Var.getAccountInstance().a).n;
+            i = ((e) xg1Var).currentAccount;
+            if (new e97(i, tL_channelAdminLogEvent, xg1Var.p0, xg1Var.o0, xg1Var.f, xg1Var.U, true).U >= 0) {
+                xg1Var.O0();
+                xg1Var.F.f();
+                xg1Var.Y0();
+            }
         }
+    }
+
+    @Override // da6
+    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+    }
+
+    @Override // da6
+    public final void c(TLObject tLObject) {
     }
 }

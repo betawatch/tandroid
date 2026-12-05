@@ -1,33 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class tjd extends ar2 {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ cr2 h;
+public final class tjd extends zjd {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ zjd w;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ tjd(cr2 cr2Var, byte b) {
-        super(cr2Var, (char) 0);
-        this.f = b;
-        this.h = cr2Var;
+    public tjd(zjd zjdVar, int i, int i2) {
+        super((byte) 3);
+        this.w = zjdVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    @Override // ar2
-    public final Object b(int i) {
-        byte b = this.f;
-        cr2 cr2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = cr2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new tkd(cr2Var, i);
-            default:
-                Object[] objArr2 = cr2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        jhf.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override // hcd
+    public final Object[] r() {
+        return this.w.r();
+    }
+
+    @Override // hcd
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // hcd
+    public final int t() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override // zjd, java.util.List
+    /* renamed from: z */
+    public final zjd subList(int i, int i2) {
+        jhf.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

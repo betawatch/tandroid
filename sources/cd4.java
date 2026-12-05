@@ -1,66 +1,22 @@
 // default package
 
-import java.util.ArrayList;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class cd4 {
-    public final yc4 a;
-    public final long c;
-    public long d;
-    public long e;
-    public long f;
-    public long g;
-    public boolean h;
-    public float j;
-    public float k;
-    public float m;
-    public float n;
-    public float o;
-    public long p;
-    public final /* synthetic */ dd4 q;
-    public final long b = dd4.g.nextLong();
-    public final ArrayList i = new ArrayList();
-    public float l = Float.MAX_VALUE;
-
-    public cd4(dd4 dd4Var, yc4 yc4Var, long j) {
-        this.q = dd4Var;
-        this.a = yc4Var;
-        this.p = j;
-        this.f = j;
-        this.c = j;
-        b(yc4Var, j);
+public final class cd4 implements kr4 {
+    @Override // kr4
+    public final void a() {
+        gd4.b = SystemClock.elapsedRealtime();
     }
 
-    public final void a(long j) {
-        long j2 = this.f;
-        if (j2 < 0 || this.h) {
-            return;
+    @Override // kr4
+    public final void b() {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = gd4.b;
+        if (j != 0 && elapsedRealtime - j > 300000) {
+            gd4.c = elapsedRealtime;
         }
-        this.d = (j - j2) + this.d;
-        this.e = Math.max(0L, Math.min(j, this.q.f + 15000) - this.f) + this.e;
-        this.f = j;
-    }
-
-    public final void b(yc4 yc4Var, long j) {
-        float f = yc4Var.g;
-        float f2 = yc4Var.f;
-        float f3 = this.m;
-        if (f3 > 0.0f && (f2 > this.o || f < this.n)) {
-            if (j - this.p >= 300) {
-                this.i.add(new float[]{this.l, f3});
-            }
-            this.l = Float.MAX_VALUE;
-            this.m = 0.0f;
-            this.p = j;
-        }
-        float f4 = this.l;
-        this.n = f2;
-        this.l = Math.min(f4, f2);
-        float f5 = this.m;
-        this.o = f;
-        this.m = Math.max(f5, f);
-        this.j = yc4Var.h;
-        this.k = yc4Var.i;
+        gd4.b = 0L;
     }
 }

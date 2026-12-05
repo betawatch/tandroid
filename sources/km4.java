@@ -1,26 +1,32 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
+import java.io.File;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class km4 {
-    public long a;
-    public Object b;
-    public Serializable c;
-    public Object d;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class km4 implements tu4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Context b;
 
-    public final void a(p16 p16Var, boolean z) {
-        sc5 sc5Var = (sc5) this.d;
-        if (((p16) this.c) != p16Var) {
-            pl.r(sc5Var);
-            this.c = p16Var;
-            if (z) {
-                ((l9d) this.b).a(p16Var);
-            }
-            if (p16Var == p16.b || p16Var == p16.c) {
-                pl.f3(sc5Var, this.a);
-            }
+    public /* synthetic */ km4(Context context, byte b) {
+        this.a = b;
+        this.b = context;
+    }
+
+    @Override // tu4
+    public final Object invoke() {
+        byte b = this.a;
+        Context context = this.b;
+        switch (b) {
+            case 0:
+                File a = xpe.a(context, "firebaseSessions/sessionConfigsDataStore.data");
+                lm4.b(a);
+                return a;
+            default:
+                File a2 = xpe.a(context, "firebaseSessions/sessionDataStore.data");
+                lm4.b(a2);
+                return a2;
         }
     }
 }

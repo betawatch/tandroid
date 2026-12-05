@@ -7,7 +7,7 @@ import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.Shader;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
 public final class ss2 extends qs2 {
     public int d;
@@ -20,23 +20,23 @@ public final class ss2 extends qs2 {
         this.f = b;
     }
 
-    @Override // f2d
-    public final void F(Canvas canvas, t1d t1dVar) {
+    @Override // v3d
+    public final void D(Canvas canvas, j3d j3dVar) {
         switch (this.f) {
             case 0:
-                h(canvas, t1dVar, t1dVar.b(), -16777216);
+                h(canvas, j3dVar, j3dVar.b(), -16777216);
                 break;
             default:
-                h(canvas, t1dVar, t1dVar.e(), t1dVar.j);
+                h(canvas, j3dVar, j3dVar.e(), j3dVar.j);
                 break;
         }
     }
 
-    public final void h(Canvas canvas, t1d t1dVar, int i, int i2) {
-        f(t1dVar.k, t1dVar);
+    public final void h(Canvas canvas, j3d j3dVar, int i, int i2) {
+        f(j3dVar.k, j3dVar);
         Paint paint = (Paint) this.a;
         Shader shader = paint.getShader();
-        BitmapShader bitmapShader = ((dia) this.b).d;
+        BitmapShader bitmapShader = ((kja) this.b).d;
         if (shader != bitmapShader) {
             paint.setShader(bitmapShader);
         }
@@ -46,6 +46,6 @@ public final class ss2 extends qs2 {
             paint.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.DST_OVER));
         }
         paint.setColor(i);
-        c(canvas, t1dVar);
+        c(canvas, j3dVar);
     }
 }

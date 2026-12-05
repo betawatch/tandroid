@@ -1,45 +1,66 @@
 // default package
 
-import android.view.View;
+import android.graphics.Rect;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class xuc implements tu3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dvc b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class xuc {
+    public boolean d;
+    public boolean e;
+    public int[] f;
+    public int g;
+    public int h;
+    public Rect i;
+    public long b = -9223372036854775807L;
+    public long c = -9223372036854775807L;
+    public final int[] a = new int[4];
+    public int j = -1;
+    public int k = -1;
 
-    public /* synthetic */ xuc(dvc dvcVar, byte b) {
-        this.a = b;
-        this.b = dvcVar;
+    public static int a(int[] iArr, int i) {
+        return (i < 0 || i >= iArr.length) ? iArr[0] : iArr[i];
     }
 
-    @Override // tu3
-    public final void a(nva nvaVar, float f, float f2) {
-        byte b = this.a;
-        dvc dvcVar = this.b;
-        switch (b) {
-            case 0:
-                dvcVar.C = f;
-                dvcVar.a.invalidate();
-                break;
-            case 1:
-                dvcVar.c0 = f;
-                fm1 fm1Var = dvcVar.a;
-                fm1Var.invalidate();
-                if (fm1Var.getParent() instanceof View) {
-                    ((View) fm1Var.getParent()).invalidate();
-                    break;
+    public static int c(int i, int i2) {
+        return (i & 16777215) | ((i2 * 17) << 24);
+    }
+
+    public final void b(af1 af1Var, boolean z, Rect rect, int[] iArr) {
+        int i;
+        int i2;
+        int width = rect.width();
+        int height = rect.height();
+        int i3 = !z ? 1 : 0;
+        int i4 = i3 * width;
+        while (true) {
+            int i5 = 0;
+            do {
+                int i6 = 0;
+                for (int i7 = 1; i6 < i7 && i7 <= 64; i7 <<= 2) {
+                    if (af1Var.b() < 4) {
+                        i = -1;
+                        i2 = 0;
+                        break;
+                    }
+                    i6 = (i6 << 4) | af1Var.f(4);
                 }
-                break;
-            default:
-                dvcVar.a0 = f;
-                fm1 fm1Var2 = dvcVar.a;
-                fm1Var2.invalidate();
-                if (fm1Var2.getParent() instanceof View) {
-                    ((View) fm1Var2.getParent()).invalidate();
-                    break;
+                i = i6 & 3;
+                i2 = i6 < 4 ? width : i6 >> 2;
+                int min = Math.min(i2, width - i5);
+                if (min > 0) {
+                    int i8 = i4 + min;
+                    Arrays.fill(iArr, i4, i8, this.a[i]);
+                    i5 += min;
+                    i4 = i8;
                 }
-                break;
+            } while (i5 < width);
+            i3 += 2;
+            if (i3 >= height) {
+                return;
+            }
+            i4 = i3 * width;
+            af1Var.c();
         }
     }
 }

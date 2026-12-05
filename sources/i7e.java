@@ -1,19 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.content.res.Configuration;
+import android.os.Build;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class i7e implements xv7 {
-    public static final i7e a = new i7e();
-
-    static {
-        zzb.y(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, new lud(1)), 2)), 3)));
-    }
-
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+public abstract class i7e {
+    public static cg6 a(Configuration configuration) {
+        return Build.VERSION.SDK_INT >= 24 ? new cg6(new fg6(ji0.j(configuration))) : cg6.a(configuration.locale);
     }
 }

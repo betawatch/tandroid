@@ -1,38 +1,202 @@
 // default package
 
-import java.math.BigInteger;
+import java.io.EOFException;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ke3 implements k4a {
-    public final /* synthetic */ le3 a;
+public final class ke3 implements sx7 {
+    public final rx7 a;
+    public final long b;
+    public final long c;
+    public final ekb d;
+    public byte e;
+    public long f;
+    public long h;
+    public long n;
+    public long r;
+    public long s;
+    public long w;
+    public long x;
 
-    public ke3(le3 le3Var) {
-        this.a = le3Var;
+    public ke3(ekb ekbVar, long j, long j2, long j3, long j4, boolean z) {
+        q4f.f(j >= 0 && j2 > j);
+        this.d = ekbVar;
+        this.b = j;
+        this.c = j2;
+        if (j3 == j2 - j || z) {
+            this.f = j4;
+            this.e = (byte) 4;
+        } else {
+            this.e = (byte) 0;
+        }
+        this.a = new rx7();
     }
 
-    @Override // k4a
-    public final boolean c() {
-        return true;
+    @Override // sx7
+    public final s5a D() {
+        if (this.f != 0) {
+            return new je3(this);
+        }
+        return null;
     }
 
-    @Override // k4a
-    public final boolean d() {
-        return false;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x00cd A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00ce  */
+    /* JADX WARN: Type inference failed for: r14v0 */
+    /* JADX WARN: Type inference failed for: r14v1, types: [boolean, int, short] */
+    /* JADX WARN: Type inference failed for: r14v3 */
+    @Override // sx7
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final long o(bd3 bd3Var) {
+        long j;
+        rx7 rx7Var;
+        ?? r14;
+        long j2;
+        long j3;
+        rx7 rx7Var2;
+        long j4;
+        long j5;
+        byte b = this.e;
+        long j6 = this.c;
+        rx7 rx7Var3 = this.a;
+        if (b == 0) {
+            j = 0;
+            rx7Var = rx7Var3;
+            long j7 = bd3Var.d;
+            this.h = j7;
+            this.e = (byte) 1;
+            long j8 = j6 - 65307;
+            if (j8 > j7) {
+                return j8;
+            }
+            r14 = 0;
+        } else if (b != 1) {
+            if (b == 2) {
+                long j9 = this.r;
+                long j10 = this.s;
+                if (j9 == j10) {
+                    rx7Var2 = rx7Var3;
+                    j5 = -1;
+                    j4 = -1;
+                } else {
+                    long j11 = bd3Var.d;
+                    if (rx7Var3.b(bd3Var, j10)) {
+                        rx7Var3.a(bd3Var, false);
+                        bd3Var.f = 0;
+                        long j12 = this.n;
+                        long j13 = rx7Var3.b;
+                        long j14 = j12 - j13;
+                        j3 = 2;
+                        int i = rx7Var3.d + rx7Var3.e;
+                        if (0 > j14 || j14 >= 72000) {
+                            if (j14 < 0) {
+                                this.s = j11;
+                                this.x = j13;
+                            } else {
+                                this.r = bd3Var.d + i;
+                                this.w = j13;
+                            }
+                            long j15 = this.s;
+                            long j16 = this.r;
+                            if (j15 - j16 < 100000) {
+                                this.s = j16;
+                                rx7Var2 = rx7Var3;
+                                j4 = -1;
+                                j5 = j16;
+                            } else {
+                                rx7Var2 = rx7Var3;
+                                j4 = -1;
+                                j5 = wjc.j((((j15 - j16) * j14) / (this.x - this.w)) + (bd3Var.d - (i * (j14 <= 0 ? 2L : 1L))), j16, j15 - 1);
+                            }
+                        } else {
+                            rx7Var2 = rx7Var3;
+                            j5 = -1;
+                            j4 = -1;
+                        }
+                        if (j5 == j4) {
+                            return j5;
+                        }
+                        this.e = (byte) 3;
+                    } else {
+                        j5 = this.r;
+                        if (j5 == j11) {
+                            zt3.d("No ogg page can be found.");
+                            return 0L;
+                        }
+                        rx7Var2 = rx7Var3;
+                        j4 = -1;
+                    }
+                }
+                j3 = 2;
+                if (j5 == j4) {
+                }
+            } else {
+                if (b != 3) {
+                    if (b == 4) {
+                        return -1L;
+                    }
+                    xob.b();
+                    return 0L;
+                }
+                rx7Var2 = rx7Var3;
+                j4 = -1;
+                j3 = 2;
+            }
+            rx7 rx7Var4 = rx7Var2;
+            long j17 = j4;
+            while (true) {
+                rx7Var4.b(bd3Var, j17);
+                rx7Var4.a(bd3Var, false);
+                if (rx7Var4.b > this.n) {
+                    bd3Var.f = 0;
+                    this.e = (byte) 4;
+                    return -(this.w + j3);
+                }
+                bd3Var.l(rx7Var4.d + rx7Var4.e, false);
+                this.r = bd3Var.d;
+                this.w = rx7Var4.b;
+                j17 = -1;
+            }
+        } else {
+            j = 0;
+            rx7Var = rx7Var3;
+            r14 = 0;
+        }
+        rx7Var.a = r14;
+        rx7Var.b = j;
+        rx7Var.c = r14;
+        rx7Var.d = r14;
+        rx7Var.e = r14;
+        if (!rx7Var.b(bd3Var, -1L)) {
+            throw new EOFException();
+        }
+        rx7Var.a(bd3Var, r14);
+        bd3Var.l(rx7Var.d + rx7Var.e, r14);
+        while (true) {
+            j2 = rx7Var.b;
+            if ((rx7Var.a & 4) == 4 || !rx7Var.b(bd3Var, -1L) || bd3Var.d >= j6 || !rx7Var.a(bd3Var, true)) {
+                break;
+            }
+            try {
+                bd3Var.l(rx7Var.d + rx7Var.e, false);
+            } catch (EOFException unused) {
+            }
+        }
+        this.f = j2;
+        this.e = (byte) 4;
+        return this.h;
     }
 
-    @Override // k4a
-    public final j4a e(long j) {
-        le3 le3Var = this.a;
-        long j2 = le3Var.b;
-        BigInteger valueOf = BigInteger.valueOf((le3Var.d.i * j) / 1000000);
-        long j3 = le3Var.c;
-        m4a m4aVar = new m4a(j, hic.j((valueOf.multiply(BigInteger.valueOf(j3 - j2)).divide(BigInteger.valueOf(le3Var.f)).longValue() + j2) - 30000, le3Var.b, j3 - 1));
-        return new j4a(m4aVar, m4aVar);
-    }
-
-    @Override // k4a
-    public final long h() {
-        return (this.a.f * 1000000) / r5.d.i;
+    @Override // sx7
+    public final void p0(long j) {
+        this.n = wjc.j(j, 0L, this.f - 1);
+        this.e = (byte) 2;
+        this.r = this.b;
+        this.s = this.c;
+        this.w = 0L;
+        this.x = this.f;
     }
 }

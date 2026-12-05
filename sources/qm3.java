@@ -1,155 +1,201 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
+import android.view.MotionEvent;
 import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.TextView;
 import java.util.ArrayList;
+import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class qm3 extends LinearLayout {
-    public float a;
-    public Runnable b;
-    public mv2 c;
-    public boolean d;
-    public ValueAnimator e;
-    public final o79 f;
-    public final TextView h;
-    public final usb n;
-    public int r;
-    public int s;
-    public final int w;
+public final class qm3 extends FrameLayout implements evb {
+    public final LinearLayout a;
+    public final LinearLayout b;
+    public final om c;
+    public final ya6 d;
+    public final ImageView e;
+    public final ImageView f;
+    public final bf0 h;
+    public final hd0 n;
+    public boolean r;
 
     public qm3(Context context) {
         super(context);
-        this.r = -1;
-        this.w = ygc.t0;
-        setGravity(17);
-        setOrientation(1);
-        setOnTouchListener(new e12((byte) 6));
-        o79 o79Var = new o79(context);
-        this.f = o79Var;
-        o79Var.setScaleType(ImageView.ScaleType.CENTER);
-        addView(o79Var, sye.d(100, 100.0f, 17, 52.0f, 4.0f, 52.0f, 0.0f));
-        o79Var.setOnClickListener(new lj3(this, (byte) 2));
-        TextView textView = new TextView(context);
-        this.h = textView;
-        zt2.t(textView, wtb.m9, null, 1, 20.0f);
-        textView.setGravity(17);
-        addView(textView, sye.d(-1, -2.0f, 51, 52.0f, 10.0f, 52.0f, 0.0f));
-        usb usbVar = new usb(context);
-        this.n = usbVar;
-        usbVar.setFactory(new nm3(context, (byte) 0));
-        usbVar.setInAnimation(context, R.anim.alpha_in);
-        usbVar.setOutAnimation(context, R.anim.alpha_out);
-        addView(usbVar, sye.d(-1, -2.0f, 51, 52.0f, 7.0f, 52.0f, 0.0f));
+        setWillNotDraw(false);
+        setPadding(pl.M(9.0f), pl.M(5.0f), pl.M(9.0f), pl.M(7.0f));
+        hd0 hd0Var = new hd0(context, false);
+        this.n = hd0Var;
+        hd0Var.setStepFactor(0.56790125f);
+        hd0Var.setVisibility(8);
+        hd0Var.setCount(0);
+        bf0 bf0Var = new bf0(context);
+        this.h = bf0Var;
+        bf0Var.setVisibility(8);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.b = linearLayout;
+        linearLayout.setOrientation(1);
+        linearLayout.setPadding(ag6.a0 ? pl.M(24.0f) : 0, 0, ag6.a0 ? 0 : pl.M(24.0f), 0);
+        om omVar = new om(context);
+        this.c = omVar;
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        omVar.setEllipsize(truncateAt);
+        omVar.setTextSize(1, 14.0f);
+        omVar.setTypeface(pl.o());
+        omVar.setMaxLines(5);
+        linearLayout.addView(omVar, j0f.p(-2, -2, 0.0f, (ag6.a0 ? 5 : 3) | 48));
+        ya6 ya6Var = new ya6(context, null);
+        this.d = ya6Var;
+        ya6Var.setTextSize(1, 13.0f);
+        ya6Var.setEllipsize(truncateAt);
+        ya6Var.setMaxLines(5);
+        linearLayout.addView(ya6Var, j0f.p(-1, -2, 0.0f, 48));
+        rt7.i(omVar);
+        rt7.i(ya6Var);
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        this.a = linearLayout2;
+        linearLayout2.setOrientation(0);
+        if (ag6.a0) {
+            linearLayout2.addView(linearLayout, j0f.d(-1, -1.0f, 16, 7.0f, 0.0f, 7.0f, 0.0f));
+            linearLayout2.addView(hd0Var, j0f.d(0, -1.0f, 16, 0.0f, 0.0f, -2.0f, 0.0f));
+            linearLayout2.addView(bf0Var, j0f.d(36, 36.0f, 21, 0.0f, 0.0f, -2.0f, 0.0f));
+        } else {
+            linearLayout2.addView(bf0Var, j0f.d(36, 36.0f, 19, -2.0f, 0.0f, 0.0f, 0.0f));
+            linearLayout2.addView(hd0Var, j0f.d(0, -1.0f, 16, -2.0f, 0.0f, 0.0f, 0.0f));
+            linearLayout2.addView(linearLayout, j0f.d(-1, -1.0f, 16, 7.0f, 0.0f, 7.0f, 0.0f));
+        }
+        addView(linearLayout2, j0f.c(-1.0f, -1));
+        linearLayout2.setClipChildren(false);
+        linearLayout2.setClipToPadding(false);
+        ImageView imageView = new ImageView(context);
+        this.e = imageView;
+        imageView.setImageResource(R.drawable.arrow_newchat);
+        addView(imageView, j0f.d(16, 16.0f, (ag6.a0 ? 3 : 5) | 16, 4.0f, 0.0f, 4.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.f = imageView2;
+        imageView2.setImageResource(R.drawable.msg_close);
+        imageView2.setPadding(pl.M(6.0f), pl.M(6.0f), pl.M(6.0f), pl.M(6.0f));
+        addView(imageView2, j0f.d(36, 36.0f, (ag6.a0 ? 3 : 5) | 16, -4.0f, 0.0f, -4.0f, 0.0f));
+        imageView2.setVisibility(8);
+        setClipToPadding(false);
+        setClipChildren(false);
+        updateColors();
     }
 
-    public final void a(boolean z) {
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+    public final void a(int i, ArrayList arrayList) {
+        int min = Math.min(3, arrayList == null ? 0 : arrayList.size());
+        hd0 hd0Var = this.n;
+        boolean z = min != hd0Var.a.n;
+        if (min <= 1) {
+            hd0Var.setAvatarsTextSize(pl.M(22.0f));
+            hd0Var.setSize(pl.M(36.0f));
+        } else {
+            hd0Var.setAvatarsTextSize(pl.M(20.0f));
+            hd0Var.setSize(pl.M(30.0f));
         }
-        this.d = true;
+        hd0Var.setCount(min);
+        hd0Var.setVisibility(min <= 0 ? 8 : 0);
+        hd0Var.getLayoutParams().width = min <= 1 ? pl.M(36.0f) : pl.M(cq1.i(min, 1, 18, 30));
         if (z) {
-            String M0 = qf6.M0(2131747947, null);
-            if (pl.Q1() && !pl.P1()) {
-                M0 = M0.replace('\n', ' ');
-            }
-            this.n.a(M0, true, false);
+            this.a.requestLayout();
         }
-        ValueAnimator duration = ValueAnimator.ofFloat(this.a, 1.0f).setDuration(250L);
-        this.e = duration;
-        duration.setInterpolator(gv3.d);
-        this.e.addUpdateListener(new om3(this, (byte) 0));
-        this.e.addListener(new pm3(this, (byte) 1));
-        this.e.start();
+        if (arrayList != null) {
+            int i2 = 0;
+            while (i2 < 3) {
+                hd0Var.b(i2, i, i2 >= arrayList.size() ? null : (TLObject) arrayList.get(i2));
+                i2++;
+            }
+        }
+        hd0Var.a(false);
     }
 
-    public final void b() {
+    public final void b(CharSequence charSequence, CharSequence charSequence2) {
+        c(charSequence, charSequence2, true, false);
+    }
+
+    public final void c(CharSequence charSequence, CharSequence charSequence2, boolean z, boolean z2) {
         int i;
-        int i2 = 0;
-        if ((getParent() instanceof View) && (((i = this.r) == 2 || i == 3 || i == 4) && ((View) getParent()).getPaddingTop() != 0)) {
-            i2 = 0 - (getTop() / 2);
+        this.r = z2;
+        int i2 = TextUtils.isEmpty(charSequence) ? 8 : 0;
+        om omVar = this.c;
+        omVar.setVisibility(i2);
+        omVar.setText(charSequence);
+        omVar.setCompoundDrawables(null, null, null, null);
+        this.d.setText(charSequence2);
+        this.e.setVisibility(z ? 0 : 8);
+        this.f.setVisibility(8);
+        int M = z ? pl.M(24.0f) : 0;
+        if (ag6.a0) {
+            i = M;
+            M = 0;
+        } else {
+            i = 0;
         }
-        int i3 = this.r;
-        if (i3 == 0 || i3 == 1) {
-            i2 -= (int) ((1.0f - this.a) * (a.getCurrentActionBarHeight() / 2.0f));
-        }
-        float f = i2;
-        this.f.setTranslationY(f);
-        this.h.setTranslationY(f);
-        this.n.setTranslationY(f);
+        this.b.setPadding(i, 0, M, 0);
+        updateColors();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        Point point = pl.q;
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(point.y, TLObject.FLAG_31));
+        LinearLayout linearLayout = this.b;
+        linearLayout.measure(View.MeasureSpec.makeMeasureSpec(linearLayout.getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(point.y, TLObject.FLAG_31));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + linearLayout.getMeasuredHeight(), TLObject.FLAG_30));
+        this.f.setTranslationY((getPaddingBottom() - getPaddingTop()) / 2.0f);
+        this.n.setTranslationY((getPaddingBottom() - getPaddingTop()) / 2.0f);
+        this.h.setTranslationY((getPaddingBottom() - getPaddingTop()) / 2.0f);
+        this.e.setTranslationY((getPaddingBottom() - getPaddingTop()) / 2.0f);
     }
 
     @Override // android.view.View
-    public final void offsetTopAndBottom(int i) {
-        super.offsetTopAndBottom(i);
-        b();
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (getAlpha() < 0.5f) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 
-    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        b();
+    @Override // android.view.View
+    public void setOnClickListener(View.OnClickListener onClickListener) {
+        super.setOnClickListener(new ig3(this, onClickListener, (byte) 7));
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size;
-        int size2;
-        int i3 = this.r;
-        if (i3 == 0 || i3 == 1) {
-            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
-            if (getParent() instanceof View) {
-                View view = (View) getParent();
-                size = (view.getMeasuredHeight() - view.getPaddingTop()) - view.getPaddingBottom();
-            } else {
-                size = View.MeasureSpec.getSize(i2);
-            }
-            if (size == 0) {
-                size = (pl.q.y - a.getCurrentActionBarHeight()) - pl.m;
-            }
-            super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec((int) (((pl.M(320.0f) - size) * this.a) + size), TLObject.FLAG_30));
-            return;
-        }
-        if (i3 != 2 && i3 != 3 && i3 != 4) {
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(166.0f), TLObject.FLAG_30));
-            return;
-        }
-        if (getParent() instanceof View) {
-            View view2 = (View) getParent();
-            size2 = view2.getMeasuredHeight();
-            if (view2.getPaddingTop() != 0) {
-                size2 -= pl.m;
-            }
-        } else {
-            size2 = View.MeasureSpec.getSize(i2);
-        }
-        if (size2 == 0) {
-            size2 = (pl.q.y - a.getCurrentActionBarHeight()) - pl.m;
-        }
-        if (getParent() instanceof qm0) {
-            size2 -= ((qm0) getParent()).f3;
-        }
-        ArrayList arrayList = ah7.s1(this.w).s;
-        if (!arrayList.isEmpty()) {
-            size2 = op8.B(50.0f, (arrayList.size() + (arrayList.size() * pl.M(72.0f))) - 1, size2);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+    public void setOnCloseListener(View.OnClickListener onClickListener) {
+        this.e.setVisibility(4);
+        ImageView imageView = this.f;
+        imageView.setVisibility(0);
+        imageView.setOnClickListener(onClickListener);
     }
 
-    public void setOnUtyanAnimationEndListener(Runnable runnable) {
-        this.b = runnable;
+    @Override // evb
+    public final void updateColors() {
+        this.c.setTextColor(lvb.w0(null, this.r ? lvb.q7 : lvb.G6, false));
+        int i = lvb.y6;
+        int w0 = lvb.w0(null, i, false);
+        ya6 ya6Var = this.d;
+        ya6Var.setTextColor(w0);
+        ya6Var.setLinkTextColor(lvb.w0(null, lvb.Xc, false));
+        int w02 = lvb.w0(null, i, false);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        this.e.setColorFilter(w02, mode);
+        int w03 = lvb.w0(null, i, false);
+        ImageView imageView = this.f;
+        imageView.setColorFilter(w03, mode);
+        imageView.setBackground(dvb.c(null, dvb.b(lvb.w0(null, dvb.a, false))));
     }
 
-    public void setOnUtyanAnimationUpdateListener(mv2 mv2Var) {
-        this.c = mv2Var;
+    @Override // evb
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public void setCompact(boolean z) {
     }
 }

@@ -1,334 +1,401 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.app.Activity;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.text.style.ClickableSpan;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.OvershootInterpolator;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public abstract class nsb extends View {
-    public int E;
-    public boolean F;
-    public float G;
-    public Animator H;
-    public final jcb I;
-    public boolean J;
-    Path K;
-    public StaticLayout a;
-    public final TextPaint b;
-    public final Paint c;
-    public final int d;
-    public final OvershootInterpolator e;
-    public float f;
-    public int h;
-    public int n;
-    public int r;
-    public float s;
-    public float w;
-    public int x;
-    public int y;
+public class nsb extends FrameLayout implements evb {
+    public final ywa a;
+    public final msb b;
+    public final msb c;
+    public final ImageView d;
+    public boolean e;
+    public boolean f;
+    public final boolean h;
+    public final hvb n;
 
-    public nsb(Activity activity, stb stbVar) {
-        super(activity);
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = pl.M(24.0f);
-        this.e = new OvershootInterpolator();
-        this.I = new jcb(this, (byte) 23);
-        this.K = new Path();
-        int v0 = wtb.v0(wtb.yj, stbVar);
-        int alpha = Color.alpha(v0);
-        textPaint.setTextSize(pl.M(15.0f));
-        textPaint.setColor(v0);
-        paint.setColor(v0);
-        paint.setAlpha((int) (alpha * 0.14d));
-        int M = pl.M(6.0f);
-        int i = wtb.wj;
-        ShapeDrawable b0 = wtb.b0(M, wtb.v0(i, stbVar));
-        qub M2 = uub.M(i);
-        setBackground(b0);
-        uub.j(this, b0, M2, null, stbVar);
-    }
+    public nsb(int i, hvb hvbVar, Context context, boolean z, boolean z2) {
+        super(context);
+        this.n = hvbVar;
+        final byte b = 0;
+        final byte b2 = 1;
+        boolean z3 = z || z2;
+        this.h = z3;
+        ywa ywaVar = new ywa(hvbVar, context, true);
+        this.a = ywaVar;
+        ywaVar.setOnLinkLongPressListener(new xa6(this) { // from class: lsb
+            public final /* synthetic */ nsb b;
 
-    public static void b(Path path, float f, float f2, float f3, float f4, float f5, float f6, boolean z, boolean z2) {
-        path.reset();
-        if (f5 < 0.0f) {
-            f5 = 0.0f;
-        }
-        if (f6 < 0.0f) {
-            f6 = 0.0f;
-        }
-        float f7 = f3 - f;
-        float f8 = f4 - f2;
-        float f9 = f7 / 2.0f;
-        if (f5 > f9) {
-            f5 = f9;
-        }
-        float f10 = f8 / 2.0f;
-        if (f6 > f10) {
-            f6 = f10;
-        }
-        float f11 = f7 - (f5 * 2.0f);
-        float f12 = f8 - (2.0f * f6);
-        path.moveTo(f3, f2 + f6);
-        float f13 = -f6;
-        if (z2) {
-            path.rQuadTo(0.0f, f13, -f5, f13);
-        } else {
-            path.rLineTo(0.0f, f13);
-            path.rLineTo(-f5, 0.0f);
-        }
-        path.rLineTo(-f11, 0.0f);
-        float f14 = -f5;
-        if (z) {
-            path.rQuadTo(f14, 0.0f, f14, f6);
-        } else {
-            path.rLineTo(f14, 0.0f);
-            path.rLineTo(0.0f, f6);
-        }
-        path.rLineTo(0.0f, f12);
-        path.rLineTo(0.0f, f6);
-        path.rLineTo(f5, 0.0f);
-        path.rLineTo(f11, 0.0f);
-        path.rLineTo(f5, 0.0f);
-        path.rLineTo(0.0f, -f6);
-        path.rLineTo(0.0f, -f12);
-        path.close();
-    }
+            {
+                this.b = this;
+            }
 
-    public final void a() {
-        Animator animator = this.H;
-        if (animator != null) {
-            animator.removeAllListeners();
-            this.H.cancel();
-        }
-        this.F = false;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.G, 0.0f);
-        ofFloat.addUpdateListener(new msb(this, (byte) 0));
-        ofFloat.addListener(new kfb(this, (byte) 2));
-        this.H = ofFloat;
-        ofFloat.start();
-    }
-
-    public final void c() {
-        jcb jcbVar = this.I;
-        pl.r(jcbVar);
-        Animator animator = this.H;
-        if (animator != null) {
-            animator.removeAllListeners();
-            this.H.cancel();
-        }
-        if (getMeasuredHeight() == 0 || getMeasuredWidth() == 0) {
-            this.J = true;
-            return;
-        }
-        this.F = true;
-        setVisibility(0);
-        this.G = 0.0f;
-        this.f = 0.0f;
-        this.x = this.h;
-        this.y = this.n;
-        this.s = 1.0f;
-        this.w = 1.0f;
-        invalidate();
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat.addUpdateListener(new msb(this, (byte) 1));
-        ofFloat.setDuration(210L);
-        ofFloat.setInterpolator(new DecelerateInterpolator());
-        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat2.addUpdateListener(new msb(this, (byte) 2));
-        ofFloat2.setStartDelay(600L);
-        ofFloat2.setDuration(250L);
-        ValueAnimator ofFloat3 = ValueAnimator.ofFloat(1.0f, 0.0f);
-        ofFloat3.setStartDelay(500L);
-        ofFloat3.addUpdateListener(new msb(this, (byte) 3));
-        k63 k63Var = k63.g;
-        ofFloat3.setInterpolator(k63Var);
-        ofFloat3.setDuration(500L);
-        ValueAnimator ofFloat4 = ValueAnimator.ofFloat(1.0f, 0.0f);
-        ofFloat4.setStartDelay(400L);
-        ofFloat4.addUpdateListener(new msb(this, (byte) 4));
-        ofFloat4.setInterpolator(k63Var);
-        ofFloat4.setDuration(900L);
-        AnimatorSet animatorSet = new AnimatorSet();
-        animatorSet.playSequentially(ofFloat, ofFloat2, ofFloat3, ofFloat4);
-        this.H = animatorSet;
-        animatorSet.start();
-        pl.f3(jcbVar, 5000L);
-    }
-
-    public float getPrepareProgress() {
-        return this.G;
-    }
-
-    @Override // android.view.View
-    public void onDraw(Canvas canvas) {
-        float f;
-        Canvas canvas2 = canvas;
-        if (this.a == null) {
-            return;
-        }
-        super.onDraw(canvas);
-        canvas2.save();
-        canvas2.translate(this.d, (getMeasuredHeight() - this.a.getHeight()) >> 1);
-        float f2 = this.f;
-        Paint paint = this.c;
-        if (f2 != 0.0f) {
-            StaticLayout staticLayout = this.a;
-            int i = this.x;
-            int i2 = this.y;
-            int lineForOffset = staticLayout.getLineForOffset(i);
-            int lineForOffset2 = staticLayout.getLineForOffset(i2);
-            int primaryHorizontal = (int) staticLayout.getPrimaryHorizontal(i);
-            int primaryHorizontal2 = (int) staticLayout.getPrimaryHorizontal(i2);
-            float f3 = primaryHorizontal;
-            if (lineForOffset != lineForOffset2) {
-                canvas.drawRect(f3, staticLayout.getLineTop(lineForOffset), staticLayout.getLineWidth(lineForOffset), staticLayout.getLineBottom(lineForOffset), paint);
-                canvas.drawRect(0.0f, staticLayout.getLineTop(lineForOffset2), primaryHorizontal2, staticLayout.getLineBottom(lineForOffset2), paint);
-                while (true) {
-                    lineForOffset++;
-                    if (lineForOffset >= lineForOffset2) {
+            @Override // xa6
+            public final void a(ClickableSpan clickableSpan) {
+                byte b3 = b;
+                nsb nsbVar = this.b;
+                switch (b3) {
+                    case 0:
+                        if (clickableSpan != null) {
+                            try {
+                                nsbVar.performHapticFeedback(0, 1);
+                            } catch (Exception unused) {
+                            }
+                            clickableSpan.onClick(nsbVar.a);
+                            break;
+                        }
                         break;
-                    } else {
-                        canvas.drawRect(0.0f, staticLayout.getLineTop(lineForOffset), staticLayout.getLineWidth(lineForOffset), staticLayout.getLineBottom(lineForOffset), paint);
-                    }
+                    case 1:
+                        if (clickableSpan != null) {
+                            try {
+                                nsbVar.performHapticFeedback(0, 1);
+                            } catch (Exception unused2) {
+                            }
+                            clickableSpan.onClick(nsbVar.b);
+                            break;
+                        }
+                        break;
+                    default:
+                        if (clickableSpan != null) {
+                            try {
+                                nsbVar.performHapticFeedback(0, 1);
+                            } catch (Exception unused3) {
+                            }
+                            clickableSpan.onClick(nsbVar.b);
+                            break;
+                        }
+                        break;
                 }
-            } else {
-                canvas2.drawRect(f3, staticLayout.getLineTop(lineForOffset), primaryHorizontal2, staticLayout.getLineBottom(lineForOffset), paint);
             }
-            canvas2 = canvas;
-        }
-        this.a.draw(canvas2);
-        int M = pl.M(14.0f);
-        int lineForOffset3 = this.a.getLineForOffset(this.y);
-        this.a.getPrimaryHorizontal(this.y);
-        int lineBottom = this.a.getLineBottom(lineForOffset3);
-        int i3 = this.y;
-        int i4 = this.r;
-        if (i3 == i4) {
-            b(this.K, this.a.getPrimaryHorizontal(i4), this.a.getLineTop(lineForOffset3), pl.O(4.0f) + this.a.getPrimaryHorizontal(this.r), this.a.getLineBottom(lineForOffset3), pl.O(4.0f), pl.O(4.0f), false, true);
-            canvas2.drawPath(this.K, paint);
-        }
-        float interpolation = this.e.getInterpolation(this.f);
-        int primaryHorizontal3 = (int) (((this.a.getPrimaryHorizontal(this.n) - this.a.getPrimaryHorizontal(this.r)) * this.w) + en4.z(1.0f, this.w, pl.O(4.0f), this.a.getPrimaryHorizontal(this.r)));
-        canvas2.save();
-        canvas2.translate(primaryHorizontal3, lineBottom);
-        float f4 = M;
-        float f5 = f4 / 2.0f;
-        canvas2.scale(interpolation, interpolation, f5, f5);
-        this.K.reset();
-        Path path = this.K;
-        Path.Direction direction = Path.Direction.CCW;
-        path.addCircle(f5, f5, f5, direction);
-        this.K.addRect(0.0f, 0.0f, f5, f5, direction);
-        Path path2 = this.K;
-        TextPaint textPaint = this.b;
-        canvas2.drawPath(path2, textPaint);
-        canvas2.restore();
-        int lineForOffset4 = this.a.getLineForOffset(this.x);
-        this.a.getPrimaryHorizontal(this.x);
-        int lineBottom2 = this.a.getLineBottom(lineForOffset4);
-        if (this.x == 0) {
-            f = 4.0f;
-            b(this.K, -pl.M(4.0f), this.a.getLineTop(lineForOffset4), 0.0f, this.a.getLineBottom(lineForOffset4), pl.M(4.0f), pl.M(4.0f), true, false);
-            canvas2.drawPath(this.K, paint);
+        });
+        ywaVar.setTextSize(1, 16.0f);
+        ywaVar.setGravity(ag6.a0 ? 5 : 3);
+        if (z) {
+            setMinimumHeight(pl.M(60.0f));
         } else {
-            f = 4.0f;
+            ywaVar.setLines(1);
+            ywaVar.setMaxLines(1);
+            ywaVar.setSingleLine(true);
         }
-        canvas2.save();
-        float primaryHorizontal4 = this.a.getPrimaryHorizontal(0);
-        canvas2.translate(((int) (((this.a.getPrimaryHorizontal(this.h) - this.a.getPrimaryHorizontal(0)) * this.s) + x07.z(1.0f, this.s, pl.M(f), primaryHorizontal4))) - M, lineBottom2);
-        canvas2.scale(interpolation, interpolation, f5, f5);
-        this.K.reset();
-        this.K.addCircle(f5, f5, f5, direction);
-        this.K.addRect(f5, 0.0f, f4, f5, direction);
-        canvas2.drawPath(this.K, textPaint);
-        canvas2.restore();
-        canvas2.restore();
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        ywaVar.setEllipsize(truncateAt);
+        final byte b3 = 2;
+        ywaVar.setImportantForAccessibility(2);
+        ywaVar.setPadding(pl.M(6.0f), pl.M(2.0f), pl.M(6.0f), pl.M(5.0f));
+        float f = i - 6;
+        addView(ywaVar, j0f.d(-2, -2.0f, ag6.a0 ? 5 : 3, f, 6.0f, f, z ? 27.0f : 0.0f));
+        msb msbVar = new msb(this, context, hvbVar, (byte) 0);
+        this.b = msbVar;
+        msbVar.setOnLinkLongPressListener(new xa6(this) { // from class: lsb
+            public final /* synthetic */ nsb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // xa6
+            public final void a(ClickableSpan clickableSpan) {
+                byte b32 = b2;
+                nsb nsbVar = this.b;
+                switch (b32) {
+                    case 0:
+                        if (clickableSpan != null) {
+                            try {
+                                nsbVar.performHapticFeedback(0, 1);
+                            } catch (Exception unused) {
+                            }
+                            clickableSpan.onClick(nsbVar.a);
+                            break;
+                        }
+                        break;
+                    case 1:
+                        if (clickableSpan != null) {
+                            try {
+                                nsbVar.performHapticFeedback(0, 1);
+                            } catch (Exception unused2) {
+                            }
+                            clickableSpan.onClick(nsbVar.b);
+                            break;
+                        }
+                        break;
+                    default:
+                        if (clickableSpan != null) {
+                            try {
+                                nsbVar.performHapticFeedback(0, 1);
+                            } catch (Exception unused3) {
+                            }
+                            clickableSpan.onClick(nsbVar.b);
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+        if (z2) {
+            setMinimumHeight(pl.M(60.0f));
+        } else {
+            msbVar.setLines(1);
+            msbVar.setSingleLine(true);
+        }
+        msbVar.setTextSize(1, 13.0f);
+        msbVar.setGravity(ag6.a0 ? 5 : 3);
+        msbVar.setImportantForAccessibility(2);
+        msbVar.setEllipsize(truncateAt);
+        msbVar.setPadding(0, pl.M(1.0f), 0, pl.M(6.0f));
+        boolean z4 = ag6.a0;
+        if (z) {
+            int i2 = (z4 ? 5 : 3) | 80;
+            float f2 = i;
+            addView(msbVar, j0f.d(-1, -2.0f, i2, f2, 32.0f, f2, 4.0f));
+        } else {
+            int i3 = z4 ? 5 : 3;
+            float f3 = i;
+            addView(msbVar, j0f.d(-1, -2.0f, i3, f3, 32.0f, f3, 4.0f));
+        }
+        msb msbVar2 = new msb(this, context, hvbVar, (byte) 1);
+        this.c = msbVar2;
+        msbVar2.setOnLinkLongPressListener(new xa6(this) { // from class: lsb
+            public final /* synthetic */ nsb b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // xa6
+            public final void a(ClickableSpan clickableSpan) {
+                byte b32 = b3;
+                nsb nsbVar = this.b;
+                switch (b32) {
+                    case 0:
+                        if (clickableSpan != null) {
+                            try {
+                                nsbVar.performHapticFeedback(0, 1);
+                            } catch (Exception unused) {
+                            }
+                            clickableSpan.onClick(nsbVar.a);
+                            break;
+                        }
+                        break;
+                    case 1:
+                        if (clickableSpan != null) {
+                            try {
+                                nsbVar.performHapticFeedback(0, 1);
+                            } catch (Exception unused2) {
+                            }
+                            clickableSpan.onClick(nsbVar.b);
+                            break;
+                        }
+                        break;
+                    default:
+                        if (clickableSpan != null) {
+                            try {
+                                nsbVar.performHapticFeedback(0, 1);
+                            } catch (Exception unused3) {
+                            }
+                            clickableSpan.onClick(nsbVar.b);
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+        this.h = z3;
+        if (z3) {
+            setMinimumHeight(pl.M(60.0f));
+        } else {
+            msbVar2.setLines(1);
+            msbVar2.setSingleLine(true);
+        }
+        msbVar2.setTextSize(1, 13.0f);
+        msbVar2.setGravity(ag6.a0 ? 3 : 5);
+        msbVar2.setImportantForAccessibility(2);
+        msbVar2.setEllipsize(truncateAt);
+        msbVar2.setPadding(0, pl.M(1.0f), 0, pl.M(6.0f));
+        boolean z5 = ag6.a0;
+        if (z) {
+            float f4 = i;
+            addView(msbVar2, j0f.d(-1, -2.0f, (z5 ? 5 : 3) | 80, f4, 32.0f, f4, 4.0f));
+        } else {
+            float f5 = i;
+            addView(msbVar2, j0f.d(-1, -2.0f, z5 ? 5 : 3, f5, 32.0f, f5, 4.0f));
+        }
+        updateColors();
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setImportantForAccessibility(2);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, j0f.i(48.0f, 48.0f, 8388629, 0.0f, 0.0f, 12.0f, 0.0f));
+    }
+
+    public final void b(Drawable drawable, String str) {
+        ((ViewGroup.MarginLayoutParams) this.b.getLayoutParams()).rightMargin = (ag6.a0 || drawable == null) ? pl.M(23.0f) : pl.M(58.0f);
+        ImageView imageView = this.d;
+        imageView.setImageDrawable(drawable);
+        imageView.setFocusable(drawable != null);
+        imageView.setContentDescription(str);
+        if (drawable == null) {
+            imageView.setBackground(null);
+            imageView.setImportantForAccessibility(2);
+        } else {
+            int M = pl.M(48.0f);
+            int i = lvb.i6;
+            hvb hvbVar = this.n;
+            fg0 h0 = lvb.h0(M, 0, lvb.v0(i, hvbVar));
+            fwb M2 = jwb.M(i);
+            imageView.setBackground(h0);
+            jwb.j(imageView, h0, null, M2, hvbVar);
+            imageView.setImportantForAccessibility(1);
+        }
+        int M3 = pl.M(23.0f) + (drawable != null ? pl.M(48.0f) : 0);
+        boolean z = ag6.a0;
+        ywa ywaVar = this.a;
+        if (z) {
+            ((ViewGroup.MarginLayoutParams) ywaVar.getLayoutParams()).leftMargin = M3;
+        } else {
+            ((ViewGroup.MarginLayoutParams) ywaVar.getLayoutParams()).rightMargin = M3;
+        }
+        ywaVar.requestLayout();
+    }
+
+    public final void c(CharSequence charSequence, CharSequence charSequence2, boolean z) {
+        this.a.setText(charSequence);
+        this.b.setText(charSequence2);
+        this.c.setVisibility(8);
+        this.e = z;
+        setWillNotDraw(!z);
+    }
+
+    public final void d(CharSequence charSequence, String str, String str2) {
+        this.a.setText(charSequence);
+        this.b.setText(str);
+        msb msbVar = this.c;
+        msbVar.setVisibility(0);
+        msbVar.setText(str2);
+        this.e = false;
+        setWillNotDraw(true);
+    }
+
+    public ImageView getImageView() {
+        return this.d;
     }
 
     @Override // android.view.View
-    public void onMeasure(int i, int i2) {
-        int i3;
-        super.onMeasure(i, i2);
-        if (getMeasuredWidth() != this.E || this.a == null) {
-            Animator animator = this.H;
-            if (animator != null) {
-                animator.removeAllListeners();
-                this.H.cancel();
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.e) {
+            hvb hvbVar = this.n;
+            Paint e = hvbVar != null ? hvbVar.e("paintDivider") : lvb.j0;
+            if (e == null) {
+                e = lvb.j0;
             }
-            String M0 = qf6.M0(2131743828, null);
-            Matcher matcher = Pattern.compile("\\*\\*.*\\*\\*").matcher(M0);
-            String group = matcher.matches() ? matcher.group() : null;
-            String replace = M0.replace("**", "");
-            this.a = new StaticLayout(replace, this.b, getMeasuredWidth() - (this.d << 1), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.h = 0;
-            this.n = 0;
-            if (group != null) {
-                i3 = replace.indexOf(group);
-                this.h = i3;
-            } else {
-                i3 = 0;
-            }
-            if (i3 > 0) {
-                this.n = group.length() + i3;
-            } else {
-                int i4 = 0;
-                for (int i5 = 0; i5 < replace.length(); i5++) {
-                    if (replace.charAt(i5) == ' ') {
-                        i4++;
-                        if (i4 == 2) {
-                            this.h = i5 + 1;
-                        }
-                        if (i4 == 3) {
-                            this.n = i5 - 1;
-                        }
-                    }
-                }
-            }
-            int i6 = this.n;
-            if (i6 == 0) {
-                i6 = replace.length();
-                this.n = i6;
-            }
-            StaticLayout staticLayout = this.a;
-            int offsetForHorizontal = staticLayout.getOffsetForHorizontal(staticLayout.getLineForOffset(i6), this.a.getWidth() - 1);
-            this.r = offsetForHorizontal;
-            this.x = this.h;
-            this.y = this.n;
-            if (this.F) {
-                this.G = 1.0f;
-                this.f = 1.0f;
-                this.x = 0;
-                this.y = offsetForHorizontal;
-                this.s = 0.0f;
-                this.w = 0.0f;
-            } else if (this.J) {
-                c();
-            }
-            this.J = false;
-            this.E = getMeasuredWidth();
+            canvas.drawLine(ag6.a0 ? 0.0f : pl.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ag6.a0 ? pl.M(20.0f) : 0), getMeasuredHeight() - 1, e);
         }
-        int height = this.a.getHeight() + (pl.M(8.0f) << 1);
-        if (height < pl.M(56.0f)) {
-            height = pl.M(56.0f);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        CharSequence text = this.a.getText();
+        CharSequence text2 = this.b.getText();
+        if (TextUtils.isEmpty(text) || TextUtils.isEmpty(text2)) {
+            return;
         }
-        setMeasuredDimension(getMeasuredWidth(), height);
+        StringBuilder sb = new StringBuilder();
+        sb.append((Object) (this.f ? text2 : text));
+        sb.append(": ");
+        if (!this.f) {
+            text = text2;
+        }
+        sb.append((Object) text);
+        accessibilityNodeInfo.setText(sb.toString());
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
+        if (!this.h) {
+            i2 = View.MeasureSpec.makeMeasureSpec(pl.M(60.0f) + (this.e ? 1 : 0), TLObject.FLAG_30);
+        }
+        super.onMeasure(makeMeasureSpec, i2);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int x = (int) motionEvent.getX();
+        msb msbVar = this.b;
+        boolean z = msbVar.b(x - msbVar.getLeft(), ((int) motionEvent.getY()) - msbVar.getTop()) != null;
+        if (!z) {
+            int x2 = (int) motionEvent.getX();
+            ywa ywaVar = this.a;
+            z = ywaVar.a(x2 - ywaVar.getLeft(), ((int) motionEvent.getY()) - ywaVar.getTop()) != null;
+        }
+        if (z) {
+            return true;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    public void setContentDescriptionValueFirst(boolean z) {
+        this.f = z;
+    }
+
+    public void setImage(Drawable drawable) {
+        b(drawable, null);
+    }
+
+    public void setImageClickListener(View.OnClickListener onClickListener) {
+        ImageView imageView = this.d;
+        imageView.setOnClickListener(onClickListener);
+        if (onClickListener == null) {
+            imageView.setClickable(false);
+        }
+    }
+
+    @Override // evb
+    public final void updateColors() {
+        int i = lvb.Xc;
+        hvb hvbVar = this.n;
+        int a = a(lvb.v0(i, hvbVar));
+        ywa ywaVar = this.a;
+        ywaVar.setLinkTextColor(a);
+        ywaVar.setTextColor(lvb.v0(lvb.G6, hvbVar));
+        ywaVar.invalidate();
+        int a2 = a(lvb.v0(i, hvbVar));
+        msb msbVar = this.b;
+        msbVar.setLinkTextColor(a2);
+        int i2 = lvb.z6;
+        msbVar.setTextColor(lvb.v0(i2, hvbVar));
+        this.c.setTextColor(lvb.v0(i2, hvbVar));
+        msbVar.invalidate();
+    }
+
+    public int a(int i) {
+        return i;
+    }
+
+    @Override // evb
+    public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public nsb(hvb hvbVar, Context context, boolean z) {
+        this(23, hvbVar, context, z, false);
     }
 }

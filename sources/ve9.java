@@ -1,59 +1,128 @@
 // default package
 
-import java.util.Map;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ve9 extends ws5 {
-    public final transient os5 d;
-    public final transient Object[] e;
-    public final transient boolean f;
-    public final transient int h;
+public final class ve9 extends r4 {
+    public final /* synthetic */ byte d = 1;
+    public final Object e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ve9(os5 os5Var, Object[] objArr, int i, int i2) {
-        this.d = os5Var;
-        this.e = objArr;
-        this.f = i;
-        this.h = i2;
+    public ve9(we9 we9Var) {
+        this.e = we9Var;
     }
 
-    @Override // es5, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.d.get(key))) {
-                return true;
-            }
+    /* JADX WARN: Code restructure failed: missing block: B:9:0x0022, code lost:
+    
+        if (r1.b() <= 1) goto L10;
+     */
+    @Override // r4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(View view, AccessibilityEvent accessibilityEvent) {
+        boolean z;
+        a18 a18Var;
+        switch (this.d) {
+            case 1:
+                vpc vpcVar = (vpc) this.e;
+                super.b(view, accessibilityEvent);
+                accessibilityEvent.setClassName(vpc.class.getName());
+                a18 a18Var2 = vpcVar.e;
+                if (a18Var2 != null) {
+                    z = true;
+                    break;
+                }
+                z = false;
+                accessibilityEvent.setScrollable(z);
+                if (accessibilityEvent.getEventType() == 4096 && (a18Var = vpcVar.e) != null) {
+                    accessibilityEvent.setItemCount(a18Var.b());
+                    accessibilityEvent.setFromIndex(vpcVar.f);
+                    accessibilityEvent.setToIndex(vpcVar.f);
+                    break;
+                }
+                break;
+            default:
+                super.b(view, accessibilityEvent);
+                break;
+        }
+    }
+
+    @Override // r4
+    public final void c(View view, v4 v4Var) {
+        byte b = this.d;
+        Object obj = this.e;
+        View.AccessibilityDelegate accessibilityDelegate = this.a;
+        switch (b) {
+            case 0:
+                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, v4Var.a);
+                we9 we9Var = (we9) obj;
+                boolean e = we9Var.e();
+                RecyclerView recyclerView = we9Var.d;
+                if (!e && recyclerView.getLayoutManager() != null) {
+                    recyclerView.getLayoutManager().T(view, v4Var);
+                    break;
+                }
+                break;
+            default:
+                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
+                accessibilityDelegate.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
+                v4Var.i(vpc.class.getName());
+                vpc vpcVar = (vpc) obj;
+                a18 a18Var = vpcVar.e;
+                accessibilityNodeInfo.setScrollable(a18Var != null && a18Var.b() > 1);
+                if (vpcVar.canScrollHorizontally(1)) {
+                    v4Var.a(TLObject.FLAG_12);
+                }
+                if (vpcVar.canScrollHorizontally(-1)) {
+                    v4Var.a(TLObject.FLAG_13);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // r4
+    public final boolean d(View view, int i, Bundle bundle) {
+        byte b = this.d;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                we9 we9Var = (we9) obj;
+                if (!super.d(view, i, bundle)) {
+                    boolean e = we9Var.e();
+                    RecyclerView recyclerView = we9Var.d;
+                    if (!e && recyclerView.getLayoutManager() != null) {
+                        dj2 dj2Var = recyclerView.getLayoutManager().b.b;
+                    }
+                    break;
+                }
+                break;
+            default:
+                vpc vpcVar = (vpc) obj;
+                if (!super.d(view, i, bundle)) {
+                    if (i == 4096) {
+                        if (vpcVar.canScrollHorizontally(1)) {
+                            vpcVar.setCurrentItem(vpcVar.f + 1);
+                            break;
+                        }
+                    } else if (i == 8192 && vpcVar.canScrollHorizontally(-1)) {
+                        vpcVar.setCurrentItem(vpcVar.f - 1);
+                        break;
+                    }
+                    break;
+                }
+                break;
         }
         return false;
     }
 
-    @Override // es5
-    public final int i(int i, Object[] objArr) {
-        return h().i(i, objArr);
-    }
-
-    @Override // es5
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n */
-    public final vfc iterator() {
-        return h().listIterator(0);
-    }
-
-    @Override // ws5
-    public final ks5 r() {
-        return new ue9(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.h;
+    public ve9(vpc vpcVar) {
+        this.e = vpcVar;
     }
 }

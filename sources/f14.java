@@ -6,7 +6,7 @@ import android.text.Spannable;
 import android.text.TextWatcher;
 import android.widget.EditText;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class f14 implements TextWatcher {
     public final EditText a;
@@ -23,7 +23,7 @@ public final class f14 implements TextWatcher {
             Editable editableText = editText.getEditableText();
             int selectionStart = Selection.getSelectionStart(editableText);
             int selectionEnd = Selection.getSelectionEnd(editableText);
-            kz3 a = kz3.a();
+            lz3 a = lz3.a();
             if (editableText == null) {
                 length = 0;
             } else {
@@ -46,19 +46,19 @@ public final class f14 implements TextWatcher {
     @Override // android.text.TextWatcher
     public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         EditText editText = this.a;
-        if (editText.isInEditMode() || !this.c || kz3.j == null || i2 > i3 || !(charSequence instanceof Spannable)) {
+        if (editText.isInEditMode() || !this.c || lz3.j == null || i2 > i3 || !(charSequence instanceof Spannable)) {
             return;
         }
-        int b = kz3.a().b();
+        int b = lz3.a().b();
         if (b != 0) {
             if (b == 1) {
-                kz3.a().e(i, i3 + i, (Spannable) charSequence);
+                lz3.a().e(i, i3 + i, (Spannable) charSequence);
                 return;
             } else if (b != 3) {
                 return;
             }
         }
-        kz3 a = kz3.a();
+        lz3 a = lz3.a();
         e14 e14Var = this.b;
         if (e14Var == null) {
             e14Var = new e14(editText);

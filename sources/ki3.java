@@ -1,51 +1,25 @@
 // default package
 
-import android.view.ViewGroup;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ki3 extends la {
-    public final boolean d;
-    public final /* synthetic */ hk3 e;
+public final class ki3 extends ka {
+    public final long c;
 
-    public ki3(hk3 hk3Var, boolean z) {
-        this.e = hk3Var;
-        this.d = z;
+    public ki3(long j) {
+        super(0, false);
+        this.c = j;
     }
 
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
-        return false;
-    }
-
-    @Override // sc9
-    public final int b() {
-        boolean z = this.d;
-        hk3 hk3Var = this.e;
-        return (z ? hk3Var.E : hk3Var.y).size();
-    }
-
-    @Override // sc9
-    public final void t(pd9 pd9Var, int i) {
-        ni3 ni3Var = (ni3) pd9Var.a;
-        ni3Var.b = i;
-        boolean z = this.d;
-        hk3 hk3Var = this.e;
-        if (z) {
-            ni3Var.setDialogId(((li3) hk3Var.E.get(i)).c);
-        } else {
-            ni3Var.setDialogId(((li3) hk3Var.y.get(i)).c);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        return (obj instanceof ki3) && this.c == ((ki3) obj).c;
     }
 
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        ni3 ni3Var = new ni3(this.e, viewGroup.getContext());
-        boolean z = this.d;
-        ni3Var.O = z;
-        if (z) {
-            ni3Var.d(1.0f, 1.0f, 0.0f, false);
-        }
-        return new wb9(ni3Var);
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.c));
     }
 }

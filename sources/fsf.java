@@ -1,209 +1,149 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.RemoteException;
-import com.google.android.gms.cast.CastDevice;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.internal.BinderWrapper;
-import java.util.HashMap;
-import java.util.concurrent.atomic.AtomicLong;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class fsf extends o35 {
-    public static final ki6 X = new ki6("CastClientImpl", null);
-    public static final Object Y = new Object();
-    public static final Object Z = new Object();
-    public js F;
-    public final CastDevice G;
-    public final btf H;
-    public final HashMap I;
-    public final Bundle J;
-    public orf K;
-    public String L;
-    public boolean M;
-    public boolean N;
-    public boolean O;
-    public double P;
-    public mld Q;
-    public int R;
-    public int S;
-    public String T;
-    public String U;
-    public Bundle V;
-    public final HashMap W;
+public abstract class fsf extends yld implements List, RandomAccess {
+    public static final opf f = new opf(puf.r, 0);
 
-    public fsf(Context context, Looper looper, ag4 ag4Var, CastDevice castDevice, btf btfVar, Bundle bundle, v35 v35Var, w35 w35Var) {
-        super(10, ag4Var, v35Var, w35Var, context, looper);
-        this.G = castDevice;
-        this.H = btfVar;
-        this.J = bundle;
-        this.I = new HashMap();
-        new AtomicLong(0L);
-        this.W = new HashMap();
-        this.R = -1;
-        this.S = -1;
-        this.F = null;
-        this.L = null;
-        this.P = 0.0d;
-        E();
-        this.M = false;
-        this.Q = null;
-        E();
+    @Override // java.util.List
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    public final void B() {
-        X.b("removing all MessageReceivedCallbacks", new Object[0]);
-        synchronized (this.I) {
-            this.I.clear();
-        }
+    @Override // java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
     }
 
-    public final void C(int i, long j) {
-        jh0 jh0Var;
-        synchronized (this.W) {
-            jh0Var = (jh0) this.W.remove(Long.valueOf(j));
-        }
-        if (jh0Var != null) {
-            jh0Var.a(new Status(i, null, null, null));
-        }
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) >= 0;
     }
 
-    public final void D(int i) {
-        synchronized (Z) {
+    @Override // java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        Object next;
+        Object next2;
+        int i;
+        if (obj == this) {
+            return true;
         }
-    }
-
-    public final void E() {
-        CastDevice castDevice = this.G;
-        u2f.i(castDevice, "device should not be null");
-        if (castDevice.c(2048) || !castDevice.c(4) || castDevice.c(1)) {
-            return;
-        }
-        "Chromecast Audio".equals(castDevice.e);
-    }
-
-    @Override // gh0
-    public final /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastDeviceController");
-        return queryLocalInterface instanceof hid ? (hid) queryLocalInterface : new hid(iBinder);
-    }
-
-    @Override // gh0
-    public final void c() {
-        Object[] objArr = {this.K, Boolean.valueOf(q())};
-        ki6 ki6Var = X;
-        ki6Var.b("disconnect(); ServiceListener=%s, isConnected=%b", objArr);
-        orf orfVar = this.K;
-        fsf fsfVar = null;
-        this.K = null;
-        if (orfVar != null) {
-            fsf fsfVar2 = (fsf) orfVar.c.getAndSet(null);
-            if (fsfVar2 != null) {
-                fsfVar2.R = -1;
-                fsfVar2.S = -1;
-                fsfVar2.F = null;
-                fsfVar2.L = null;
-                fsfVar2.P = 0.0d;
-                fsfVar2.E();
-                fsfVar2.M = false;
-                fsfVar2.Q = null;
-                fsfVar = fsfVar2;
-            }
-            if (fsfVar != null) {
-                B();
-                try {
-                    try {
-                        ((hid) k()).Z();
-                    } finally {
-                        super.c();
+        if (obj instanceof List) {
+            List list = (List) obj;
+            int size = size();
+            if (size == list.size()) {
+                if (list instanceof RandomAccess) {
+                    for (0; i < size; i + 1) {
+                        Object obj2 = get(i);
+                        Object obj3 = list.get(i);
+                        i = (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) ? i + 1 : 0;
                     }
-                } catch (RemoteException | IllegalStateException e) {
-                    ki6Var.a(e, "Error while disconnecting the controller interface", new Object[0]);
+                    return true;
                 }
-                return;
+                opf listIterator = listIterator(0);
+                Iterator it = list.iterator();
+                while (true) {
+                    if (listIterator.hasNext()) {
+                        if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
+                            break;
+                        }
+                    } else if (!it.hasNext()) {
+                        return true;
+                    }
+                }
             }
         }
-        ki6Var.b("already disposed, so short-circuiting", new Object[0]);
+        return false;
     }
 
-    @Override // gh0
-    public final Bundle g() {
-        Bundle bundle = this.V;
-        if (bundle == null) {
-            return null;
+    @Override // yld
+    public int h(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
         }
-        this.V = null;
-        return bundle;
+        return size;
     }
 
-    @Override // gh0
-    public final Bundle h() {
-        Bundle bundle = new Bundle();
-        X.b("getRemoteService(): mLastApplicationId=%s, mLastSessionId=%s", this.T, this.U);
-        CastDevice castDevice = this.G;
-        castDevice.getClass();
-        bundle.putParcelable("com.google.android.gms.cast.EXTRA_CAST_DEVICE", castDevice);
-        bundle.putLong("com.google.android.gms.cast.EXTRA_CAST_FLAGS", 0L);
-        Bundle bundle2 = this.J;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
+    @Override // java.util.Collection, java.util.List
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
         }
-        orf orfVar = new orf(this);
-        this.K = orfVar;
-        bundle.putParcelable("listener", new BinderWrapper(orfVar));
-        String str = this.T;
-        if (str != null) {
-            bundle.putString("last_application_id", str);
-            String str2 = this.U;
-            if (str2 != null) {
-                bundle.putString("last_session_id", str2);
+        return i;
+    }
+
+    @Override // java.util.List
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
             }
         }
-        return bundle;
+        return -1;
     }
 
-    @Override // gh0
-    public final int i() {
-        return 12800000;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final /* synthetic */ Iterator iterator() {
+        return listIterator(0);
     }
 
-    @Override // gh0
-    public final String l() {
-        return "com.google.android.gms.cast.internal.ICastDeviceController";
+    @Override // java.util.List
+    /* renamed from: l, reason: merged with bridge method [inline-methods] */
+    public fsf subList(int i, int i2) {
+        hgf.b(i, i2, size());
+        int i3 = i2 - i;
+        return i3 == size() ? this : i3 == 0 ? puf.r : new hrf(this, i, i3);
     }
 
-    @Override // gh0
-    public final String n() {
-        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
-    }
-
-    @Override // gh0
-    public final void s(su2 su2Var) {
-        super.s(su2Var);
-        B();
-    }
-
-    @Override // gh0
-    public final void u(int i, IBinder iBinder, Bundle bundle, int i2) {
-        X.b("in onPostInitHandler; statusCode=%d", Integer.valueOf(i));
-        if (i == 0 || i == 2300) {
-            this.N = true;
-            this.O = true;
+    @Override // java.util.List
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
         }
-        if (i == 2300) {
-            Bundle bundle2 = new Bundle();
-            this.V = bundle2;
-            bundle2.putBoolean("com.google.android.gms.cast.EXTRA_APP_NO_LONGER_RUNNING", true);
-            i = 0;
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
         }
-        super.u(i, iBinder, bundle, i2);
+        return -1;
+    }
+
+    @Override // java.util.List
+    public final /* synthetic */ ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override // java.util.List
+    /* renamed from: m, reason: merged with bridge method [inline-methods] */
+    public final opf listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            return isEmpty() ? f : new opf(this, i);
+        }
+        zt3.g(hgf.c(i, size, "index"));
+        return null;
+    }
+
+    @Override // java.util.List
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

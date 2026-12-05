@@ -3,7 +3,7 @@ package org.telegram.messenger.video;
 import java.io.InputStream;
 import java.lang.reflect.Array;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public class SequenceParameterSetRbsp {
     public int bit_depth_chroma_minus8;
@@ -22,9 +22,9 @@ public class SequenceParameterSetRbsp {
 
     public SequenceParameterSetRbsp(InputStream inputStream) {
         o61 o61Var = new o61();
-        yk1 yk1Var = new yk1((byte) 0);
-        yk1Var.b = new char[50];
-        o61Var.e = yk1Var;
+        xk1 xk1Var = new xk1((byte) 0);
+        xk1Var.b = new char[50];
+        o61Var.e = xk1Var;
         o61Var.a = inputStream;
         o61Var.b = inputStream.read();
         o61Var.c = inputStream.read();

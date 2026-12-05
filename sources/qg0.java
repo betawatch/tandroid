@@ -4,25 +4,25 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Map;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class qg0 implements h93 {
-    private n93 dataSpec;
+public abstract class qg0 implements g93 {
+    private m93 dataSpec;
     private final boolean isNetwork;
     private int listenerCount;
-    private final ArrayList<t8c> listeners = new ArrayList<>(1);
+    private final ArrayList<hac> listeners = new ArrayList<>(1);
 
     public qg0(boolean z) {
         this.isNetwork = z;
     }
 
-    @Override // h93
-    public final void addTransferListener(t8c t8cVar) {
-        t8cVar.getClass();
-        if (this.listeners.contains(t8cVar)) {
+    @Override // g93
+    public final void addTransferListener(hac hacVar) {
+        hacVar.getClass();
+        if (this.listeners.contains(hacVar)) {
             return;
         }
-        this.listeners.add(t8cVar);
+        this.listeners.add(hacVar);
         this.listenerCount++;
     }
 
@@ -34,46 +34,46 @@ public abstract class qg0 implements h93 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void bytesTransferred(int i) {
-        n93 n93Var = this.dataSpec;
-        String str = hic.a;
+        m93 m93Var = this.dataSpec;
+        String str = wjc.a;
         for (int i2 = 0; i2 < this.listenerCount; i2++) {
-            t8c t8cVar = this.listeners.get(i2);
+            hac hacVar = this.listeners.get(i2);
             boolean z = this.isNetwork;
-            lc3 lc3Var = (lc3) t8cVar;
-            synchronized (lc3Var) {
+            kc3 kc3Var = (kc3) hacVar;
+            synchronized (kc3Var) {
                 if (z) {
-                    if (n93Var != null) {
+                    if (m93Var != null) {
                     }
-                    lc3Var.i += i;
+                    kc3Var.i += i;
                 }
             }
         }
     }
 
-    @Override // h93
+    @Override // g93
     public Map getResponseHeaders() {
         return Collections.EMPTY_MAP;
     }
 
     public final void transferEnded() {
-        n93 n93Var = this.dataSpec;
-        String str = hic.a;
+        m93 m93Var = this.dataSpec;
+        String str = wjc.a;
         for (int i = 0; i < this.listenerCount; i++) {
-            ((lc3) this.listeners.get(i)).g(n93Var, this.isNetwork);
+            ((kc3) this.listeners.get(i)).g(m93Var, this.isNetwork);
         }
         this.dataSpec = null;
     }
 
-    public final void transferInitializing(n93 n93Var) {
+    public final void transferInitializing(m93 m93Var) {
         for (int i = 0; i < this.listenerCount; i++) {
             this.listeners.get(i).getClass();
         }
     }
 
-    public final void transferStarted(n93 n93Var) {
-        this.dataSpec = n93Var;
+    public final void transferStarted(m93 m93Var) {
+        this.dataSpec = m93Var;
         for (int i = 0; i < this.listenerCount; i++) {
-            ((lc3) this.listeners.get(i)).h(n93Var, this.isNetwork);
+            ((kc3) this.listeners.get(i)).h(m93Var, this.isNetwork);
         }
     }
 }

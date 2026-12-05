@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public interface v7c {
-    void a(long j, int i, int i2, int i3, u7c u7cVar);
+import org.telegram.tgnet.TLRPC;
 
-    void b(d38 d38Var, int i, int i2);
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class v7c {
+    public TLRPC.TL_forumTopic a;
+    public d0a b;
+    public final /* synthetic */ z7c c;
 
-    int c(z83 z83Var, int i, boolean z);
+    public v7c(z7c z7cVar) {
+        this.c = z7cVar;
+    }
 
-    void d(long j);
-
-    void e(int i, d38 d38Var);
-
-    int f(z83 z83Var, int i, boolean z);
-
-    void g(er4 er4Var);
+    public final long a() {
+        d0a d0aVar = this.b;
+        if (d0aVar != null) {
+            return d0aVar.a;
+        }
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        if (tL_forumTopic == null) {
+            return 0L;
+        }
+        int i = z7c.r0;
+        return this.c.c ? uh3.n(tL_forumTopic.from_id) : tL_forumTopic.id;
+    }
 }

@@ -1,689 +1,1006 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.os.Build;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.URLSpan;
-import android.view.View;
-import android.view.animation.LinearInterpolator;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import androidx.recyclerview.widget.RecyclerView;
+import android.util.SparseArray;
+import android.util.SparseBooleanArray;
+import android.util.SparseIntArray;
+import j$.util.Objects;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Locale;
-import org.telegram.messenger.voip.CallAudioDevice;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.Arrays;
+import java.util.List;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public abstract class p9c extends ly0 implements as7 {
-    public static final String[] N1 = {"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.45 Safari/537.36", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.110 Safari/537.36", "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:94.0) Gecko/20100101 Firefox/94.0", "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:95.0) Gecko/20100101 Firefox/95.0", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.93 Safari/537.36", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.55 Safari/537.36"};
-    public static HashMap O1;
-    public boolean A1;
-    public boolean B1;
-    public final a9c C1;
-    public final o9c D1;
-    public final zrb E1;
-    public final ksb F1;
-    public final View G1;
-    public final TextView H1;
-    public e I1;
-    public ric J1;
-    public boolean K1;
-    public final um L1;
-    public Boolean M1;
-    public Integer h1;
-    public final CharSequence i1;
-    public final TLRPC.InputPeer j1;
-    public final int k1;
-    public final boolean l1;
-    public final TL_iv.RichMessage m1;
-    public final jp9 n1;
-    public final jp9 o1;
-    public final String p1;
-    public String q1;
-    public String r1;
-    public final m9c s1;
-    public final t8 t1;
-    public final z8c u1;
-    public final oa6 v1;
-    public final Drawable w1;
-    public final Drawable x1;
-    public int y1;
-    public int z1;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class p9c implements e5a {
+    public final /* synthetic */ byte a;
+    public int b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
 
-    public p9c(Context context, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, TL_iv.RichMessage richMessage) {
-        super(1, (stb) null, context, false);
-        this.A1 = wtb.I.o();
-        this.K1 = true;
-        this.s0 = 0;
-        F();
-        this.i1 = charSequence;
-        this.j1 = inputPeer;
-        this.k1 = i;
-        this.l1 = z;
-        this.m1 = richMessage;
-        this.p1 = str;
-        this.q1 = str2;
-        i9c i9cVar = new i9c(this, context);
-        this.b = i9cVar;
-        this.L1 = new um(320L, i9cVar, k63.h);
-        t8 t8Var = new t8(context);
-        this.t1 = t8Var;
-        t8Var.setPadding(pl.M(22.0f), pl.M(12.0f), pl.M(22.0f), pl.M(6.0f));
-        t8Var.setTextSize(1, mka.R0);
-        int i2 = wtb.j5;
-        uub.X(t8Var, i2, null);
-        qub K = uub.K(0.2f, i2);
-        uub.n(t8Var, 2, K.a, -1, 2, K.d, null);
-        t8Var.setText(tx3.m(charSequence == null ? "" : charSequence.toString(), t8Var.getPaint().getFontMetricsInt(), true, null, 0));
-        this.u1 = new z8c(context);
-        oa6 oa6Var = new oa6(context, null);
-        this.v1 = oa6Var;
-        oa6Var.setDisablePaddingsOffsetY(true);
-        oa6Var.setPadding(pl.M(22.0f), pl.M(12.0f), pl.M(22.0f), pl.M(6.0f));
-        oa6Var.setTextSize(1, mka.R0);
-        uub.X(oa6Var, i2, null);
-        uub.G(oa6Var, wtb.Xc, null);
-        oa6Var.setTextIsSelectable(true);
-        uub.C(oa6Var, wtb.lg, null);
-        int v0 = wtb.v0(wtb.mg, this.H0);
-        this.z1 = v0;
-        try {
-            if (Build.VERSION.SDK_INT >= 29 && !caf.b()) {
-                Drawable textSelectHandleLeft = oa6Var.getTextSelectHandleLeft();
-                PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-                textSelectHandleLeft.setColorFilter(v0, mode);
-                oa6Var.setTextSelectHandleLeft(textSelectHandleLeft);
-                this.w1 = textSelectHandleLeft;
-                Drawable textSelectHandleRight = oa6Var.getTextSelectHandleRight();
-                textSelectHandleRight.setColorFilter(v0, mode);
-                oa6Var.setTextSelectHandleRight(textSelectHandleRight);
-                this.x1 = textSelectHandleRight;
-            }
-        } catch (Exception unused) {
+    public p9c(zpb zpbVar, xpb[] xpbVarArr) {
+        this.a = (byte) 4;
+        this.f = zpbVar;
+        int length = xpbVarArr.length;
+        this.c = new xpb[length];
+        this.b = length - 1;
+        int e = zpbVar.e() + 1;
+        xpb[][] xpbVarArr2 = new xpb[e][];
+        int[] iArr = new int[e];
+        for (xpb xpbVar : xpbVarArr) {
+            int i = xpbVar.a.a;
+            iArr[i] = iArr[i] + 1;
         }
-        this.u1.addView(this.v1, sye.c(-1.0f, -1));
-        if (this.m1 != null) {
-            jp9 jp9Var = new jp9(this.a, null, context);
-            this.n1 = jp9Var;
-            jp9Var.setPadding(pl.M(22.0f), pl.M(12.0f), pl.M(22.0f), pl.M(6.0f));
-            jp9Var.set(this.m1);
-            jp9Var.setTranslationLoading(true);
-            jp9 jp9Var2 = new jp9(this.a, null, context);
-            this.o1 = jp9Var2;
-            jp9Var2.setPadding(pl.M(22.0f), pl.M(12.0f), pl.M(22.0f), pl.M(6.0f));
+        for (int i2 = 0; i2 < e; i2++) {
+            xpbVarArr2[i2] = new xpb[iArr[i2]];
         }
-        a9c a9cVar = new a9c(this, context);
-        this.C1 = a9cVar;
-        a9cVar.setOverScrollMode(1);
-        a9cVar.setPadding(0, pl.M(56.0f) + pl.m, 0, pl.M(80.0f));
-        a9cVar.setClipToPadding(true);
-        w86 w86Var = new w86();
-        a9cVar.setLayoutManager(w86Var);
-        View view = this.m1 != null ? this.n1 : this.t1;
-        o9c o9cVar = new o9c();
-        o9cVar.e = 1;
-        o9cVar.c = context;
-        o9cVar.d = view;
-        this.D1 = o9cVar;
-        a9cVar.setAdapter(o9cVar);
-        a9cVar.setOnScrollListener(new b9c(this));
-        c9c c9cVar = new c9c(this);
-        c9cVar.n(180L);
-        c9cVar.o(new LinearInterpolator());
-        a9cVar.setItemAnimator(c9cVar);
-        this.b.addView(a9cVar, sye.e(-1, -2, 80));
-        zrb zrbVar = new zrb();
-        this.E1 = zrbVar;
-        zrbVar.Q(a9cVar);
-        zrbVar.z0 = w86Var;
-        ksb m = zrbVar.m(context);
-        this.F1 = m;
-        pl.D2(m);
-        this.b.addView(m, sye.e(-1, -1, es7.D1));
-        jp9 jp9Var3 = this.o1;
-        if (jp9Var3 != null) {
-            jp9Var3.setTextSelectionHelper(zrbVar);
+        Arrays.fill(iArr, 0);
+        for (xpb xpbVar2 : xpbVarArr) {
+            int i3 = xpbVar2.a.a;
+            xpb[] xpbVarArr3 = xpbVarArr2[i3];
+            int i4 = iArr[i3];
+            iArr[i3] = i4 + 1;
+            xpbVarArr3[i4] = xpbVar2;
         }
-        m9c m9cVar = new m9c(this, context);
-        this.s1 = m9cVar;
-        this.b.addView(m9cVar, sye.e(-1, 78, 55));
-        FrameLayout frameLayout = new FrameLayout(context);
-        uub.h(wtb.h5, null, frameLayout);
-        View view2 = new View(context);
-        this.G1 = view2;
-        uub.h(wtb.V5, null, view2);
-        view2.setAlpha(0.0f);
-        frameLayout.addView(view2, sye.a(-1.0f, pl.g1() / pl.O(1.0f), 55));
-        TextView textView = new TextView(context);
-        this.H1 = textView;
-        textView.setLines(1);
-        textView.setSingleLine(true);
-        textView.setGravity(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(17);
-        uub.X(textView, wtb.Ji, null);
-        textView.setTypeface(pl.o());
-        textView.setTextSize(1, 14.0f);
-        textView.setText(qf6.M0(2131751994, null));
-        int w0 = wtb.w0(null, wtb.Fi, false);
-        this.y1 = w0;
-        textView.setBackground(otb.e(w0, 24.0f));
-        textView.setOnClickListener(new gya(this, (byte) 22));
-        frameLayout.addView(textView, sye.d(-1, 48.0f, 87, 16.0f, 16.0f, 16.0f, 16.0f));
-        this.b.addView(frameLayout, sye.e(-1, -2, 87));
-        N0();
+        this.d = xpbVarArr2;
+        this.e = new int[((zpb) this.f).e() + 1];
     }
 
-    public static String B0() {
-        return ah7.e1().getString("translate_to_language", qf6.D0().y.getLanguage());
+    public static void d(float[] fArr, int i, float f, float f2, float f3, float f4) {
+        int i2 = i << 3;
+        fArr[i2] = f;
+        fArr[i2 + 1] = f2;
+        fArr[i2 + 2] = f3;
+        fArr[i2 + 3] = f2;
+        fArr[i2 + 4] = f3;
+        fArr[i2 + 5] = f4;
+        fArr[i2 + 6] = f;
+        fArr[i2 + 7] = f4;
     }
 
-    public static HashMap C0(CharSequence charSequence) {
-        HashMap hashMap = new HashMap();
-        if (charSequence != null) {
-            ArrayList j = tx3.j(charSequence, null);
-            String charSequence2 = charSequence.toString();
-            for (int i = 0; i < j.size(); i++) {
-                rx3 rx3Var = (rx3) j.get(i);
-                if (rx3Var != null && rx3Var.c != null) {
-                    String substring = charSequence2.substring(rx3Var.a, rx3Var.b);
-                    ArrayList arrayList = (ArrayList) hashMap.get(substring);
-                    if (arrayList == null) {
-                        arrayList = new ArrayList();
-                        hashMap.put(substring, arrayList);
-                    }
-                    arrayList.add(rx3Var);
-                }
-            }
+    public static /* synthetic */ void m(p9c p9cVar, String str, int i, int i2) {
+        if ((i2 & 2) != 0) {
+            i = p9cVar.b;
         }
-        return hashMap;
+        p9cVar.l(i, str, (i2 & 4) != 0 ? "" : "It is possible to deserialize them using 'JsonBuilder.allowSpecialFloatingPointValues = true'");
+        throw null;
     }
 
-    public static String E0(String str, boolean[] zArr, boolean[] zArr2) {
-        nf6 nf6Var;
-        String str2;
-        if (str == null || str.equals("und") || str.equals(CallAudioDevice.NAME_AUTO)) {
-            return null;
+    public final int a(int i, CharSequence charSequence) {
+        int i2 = i + 4;
+        if (i2 < charSequence.length()) {
+            ((StringBuilder) this.e).append((char) (o(i + 3, charSequence) + (o(i, charSequence) << 12) + (o(i + 1, charSequence) << 8) + (o(i + 2, charSequence) << 4)));
+            return i2;
         }
-        String str3 = str.split("_")[0];
-        if ("nb".equals(str3)) {
-            str3 = "no";
+        this.b = i;
+        if (i2 < charSequence.length()) {
+            return a(this.b, charSequence);
         }
-        if (zArr != null) {
-            String N0 = qf6.N0("TranslateLanguage" + str3.toUpperCase());
-            boolean startsWith = N0.startsWith("LOC_ERR");
-            zArr[0] = startsWith ^ true;
-            if (!startsWith) {
-                return N0;
-            }
-        }
-        if (zArr2 != null) {
-            String N02 = qf6.N0("TranslateLanguageGenitive" + str3.toUpperCase());
-            boolean startsWith2 = N02.startsWith("LOC_ERR");
-            zArr2[0] = startsWith2 ^ true;
-            if (!startsWith2) {
-                return N02;
-            }
-        }
-        String M0 = M0(str, false);
-        if (M0 == null) {
-            M0 = M0(str3, false);
-        }
-        if (M0 != null) {
-            return M0;
-        }
-        if ("no".equals(str)) {
-            str = "nb";
-        }
-        nf6 nf6Var2 = qf6.D0().B;
-        Iterator it = qf6.D0().N.values().iterator();
-        while (true) {
-            if (!it.hasNext()) {
-                nf6Var = null;
-                break;
-            }
-            nf6Var = (nf6) it.next();
-            String str4 = nf6Var.d;
-            if (str4 != null && str4.equals("remote") && ((str2 = nf6Var.c) == null || !str2.endsWith("_raw"))) {
-                String str5 = nf6Var.f;
-                if (str5 != null && str5.equals(str)) {
-                    break;
-                }
-            }
-        }
-        if (nf6Var == null) {
-            return null;
-        }
-        return (nf6Var2 == null || !"en".equals(nf6Var2.f)) ? nf6Var.a : nf6Var.b;
+        m(this, "Unexpected EOF during unicode escape", 0, 6);
+        throw null;
     }
 
-    public static String F0(String str) {
-        String E0 = E0(str, null, null);
-        if (E0 == null) {
-            return null;
-        }
-        return E0.substring(0, 1).toUpperCase() + E0.substring(1);
-    }
-
-    public static TLRPC.TL_textWithEntities G0(TLRPC.TL_textWithEntities tL_textWithEntities, TLRPC.TL_textWithEntities tL_textWithEntities2) {
-        rx3 rx3Var;
-        ArrayList<TLRPC.MessageEntity> arrayList;
-        if (tL_textWithEntities2 == null || tL_textWithEntities2.text == null) {
-            return null;
-        }
-        for (int i = 0; i < tL_textWithEntities2.entities.size(); i++) {
-            TLRPC.MessageEntity messageEntity = tL_textWithEntities2.entities.get(i);
-            if (messageEntity instanceof TLRPC.TL_messageEntityTextUrl) {
-                if (messageEntity.url != null) {
-                    String str = tL_textWithEntities2.text;
-                    int i2 = messageEntity.offset;
-                    String substring = str.substring(i2, messageEntity.length + i2);
-                    if (TextUtils.equals(substring, messageEntity.url)) {
-                        TLRPC.TL_messageEntityUrl tL_messageEntityUrl = new TLRPC.TL_messageEntityUrl();
-                        tL_messageEntityUrl.offset = messageEntity.offset;
-                        tL_messageEntityUrl.length = messageEntity.length;
-                        tL_textWithEntities2.entities.set(i, tL_messageEntityUrl);
-                    } else if (messageEntity.url.startsWith("https://t.me/") && substring.startsWith("@") && TextUtils.equals(substring.substring(1), messageEntity.url.substring(13))) {
-                        TLRPC.TL_messageEntityMention tL_messageEntityMention = new TLRPC.TL_messageEntityMention();
-                        tL_messageEntityMention.offset = messageEntity.offset;
-                        tL_messageEntityMention.length = messageEntity.length;
-                        tL_textWithEntities2.entities.set(i, tL_messageEntityMention);
+    @Override // e5a
+    public final void b(l48 l48Var) {
+        h0c h0cVar;
+        h0c h0cVar2;
+        SparseArray sparseArray;
+        int i;
+        af1 af1Var;
+        int i2;
+        int i3;
+        h0c h0cVar3;
+        SparseArray sparseArray2 = (SparseArray) this.d;
+        SparseIntArray sparseIntArray = (SparseIntArray) this.e;
+        af1 af1Var2 = (af1) this.c;
+        wdc wdcVar = (wdc) this.f;
+        SparseArray sparseArray3 = wdcVar.h;
+        SparseBooleanArray sparseBooleanArray = wdcVar.i;
+        md mdVar = wdcVar.f;
+        List list = wdcVar.c;
+        byte b = wdcVar.a;
+        if (l48Var.A() == 2) {
+            if (b == 1 || b == 2 || wdcVar.n == 1) {
+                h0cVar = (h0c) list.get(0);
+            } else {
+                h0cVar = new h0c(((h0c) list.get(0)).d());
+                list.add(h0cVar);
+            }
+            if ((l48Var.A() & 128) != 0) {
+                l48Var.O(1);
+                int H = l48Var.H();
+                l48Var.O(3);
+                l48Var.k(0, 2, af1Var2.b);
+                af1Var2.l(0);
+                af1Var2.n(3);
+                wdcVar.t = af1Var2.f(13);
+                l48Var.k(0, 2, af1Var2.b);
+                af1Var2.l(0);
+                af1Var2.n(4);
+                l48Var.O(af1Var2.f(12));
+                if (b == 2 && wdcVar.r == null) {
+                    zdc c0 = mdVar.c0(21, new l49(21, null, 0, null, wjc.b));
+                    wdcVar.r = c0;
+                    if (c0 != null) {
+                        c0.c(h0cVar, wdcVar.m, new ydc(H, 21, TLObject.FLAG_13));
                     }
                 }
-            } else if ((messageEntity instanceof TLRPC.TL_messageEntityPre) && tL_textWithEntities != null && (arrayList = tL_textWithEntities.entities) != null && i < arrayList.size() && (tL_textWithEntities.entities.get(i) instanceof TLRPC.TL_messageEntityPre)) {
-                messageEntity.language = tL_textWithEntities.entities.get(i).language;
-            }
-        }
-        if (tL_textWithEntities != null && tL_textWithEntities.text != null && !tL_textWithEntities.entities.isEmpty()) {
-            HashMap C0 = C0(tL_textWithEntities.text);
-            HashMap C02 = C0(tL_textWithEntities2.text);
-            for (int i3 = 0; i3 < tL_textWithEntities.entities.size(); i3++) {
-                TLRPC.MessageEntity messageEntity2 = tL_textWithEntities.entities.get(i3);
-                if (messageEntity2 instanceof TLRPC.TL_messageEntityCustomEmoji) {
-                    String str2 = tL_textWithEntities.text;
-                    int i4 = messageEntity2.offset;
-                    String substring2 = str2.substring(i4, messageEntity2.length + i4);
-                    if (!TextUtils.isEmpty(substring2)) {
-                        ArrayList arrayList2 = (ArrayList) C0.get(substring2);
-                        ArrayList arrayList3 = (ArrayList) C02.get(substring2);
-                        if (arrayList2 != null && arrayList3 != null) {
-                            int i5 = 0;
-                            while (true) {
-                                if (i5 >= arrayList2.size()) {
-                                    i5 = -1;
-                                    break;
-                                }
-                                rx3 rx3Var2 = (rx3) arrayList2.get(i5);
-                                int i6 = rx3Var2.a;
-                                int i7 = messageEntity2.offset;
-                                if (i6 == i7 && rx3Var2.b == i7 + messageEntity2.length) {
-                                    break;
-                                }
-                                i5++;
-                            }
-                            if (i5 >= 0 && i5 < arrayList3.size() && (rx3Var = (rx3) arrayList3.get(i5)) != null) {
-                                int i8 = rx3Var.b;
-                                int i9 = rx3Var.a;
-                                int i10 = 0;
-                                while (true) {
-                                    if (i10 >= tL_textWithEntities2.entities.size()) {
-                                        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
-                                        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji2 = (TLRPC.TL_messageEntityCustomEmoji) messageEntity2;
-                                        tL_messageEntityCustomEmoji.document_id = tL_messageEntityCustomEmoji2.document_id;
-                                        tL_messageEntityCustomEmoji.document = tL_messageEntityCustomEmoji2.document;
-                                        tL_messageEntityCustomEmoji.offset = i9;
-                                        tL_messageEntityCustomEmoji.length = i8 - i9;
-                                        tL_textWithEntities2.entities.add(tL_messageEntityCustomEmoji);
-                                        break;
+                sparseArray2.clear();
+                sparseIntArray.clear();
+                int a = l48Var.a();
+                while (a > 0) {
+                    l48Var.k(0, 5, af1Var2.b);
+                    af1Var2.l(0);
+                    int f = af1Var2.f(8);
+                    af1Var2.n(3);
+                    int f2 = af1Var2.f(13);
+                    af1Var2.n(4);
+                    int f3 = af1Var2.f(12);
+                    int i4 = l48Var.b;
+                    int i5 = i4 + f3;
+                    int i6 = -1;
+                    String str = null;
+                    ArrayList arrayList = null;
+                    int i7 = 0;
+                    int i8 = a;
+                    while (true) {
+                        if (l48Var.b >= i5) {
+                            af1Var = af1Var2;
+                            break;
+                        }
+                        int A = l48Var.A();
+                        af1Var = af1Var2;
+                        int A2 = l48Var.b + l48Var.A();
+                        if (A2 > i5) {
+                            break;
+                        }
+                        SparseArray sparseArray4 = sparseArray3;
+                        if (A == 5) {
+                            long C = l48Var.C();
+                            if (C == 1094921523) {
+                                i6 = 129;
+                            } else if (C == 1161904947) {
+                                i6 = 135;
+                            } else {
+                                if (C != 1094921524) {
+                                    if (C == 1212503619) {
+                                        i6 = 36;
                                     }
-                                    TLRPC.MessageEntity messageEntity3 = tL_textWithEntities2.entities.get(i10);
-                                    if (messageEntity3 instanceof TLRPC.TL_messageEntityCustomEmoji) {
-                                        int i11 = messageEntity3.offset;
-                                        if (!pl.B1(i9, i8, i11, messageEntity3.length + i11)) {
-                                        }
+                                }
+                                i6 = 172;
+                            }
+                            i2 = A2;
+                            i3 = H;
+                            h0cVar3 = h0cVar;
+                        } else if (A == 106) {
+                            i2 = A2;
+                            i3 = H;
+                            h0cVar3 = h0cVar;
+                            i6 = 129;
+                        } else if (A == 122) {
+                            i3 = H;
+                            h0cVar3 = h0cVar;
+                            i6 = 135;
+                            i2 = A2;
+                        } else {
+                            if (A == 127) {
+                                int A3 = l48Var.A();
+                                if (A3 != 21) {
+                                    if (A3 == 14) {
+                                        i6 = 136;
+                                    } else if (A3 == 33) {
+                                        i6 = rt7.U1;
                                     }
-                                    i10++;
+                                }
+                                i6 = 172;
+                            } else if (A == 123) {
+                                i6 = 138;
+                            } else if (A == 10) {
+                                str = l48Var.y(3, StandardCharsets.UTF_8).trim();
+                                i2 = A2;
+                                i7 = l48Var.A();
+                                i3 = H;
+                                h0cVar3 = h0cVar;
+                            } else if (A == 89) {
+                                ArrayList arrayList2 = new ArrayList();
+                                while (l48Var.b < A2) {
+                                    String trim = l48Var.y(3, StandardCharsets.UTF_8).trim();
+                                    l48Var.A();
+                                    h0c h0cVar4 = h0cVar;
+                                    byte[] bArr = new byte[4];
+                                    l48Var.k(0, 4, bArr);
+                                    arrayList2.add(new xdc(trim, bArr));
+                                    h0cVar = h0cVar4;
+                                    A2 = A2;
+                                    H = H;
+                                }
+                                i2 = A2;
+                                i3 = H;
+                                h0cVar3 = h0cVar;
+                                arrayList = arrayList2;
+                                i6 = 89;
+                            } else {
+                                i2 = A2;
+                                i3 = H;
+                                h0cVar3 = h0cVar;
+                                if (A == 111) {
+                                    i6 = 257;
                                 }
                             }
+                            i2 = A2;
+                            i3 = H;
+                            h0cVar3 = h0cVar;
+                        }
+                        l48Var.O(i2 - l48Var.b);
+                        h0cVar = h0cVar3;
+                        af1Var2 = af1Var;
+                        sparseArray3 = sparseArray4;
+                        H = i3;
+                    }
+                    SparseArray sparseArray5 = sparseArray3;
+                    int i9 = H;
+                    h0c h0cVar5 = h0cVar;
+                    l48Var.N(i5);
+                    l49 l49Var = new l49(i6, str, i7, arrayList, Arrays.copyOfRange(l48Var.a, i4, i5));
+                    if (f == 6 || f == 5) {
+                        f = i6;
+                    }
+                    int i10 = i8 - (f3 + 5);
+                    int i11 = b == 2 ? f : f2;
+                    if (!sparseBooleanArray.get(i11)) {
+                        zdc c02 = (b == 2 && f == 21) ? wdcVar.r : mdVar.c0(f, l49Var);
+                        if (b != 2 || f2 < sparseIntArray.get(i11, TLObject.FLAG_13)) {
+                            sparseIntArray.put(i11, f2);
+                            sparseArray2.put(i11, c02);
                         }
                     }
+                    a = i10;
+                    h0cVar = h0cVar5;
+                    af1Var2 = af1Var;
+                    sparseArray3 = sparseArray5;
+                    H = i9;
                 }
-            }
-        }
-        return tL_textWithEntities2;
-    }
-
-    public static void J0(String str) {
-        ah7.e1().edit().putString("translate_to_language", str).apply();
-    }
-
-    public static f9c K0(Activity activity, cw1 cw1Var, TLRPC.InputPeer inputPeer, int i, boolean z, String str, String str2, CharSequence charSequence, boolean z2, ip1 ip1Var, Runnable runnable) {
-        f9c f9cVar = new f9c(activity, str, str2, charSequence, inputPeer, i, z, runnable);
-        f9cVar.I0(z2);
-        f9cVar.I1 = cw1Var;
-        f9cVar.J1 = ip1Var;
-        if (cw1Var.getParentActivity() != null) {
-            cw1Var.showDialog(f9cVar);
-        }
-        return f9cVar;
-    }
-
-    public static void L0(Context context, e eVar, String str, String str2, CharSequence charSequence, z22 z22Var, jcb jcbVar) {
-        if (context == null) {
-            return;
-        }
-        h9c h9cVar = new h9c(context, str, str2, charSequence, jcbVar);
-        h9cVar.I0(false);
-        h9cVar.I1 = eVar;
-        h9cVar.J1 = z22Var;
-        if (eVar == null) {
-            h9cVar.show();
-        } else if (eVar.getParentActivity() != null) {
-            eVar.showDialog(h9cVar);
-        }
-    }
-
-    public static String M0(String str, boolean z) {
-        if (str == null) {
-            return null;
-        }
-        if (O1 == null) {
-            O1 = new HashMap();
-            try {
-                Locale[] availableLocales = Locale.getAvailableLocales();
-                for (int i = 0; i < availableLocales.length; i++) {
-                    O1.put(availableLocales[i].getLanguage(), availableLocales[i]);
-                    String country = availableLocales[i].getCountry();
-                    if (country != null && country.length() > 0) {
-                        O1.put(availableLocales[i].getLanguage() + "-" + country.toLowerCase(), availableLocales[i]);
+                SparseArray sparseArray6 = sparseArray3;
+                int i12 = H;
+                h0c h0cVar6 = h0cVar;
+                int size = sparseIntArray.size();
+                int i13 = 0;
+                while (i13 < size) {
+                    int keyAt = sparseIntArray.keyAt(i13);
+                    int valueAt = sparseIntArray.valueAt(i13);
+                    sparseBooleanArray.put(keyAt, true);
+                    wdcVar.j.put(valueAt, true);
+                    zdc zdcVar = (zdc) sparseArray2.valueAt(i13);
+                    if (zdcVar != null) {
+                        if (zdcVar != wdcVar.r) {
+                            i = i12;
+                            h0cVar2 = h0cVar6;
+                            zdcVar.c(h0cVar2, wdcVar.m, new ydc(i, keyAt, TLObject.FLAG_13));
+                        } else {
+                            h0cVar2 = h0cVar6;
+                            i = i12;
+                        }
+                        sparseArray = sparseArray6;
+                        sparseArray.put(valueAt, zdcVar);
+                    } else {
+                        h0cVar2 = h0cVar6;
+                        sparseArray = sparseArray6;
+                        i = i12;
                     }
+                    i13++;
+                    sparseArray6 = sparseArray;
+                    i12 = i;
+                    h0cVar6 = h0cVar2;
                 }
-            } catch (Exception unused) {
+                SparseArray sparseArray7 = sparseArray6;
+                if (b == 2) {
+                    if (wdcVar.o) {
+                        return;
+                    }
+                    wdcVar.m.B();
+                    wdcVar.n = 0;
+                    wdcVar.o = true;
+                    return;
+                }
+                sparseArray7.remove(this.b);
+                int i14 = b == 1 ? 0 : wdcVar.n - 1;
+                wdcVar.n = i14;
+                if (i14 == 0) {
+                    wdcVar.m.B();
+                    wdcVar.o = true;
+                }
             }
-        }
-        String lowerCase = str.replace("_", "-").toLowerCase();
-        try {
-            Locale locale = (Locale) O1.get(lowerCase);
-            if (locale == null) {
-                return null;
-            }
-            String displayLanguage = locale.getDisplayLanguage(z ? locale : Locale.getDefault());
-            if (!lowerCase.contains("-")) {
-                return displayLanguage;
-            }
-            String displayCountry = locale.getDisplayCountry(z ? locale : Locale.getDefault());
-            if (TextUtils.isEmpty(displayCountry)) {
-                return displayLanguage;
-            }
-            return displayLanguage + " (" + displayCountry + ")";
-        } catch (Exception unused2) {
-            return null;
         }
     }
 
-    public static void y0(String str, String str2, String str3, jic jicVar) {
-        if (str2 == null) {
-            jye.b(str, new y8c(jicVar, str, str3), new y8c(jicVar, str, str3), false);
-            return;
+    public final boolean e() {
+        int i = this.b;
+        if (i == -1) {
+            return false;
         }
-        String encode = Uri.encode(str);
-        if (encode.length() <= 5000) {
-            new e9c(str2, str3, encode, jicVar).start();
-            return;
-        }
-        ArrayList arrayList = new ArrayList();
-        int i = 0;
-        while (i < encode.length()) {
-            int min = Math.min(i + 5000, encode.length());
-            int i2 = min - 1;
-            int lastIndexOf = encode.lastIndexOf("%0A", i2);
-            if (lastIndexOf < i) {
-                lastIndexOf = -1;
-            }
-            if (lastIndexOf == -1) {
-                int lastIndexOf2 = encode.lastIndexOf("%20", i2);
-                lastIndexOf = lastIndexOf2 >= i ? lastIndexOf2 : -1;
-            }
-            if (lastIndexOf != -1) {
-                min = lastIndexOf + 3;
-            }
-            arrayList.add(encode.substring(i, min));
-            i = min;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            arrayList2.add(null);
-        }
-        boolean[] zArr = new boolean[1];
-        int i4 = 0;
-        while (i4 < arrayList.size()) {
-            jic jicVar2 = jicVar;
-            new e9c(str2, str3, (String) arrayList.get(i4), new f((Object) zArr, (Object) arrayList2, i4, (Object) jicVar2, (byte) 10)).start();
-            i4++;
-            jicVar = jicVar2;
-        }
-    }
-
-    public static String z0(String str) {
-        if (str == null || str.length() <= 0) {
-            return null;
-        }
-        return str.substring(0, 1).toUpperCase() + str.substring(1);
-    }
-
-    public final float A0(boolean z) {
-        um umVar;
-        a9c a9cVar = this.C1;
-        float top = a9cVar.getTop();
-        if (a9cVar.getChildCount() >= 1) {
-            top += Math.max(0, a9cVar.getChildAt(a9cVar.getChildCount() - 1).getTop());
-        }
-        float max = Math.max(0.0f, top - pl.M(78.0f));
-        if (z && (umVar = this.L1) != null) {
-            if (!a9cVar.J1 && !this.B1) {
-                return umVar.e(false, max);
-            }
-            umVar.e(true, max);
-        }
-        return max;
-    }
-
-    public final boolean D0() {
-        a9c a9cVar;
-        float f = 0.0f;
-        int i = 0;
-        while (true) {
-            a9cVar = this.C1;
-            if (i >= a9cVar.getChildCount()) {
-                break;
-            }
-            if (RecyclerView.S(a9cVar.getChildAt(i)) == 1) {
-                f += r3.getHeight();
+        String str = (String) this.f;
+        while (i < str.length()) {
+            char charAt = str.charAt(i);
+            if (charAt != ' ' && charAt != '\n' && charAt != '\r' && charAt != '\t') {
+                this.b = i;
+                return (charAt == ',' || charAt == ':' || charAt == ']' || charAt == '}') ? false : true;
             }
             i++;
         }
-        return f >= ((float) ((a9cVar.getHeight() - a9cVar.getPaddingTop()) - a9cVar.getPaddingBottom()));
-    }
-
-    @Override // ly0
-    public final void E() {
-        if (this.h1 != null) {
-            ConnectionsManager.getInstance(this.a).cancelRequest(this.h1.intValue(), true);
-            this.h1 = null;
-        }
-        super.E();
-    }
-
-    public final CharSequence H0(CharSequence charSequence) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
-        if (this.J1 != null || this.I1 != null) {
-            for (URLSpan uRLSpan : (URLSpan[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), URLSpan.class)) {
-                int spanStart = spannableStringBuilder.getSpanStart(uRLSpan);
-                int spanEnd = spannableStringBuilder.getSpanEnd(uRLSpan);
-                if (spanStart != -1 && spanEnd != -1) {
-                    spannableStringBuilder.removeSpan(uRLSpan);
-                    spannableStringBuilder.setSpan(new r1((Object) this, (Object) uRLSpan, (byte) 9), spanStart, spanEnd, 33);
-                }
-            }
-        }
-        return tx3.m(spannableStringBuilder, this.v1.getPaint().getFontMetricsInt(), true, null, 0);
-    }
-
-    public final void I0(boolean z) {
-        oa6 oa6Var = this.v1;
-        if (oa6Var != null) {
-            oa6Var.setTextIsSelectable(!z);
-        }
-        if (z) {
-            getWindow().addFlags(TLObject.FLAG_13);
-            pl.h2();
-        } else {
-            getWindow().clearFlags(TLObject.FLAG_13);
-            pl.h2();
-        }
-    }
-
-    public final void N0() {
-        if (this.h1 != null) {
-            ConnectionsManager.getInstance(this.a).cancelRequest(this.h1.intValue(), true);
-            this.h1 = null;
-        }
-        if ("alternative".equalsIgnoreCase(ah7.s1(this.a).n4.T2.f)) {
-            O0();
-            return;
-        }
-        String str = this.q1;
-        byte b = 0;
-        if (str != null) {
-            str = str.split("_")[0];
-        }
-        if ("nb".equals(str)) {
-            str = "no";
-        }
-        if (this.m1 != null && this.j1 != null) {
-            TLRPC.TL_messages_translateRichMessage tL_messages_translateRichMessage = new TLRPC.TL_messages_translateRichMessage();
-            tL_messages_translateRichMessage.flags |= 1;
-            tL_messages_translateRichMessage.peer = this.j1;
-            tL_messages_translateRichMessage.id.add(Integer.valueOf(this.k1));
-            tL_messages_translateRichMessage.to_lang = zac.D(str);
-            this.h1 = Integer.valueOf(ConnectionsManager.getInstance(this.a).sendRequest(tL_messages_translateRichMessage, new iv9(this, (byte) 17)));
-            return;
-        }
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        CharSequence charSequence = this.i1;
-        tL_textWithEntities.text = charSequence == null ? "" : charSequence.toString();
-        if (this.l1 && this.j1 != null) {
-            TLRPC.TL_messages_summarizeText tL_messages_summarizeText = new TLRPC.TL_messages_summarizeText();
-            tL_messages_summarizeText.flags |= 1;
-            tL_messages_summarizeText.peer = this.j1;
-            tL_messages_summarizeText.id = this.k1;
-            tL_messages_summarizeText.to_lang = zac.D(str);
-            this.h1 = Integer.valueOf(ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_summarizeText, new qc(b), new ne7(this, tL_textWithEntities, (byte) 16)));
-            return;
-        }
-        TLRPC.TL_messages_translateText tL_messages_translateText = new TLRPC.TL_messages_translateText();
-        TLRPC.InputPeer inputPeer = this.j1;
-        int i = tL_messages_translateText.flags;
-        if (inputPeer != null) {
-            tL_messages_translateText.flags = i | 1;
-            tL_messages_translateText.peer = inputPeer;
-            tL_messages_translateText.id.add(Integer.valueOf(this.k1));
-        } else {
-            tL_messages_translateText.flags = i | 2;
-            tL_messages_translateText.text.add(tL_textWithEntities);
-        }
-        tL_messages_translateText.to_lang = zac.D(str);
-        this.h1 = Integer.valueOf(ConnectionsManager.getInstance(this.a).sendRequest(tL_messages_translateText, new zxa(this, tL_textWithEntities, (byte) 18)));
-    }
-
-    public final void O0() {
-        CharSequence charSequence = this.i1;
-        String charSequence2 = charSequence == null ? "" : charSequence.toString();
-        String str = this.p1;
-        if (str != null) {
-            str = str.split("_")[0];
-        }
-        if ("nb".equals(str)) {
-            str = "no";
-        }
-        String str2 = this.q1;
-        if (str2 != null) {
-            str2 = str2.split("_")[0];
-        }
-        y0(charSequence2, str, "nb".equals(str2) ? "no" : str2, new aab(this, (byte) 9));
-    }
-
-    @Override // as7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == es7.l4) {
-            this.t1.invalidate();
-            this.v1.invalidate();
-        }
-    }
-
-    @Override // ly0, android.app.Dialog, android.content.DialogInterface, yg0
-    public void dismiss() {
-        super.dismiss();
-        es7.e().n(this, es7.l4);
-        es7.e().n(this, es7.L5);
-        es7.e().n(this, es7.K5);
-    }
-
-    @Override // ly0
-    public final void l0() {
-        try {
-            super.l0();
-            int w0 = wtb.w0(null, wtb.Fi, false);
-            TextView textView = this.H1;
-            if (textView != null && (w0 != this.y1 || this.A1 != wtb.I.o())) {
-                this.y1 = w0;
-                this.A1 = wtb.I.o();
-                textView.setBackground(otb.e(w0, 24.0f));
-            }
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
-        try {
-            int v0 = wtb.v0(wtb.mg, this.H0);
-            if (v0 != this.z1) {
-                this.z1 = v0;
-                Drawable drawable = this.w1;
-                if (drawable != null) {
-                    drawable.setColorFilter(v0, PorterDuff.Mode.SRC_IN);
-                }
-                Drawable drawable2 = this.x1;
-                if (drawable2 != null) {
-                    drawable2.setColorFilter(v0, PorterDuff.Mode.SRC_IN);
-                }
-            }
-        } catch (Exception e2) {
-            ve4.g(e2, true);
-        }
-    }
-
-    @Override // ly0, android.app.Dialog
-    public final void show() {
-        super.show();
-        es7.e().b(this, es7.l4);
-        es7.e().b(this, es7.L5);
-        es7.e().b(this, es7.K5);
-    }
-
-    @Override // ly0
-    public final boolean z() {
+        this.b = i;
         return false;
+    }
+
+    public final void f(int i, String str) {
+        String str2 = (String) this.f;
+        if (str2.length() - i < str.length()) {
+            m(this, "Unexpected end of boolean literal", 0, 6);
+            throw null;
+        }
+        int length = str.length();
+        for (int i2 = 0; i2 < length; i2++) {
+            if (str.charAt(i2) != (str2.charAt(i + i2) | ' ')) {
+                m(this, "Expected valid boolean literal prefix, but had '" + k() + '\'', 0, 6);
+                throw null;
+            }
+        }
+        this.b = str.length() + i;
+    }
+
+    public final String g() {
+        String str;
+        StringBuilder sb = (StringBuilder) this.e;
+        String str2 = (String) this.f;
+        h('\"');
+        int i = this.b;
+        int g = nkb.g(str2, '\"', i, 4);
+        if (g == -1) {
+            k();
+            n((byte) 1, false);
+            throw null;
+        }
+        int i2 = i;
+        while (i2 < g) {
+            if (str2.charAt(i2) == '\\') {
+                int i3 = this.b;
+                char charAt = str2.charAt(i2);
+                boolean z = false;
+                while (charAt != '\"') {
+                    if (charAt == '\\') {
+                        sb.append((CharSequence) str2, i3, i2);
+                        int r = r(i2 + 1);
+                        if (r == -1) {
+                            m(this, "Expected escape sequence to continue, got EOF", 0, 6);
+                            throw null;
+                        }
+                        int i4 = r + 1;
+                        char charAt2 = str2.charAt(r);
+                        if (charAt2 == 'u') {
+                            i4 = a(i4, str2);
+                        } else {
+                            char c = charAt2 < 'u' ? yk1.a[charAt2] : (char) 0;
+                            if (c == 0) {
+                                m(this, "Invalid escaped char '" + charAt2 + '\'', 0, 6);
+                                throw null;
+                            }
+                            sb.append(c);
+                        }
+                        i3 = r(i4);
+                        if (i3 == -1) {
+                            m(this, "Unexpected EOF", i3, 4);
+                            throw null;
+                        }
+                    } else {
+                        i2++;
+                        if (i2 >= str2.length()) {
+                            sb.append((CharSequence) str2, i3, i2);
+                            i3 = r(i2);
+                            if (i3 == -1) {
+                                m(this, "Unexpected EOF", i3, 4);
+                                throw null;
+                            }
+                        } else {
+                            continue;
+                            charAt = str2.charAt(i2);
+                        }
+                    }
+                    i2 = i3;
+                    z = true;
+                    charAt = str2.charAt(i2);
+                }
+                if (z) {
+                    sb.append((CharSequence) str2, i3, i2);
+                    String sb2 = sb.toString();
+                    sb.setLength(0);
+                    str = sb2;
+                } else {
+                    str = str2.subSequence(i3, i2).toString();
+                }
+                this.b = i2 + 1;
+                return str;
+            }
+            i2++;
+        }
+        this.b = g + 1;
+        return str2.substring(i, g);
+    }
+
+    public final void h(char c) {
+        int i = this.b;
+        if (i == -1) {
+            v(c);
+            throw null;
+        }
+        String str = (String) this.f;
+        while (i < str.length()) {
+            int i2 = i + 1;
+            char charAt = str.charAt(i);
+            if (charAt != ' ' && charAt != '\n' && charAt != '\r' && charAt != '\t') {
+                this.b = i2;
+                if (charAt == c) {
+                    return;
+                }
+                v(c);
+                throw null;
+            }
+            i = i2;
+        }
+        this.b = -1;
+        v(c);
+        throw null;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:101:0x0178, code lost:
+    
+        if (r10 == Long.MIN_VALUE) goto L106;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:103:0x017b, code lost:
+    
+        return -r10;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:104:0x017c, code lost:
+    
+        m(r24, "Numeric value overflow", 0, 6);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:105:0x0180, code lost:
+    
+        throw null;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:106:0x014d, code lost:
+    
+        m(r24, "Can't convert " + r1 + " to Long", 0, 6);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:107:0x0164, code lost:
+    
+        throw null;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:108:0x0165, code lost:
+    
+        m(r24, "Numeric value overflow", 0, 6);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:109:0x0169, code lost:
+    
+        throw null;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:111:0x012f, code lost:
+    
+        if (r11 != true) goto L97;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:112:0x0131, code lost:
+    
+        r3 = java.lang.Math.pow(10.0d, r9);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:114:0x016f, code lost:
+    
+        throw new qr2();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:115:0x0170, code lost:
+    
+        r10 = r1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:116:0x0181, code lost:
+    
+        m(r24, "Expected numeric literal", 0, 6);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:117:0x0187, code lost:
+    
+        throw null;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:118:0x00f8, code lost:
+    
+        r5 = false;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:67:0x00dc, code lost:
+    
+        m(r24, "Unexpected symbol '" + r5 + "' in numeric literal", 0, 6);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:68:0x00f3, code lost:
+    
+        throw null;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:71:0x00f4, code lost:
+    
+        if (r12 == r1) goto L64;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:72:0x00f6, code lost:
+    
+        r5 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:73:0x00f9, code lost:
+    
+        if (r1 == r12) goto L108;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:74:0x00fb, code lost:
+    
+        if (r14 == false) goto L69;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:76:0x00ff, code lost:
+    
+        if (r1 == (r12 - 1)) goto L108;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:77:0x0101, code lost:
+    
+        if (r3 == false) goto L78;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:78:0x0103, code lost:
+    
+        if (r5 == false) goto L76;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:80:0x010b, code lost:
+    
+        if (r2.charAt(r12) != '\"') goto L74;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:81:0x010d, code lost:
+    
+        r12 = r12 + 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:82:0x0110, code lost:
+    
+        m(r24, "Expected closing quotation mark", 0, 6);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:83:0x0116, code lost:
+    
+        throw null;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:84:0x0117, code lost:
+    
+        m(r24, "EOF", 0, 6);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:85:0x011b, code lost:
+    
+        throw null;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:86:0x011c, code lost:
+    
+        r24.b = r12;
+        r1 = r17;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:87:0x0120, code lost:
+    
+        if (r13 == false) goto L99;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:88:0x0122, code lost:
+    
+        r1 = r1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:89:0x0125, code lost:
+    
+        if (r11 != false) goto L83;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:90:0x0127, code lost:
+    
+        r3 = java.lang.Math.pow(10.0d, -r9);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:91:0x0136, code lost:
+    
+        r1 = r1 * r3;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:92:0x013b, code lost:
+    
+        if (r1 > 9.223372036854776E18d) goto L95;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:94:0x0141, code lost:
+    
+        if (r1 < (-9.223372036854776E18d)) goto L95;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:96:0x0149, code lost:
+    
+        if (java.lang.Math.floor(r1) != r1) goto L93;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:97:0x014b, code lost:
+    
+        r10 = (long) r1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:98:0x0171, code lost:
+    
+        if (r14 == false) goto L102;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:99:0x0173, code lost:
+    
+        return r10;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final long i() {
+        boolean z;
+        int r = r(t());
+        String str = (String) this.f;
+        int i = 6;
+        if (r >= str.length() || r == -1) {
+            m(this, "EOF", 0, 6);
+            throw null;
+        }
+        if (str.charAt(r) == '\"') {
+            r++;
+            if (r == str.length()) {
+                m(this, "EOF", 0, 6);
+                throw null;
+            }
+            z = true;
+        } else {
+            z = false;
+        }
+        int i2 = r;
+        boolean z2 = false;
+        boolean z3 = false;
+        boolean z4 = false;
+        long j = 0;
+        long j2 = 0;
+        long j3 = 0;
+        while (true) {
+            long j4 = j2;
+            if (i2 == str.length()) {
+                break;
+            }
+            char charAt = str.charAt(i2);
+            if ((charAt != 'e' && charAt != 'E') || z3) {
+                if (charAt == '-' && z3) {
+                    if (i2 == r) {
+                        m(this, "Unexpected symbol '-' in numeric literal", 0, 6);
+                        throw null;
+                    }
+                    i2++;
+                    z2 = false;
+                } else if (charAt != '+' || !z3) {
+                    if (charAt != '-') {
+                        if (eyd.a(charAt) != 0) {
+                            break;
+                        }
+                        i2++;
+                        int i3 = charAt - '0';
+                        if (i3 < 0 || i3 >= 10) {
+                            break;
+                        }
+                        if (z3) {
+                            j = (j * 10) + i3;
+                        } else {
+                            j3 = (j3 * 10) - i3;
+                            if (j3 > j4) {
+                                m(this, "Numeric value overflow", 0, 6);
+                                throw null;
+                            }
+                        }
+                    } else {
+                        if (i2 != r) {
+                            m(this, "Unexpected symbol '-' in numeric literal", 0, 6);
+                            throw null;
+                        }
+                        i2++;
+                        j2 = j4;
+                        i = 6;
+                        z4 = true;
+                    }
+                } else {
+                    if (i2 == r) {
+                        m(this, "Unexpected symbol '+' in numeric literal", 0, 6);
+                        throw null;
+                    }
+                    i2++;
+                    j2 = j4;
+                    i = 6;
+                    z2 = true;
+                }
+                j2 = j4;
+                i = 6;
+            } else {
+                if (i2 == r) {
+                    m(this, "Unexpected symbol " + charAt + " in numeric literal", 0, i);
+                    throw null;
+                }
+                i2++;
+                j2 = j4;
+                z2 = true;
+                z3 = true;
+            }
+        }
+    }
+
+    public final String j() {
+        String str = (String) this.d;
+        if (str == null) {
+            return g();
+        }
+        str.getClass();
+        this.d = null;
+        return str;
+    }
+
+    public final String k() {
+        String str;
+        StringBuilder sb = (StringBuilder) this.e;
+        String str2 = (String) this.f;
+        String str3 = (String) this.d;
+        if (str3 != null) {
+            str3.getClass();
+            this.d = null;
+            return str3;
+        }
+        int t = t();
+        if (t >= str2.length() || t == -1) {
+            m(this, "EOF", t, 4);
+            throw null;
+        }
+        byte a = eyd.a(str2.charAt(t));
+        if (a == 1) {
+            return j();
+        }
+        if (a != 0) {
+            m(this, "Expected beginning of the string, but got " + str2.charAt(t), 0, 6);
+            throw null;
+        }
+        boolean z = false;
+        while (eyd.a(str2.charAt(t)) == 0) {
+            t++;
+            if (t >= str2.length()) {
+                sb.append((CharSequence) str2, this.b, t);
+                int r = r(t);
+                if (r == -1) {
+                    this.b = t;
+                    sb.append((CharSequence) str2, 0, 0);
+                    String sb2 = sb.toString();
+                    sb.setLength(0);
+                    return sb2;
+                }
+                t = r;
+                z = true;
+            }
+        }
+        int i = this.b;
+        if (z) {
+            sb.append((CharSequence) str2, i, t);
+            String sb3 = sb.toString();
+            sb.setLength(0);
+            str = sb3;
+        } else {
+            str = str2.subSequence(i, t).toString();
+        }
+        this.b = t;
+        return str;
+    }
+
+    public final void l(int i, String str, String str2) {
+        str2.getClass();
+        String concat = str2.length() == 0 ? "" : "\n".concat(str2);
+        StringBuilder l = a10.l(str, " at path: ");
+        l.append(((xp) this.c).m());
+        l.append(concat);
+        String sb = l.toString();
+        String str3 = (String) this.f;
+        str3.getClass();
+        String str4 = sb + "\nJSON input: " + ((Object) yye.b(i, str3));
+        if (i >= 0) {
+            str4 = "Unexpected JSON token at offset " + i + ": " + str4;
+        }
+        throw new c16(str4);
+    }
+
+    public final void n(byte b, boolean z) {
+        String str = (String) this.f;
+        String str2 = b == 1 ? "quotation mark '\"'" : b == 2 ? "string escape sequence '\\'" : b == 4 ? "comma ','" : b == 5 ? "colon ':'" : b == 6 ? "start of the object '{'" : b == 7 ? "end of the object '}'" : b == 8 ? "start of the array '['" : b == 9 ? "end of the array ']'" : b == 10 ? "end of the input" : b == Byte.MAX_VALUE ? "invalid token" : "valid token";
+        int i = this.b;
+        int i2 = z ? i - 1 : i;
+        m(this, a10.j("Expected ", str2, ", but had '", (i == str.length() || i2 < 0) ? "EOF" : String.valueOf(str.charAt(i2)), "' instead"), i2, 4);
+        throw null;
+    }
+
+    public final int o(int i, CharSequence charSequence) {
+        char charAt = charSequence.charAt(i);
+        if ('0' <= charAt && charAt < ':') {
+            return charAt - '0';
+        }
+        if ('a' <= charAt && charAt < 'g') {
+            return charAt - 'W';
+        }
+        if ('A' <= charAt && charAt < 'G') {
+            return charAt - '7';
+        }
+        m(this, "Invalid toHexChar char '" + charAt + "' in unicode escape", 0, 6);
+        throw null;
+    }
+
+    public final boolean p(p9c p9cVar, int i) {
+        return Objects.equals(((fh9[]) this.c)[i], ((fh9[]) p9cVar.c)[i]) && Objects.equals(((f94[]) this.d)[i], ((f94[]) p9cVar.d)[i]);
+    }
+
+    public final boolean q(int i) {
+        return ((fh9[]) this.c)[i] != null;
+    }
+
+    public final int r(int i) {
+        if (i < ((String) this.f).length()) {
+            return i;
+        }
+        return -1;
+    }
+
+    public final void s(int i, int i2) {
+        int[] iArr = (int[]) this.f;
+        int i3 = i << 2;
+        iArr[i3] = i2;
+        iArr[i3 + 1] = i2;
+        iArr[i3 + 2] = i2;
+        iArr[i3 + 3] = i2;
+    }
+
+    public final int t() {
+        char charAt;
+        int i = this.b;
+        if (i == -1) {
+            return i;
+        }
+        String str = (String) this.f;
+        while (i < str.length() && ((charAt = str.charAt(i)) == ' ' || charAt == '\n' || charAt == '\r' || charAt == '\t')) {
+            i++;
+        }
+        this.b = i;
+        return i;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 2:
+                StringBuilder sb = new StringBuilder(rt7.d3);
+                sb.append("<<\n mode: ");
+                sb.append((gl7) this.c);
+                sb.append("\n ecLevel: ");
+                sb.append((t64) this.d);
+                sb.append("\n version: ");
+                sb.append((nlc) this.e);
+                sb.append("\n maskPattern: ");
+                sb.append(this.b);
+                if (((rk0) this.f) == null) {
+                    sb.append("\n matrix: null\n");
+                } else {
+                    sb.append("\n matrix:\n");
+                    sb.append((rk0) this.f);
+                }
+                sb.append(">>\n");
+                return sb.toString();
+            case 3:
+                StringBuilder sb2 = new StringBuilder("JsonReader(source='");
+                sb2.append(this.f);
+                sb2.append("', currentPosition=");
+                sb2.append(this.b);
+                sb2.append(')');
+                return sb2.toString();
+            default:
+                return super.toString();
+        }
+    }
+
+    public final boolean u() {
+        int t = t();
+        String str = (String) this.f;
+        if (t >= str.length() || t == -1 || str.charAt(t) != ',') {
+            return false;
+        }
+        this.b++;
+        return true;
+    }
+
+    public final void v(char c) {
+        int i = this.b;
+        if (i > 0 && c == '\"') {
+            try {
+                this.b = i - 1;
+                String k = k();
+                this.b = i;
+                if (yv5.a(k, "null")) {
+                    l(this.b - 1, "Expected string literal but 'null' literal was found", "Use 'coerceInputValues = true' in 'Json {}' builder to coerce nulls if property has a default value.");
+                    throw null;
+                }
+            } catch (Throwable th) {
+                this.b = i;
+                throw th;
+            }
+        }
+        n(eyd.a(c), true);
+        throw null;
+    }
+
+    public final void w(int i) {
+        int[] iArr = (int[]) this.e;
+        if (iArr[i] != 0) {
+            return;
+        }
+        iArr[i] = 1;
+        for (xpb xpbVar : ((xpb[][]) this.d)[i]) {
+            w(xpbVar.a.b);
+            xpb[] xpbVarArr = (xpb[]) this.c;
+            int i2 = this.b;
+            this.b = i2 - 1;
+            xpbVarArr[i2] = xpbVar;
+        }
+        iArr[i] = 2;
+    }
+
+    @Override // e5a
+    public final void c(h0c h0cVar, ga4 ga4Var, ydc ydcVar) {
+    }
+
+    public p9c(int i) {
+        this.a = (byte) 1;
+        this.b = i;
+        int i2 = i << 3;
+        this.c = new float[i2];
+        this.d = new float[i2];
+        this.e = new short[i * 6];
+        this.f = new int[i << 2];
+        for (short s = 0; s < i; s = (short) (s + 1)) {
+            int i3 = s * 6;
+            int i4 = s << 2;
+            short[] sArr = (short[]) this.e;
+            short s2 = (short) i4;
+            sArr[i3] = s2;
+            sArr[i3 + 1] = (short) (i4 + 1);
+            short s3 = (short) (i4 + 2);
+            sArr[i3 + 2] = s3;
+            sArr[i3 + 3] = s3;
+            sArr[i3 + 4] = (short) (i4 + 3);
+            sArr[i3 + 5] = s2;
+        }
+    }
+
+    public p9c(fh9[] fh9VarArr, f94[] f94VarArr, r9c r9cVar, sx4 sx4Var) {
+        this.a = (byte) 0;
+        q4f.f(fh9VarArr.length == f94VarArr.length);
+        this.c = fh9VarArr;
+        this.d = (f94[]) f94VarArr.clone();
+        this.e = r9cVar;
+        this.f = sx4Var;
+        this.b = fh9VarArr.length;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public p9c(String str) {
+        this.a = (byte) 3;
+        str.getClass();
+        xp xpVar = new xp((byte) 6, (boolean) (0 == true ? 1 : 0));
+        xpVar.c = new Object[8];
+        int[] iArr = new int[8];
+        for (int i = 0; i < 8; i++) {
+            iArr[i] = -1;
+        }
+        xpVar.d = iArr;
+        xpVar.b = -1;
+        this.c = xpVar;
+        this.e = new StringBuilder();
+        this.f = str;
+    }
+
+    public p9c(wdc wdcVar, int i) {
+        this.a = (byte) 5;
+        this.f = wdcVar;
+        this.c = new af1(5, new byte[5]);
+        this.d = new SparseArray();
+        this.e = new SparseIntArray();
+        this.b = i;
+    }
+
+    public /* synthetic */ p9c() {
+        this.a = (byte) 2;
     }
 }

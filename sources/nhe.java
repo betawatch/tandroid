@@ -1,28 +1,19 @@
 // default package
 
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class nhe extends wfd {
-    public final /* synthetic */ gh0 g;
+public final class nhe implements gx7 {
+    public static final nhe a = new nhe();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nhe(gh0 gh0Var, int i, Bundle bundle) {
-        super(gh0Var, i, bundle);
-        this.g = gh0Var;
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)));
     }
 
-    @Override // wfd
-    public final boolean a() {
-        this.g.o.a(su2.f);
-        return true;
-    }
-
-    @Override // wfd
-    public final void b(su2 su2Var) {
-        gh0 gh0Var = this.g;
-        gh0Var.o.a(su2Var);
-        gh0Var.s(su2Var);
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

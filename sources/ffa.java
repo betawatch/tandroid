@@ -1,51 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class ffa {
-    public static final efa Companion = new efa();
-    public final String a;
-    public final String b;
-    public final int c;
-    public final long d;
+public final class ffa implements zea {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ ffa(int i, String str, String str2, int i2, long j) {
-        if (15 != (i & 15)) {
-            o2f.a(i, 15, dfa.a.d());
-            throw null;
+    public /* synthetic */ ffa(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // zea
+    public final Iterator iterator() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                afa afaVar = new afa();
+                afaVar.c = ((wz5) obj).create(afaVar, afaVar);
+                return afaVar;
+            default:
+                return (Iterator) obj;
         }
-        this.a = str;
-        this.b = str2;
-        this.c = i2;
-        this.d = j;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ffa)) {
-            return false;
-        }
-        ffa ffaVar = (ffa) obj;
-        return qv5.a(this.a, ffaVar.a) && qv5.a(this.b, ffaVar.b) && this.c == ffaVar.c && this.d == ffaVar.d;
-    }
-
-    public final int hashCode() {
-        int i = (zt2.i(this.a.hashCode() * 31, 31, this.b) + this.c) * 31;
-        long j = this.d;
-        return i + ((int) (j ^ (j >>> 32)));
-    }
-
-    public final String toString() {
-        return "SessionDetails(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", sessionStartTimestampUs=" + this.d + ')';
-    }
-
-    public ffa(String str, String str2, int i, long j) {
-        str2.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = j;
     }
 }

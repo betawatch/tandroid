@@ -1,50 +1,32 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class obd extends bbd {
-    @Override // bbd
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i == 2) {
-            Parcelable.Creator creator = Bundle.CREATOR;
-            Bundle bundle = (Bundle) gbd.a(parcel);
-            gbd.b(parcel);
-            e(bundle);
-            return true;
-        }
-        if (i == 3) {
-            Parcelable.Creator creator2 = Bundle.CREATOR;
-            Bundle bundle2 = (Bundle) gbd.a(parcel);
-            gbd.b(parcel);
-            c(bundle2);
-            return true;
-        }
-        if (i == 4) {
-            Parcelable.Creator creator3 = Bundle.CREATOR;
-            Bundle bundle3 = (Bundle) gbd.a(parcel);
-            gbd.b(parcel);
-            d(bundle3);
-            return true;
-        }
-        if (i != 5) {
-            return false;
-        }
-        Parcelable.Creator creator4 = Bundle.CREATOR;
-        Bundle bundle4 = (Bundle) gbd.a(parcel);
-        gbd.b(parcel);
-        b(bundle4);
-        return true;
+public final class obd {
+    public static final obd b;
+    public uk0 a;
+
+    static {
+        obd obdVar = new obd();
+        obdVar.a = null;
+        b = obdVar;
     }
 
-    public abstract void b(Bundle bundle);
-
-    public abstract void c(Bundle bundle);
-
-    public abstract void d(Bundle bundle);
-
-    public abstract void e(Bundle bundle);
+    public static uk0 a(Context context) {
+        uk0 uk0Var;
+        obd obdVar = b;
+        synchronized (obdVar) {
+            uk0Var = obdVar.a;
+            if (uk0Var == null) {
+                if (context.getApplicationContext() != null) {
+                    context = context.getApplicationContext();
+                }
+                uk0Var = new uk0(context, false);
+                obdVar.a = uk0Var;
+            }
+        }
+        return uk0Var;
+    }
 }

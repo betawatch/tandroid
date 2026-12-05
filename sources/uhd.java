@@ -1,64 +1,40 @@
 // default package
 
-import java.util.List;
-import java.util.ListIterator;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class uhd extends d3 implements ListIterator {
-    public final /* synthetic */ m3 e;
+public final class uhd extends c4 {
+    public static final Parcelable.Creator<uhd> CREATOR = new kmd(15);
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public String h;
+    public String n;
+    public String r;
+    public boolean s;
+    public String w;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uhd(m3 m3Var, int i) {
-        super(m3Var, ((List) m3Var.c).listIterator(i), (byte) 0);
-        this.e = m3Var;
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        m3 m3Var = this.e;
-        boolean isEmpty = m3Var.isEmpty();
-        b();
-        ((ListIterator) this.b).add(obj);
-        ((tid) m3Var.h).d++;
-        if (isEmpty) {
-            m3Var.k();
-        }
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        b();
-        return ((ListIterator) this.b).hasPrevious();
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        b();
-        return ((ListIterator) this.b).nextIndex();
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        b();
-        return ((ListIterator) this.b).previous();
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        b();
-        return ((ListIterator) this.b).previousIndex();
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        b();
-        ((ListIterator) this.b).set(obj);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uhd(m3 m3Var) {
-        super(m3Var, (byte) 0);
-        this.e = m3Var;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.l(parcel, 2, this.a);
+        q6f.l(parcel, 3, this.b);
+        q6f.l(parcel, 4, this.c);
+        q6f.l(parcel, 5, this.d);
+        q6f.l(parcel, 6, this.e);
+        q6f.l(parcel, 7, this.f);
+        q6f.l(parcel, 8, this.h);
+        q6f.l(parcel, 9, this.n);
+        q6f.l(parcel, 10, this.r);
+        boolean z = this.s;
+        q6f.q(parcel, 11, 4);
+        parcel.writeInt(z ? 1 : 0);
+        q6f.l(parcel, 12, this.w);
+        q6f.s(parcel, r);
     }
 }

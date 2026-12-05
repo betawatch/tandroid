@@ -5,7 +5,7 @@ import android.animation.AnimatorListenerAdapter;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class g extends AnimatorListenerAdapter {
     public final /* synthetic */ int a;
@@ -39,9 +39,9 @@ public final class g extends AnimatorListenerAdapter {
                 arrayList2.add(arrayList.remove(size));
             }
             oVar.Q0.Q(oVar.v0[0].b);
-            zrb zrbVar = oVar.Q0;
-            zrbVar.z0 = oVar.v0[0].d;
-            zrbVar.e(true);
+            mtb mtbVar = oVar.Q0;
+            mtbVar.z0 = oVar.v0[0].d;
+            mtbVar.e(true);
             oVar.g0(false);
             oVar.d0();
             oVar.v0[1].a();
@@ -55,7 +55,7 @@ public final class g extends AnimatorListenerAdapter {
                     ((mw) obj).a();
                 }
                 if (obj instanceof TLRPC.WebPage) {
-                    j4d.o((TLRPC.WebPage) obj);
+                    y5d.o((TLRPC.WebPage) obj);
                 }
             }
         } else {

@@ -1,21 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public abstract class uc9 {
-    public abstract void a();
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class uc9 {
+    public final /* synthetic */ p07 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
 
-    public void c(int i, int i2, Object obj) {
-        b(i, i2);
-    }
-
-    public abstract void d(int i, int i2);
-
-    public abstract void f(int i, int i2);
-
-    public void b(int i, int i2) {
-    }
-
-    public void e(int i, int i2) {
+    public /* synthetic */ uc9(p07 p07Var, int i, int i2, boolean z) {
+        this.a = p07Var;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 }

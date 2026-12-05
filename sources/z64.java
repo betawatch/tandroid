@@ -1,29 +1,16 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayDeque;
-import java.util.HashMap;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class z64 implements ckb, n39 {
-    public final HashMap a = new HashMap();
-    public ArrayDeque b = new ArrayDeque();
-    public final Executor c;
+public final class z64 {
+    public final m39 a;
 
-    public z64(Executor executor) {
-        this.c = executor;
+    public z64(m39 m39Var) {
+        m39Var.getClass();
+        this.a = m39Var;
     }
 
-    public final void a(el4 el4Var) {
-        Executor executor = this.c;
-        synchronized (this) {
-            executor.getClass();
-            if (!this.a.containsKey(r83.class)) {
-                this.a.put(r83.class, new ConcurrentHashMap());
-            }
-            ((ConcurrentHashMap) this.a.get(r83.class)).put(el4Var, executor);
-        }
+    public final void a(oga ogaVar) {
+        ((scc) ((rcc) this.a.get())).a("FIREBASE_APPQUALITY_SESSION", new r54("json"), new zt3(this, (byte) 11)).a(na0.a(ogaVar), new xob((byte) 27));
     }
 }

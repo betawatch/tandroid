@@ -1,44 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
 public final class t59 {
-    public final Class a;
-    public final Class b;
+    public final byte a;
+    public final String b;
+    public final ArrayList c;
+    public int d;
 
-    public t59(Class cls, Class cls2) {
-        this.a = cls;
-        this.b = cls2;
-    }
-
-    public static t59 a(Class cls) {
-        return new t59(s59.class, cls);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || t59.class != obj.getClass()) {
-            return false;
-        }
-        t59 t59Var = (t59) obj;
-        if (this.b.equals(t59Var.b)) {
-            return this.a.equals(t59Var.a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() + (this.b.hashCode() * 31);
-    }
-
-    public final String toString() {
-        Class cls = this.b;
-        Class cls2 = this.a;
-        if (cls2 == s59.class) {
-            return cls.getName();
-        }
-        return "@" + cls2.getName() + " " + cls.getName();
+    /* JADX WARN: Multi-variable type inference failed */
+    public t59(int i, String str, ArrayList arrayList) {
+        this.a = i;
+        this.b = str;
+        this.c = arrayList;
     }
 }

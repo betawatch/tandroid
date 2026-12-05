@@ -1,108 +1,127 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.io.FileInputStream;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.util.zip.DataFormatException;
-import java.util.zip.Deflater;
-import java.util.zip.DeflaterOutputStream;
-import java.util.zip.Inflater;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class are {
-    public static byte[] a(byte[] bArr) {
-        Deflater deflater = new Deflater(1);
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        try {
-            DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
-            try {
-                deflaterOutputStream.write(bArr);
-                deflaterOutputStream.close();
-                deflater.end();
-                return byteArrayOutputStream.toByteArray();
-            } finally {
-            }
-        } catch (Throwable th) {
-            deflater.end();
-            throw th;
-        }
+public final class are extends pse {
+    public final mne a;
+
+    public are(mne mneVar) {
+        this.a = mneVar;
     }
 
-    public static byte[] b(int i, InputStream inputStream) {
-        byte[] bArr = new byte[i];
-        int i2 = 0;
-        while (i2 < i) {
-            int read = inputStream.read(bArr, i2, i - i2);
-            if (read < 0) {
-                knb.g(ep9.j(i, "Not enough bytes to read: "));
-                return null;
-            }
-            i2 += read;
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        pse pseVar = (pse) obj;
+        int zza = pseVar.zza();
+        int c = pse.c((byte) 64);
+        if (c != zza) {
+            return c - pseVar.zza();
         }
-        return bArr;
+        mne mneVar = ((are) pseVar).a;
+        mne mneVar2 = this.a;
+        byte[] bArr = mneVar2.b;
+        int length = bArr.length;
+        byte[] bArr2 = mneVar.b;
+        if (length != bArr2.length) {
+            return bArr.length - bArr2.length;
+        }
+        return nle.a.compare(mneVar2.p(), mneVar.p());
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x005b, code lost:
-    
-        if (r0.finished() == false) goto L25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0060, code lost:
-    
-        return r1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0068, code lost:
-    
-        throw new java.lang.IllegalStateException("Inflater did not finish");
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static byte[] c(FileInputStream fileInputStream, int i, int i2) {
-        Inflater inflater = new Inflater();
-        try {
-            byte[] bArr = new byte[i2];
-            byte[] bArr2 = new byte[2048];
-            int i3 = 0;
-            int i4 = 0;
-            while (!inflater.finished() && !inflater.needsDictionary() && i3 < i) {
-                int read = fileInputStream.read(bArr2);
-                if (read < 0) {
-                    throw new IllegalStateException("Invalid zip data. Stream ended after $totalBytesRead bytes. Expected " + i + " bytes");
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || are.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((are) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(pse.c((byte) 64)), this.a});
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final String toString() {
+        lje ljeVar;
+        int i;
+        boolean z;
+        rje rjeVar = ike.d;
+        ike ikeVar = rjeVar.c;
+        if (ikeVar == null) {
+            lje ljeVar2 = rjeVar.a;
+            char[] cArr = ljeVar2.b;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= cArr.length) {
+                    ljeVar = ljeVar2;
+                    break;
                 }
-                inflater.setInput(bArr2, 0, read);
-                try {
-                    i4 += inflater.inflate(bArr, i4, i2 - i4);
-                    i3 += read;
-                } catch (DataFormatException e) {
-                    throw new IllegalStateException(e.getMessage());
+                char c = cArr[i2];
+                if (c < 'a' || c > 'z') {
+                    i2++;
+                } else {
+                    int i3 = 0;
+                    while (true) {
+                        if (i3 >= cArr.length) {
+                            z = false;
+                            break;
+                        }
+                        char c2 = cArr[i3];
+                        if (c2 >= 'A' && c2 <= 'Z') {
+                            z = true;
+                            break;
+                        }
+                        i3++;
+                    }
+                    if (z) {
+                        xob.c("Cannot call upperCase() on a mixed-case alphabet");
+                        return null;
+                    }
+                    char[] cArr2 = new char[cArr.length];
+                    for (int i4 = 0; i4 < cArr.length; i4++) {
+                        char c3 = cArr[i4];
+                        if (c3 >= 97 && c3 <= 122) {
+                            c3 ^= 32;
+                        }
+                        cArr2[i4] = (char) c3;
+                    }
+                    ljeVar = new lje(ljeVar2.a.concat(".upperCase()"), cArr2);
+                    byte[] bArr = ljeVar.g;
+                    if (ljeVar2.h && !ljeVar.h) {
+                        byte[] copyOf = Arrays.copyOf(bArr, bArr.length);
+                        for (i = 65; i <= 90; i++) {
+                            int i5 = i | 32;
+                            byte b = bArr[i];
+                            byte b2 = bArr[i5];
+                            if (b == -1) {
+                                copyOf[i] = b2;
+                            } else {
+                                char c4 = (char) i;
+                                char c5 = (char) i5;
+                                if (b2 != -1) {
+                                    xob.c(qdf.a("Can't ignoreCase() since '%s' and '%s' encode different values", Character.valueOf(c4), Character.valueOf(c5)));
+                                    return null;
+                                }
+                                copyOf[i5] = b;
+                            }
+                        }
+                        ljeVar = new lje(ljeVar.a.concat(".ignoreCase()"), ljeVar.b, copyOf, true);
+                    }
                 }
             }
-            throw new IllegalStateException("Didn't read enough bytes during decompression. expected=" + i + " actual=" + i3);
-        } finally {
-            inflater.end();
+            ikeVar = ljeVar == ljeVar2 ? rjeVar : new rje(ljeVar);
+            rjeVar.c = ikeVar;
         }
+        byte[] p = this.a.p();
+        return wx6.o("h'", ikeVar.c(p.length, p), "'");
     }
 
-    public static long d(int i, InputStream inputStream) {
-        byte[] b = b(i, inputStream);
-        long j = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            j += (b[i2] & 255) << (i2 << 3);
-        }
-        return j;
-    }
-
-    public static void e(OutputStream outputStream, long j, int i) {
-        byte[] bArr = new byte[i];
-        for (int i2 = 0; i2 < i; i2++) {
-            bArr[i2] = (byte) ((j >> (i2 << 3)) & 255);
-        }
-        outputStream.write(bArr);
-    }
-
-    public static void f(ByteArrayOutputStream byteArrayOutputStream, int i) {
-        e(byteArrayOutputStream, i, 2);
+    @Override // pse
+    public final int zza() {
+        return pse.c((byte) 64);
     }
 }

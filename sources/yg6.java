@@ -1,65 +1,58 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public abstract class yg6 extends nh0 {
-    public final Context x;
-    public final stb y;
+public final class yg6 implements roa {
+    public final /* synthetic */ gh6 a;
 
-    public yg6(stb stbVar, Context context, boolean z, boolean z2) {
-        super(z, z2);
-        this.x = context;
-        this.y = stbVar;
-        new mn4(context, null).setIsSingleCell(true);
+    public yg6(gh6 gh6Var) {
+        this.a = gh6Var;
     }
 
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
+    @Override // roa
+    public final void W() {
+        gh6 gh6Var = this.a;
+        zg6 zg6Var = gh6Var.R0;
+        int Y = zg6Var == null ? 0 : zg6Var.Y(8);
+        gh6Var.S0.setText(ag6.G(Y, "LocationStories", new Object[0]));
+        wg6 wg6Var = gh6Var.Q;
+        boolean z = Y > 0;
+        if (wg6Var.a0 != z) {
+            wg6Var.a0 = z;
+            wg6Var.f();
+            gh6Var.R.A0(0, pl.M(200.0f), null);
+        }
+    }
+
+    @Override // roa
+    public final boolean Y() {
+        return false;
+    }
+
+    @Override // roa
+    public final td9 e() {
+        return this.a.R;
+    }
+
+    @Override // roa
+    public final TLRPC.Chat f() {
+        return null;
+    }
+
+    @Override // roa
+    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
+        return false;
+    }
+
+    @Override // roa
+    public final boolean u() {
         return true;
     }
 
-    public final TLRPC.TL_messageMediaVenue H(int i) {
-        int i2;
-        ArrayList arrayList = this.f;
-        if (arrayList.isEmpty() || i - 1 < 0 || i2 >= arrayList.size()) {
-            return null;
-        }
-        return (TLRPC.TL_messageMediaVenue) arrayList.get(i2);
-    }
-
-    @Override // sc9
-    public final int b() {
-        ArrayList arrayList = this.f;
-        return arrayList.isEmpty() ? this.w ? 3 : 0 : arrayList.size() + 1;
-    }
-
-    @Override // sc9
-    public final int d(int i) {
-        return (i != 0 || this.f.isEmpty()) ? 0 : 1;
-    }
-
-    @Override // sc9
-    public final void t(pd9 pd9Var, int i) {
-        int i2 = pd9Var.f;
-        View view = pd9Var.a;
-        if (i2 == 0) {
-            TLRPC.TL_messageMediaVenue H = H(i);
-            ((ah6) view).a(H, H != null ? 2 : i, i != b() - 1, false);
-        } else if (i2 == 1) {
-            ((i95) view).setText(qf6.M0(2131748495, null));
-        }
-    }
-
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        stb stbVar = this.y;
-        Context context = this.x;
-        return new wb9(i == 0 ? new ah6(context, stbVar) : new i95(context, stbVar));
+    @Override // roa
+    public final void K() {
     }
 }

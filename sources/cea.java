@@ -1,108 +1,22 @@
 // default package
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class cea implements bea, w81 {
-    public final bea a;
-    public final String b;
-    public final Set c;
+public final class cea implements RequestDelegate {
+    public final /* synthetic */ Runnable a;
+    public final /* synthetic */ dea b;
 
-    public cea(bea beaVar) {
-        Set set;
-        beaVar.getClass();
-        this.a = beaVar;
-        this.b = beaVar.a() + '?';
-        if (beaVar instanceof w81) {
-            set = ((w81) beaVar).b();
-        } else {
-            HashSet hashSet = new HashSet(beaVar.f());
-            int f = beaVar.f();
-            for (int i = 0; i < f; i++) {
-                hashSet.add(beaVar.g(i));
-            }
-            set = hashSet;
-        }
-        this.c = set;
+    public cea(dea deaVar, Runnable runnable) {
+        this.b = deaVar;
+        this.a = runnable;
     }
 
-    @Override // bea
-    public final String a() {
-        return this.b;
-    }
-
-    @Override // w81
-    public final Set b() {
-        return this.c;
-    }
-
-    @Override // bea
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // bea
-    public final int d(String str) {
-        str.getClass();
-        return this.a.d(str);
-    }
-
-    @Override // bea
-    public final h5f e() {
-        return this.a.e();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof cea) {
-            return qv5.a(this.a, ((cea) obj).a);
-        }
-        return false;
-    }
-
-    @Override // bea
-    public final int f() {
-        return this.a.f();
-    }
-
-    @Override // bea
-    public final String g(int i) {
-        return this.a.g(i);
-    }
-
-    @Override // bea
-    public final List getAnnotations() {
-        return this.a.getAnnotations();
-    }
-
-    @Override // bea
-    public final List h(int i) {
-        return this.a.h(i);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() * 31;
-    }
-
-    @Override // bea
-    public final bea i(int i) {
-        return this.a.i(i);
-    }
-
-    @Override // bea
-    public final boolean isInline() {
-        return this.a.isInline();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a);
-        sb.append('?');
-        return sb.toString();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        pl.e3(new ts9(this, tLObject, this.a, (byte) 16));
     }
 }

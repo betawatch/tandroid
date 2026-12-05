@@ -1,89 +1,32 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class oga {
-    public final nha a;
-    public final nha b;
+    public final uga a;
+    public final fs b;
 
-    public oga(nha nhaVar, nha nhaVar2) {
-        nhaVar.getClass();
-        nhaVar2.getClass();
-        this.a = nhaVar;
-        this.b = nhaVar2;
+    public oga(uga ugaVar, fs fsVar) {
+        this.a = ugaVar;
+        this.b = fsVar;
     }
 
-    public final double a() {
-        Double d = this.a.d();
-        if (d != null) {
-            double doubleValue = d.doubleValue();
-            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
-                return doubleValue;
-            }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        Double d2 = this.b.d();
-        if (d2 != null) {
-            double doubleValue2 = d2.doubleValue();
-            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
-                return doubleValue2;
-            }
+        if (!(obj instanceof oga)) {
+            return false;
         }
-        return 1.0d;
+        oga ogaVar = (oga) obj;
+        return this.a.equals(ogaVar.a) && this.b.equals(ogaVar.b);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x004a, code lost:
-    
-        if (r5.b.a(r0) != r4) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x004c, code lost:
-    
-        return r4;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0040, code lost:
-    
-        if (r5.a.a(r0) != r4) goto L18;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0035  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0022  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object b(yy2 yy2Var) {
-        nga ngaVar;
-        int i;
-        if (yy2Var instanceof nga) {
-            ngaVar = (nga) yy2Var;
-            int i2 = ngaVar.c;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                ngaVar.c = i2 - TLObject.FLAG_31;
-                Object obj = ngaVar.a;
-                i = ngaVar.c;
-                tz2 tz2Var = tz2.a;
-                if (i != 0) {
-                    j4f.b(obj);
-                    ngaVar.c = 1;
-                } else {
-                    if (i != 1) {
-                        if (i == 2) {
-                            j4f.b(obj);
-                            return gfc.a;
-                        }
-                        knb.g("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    j4f.b(obj);
-                }
-                ngaVar.c = 2;
-            }
-        }
-        ngaVar = new nga(this, yy2Var);
-        Object obj2 = ngaVar.a;
-        i = ngaVar.c;
-        tz2 tz2Var2 = tz2.a;
-        if (i != 0) {
-        }
-        ngaVar.c = 2;
+    public final int hashCode() {
+        return this.b.hashCode() + ((this.a.hashCode() + (k74.b.hashCode() * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "SessionEvent(eventType=" + k74.b + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
     }
 }

@@ -1,40 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class zp5 extends zm6 {
-    public final /* synthetic */ byte g;
-    public final String h;
-    public final String i;
+public abstract class zp5 implements jk7 {
+    public final String a;
 
-    public /* synthetic */ zp5(String str, String str2, byte b) {
-        this.g = b;
-        this.h = str;
-        this.i = str2;
+    public zp5(String str) {
+        this.a = str;
     }
 
-    @Override // zm6
-    public final void a(axd axdVar) {
-        switch (this.g) {
-            case 0:
-                axdVar.i(this);
-                break;
-            default:
-                axdVar.s(this);
-                break;
-        }
+    @Override // jk7
+    public final mr4 a() {
+        return null;
     }
 
-    @Override // zm6
-    public final String f() {
-        byte b = this.g;
-        String str = this.i;
-        String str2 = this.h;
-        switch (b) {
-            case 0:
-                return "destination=" + str2 + ", title=" + str;
-            default:
-                return "destination=" + str2 + ", title=" + str;
-        }
+    @Override // jk7
+    public final byte[] c() {
+        return null;
+    }
+
+    public String toString() {
+        return this.a;
+    }
+
+    @Override // jk7
+    public void b(tx6 tx6Var) {
     }
 }

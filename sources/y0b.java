@@ -1,62 +1,127 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
+import android.view.View;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class y0b extends c89 {
-    public static final String d;
-    public static final String e;
-    public final int b;
-    public final float c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class y0b extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final RadialGradient[] d;
+    public final Matrix e;
+    public final um f;
+    public final RadialGradient h;
+    private final Path n;
+    public int r;
+    public int s;
 
-    static {
-        String str = hic.a;
-        d = "1";
-        e = "2";
+    public y0b(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new Paint(1);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new RadialGradient[2];
+        this.e = new Matrix();
+        this.f = new um(1.0f, this, 0L, 420L, j63.h);
+        this.h = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{0, -1, -1, 0}, new float[]{0.15f, 0.35f, 0.65f, 0.88f}, Shader.TileMode.CLAMP);
+        this.n = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
     }
 
-    public y0b(int i, float f) {
-        boolean z = false;
-        v2f.e("maxStars must be a positive integer", i > 0);
-        if (f >= 0.0f && f <= i) {
-            z = true;
+    public final void a(int i, int i2) {
+        if (this.r == i && this.s == i2) {
+            return;
         }
-        v2f.e("starRating is out of range [0, maxStars]", z);
-        this.b = i;
-        this.c = f;
+        RadialGradient[] radialGradientArr = this.d;
+        radialGradientArr[0] = radialGradientArr[1];
+        this.r = i;
+        this.s = i2;
+        radialGradientArr[1] = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        this.f.e(true, 0.0f);
+        invalidate();
     }
 
-    @Override // c89
-    public final boolean b() {
-        return this.c != -1.0f;
-    }
-
-    @Override // c89
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(c89.a, 2);
-        bundle.putInt(d, this.b);
-        bundle.putFloat(e, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof y0b)) {
-            return false;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2 = 1.0f;
+        float e = this.f.e(false, 1.0f);
+        float currentTimeMillis = ((System.currentTimeMillis() % 15000) / 15000.0f) * 360.0f;
+        if (getAlpha() > 0.0f) {
+            invalidate();
         }
-        y0b y0bVar = (y0b) obj;
-        return this.b == y0bVar.b && this.c == y0bVar.c;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.b), Float.valueOf(this.c));
-    }
-
-    public y0b(int i) {
-        v2f.e("maxStars must be a positive integer", i > 0);
-        this.b = i;
-        this.c = -1.0f;
+        Paint.Style style = Paint.Style.STROKE;
+        Paint paint = this.b;
+        paint.setStyle(style);
+        paint.setStrokeWidth(pl.M(2.0f));
+        this.n.rewind();
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float min = Math.min(getWidth(), getHeight()) / 2.0f;
+        for (int i = 0; i < 6; i++) {
+            float h = zt2.h(i, 60.0f, 12.5f, currentTimeMillis);
+            this.n.moveTo(width, height);
+            double d = ((h - 12.5f) / 180.0f) * 3.141592653589793d;
+            this.n.lineTo((((float) Math.cos(d)) * min) + width, (((float) Math.sin(d)) * min) + height);
+            double d2 = ((h + 12.5f) / 180.0f) * 3.141592653589793d;
+            this.n.lineTo((((float) Math.cos(d2)) * min) + width, (((float) Math.sin(d2)) * min) + height);
+            this.n.lineTo(width, height);
+        }
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), rt7.d4, 31);
+        int i2 = 0;
+        while (true) {
+            RadialGradient[] radialGradientArr = this.d;
+            int length = radialGradientArr.length;
+            Matrix matrix = this.e;
+            if (i2 >= length) {
+                matrix.reset();
+                float f3 = min / 100.0f;
+                matrix.postScale(f3, f3);
+                matrix.postTranslate(width, height);
+                RadialGradient radialGradient = this.h;
+                radialGradient.setLocalMatrix(matrix);
+                Paint paint2 = this.c;
+                paint2.setShader(radialGradient);
+                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint2);
+                canvas.restore();
+                return;
+            }
+            if (radialGradientArr[i2] == null) {
+                f = e;
+            } else {
+                f = e;
+                float pow = (float) Math.pow(f2 - Math.abs(i2 - e), 0.5d);
+                if (pow > 0.0f) {
+                    matrix.reset();
+                    float f4 = min / 100.0f;
+                    matrix.postScale(f4, f4);
+                    matrix.postTranslate(width, height);
+                    radialGradientArr[i2].setLocalMatrix(matrix);
+                    RadialGradient radialGradient2 = radialGradientArr[i2];
+                    Paint paint3 = this.a;
+                    paint3.setShader(radialGradient2);
+                    float f5 = pow * 255.0f;
+                    paint3.setAlpha((int) (0.3f * f5));
+                    paint.setShader(radialGradientArr[i2]);
+                    paint.setAlpha((int) f5);
+                    canvas.drawPath(this.n, paint3);
+                    canvas.drawPath(this.n, paint);
+                }
+            }
+            i2++;
+            e = f;
+            f2 = 1.0f;
+        }
     }
 }

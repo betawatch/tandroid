@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class v80 {
     public final int a;
@@ -8,7 +8,7 @@ public final class v80 {
 
     public v80(int i, long j) {
         if (i == 0) {
-            h7d.j("Null status");
+            b8d.i("Null status");
             throw null;
         }
         this.a = i;
@@ -23,11 +23,11 @@ public final class v80 {
             return false;
         }
         v80 v80Var = (v80) obj;
-        return op8.c(this.a, v80Var.a) && this.b == v80Var.b;
+        return xq8.c(this.a, v80Var.a) && this.b == v80Var.b;
     }
 
     public final int hashCode() {
-        int F = (op8.F(this.a) ^ 1000003) * 1000003;
+        int F = (xq8.F(this.a) ^ 1000003) * 1000003;
         long j = this.b;
         return F ^ ((int) ((j >>> 32) ^ j));
     }
@@ -37,6 +37,6 @@ public final class v80 {
         int i = this.a;
         sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "INVALID_PAYLOAD" : "FATAL_ERROR" : "TRANSIENT_ERROR" : "OK");
         sb.append(", nextRequestWaitMillis=");
-        return x07.p(sb, this.b, "}");
+        return wx6.q(sb, this.b, "}");
     }
 }

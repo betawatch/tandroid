@@ -1,184 +1,309 @@
 // default package
 
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.os.Build;
-import android.util.Log;
-import android.view.InflateException;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.View;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Method;
+import android.text.Html;
+import android.text.Spanned;
+import android.text.TextUtils;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class olb {
-    public CharSequence A;
-    public CharSequence B;
-    public final /* synthetic */ plb E;
-    public final Menu a;
-    public boolean h;
-    public int i;
-    public int j;
-    public CharSequence k;
-    public CharSequence l;
-    public int m;
-    public char n;
-    public int o;
-    public char p;
-    public int q;
-    public int r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public int v;
-    public int w;
-    public String x;
-    public String y;
-    public j67 z;
-    public ColorStateList C = null;
-    public PorterDuff.Mode D = null;
-    public int b = 0;
-    public int c = 0;
-    public int d = 0;
-    public int e = 0;
-    public boolean f = true;
-    public boolean g = true;
+public final class olb implements bmb {
+    public static final Pattern d = Pattern.compile("\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*-->\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*");
+    public static final Pattern e = Pattern.compile("\\{\\\\.*?\\}");
+    public final StringBuilder a = new StringBuilder();
+    public final ArrayList b = new ArrayList();
+    public final l48 c = new l48();
 
-    public olb(plb plbVar, Menu menu) {
-        this.E = plbVar;
-        this.a = menu;
-    }
-
-    public final Object a(String str, Class[] clsArr, Object[] objArr) {
-        try {
-            Constructor<?> constructor = Class.forName(str, false, this.E.c.getClassLoader()).getConstructor(clsArr);
-            constructor.setAccessible(true);
-            return constructor.newInstance(objArr);
-        } catch (Exception e) {
-            Log.w("SupportMenuInflater", "Cannot instantiate class: " + str, e);
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x006e, code lost:
+    
+        r1 = 2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x0089, code lost:
+    
+        if (r22.equals("{\\an9}") != false) goto L42;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:15:0x0099, code lost:
+    
+        r3 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x0090, code lost:
+    
+        if (r22.equals("{\\an8}") != false) goto L42;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x0097, code lost:
+    
+        if (r22.equals("{\\an7}") != false) goto L42;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:42:0x00ab, code lost:
+    
+        if (r22.equals("{\\an3}") != false) goto L54;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x00bb, code lost:
+    
+        r3 = 2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x00b2, code lost:
+    
+        if (r22.equals("{\\an2}") != false) goto L54;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:47:0x00b9, code lost:
+    
+        if (r22.equals("{\\an1}") != false) goto L54;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:51:0x0053, code lost:
+    
+        if (r22.equals("{\\an7}") != false) goto L29;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x007a, code lost:
+    
+        r1 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:54:0x005a, code lost:
+    
+        if (r22.equals("{\\an6}") != false) goto L25;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:57:0x0065, code lost:
+    
+        if (r22.equals("{\\an4}") != false) goto L29;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:59:0x006c, code lost:
+    
+        if (r22.equals("{\\an3}") != false) goto L25;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:62:0x0078, code lost:
+    
+        if (r22.equals("{\\an1}") != false) goto L29;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:9:0x0048, code lost:
+    
+        if (r22.equals("{\\an9}") != false) goto L25;
+     */
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
+    java.lang.NullPointerException
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static l63 a(Spanned spanned, String str) {
+        int i;
+        int i2;
+        float f;
+        if (str == null) {
+            return new l63(spanned, null, null, null, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
+        }
+        switch (str.hashCode()) {
+            case -685620710:
+                break;
+            case -685620679:
+                str.equals("{\\an2}");
+                i = 1;
+                break;
+            case -685620648:
+                break;
+            case -685620617:
+                break;
+            case -685620586:
+                str.equals("{\\an5}");
+                i = 1;
+                break;
+            case -685620555:
+                break;
+            case -685620524:
+                break;
+            case -685620493:
+                str.equals("{\\an8}");
+                i = 1;
+                break;
+            case -685620462:
+                break;
+            default:
+                i = 1;
+                break;
+        }
+        switch (str.hashCode()) {
+            case -685620710:
+                break;
+            case -685620679:
+                break;
+            case -685620648:
+                break;
+            case -685620617:
+                str.equals("{\\an4}");
+                i2 = 1;
+                break;
+            case -685620586:
+                str.equals("{\\an5}");
+                i2 = 1;
+                break;
+            case -685620555:
+                str.equals("{\\an6}");
+                i2 = 1;
+                break;
+            case -685620524:
+                break;
+            case -685620493:
+                break;
+            case -685620462:
+                break;
+            default:
+                i2 = 1;
+                break;
+        }
+        float f2 = 0.92f;
+        if (i == 0) {
+            f = 0.08f;
+        } else if (i == 1) {
+            f = 0.5f;
+        } else {
+            if (i != 2) {
+                ab8.i();
+                return null;
+            }
+            f = 0.92f;
+        }
+        if (i2 == 0) {
+            f2 = 0.08f;
+        } else if (i2 == 1) {
+            f2 = 0.5f;
+        } else if (i2 != 2) {
+            ab8.i();
             return null;
         }
+        return new l63(spanned, null, null, null, f2, 0, i2, f, i, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
     }
 
-    public final void b(MenuItem menuItem) {
-        plb plbVar = this.E;
-        Context context = plbVar.c;
-        boolean z = false;
-        menuItem.setChecked(this.s).setVisible(this.t).setEnabled(this.u).setCheckable(this.r >= 1).setTitleCondensed(this.l).setIcon(this.m);
-        int i = this.v;
-        if (i >= 0) {
-            menuItem.setShowAsAction(i);
+    public static long b(Matcher matcher, int i) {
+        String group = matcher.group(i + 1);
+        long parseLong = group != null ? Long.parseLong(group) * 3600000 : 0L;
+        String group2 = matcher.group(i + 2);
+        group2.getClass();
+        long parseLong2 = (Long.parseLong(group2) * 60000) + parseLong;
+        String group3 = matcher.group(i + 3);
+        group3.getClass();
+        long parseLong3 = (Long.parseLong(group3) * 1000) + parseLong2;
+        String group4 = matcher.group(i + 4);
+        if (group4 != null) {
+            parseLong3 += Long.parseLong(group4);
         }
-        if (this.y != null) {
-            if (context.isRestricted()) {
-                knb.g("The android:onClick attribute cannot be used within a restricted context");
-                return;
-            }
-            Object obj = plbVar.d;
-            if (obj == null) {
-                obj = plb.a(context);
-                plbVar.d = obj;
-            }
-            String str = this.y;
-            nlb nlbVar = new nlb();
-            nlbVar.b = obj;
-            Class<?> cls = obj.getClass();
-            try {
-                nlbVar.c = cls.getMethod(str, nlb.d);
-                menuItem.setOnMenuItemClickListener(nlbVar);
-            } catch (Exception e) {
-                StringBuilder p = op8.p("Couldn't resolve menu item onClick handler ", str, " in class ");
-                p.append(cls.getName());
-                InflateException inflateException = new InflateException(p.toString());
-                inflateException.initCause(e);
-                throw inflateException;
-            }
+        return parseLong3 * 1000;
+    }
+
+    @Override // bmb
+    public final /* synthetic */ rlb l(int i, int i2, byte[] bArr) {
+        return io9.c(this, bArr, i2);
+    }
+
+    @Override // bmb
+    public final void m(byte[] bArr, int i, int i2, amb ambVar, kv2 kv2Var) {
+        String n;
+        String str;
+        olb olbVar = this;
+        long j = ambVar.a;
+        l48 l48Var = olbVar.c;
+        l48Var.L(i + i2, bArr);
+        l48Var.N(i);
+        Charset J = l48Var.J();
+        if (J == null) {
+            J = StandardCharsets.UTF_8;
         }
-        if (this.r >= 2) {
-            if (menuItem instanceof i67) {
-                i67 i67Var = (i67) menuItem;
-                i67Var.x = (i67Var.x & (-5)) | 4;
-            } else if (menuItem instanceof m67) {
-                m67 m67Var = (m67) menuItem;
-                qlb qlbVar = m67Var.c;
+        long j2 = -9223372036854775807L;
+        ArrayList arrayList = (j == -9223372036854775807L || !ambVar.b) ? null : new ArrayList();
+        while (true) {
+            String n2 = l48Var.n(J);
+            if (n2 == null) {
+                break;
+            }
+            if (!n2.isEmpty()) {
                 try {
-                    Method method = m67Var.d;
-                    if (method == null) {
-                        method = qlbVar.getClass().getDeclaredMethod("setExclusiveCheckable", Boolean.TYPE);
-                        m67Var.d = method;
+                    Integer.parseInt(n2);
+                    n = l48Var.n(J);
+                } catch (NumberFormatException unused) {
+                    qnd.f("SubripParser", "Skipping invalid index: ".concat(n2));
+                }
+                if (n == null) {
+                    qnd.f("SubripParser", "Unexpected end");
+                    break;
+                }
+                Matcher matcher = d.matcher(n);
+                if (matcher.matches()) {
+                    long b = b(matcher, 1);
+                    long b2 = b(matcher, 6);
+                    StringBuilder sb = olbVar.a;
+                    sb.setLength(0);
+                    long j3 = j2;
+                    ArrayList arrayList2 = olbVar.b;
+                    arrayList2.clear();
+                    for (String n3 = l48Var.n(J); !TextUtils.isEmpty(n3); n3 = l48Var.n(J)) {
+                        if (sb.length() > 0) {
+                            sb.append("<br>");
+                        }
+                        String trim = n3.trim();
+                        StringBuilder sb2 = new StringBuilder(trim);
+                        Matcher matcher2 = e.matcher(trim);
+                        int i3 = 0;
+                        while (matcher2.find()) {
+                            String group = matcher2.group();
+                            arrayList2.add(group);
+                            int start = matcher2.start() - i3;
+                            int length = group.length();
+                            sb2.replace(start, start + length, "");
+                            i3 += length;
+                            j = j;
+                        }
+                        sb.append(sb2.toString());
                     }
-                    method.invoke(qlbVar, Boolean.TRUE);
-                } catch (Exception e2) {
-                    Log.w("MenuItemWrapper", "Error while calling setExclusiveCheckable", e2);
+                    long j4 = j;
+                    Spanned fromHtml = Html.fromHtml(sb.toString());
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 >= arrayList2.size()) {
+                            str = null;
+                            break;
+                        }
+                        str = (String) arrayList2.get(i4);
+                        if (str.matches("\\{\\\\an[1-9]\\}")) {
+                            break;
+                        } else {
+                            i4++;
+                        }
+                    }
+                    if (j4 == j3 || b2 >= j4) {
+                        kv2Var.accept(new o63(b, b2 - b, rs5.u(a(fromHtml, str))));
+                    } else if (arrayList != null) {
+                        arrayList.add(new o63(b, b2 - b, rs5.u(a(fromHtml, str))));
+                    }
+                    olbVar = this;
+                    j2 = j3;
+                    j = j4;
+                } else {
+                    qnd.f("SubripParser", "Skipping invalid timing: ".concat(n));
+                    olbVar = this;
                 }
             }
         }
-        String str2 = this.x;
-        if (str2 != null) {
-            menuItem.setActionView((View) a(str2, plb.e, plbVar.a));
-            z = true;
-        }
-        int i2 = this.w;
-        if (i2 > 0) {
-            if (z) {
-                Log.w("SupportMenuInflater", "Ignoring attribute 'itemActionViewLayout'. Action view already specified.");
-            } else {
-                menuItem.setActionView(i2);
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i5 = 0;
+            while (i5 < size) {
+                Object obj = arrayList.get(i5);
+                i5++;
+                kv2Var.accept((o63) obj);
             }
         }
-        j67 j67Var = this.z;
-        if (j67Var != null) {
-            if (menuItem instanceof qlb) {
-                ((qlb) menuItem).a(j67Var);
-            } else {
-                Log.w("MenuItemCompat", "setActionProvider: item does not implement SupportMenuItem; ignoring");
-            }
-        }
-        CharSequence charSequence = this.A;
-        boolean z2 = menuItem instanceof qlb;
-        if (z2) {
-            ((qlb) menuItem).setContentDescription(charSequence);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            h10.l(menuItem, charSequence);
-        }
-        CharSequence charSequence2 = this.B;
-        if (z2) {
-            ((qlb) menuItem).setTooltipText(charSequence2);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            h10.p(menuItem, charSequence2);
-        }
-        char c = this.n;
-        int i3 = this.o;
-        if (z2) {
-            ((qlb) menuItem).setAlphabeticShortcut(c, i3);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            h10.k(menuItem, c, i3);
-        }
-        char c2 = this.p;
-        int i4 = this.q;
-        if (z2) {
-            ((qlb) menuItem).setNumericShortcut(c2, i4);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            h10.o(menuItem, c2, i4);
-        }
-        PorterDuff.Mode mode = this.D;
-        if (mode != null) {
-            if (z2) {
-                ((qlb) menuItem).setIconTintMode(mode);
-            } else if (Build.VERSION.SDK_INT >= 26) {
-                h10.n(menuItem, mode);
-            }
-        }
-        ColorStateList colorStateList = this.C;
-        if (colorStateList != null) {
-            if (z2) {
-                ((qlb) menuItem).setIconTintList(colorStateList);
-            } else if (Build.VERSION.SDK_INT >= 26) {
-                h10.m(menuItem, colorStateList);
-            }
-        }
+    }
+
+    @Override // bmb
+    public final int p() {
+        return 1;
+    }
+
+    @Override // bmb
+    public final void reset() {
     }
 }

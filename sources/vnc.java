@@ -1,11 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class vnc {
-    public final po4 a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public interface vnc {
+    public static final yrf C = new yrf(28);
 
-    public vnc(po4 po4Var) {
-        this.a = po4Var;
-    }
+    void B();
+
+    void C();
+
+    void b(ync yncVar);
+
+    void onFirstFrameRendered();
 }

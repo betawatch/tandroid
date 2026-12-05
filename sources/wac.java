@@ -1,90 +1,117 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.util.Log;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class wac extends TLObject {
-    public TLRPC.TL_textWithEntities a;
-    public ArrayList b = new ArrayList();
-    public TLRPC.TL_textWithEntities c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class wac extends FrameLayout implements evb {
+    private Path a;
+    public final Paint b;
+    public Boolean c;
+    public final /* synthetic */ dbc d;
 
-    public static wac a(TLRPC.TL_messageMediaPoll tL_messageMediaPoll) {
-        TLRPC.Poll poll = tL_messageMediaPoll.poll;
-        wac wacVar = new wac();
-        wacVar.a = poll.question;
-        for (int i = 0; i < poll.answers.size(); i++) {
-            TLRPC.PollAnswer pollAnswer = poll.answers.get(i);
-            TLRPC.TL_pollAnswer tL_pollAnswer = new TLRPC.TL_pollAnswer();
-            tL_pollAnswer.text = pollAnswer.text;
-            tL_pollAnswer.option = pollAnswer.option;
-            wacVar.b.add(tL_pollAnswer);
-        }
-        TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
-        if (pollResults != null && !TextUtils.isEmpty(pollResults.solution)) {
-            TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-            wacVar.c = tL_textWithEntities;
-            TLRPC.PollResults pollResults2 = tL_messageMediaPoll.results;
-            tL_textWithEntities.text = pollResults2.solution;
-            tL_textWithEntities.entities = pollResults2.solution_entities;
-        }
-        return wacVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wac(dbc dbcVar, Context context) {
+        super(context);
+        this.d = dbcVar;
+        this.a = new Path();
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(lvb.v0(lvb.h5, dbcVar.H0));
+        lvb.m(paint);
     }
 
-    public static boolean b(u87 u87Var, wac wacVar) {
-        TLRPC.TL_messageMediaPoll tL_messageMediaPoll;
-        TLRPC.Poll poll;
-        TLRPC.MessageMedia n1 = u87.n1(u87Var);
-        if (!(n1 instanceof TLRPC.TL_messageMediaPoll) || (poll = (tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) n1).poll) == null) {
-            return true;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        dbc dbcVar = this.d;
+        float B0 = dbcVar.B0(true);
+        float W1 = pl.W1(p1f.a(B0 / pl.O(24.0f), 0.0f, 1.0f), 0, pl.M(12.0f));
+        dbcVar.s1.setTranslationY(Math.max(pl.m, B0));
+        boolean z = B0 <= ((float) pl.m) / 2.0f;
+        Boolean bool = this.c;
+        if (bool == null || bool.booleanValue() != z) {
+            this.c = Boolean.valueOf(z);
+            pl.p3(dbcVar.getWindow(), pl.B(z ? lvb.v0(lvb.h5, dbcVar.H0) : lvb.v(lvb.v0(lvb.s8, dbcVar.H0), 855638016)) > 0.721f);
         }
-        if ((poll.question != null) != (wacVar.a != null)) {
-            return false;
-        }
-        TLRPC.PollResults pollResults = tL_messageMediaPoll.results;
-        return (pollResults != null && pollResults.solution != null) == (wacVar.c != null) && poll.answers.size() == wacVar.b.size();
+        dbcVar.E.setTranslationY(Math.max(dbcVar.E.getHeight() + pl.M(56.0f) + pl.m, B0) + getTranslationY() + ((-r1.getTop()) - dbcVar.E.getHeight()));
+        this.a.rewind();
+        RectF rectF = pl.P;
+        rectF.set(0.0f, B0, getWidth(), getHeight() + W1);
+        this.a.addRoundRect(rectF, W1, W1, Path.Direction.CW);
+        canvas.drawPath(this.a, this.b);
+        super.dispatchDraw(canvas);
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        if ((readInt32 & 1) != 0) {
-            this.a = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        dbc dbcVar = this.d;
+        xtb xtbVar = dbcVar.F1;
+        mtb mtbVar = dbcVar.E1;
+        if (mtbVar != null && xtbVar != null) {
+            if (motionEvent.getAction() == 0 || motionEvent.getAction() == 1) {
+                Log.d("TA2", "container dispatch act=" + motionEvent.getAction() + " inSel=" + mtbVar.w());
+            }
+            if (mtbVar.w() && xtbVar.onTouchEvent(motionEvent)) {
+                Log.d("TA2", "overlay consumed (handle)");
+                return true;
+            }
+            boolean b = xtbVar.b(motionEvent);
+            if (motionEvent.getAction() == 1) {
+                Log.d("TA2", "checkOnTap=" + b);
+            }
+            if (b) {
+                motionEvent.setAction(3);
+            }
         }
-        if ((readInt32 & 2) != 0) {
-            this.b = Vector.deserialize(inputSerializedData, new knb((byte) 19), z);
-        }
-        if ((readInt32 & 4) != 0) {
-            this.c = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        setTag(R.id.bulletin_delegate_tag, new oz((byte) 17));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        setTag(R.id.bulletin_delegate_tag, null);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        dbc dbcVar = this.d;
+        dbcVar.E.setTranslationY(Math.max(dbcVar.E.getHeight() + pl.M(56.0f) + pl.m, dbcVar.B0(true)) + ((-r0.getTop()) - dbcVar.E.getHeight()) + f);
+    }
+
+    @Override // evb
+    public final void updateColors() {
+        try {
+            this.b.setColor(lvb.v0(lvb.h5, this.d.H0));
+            invalidate();
+        } catch (Exception e) {
+            ef4.g(e, true);
         }
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(613759672);
-        int i = this.a != null ? 1 : 0;
-        ArrayList arrayList = this.b;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            i |= 2;
-        }
-        if (this.c != null) {
-            i |= 4;
-        }
-        outputSerializedData.writeInt32(i);
-        if ((i & 1) != 0) {
-            this.a.serializeToStream(outputSerializedData);
-        }
-        if ((i & 2) != 0) {
-            Vector.serialize(outputSerializedData, this.b);
-        }
-        if ((i & 4) != 0) {
-            this.c.serializeToStream(outputSerializedData);
-        }
+    @Override // evb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

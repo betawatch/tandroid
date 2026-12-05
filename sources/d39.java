@@ -1,39 +1,24 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.UUID;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class d39 {
-    public final short a;
-    public final byte[] b;
-    public final Object c;
-    public final Object d;
+    public static final d39 a;
+    public static final /* synthetic */ d39[] b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public d39(int i, String str, int i2, ArrayList arrayList, byte[] bArr) {
-        this.c = str;
-        this.a = i2;
-        this.d = arrayList == null ? Collections.EMPTY_LIST : DesugarCollections.unmodifiableList(arrayList);
-        this.b = bArr;
+    static {
+        d39 d39Var = new d39("DEFAULT", 0);
+        a = d39Var;
+        b = new d39[]{d39Var, new d39("SIGNED", 1), new d39("FIXED", 2)};
     }
 
-    public final int a() {
-        short s = this.a;
-        if (s != 2) {
-            return s != 3 ? 0 : 512;
-        }
-        return 2048;
+    public static d39 valueOf(String str) {
+        return (d39) Enum.valueOf(d39.class, str);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public d39(UUID uuid, int i, byte[] bArr, UUID[] uuidArr) {
-        this.c = uuid;
-        this.a = i;
-        this.b = bArr;
-        this.d = uuidArr;
+    public static d39[] values() {
+        return (d39[]) b.clone();
     }
 }

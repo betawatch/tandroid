@@ -1,76 +1,45 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class k29 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l29 b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class k29 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
 
-    public /* synthetic */ k29(l29 l29Var, byte b) {
-        this.a = b;
-        this.b = l29Var;
+    public k29(String str, String str2, String str3, String str4, String str5) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        l29 l29Var = this.b;
-        switch (b) {
-            case 1:
-                AnimatorSet animatorSet = l29Var.s;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    l29Var.s = null;
-                    l29Var.getClass();
-                    break;
-                }
-                break;
-            case 2:
-                AnimatorSet animatorSet2 = l29Var.s;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    l29Var.s = null;
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof k29)) {
+            return false;
+        }
+        k29 k29Var = (k29) obj;
+        return Objects.equals(this.a, k29Var.a) && Objects.equals(this.b, k29Var.b) && Objects.equals(this.c, k29Var.c) && Objects.equals(this.d, k29Var.d) && Objects.equals(this.e, k29Var.e);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        l29 l29Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = l29Var.h;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    l29Var.h = null;
-                }
-                es7.e().k(100, 512);
-                break;
-            case 1:
-                AnimatorSet animatorSet2 = l29Var.s;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    l29Var.s = null;
-                    if (l29Var.x) {
-                        l29Var.setLayerType(0, null);
-                    }
-                }
-                es7.e().k(100, 512);
-                break;
-            default:
-                AnimatorSet animatorSet3 = l29Var.s;
-                if (animatorSet3 != null && animatorSet3.equals(animator)) {
-                    l29Var.s = null;
-                    pl.e3(new rj8(this, (byte) 23));
-                }
-                es7.e().k(100, 512);
-                break;
-        }
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = (527 + (str != null ? str.hashCode() : 0)) * 31;
+        String str2 = this.b;
+        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
+        String str3 = this.c;
+        int hashCode3 = (hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31;
+        String str4 = this.d;
+        int hashCode4 = (hashCode3 + (str4 != null ? str4.hashCode() : 0)) * 31;
+        String str5 = this.e;
+        return hashCode4 + (str5 != null ? str5.hashCode() : 0);
     }
 }

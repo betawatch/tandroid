@@ -1,28 +1,33 @@
 // default package
 
-import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rk6 implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class rk6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wk6 b;
+    public final /* synthetic */ sk6 b;
 
-    public /* synthetic */ rk6(wk6 wk6Var, byte b) {
+    public /* synthetic */ rk6(sk6 sk6Var, byte b) {
         this.a = b;
-        this.b = wk6Var;
+        this.b = sk6Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        wk6 wk6Var = this.b;
+        sk6 sk6Var = this.b;
         switch (b) {
             case 0:
-                wk6Var.v0.finishFragment();
+                x89 x89Var = sk6Var.h;
+                x89Var.getAnimatedDrawable().J(0, false, false);
+                x89Var.d();
+                EditTextBoldCursor editTextBoldCursor = sk6Var.b;
+                editTextBoldCursor.requestFocus();
+                pl.G3(editTextBoldCursor);
                 break;
             default:
-                wk6Var.v0.finishFragment();
+                sk6Var.b.requestFocus();
                 break;
         }
     }

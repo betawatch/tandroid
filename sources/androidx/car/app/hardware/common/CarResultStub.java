@@ -9,13 +9,13 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public class CarResultStub<T> extends ICarHardwareResult.Stub {
     private final g41 mBundle;
     private final td1 mHostDispatcher;
     private final boolean mIsSingleShot;
-    private final Map<uw7, Executor> mListeners = new HashMap();
+    private final Map<dy7, Executor> mListeners = new HashMap();
     private final int mResultType;
     private final T mUnsupportedValue;
 
@@ -47,7 +47,7 @@ public class CarResultStub<T> extends ICarHardwareResult.Stub {
 
     private void notifyResults(boolean z, g41 g41Var) {
         T convertAndRecast = z ? convertAndRecast(g41Var) : this.mUnsupportedValue;
-        for (Map.Entry<uw7, Executor> entry : this.mListeners.entrySet()) {
+        for (Map.Entry<dy7, Executor> entry : this.mListeners.entrySet()) {
             entry.getValue().execute(new y31(entry, convertAndRecast, (byte) 16));
         }
         if (this.mIsSingleShot) {
@@ -55,9 +55,9 @@ public class CarResultStub<T> extends ICarHardwareResult.Stub {
         }
     }
 
-    public void addListener(Executor executor, uw7 uw7Var) {
+    public void addListener(Executor executor, dy7 dy7Var) {
         this.mListeners.isEmpty();
-        Objects.requireNonNull(uw7Var);
+        Objects.requireNonNull(dy7Var);
         throw new ClassCastException();
     }
 
@@ -66,10 +66,10 @@ public class CarResultStub<T> extends ICarHardwareResult.Stub {
         e.c(IOnDoneCallback.Stub.asInterface(iBinder), "onCarHardwareResult", new jh((Object) this, z, (Object) g41Var, (byte) 3));
     }
 
-    public boolean removeListener(uw7 uw7Var) {
-        Map<uw7, Executor> map = this.mListeners;
-        Objects.requireNonNull(uw7Var);
-        map.remove(uw7Var);
+    public boolean removeListener(dy7 dy7Var) {
+        Map<dy7, Executor> map = this.mListeners;
+        Objects.requireNonNull(dy7Var);
+        map.remove(dy7Var);
         if (!this.mListeners.isEmpty()) {
             return false;
         }

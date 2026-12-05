@@ -1,27 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import java.util.List;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class s66 {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final long b;
-    public final gfa c;
-
-    static {
-        String str = hic.a;
-        d = "0";
-        e = "1";
-        f = "4";
-        g = "5";
-    }
-
-    public s66(int i, long j, gfa gfaVar) {
-        this.a = i;
-        this.b = j;
-        this.c = gfaVar;
-    }
+public interface s66 extends List {
+    Object a();
 }

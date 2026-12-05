@@ -1,80 +1,48 @@
 // default package
 
-import java.util.AbstractSet;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Iterator;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.os.Build;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class pga extends AbstractSet {
-    public final /* synthetic */ ws5 a;
-    public final /* synthetic */ ws5 b;
+public final class pga {
+    public static final pga a = new pga();
+    public static final yi4 b;
 
-    public pga(ws5 ws5Var, ws5 ws5Var2) {
-        this.a = ws5Var;
-        this.b = ws5Var2;
+    static {
+        b16 b16Var = new b16();
+        b16Var.a(oga.class, s80.a);
+        b16Var.a(uga.class, t80.a);
+        b16Var.a(s83.class, q80.a);
+        b16Var.a(fs.class, p80.a);
+        b16Var.a(gk.class, o80.a);
+        b16Var.a(dv8.class, r80.a);
+        b16Var.d = true;
+        b = new yi4((Object) b16Var, (byte) 12);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean addAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.a.contains(obj) && this.b.contains(obj);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean containsAll(Collection collection) {
-        return this.a.containsAll(collection) && this.b.containsAll(collection);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean isEmpty() {
-        return Collections.disjoint(this.b, this.a);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        return new ky5(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean retainAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        Iterator it = this.a.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            if (this.b.contains(it.next())) {
-                i++;
-            }
+    public static fs a(ml4 ml4Var) {
+        ml4Var.a();
+        Context context = ml4Var.a;
+        context.getClass();
+        String packageName = context.getPackageName();
+        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
+        String valueOf = Build.VERSION.SDK_INT >= 28 ? String.valueOf(packageInfo.getLongVersionCode()) : String.valueOf(packageInfo.versionCode);
+        ml4Var.a();
+        String str = ml4Var.c.b;
+        str.getClass();
+        Build.MODEL.getClass();
+        Build.VERSION.RELEASE.getClass();
+        packageName.getClass();
+        String str2 = packageInfo.versionName;
+        if (str2 == null) {
+            str2 = valueOf;
         }
-        return i;
+        Build.MANUFACTURER.getClass();
+        ml4Var.a();
+        dv8 f = t4.f(context);
+        ml4Var.a();
+        return new fs(str, new gk(packageName, str2, valueOf, f, t4.c(context)));
     }
 }

@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class zq3 implements Runnable {
     public final boolean a;
-    public final sq5 b;
+    public final zq5 b;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public zq3(int i, sq5 sq5Var) {
+    public zq3(int i, zq5 zq5Var) {
         this.a = i;
-        this.b = sq5Var;
+        this.b = zq5Var;
     }
 
     @Override // java.lang.Runnable

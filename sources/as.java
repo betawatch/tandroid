@@ -8,9 +8,9 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class as extends LinearLayout implements ptb {
+public final class as extends LinearLayout implements evb {
     public static final /* synthetic */ int h = 0;
     public Paint a;
     public Paint b;
@@ -23,11 +23,11 @@ public final class as extends LinearLayout implements ptb {
         this.e = f;
         this.f = true;
         TextView textView = this.d;
-        int w0 = wtb.w0(null, wtb.G6, false);
-        int i = wtb.I6;
-        textView.setTextColor(mo2.f(f, w0, wtb.w0(null, i, false)));
+        int w0 = lvb.w0(null, lvb.G6, false);
+        int i = lvb.I6;
+        textView.setTextColor(mo2.f(f, w0, lvb.w0(null, i, false)));
         Paint paint = this.a;
-        paint.setColor(mo2.f(f, mo2.o(wtb.w0(null, wtb.M6, false), 63), wtb.w0(null, i, false)));
+        paint.setColor(mo2.f(f, mo2.o(lvb.w0(null, lvb.M6, false), 63), lvb.w0(null, i, false)));
         paint.setStrokeWidth(Math.max(2, pl.M(pl.T1(0.5f, 2.0f, f))));
         invalidate();
     }
@@ -43,7 +43,7 @@ public final class as extends LinearLayout implements ptb {
             return;
         }
         ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(250L);
-        duration.setInterpolator(gv3.e);
+        duration.setInterpolator(hv3.e);
         duration.addUpdateListener(new g0(this, (byte) 6));
         duration.start();
     }
@@ -60,7 +60,7 @@ public final class as extends LinearLayout implements ptb {
         canvas.drawRoundRect(rectF, pl.M(18.0f), pl.M(18.0f), paint);
     }
 
-    @Override // ptb
+    @Override // evb
     public final void updateColors() {
         try {
             if (!this.f || this.d == null) {
@@ -68,11 +68,11 @@ public final class as extends LinearLayout implements ptb {
             }
             a(this.e);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
         }
     }
 
-    @Override // ptb
+    @Override // evb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

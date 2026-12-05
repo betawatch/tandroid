@@ -1,19 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class rre implements xv7 {
-    public static final rre a = new rre();
+import java.util.Arrays;
 
-    static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)));
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class rre extends pse {
+    public final long a;
+
+    public rre(long j) {
+        this.a = j;
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
+        pse pseVar = (pse) obj;
+        if (zza() != pseVar.zza()) {
+            return zza() - pseVar.zza();
         }
-        throw null;
+        long abs = Math.abs(this.a);
+        long abs2 = Math.abs(((rre) pseVar).a);
+        if (abs < abs2) {
+            return -1;
+        }
+        return abs > abs2 ? 1 : 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return obj != null && rre.class == obj.getClass() && this.a == ((rre) obj).a;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Long.toString(this.a);
+    }
+
+    @Override // pse
+    public final int zza() {
+        return pse.c(this.a >= 0 ? (byte) 0 : (byte) 32);
     }
 }

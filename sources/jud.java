@@ -1,19 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class jud implements xv7 {
-    public static final jud a = new jud();
+public final class jud extends wud {
+    public final transient wud r;
 
-    static {
-        zzb.y(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, new lid(1)), 2)), 3)), 4)), 5)));
+    public jud(wud wudVar) {
+        super((byte) 4);
+        this.r = wudVar;
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // wud, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return this.r.contains(obj);
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        wud wudVar = this.r;
+        pdf.a(i, wudVar.size());
+        return wudVar.get((wudVar.size() - 1) - i);
+    }
+
+    @Override // wud, java.util.List
+    public final int indexOf(Object obj) {
+        int lastIndexOf = this.r.lastIndexOf(obj);
+        if (lastIndexOf >= 0) {
+            return (r1.size() - 1) - lastIndexOf;
         }
-        throw null;
+        return -1;
+    }
+
+    @Override // wud, java.util.List
+    public final int lastIndexOf(Object obj) {
+        int indexOf = this.r.indexOf(obj);
+        if (indexOf >= 0) {
+            return (r1.size() - 1) - indexOf;
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r.size();
+    }
+
+    @Override // wud
+    public final wud y() {
+        return this.r;
+    }
+
+    @Override // wud, java.util.List
+    /* renamed from: z */
+    public final wud subList(int i, int i2) {
+        wud wudVar = this.r;
+        pdf.b(i, i2, wudVar.size());
+        return wudVar.subList(wudVar.size() - i2, wudVar.size() - i).y();
     }
 }

@@ -1,39 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import android.graphics.Bitmap;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vq5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yq5 b;
+public abstract /* synthetic */ class vq5 {
+    public static final /* synthetic */ int[] a;
 
-    public /* synthetic */ vq5(yq5 yq5Var, byte b) {
-        this.a = b;
-        this.b = yq5Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        yq5 yq5Var = this.b;
-        switch (b) {
-            case 0:
-                dr5 dr5Var = yq5Var.h;
-                ThreadLocal threadLocal = dr5.I;
-                dr5Var.R(true);
-                break;
-            case 1:
-                yq5Var.h.u.remove(yq5Var.a.e);
-                pl.e3(new vq5(yq5Var, (byte) 3));
-                break;
-            case 2:
-                dr5 dr5Var2 = yq5Var.h;
-                ThreadLocal threadLocal2 = dr5.I;
-                dr5Var2.R(true);
-                break;
-            default:
-                rq5 rq5Var = yq5Var.a;
-                es7.f(rq5Var.o).k(es7.Z1, rq5Var.e, 1);
-                break;
+    static {
+        Bitmap.CompressFormat compressFormat;
+        int[] iArr = new int[Bitmap.CompressFormat.values().length];
+        a = iArr;
+        try {
+            iArr[Bitmap.CompressFormat.WEBP.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            int[] iArr2 = a;
+            compressFormat = Bitmap.CompressFormat.WEBP_LOSSY;
+            iArr2[compressFormat.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[Bitmap.CompressFormat.WEBP_LOSSLESS.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
         }
     }
 }

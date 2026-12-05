@@ -1,49 +1,22 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class w85 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ g95 b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class w85 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public TL_wallet.tonConnectSession e;
+    public boolean f;
 
-    public /* synthetic */ w85(g95 g95Var, byte b) {
-        this.a = b;
-        this.b = g95Var;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        g95 g95Var = this.b;
-        switch (b) {
-            case 0:
-                if (!g95Var.a() && !g95Var.d) {
-                    g95Var.d = false;
-                    if (!g95Var.f) {
-                        g95Var.f = true;
-                        g95Var.b.c();
-                    }
-                    if (!g95Var.e) {
-                        g95Var.a.dismiss();
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (!g95Var.a() && !g95Var.d) {
-                    g95Var.d = false;
-                    if (!g95Var.f) {
-                        g95Var.f = true;
-                        g95Var.b.c();
-                    }
-                    if (!g95Var.e) {
-                        g95Var.a.dismiss();
-                        break;
-                    }
-                }
-                break;
-        }
+    public w85(TL_wallet.tonConnectSession tonconnectsession, String str, String str2, String str3, String str4) {
+        this.e = tonconnectsession;
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
     }
 }

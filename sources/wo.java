@@ -3,9 +3,9 @@
 import j$.util.Objects;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class wo extends sp5 {
+public final class wo extends zp5 {
     public final String b;
     public final String c;
     public final short d;
@@ -20,9 +20,9 @@ public final class wo extends sp5 {
         this.e = bArr;
     }
 
-    @Override // sp5, yj7
-    public final void b(jx6 jx6Var) {
-        jx6Var.a(this.d, this.e);
+    @Override // zp5, jk7
+    public final void b(tx6 tx6Var) {
+        tx6Var.a(this.d, this.e);
     }
 
     public final boolean equals(Object obj) {
@@ -37,12 +37,12 @@ public final class wo extends sp5 {
     }
 
     public final int hashCode() {
-        int i = zt2.i((527 + this.d) * 31, 31, this.b);
+        int j = zt2.j((527 + this.d) * 31, 31, this.b);
         String str = this.c;
-        return Arrays.hashCode(this.e) + ((i + (str != null ? str.hashCode() : 0)) * 31);
+        return Arrays.hashCode(this.e) + ((j + (str != null ? str.hashCode() : 0)) * 31);
     }
 
-    @Override // sp5
+    @Override // zp5
     public final String toString() {
         return this.a + ": mimeType=" + this.b + ", description=" + this.c;
     }

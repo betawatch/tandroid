@@ -9,9 +9,9 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h6 implements lw7, nd, c25 {
+public final /* synthetic */ class h6 implements ux7, nd, k25 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ e b;
 
@@ -20,9 +20,15 @@ public final /* synthetic */ class h6 implements lw7, nd, c25 {
         this.b = eVar;
     }
 
-    @Override // c25
+    @Override // ux7
+    public final tad A0(View view, tad tadVar) {
+        byte b = this.a;
+        return this.b.onInsetsInternal(view, tadVar);
+    }
+
+    @Override // k25
     public final int g() {
-        return this.b.getThemedColor(wtb.a7);
+        return this.b.getThemedColor(lvb.a7);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:26:0x006e  */
@@ -38,15 +44,15 @@ public final /* synthetic */ class h6 implements lw7, nd, c25 {
         e eVar = this.b;
         switch (b) {
             case 2:
-                ah7.s1(eVar.getCurrentAccount()).I3("spambot", eVar, 1, null);
+                kh7.s1(eVar.getCurrentAccount()).I3("spambot", eVar, 1, null);
                 break;
             case 3:
                 e eVar2 = this.b;
                 int currentAccount = eVar2.getCurrentAccount();
-                SharedPreferences sharedPreferences = ah7.s1(currentAccount).a4;
+                SharedPreferences sharedPreferences = kh7.s1(currentAccount).a4;
                 long c1 = pl.c1(sharedPreferences, "support_id2", 0L);
                 if (c1 != 0) {
-                    user = ah7.s1(currentAccount).X1(Long.valueOf(c1));
+                    user = kh7.s1(currentAccount).X1(Long.valueOf(c1));
                     if (user == null && (string = sharedPreferences.getString("support_user", null)) != null) {
                         try {
                             byte[] decode = Base64.decode(string, 0);
@@ -60,14 +66,14 @@ public final /* synthetic */ class h6 implements lw7, nd, c25 {
                                 user = TLdeserialize;
                             }
                         } catch (Exception e) {
-                            ve4.g(e, true);
+                            ef4.g(e, true);
                         }
                     }
                     if (user == null) {
-                        ah7.s1(currentAccount).j4(user, true, false);
+                        kh7.s1(currentAccount).j4(user, true, false);
                         Bundle bundle = new Bundle();
                         bundle.putLong("user_id", user.id);
-                        eVar2.presentFragment(new cw1(bundle));
+                        eVar2.presentFragment(new bw1(bundle));
                         break;
                     } else {
                         qd qdVar2 = new qd(3, null, eVar2.getParentActivity());
@@ -82,14 +88,8 @@ public final /* synthetic */ class h6 implements lw7, nd, c25 {
                 }
                 break;
             default:
-                eVar.presentFragment(new pdc(6, null));
+                eVar.presentFragment(new efc(6, null));
                 break;
         }
-    }
-
-    @Override // lw7
-    public final d9d p0(View view, d9d d9dVar) {
-        byte b = this.a;
-        return this.b.onInsetsInternal(view, d9dVar);
     }
 }

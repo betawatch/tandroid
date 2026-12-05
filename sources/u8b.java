@@ -1,95 +1,38 @@
 // default package
 
-import android.content.Context;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class u8b extends bf0 implements as7 {
-    public final int H;
-    public int I;
-    public String J;
+public final class u8b implements df2 {
+    public final /* synthetic */ TLRPC.TL_chatChannelParticipant a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean[] c;
 
-    public u8b(Context context, int i) {
-        super(context);
-        this.J = "tg_placeholders_android";
-        this.H = i;
+    public u8b(TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant, boolean z, boolean[] zArr) {
+        this.a = tL_chatChannelParticipant;
+        this.b = z;
+        this.c = zArr;
     }
 
-    @Override // as7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == es7.y0) {
-            if (this.J.equals((String) objArr[0])) {
-                v();
+    @Override // df2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = this.a;
+        if (i == 0) {
+            TLRPC.ChannelParticipant channelParticipant = tL_chatChannelParticipant.channelParticipant;
+            channelParticipant.admin_rights = null;
+            channelParticipant.rank = "";
+        } else {
+            TLRPC.ChannelParticipant channelParticipant2 = tL_chatChannelParticipant.channelParticipant;
+            channelParticipant2.admin_rights = tL_chatAdminRights;
+            channelParticipant2.rank = str;
+            if (this.b) {
+                this.c[0] = true;
             }
         }
     }
 
-    @Override // bf0, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        v();
-        es7.f(this.H).b(this, es7.y0);
-    }
-
-    @Override // bf0, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        es7.f(this.H).n(this, es7.y0);
-    }
-
-    public void setStickerNum(int i) {
-        if (this.I != i) {
-            this.I = i;
-            v();
-        }
-    }
-
-    public void setStickerPackName(String str) {
-        this.J = str;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0033  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0041  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0049  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0056  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void v() {
-        TLRPC.Document document;
-        cmb d;
-        int i = this.H;
-        TLRPC.TL_messages_stickerSet q0 = iw6.d0(i).q0(this.J);
-        if (q0 == null) {
-            q0 = iw6.d0(i).o0(this.J);
-        }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
-        if (tL_messages_stickerSet != null) {
-            int size = tL_messages_stickerSet.documents.size();
-            int i2 = this.I;
-            if (size > i2) {
-                document = tL_messages_stickerSet.documents.get(i2);
-                d = document != null ? nr3.d(document.thumbs, wtb.c7, 0.2f, false) : null;
-                if (d != null) {
-                    d.e = 512;
-                    d.f = 512;
-                }
-                if (document == null) {
-                    o(er5.b(document), "130_130", "tgs", d, tL_messages_stickerSet);
-                    return;
-                } else {
-                    this.a.f();
-                    iw6.d0(i).e1(this.J, false, tL_messages_stickerSet == null);
-                    return;
-                }
-            }
-        }
-        document = null;
-        d = document != null ? nr3.d(document.thumbs, wtb.c7, 0.2f, false) : null;
-        if (d != null) {
-        }
-        if (document == null) {
-        }
+    @Override // df2
+    public final void a(TLRPC.User user) {
     }
 }

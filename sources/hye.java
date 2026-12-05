@@ -1,26 +1,12 @@
 // default package
 
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class hye extends lad implements n3f {
-    public hye() {
-        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
-    }
-
-    @Override // lad
-    public final boolean e(Parcel parcel, int i) {
-        if (i != 1) {
-            if (i != 2) {
-                return false;
-            }
-            zze();
-            return true;
-        }
-        ehe eheVar = (ehe) asd.a(parcel, ehe.CREATOR);
-        asd.b(parcel);
-        t(eheVar);
-        return true;
+public abstract class hye {
+    public static wy2 a(wy2 wy2Var) {
+        wy2 intercepted;
+        wy2Var.getClass();
+        xy2 xy2Var = wy2Var instanceof xy2 ? (xy2) wy2Var : null;
+        return (xy2Var == null || (intercepted = xy2Var.intercepted()) == null) ? wy2Var : intercepted;
     }
 }

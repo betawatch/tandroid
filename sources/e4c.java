@@ -1,31 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class e4c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q4c b;
-    public final /* synthetic */ long c;
-
-    public /* synthetic */ e4c(q4c q4cVar, long j, byte b) {
-        this.a = b;
-        this.b = q4cVar;
-        this.c = j;
+public enum e4c extends f4c {
+    public e4c() {
+        super("EndTagOpen", 8);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        q4c q4cVar = this.b;
-        switch (b) {
-            case 0:
-                q4cVar.c.put(j, 0);
-                q4cVar.getNotificationCenter().k(es7.t5, Long.valueOf(j), Boolean.FALSE);
-                break;
-            default:
-                q4cVar.n(0, j, false);
-                break;
+    @Override // f4c
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        boolean j = jl1Var.j();
+        a2c a2cVar = f4c.a;
+        if (j) {
+            p1cVar.l(this);
+            p1cVar.h("</");
+            p1cVar.c = a2cVar;
+        } else if (jl1Var.o()) {
+            p1cVar.d(false);
+            p1cVar.c = f4c.r;
+        } else if (jl1Var.m('>')) {
+            p1cVar.m(this);
+            p1cVar.a(a2cVar);
+        } else {
+            p1cVar.m(this);
+            p1cVar.a(f4c.g0);
         }
     }
 }

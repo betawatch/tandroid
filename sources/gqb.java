@@ -1,27 +1,41 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.List;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class gqb extends c4 {
-    public static final Parcelable.Creator<gqb> CREATOR = new jcd((byte) 0);
-    public final int a;
-    public List b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class gqb {
+    public static final gqb e = new gqb(false, new dqb(TLObject.FLAG_31, -2147483647), jqb.U, 0.0f);
+    public final boolean a;
+    public final dqb b;
+    public final vpb c;
+    public final float d;
 
-    public gqb(int i, List list) {
-        this.a = i;
-        this.b = list;
+    public gqb(boolean z, dqb dqbVar, vpb vpbVar, float f) {
+        this.a = z;
+        this.b = dqbVar;
+        this.c = vpbVar;
+        this.d = f;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        v4f.p(parcel, 2, this.b);
-        v4f.s(parcel, r);
+    public final vpb a(boolean z) {
+        vpb vpbVar = jqb.U;
+        vpb vpbVar2 = this.c;
+        return vpbVar2 != vpbVar ? vpbVar2 : this.d == 0.0f ? z ? jqb.V : jqb.W : jqb.a0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || gqb.class != obj.getClass()) {
+            return false;
+        }
+        gqb gqbVar = (gqb) obj;
+        return this.c.equals(gqbVar.c) && this.b.equals(gqbVar.b);
+    }
+
+    public final int hashCode() {
+        return this.c.hashCode() + (this.b.hashCode() * 31);
     }
 }

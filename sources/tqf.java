@@ -1,24 +1,126 @@
 // default package
 
 import java.io.Serializable;
+import java.nio.charset.Charset;
+import java.util.Iterator;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public enum tqf {
-    b(Void.class, null),
-    c(Integer.class, 0),
-    d(Long.class, 0L),
-    e(Float.class, Float.valueOf(0.0f)),
-    f(Double.class, Double.valueOf(0.0d)),
-    h(Boolean.class, Boolean.FALSE),
-    n(String.class, ""),
-    r(epf.class, epf.c),
-    s(Integer.class, null),
-    w(Object.class, null);
+public class tqf implements Iterable, Serializable {
+    public static final tqf c = new tqf(asf.b);
+    public int a = 0;
+    public final byte[] b;
 
-    public final Class a;
+    static {
+        int i = jqf.a;
+    }
 
-    tqf(Class cls, Serializable serializable) {
-        this.a = cls;
+    public tqf(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
+    }
+
+    public static void k(int i) {
+        if ((47 | (i - 47)) >= 0) {
+            return;
+        }
+        zt3.g(io9.j(i, "End index: 47 >= "));
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if ((obj instanceof tqf) && j() == ((tqf) obj).j()) {
+            if (j() == 0) {
+                return true;
+            }
+            if (!(obj instanceof tqf)) {
+                return obj.equals(this);
+            }
+            tqf tqfVar = (tqf) obj;
+            int i = this.a;
+            int i2 = tqfVar.a;
+            if (i == 0 || i2 == 0 || i == i2) {
+                int j = j();
+                if (j > tqfVar.j()) {
+                    b8d.c(j, j());
+                    return false;
+                }
+                if (j > tqfVar.j()) {
+                    zf6.i(a10.h(j, tqfVar.j(), "Ran off end of other: 0, ", ", "));
+                    return false;
+                }
+                byte[] bArr = tqfVar.b;
+                int i3 = 0;
+                int i4 = 0;
+                while (i3 < j) {
+                    if (this.b[i3] == bArr[i4]) {
+                        i3++;
+                        i4++;
+                    }
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public byte h(int i) {
+        return this.b[i];
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i != 0) {
+            return i;
+        }
+        int j = j();
+        Charset charset = asf.a;
+        int i2 = j;
+        for (int i3 = 0; i3 < j; i3++) {
+            i2 = (i2 * 31) + this.b[i3];
+        }
+        if (i2 == 0) {
+            i2 = 1;
+        }
+        this.a = i2;
+        return i2;
+    }
+
+    public byte i(int i) {
+        return this.b[i];
+    }
+
+    @Override // java.lang.Iterable
+    public final /* synthetic */ Iterator iterator() {
+        return new j61(this);
+    }
+
+    public int j() {
+        return this.b.length;
+    }
+
+    public final String toString() {
+        String concat;
+        Locale locale = Locale.ROOT;
+        String hexString = Integer.toHexString(System.identityHashCode(this));
+        int j = j();
+        if (j() <= 50) {
+            concat = bjf.a(this);
+        } else {
+            k(j());
+            byte[] bArr = this.b;
+            pqf pqfVar = new pqf(bArr);
+            k(bArr.length);
+            concat = bjf.a(pqfVar).concat("...");
+        }
+        StringBuilder sb = new StringBuilder("<ByteString@");
+        sb.append(hexString);
+        sb.append(" size=");
+        sb.append(j);
+        sb.append(" contents=\"");
+        return a10.k(sb, concat, "\">");
     }
 }

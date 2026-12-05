@@ -1,51 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class hd8 extends fo {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ kd8 c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class hd8 implements nt7 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ fkc b;
+    public final /* synthetic */ nt7[] c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hd8(kd8 kd8Var, byte b) {
-        super("thumbAnimationProgress", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = kd8Var;
-                super("thumbImageVisibleProgress", (byte) 0);
-                break;
-            default:
-                this.c = kd8Var;
-                break;
-        }
+    public hd8(int i, fkc fkcVar, nt7[] nt7VarArr) {
+        this.a = i;
+        this.b = fkcVar;
+        this.c = nt7VarArr;
     }
 
-    @Override // fo
-    public final void c(Object obj, float f) {
-        byte b = this.b;
-        kd8 kd8Var = this.c;
-        switch (b) {
-            case 0:
-                kd8Var.r = f;
-                ((kd8) obj).invalidate();
-                break;
-            default:
-                kd8Var.n = f;
-                ((kd8) obj).invalidate();
-                break;
-        }
-    }
-
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        byte b = this.b;
-        kd8 kd8Var = this.c;
-        switch (b) {
-            case 0:
-                return Float.valueOf(kd8Var.r);
-            default:
-                return Float.valueOf(kd8Var.n);
+    @Override // nt7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = rt7.u5;
+        if (i == i3) {
+            int intValue = ((Integer) objArr[0]).intValue();
+            int[] iArr = (int[]) objArr[2];
+            if (intValue == this.a) {
+                fkc fkcVar = this.b;
+                if (fkcVar != null) {
+                    fkcVar.a(iArr);
+                }
+                rt7.e().n(this.c[0], i3);
+            }
         }
     }
 }

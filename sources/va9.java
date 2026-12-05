@@ -1,81 +1,36 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class va9 implements jic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ab9 b;
+public final class va9 extends ImageReceiver {
+    public final /* synthetic */ byte K1;
 
-    public /* synthetic */ va9(ab9 ab9Var, byte b) {
-        this.a = b;
-        this.b = ab9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ va9(View view, byte b) {
+        super(view);
+        this.K1 = b;
     }
 
-    @Override // jic
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        int i = 0;
-        ab9 ab9Var = this.b;
-        switch (b) {
+    @Override // org.telegram.messenger.ImageReceiver
+    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
+        switch (this.K1) {
             case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                arrayList.clear();
-                ArrayList arrayList2 = ab9Var.j;
-                int size = arrayList2.size();
-                while (i < size) {
-                    Object obj3 = arrayList2.get(i);
-                    i++;
-                    TLRPC.MessagePeerVote messagePeerVote = (TLRPC.MessagePeerVote) obj3;
-                    long n = vh3.n(messagePeerVote.peer);
-                    TLObject b2 = ah7.s1(ab9Var.a).b2(n);
-                    int i2 = messagePeerVote.date;
-                    lz lzVar = new lz(ab9Var, n, (byte) 5);
-                    int i3 = xa9.b;
-                    cec L = cec.L(xa9.class);
-                    L.H = b2;
-                    L.C = n;
-                    L.A = i2;
-                    L.E = lzVar;
-                    arrayList.add(L);
+                if (drawable instanceof u89) {
+                    ((u89) drawable).J(0, false, true);
                 }
-                if (!ab9Var.h) {
-                    if (!arrayList2.isEmpty()) {
-                        int i4 = za9.b;
-                        arrayList.add(cec.L(za9.class));
-                        break;
-                    } else {
-                        int i5 = ya9.b;
-                        arrayList.add(cec.L(ya9.class));
-                        arrayList.add(cec.L(ya9.class));
-                        arrayList.add(cec.L(ya9.class));
-                        arrayList.add(cec.L(ya9.class));
-                        arrayList.add(cec.L(ya9.class));
-                        break;
-                    }
-                }
-                break;
+                return super.h0(drawable, str, i, z, i2);
             default:
-                TLRPC.TL_messages_votesList tL_messages_votesList = (TLRPC.TL_messages_votesList) obj;
-                int i6 = ab9Var.a;
-                ab9Var.i = false;
-                if (tL_messages_votesList == null) {
-                    ab9Var.g = null;
-                    ab9Var.h = true;
-                    break;
-                } else {
-                    ah7.s1(i6).k4(tL_messages_votesList.users, false);
-                    ah7.s1(i6).d4(tL_messages_votesList.chats, false);
-                    String str = tL_messages_votesList.next_offset;
-                    ab9Var.g = str;
-                    ab9Var.h = str == null;
-                    ab9Var.j.addAll(tL_messages_votesList.votes);
-                    ab9Var.e.run();
-                    break;
+                boolean h0 = super.h0(drawable, str, i, z, i2);
+                if (h0 && (drawable instanceof u89)) {
+                    u89 u89Var = (u89) drawable;
+                    u89Var.J(0, false, true);
+                    u89Var.stop();
                 }
+                return h0;
         }
     }
 }

@@ -1,55 +1,32 @@
 // default package
 
-import android.media.AudioRecord;
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class dr6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ MediaController b;
-    public final /* synthetic */ boolean c;
+public final class dr6 {
+    public final String a;
+    public final boolean b;
+    public final boolean c;
 
-    public /* synthetic */ dr6(MediaController mediaController, boolean z, byte b) {
-        this.a = b;
-        this.b = mediaController;
-        this.c = z;
+    public dr6(String str, boolean z, boolean z2) {
+        this.a = str;
+        this.b = z;
+        this.c = z2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        MediaController mediaController = this.b;
-        switch (b) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                vq3 vq3Var = mediaController.N1;
-                if (mediaController.g1 != null && mediaController.k1 != null) {
-                    boolean z2 = mediaController.e1;
-                    mediaController.e1 = !z2;
-                    if (!z2) {
-                        AudioRecord audioRecord = mediaController.f1;
-                        if (audioRecord != null) {
-                            mediaController.C1 = (byte) 4;
-                            audioRecord.stop();
-                            mediaController.f1.release();
-                            mediaController.f1 = null;
-                            vq3Var.b(new dr6(mediaController, z, (byte) 1));
-                            break;
-                        }
-                    } else {
-                        vq3Var.a(mediaController.P1);
-                        vq3Var.b(new cr6(mediaController, (byte) 5));
-                        break;
-                    }
-                }
-                break;
-            default:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
-                mediaController.P(z);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || obj.getClass() != dr6.class) {
+            return false;
+        }
+        dr6 dr6Var = (dr6) obj;
+        return TextUtils.equals(this.a, dr6Var.a) && this.b == dr6Var.b && this.c == dr6Var.c;
+    }
+
+    public final int hashCode() {
+        return ((zt2.j(31, 31, this.a) + (this.b ? 1231 : 1237)) * 31) + (this.c ? 1231 : 1237);
     }
 }

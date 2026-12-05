@@ -7,9 +7,9 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class mx0 extends r32 {
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class mx0 extends q32 {
     public final /* synthetic */ byte d0;
     public final /* synthetic */ Object e0;
 
@@ -62,7 +62,7 @@ public final class mx0 extends r32 {
                         if (rx0Var != null && rx0Var.getTotalHeight() > 0) {
                             size -= rx0Var.getTotalHeight();
                         }
-                        super.onMeasure(i, op8.E(24.0f, size, TLObject.FLAG_30));
+                        super.onMeasure(i, xq8.E(24.0f, size, TLObject.FLAG_30));
                         break;
                     }
                 }
@@ -86,10 +86,10 @@ public final class mx0 extends r32 {
                 if (rx0Var != null) {
                     size -= rx0Var.getTotalHeight();
                 }
-                super.onMeasure(i, op8.E(24.0f, size, TLObject.FLAG_30));
+                super.onMeasure(i, xq8.E(24.0f, size, TLObject.FLAG_30));
             default:
-                s32 s32Var = (s32) obj;
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(((View.MeasureSpec.getSize(i2) - s32Var.d.N0()) - pl.M(84.0f)) + s32Var.b0, TLObject.FLAG_30));
+                r32 r32Var = (r32) obj;
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(((View.MeasureSpec.getSize(i2) - r32Var.d.N0()) - pl.M(84.0f)) + r32Var.b0, TLObject.FLAG_30));
                 break;
         }
     }
@@ -109,7 +109,7 @@ public final class mx0 extends r32 {
         }
     }
 
-    @Override // r32, android.view.View
+    @Override // q32, android.view.View
     public final void setTranslationY(float f) {
         switch (this.d0) {
             case 0:

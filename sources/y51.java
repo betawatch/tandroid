@@ -6,25 +6,25 @@ import android.graphics.RectF;
 import android.text.SpannableString;
 import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class y51 extends ReplacementSpan {
-    public final stb a;
+    public final hvb a;
     public final Paint b = new Paint(1);
-    public final nqb c;
+    public final asb c;
     public final Runnable d;
     public u51 e;
     public Integer f;
 
-    public y51(String str, Runnable runnable, stb stbVar) {
-        this.a = stbVar;
+    public y51(String str, Runnable runnable, hvb hvbVar) {
+        this.a = hvbVar;
         this.d = runnable;
-        this.c = new nqb(str, 12.0f, null);
+        this.c = new asb(str, 12.0f, null);
     }
 
-    public static SpannableString b(String str, Runnable runnable, stb stbVar, Integer num) {
+    public static SpannableString b(String str, Runnable runnable, hvb hvbVar, Integer num) {
         SpannableString spannableString = new SpannableString("btn");
-        y51 y51Var = new y51(str, runnable, stbVar);
+        y51 y51Var = new y51(str, runnable, hvbVar);
         spannableString.setSpan(y51Var, 0, spannableString.length(), 33);
         y51Var.f = num;
         return spannableString;
@@ -46,8 +46,8 @@ public final class y51 extends ReplacementSpan {
         canvas.save();
         canvas.scale(a, a, rectF.centerX(), rectF.centerY());
         Integer num = this.f;
-        int intValue = num != null ? num.intValue() : wtb.v0(wtb.Fi, this.a);
-        int p1 = wtb.p1(0.15f, intValue);
+        int intValue = num != null ? num.intValue() : lvb.v0(lvb.Fi, this.a);
+        int p1 = lvb.p1(0.15f, intValue);
         Paint paint2 = this.b;
         paint2.setColor(p1);
         canvas.drawRoundRect(rectF, f3, f3, paint2);

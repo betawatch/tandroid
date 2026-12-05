@@ -1,33 +1,19 @@
 // default package
 
-import java.util.ArrayList;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public abstract class gq7 {
+    public static final fq7 a;
+    public static final fq7 b;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gq7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xq7 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ u87 d;
-    public final /* synthetic */ ArrayList e;
-
-    public /* synthetic */ gq7(xq7 xq7Var, int i, u87 u87Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = xq7Var;
-        this.c = i;
-        this.d = u87Var;
-        this.e = arrayList;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.w0(this.c, this.d, this.e);
-                break;
-            default:
-                this.b.w0(this.c, this.d, this.e);
-                break;
+    static {
+        f39 f39Var = f39.c;
+        fq7 fq7Var = null;
+        try {
+            fq7Var = (fq7) Class.forName("androidx.datastore.preferences.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
+        a = fq7Var;
+        b = new fq7();
     }
 }

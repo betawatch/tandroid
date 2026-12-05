@@ -1,38 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.widget.FrameLayout;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class exc extends FrameLayout {
-    private final Path a;
+public final /* synthetic */ class exc implements fkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b61 b;
+    public final /* synthetic */ ly0 c;
+    public final /* synthetic */ hvb d;
 
-    public exc(Context context) {
-        super(context);
-        this.a = new Path();
-        setClipChildren(false);
-        setClipToPadding(false);
+    public /* synthetic */ exc(b61 b61Var, ly0 ly0Var, hvb hvbVar, byte b) {
+        this.a = b;
+        this.b = b61Var;
+        this.c = ly0Var;
+        this.d = hvbVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int save = canvas.save();
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restoreToCount(save);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        Path path = this.a;
-        float paddingLeft = (i - getPaddingLeft()) - getPaddingRight();
-        float paddingTop = (i2 - getPaddingTop()) - getPaddingBottom();
-        path.rewind();
-        path.addRoundRect(0.0f, 0.0f, paddingLeft, paddingTop, (paddingLeft * 0.15f) / 2.0f, (0.15f * paddingTop) / 1.212122f, Path.Direction.CW);
-        this.a.offset(getPaddingLeft(), getPaddingTop());
+    @Override // fkc
+    public final void a(Object obj) {
+        byte b = this.a;
+        hvb hvbVar = this.d;
+        ly0 ly0Var = this.c;
+        b61 b61Var = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                b61Var.setLoading(false);
+                if (!TextUtils.isEmpty(str)) {
+                    new c41(ly0Var.E, hvbVar).f0(str, false);
+                    break;
+                } else {
+                    ly0Var.dismiss();
+                    break;
+                }
+            default:
+                b61Var.setLoading(false);
+                if (str == null) {
+                    ly0Var.dismiss();
+                    break;
+                } else {
+                    new c41(ly0Var.E, hvbVar).f0(str, false);
+                    break;
+                }
+        }
     }
 }

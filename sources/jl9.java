@@ -1,70 +1,42 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.Editable;
-import android.text.TextWatcher;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class jl9 implements TextWatcher {
-    public final /* synthetic */ nl9 a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class jl9 extends k08 implements Serializable {
+    public final k08 a;
 
-    public jl9(nl9 nl9Var) {
-        this.a = nl9Var;
+    public jl9(k08 k08Var) {
+        this.a = k08Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        Editable editable2;
-        nl9 nl9Var = this.a;
-        if (nl9Var.j2 || nl9Var.f2 == null) {
-            return;
-        }
-        if (!nl9Var.r2 || editable.length() <= 0) {
-            editable2 = editable;
-        } else {
-            editable2 = editable;
-            wr9.o(editable2, 0, editable.length(), 1, true, nl9Var.y2);
-        }
-        if (nl9Var.o2 || nl9Var.k2 || nl9Var.l2) {
-            nl9Var.f2.O(editable2);
-            return;
-        }
-        nl9Var.j2 = true;
-        boolean z = false;
-        for (int length = editable2.length() - 1; length >= 0; length--) {
-            if (editable2.charAt(length) == '\n') {
-                editable2.delete(length, length + 1);
-                z = true;
-            }
-        }
-        nl9Var.j2 = false;
-        ml9 ml9Var = nl9Var.f2;
-        if (z) {
-            ml9Var.P(nl9Var);
-        } else {
-            ml9Var.O(editable2);
-        }
+    @Override // k08
+    public final k08 a() {
+        return this.a;
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ml9 ml9Var;
-        nl9 nl9Var = this.a;
-        if (nl9Var.j2 || (ml9Var = nl9Var.f2) == null) {
-            return;
-        }
-        ml9Var.p(i2, i3);
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj2, obj);
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        nl9 nl9Var = this.a;
-        if (i2 > 0 && i3 == 0) {
-            nl9Var.z2 = SystemClock.uptimeMillis();
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        nl9Var.w2 = true;
-        nl9Var.O();
-        nl9Var.setLongClickable(nl9Var.length() == 0);
+        if (obj instanceof jl9) {
+            return this.a.equals(((jl9) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return -this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a + ".reverse()";
     }
 }

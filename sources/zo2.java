@@ -14,7 +14,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Scanner;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class zo2 {
     public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
@@ -94,12 +94,12 @@ public abstract class zo2 {
             if (af1Var.b() >= 24) {
                 return af1Var.f(24);
             }
-            throw g38.a("AAC header insufficient data", null);
+            throw o48.a("AAC header insufficient data", null);
         }
         if (f < 13) {
             return b[f];
         }
-        throw g38.a("AAC header wrong Sampling Frequency Index", null);
+        throw o48.a("AAC header wrong Sampling Frequency Index", null);
     }
 
     public static String g(byte[] bArr) {
@@ -125,7 +125,7 @@ public abstract class zo2 {
     public static boolean i() {
         boolean h = h();
         String str = Build.TAGS;
-        if ((h || str == null || !str.contains("test-keys")) && !dq1.t("/system/app/Superuser.apk")) {
+        if ((h || str == null || !str.contains("test-keys")) && !cq1.u("/system/app/Superuser.apk")) {
             return !h && new File("/system/xbin/su").exists();
         }
         return true;
@@ -138,7 +138,7 @@ public abstract class zo2 {
         }
         int f2 = f(af1Var);
         int f3 = af1Var.f(4);
-        String j = ep9.j(f, "mp4a.40.");
+        String j = io9.j(f, "mp4a.40.");
         if (f == 5 || f == 29) {
             f2 = f(af1Var);
             int f4 = af1Var.f(5);
@@ -160,18 +160,18 @@ public abstract class zo2 {
                     case 23:
                         break;
                     default:
-                        throw g38.d("Unsupported audio object type: " + f);
+                        throw o48.d("Unsupported audio object type: " + f);
                 }
             }
             if (af1Var.e()) {
-                amd.f("AacUtil", "Unexpected frameLengthFlag = 1");
+                qnd.f("AacUtil", "Unexpected frameLengthFlag = 1");
             }
             if (af1Var.e()) {
                 af1Var.n(14);
             }
             boolean e = af1Var.e();
             if (f3 == 0) {
-                h7d.b();
+                b8d.b();
                 return null;
             }
             if (f == 6 || f == 20) {
@@ -195,13 +195,13 @@ public abstract class zo2 {
                 case 23:
                     int f5 = af1Var.f(2);
                     if (f5 == 2 || f5 == 3) {
-                        throw g38.d("Unsupported epConfig: " + f5);
+                        throw o48.d("Unsupported epConfig: " + f5);
                     }
             }
         }
         int i = c[f3];
         if (i == -1) {
-            throw g38.a(null, null);
+            throw o48.a(null, null);
         }
         h1 h1Var = new h1();
         h1Var.a = f2;

@@ -1,34 +1,13 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class v87 extends u87 {
-    public final /* synthetic */ byte u3;
-    public final /* synthetic */ y87 v3;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public v87(y87 y87Var, int i, TLRPC.TL_message tL_message, int i2) {
-        super(i, tL_message, true, false);
-        this.v3 = y87Var;
-        this.u3 = i2;
-    }
-
-    @Override // u87
-    public final void n0(TLRPC.User user) {
-        super.n0(user);
-        if (this.u3 == 2) {
-            this.v3.b(this);
-        }
-    }
-
-    @Override // u87
-    public final boolean o5() {
-        if (this.v3.k) {
-            return false;
-        }
-        return super.o5();
+public final class v87 extends CharacterStyle {
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(lvb.o2.linkColor);
     }
 }

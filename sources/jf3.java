@@ -1,7 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public interface jf3 {
-    te9 l(int i, r7c r7cVar, int[] iArr);
+public abstract class jf3 {
+    public final int a;
+    public final f9c b;
+    public final int c;
+    public final mr4 d;
+
+    public jf3(int i, f9c f9cVar, int i2) {
+        this.a = i;
+        this.b = f9cVar;
+        this.c = i2;
+        this.d = f9cVar.d[i2];
+    }
+
+    public abstract int a();
+
+    public boolean b(jf3 jf3Var) {
+        return false;
+    }
 }

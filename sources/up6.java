@@ -1,72 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class up6 {
-    public int A;
-    public int B;
-    public int C;
-    public int D;
-    public int E;
-    public float F;
-    public float G;
-    public float H;
-    public float I;
-    public float J;
-    public float K;
-    public float L;
-    public float M;
-    public float N;
-    public float O;
-    public byte[] P;
-    public int Q;
-    public int R;
-    public int S;
-    public int T;
-    public long U;
-    public long V;
-    public ecc W;
-    public boolean X;
-    public boolean Y;
-    public boolean Z;
-    public boolean a;
-    public boolean a0;
-    public String b;
-    public boolean b0;
-    public String c;
-    public String c0;
-    public int d;
-    public v7c d0;
-    public long e;
-    public er4 e0;
-    public int f;
-    public int f0;
-    public int g;
-    public int h;
-    public int i;
-    public boolean j;
-    public byte[] k;
-    public u7c l;
-    public byte[] m;
-    public jt3 n;
-    public int o;
-    public int p;
-    public int q;
-    public int r;
-    public int s;
-    public int t;
-    public int u;
-    public float v;
-    public float w;
-    public float x;
-    public byte[] y;
-    public int z;
+import j$.util.Objects;
 
-    public final byte[] a(String str) {
-        byte[] bArr = this.m;
-        if (bArr != null) {
-            return bArr;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class up6 extends zr4 {
+    public static final Object h = new Object();
+    public final Object f;
+    public final Object g;
+
+    public up6(nzb nzbVar, Object obj, Object obj2) {
+        super(nzbVar);
+        this.f = obj;
+        this.g = obj2;
+    }
+
+    @Override // zr4, nzb
+    public final int b(Object obj) {
+        Object obj2;
+        if (h == obj && (obj2 = this.g) != null) {
+            obj = obj2;
         }
-        throw g38.a("Missing CodecPrivate for codec " + str, null);
+        return this.e.b(obj);
+    }
+
+    @Override // zr4, nzb
+    public final kzb f(int i, kzb kzbVar, boolean z) {
+        this.e.f(i, kzbVar, z);
+        if (Objects.equals(kzbVar.b, this.g) && z) {
+            kzbVar.b = h;
+        }
+        return kzbVar;
+    }
+
+    @Override // zr4, nzb
+    public final Object l(int i) {
+        Object l = this.e.l(i);
+        return Objects.equals(l, this.g) ? h : l;
+    }
+
+    @Override // zr4, nzb
+    public final mzb m(int i, mzb mzbVar, long j) {
+        this.e.m(i, mzbVar, j);
+        if (Objects.equals(mzbVar.a, this.f)) {
+            mzbVar.a = mzb.p;
+        }
+        return mzbVar;
     }
 }

@@ -1,16 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public abstract class y9f {
-    public abstract void a();
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class y9f {
+    public final haf a;
+    public final hsd b;
 
-    public abstract void c(boolean z);
-
-    public abstract void d();
-
-    public abstract void e();
-
-    public void b() {
+    public /* synthetic */ y9f(dkb dkbVar) {
+        this.a = (haf) dkbVar.b;
+        this.b = (hsd) dkbVar.c;
     }
 }

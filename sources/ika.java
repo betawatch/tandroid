@@ -1,73 +1,50 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ika extends FrameLayout {
-    public final bf0 a;
-    public final aka b;
-    public final TextView c;
-    public long d;
-    public long e;
-    public final int f;
-    public final stb h;
+public final class ika extends ke9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fla b;
 
-    public ika(Context context, stb stbVar) {
-        super(context);
-        this.f = ygc.t0;
-        this.h = stbVar;
-        setWillNotDraw(false);
-        bf0 bf0Var = new bf0(context);
-        this.a = bf0Var;
-        bf0Var.setRoundRadius(pl.M(28.0f));
-        addView(bf0Var, sye.d(56, 56.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        uub.X(textView, wtb.j5, stbVar);
-        textView.setTextSize(1, 12.0f);
-        textView.setMaxLines(2);
-        textView.setGravity(49);
-        textView.setLines(2);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, sye.d(-1, -2.0f, 51, 6.0f, 66.0f, 6.0f, 0.0f));
-        this.b = new aka(this, stbVar, (byte) 1);
-        int i = wtb.i6;
-        Drawable Y = wtb.Y(wtb.w0(null, i, false), pl.M(2.0f), pl.M(2.0f));
-        qub M = uub.M(i);
-        setBackground(Y);
-        uub.j(this, Y, null, M, null);
+    public /* synthetic */ ika(fla flaVar, byte b) {
+        this.a = b;
+        this.b = flaVar;
     }
 
-    public long getCurrentDialog() {
-        return this.d;
-    }
-
-    public long getCurrentTopic() {
-        return this.e;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(103.0f), TLObject.FLAG_30));
-    }
-
-    public void setAsNewBotForumTopic(boolean z) {
-        this.c.setText(qf6.M0(z ? 2131745147 : 2131745146, null));
-        bf0 bf0Var = this.a;
-        bf0Var.setAnimatedEmojiDrawable(null);
-        ir4 ir4Var = new ir4(ir4.k[0]);
-        q66 q66Var = new q66(1, null);
-        q66Var.a("");
-        q66Var.i = 1.8f;
-        qo2 qo2Var = new qo2(ir4Var, q66Var, 0, 0);
-        qo2Var.x = true;
-        bf0Var.setImageDrawable(qo2Var);
+    @Override // ke9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        y21 y21Var;
+        byte b = this.a;
+        fla flaVar = this.b;
+        switch (b) {
+            case 0:
+                if (i2 != 0) {
+                    flaVar.P0();
+                    flaVar.h2 = flaVar.g2;
+                }
+                u31 u31Var = u31.x;
+                if (u31Var != null && (y21Var = u31Var.e) != null && (y21Var.getParent() instanceof View) && ((View) u31.x.e.getParent()).getParent() == flaVar.s1) {
+                    u31.e();
+                    break;
+                }
+                break;
+            case 1:
+                if (i2 != 0) {
+                    flaVar.P0();
+                    flaVar.h2 = flaVar.g2;
+                    break;
+                }
+                break;
+            default:
+                if (i2 != 0) {
+                    flaVar.P0();
+                    flaVar.h2 = flaVar.g2;
+                    break;
+                }
+                break;
+        }
     }
 }

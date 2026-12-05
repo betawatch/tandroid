@@ -1,51 +1,45 @@
 // default package
 
-import java.util.ArrayList;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class lh5 implements b1a {
+public final class lh5 implements TextWatcher {
     public final /* synthetic */ mh5 a;
 
     public lh5(mh5 mh5Var) {
         this.a = mh5Var;
     }
 
-    @Override // b1a
-    public final boolean C1(int i) {
-        return true;
-    }
-
-    @Override // b1a
-    public final bm6 D0() {
-        return this.a.x.U1;
-    }
-
-    @Override // b1a
-    public final bm6 a1() {
-        return null;
-    }
-
-    @Override // b1a
-    public final void o(int i) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        String trim = editable.toString().trim();
         mh5 mh5Var = this.a;
-        nh5 nh5Var = mh5Var.x;
-        if (i < 0 || i != mh5Var.n || mh5Var.h) {
+        qh5 qh5Var = mh5Var.h;
+        if (mh5Var.c != 0) {
+            qh5Var.getConnectionsManager().cancelRequest(mh5Var.c, true);
+            mh5Var.c = 0;
+        }
+        vh4 vh4Var = mh5Var.d;
+        if (vh4Var != null) {
+            pl.r(vh4Var);
+        }
+        mh5Var.e = null;
+        if (trim.isEmpty()) {
+            qh5Var.i0(null);
             return;
         }
-        int i2 = mh5Var.f - 1;
-        boolean z = nh5Var.p1.getVisibility() == 0;
-        mh5Var.f();
-        if (mh5Var.f > i2) {
-            nh5Var.E0(i2);
-        }
-        if (mh5Var.d.e() || !nh5Var.j1.W0()) {
-            return;
-        }
-        nh5Var.p1.e(false, z);
+        vh4 vh4Var2 = new vh4(this, trim, (byte) 29);
+        mh5Var.d = vh4Var2;
+        pl.f3(vh4Var2, 300L);
     }
 
-    @Override // b1a
-    public final void X1(ArrayList arrayList) {
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

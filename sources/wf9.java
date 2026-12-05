@@ -1,45 +1,16 @@
 // default package
 
-import android.os.Looper;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wf9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xf9 b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class wf9 extends c4 {
+    public static final Parcelable.Creator<wf9> CREATOR = new u17((byte) 16);
 
-    public /* synthetic */ wf9(xf9 xf9Var, byte b) {
-        this.a = b;
-        this.b = xf9Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xf9 xf9Var = this.b;
-        switch (b) {
-            case 0:
-                a97 a97Var = xf9Var.x;
-                wf9 wf9Var = xf9Var.s;
-                if (wf9Var != null) {
-                    xf9Var.cancelRunnable(wf9Var);
-                    xf9Var.s = null;
-                }
-                xf9Var.cancelRunnable(a97Var);
-                xf9Var.postRunnable(a97Var);
-                break;
-            case 1:
-                xf9Var.finish();
-                Looper myLooper = Looper.myLooper();
-                if (myLooper != null) {
-                    myLooper.quit();
-                    break;
-                }
-                break;
-            default:
-                xf9Var.s = null;
-                xf9Var.x.run();
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        q6f.s(parcel, q6f.r(parcel, 20293));
     }
 }

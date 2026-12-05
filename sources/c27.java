@@ -1,60 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class c27 implements n27 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o27 b;
-    public final /* synthetic */ int c;
+public final class c27 implements xv4 {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ f17 b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ g27 d;
 
-    public /* synthetic */ c27(o27 o27Var, int i, byte b) {
-        this.a = b;
-        this.b = o27Var;
-        this.c = i;
+    public c27(g27 g27Var, f17 f17Var, boolean z) {
+        this.d = g27Var;
+        this.b = f17Var;
+        this.c = z;
     }
 
-    @Override // n27
-    public final void a(u07 u07Var) {
-        byte b = this.a;
-        int i = 0;
-        r0 = false;
-        boolean z = false;
-        i = 0;
-        i = 0;
-        int i2 = this.c;
-        o27 o27Var = this.b;
-        switch (b) {
+    @Override // xv4
+    public final void j(Throwable th) {
+        switch (this.a) {
             case 0:
-                w17 w17Var = o27Var.j;
-                w17Var.t();
-                ul8 ul8Var = w17Var.t;
-                int i3 = l66.a;
-                if (i2 != -1 && i2 != 0) {
-                    if (i2 == 1) {
-                        i = 1;
-                    } else if (i2 == 2 || i2 == 3) {
-                        i = 2;
-                    } else {
-                        amd.f("LegacyConversions", "Unrecognized PlaybackStateCompat.RepeatMode: " + i2 + " was converted to `Player.REPEAT_MODE_OFF`");
-                    }
-                }
-                ul8Var.n0(i);
+                qnd.d("MediaSessionImpl", "Failed calling onPlayRequested", th);
                 break;
             default:
-                w17 w17Var2 = o27Var.j;
-                w17Var2.t();
-                ul8 ul8Var2 = w17Var2.t;
-                int i4 = l66.a;
-                if (i2 != -1 && i2 != 0) {
-                    if (i2 != 1 && i2 != 2) {
-                        pf6.i(ep9.j(i2, "Unrecognized ShuffleMode: "));
-                        break;
-                    } else {
-                        z = true;
-                    }
+                if (th instanceof UnsupportedOperationException) {
+                    qnd.g("MediaSessionImpl", "UnsupportedOperationException: Make sure to implement MediaSession.Callback.onPlaybackResumption() if you add a media button receiver to your manifest or if you implement the recent media item contract with your MediaLibraryService.", th);
+                } else {
+                    qnd.d("MediaSessionImpl", "Failure calling MediaSession.Callback.onPlaybackResumption(): " + th.getMessage(), th);
                 }
-                ul8Var2.v(z);
+                g27 g27Var = this.d;
+                wjc.L(g27Var.t);
+                if (this.c) {
+                    g27Var.n(this.b);
+                    break;
+                }
                 break;
         }
+    }
+
+    @Override // xv4
+    public final void onSuccess(Object obj) {
+        byte b = this.a;
+        g27 g27Var = this.d;
+        boolean z = this.c;
+        f17 f17Var = this.b;
+        switch (b) {
+            case 0:
+                if (((Boolean) obj).booleanValue()) {
+                    boolean z2 = g27Var.t.m0(16) && g27Var.t.u() != null;
+                    boolean z3 = g27Var.t.m0(31) || g27Var.t.m0(20);
+                    f17 q = g27Var.q(f17Var);
+                    lm8 lm8Var = new lm8();
+                    lm8Var.a.b(1);
+                    mm8 b2 = lm8Var.b();
+                    if (!z2) {
+                        if (z3) {
+                            g27Var.e.getClass();
+                            es5 b3 = tve.b(new UnsupportedOperationException());
+                            b3.b(new yv4(b3, new c27(g27Var, q, z, b2), (byte) 0), new fg2(g27Var, (byte) 3));
+                            break;
+                        } else {
+                            qnd.f("MediaSessionImpl", "Play requested without current MediaItem, but playback resumption prevented by missing available commands");
+                        }
+                    }
+                    wjc.L(g27Var.t);
+                    if (z) {
+                        g27Var.n(q);
+                        break;
+                    }
+                }
+                break;
+            default:
+                a2f.b(g27Var.t, (g17) obj);
+                wjc.L(g27Var.t);
+                if (z) {
+                    g27Var.n(f17Var);
+                    break;
+                }
+                break;
+        }
+    }
+
+    public c27(g27 g27Var, f17 f17Var, boolean z, mm8 mm8Var) {
+        this.d = g27Var;
+        this.b = f17Var;
+        this.c = z;
     }
 }

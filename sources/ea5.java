@@ -1,79 +1,111 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Bitmap;
+import android.graphics.BlendMode;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import java.util.NoSuchElementException;
+import java.util.concurrent.ExecutorService;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ea5 implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ as7 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ TLObject g;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ea5 implements lw7, wp5, fy4, mn4, nd, kv2 {
+    public final /* synthetic */ byte a;
 
-    public /* synthetic */ ea5(fd5 fd5Var, long j, qd[] qdVarArr, TLRPC.User user, boolean z, TL_phone.inviteToGroupCall invitetogroupcall) {
-        this.d = fd5Var;
-        this.b = j;
-        this.e = qdVarArr;
-        this.f = user;
-        this.c = z;
-        this.g = invitetogroupcall;
+    public /* synthetic */ ea5(byte b) {
+        this.a = b;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        TLObject tLObject2 = this.g;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        as7 as7Var = this.d;
-        switch (b) {
-            case 0:
-                fd5 fd5Var = (fd5) as7Var;
-                qd[] qdVarArr = (qd[]) obj2;
-                TLRPC.User user = (TLRPC.User) obj;
-                TL_phone.inviteToGroupCall invitetogroupcall = (TL_phone.inviteToGroupCall) tLObject2;
-                long j = this.b;
-                if (tLObject == null) {
-                    pl.e3(new tt0(fd5Var, qdVarArr, this.c, tL_error, j, invitetogroupcall));
-                    break;
-                } else {
-                    ah7.s1(fd5Var.j1.a).Z3((TLRPC.Updates) tLObject, false);
-                    pl.e3(new ae7((Object) fd5Var, j, (Object) qdVarArr, (Object) user, (byte) 11));
-                    break;
-                }
+    public static /* bridge */ /* synthetic */ BlendMode e(Object obj) {
+        return (BlendMode) obj;
+    }
+
+    public static /* synthetic */ void h() {
+        throw new AssertionError();
+    }
+
+    public static /* synthetic */ void i(Object obj, String str) {
+        throw new IllegalStateException((str + obj).toString());
+    }
+
+    public static /* synthetic */ void j(String str, int i, Object obj, int i2) {
+        throw new IndexOutOfBoundsException(str + i + obj + i2);
+    }
+
+    public static /* synthetic */ void o() {
+        throw new NoSuchElementException();
+    }
+
+    public static /* synthetic */ void p(Object obj, String str) {
+        throw new IllegalStateException(str + obj);
+    }
+
+    @Override // wp5
+    public final boolean a(int i, int i2, int i3, int i4, int i5) {
+        switch (this.a) {
+            case 2:
+                return false;
             default:
-                ah7 ah7Var = (ah7) as7Var;
-                y31 y31Var = (y31) obj2;
-                e eVar = (e) obj;
-                TLRPC.TL_channels_editBanned tL_channels_editBanned = (TLRPC.TL_channels_editBanned) tLObject2;
-                if (tL_error != null) {
-                    pl.e3(new af7((Object) ah7Var, (Object) tL_error, (Object) eVar, (Object) tL_channels_editBanned, this.c, (byte) 0));
-                    break;
-                } else {
-                    ah7Var.Z3((TLRPC.Updates) tLObject, false);
-                    pl.f3(new wb7(ah7Var, this.b, (byte) 16), 1000L);
-                    if (y31Var != null) {
-                        pl.e3(y31Var);
-                        break;
-                    }
-                }
+                return i != 2 ? !(i2 == 65 && i3 == 80 && i4 == 73 && i5 == 67) : !(i2 == 80 && i3 == 73 && i4 == 67);
+        }
+    }
+
+    @Override // kv2
+    public final void accept(Object obj) {
+        ((ExecutorService) obj).shutdown();
+    }
+
+    @Override // lw7
+    public final String c(int i) {
+        switch (this.a) {
+        }
+        return String.format("%02d", Integer.valueOf(i));
+    }
+
+    @Override // fy4
+    public final Object m(Object obj) {
+        switch (this.a) {
+            case 13:
+                int M = pl.M(150.0f);
+                Bitmap createBitmap = Bitmap.createBitmap(pl.M(200.0f), M, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                canvas.drawColor(lvb.w0(null, lvb.d6, false));
+                Paint paint = new Paint(1);
+                paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+                canvas.drawCircle(createBitmap.getWidth() / 2.0f, createBitmap.getHeight() / 2.0f, M / 2.0f, paint);
+                return createBitmap;
+            case 14:
+                Paint paint2 = new Paint(1);
+                paint2.setColor(-14509328);
+                int M2 = pl.M(150.0f);
+                Bitmap createBitmap2 = Bitmap.createBitmap(M2, M2, Bitmap.Config.ARGB_8888);
+                float f = M2 / 2.0f;
+                new Canvas(createBitmap2).drawCircle(f, f, f, paint2);
+                return createBitmap2;
+            default:
+                String str = LaunchActivity.C1;
+                return new qn6();
+        }
+    }
+
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        switch (this.a) {
+            case 20:
+                qdVar.dismiss();
+                break;
+            default:
+                qdVar.dismiss();
                 break;
         }
     }
 
-    public /* synthetic */ ea5(ah7 ah7Var, long j, y31 y31Var, e eVar, TLRPC.TL_channels_editBanned tL_channels_editBanned, boolean z) {
-        this.d = ah7Var;
-        this.b = j;
-        this.e = y31Var;
-        this.f = eVar;
-        this.g = tL_channels_editBanned;
-        this.c = z;
+    @Override // mn4
+    public final boolean run() {
+        String str = LaunchActivity.C1;
+        return tla.q.length() > 0 && !tla.y;
     }
 }

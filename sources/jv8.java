@@ -1,48 +1,91 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
+import java.util.concurrent.CancellationException;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class jv8 extends zd3 {
-    public int F = -1;
-    public final /* synthetic */ ProfileActivity G;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class jv8 extends c2 implements yf1, hba {
+    public final y11 e;
 
-    public jv8(ProfileActivity profileActivity) {
-        this.G = profileActivity;
+    public jv8(jz2 jz2Var, y11 y11Var) {
+        super(jz2Var, true);
+        this.e = y11Var;
     }
 
-    @Override // zd3
-    public final long K(long j, long j2, long j3) {
-        return 0L;
-    }
-
-    @Override // zd3
-    public final void N() {
-        pl.e3(new rj8(this, (byte) 11));
-    }
-
-    @Override // zd3
-    public final void P(pd9 pd9Var) {
-        RectF rectF = ProfileActivity.a7;
-        this.G.J3();
-    }
-
-    @Override // zd3, xc9
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.s.isEmpty();
-        boolean isEmpty4 = this.q.isEmpty();
-        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            ofFloat.addUpdateListener(new mt7(this, (byte) 19));
-            ofFloat.setDuration(this.e);
-            ofFloat.start();
-            this.F = this.G.getNotificationCenter().p(null, this.F, true);
+    @Override // c2
+    public final void P(Throwable th, boolean z) {
+        if (this.e.c(th, false) || z) {
+            return;
         }
-        super.m();
+        ome.a(this.d, th);
+    }
+
+    @Override // c2
+    public final void Q(Object obj) {
+        this.e.c(null, false);
+    }
+
+    public final void S(d43 d43Var) {
+        Unsafe unsafe;
+        Unsafe unsafe2;
+        y11 y11Var = this.e;
+        y11Var.getClass();
+        long j = y11.s;
+        do {
+            unsafe = rx.a;
+            if (unsafe.compareAndSwapObject(y11Var, y11.s, (Object) null, d43Var)) {
+                return;
+            }
+        } while (unsafe.getObjectVolatile(y11Var, j) == null);
+        while (true) {
+            Object objectVolatile = rx.a.getObjectVolatile(y11Var, j);
+            ct8 ct8Var = a21.q;
+            if (objectVolatile != ct8Var) {
+                if (objectVolatile == a21.r) {
+                    xob.c("Another handler was already registered and successfully invoked");
+                    return;
+                } else {
+                    ea5.i(objectVolatile, "Another handler is already registered: ");
+                    return;
+                }
+            }
+            ct8 ct8Var2 = a21.r;
+            do {
+                unsafe2 = rx.a;
+                if (unsafe2.compareAndSwapObject(y11Var, y11.s, ct8Var, ct8Var2)) {
+                    d43Var.invoke(y11Var.k());
+                    return;
+                }
+            } while (unsafe2.getObjectVolatile(y11Var, j) == ct8Var);
+        }
+    }
+
+    @Override // hba
+    public final Object a(wy2 wy2Var, Object obj) {
+        return this.e.a(wy2Var, obj);
+    }
+
+    @Override // a06, mz5
+    public final void cancel(CancellationException cancellationException) {
+        if (isCancelled()) {
+            return;
+        }
+        if (cancellationException == null) {
+            cancellationException = new nz5(l(), null, this);
+        }
+        j(cancellationException);
+    }
+
+    @Override // hba
+    public final Object d(Object obj) {
+        return this.e.d(vgc.a);
+    }
+
+    @Override // a06
+    public final void j(CancellationException cancellationException) {
+        CancellationException M = a06.M(this, cancellationException);
+        this.e.c(M, true);
+        i(M);
     }
 }

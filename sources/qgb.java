@@ -1,48 +1,123 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
+import android.graphics.drawable.BitmapDrawable;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class qgb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ohb b;
+public final class qgb extends ka {
+    public byte c;
+    public BitmapDrawable d;
+    public CharSequence e;
+    public CharSequence f;
+    public TLRPC.User g;
+    public TLRPC.Chat h;
+    public byte i;
+    public int j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public int o;
+    public int p;
+    public byte q;
 
-    public /* synthetic */ qgb(ohb ohbVar, byte b) {
-        this.a = b;
-        this.b = ohbVar;
+    public qgb(int i, boolean z) {
+        super(i, z);
+        this.p = -1;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ohb ohbVar = this.b;
-        switch (b) {
-            case 0:
-                ohbVar.k2 = null;
-                ohbVar.r.setTranslationY(0.0f);
-                ohbVar.r.b(0.0f);
-                break;
-            case 1:
-                ohbVar.n.removeView(ohbVar.N0);
-                ohbVar.N0 = null;
-                ohbVar.o2 = null;
-                ohbVar.q2 = null;
-                ohbVar.d1.M.b(ohbVar.g0 != 1);
-                break;
-            default:
-                ygb ygbVar = ohbVar.E2;
-                if (ygbVar != null) {
-                    if (ygbVar.getParent() != null) {
-                        ((ViewGroup) ohbVar.E2.getParent()).removeView(ohbVar.E2);
-                    }
-                    ohbVar.E2 = null;
-                }
-                ohbVar.G2 = null;
-                super.onAnimationEnd(animator);
-                break;
+    /* JADX WARN: Multi-variable type inference failed */
+    public static qgb b(String str, CharSequence charSequence, int i) {
+        qgb qgbVar = new qgb(9, false);
+        qgbVar.e = str;
+        qgbVar.f = charSequence;
+        qgbVar.q = i;
+        return qgbVar;
+    }
+
+    public static qgb c() {
+        return new qgb(0, false);
+    }
+
+    public static qgb d() {
+        qgb qgbVar = new qgb(-1, false);
+        qgbVar.o = -1;
+        return qgbVar;
+    }
+
+    public static qgb e() {
+        return new qgb(1, false);
+    }
+
+    public static qgb f() {
+        return new qgb(2, false);
+    }
+
+    public static qgb g(CharSequence charSequence) {
+        qgb qgbVar = new qgb(6, false);
+        qgbVar.e = charSequence;
+        return qgbVar;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static qgb h(int i, int i2, boolean z) {
+        qgb qgbVar = new qgb(3, false);
+        qgbVar.i = i;
+        qgbVar.k = z;
+        qgbVar.j = i2;
+        return qgbVar;
+    }
+
+    public static qgb i(TLRPC.User user, boolean z, boolean z2) {
+        qgb qgbVar = new qgb(3, true);
+        qgbVar.g = user;
+        qgbVar.k = z;
+        qgbVar.l = z2;
+        return qgbVar;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || qgb.class != obj.getClass()) {
+            return false;
+        }
+        qgb qgbVar = (qgb) obj;
+        int i = this.a;
+        if (i != qgbVar.a) {
+            return false;
+        }
+        if (i == -1 && (this.o != qgbVar.o || this.p != qgbVar.p)) {
+            return false;
+        }
+        if (i == 3 && (this.g != qgbVar.g || this.h != qgbVar.h || this.i != qgbVar.i || this.j != qgbVar.j || this.k != qgbVar.k || this.m != qgbVar.m || this.n != qgbVar.n)) {
+            return false;
+        }
+        if (i == 0 && this.c != qgbVar.c) {
+            return false;
+        }
+        if (i == 2 && !TextUtils.equals(this.e, qgbVar.e)) {
+            return false;
+        }
+        if (this.a == 8 && !TextUtils.equals(this.e, qgbVar.e)) {
+            return false;
+        }
+        int i2 = this.a;
+        if ((i2 == 4 || i2 == 11) && !(TextUtils.equals(this.e, qgbVar.e) && TextUtils.equals(this.f, qgbVar.f))) {
+            return false;
+        }
+        if (this.a == 6 && (!TextUtils.equals(this.e, qgbVar.e) || this.c != qgbVar.c)) {
+            return false;
+        }
+        if (this.a == 7 && (this.c != qgbVar.c || !TextUtils.equals(this.e, qgbVar.e) || this.k != qgbVar.k)) {
+            return false;
+        }
+        if (this.a != 9 || (this.q == qgbVar.q && this.d == qgbVar.d && TextUtils.equals(this.e, qgbVar.e) && TextUtils.equals(this.f, qgbVar.f))) {
+            return this.a != 10 || this.q == qgbVar.q;
+        }
+        return false;
     }
 }

@@ -7,22 +7,22 @@ import android.view.View;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class j51 extends EditTextBoldCursor {
     public final tl N1;
     public int O1;
     public final un P1;
-    public final /* synthetic */ stb Q1;
+    public final /* synthetic */ hvb Q1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j51(Activity activity, stb stbVar) {
+    public j51(Activity activity, hvb hvbVar) {
         super(activity);
-        this.Q1 = stbVar;
+        this.Q1 = hvbVar;
         this.N1 = new tl(this);
         un unVar = new un(false, true, true);
         this.P1 = unVar;
-        unVar.n(0.2f, 160L, k63.h);
+        unVar.n(0.2f, 160L, j63.h);
         unVar.w(pl.M(15.33f));
         unVar.setCallback(this);
         unVar.b = 5;
@@ -31,7 +31,7 @@ public final class j51 extends EditTextBoldCursor {
     @Override // android.view.View
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
-        int a = this.N1.a(wtb.v0(this.O1 < 0 ? wtb.p7 : wtb.P5, this.Q1), false);
+        int a = this.N1.a(lvb.v0(this.O1 < 0 ? lvb.p7 : lvb.P5, this.Q1), false);
         un unVar = this.P1;
         unVar.u(a);
         unVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
@@ -43,7 +43,7 @@ public final class j51 extends EditTextBoldCursor {
         super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(36.0f), TLObject.FLAG_30));
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, ew3, android.widget.TextView
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, fw3, android.widget.TextView
     public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         super.onTextChanged(charSequence, i, i2, i3);
         un unVar = this.P1;

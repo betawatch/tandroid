@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class n60 implements xv7 {
+public final class n60 implements gx7 {
     public static final n60 a = new n60();
-    public static final ld4 b = ld4.c("networkType");
-    public static final ld4 c = ld4.c("mobileSubtype");
+    public static final ud4 b = ud4.c("networkType");
+    public static final ud4 c = ud4.c("mobileSubtype");
 
     @Override // p54
     public final void a(Object obj, Object obj2) {
-        jp7 jp7Var = (jp7) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, ((db0) jp7Var).a);
-        yv7Var.a(c, ((db0) jp7Var).b);
+        up7 up7Var = (up7) obj;
+        hx7 hx7Var = (hx7) obj2;
+        hx7Var.a(b, ((db0) up7Var).a);
+        hx7Var.a(c, ((db0) up7Var).b);
     }
 }

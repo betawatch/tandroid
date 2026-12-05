@@ -1,49 +1,44 @@
 // default package
 
-import android.view.KeyEvent;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g12 implements nic {
+public final /* synthetic */ class g12 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
+    public final /* synthetic */ w22 b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ g12(KeyEvent.Callback callback, byte b) {
+    public /* synthetic */ g12(w22 w22Var, boolean z, byte b) {
         this.a = b;
-        this.b = callback;
+        this.b = w22Var;
+        this.c = z;
     }
 
-    @Override // nic
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        KeyEvent.Callback callback = this.b;
+        boolean z = this.c;
+        w22 w22Var = this.b;
         switch (b) {
             case 0:
-                x22 x22Var = (x22) callback;
-                CharSequence charSequence = (CharSequence) obj;
-                x12 x12Var = x22Var.Y1;
-                x12Var.setText(charSequence);
-                x12Var.A(charSequence.length(), charSequence.length());
-                x22Var.H0();
+                if (!z) {
+                    w22Var.C0.setVisibility(8);
+                    break;
+                }
                 break;
             case 1:
-                x22 x22Var2 = (x22) callback;
-                CharSequence charSequence2 = (CharSequence) obj;
-                u12 u12Var = x22Var2.N1;
-                u12Var.setText(charSequence2);
-                u12Var.A(charSequence2.length(), charSequence2.length());
-                x22Var2.H0();
+                if (!z) {
+                    w22Var.E0.setVisibility(8);
+                    break;
+                }
                 break;
             default:
-                uc1 uc1Var = (uc1) callback;
-                kc1 kc1Var = uc1Var.f;
-                kc1Var.setText((CharSequence) obj);
-                kc1Var.l();
-                kc1Var.m(true);
-                ic1 ic1Var = uc1Var.d0;
-                pl.r(ic1Var);
-                ic1Var.run();
-                break;
+                if (!z) {
+                    w22Var.getClass();
+                    break;
+                } else {
+                    w22Var.B2.setVisibility(4);
+                    break;
+                }
         }
     }
 }

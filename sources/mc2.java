@@ -1,45 +1,80 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.View;
+import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class mc2 implements ValueAnimator.AnimatorUpdateListener {
+public final class mc2 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ qc2 c;
+    public final /* synthetic */ wd3 b;
+    public final /* synthetic */ ViewPropertyAnimator c;
     public final /* synthetic */ View d;
+    public final /* synthetic */ pc2 e;
 
-    public /* synthetic */ mc2(qc2 qc2Var, View view, float f, byte b) {
+    public /* synthetic */ mc2(pc2 pc2Var, wd3 wd3Var, ViewPropertyAnimator viewPropertyAnimator, View view, byte b) {
         this.a = b;
-        this.c = qc2Var;
+        this.e = pc2Var;
+        this.b = wd3Var;
+        this.c = viewPropertyAnimator;
         this.d = view;
-        this.b = f;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        float f = this.b;
         View view = this.d;
-        qc2 qc2Var = this.c;
+        ViewPropertyAnimator viewPropertyAnimator = this.c;
+        pc2 pc2Var = this.e;
+        wd3 wd3Var = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float measuredHeight = qc2Var.G.getMeasuredHeight();
-                cw1 cw1Var = qc2Var.F;
-                cr0 cr0Var = (cr0) view;
-                float measuredHeight2 = ((((measuredHeight - cw1Var.R9) - cw1Var.ab) / 2.0f) - (cr0Var.getMeasuredHeight() / 2.0f)) + cw1Var.R9;
-                cr0Var.setTranslationY(((((float) cr0Var.getTop()) > measuredHeight2 ? measuredHeight2 - cr0Var.getTop() : 0.0f) * floatValue) + ((1.0f - floatValue) * f));
+                viewPropertyAnimator.setListener(null);
+                view.setAlpha(1.0f);
+                view.setScaleX(1.0f);
+                view.setScaleX(1.0f);
+                if (view instanceof ld2) {
+                    ((ld2) view).setAnimationOffsetX(0.0f);
+                } else {
+                    view.setTranslationX(0.0f);
+                }
+                view.setTranslationY(0.0f);
+                if (pc2Var.B.remove(wd3Var.a)) {
+                    pc2Var.d(wd3Var.a);
+                    pc2Var.G();
+                    break;
+                }
                 break;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float measuredHeight3 = qc2Var.G.getMeasuredHeight();
-                cw1 cw1Var2 = qc2Var.F;
-                ghc ghcVar = (ghc) view;
-                float measuredHeight4 = ((((measuredHeight3 - cw1Var2.R9) - cw1Var2.ab) / 2.0f) - (ghcVar.getMeasuredHeight() / 2.0f)) + cw1Var2.R9;
-                ghcVar.setTranslationY(((((float) ghcVar.getTop()) > measuredHeight4 ? measuredHeight4 - ghcVar.getTop() : 0.0f) * floatValue2) + ((1.0f - floatValue2) * f));
+                viewPropertyAnimator.setListener(null);
+                view.setAlpha(1.0f);
+                view.setScaleX(1.0f);
+                view.setScaleX(1.0f);
+                if (view instanceof ld2) {
+                    ((ld2) view).setAnimationOffsetX(0.0f);
+                } else {
+                    view.setTranslationX(0.0f);
+                }
+                view.setTranslationY(0.0f);
+                if (pc2Var.B.remove(wd3Var.b)) {
+                    pc2Var.d(wd3Var.b);
+                    pc2Var.G();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                ue9 ue9Var = this.b.a;
+                break;
+            default:
+                ue9 ue9Var2 = this.b.b;
                 break;
         }
     }

@@ -12,7 +12,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class af implements Runnable {
     public final /* synthetic */ byte a;
@@ -75,12 +75,12 @@ public final /* synthetic */ class af implements Runnable {
                         xq3Var.g++;
                         xq3Var.c.add(wq3Var);
                         xq3Var.b.put(wq3Var.index, xq3Var.b.get(wq3Var.index, 0) + 1);
-                        if (nm5.b) {
+                        if (um5.b) {
                             wq3Var.setPriority(1);
                         } else if (wq3Var.getPriority() != 10) {
                             wq3Var.setPriority(10);
                         }
-                        wq3Var.postRunnable(new ex2(xq3Var, runnable, wq3Var, (byte) 12));
+                        wq3Var.postRunnable(new dx2(xq3Var, runnable, wq3Var, (byte) 12));
                     }
                 }
                 arrayList.clear();
@@ -97,19 +97,19 @@ public final /* synthetic */ class af implements Runnable {
                 }
                 return;
             case 7:
-                es7.e().k(es7.h4, arrayList);
+                rt7.e().k(rt7.j4, arrayList);
                 return;
             case 8:
-                u08.h = arrayList;
-                u08.i = false;
-                es7.e().k(es7.F5, new Object[0]);
+                b28.h = arrayList;
+                b28.i = false;
+                rt7.e().k(rt7.H5, new Object[0]);
                 return;
             default:
                 for (int i3 = 0; i3 < arrayList.size(); i3++) {
                     ((View) arrayList.get(i3)).setVisibility(8);
-                    if (arrayList.get(i3) instanceof md2) {
-                        ((md2) arrayList.get(i3)).m3(false, false);
-                        ((md2) arrayList.get(i3)).o3(false, false, false);
+                    if (arrayList.get(i3) instanceof ld2) {
+                        ((ld2) arrayList.get(i3)).m3(false, false);
+                        ((ld2) arrayList.get(i3)).o3(false, false, false);
                     }
                 }
                 return;
@@ -121,7 +121,7 @@ public final /* synthetic */ class af implements Runnable {
                 try {
                     bitmap.recycle();
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ef4.g(e, true);
                 }
             }
             i++;

@@ -2,14 +2,14 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class rc0 extends bd0 {
-    public final /* synthetic */ qk4 H;
+    public final /* synthetic */ bl4 H;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rc0(qk4 qk4Var, Context context, stb stbVar, uc0 uc0Var) {
-        super(context, stbVar, uc0Var);
-        this.H = qk4Var;
+    public rc0(bl4 bl4Var, Context context, hvb hvbVar, uc0 uc0Var) {
+        super(context, hvbVar, uc0Var);
+        this.H = bl4Var;
     }
 }

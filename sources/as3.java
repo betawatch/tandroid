@@ -1,41 +1,18 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class as3 extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
-    public final LimitPreviewView c;
+public final class as3 {
+    public final String a;
+    public final String b;
+    public final int c;
+    public final int d;
+    public int e;
 
-    public as3(Context context, stb stbVar) {
-        super(context);
-        setOrientation(1);
-        setPadding(pl.M(6.0f), 0, pl.M(6.0f), 0);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        zt2.s(textView, 1, 15.0f);
-        uub.X(textView, wtb.G6, stbVar);
-        addView(textView, sye.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        uub.X(textView2, wtb.y6, stbVar);
-        textView2.setTextSize(1, 14.0f);
-        addView(textView2, sye.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
-        LimitPreviewView limitPreviewView = new LimitPreviewView(context, 0, 10, 20, stbVar);
-        this.c = limitPreviewView;
-        addView(limitPreviewView, sye.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
-    }
-
-    public final void a(zr3 zr3Var) {
-        this.a.setText(zr3Var.a);
-        this.b.setText(zr3Var.b);
-        LimitPreviewView limitPreviewView = this.c;
-        limitPreviewView.w.setText(String.format("%d", Integer.valueOf(zr3Var.d)));
-        limitPreviewView.x.setText(String.format("%d", Integer.valueOf(zr3Var.c)));
+    public as3(int i, int i2, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = i2;
     }
 }

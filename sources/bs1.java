@@ -1,177 +1,312 @@
 // default package
 
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class bs1 extends lp {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ Object d;
+public final class bs1 extends ee9 {
+    public final /* synthetic */ byte a;
 
-    public /* synthetic */ bs1(Object obj, byte b) {
-        this.c = b;
-        this.d = obj;
+    public /* synthetic */ bs1(byte b) {
+        this.a = b;
     }
 
-    @Override // lp
-    public final int i(int i) {
-        int i2;
-        u87 u87Var;
-        p87 u7;
-        int i3;
-        m87 d;
-        u87 u87Var2;
-        p87 c;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        byte b = this.c;
-        Object obj = this.d;
-        switch (b) {
+    @Override // ee9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, re9 re9Var) {
+        ld2 ld2Var;
+        z87 currentMessagesGroup;
+        ld2 ld2Var2;
+        z87 currentMessagesGroup2;
+        ld2 ld2Var3;
+        z87 currentMessagesGroup3;
+        ld2 ld2Var4;
+        z87 currentMessagesGroup4;
+        switch (this.a) {
             case 0:
-                cw1 cw1Var = (cw1) obj;
-                lu1 lu1Var = cw1Var.D0;
-                int i8 = lu1Var.K;
-                if (i < i8 || i >= lu1Var.L || (i2 = i - i8) < 0 || i2 >= lu1Var.G().size() || (u7 = cw1Var.u7((u87Var = (u87) cw1Var.D0.G().get(i2)))) == null) {
-                    return 1000;
+                rect.bottom = 0;
+                if ((view instanceof ld2) && (currentMessagesGroup = (ld2Var = (ld2) view).getCurrentMessagesGroup()) != null) {
+                    ArrayList arrayList = currentMessagesGroup.e;
+                    w87 currentPosition = ld2Var.getCurrentPosition();
+                    if (currentPosition != null && currentPosition.m != null) {
+                        Point point = pl.q;
+                        float max = Math.max(point.x, point.y) * 0.5f;
+                        int extraInsetHeight = ld2Var.getExtraInsetHeight();
+                        int i = 0;
+                        while (true) {
+                            if (i >= currentPosition.m.length) {
+                                int round = (Math.round(pl.p * 7.0f) * (currentPosition.d - currentPosition.c)) + extraInsetHeight;
+                                int size = arrayList.size();
+                                while (true) {
+                                    if (r8 < size) {
+                                        w87 w87Var = (w87) arrayList.get(r8);
+                                        byte b = w87Var.c;
+                                        byte b2 = currentPosition.c;
+                                        if (b != b2 || ((w87Var.a == currentPosition.a && w87Var.b == currentPosition.b && b == b2 && w87Var.d == currentPosition.d) || b != b2)) {
+                                            r8++;
+                                        } else {
+                                            round = io9.f(4.0f, (int) Math.ceil(max * w87Var.f), round);
+                                        }
+                                    }
+                                }
+                                rect.bottom = -round;
+                                break;
+                            } else {
+                                extraInsetHeight += (int) Math.ceil(r1[i] * max);
+                                i++;
+                            }
+                        }
+                    }
                 }
-                return u7.d(u87Var).i;
+                break;
             case 1:
-                v32 v32Var = (v32) obj;
-                int i9 = v32Var.K;
-                byte b2 = v32Var.N;
-                return i9 + (i % b2 != b2 - 1 ? pl.M(5.0f) : 0);
+                int T = RecyclerView.T(view);
+                rect.setEmpty();
+                if (T != 1) {
+                    if (T == 2) {
+                        rect.left = pl.M(31.0f) + (-pl.M(85.0f));
+                        break;
+                    }
+                } else {
+                    rect.left = pl.M(31.0f) + (-pl.M(85.0f));
+                    break;
+                }
+                break;
             case 2:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
-                if (i == chatAttachAlertPhotoLayout.S.n - 1 || ((chatAttachAlertPhotoLayout.b1 || chatAttachAlertPhotoLayout.a1) && i == 0)) {
-                    return chatAttachAlertPhotoLayout.R.J;
-                }
-                if (chatAttachAlertPhotoLayout.a1) {
-                    i--;
-                }
-                int i10 = chatAttachAlertPhotoLayout.W0;
-                byte b3 = chatAttachAlertPhotoLayout.Y0;
-                return i10 + (i % b3 != b3 - 1 ? pl.M(2.0f) : 0);
+                rect.right = pl.M(2.0f);
+                break;
             case 3:
-                ly3 ly3Var = (ly3) obj;
-                if (ly3Var.Y.c.E(i) == null) {
-                    return ly3Var.J;
-                }
-                ly3Var.z1();
-                return ly3Var.R.get(i);
+                rect.right = pl.M(2.0f);
+                break;
             case 4:
-                sy3 sy3Var = (sy3) obj;
-                if (sy3Var.c.d(i) != 2) {
-                    return sy3Var.h;
+                super.d(rect, view, recyclerView, re9Var);
+                int S = RecyclerView.S(view);
+                rect.left = pl.M(8.0f);
+                if (S == re9Var.b() - 1) {
+                    rect.right = pl.M(10.0f);
                 }
-                return 1;
+                if (S == 0) {
+                    rect.left = pl.M(10.0f);
+                    break;
+                }
+                break;
             case 5:
-                y34 y34Var = (y34) obj;
-                s44 s44Var = y34Var.Y;
-                if (i == 0) {
-                    s44Var.o0.getClass();
+                int M = pl.M(4.0f);
+                rect.top = 0;
+                rect.bottom = M;
+                rect.right = M;
+                rect.left = M;
+                if (RecyclerView.S(view) % 3 != 2) {
+                    rect.right = 0;
+                    break;
                 }
-                sc9 adapter = s44Var.i0.getAdapter();
-                x34 x34Var = s44Var.k0;
-                if (adapter == x34Var && x34Var.y.isEmpty()) {
-                    return y34Var.J;
-                }
-                s44Var.o0.getClass();
-                y34Var.z1();
-                return y34Var.R.get(i);
+                break;
             case 6:
-                return (i == 0 || i == 1 || i == ((tw4) obj).f.b() - 1) ? 3 : 1;
+                int M2 = pl.M(5.0f);
+                rect.right = M2;
+                rect.bottom = M2;
+                break;
             case 7:
-                i15 i15Var = (i15) obj;
-                s94 s94Var = i15Var.Y1;
-                lfc lfcVar = i15Var.P1;
-                if (lfcVar == null || i == 0) {
-                    return s94Var.J;
-                }
-                cec G = lfcVar.G(i - 1);
-                return (G == null || (i3 = G.v) == -1) ? s94Var.J : i3;
+                rect.top = pl.M(6.0f);
+                break;
             case 8:
-                t18 t18Var = (t18) obj;
-                int size = (t18Var.u0.size() - 1) - i;
-                p87 p87Var = t18Var.v0;
-                if (p87Var == null || size < 0 || size >= p87Var.d.size() || (d = p87Var.d((u87) p87Var.d.get(size))) == null) {
-                    return 1000;
+                rect.bottom = 0;
+                if ((view instanceof ld2) && (currentMessagesGroup2 = (ld2Var2 = (ld2) view).getCurrentMessagesGroup()) != null) {
+                    ArrayList arrayList2 = currentMessagesGroup2.e;
+                    w87 currentPosition2 = ld2Var2.getCurrentPosition();
+                    if (currentPosition2 != null && currentPosition2.m != null) {
+                        Point point2 = pl.q;
+                        float max2 = Math.max(point2.x, point2.y) * 0.5f;
+                        int extraInsetHeight2 = ld2Var2.getExtraInsetHeight();
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 >= currentPosition2.m.length) {
+                                int round2 = (Math.round(pl.p * 7.0f) * (currentPosition2.d - currentPosition2.c)) + extraInsetHeight2;
+                                int size2 = arrayList2.size();
+                                while (true) {
+                                    if (r8 < size2) {
+                                        w87 w87Var2 = (w87) arrayList2.get(r8);
+                                        byte b3 = w87Var2.c;
+                                        byte b4 = currentPosition2.c;
+                                        if (b3 != b4 || ((w87Var2.a == currentPosition2.a && w87Var2.b == currentPosition2.b && b3 == b4 && w87Var2.d == currentPosition2.d) || b3 != b4)) {
+                                            r8++;
+                                        } else {
+                                            round2 = io9.f(4.0f, (int) Math.ceil(max2 * w87Var2.f), round2);
+                                        }
+                                    }
+                                }
+                                rect.bottom = -round2;
+                                break;
+                            } else {
+                                extraInsetHeight2 += (int) Math.ceil(r1[i2] * max2);
+                                i2++;
+                            }
+                        }
+                    }
                 }
-                return d.i;
+                break;
             case 9:
-                q97 q97Var = (q97) obj;
-                if (i < 0 || i >= q97Var.r.f.size() || (c = q97Var.c((u87Var2 = (u87) q97Var.r.f.get(i)))) == null) {
-                    return 1000;
+                rect.bottom = 0;
+                if ((view instanceof ld2) && (currentMessagesGroup3 = (ld2Var3 = (ld2) view).getCurrentMessagesGroup()) != null) {
+                    ArrayList arrayList3 = currentMessagesGroup3.e;
+                    w87 currentPosition3 = ld2Var3.getCurrentPosition();
+                    if (currentPosition3 != null && currentPosition3.m != null) {
+                        Point point3 = pl.q;
+                        float max3 = Math.max(point3.x, point3.y) * 0.5f;
+                        int extraInsetHeight3 = ld2Var3.getExtraInsetHeight();
+                        int i3 = 0;
+                        while (true) {
+                            if (i3 >= currentPosition3.m.length) {
+                                int round3 = (Math.round(pl.p * 7.0f) * (currentPosition3.d - currentPosition3.c)) + extraInsetHeight3;
+                                int size3 = arrayList3.size();
+                                while (true) {
+                                    if (r8 < size3) {
+                                        w87 w87Var3 = (w87) arrayList3.get(r8);
+                                        byte b5 = w87Var3.c;
+                                        byte b6 = currentPosition3.c;
+                                        if (b5 != b6 || ((w87Var3.a == currentPosition3.a && w87Var3.b == currentPosition3.b && b5 == b6 && w87Var3.d == currentPosition3.d) || b5 != b6)) {
+                                            r8++;
+                                        } else {
+                                            round3 = io9.f(4.0f, (int) Math.ceil(max3 * w87Var3.f), round3);
+                                        }
+                                    }
+                                }
+                                rect.bottom = -round3;
+                                break;
+                            } else {
+                                extraInsetHeight3 += (int) Math.ceil(r1[i3] * max3);
+                                i3++;
+                            }
+                        }
+                    }
                 }
-                return c.d(u87Var2).i;
+                break;
             case 10:
-                ua7 ua7Var = (ua7) obj;
-                ArrayList arrayList = ua7Var.N;
-                u87 u87Var3 = (u87) arrayList.get((arrayList.size() - 1) - i);
-                p87 j = ua7Var.j(u87Var3);
-                if (j != null) {
-                    return j.d(u87Var3).i;
+                rect.bottom = 0;
+                if ((view instanceof ld2) && (currentMessagesGroup4 = (ld2Var4 = (ld2) view).getCurrentMessagesGroup()) != null) {
+                    ArrayList arrayList4 = currentMessagesGroup4.e;
+                    w87 currentPosition4 = ld2Var4.getCurrentPosition();
+                    if (currentPosition4 != null && currentPosition4.m != null) {
+                        Point point4 = pl.q;
+                        float max4 = Math.max(point4.x, point4.y) * 0.5f;
+                        int extraInsetHeight4 = ld2Var4.getExtraInsetHeight();
+                        int i4 = 0;
+                        while (true) {
+                            if (i4 >= currentPosition4.m.length) {
+                                int round4 = (Math.round(pl.p * 7.0f) * (currentPosition4.d - currentPosition4.c)) + extraInsetHeight4;
+                                int size4 = arrayList4.size();
+                                while (true) {
+                                    if (r8 < size4) {
+                                        w87 w87Var4 = (w87) arrayList4.get(r8);
+                                        byte b7 = w87Var4.c;
+                                        byte b8 = currentPosition4.c;
+                                        if (b7 != b8 || ((w87Var4.a == currentPosition4.a && w87Var4.b == currentPosition4.b && b7 == b8 && w87Var4.d == currentPosition4.d) || b7 != b8)) {
+                                            r8++;
+                                        } else {
+                                            round4 = io9.f(4.0f, (int) Math.ceil(max4 * w87Var4.f), round4);
+                                        }
+                                    }
+                                }
+                                rect.bottom = -round4;
+                                break;
+                            } else {
+                                extraInsetHeight4 += (int) Math.ceil(r1[i4] * max4);
+                                i4++;
+                            }
+                        }
+                    }
                 }
-                return 1000;
+                break;
             case 11:
-                a98 a98Var = (a98) obj;
-                return ((i < a98Var.c0 || i >= a98Var.d0) && (i < a98Var.e0 || i >= a98Var.f0)) ? 3 : 1;
+                dd9 dd9Var = (dd9) recyclerView.U(view);
+                if (dd9Var == null) {
+                    rect.left = pl.M(4.0f);
+                    rect.right = pl.M(4.0f);
+                    break;
+                } else {
+                    int b9 = dd9Var.b() % 4;
+                    rect.left = b9 == 0 ? 0 : pl.M(4.0f);
+                    rect.right = b9 != 3 ? pl.M(4.0f) : 0;
+                    break;
+                }
             case 12:
-                ke8 ke8Var = (ke8) obj;
-                if (ke8Var.M.d(i) == 1 || ke8Var.Z || (ke8Var.K == null && TextUtils.isEmpty(ke8Var.w))) {
-                    return ke8Var.N.J;
+                dd9 dd9Var2 = (dd9) recyclerView.U(view);
+                if (dd9Var2 == null) {
+                    rect.left = pl.M(4.0f);
+                    rect.right = pl.M(4.0f);
+                    break;
+                } else {
+                    int b10 = dd9Var2.b() % 4;
+                    rect.left = b10 == 0 ? 0 : pl.M(4.0f);
+                    rect.right = b10 != 3 ? pl.M(4.0f) : 0;
+                    break;
                 }
-                int i11 = ke8Var.S;
-                byte b4 = ke8Var.h0;
-                return i11 + (i % b4 != b4 - 1 ? pl.M(2.0f) : 0);
             case 13:
-                a59 a59Var = (a59) obj;
-                if (a59Var.e.d(i) == 0) {
-                    return a59Var.r;
+                dd9 dd9Var3 = (dd9) recyclerView.U(view);
+                if (dd9Var3 == null) {
+                    rect.left = pl.M(4.0f);
+                    rect.right = pl.M(4.0f);
+                    break;
+                } else if (dd9Var3.f == 5) {
+                    int b11 = dd9Var3.b() % 4;
+                    rect.left = b11 == 0 ? 0 : pl.M(4.0f);
+                    rect.right = b11 != 3 ? pl.M(4.0f) : 0;
+                    break;
+                } else {
+                    rect.right = 0;
+                    rect.left = 0;
+                    break;
                 }
-                return 1;
             case 14:
-                cec G2 = ((xi9) obj).Z1.G(i - 1);
-                if (G2 == null || (i4 = G2.v) == -1) {
-                    return 3;
-                }
-                return i4;
+                rect.left = 0;
+                rect.right = 0;
+                rect.bottom = 0;
+                rect.top = 0;
+                break;
             case 15:
-                s7a s7aVar = (s7a) obj;
-                s94 s94Var2 = s7aVar.R1;
-                lfc lfcVar2 = s7aVar.X1;
-                if (lfcVar2 == null) {
-                    return s94Var2.J;
+                int S2 = RecyclerView.S(view);
+                rect.left = pl.M(12.0f);
+                rect.top = 0;
+                rect.bottom = 0;
+                if (S2 == re9Var.b() - 1) {
+                    rect.right = pl.M(12.0f);
+                    break;
                 }
-                cec G3 = lfcVar2.G(i - 1);
-                return (G3 == null || (i5 = G3.v) == -1) ? s94Var2.J : i5;
-            case 16:
-                v7a v7aVar = (v7a) obj;
-                s94 s94Var3 = v7aVar.O1;
-                lfc lfcVar3 = v7aVar.U1;
-                if (lfcVar3 == null) {
-                    return s94Var3.J;
-                }
-                cec G4 = lfcVar3.G(i - 1);
-                return (G4 == null || (i6 = G4.v) == -1) ? s94Var3.J : i6;
-            case 17:
-                ywa ywaVar = (ywa) obj;
-                s94 s94Var4 = ywaVar.Y1;
-                twa twaVar = ywaVar.b2;
-                if (twaVar == null || i == 0) {
-                    return s94Var4.J;
-                }
-                cec G5 = twaVar.G(i - 1);
-                return (G5 == null || (i7 = G5.v) == -1) ? s94Var4.J : i7;
+                break;
             default:
-                nab nabVar = (nab) obj;
-                if ((nabVar.M1 == null || !(nabVar.j1.e.get(i) instanceof Integer)) && i != nabVar.j1.h) {
-                    return 1;
+                super.d(rect, view, recyclerView, re9Var);
+                rect.top = 1;
+                break;
+        }
+    }
+
+    @Override // ee9
+    public final void f(Canvas canvas, RecyclerView recyclerView) {
+        Canvas canvas2;
+        switch (this.a) {
+            case 16:
+                int width = recyclerView.getWidth();
+                int childCount = recyclerView.getChildCount();
+                int i = childCount - 1;
+                int i2 = 0;
+                while (i2 < i) {
+                    View childAt = recyclerView.getChildAt(i2);
+                    View childAt2 = i2 < childCount + (-2) ? recyclerView.getChildAt(i2 + 1) : null;
+                    if (RecyclerView.S(childAt) < 0 || (childAt instanceof q95) || (childAt2 instanceof q95)) {
+                        canvas2 = canvas;
+                    } else {
+                        float bottom = childAt.getBottom();
+                        canvas2 = canvas;
+                        canvas2.drawLine(ag6.a0 ? 0.0f : pl.M(72.0f), bottom, width - (ag6.a0 ? pl.M(72.0f) : 0), bottom, lvb.j0);
+                    }
+                    i2++;
+                    canvas = canvas2;
                 }
-                return nabVar.j1.d;
+                break;
         }
     }
 }

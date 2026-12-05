@@ -1,36 +1,29 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
+import android.content.Context;
+import java.lang.ref.WeakReference;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class frf {
-    public static final brf a = new brf();
-    public static final drf b = new drf();
+public final class frf {
+    public static WeakReference b;
+    public final sd4 a;
 
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) nsf.g(obj, j);
-        if (list instanceof zqf) {
-            unmodifiableList = ((zqf) list).zzd();
-        } else {
-            if (brf.c.isAssignableFrom(list.getClass())) {
-                return;
-            }
-            if ((list instanceof wrf) && (list instanceof kqf)) {
-                sof sofVar = (sof) ((kqf) list);
-                boolean z = sofVar.a;
-                if (z && z) {
-                    sofVar.a = false;
-                    return;
-                }
-                return;
-            }
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        }
-        nsf.i(obj, j, unmodifiableList);
+    public frf(Context context) {
+        this.a = new sd4(context, b6e.a, ko.g, new arf((byte) 19));
     }
 
-    public abstract void b(long j, Object obj, Object obj2);
+    public static synchronized frf a(LaunchActivity launchActivity) {
+        frf frfVar;
+        synchronized (frf.class) {
+            WeakReference weakReference = b;
+            frfVar = weakReference == null ? null : (frf) weakReference.get();
+            if (frfVar == null) {
+                frfVar = new frf(launchActivity.getApplicationContext());
+                b = new WeakReference(frfVar);
+            }
+        }
+        return frfVar;
+    }
 }

@@ -1,99 +1,35 @@
 // default package
 
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class d22 extends fo {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ x22 c;
+public final class d22 implements a42 {
+    public final /* synthetic */ w22 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d22(x22 x22Var, byte b) {
-        super("translation", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = x22Var;
-                super("openProgress", (byte) 0);
-                break;
-            default:
-                this.c = x22Var;
-                break;
-        }
+    public d22(w22 w22Var) {
+        this.a = w22Var;
     }
 
-    @Override // fo
-    public final void c(Object obj, float f) {
-        float f2;
-        byte b = this.b;
-        x22 x22Var = this.c;
-        switch (b) {
-            case 0:
-                x22Var.i1 = f;
-                l22 l22Var = x22Var.I1;
-                if (l22Var != null) {
-                    if ((l22Var instanceof q72) || (x22Var.H1 instanceof q72)) {
-                        int max = Math.max(l22Var.getWidth(), x22Var.H1.getWidth());
-                        boolean z = x22Var.I1 instanceof q72;
-                        l22 l22Var2 = x22Var.H1;
-                        if (z) {
-                            l22Var2.setTranslationX((-max) * f);
-                            x22Var.I1.setTranslationX((1.0f - f) * max);
-                        } else {
-                            l22Var2.setTranslationX(max * f);
-                            x22Var.I1.setTranslationX((1.0f - f) * (-max));
-                        }
-                    } else {
-                        l22Var.setAlpha(f);
-                        x22Var.H1.setAlpha(1.0f - f);
-                        x22Var.I1.C(f);
-                        x22Var.H1.C(1.0f - Math.min(1.0f, f / 0.7f));
-                        yy yyVar = x22Var.f3;
-                        if (yyVar.m) {
-                            yyVar.n = f;
-                            yyVar.o = f;
-                        }
-                    }
-                    x22Var.d.invalidate();
-                    break;
-                }
-                break;
-            default:
-                s12 s12Var = x22Var.C2;
-                int childCount = s12Var.getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    float f3 = (3 - i) * 32.0f;
-                    View childAt = s12Var.getChildAt(i);
-                    if (f > f3) {
-                        float f4 = f - f3;
-                        if (f4 <= 200.0f) {
-                            float f5 = f4 / 200.0f;
-                            f2 = k63.g.getInterpolation(f5) * 1.1f;
-                            childAt.setAlpha(k63.j.getInterpolation(f5));
-                        } else {
-                            childAt.setAlpha(1.0f);
-                            float f6 = f4 - 200.0f;
-                            f2 = f6 <= 100.0f ? 1.1f - (k63.i.getInterpolation(f6 / 100.0f) * 0.1f) : 1.0f;
-                        }
-                    } else {
-                        f2 = 0.0f;
-                    }
-                    if (childAt instanceof o22) {
-                        ((o22) childAt).a.setAttachScale(f2);
-                    }
-                }
-                break;
-        }
+    @Override // a42
+    public final void a(ArrayList arrayList, String str, boolean z, int i, long j, boolean z2) {
+        ((bw1) this.a.k1).Bb(arrayList, str, z, i, j, z2);
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.valueOf(this.c.i1);
-            default:
-                return Float.valueOf(0.0f);
+    @Override // a42
+    public final void b(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j) {
+        bw1 bw1Var = (bw1) this.a.k1;
+        if (bw1Var.r5()) {
+            iea g = iea.g(tL_userContact_old2, bw1Var.l6, bw1Var.F5, bw1Var.m4, null, null, z, i, 0);
+            g.K = bw1Var.X6();
+            g.O = 0L;
+            g.L = false;
+            g.Q = j;
+            g.R = bw1Var.j7();
+            g.T = bw1Var.y5;
+            bw1Var.getSendMessagesHelper().q0(g);
+            bw1Var.E4();
         }
     }
 }

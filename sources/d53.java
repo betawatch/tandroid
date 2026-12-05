@@ -1,20 +1,25 @@
 // default package
 
-import android.os.CancellationSignal;
-import android.util.Log;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class d53 {
-    public static boolean a(CancellationSignal cancellationSignal) {
-        if (cancellationSignal == null) {
-            Log.i("PlayServicesImpl", "No cancellationSignal found");
-            return false;
-        }
-        if (!cancellationSignal.isCanceled()) {
-            return false;
-        }
-        Log.i("PlayServicesImpl", "the flow has been canceled");
-        return true;
+public final class d53 extends c4 {
+    public static final Parcelable.Creator<d53> CREATOR = new f41((byte) 14);
+    public final Bundle a;
+
+    public d53(Bundle bundle) {
+        bundle.getClass();
+        this.a = bundle;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = q6f.r(parcel, 20293);
+        q6f.b(parcel, 1, this.a);
+        q6f.s(parcel, r);
     }
 }

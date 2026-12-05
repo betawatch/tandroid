@@ -1,19 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class fxd implements xv7 {
-    public static final fxd a = new fxd();
+public final class fxd extends khc {
+    public static final Object c = new Object();
+    public Object b;
 
-    static {
-        zzb.y(zzb.n(qid.class, new nhd(1)));
+    public fxd(Object obj) {
+        super((byte) 10);
+        this.b = obj;
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b != c;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        Object obj = this.b;
+        Object obj2 = c;
+        if (obj != obj2) {
+            this.b = obj2;
+            return obj;
         }
-        throw null;
+        ea5.o();
+        return null;
     }
 }

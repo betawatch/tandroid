@@ -1,40 +1,34 @@
 // default package
 
 import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import java.util.ArrayList;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class esf {
-    public static final ki6 a = new ki6("MediaSessionUtils", null);
+public final class esf extends c4 {
+    public static final Parcelable.Creator<esf> CREATOR = new tsf((byte) 5);
+    public final boolean a;
 
-    public static ArrayList a(m4e m4eVar) {
-        try {
-            Parcel T = m4eVar.T(m4eVar.R(), 3);
-            ArrayList createTypedArrayList = T.createTypedArrayList(qr7.CREATOR);
-            T.recycle();
-            return createTypedArrayList;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getNotificationActions", m4e.class.getSimpleName()};
-            ki6 ki6Var = a;
-            Log.e(ki6Var.a, ki6Var.d("Unable to call %s on %s.", objArr), e);
-            return null;
-        }
+    public esf(boolean z) {
+        this.a = z;
     }
 
-    public static int[] b(m4e m4eVar) {
-        try {
-            Parcel T = m4eVar.T(m4eVar.R(), 4);
-            int[] createIntArray = T.createIntArray();
-            T.recycle();
-            return createIntArray;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getCompactViewActionIndices", m4e.class.getSimpleName()};
-            ki6 ki6Var = a;
-            Log.e(ki6Var.a, ki6Var.d("Unable to call %s on %s.", objArr), e);
-            return null;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        return (obj instanceof esf) && this.a == ((esf) obj).a;
+    }
+
+    public final int hashCode() {
+        return this.a ? 1 : 0;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        q6f.s(parcel, r);
     }
 }

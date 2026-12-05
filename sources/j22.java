@@ -1,83 +1,42 @@
 // default package
 
-import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class j22 implements ie8 {
-    public boolean a;
-    public final /* synthetic */ HashMap b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ x22 d;
+public final /* synthetic */ class j22 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k22 b;
 
-    public j22(x22 x22Var, HashMap hashMap, ArrayList arrayList) {
-        this.d = x22Var;
-        this.b = hashMap;
-        this.c = arrayList;
+    public /* synthetic */ j22(k22 k22Var, byte b) {
+        this.a = b;
+        this.b = k22Var;
     }
 
-    @Override // ie8
-    public final boolean d() {
-        return true;
-    }
-
-    @Override // ie8
-    public final void s(int i, boolean z, boolean z2) {
-        if (z) {
-            return;
+    public final void a(Canvas canvas, RectF rectF) {
+        byte b = this.a;
+        k22 k22Var = this.b;
+        switch (b) {
+            case 0:
+                k22Var.g(canvas, rectF);
+                break;
+            case 1:
+                td9 td9Var = (td9) k22Var.y;
+                int width = td9Var.getWidth();
+                int height = td9Var.getHeight();
+                if ((td9Var.getParent() instanceof ViewGroup) && ((ViewGroup) td9Var.getParent()).getClipChildren()) {
+                    canvas.clipRect(0, 0, width, height);
+                }
+                if (td9Var.getClipToPadding()) {
+                    canvas.clipRect(td9Var.getPaddingLeft(), td9Var.getPaddingTop(), width - td9Var.getPaddingRight(), height - td9Var.getPaddingBottom());
+                }
+                td9Var.e(canvas, rectF);
+                break;
+            default:
+                k22Var.f(canvas, rectF);
+                break;
         }
-        HashMap hashMap = this.b;
-        if (hashMap.isEmpty() || this.a) {
-            return;
-        }
-        this.a = true;
-        ArrayList arrayList = new ArrayList();
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList2 = this.c;
-            if (i2 >= arrayList2.size()) {
-                ((cw1) this.d.k1).v6(i, arrayList, z2);
-                return;
-            }
-            Object obj = hashMap.get(arrayList2.get(i2));
-            cda cdaVar = new cda();
-            arrayList.add(cdaVar);
-            qs6 qs6Var = (qs6) obj;
-            String str = qs6Var.h;
-            if (str != null) {
-                cdaVar.c = str;
-            } else {
-                cdaVar.l = qs6Var;
-            }
-            cdaVar.e = qs6Var.c;
-            cdaVar.k = qs6Var.s;
-            CharSequence charSequence = qs6Var.I;
-            cdaVar.d = charSequence != null ? charSequence.toString() : null;
-            cdaVar.i = qs6Var.n;
-            cdaVar.j = qs6Var.r;
-            cdaVar.h = qs6Var.x;
-            TLRPC.BotInlineResult botInlineResult = qs6Var.N;
-            if (botInlineResult != null && qs6Var.H) {
-                cdaVar.m = botInlineResult;
-                cdaVar.n = qs6Var.O;
-            }
-            System.currentTimeMillis();
-            i2++;
-        }
-    }
-
-    @Override // ie8
-    public final void b() {
-    }
-
-    @Override // ie8
-    public final void j(Editable editable) {
-    }
-
-    @Override // ie8
-    public final void q() {
     }
 }

@@ -1,15 +1,29 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class wn8 extends zn8 {
-    public final /* synthetic */ xn8 e;
+public final class wn8 extends mn8 {
+    public final TLRPC.Document b;
+    public final Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wn8(xn8 xn8Var, Context context) {
-        super(xn8Var.s, context);
-        this.e = xn8Var;
+    public wn8(Object obj, TLRPC.Document document) {
+        this.b = document;
+        this.c = obj;
+        e97.I2(document);
+        ImageReceiver imageReceiver = this.a;
+        boolean z = e97.u4(document) || e97.N4(document);
+        e97.L2(document, true);
+        imageReceiver.c0(lr5.b(document), "38_38", nr3.f(document, lvb.cd, 1.0f, null), document.size, z ? "webp" : null, obj, 0);
+    }
+
+    @Override // mn8
+    public final void c(Canvas canvas, int i, int i2) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(0.0f, 0.0f, i, i2);
+        imageReceiver.h(canvas, null);
     }
 }

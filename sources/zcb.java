@@ -1,432 +1,269 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.PorterDuffColorFilter;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.Stack;
-import java.util.concurrent.atomic.AtomicReference;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class zcb {
-    public pa6 a;
-    public pm b;
-    public final la6 c;
-    public lm d;
-    public StaticLayout e;
-    public lm f;
-    public StaticLayout g;
-    public xcb[] h;
-    public final ArrayList i;
-    public final Stack j;
-    public final ll0 k;
-    public int l;
-    public int m;
-    public CharSequence n;
-    public wcb o;
-    public wcb p;
-    public boolean q;
-    public final um r;
-    public final we6 s;
-    private Path t;
-    public final AtomicReference u;
-    public final /* synthetic */ adb v;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class zcb extends fdb {
+    public boolean C;
+    public boolean D;
+    public final String E;
+    public int F;
+    public final ArrayList G;
+    public final ArrayList H;
+    public int I;
 
-    public zcb(adb adbVar) {
-        this.v = adbVar;
-        this.c = new la6(adbVar);
-        ArrayList arrayList = new ArrayList();
-        this.i = arrayList;
-        this.j = new Stack();
-        this.n = "";
-        this.r = new um(adbVar.L, 0L, 400L, k63.h);
-        this.t = new Path();
-        this.u = new AtomicReference();
-        this.k = new ll0(adbVar, arrayList, new xoa(this, (byte) 19));
-        we6 we6Var = new we6();
-        this.s = we6Var;
-        we6Var.l(this.t);
-        we6Var.j(4.0f);
-        we6Var.g(wtb.p1(0.3f, -1), wtb.p1(0.1f, -1), wtb.p1(0.2f, -1), wtb.p1(0.7f, -1));
-        we6Var.setCallback(adbVar);
+    public zcb(int i, long j, String str, rcb rcbVar) {
+        super(i, j, 4, -1, rcbVar);
+        this.G = new ArrayList();
+        this.H = new ArrayList();
+        this.I = 0;
+        this.E = str;
     }
 
-    public final int a(int i) {
-        int i2;
-        wcb wcbVar = this.o;
-        int i3 = 0;
-        if (wcbVar != null) {
-            i2 = pl.M(8.0f) + wcbVar.b();
-        } else {
-            i2 = 0;
+    @Override // fdb
+    public final void C(ArrayList arrayList, boolean z) {
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList arrayList3 = new ArrayList();
+        TL_bots.reorderPreviewMedias reorderpreviewmedias = new TL_bots.reorderPreviewMedias();
+        int i = this.c;
+        reorderpreviewmedias.bot = kh7.s1(i).o1(this.d);
+        reorderpreviewmedias.lang_code = this.E;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            Integer num = (Integer) obj;
+            e97 f = f(num.intValue());
+            if (f != null) {
+                reorderpreviewmedias.order.add(kh7.o5(f.l.media));
+                arrayList2.add(f);
+                arrayList3.add(num);
+            }
         }
-        wcb wcbVar2 = this.p;
-        if (wcbVar2 != null) {
-            i3 = pl.M(8.0f) + wcbVar2.b();
+        ConnectionsManager.getInstance(i).sendRequest(reorderpreviewmedias, null);
+        ArrayList arrayList4 = this.H;
+        if (arrayList4.isEmpty()) {
+            arrayList4.add(new ArrayList());
         }
-        int i4 = i2 + i3;
-        StaticLayout staticLayout = this.e;
-        adb adbVar = this.v;
-        if (staticLayout == null) {
-            return i - ((adbVar.H << 1) + this.l);
-        }
-        int lineCount = staticLayout.getLineCount();
-        if (!adbVar.b) {
-            return i - ((adbVar.H << 1) + this.l);
-        }
-        return (i - ((Math.min(3, lineCount) + 1) * adbVar.c.getFontMetricsInt(null))) - i4;
+        ((ArrayList) arrayList4.get(0)).clear();
+        ((ArrayList) arrayList4.get(0)).addAll(arrayList3);
+        ArrayList arrayList5 = this.i;
+        arrayList5.clear();
+        arrayList5.addAll(arrayList2);
     }
 
-    public final void b(Canvas canvas, float f) {
-        Canvas canvas2;
-        adb adbVar = this.v;
-        bdb bdbVar = adbVar.L;
-        float d = this.r.d(this.q);
-        if (f > 0.0f) {
-            float T1 = pl.T1(f, 0.7f * f, d);
-            if (T1 >= 1.0f) {
-                c(canvas, d);
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, bdbVar.getWidth(), bdbVar.getHeight(), (int) (T1 * 255.0f), 31);
-                c(canvas2, d);
-                canvas2.restore();
-            }
-            if (d > 0.0f || this.q) {
-                we6 we6Var = this.s;
-                we6Var.setAlpha((int) (d * 255.0f * T1));
-                we6Var.draw(canvas2);
-                adbVar.invalidate();
-            }
-        }
-    }
-
-    public final void c(Canvas canvas, float f) {
-        int i;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        int i2;
-        adb adbVar = this.v;
-        PorterDuffColorFilter porterDuffColorFilter = adbVar.a;
-        bdb bdbVar = adbVar.L;
-        if (this.o != null) {
-            canvas.save();
-            canvas.translate(adbVar.G, adbVar.H);
-            wcb wcbVar = this.o;
-            int width = adbVar.getWidth();
-            int i3 = adbVar.G;
-            wcbVar.a(canvas, (width - i3) - i3);
-            int M = pl.M(8.0f) + this.o.b();
-            canvas.restore();
-            i = M;
-        } else {
-            i = 0;
-        }
-        canvas.save();
-        canvas.translate(adbVar.G, adbVar.H + i);
-        if (this.c.g(canvas)) {
-            adbVar.invalidate();
-        }
-        canvas.restore();
-        float f2 = 0.0f;
-        boolean z = f > 0.0f;
-        this.t.rewind();
-        ArrayList arrayList3 = this.i;
-        if (arrayList3.isEmpty() && this.g != null) {
-            if (bdbVar.W.w()) {
-                canvas.save();
-                canvas.translate(adbVar.G, adbVar.H + i);
-                bdbVar.W.V(canvas);
-                canvas.restore();
-            }
-            if (this.g != null) {
-                canvas.save();
-                canvas.translate(adbVar.G, adbVar.H + i);
-                d(this.g, canvas, arrayList3);
-                lm update = pm.update(0, adbVar, this.f, this.g);
-                this.f = update;
-                pm.drawAnimatedEmojis(canvas, this.g, update, 0.0f, arrayList3, 0.0f, 0.0f, 0.0f, 1.0f, porterDuffColorFilter);
-                arrayList = arrayList3;
-                canvas.restore();
-                if (z) {
-                    f(this.g, adbVar.G, adbVar.H + i);
-                }
-            } else {
-                arrayList = arrayList3;
-            }
-            if (this.h != null) {
-                int i4 = 0;
-                while (true) {
-                    xcb[] xcbVarArr = this.h;
-                    if (i4 >= xcbVarArr.length) {
-                        break;
-                    }
-                    xcb xcbVar = xcbVarArr[i4];
-                    if (xcbVar != null) {
-                        canvas.save();
-                        float f3 = xcbVar.c;
-                        float f4 = xcbVar.e;
-                        float f5 = adbVar.x;
-                        if (f3 != f4) {
-                            arrayList2 = arrayList;
-                            i2 = i4;
-                            float T1 = pl.T1(f3, f4, f5);
-                            float T12 = pl.T1(xcbVar.d, xcbVar.f, k63.g.getInterpolation(adbVar.x));
-                            canvas.translate(adbVar.G + T1, adbVar.H + i + T12);
-                            if (z) {
-                                f(xcbVar.b, adbVar.G + T1, adbVar.H + i + T12);
-                            }
-                            xcbVar.b.draw(canvas);
-                            lm update2 = pm.update(0, adbVar, xcbVar.a, xcbVar.b);
-                            xcbVar.a = update2;
-                            pm.drawAnimatedEmojis(canvas, xcbVar.b, update2, 0.0f, arrayList2, 0.0f, 0.0f, 0.0f, 1.0f, porterDuffColorFilter);
-                        } else if (f5 != f2) {
-                            canvas.translate(adbVar.G + f4, adbVar.H + i + xcbVar.f);
-                            canvas.saveLayerAlpha(0.0f, 0.0f, xcbVar.b.getWidth(), xcbVar.b.getHeight(), (int) (adbVar.x * 255.0f), 31);
-                            d(xcbVar.b, canvas, arrayList);
-                            if (z) {
-                                f(xcbVar.b, adbVar.G + xcbVar.e, adbVar.H + i + xcbVar.f);
-                            }
-                            xcbVar.b.draw(canvas);
-                            lm update3 = pm.update(0, adbVar, xcbVar.a, xcbVar.b);
-                            xcbVar.a = update3;
-                            arrayList2 = arrayList;
-                            i2 = i4;
-                            pm.drawAnimatedEmojis(canvas, xcbVar.b, update3, 0.0f, arrayList2, 0.0f, 0.0f, 0.0f, adbVar.x, porterDuffColorFilter);
-                            canvas.restore();
-                        }
-                        canvas.restore();
-                        i4 = i2 + 1;
-                        arrayList = arrayList2;
-                        f2 = 0.0f;
-                    }
-                    arrayList2 = arrayList;
-                    i2 = i4;
-                    i4 = i2 + 1;
-                    arrayList = arrayList2;
-                    f2 = 0.0f;
-                }
-            }
-        } else if (this.e != null) {
-            canvas.save();
-            canvas.translate(adbVar.G, adbVar.H + i);
-            if (bdbVar.W.w()) {
-                bdbVar.W.V(canvas);
-            }
-            d(this.e, canvas, arrayList3);
-            lm update4 = pm.update(0, adbVar, this.d, this.e);
-            this.d = update4;
-            pm.drawAnimatedEmojis(canvas, this.e, update4, 0.0f, arrayList3, 0.0f, 0.0f, 0.0f, 1.0f, porterDuffColorFilter);
-            canvas.restore();
-            if (z) {
-                f(this.e, adbVar.G, adbVar.H + i);
-            }
-        }
-        if (this.p != null) {
-            canvas.save();
-            canvas.translate(adbVar.G, (pl.W1(adbVar.x, this.m, this.l) + adbVar.H) - this.p.b());
-            wcb wcbVar2 = this.p;
-            int width2 = adbVar.getWidth();
-            int i5 = adbVar.G;
-            wcbVar2.a(canvas, (width2 - i5) - i5);
-            canvas.restore();
-        }
-    }
-
-    public final void d(StaticLayout staticLayout, Canvas canvas, ArrayList arrayList) {
-        if (arrayList.isEmpty()) {
-            staticLayout.draw(canvas);
-        } else {
-            fva.h(this.v, false, -1, 0, this.u, 0, staticLayout, arrayList, canvas, false);
-        }
-    }
-
-    public final void e(int i) {
-        int i2;
-        int i3;
-        adb adbVar = this.v;
-        bdb bdbVar = adbVar.L;
-        TextPaint textPaint = adbVar.d;
-        zcb[] zcbVarArr = adbVar.r;
-        TextPaint textPaint2 = adbVar.c;
-        boolean isEmpty = TextUtils.isEmpty(this.n);
-        Stack stack = this.j;
-        ArrayList arrayList = this.i;
-        if (isEmpty) {
-            this.e = null;
-            this.l = 0;
-            wcb wcbVar = this.o;
-            if (wcbVar != null) {
-                i3 = pl.M(4.0f) + wcbVar.b();
-                this.l = i3;
-            } else {
-                i3 = 0;
-            }
-            wcb wcbVar2 = this.p;
-            if (wcbVar2 != null) {
-                i3 = ep9.v(4.0f, wcbVar2.b(), i3);
-                this.l = i3;
-            }
-            this.m = i3;
-            if (this == zcbVarArr[0]) {
-                adbVar.w = null;
-            }
-            this.g = null;
-            stack.addAll(arrayList);
-            arrayList.clear();
-            return;
-        }
-        StaticLayout a = adb.a(i, textPaint2, this.n);
-        this.e = a;
-        this.l = a.getHeight();
-        wcb wcbVar3 = this.o;
-        int M = wcbVar3 != null ? pl.M(8.0f) + wcbVar3.b() : 0;
-        wcb wcbVar4 = this.p;
-        if (wcbVar4 != null) {
-            this.l = ep9.v(8.0f, wcbVar4.b(), this.l);
-        }
-        this.l += M;
-        float measureText = textPaint2.measureText(" ");
-        boolean z = this.e.getLineCount() > 3;
-        adbVar.b = z;
-        if (z) {
-            i2 = 3;
-            if (this.e.getLineCount() == 4) {
-                if (TextUtils.getTrimmedLength(this.n.subSequence(this.e.getLineStart(2), this.e.getLineEnd(2))) == 0) {
-                    adbVar.b = false;
-                }
-            }
-        } else {
-            i2 = 3;
-        }
-        if (adbVar.b) {
-            float topPadding = this.e.getTopPadding() + this.e.getLineTop(2);
-            if (this == zcbVarArr[0]) {
-                String M0 = qf6.M0(2131745051, null);
-                adbVar.w = adb.a(i, textPaint, M0);
-                adbVar.h = ((adbVar.H + M) + topPadding) - pl.O(0.3f);
-                adbVar.n = (adbVar.G + i) - textPaint.measureText(M0);
-            }
-            int topPadding2 = this.e.getTopPadding() + this.e.getLineBottom(2);
-            wcb wcbVar5 = this.o;
-            int M2 = topPadding2 + (wcbVar5 != null ? pl.M(8.0f) + wcbVar5.b() : 0);
-            wcb wcbVar6 = this.p;
-            this.m = M2 + (wcbVar6 != null ? pl.M(8.0f) + wcbVar6.b() : 0);
-            this.g = adb.a(i, textPaint2, this.n.subSequence(0, this.e.getLineEnd(2)));
-            stack.addAll(arrayList);
-            arrayList.clear();
-            fva.c(bdbVar, this.e, stack, arrayList);
-            float lineRight = this.e.getLineRight(2) + measureText;
-            if (this.h != null) {
-                int i4 = 0;
-                while (true) {
-                    xcb[] xcbVarArr = this.h;
-                    if (i4 >= xcbVarArr.length) {
-                        break;
-                    }
-                    xcb xcbVar = xcbVarArr[i4];
-                    if (xcbVar != null) {
-                        pm.release(bdbVar, xcbVar.a);
-                    }
-                    i4++;
-                }
-            }
-            this.h = new xcb[this.e.getLineCount() - 3];
-            if (arrayList.isEmpty()) {
-                for (int i5 = i2; i5 < this.e.getLineCount(); i5++) {
-                    int lineStart = this.e.getLineStart(i5);
-                    int lineEnd = this.e.getLineEnd(i5);
-                    CharSequence subSequence = this.n.subSequence(Math.min(lineStart, lineEnd), Math.max(lineStart, lineEnd));
-                    if (TextUtils.isEmpty(subSequence)) {
-                        this.h[i5 - 3] = null;
-                    } else {
-                        StaticLayout a2 = adb.a(i, textPaint2, subSequence);
-                        xcb xcbVar2 = new xcb();
-                        this.h[i5 - 3] = xcbVar2;
-                        xcbVar2.b = a2;
-                        xcbVar2.e = this.e.getLineLeft(i5);
-                        xcbVar2.f = this.e.getTopPadding() + this.e.getLineTop(i5);
-                        if (lineRight < adbVar.n - pl.M(16.0f)) {
-                            xcbVar2.d = topPadding;
-                            xcbVar2.c = lineRight;
-                            lineRight = Math.abs(a2.getLineRight(0) - a2.getLineLeft(0)) + measureText + lineRight;
-                        } else {
-                            xcbVar2.d = xcbVar2.f;
-                            xcbVar2.c = xcbVar2.e;
-                        }
-                    }
-                }
-            }
-        } else {
-            if (this == zcbVarArr[0]) {
-                adbVar.w = null;
-            }
-            this.g = null;
-            this.m = this.l;
-            stack.addAll(arrayList);
-            arrayList.clear();
-            fva.c(adbVar, this.e, stack, arrayList);
-        }
-        int i6 = adbVar.G;
-        int i7 = adbVar.H;
-        ll0 ll0Var = this.k;
-        ll0Var.b = i6;
-        ll0Var.c = i7;
-    }
-
-    public final void f(Layout layout, float f, float f2) {
-        float f3 = 0.0f;
+    public final void F(ArrayList arrayList) {
         int i = 0;
-        while (i < layout.getLineCount()) {
-            float lineLeft = layout.getLineLeft(i);
-            adb adbVar = this.v;
-            float f4 = lineLeft - (adbVar.G / 3.0f);
-            float lineRight = (adbVar.G / 3.0f) + layout.getLineRight(i);
-            if (i == 0) {
-                f3 = layout.getLineTop(i) - (adbVar.H / 3.0f);
+        while (true) {
+            ArrayList arrayList2 = this.i;
+            if (i >= arrayList2.size()) {
+                break;
             }
-            float lineBottom = layout.getLineBottom(i);
-            float f5 = i >= layout.getLineCount() + (-1) ? (adbVar.H / 3.0f) + lineBottom : lineBottom;
-            this.t.addRect(f + f4, f2 + f3, f + lineRight, f2 + f5, Path.Direction.CW);
+            e97 e97Var = (e97) arrayList2.get(i);
+            int i2 = 0;
+            while (true) {
+                if (i2 >= arrayList.size()) {
+                    break;
+                }
+                if (kh7.s0(e97Var.l.media, (TLRPC.MessageMedia) arrayList.get(i2))) {
+                    arrayList2.remove(i);
+                    ArrayList arrayList3 = this.H;
+                    if (!arrayList3.isEmpty() && e97Var.f1() < ((ArrayList) arrayList3.get(0)).size()) {
+                        ((ArrayList) arrayList3.get(0)).remove(e97Var.f1());
+                    }
+                    i--;
+                } else {
+                    i2++;
+                }
+            }
             i++;
-            f3 = f5;
+        }
+        TL_bots.deletePreviewMedia deletepreviewmedia = new TL_bots.deletePreviewMedia();
+        int i3 = this.c;
+        deletepreviewmedia.bot = kh7.s1(i3).o1(this.d);
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            deletepreviewmedia.media.add(kh7.o5((TLRPC.MessageMedia) arrayList.get(i4)));
+        }
+        ConnectionsManager.getInstance(i3).sendRequest(deletepreviewmedia, null);
+        cdb cdbVar = this.q;
+        pl.r(cdbVar);
+        pl.e3(cdbVar);
+    }
+
+    public final void G(TLRPC.InputMedia inputMedia, TL_bots.botPreviewMedia botpreviewmedia) {
+        ArrayList arrayList;
+        e97 e97Var;
+        int f1;
+        TL_stories.StoryItem storyItem;
+        TLRPC.MessageMedia messageMedia;
+        TLRPC.Document document;
+        int i = 0;
+        while (true) {
+            arrayList = this.i;
+            if (i >= arrayList.size()) {
+                e97Var = null;
+                i = 0;
+                break;
+            }
+            e97Var = (e97) arrayList.get(i);
+            if (inputMedia != null && (storyItem = e97Var.l) != null && (messageMedia = storyItem.media) != null) {
+                if (!(inputMedia instanceof TLRPC.TL_inputMediaPhoto)) {
+                    if ((inputMedia instanceof TLRPC.TL_inputMediaDocument) && (document = messageMedia.document) != null && document.id == ((TLRPC.TL_inputMediaDocument) inputMedia).id.id) {
+                        break;
+                    }
+                } else {
+                    TLRPC.Photo photo = messageMedia.photo;
+                    if (photo != null && photo.id == ((TLRPC.TL_inputMediaPhoto) inputMedia).id.id) {
+                        break;
+                    }
+                }
+            }
+            i++;
+        }
+        ArrayList arrayList2 = this.H;
+        if (e97Var != null) {
+            arrayList.remove(e97Var);
+            if (arrayList2.isEmpty()) {
+                arrayList2.add(new ArrayList());
+            }
+            if (i > 0 && i < ((ArrayList) arrayList2.get(0)).size()) {
+                ((ArrayList) arrayList2.get(0)).remove(i);
+            }
+        }
+        ycb ycbVar = new ycb(this, this.d, botpreviewmedia);
+        e97 e97Var2 = new e97(this.c, ycbVar);
+        TLRPC.Message message = e97Var2.k;
+        if (e97Var == null) {
+            f1 = this.I;
+            this.I = f1 + 1;
+        } else {
+            f1 = e97Var.f1();
+        }
+        message.id = f1;
+        ycbVar.id = f1;
+        e97Var2.j = this;
+        e97Var2.r0(false);
+        if (arrayList2.isEmpty()) {
+            arrayList2.add(new ArrayList());
+        }
+        ((ArrayList) arrayList2.get(0)).add(i, Integer.valueOf(e97Var2.f1()));
+        arrayList.add(i, e97Var2);
+        cdb cdbVar = this.q;
+        pl.r(cdbVar);
+        pl.e3(cdbVar);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final boolean H(Runnable runnable) {
+        TL_bots.getPreviewMedias getpreviewmedias;
+        if (this.C || this.D) {
+            return false;
+        }
+        long j = this.d;
+        String str = this.E;
+        int i = this.c;
+        if (str != null) {
+            TL_bots.getPreviewInfo getpreviewinfo = new TL_bots.getPreviewInfo();
+            getpreviewinfo.bot = kh7.s1(i).o1(j);
+            getpreviewinfo.lang_code = str;
+            getpreviewmedias = getpreviewinfo;
+        } else {
+            TL_bots.getPreviewMedias getpreviewmedias2 = new TL_bots.getPreviewMedias();
+            getpreviewmedias2.bot = kh7.s1(i).o1(j);
+            getpreviewmedias = getpreviewmedias2;
+        }
+        this.C = true;
+        this.F = ConnectionsManager.getInstance(i).sendRequest(getpreviewmedias, new oza(this, runnable, (byte) 9));
+        return true;
+    }
+
+    public final void I(TL_bots.botPreviewMedia botpreviewmedia) {
+        ycb ycbVar = new ycb(this, this.d, botpreviewmedia);
+        e97 e97Var = new e97(this.c, ycbVar);
+        TLRPC.Message message = e97Var.k;
+        int i = this.I;
+        this.I = i + 1;
+        message.id = i;
+        ycbVar.id = i;
+        e97Var.j = this;
+        e97Var.r0(false);
+        ArrayList arrayList = this.H;
+        if (arrayList.isEmpty()) {
+            arrayList.add(new ArrayList());
+        }
+        ((ArrayList) arrayList.get(0)).add(0, Integer.valueOf(e97Var.f1()));
+        this.i.add(0, e97Var);
+        cdb cdbVar = this.q;
+        pl.r(cdbVar);
+        pl.e3(cdbVar);
+    }
+
+    @Override // fdb
+    public final e97 f(int i) {
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.i;
+            if (i2 >= arrayList.size()) {
+                return null;
+            }
+            if (((e97) arrayList.get(i2)).f1() == i) {
+                return (e97) arrayList.get(i2);
+            }
+            i2++;
         }
     }
 
-    public final void g(CharSequence charSequence, wcb wcbVar, wcb wcbVar2) {
-        this.n = charSequence;
-        this.o = wcbVar;
-        this.p = wcbVar2;
-        byte b = 0;
-        adb adbVar = this.v;
-        if (wcbVar != null) {
-            ycb ycbVar = new ycb(this, b);
-            wcbVar.r = adbVar;
-            wcbVar.s = ycbVar;
-            new kg9(adbVar);
-            wcbVar.j.setCallback(adbVar);
-            wcbVar.h.a = adbVar;
-            wcbVar.i.a = adbVar;
-            wcbVar.c();
-        }
-        wcb wcbVar3 = this.p;
-        if (wcbVar3 != null) {
-            ycb ycbVar2 = new ycb(this, (byte) 1);
-            wcbVar3.r = adbVar;
-            wcbVar3.s = ycbVar2;
-            new kg9(adbVar);
-            wcbVar3.j.setCallback(adbVar);
-            wcbVar3.h.a = adbVar;
-            wcbVar3.i.a = adbVar;
-            wcbVar3.c();
-        }
-        adbVar.s = 0;
-        adbVar.requestLayout();
+    @Override // fdb
+    public final int g() {
+        return this.i.size();
+    }
+
+    @Override // fdb
+    public final ArrayList h() {
+        return this.H;
+    }
+
+    @Override // fdb
+    public final int i() {
+        return this.i.size();
+    }
+
+    @Override // fdb
+    public final boolean k() {
+        return this.C;
+    }
+
+    @Override // fdb
+    public final boolean l() {
+        return false;
+    }
+
+    @Override // fdb
+    public final boolean q(int i, List list, boolean z) {
+        return H(null);
+    }
+
+    @Override // fdb
+    public final boolean r(int i) {
+        return false;
+    }
+
+    @Override // fdb
+    public final void j() {
+    }
+
+    @Override // fdb
+    public final void s() {
+    }
+
+    @Override // fdb
+    public final void x() {
     }
 }

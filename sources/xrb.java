@@ -1,31 +1,47 @@
 // default package
 
-import android.view.Menu;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xrb implements c36, b36 {
-    public final /* synthetic */ xv3 a;
-    public final /* synthetic */ Menu b;
+public final /* synthetic */ class xrb implements nd {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zrb b;
 
-    public /* synthetic */ xrb(xv3 xv3Var, Menu menu) {
-        this.a = xv3Var;
-        this.b = menu;
+    public /* synthetic */ xrb(zrb zrbVar, byte b) {
+        this.a = b;
+        this.b = zrbVar;
     }
 
-    @Override // c36
-    public final void a(String str) {
-        xv3 xv3Var = this.a;
-        xv3Var.b = str;
-        xv3Var.b(this.b);
-    }
-
-    @Override // b36
-    public final void l(Exception exc) {
-        ve4.d("mlkit: failed to detect language in selection");
-        ve4.g(exc, true);
-        xv3 xv3Var = this.a;
-        xv3Var.b = null;
-        xv3Var.b(this.b);
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        byte b = this.a;
+        zrb zrbVar = this.b;
+        switch (b) {
+            case 0:
+                zrbVar.a();
+                break;
+            case 1:
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(zrbVar.getContext());
+                String M0 = ag6.M0(2131743572, null);
+                qd qdVar2 = alertDialog$Builder.a;
+                qdVar2.U = M0;
+                qdVar2.S = ag6.M0(R.string.AppName, null);
+                alertDialog$Builder.j(ag6.M0(2131751609, null), new xrb(zrbVar, (byte) 2));
+                alertDialog$Builder.g(ag6.M0(2131752562, null), null);
+                alertDialog$Builder.o();
+                break;
+            default:
+                qd qdVar3 = new qd(3, null, zrbVar.getContext());
+                qdVar3.j0 = false;
+                TL_account.deleteAccount deleteaccount = new TL_account.deleteAccount();
+                deleteaccount.reason = "Decline ToS update";
+                ConnectionsManager.getInstance(zrbVar.d).sendRequest(deleteaccount, new oza(zrbVar, qdVar3, (byte) 12));
+                qdVar3.show();
+                break;
+        }
     }
 }

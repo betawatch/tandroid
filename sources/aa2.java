@@ -1,49 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class aa2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ia2 b;
+import android.text.SpannableStringBuilder;
+import android.view.KeyEvent;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-    public /* synthetic */ aa2(ia2 ia2Var, byte b) {
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class aa2 implements fkc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ha2 b;
+
+    public /* synthetic */ aa2(ha2 ha2Var, byte b) {
         this.a = b;
-        this.b = ia2Var;
+        this.b = ha2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // fkc
+    public final void a(Object obj) {
+        hsb hsbVar;
         byte b = this.a;
-        ia2 ia2Var = this.b;
+        ha2 ha2Var = this.b;
         switch (b) {
             case 0:
-                ia2Var.h.requestFocus();
-                break;
-            case 1:
-                ia2Var.h.setFocusableInTouchMode(true);
-                break;
-            case 2:
-                ia2Var.finishFragment();
-                break;
-            case 3:
-                if (ia2Var.Q && !ia2Var.P) {
-                    ia2Var.P = true;
-                    es7.e().k(99, 512);
-                    ia2Var.c.setVisibility(0);
-                    ia2Var.c.setLayerType(2, null);
-                    ia2Var.j0(ia2Var.R.e);
-                    ia2Var.R.a(true, true);
+                ha2Var.X = (TL_stories.TL_premium_boostsStatus) obj;
+                if (!ha2Var.I.keySet().equals(ha2Var.K.keySet())) {
+                    ha2Var.e0(false);
                     break;
                 }
                 break;
-            case 4:
-                l11.u(ia2Var.getParentActivity(), "https://t.me/stickers");
+            case 1:
+                Boolean bool = (Boolean) obj;
+                z92 z92Var = ha2Var.b0;
+                if (!ha2Var.g0()) {
+                    int editTextSelectionEnd = ha2Var.h.getEditTextSelectionEnd();
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ha2Var.h.getText());
+                    for (pm pmVar : (pm[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), pm.class)) {
+                        if (spannableStringBuilder.getSpanEnd(pmVar) == editTextSelectionEnd) {
+                            ha2Var.I.remove(Long.valueOf(pmVar.documentId));
+                            ha2Var.J.remove(Long.valueOf(pmVar.documentId));
+                            ha2Var.b.A(Long.valueOf(pmVar.documentId));
+                            if (pmVar.documentId == -1 && (hsbVar = ha2Var.r) != null) {
+                                hsbVar.setChecked(false);
+                                ha2Var.h.setMaxLength(ha2Var.O);
+                            }
+                            if (bool.booleanValue()) {
+                                ha2Var.h.dispatchKeyEvent(new KeyEvent(0, 67));
+                                pl.r(z92Var);
+                                pl.f3(z92Var, 350L);
+                                break;
+                            } else {
+                                pmVar.setRemoved(new qj7((Object) ha2Var, (Object) pmVar, editTextSelectionEnd, (byte) 17));
+                                ha2Var.c0(pmVar);
+                                ha2Var.e0(false);
+                                break;
+                            }
+                        }
+                    }
+                    break;
+                }
                 break;
-            case 5:
-                l11.u(ia2Var.getParentActivity(), qf6.M0(2131752373, null));
+            case 2:
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
+                if (!ha2Var.isFinishing()) {
+                    ha2Var.s.setLoading(false);
+                    if (tL_error.text.equals("CHAT_NOT_MODIFIED")) {
+                        ha2Var.finishFragment();
+                        break;
+                    } else {
+                        pl.f3(new fz1(ha2Var, tL_error, (byte) 22), ha2Var.X == null ? 200L : 0L);
+                        break;
+                    }
+                }
                 break;
             default:
-                ia2Var.e0(false);
+                ha2Var.V = ((Integer) obj).intValue();
                 break;
         }
     }

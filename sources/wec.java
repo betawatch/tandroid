@@ -1,74 +1,75 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class wec extends TextView {
-    public boolean a;
-    public final um b;
-    public tj2 c;
+public final /* synthetic */ class wec implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ efc b;
 
-    public wec(Activity activity) {
-        super(activity);
-        this.b = new um(this, 0L, 350L, k63.h);
+    public /* synthetic */ wec(efc efcVar, byte b) {
+        this.a = b;
+        this.b = efcVar;
     }
 
-    public final void a(boolean z, boolean z2) {
-        this.a = z;
-        boolean z3 = true;
-        if (!z2) {
-            this.b.f(z, true);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final byte b2 = 0;
+        final byte b3 = 1;
+        final efc efcVar = this.b;
+        switch (b) {
+            case 0:
+                pl.e3(new Runnable() { // from class: yec
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        efc efcVar2 = efcVar;
+                        switch (b4) {
+                            case 0:
+                                efcVar2.p0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                efcVar2.q0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 1:
+                pl.e3(new zec(efcVar, tL_error, b2));
+                break;
+            case 2:
+                pl.e3(new zec(efcVar, tL_error, b3));
+                break;
+            case 3:
+                pl.e3(new zec(efcVar, tL_error, (byte) 2));
+                break;
+            default:
+                efcVar.getClass();
+                pl.e3(new Runnable() { // from class: yec
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        efc efcVar2 = efcVar;
+                        switch (b4) {
+                            case 0:
+                                efcVar2.p0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                efcVar2.q0(tLObject2, tL_error2);
+                                break;
+                        }
+                    }
+                });
+                break;
         }
-        if (!isPressed() && !z) {
-            z3 = false;
-        }
-        super.setPressed(z3);
-        invalidate();
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.b.d(this.a);
-        if (d <= 0.0f) {
-            super.onDraw(canvas);
-            return;
-        }
-        if (d < 1.0f) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
-            float f = 1.0f - (0.2f * d);
-            canvas2.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
-            canvas2.translate(0.0f, pl.M(-12.0f) * d);
-            super.onDraw(canvas2);
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
-        }
-        if (this.c == null) {
-            tj2 tj2Var = new tj2(pl.M(16.0f), pl.M(2.0f), getCurrentTextColor());
-            this.c = tj2Var;
-            tj2Var.setCallback(this);
-        }
-        this.c.b(getCurrentTextColor());
-        float f2 = 1.0f - d;
-        this.c.setBounds(getWidth() / 2, (getHeight() / 2) + ((int) (pl.M(12.0f) * f2)), getWidth() / 2, (getHeight() / 2) + ((int) (f2 * pl.M(12.0f))));
-        this.c.setAlpha((int) (d * 255.0f));
-        this.c.draw(canvas2);
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void setPressed(boolean z) {
-        super.setPressed(z || this.a);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.c == drawable || super.verifyDrawable(drawable);
     }
 }

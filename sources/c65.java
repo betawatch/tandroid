@@ -1,26 +1,27 @@
 // default package
 
-import org.telegram.ui.PasscodeActivity;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class c65 implements yjc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yjc b;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class c65 extends PasscodeActivity {
-    public final /* synthetic */ boolean[] X;
-    public final /* synthetic */ qic Y;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c65(boolean[] zArr, qic qicVar) {
-        super(3);
-        this.X = zArr;
-        this.Y = qicVar;
+    public /* synthetic */ c65(yjc yjcVar, byte b) {
+        this.a = b;
+        this.b = yjcVar;
     }
 
-    @Override // org.telegram.ui.PasscodeActivity, org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (this.X[0]) {
-            return;
+    @Override // yjc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        yjc yjcVar = this.b;
+        switch (b) {
+            case 0:
+                yjcVar.a((v65) obj, (String) obj2);
+                break;
+            default:
+                yjcVar.a((Long) obj, (Boolean) obj2);
+                break;
         }
-        this.Y.a("PASSCODE_FAILED");
     }
 }

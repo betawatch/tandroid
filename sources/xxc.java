@@ -1,29 +1,41 @@
 // default package
 
-import android.opengl.EGL14;
-import android.opengl.EGLSurface;
-import android.view.Surface;
+import android.content.Context;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class xxc {
-    public final yxc a;
-    public final Surface b;
-    public volatile boolean d;
-    public volatile wxc e;
-    public int f;
-    public int g;
-    public boolean i;
-    public boolean j;
-    public volatile boolean c = true;
-    public EGLSurface h = EGL14.EGL_NO_SURFACE;
-    public int k = -1;
-    public float l = -1.0f;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class xxc extends TextView {
+    public final nnc a;
+    public final /* synthetic */ i75 b;
 
-    public xxc(yxc yxcVar, Surface surface, int i) {
-        this.a = yxcVar;
-        this.b = surface;
-        this.g = i;
-        this.f = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xxc(Context context, i75 i75Var) {
+        super(context);
+        this.b = i75Var;
+        this.a = new nnc(this, (byte) 18);
+    }
+
+    public final void a() {
+        nnc nncVar = this.a;
+        removeCallbacks(nncVar);
+        int k = this.b.k();
+        setText(k > 0 ? ag6.a0(null, null, 2131742532, i75.a(k)) : ag6.M0(2131742531, null));
+        if (k <= 0 || !isAttachedToWindow()) {
+            return;
+        }
+        postDelayed(nncVar, 1000L);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        removeCallbacks(this.a);
+        super.onDetachedFromWindow();
     }
 }

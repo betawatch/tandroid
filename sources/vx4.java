@@ -1,75 +1,86 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class vx4 {
-    public static final vx4 h = new vx4(4201, TLObject.FLAG_12, 1);
-    public static final vx4 i = new vx4(1033, 1024, 1);
-    public static final vx4 j = new vx4(67, 64, 1);
-    public static final vx4 k = new vx4(19, 16, 1);
-    public static final vx4 l = new vx4(es7.H4, 256, 0);
-    public static final vx4 m = new vx4(es7.X4, 256, 1);
-    public final int[] a;
-    public final int[] b;
-    public final wx4 c;
-    public final wx4 d;
-    public final short e;
-    public final short f;
-    public final boolean g;
+    public static final Pattern c = Pattern.compile("^ [0-9a-fA-F]{8} ([0-9a-fA-F]{8}) ([0-9a-fA-F]{8})");
+    public int a = -1;
+    public int b = -1;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public vx4(int i2, int i3, int i4) {
-        this.f = i2;
-        this.e = i3;
-        this.g = i4;
-        this.a = new int[i3];
-        this.b = new int[i3];
-        int i5 = 1;
-        for (int i6 = 0; i6 < i3; i6++) {
-            this.a[i6] = i5;
-            i5 <<= 1;
-            if (i5 >= i3) {
-                i5 = (i5 ^ i2) & (i3 - 1);
+    public final boolean a(String str) {
+        Matcher matcher = c.matcher(str);
+        if (!matcher.find()) {
+            return false;
+        }
+        try {
+            String group = matcher.group(1);
+            String str2 = wjc.a;
+            int parseInt = Integer.parseInt(group, 16);
+            int parseInt2 = Integer.parseInt(matcher.group(2), 16);
+            if (parseInt <= 0 && parseInt2 <= 0) {
+                return false;
+            }
+            this.a = parseInt;
+            this.b = parseInt2;
+            return true;
+        } catch (NumberFormatException unused) {
+            return false;
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:30:0x007e, code lost:
+    
+        if (r0.apply(r6) == false) goto L25;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(lk7 lk7Var) {
+        jk7 jk7Var;
+        lk7Var.getClass();
+        os5 p = rs5.p();
+        jk7[] jk7VarArr = lk7Var.a;
+        int length = jk7VarArr.length;
+        int i = 0;
+        while (true) {
+            jk7 jk7Var2 = null;
+            if (i >= length) {
+                break;
+            }
+            jk7 jk7Var3 = jk7VarArr[i];
+            if (uo2.class.isAssignableFrom(jk7Var3.getClass())) {
+                jk7 jk7Var4 = (jk7) uo2.class.cast(jk7Var3);
+                if (((uo2) jk7Var4).c.equals("iTunSMPB")) {
+                    jk7Var2 = jk7Var4;
+                }
+            }
+            if (jk7Var2 != null) {
+                p.c(jk7Var2);
+            }
+            i++;
+        }
+        ps5 listIterator = p.f().listIterator(0);
+        while (listIterator.hasNext()) {
+            if (a(((uo2) listIterator.next()).d)) {
+                return;
             }
         }
-        for (int i7 = 0; i7 < i3 - 1; i7++) {
-            this.b[this.a[i7]] = i7;
+        md3 md3Var = new md3((byte) 2);
+        os5 p2 = rs5.p();
+        for (jk7 jk7Var5 : lk7Var.a) {
+            if (uv5.class.isAssignableFrom(jk7Var5.getClass())) {
+                jk7Var = (jk7) uv5.class.cast(jk7Var5);
+            }
+            jk7Var = null;
+            if (jk7Var != null) {
+                p2.c(jk7Var);
+            }
         }
-        this.c = new wx4(this, new int[]{0});
-        this.d = new wx4(this, new int[]{1});
-    }
-
-    public final wx4 a(int i2, int i3) {
-        if (i2 < 0) {
-            zf8.d();
-            return null;
+        ps5 listIterator2 = p2.f().listIterator(0);
+        while (listIterator2.hasNext() && !a(((uv5) listIterator2.next()).d)) {
         }
-        if (i3 == 0) {
-            return this.c;
-        }
-        int[] iArr = new int[i2 + 1];
-        iArr[0] = i3;
-        return new wx4(this, iArr);
-    }
-
-    public final int b(int i2) {
-        if (i2 == 0) {
-            throw new ArithmeticException();
-        }
-        return this.a[(this.e - this.b[i2]) - 1];
-    }
-
-    public final int c(int i2, int i3) {
-        if (i2 == 0 || i3 == 0) {
-            return 0;
-        }
-        int[] iArr = this.b;
-        return this.a[(iArr[i2] + iArr[i3]) % (this.e - 1)];
-    }
-
-    public final String toString() {
-        return "GF(0x" + Integer.toHexString(this.f) + ',' + ((int) this.e) + ')';
     }
 }

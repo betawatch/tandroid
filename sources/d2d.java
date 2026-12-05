@@ -1,7 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public interface d2d {
-    void e(int i, int i2);
+import android.content.Intent;
+import android.net.Uri;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class d2d implements on3, nd {
+    public final /* synthetic */ f2d a;
+
+    public /* synthetic */ d2d(f2d f2dVar) {
+        this.a = f2dVar;
+    }
+
+    @Override // on3
+    public final void a(lm6 lm6Var, ArrayList arrayList) {
+        f2d f2dVar = this.a;
+        ArrayList arrayList2 = f2dVar.s;
+        if (f2dVar.r) {
+            return;
+        }
+        arrayList2.clear();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            pn3 pn3Var = (pn3) obj;
+            TLObject tLObject = pn3Var.a;
+            if ((tLObject instanceof TLRPC.User) && f2d.e0((TLRPC.User) tLObject)) {
+                arrayList2.add((TLRPC.User) pn3Var.a);
+            }
+        }
+        wa waVar = f2dVar.a;
+        if (waVar != null) {
+            waVar.g3.O(true);
+        }
+    }
+
+    @Override // nd
+    public final void n(qd qdVar, int i) {
+        f2d f2dVar = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            f2dVar.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            ef4.g(e, true);
+        }
+    }
 }

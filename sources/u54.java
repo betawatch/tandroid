@@ -12,7 +12,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class u54 extends View {
     public fg0 a;
@@ -37,7 +37,7 @@ public final class u54 extends View {
         this.e = new RectF();
         this.n = -761748;
         this.r = pl.M(26.0f);
-        this.s = es7.d4;
+        this.s = rt7.d4;
         this.w = 0;
         Drawable mutate = getContext().getDrawable(R.drawable.calls_decline).mutate();
         this.f = mutate;
@@ -54,7 +54,7 @@ public final class u54 extends View {
         paint2.setColor(-16777216);
         setLayerType(2, null);
         setClickable(true);
-        this.h = qf6.M0(2131751998, null);
+        this.h = ag6.M0(2131751998, null);
     }
 
     @Override // android.view.View
@@ -103,14 +103,14 @@ public final class u54 extends View {
         int i2 = this.w;
         Paint paint2 = this.c;
         paint2.setAlpha(i2);
-        int i3 = (this.w / es7.d4) * 38;
+        int i3 = (this.w / rt7.d4) * 38;
         Paint paint3 = this.d;
         paint3.setAlpha(i3);
         String str = this.h;
         canvas.drawText(str, width, pl.M(6.0f) + height, paint2);
         canvas.drawText(str, width, height + pl.M(6.0f), paint3);
         if (this.a == null) {
-            fg0 Y = wtb.Y(wtb.w0(null, wtb.i6, false), 8, 8);
+            fg0 Y = lvb.Y(lvb.w0(null, lvb.i6, false), 8, 8);
             this.a = Y;
             Y.setCallback(this);
         }

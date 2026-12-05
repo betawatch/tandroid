@@ -1,32 +1,36 @@
 // default package
 
-import java.io.File;
+import android.net.Uri;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class vr6 extends File {
+public final /* synthetic */ class vr6 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ fkc b;
+    public final /* synthetic */ Uri c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ vr6(File file, String str, byte b) {
-        super(file, str);
+    public /* synthetic */ vr6(fkc fkcVar, Uri uri, byte b) {
         this.a = b;
+        this.b = fkcVar;
+        this.c = uri;
     }
 
-    @Override // java.io.File
-    public final boolean delete() {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Uri uri = this.c;
+        fkc fkcVar = this.b;
+        switch (b) {
             case 0:
-                if (e21.a) {
-                    ve4.d("delete voice file (trimmed)");
-                }
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                fkcVar.a(uri);
                 break;
             default:
-                if (e21.a) {
-                    ve4.d("delete voice file (from resume)");
-                }
+                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
+                fkcVar.a(uri);
                 break;
         }
-        return super.delete();
     }
 }

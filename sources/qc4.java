@@ -1,61 +1,53 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.text.TextUtils;
-import android.util.Pair;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.concurrent.ExecutionException;
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class qc4 implements Continuation, NativeLifecycleLock.NativePointerCallable, udb {
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class qc4 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ qc4(sn2 sn2Var, String str) {
-        this.a = (byte) 2;
-        this.b = str;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        MediaStream lambda$createLocalMediaStream$1;
-        lambda$createLocalMediaStream$1 = PeerConnectionFactory.lambda$createLocalMediaStream$1(this.b, j);
-        return lambda$createLocalMediaStream$1;
-    }
-
-    @Override // udb
-    public final Bitmap h(BitmapFactory.Options options) {
-        return BitmapFactory.decodeFile(this.b, options);
-    }
-
-    @Override // com.google.android.gms.tasks.Continuation
-    public final Object then(Task task) {
-        byte b = this.a;
-        String str = this.b;
-        switch (b) {
-            case 1:
-                if (!task.isSuccessful()) {
-                    throw new ExecutionException(task.getException());
-                }
-                String str2 = (String) task.getResult();
-                if (TextUtils.isEmpty(str2) || !str2.endsWith(str)) {
-                    throw new ExecutionException(new IllegalArgumentException("Unexpected Error: FID NOT matching!"));
-                }
-                return str;
-            default:
-                return !task.isSuccessful() ? Tasks.forException(sn2.q(task)) : Tasks.forResult(new Pair((String) task.getResult(), str));
-        }
-    }
-
-    public /* synthetic */ qc4(String str, byte b) {
+    public /* synthetic */ qc4(Object obj, int i, Object obj2, byte b) {
         this.a = b;
-        this.b = str;
+        this.d = obj;
+        this.b = i;
+        this.c = obj2;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        Object obj = this.c;
+        int i = this.b;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                xc4 xc4Var = (xc4) obj2;
+                xc4Var.H = i;
+                xc4Var.I = 0.0f;
+                ((zx3) obj).run();
+                for (int i2 = 0; i2 < xc4Var.getChildCount(); i2++) {
+                    xc4Var.getChildAt(i2).setAlpha(0.0f);
+                    xc4Var.getChildAt(i2).setTranslationY(pl.M(6.0f));
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                xc4Var.K = ofFloat;
+                ofFloat.addUpdateListener(new zb4((Object) this, (byte) 2));
+                ofFloat.addListener(new ei2(this, (byte) 24));
+                ofFloat.setDuration(360L);
+                ofFloat.setInterpolator(j63.h);
+                ofFloat.start();
+                break;
+            default:
+                xp xpVar = (xp) obj2;
+                ((td9) xpVar.d).scrollBy(0, i - ((int[]) obj)[0]);
+                xpVar.c = null;
+                break;
+        }
     }
 }

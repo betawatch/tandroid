@@ -1,123 +1,59 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.net.Uri;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class q48 implements TextView.OnEditorActionListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b68 b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class q48 implements ze6 {
+    public final long a;
+    public final m93 b;
+    public final byte c;
+    public final h9b d;
+    public final p48 e;
+    public volatile Object f;
 
-    public /* synthetic */ q48(b68 b68Var, byte b) {
-        this.a = b;
-        this.b = b68Var;
+    public q48(s6d s6dVar) {
+        this.d = new h9b((g93) s6dVar.b);
+        this.b = (m93) s6dVar.c;
+        this.c = (byte) 4;
+        this.e = (p48) s6dVar.d;
+        this.a = ue6.h.getAndIncrement();
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        b68 b68Var = this.b;
-        switch (b) {
-            case 0:
-                if (i != 5) {
-                    if (i != 6) {
-                        break;
-                    } else {
-                        b68Var.M.callOnClick();
-                        break;
-                    }
-                } else {
-                    b68Var.Z[2].requestFocus();
-                    break;
-                }
-            case 1:
-                if (i != 5) {
-                    break;
-                } else {
-                    int intValue = ((Integer) textView.getTag()).intValue() + 1;
-                    EditTextBoldCursor[] editTextBoldCursorArr = b68Var.Z;
-                    if (intValue < editTextBoldCursorArr.length) {
-                        boolean isFocusable = editTextBoldCursorArr[intValue].isFocusable();
-                        EditTextBoldCursor[] editTextBoldCursorArr2 = b68Var.Z;
-                        if (!isFocusable) {
-                            editTextBoldCursorArr2[intValue].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                            textView.clearFocus();
-                            pl.v1(textView);
-                            break;
-                        } else {
-                            editTextBoldCursorArr2[intValue].requestFocus();
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 2:
-                if (i != 5) {
-                    break;
-                } else {
-                    int intValue2 = ((Integer) textView.getTag()).intValue() + 1;
-                    EditTextBoldCursor[] editTextBoldCursorArr3 = b68Var.b0;
-                    if (intValue2 < editTextBoldCursorArr3.length) {
-                        boolean isFocusable2 = editTextBoldCursorArr3[intValue2].isFocusable();
-                        EditTextBoldCursor[] editTextBoldCursorArr4 = b68Var.b0;
-                        if (!isFocusable2) {
-                            editTextBoldCursorArr4[intValue2].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                            textView.clearFocus();
-                            pl.v1(textView);
-                            break;
-                        } else {
-                            editTextBoldCursorArr4[intValue2].requestFocus();
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 3:
-                if (i != 6 && i != 5) {
-                    break;
-                } else {
-                    b68Var.M.callOnClick();
-                    break;
-                }
-            case 4:
-                if (i != 5) {
-                    break;
-                } else {
-                    int intValue3 = ((Integer) textView.getTag()).intValue() + 1;
-                    EditTextBoldCursor[] editTextBoldCursorArr5 = b68Var.Z;
-                    if (intValue3 < editTextBoldCursorArr5.length) {
-                        boolean isFocusable3 = editTextBoldCursorArr5[intValue3].isFocusable();
-                        EditTextBoldCursor[] editTextBoldCursorArr6 = b68Var.Z;
-                        if (!isFocusable3) {
-                            editTextBoldCursorArr6[intValue3].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                            textView.clearFocus();
-                            pl.v1(textView);
-                            break;
-                        } else {
-                            editTextBoldCursorArr6[intValue3].requestFocus();
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 5:
-                if (i != 5 && i != 6) {
-                    break;
-                } else {
-                    b68Var.M.callOnClick();
-                    break;
-                }
-            default:
-                if (i != 6 && i != 5) {
-                    break;
-                } else {
-                    b68Var.M.callOnClick();
-                    break;
-                }
+    @Override // ze6
+    public final void a() {
+        this.d.b = 0L;
+        k93 k93Var = new k93(this.d, this.b);
+        try {
+            k93Var.a.open(k93Var.b);
+            k93Var.d = true;
+            Uri uri = this.d.a.getUri();
+            uri.getClass();
+            this.f = this.e.y(uri, k93Var);
+            try {
+                k93Var.close();
+            } catch (IOException unused) {
+            }
+        } finally {
+            String str = wjc.a;
+            try {
+                k93Var.close();
+            } catch (IOException unused2) {
+            }
         }
-        return true;
+    }
+
+    @Override // ze6
+    public final void e() {
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public q48(g93 g93Var, m93 m93Var, int i, p48 p48Var) {
+        this.d = new h9b(g93Var);
+        this.b = m93Var;
+        this.c = i;
+        this.e = p48Var;
+        this.a = ue6.h.getAndIncrement();
     }
 }

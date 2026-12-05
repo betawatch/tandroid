@@ -1,47 +1,8 @@
 // default package
 
-import android.view.KeyEvent;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class a96 implements nd, k8 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h96 b;
-
-    public /* synthetic */ a96(h96 h96Var, byte b) {
-        this.a = b;
-        this.b = h96Var;
-    }
-
-    @Override // k8
-    public final void j(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            h96 h96Var = this.b;
-            if (h96Var.s.isShowing()) {
-                h96Var.s.d(true);
-            }
-        }
-    }
-
-    @Override // nd
-    public final void n(qd qdVar, int i) {
-        byte b = this.a;
-        h96 h96Var = this.b;
-        switch (b) {
-            case 0:
-                g96 g96Var = h96Var.r;
-                if (g96Var != null) {
-                    g96Var.i();
-                    break;
-                }
-                break;
-            default:
-                g96 g96Var2 = h96Var.r;
-                if (g96Var2 != null) {
-                    g96Var2.e();
-                    break;
-                }
-                break;
-        }
-    }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public class a96 extends LinearLayout.LayoutParams {
 }

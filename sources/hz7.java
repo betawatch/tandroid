@@ -1,47 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Typeface;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.messenger.voip.OpusDred;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class hz7 extends iz7 {
-    public final l7 M;
+public final /* synthetic */ class hz7 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ rt7 b;
+    public final /* synthetic */ nt7[] c;
 
-    public hz7(Context context) {
-        super(context, null);
-        l7 l7Var = new l7((byte) 5, context, this);
-        this.M = l7Var;
-        l7Var.setTextSize(1, 18.0f);
-        uub.X(l7Var, wtb.G6, null);
-        uub.D(l7Var, wtb.H6, null);
-        l7Var.setBackground(null);
-        l7Var.setSingleLine(true);
-        l7Var.setInputType(1);
-        l7Var.setTypeface(Typeface.DEFAULT);
-        uub.l(l7Var, 30, wtb.l6, null);
-        l7Var.setCursorWidth(1.5f);
-        l7Var.setPadding(pl.M(15.0f), 0, pl.M(15.0f), 0);
-        e(l7Var);
-        addView(l7Var, sye.e(-1, -2, 16));
+    public /* synthetic */ hz7(rt7 rt7Var, nt7[] nt7VarArr) {
+        this.b = rt7Var;
+        this.c = nt7VarArr;
     }
 
-    public EditTextBoldCursor getEditText() {
-        return this.M;
-    }
-
-    public void setHint(String str) {
-        setText(str);
-    }
-
-    @Override // iz7, ptb
-    public final void updateColors() {
-        super.updateColors();
-        try {
-            invalidate();
-        } catch (Exception e) {
-            ve4.g(e, true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        nt7[] nt7VarArr = this.c;
+        rt7 rt7Var = this.b;
+        switch (b) {
+            case 0:
+                nt7 nt7Var = nt7VarArr[0];
+                if (nt7Var != null) {
+                    rt7Var.n(nt7Var, 1);
+                    nt7VarArr[0] = null;
+                    break;
+                }
+                break;
+            default:
+                OpusDred.lambda$loadDocument$12(rt7Var, nt7VarArr);
+                break;
         }
+    }
+
+    public /* synthetic */ hz7(nt7[] nt7VarArr, rt7 rt7Var) {
+        this.c = nt7VarArr;
+        this.b = rt7Var;
     }
 }

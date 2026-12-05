@@ -1,46 +1,7 @@
 // default package
 
-import android.view.WindowInsets;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public class v8d extends u8d {
-    public gu5 n;
-
-    public v8d(d9d d9dVar, WindowInsets windowInsets) {
-        super(d9dVar, windowInsets);
-        this.n = null;
-    }
-
-    @Override // a9d
-    public d9d b() {
-        return d9d.h(null, this.c.consumeStableInsets());
-    }
-
-    @Override // a9d
-    public d9d c() {
-        return d9d.h(null, this.c.consumeSystemWindowInsets());
-    }
-
-    @Override // a9d
-    public final gu5 i() {
-        gu5 gu5Var = this.n;
-        if (gu5Var != null) {
-            return gu5Var;
-        }
-        WindowInsets windowInsets = this.c;
-        gu5 b = gu5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
-        this.n = b;
-        return b;
-    }
-
-    @Override // a9d
-    public boolean n() {
-        return this.c.isConsumed();
-    }
-
-    @Override // a9d
-    public void s(gu5 gu5Var) {
-        this.n = gu5Var;
-    }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public interface v8d {
+    Object run();
 }

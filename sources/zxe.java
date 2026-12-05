@@ -1,46 +1,81 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Icon;
+import android.os.Build;
+import androidx.core.graphics.drawable.IconCompat;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class zxe extends lad {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ TaskCompletionSource c;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zxe(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 13);
-        this.b = b;
-        this.c = taskCompletionSource;
-    }
-
-    @Override // lad
-    public final void P(Status status, lt5 lt5Var) {
-        switch (this.b) {
+public abstract class zxe {
+    public static Icon a(IconCompat iconCompat, Context context) {
+        Icon createWithBitmap;
+        switch (iconCompat.a) {
+            case -1:
+                return (Icon) iconCompat.b;
             case 0:
-                break;
             default:
-                status.getClass();
-                p6f.a(status, lt5Var, this.c);
+                zf6.i("Unknown type");
+                return null;
+            case 1:
+                createWithBitmap = Icon.createWithBitmap((Bitmap) iconCompat.b);
                 break;
-        }
-    }
-
-    @Override // lad
-    public final void f(Status status, p74 p74Var) {
-        switch (this.b) {
-            case 0:
-                status.getClass();
-                p6f.a(status, p74Var, this.c);
+            case 2:
+                createWithBitmap = Icon.createWithResource(iconCompat.h(), iconCompat.e);
                 break;
+            case 3:
+                createWithBitmap = Icon.createWithData((byte[]) iconCompat.b, iconCompat.e, iconCompat.f);
+                break;
+            case 4:
+                createWithBitmap = Icon.createWithContentUri((String) iconCompat.b);
+                break;
+            case 5:
+                int i = Build.VERSION.SDK_INT;
+                Object obj = iconCompat.b;
+                if (i < 26) {
+                    createWithBitmap = Icon.createWithBitmap(IconCompat.b((Bitmap) obj, false));
+                    break;
+                } else {
+                    createWithBitmap = h10.b((Bitmap) obj);
+                    break;
+                }
+            case 6:
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 >= 30) {
+                    createWithBitmap = jra.d(iconCompat.j());
+                    break;
+                } else {
+                    if (context == null) {
+                        k32.b(iconCompat.j(), "Context is required to resolve the file uri of the icon: ");
+                        return null;
+                    }
+                    InputStream k = iconCompat.k(context);
+                    if (k == null) {
+                        ea5.p(iconCompat.j(), "Cannot load adaptive icon from uri: ");
+                        return null;
+                    }
+                    if (i2 < 26) {
+                        createWithBitmap = Icon.createWithBitmap(IconCompat.b(BitmapFactory.decodeStream(k), false));
+                        break;
+                    } else {
+                        createWithBitmap = h10.b(BitmapFactory.decodeStream(k));
+                        break;
+                    }
+                }
         }
-    }
-
-    private final void T(Status status, p74 p74Var) {
-    }
-
-    private final void U(Status status, lt5 lt5Var) {
+        ColorStateList colorStateList = iconCompat.g;
+        if (colorStateList != null) {
+            createWithBitmap.setTintList(colorStateList);
+        }
+        PorterDuff.Mode mode = iconCompat.h;
+        if (mode != IconCompat.k) {
+            createWithBitmap.setTintMode(mode);
+        }
+        return createWithBitmap;
     }
 }

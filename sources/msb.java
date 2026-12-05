@@ -1,46 +1,35 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class msb implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nsb b;
+public final class msb extends ya6 {
+    public final /* synthetic */ byte M;
+    public final /* synthetic */ nsb N;
 
-    public /* synthetic */ msb(nsb nsbVar, byte b) {
-        this.a = b;
-        this.b = nsbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ msb(nsb nsbVar, Context context, hvb hvbVar, byte b) {
+        super(context, hvbVar);
+        this.M = b;
+        this.N = nsbVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        nsb nsbVar = this.b;
+    @Override // ya6
+    public final int c() {
+        byte b = this.M;
+        nsb nsbVar = this.N;
         switch (b) {
-            case 0:
-                nsbVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nsbVar.invalidate();
-                break;
-            case 1:
-                nsbVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nsbVar.invalidate();
-                break;
-            case 2:
-                nsbVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nsbVar.invalidate();
-                break;
-            case 3:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nsbVar.s = floatValue;
-                nsbVar.x = (int) ((nsbVar.h * floatValue) + 0.0f);
-                nsbVar.invalidate();
-                break;
-            default:
-                nsbVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nsbVar.y = nsbVar.r + ((int) Math.ceil((nsbVar.n - r0) * r4));
-                nsbVar.invalidate();
-                break;
         }
+        return nsbVar.a(super.c());
+    }
+
+    @Override // ya6
+    public final int d(int i) {
+        byte b = this.M;
+        nsb nsbVar = this.N;
+        switch (b) {
+        }
+        return nsbVar.a(i);
     }
 }

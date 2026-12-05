@@ -1,35 +1,31 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class v0d extends AnimatorListenerAdapter {
-    public final /* synthetic */ x22 a;
-    public final /* synthetic */ fyc b;
-    public final /* synthetic */ w0d c;
+public final /* synthetic */ class v0d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w0d b;
 
-    public v0d(w0d w0dVar, x22 x22Var, fyc fycVar) {
-        this.c = w0dVar;
-        this.a = x22Var;
-        this.b = fycVar;
+    public /* synthetic */ v0d(w0d w0dVar, byte b) {
+        this.a = b;
+        this.b = w0dVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        this.c.b();
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        this.c.b();
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        if (this.a != null) {
-            pl.v1(this.b);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        w0d w0dVar = this.b;
+        switch (b) {
+            case 0:
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, w0dVar.getResourceProvider(), w0dVar.getParentActivity());
+                alertDialog$Builder.a.U = ag6.M0(2131742716, null);
+                a10.u(null, 2131747505, alertDialog$Builder, null);
+                break;
+            default:
+                w0dVar.d0();
+                break;
         }
     }
 }

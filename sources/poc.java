@@ -1,46 +1,21 @@
 // default package
 
 import android.view.View;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class poc implements bc9, cc9 {
-    public final /* synthetic */ voc a;
-
-    public /* synthetic */ poc(voc vocVar) {
-        this.a = vocVar;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public abstract class poc {
+    public static WindowInsets a(View view, WindowInsets windowInsets) {
+        int i = bpc.a;
+        return view.dispatchApplyWindowInsets(windowInsets);
     }
 
-    @Override // cc9
-    public final boolean c(int i, View view) {
-        kic kicVar = this.a.b;
-        if (kicVar == null) {
-            return false;
-        }
-        return ((Boolean) kicVar.g(Integer.valueOf(((toc) view).a.a), view)).booleanValue();
+    public static WindowInsets b(View view, WindowInsets windowInsets) {
+        return view.onApplyWindowInsets(windowInsets);
     }
 
-    @Override // bc9
-    public final boolean f0(View view) {
-        return false;
-    }
-
-    @Override // bc9
-    public final void h(float f, float f2, int i, View view) {
-        voc vocVar = this.a;
-        uoc uocVar = vocVar.E;
-        if (uocVar == null || uocVar.b()) {
-            toc tocVar = (toc) view;
-            if (i != vocVar.G || vocVar.E == null) {
-                kic kicVar = vocVar.m0;
-                if (kicVar == null || !((Boolean) kicVar.g(Integer.valueOf(tocVar.a.a), Integer.valueOf(i))).booleanValue()) {
-                    vocVar.e(tocVar.a.a, i);
-                }
-            }
-        }
-    }
-
-    @Override // bc9
-    public final void J(View view, float f, float f2) {
+    public static void c(View view) {
+        view.requestApplyInsets();
     }
 }

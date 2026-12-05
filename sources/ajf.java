@@ -1,41 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class ajf extends cqf {
-    private static final ajf zzb;
-    private int zzd;
-    private kqf zze = yrf.d;
-    private boolean zzf;
-    private boolean zzg;
-    private long zzh;
-    private long zzi;
-    private long zzj;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        ajf ajfVar = new ajf();
-        zzb = ajfVar;
-        cqf.e(ajf.class, ajfVar);
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class ajf extends c4 {
+    public static final Parcelable.Creator<ajf> CREATOR = new zcf((byte) 10);
+    public final String a;
+    public final float b;
+    public final String c;
+    public final int d;
+
+    public ajf(float f, int i, String str, String str2) {
+        this.a = str;
+        this.b = f;
+        this.c = str2;
+        this.d = i;
     }
 
-    @Override // cqf
-    public final Object h(int i, cqf cqfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new zrf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0001\u0000\u0001\u001b\u0002ဇ\u0000\u0003ဇ\u0001\u0004ဂ\u0002\u0005ဂ\u0003\u0006ဂ\u0004", new Object[]{"zzd", "zze", dif.class, "zzf", "zzg", "zzh", "zzi", "zzj"});
-        }
-        if (i2 == 3) {
-            return new ajf();
-        }
-        if (i2 == 4) {
-            return new cke(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.l(parcel, 1, this.a);
+        q6f.q(parcel, 2, 4);
+        parcel.writeFloat(this.b);
+        q6f.l(parcel, 3, this.c);
+        q6f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        q6f.s(parcel, r);
     }
 }

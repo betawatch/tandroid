@@ -1,56 +1,23 @@
 // default package
 
-import java.util.regex.Pattern;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class rt5 {
-    public gp6 a;
-    public zm6 b;
-    public String c;
-    public int d;
+public final class rt5 extends c4 {
+    public static final Parcelable.Creator<rt5> CREATOR = new obe((byte) 0);
 
-    public final String a(Pattern pattern) {
-        gp6 gp6Var = this.a;
-        gp6Var.g = this.d;
-        String c = gp6Var.c(pattern);
-        this.d = this.a.g;
-        return c;
+    public final boolean equals(Object obj) {
+        return this == obj || (obj instanceof rt5);
     }
 
-    public zm6 b() {
-        String a = a(sb0.e);
-        String str = null;
-        byte b = 1;
-        if (a != null) {
-            String m = zt2.m(1, 1, a);
-            zp5 zp5Var = new zp5("mailto:".concat(m), str, b);
-            zp5Var.b(new oqb(m));
-            return zp5Var;
-        }
-        String a2 = a(sb0.f);
-        if (a2 == null) {
-            return null;
-        }
-        String m2 = zt2.m(1, 1, a2);
-        zp5 zp5Var2 = new zp5(m2, str, b);
-        zp5Var2.b(new oqb(m2));
-        return zp5Var2;
+    public final int hashCode() {
+        return 0;
     }
 
-    public char c() {
-        return '<';
-    }
-
-    public final void d() {
-        gp6 gp6Var = this.a;
-        gp6Var.g = this.d;
-        gp6Var.c(gp6.k);
-        this.d = this.a.g;
-    }
-
-    public final oqb e(String str) {
-        this.a.getClass();
-        return new oqb(str);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        q6f.s(parcel, q6f.r(parcel, 20293));
     }
 }

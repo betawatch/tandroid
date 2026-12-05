@@ -1,100 +1,38 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.animation.AnimatorSet;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class vs1 extends u6f {
+public final class vs1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ bw1 b;
 
-    public /* synthetic */ vs1(Object obj, byte b) {
+    public /* synthetic */ vs1(bw1 bw1Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = bw1Var;
     }
 
-    @Override // u6f
-    public final void a(boolean z) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        x02 x02Var;
+        FrameLayout frameLayout;
         byte b = this.a;
-        Object obj = this.b;
+        bw1 bw1Var = this.b;
         switch (b) {
             case 0:
-                cw1 cw1Var = (cw1) obj;
-                cw1Var.M9 = !z;
-                if (z) {
-                    if (cw1Var.x9 != null) {
-                        cw1Var.Ac(0.0f);
-                        cw1Var.x9 = null;
-                    }
-                    cw1Var.y9 = false;
-                    cw1Var.E9 = false;
-                    ut1 ut1Var = cw1Var.G9;
-                    if (ut1Var != null) {
-                        pl.r(ut1Var.I);
-                        ut1Var.a();
-                    }
-                }
-                cw1Var.dd();
-                break;
-            case 1:
-                q97 q97Var = (q97) obj;
-                k97 k97Var = q97Var.e;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = q97Var.s;
-                w97 w97Var = q97Var.d0;
-                if (w97Var.s) {
-                    if (!z) {
-                        if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b > 0.0f) {
-                            actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
-                            break;
-                        }
-                    } else if (k97Var.v - k97Var.u <= ah7.s1(w97Var.x).n4.X1.f()) {
-                        gsb gsbVar = k97Var.W;
-                        u87 a = q97Var.a(gsbVar != null ? ((md2) gsbVar).getMessageObject() : null);
-                        y87 y87Var = w97Var.d;
-                        if (y87Var.d == null) {
-                            int i = k97Var.u;
-                            y87Var.e = i;
-                            int i2 = k97Var.v;
-                            y87Var.f = i2;
-                            y87Var.d = rv1.b(i, i2, a);
-                            actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(q97Var.J);
-                            break;
-                        }
-                    } else {
-                        q97Var.f();
-                        break;
-                    }
+                AnimatorSet animatorSet = bw1Var.ua;
+                if (animatorSet != null && !animatorSet.isRunning()) {
+                    bw1Var.ua.start();
+                    break;
                 }
                 break;
             default:
-                ob8 ob8Var = (ob8) obj;
-                jb8 jb8Var = ob8Var.K1;
-                boolean w = ob8Var.E0.W.w();
-                hib hibVar = ((yhb) jb8Var).d;
-                hibVar.j1 = w;
-                hibVar.U();
-                break;
-        }
-    }
-
-    @Override // u6f
-    public final void b() {
-        a aVar;
-        a aVar2;
-        switch (this.a) {
-            case 0:
-                cw1 cw1Var = (cw1) this.b;
-                aVar = ((e) cw1Var).actionBar;
-                if (aVar != null) {
-                    aVar2 = ((e) cw1Var).actionBar;
-                    if (aVar2.B()) {
-                        cw1Var.L5(false);
-                    }
+                if (bw1Var.d3 == this && (x02Var = bw1Var.b1) != null && (frameLayout = bw1Var.c3) != null) {
+                    x02Var.j(frameLayout, false, true);
+                    break;
                 }
-                cw1Var.i6();
-                cw1Var.N3.j(58, 0L, null);
                 break;
         }
     }

@@ -1,108 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Components.RadioButton;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class u0b extends FrameLayout {
-    public final RadioButton a;
-    public final Drawable b;
-    public final Drawable c;
-    public final vn d;
-    public final vn e;
-    public final TextView f;
-    public final SpannableString h;
-    public final SpannableString n;
-    public TL_stars.TL_starsGiveawayOption r;
-    public int s;
-    public final um w;
+public final class u0b {
+    public final int a;
+    public final float b;
+    public final float c;
+    public final byte d;
+    public final int e;
+    public final float f;
+    public final a1b g;
+    public final a69 h;
 
-    public u0b(Context context, stb stbVar) {
-        super(context);
-        this.w = new um(this, 0L, 500L, k63.h);
-        Drawable e = a10.e(context, R.drawable.star_small_outline);
-        this.b = e;
-        uub.x(this, e, wtb.h5, stbVar, PorterDuff.Mode.SRC_IN);
-        this.c = a10.e(context, R.drawable.star_small_inner);
-        setWillNotDraw(false);
-        vn vnVar = new vn(context, false, false, false);
-        this.d = vnVar;
-        uub.U(vnVar, wtb.G6, stbVar);
-        vnVar.setTypeface(pl.o());
-        vnVar.setTextSize(pl.M(16.0f));
-        addView(vnVar, sye.d(-1, 20.0f, 51, 64.0f, 8.0f, 80.0f, 0.0f));
-        SpannableString spannableString = new SpannableString("x");
-        this.h = spannableString;
-        spannableString.setSpan(new ze6(pl.M(90.0f), vnVar), 0, 1, 33);
-        vn vnVar2 = new vn(context, false, true, true);
-        this.e = vnVar2;
-        int i = wtb.z6;
-        uub.U(vnVar2, i, stbVar);
-        vnVar2.setTextSize(pl.M(13.0f));
-        addView(vnVar2, sye.d(-1, 14.0f, 51, 64.0f, 31.0f, 80.0f, 0.0f));
-        SpannableString spannableString2 = new SpannableString("x");
-        this.n = spannableString2;
-        spannableString2.setSpan(new ze6(pl.M(70.0f), vnVar2), 0, 1, 33);
-        TextView textView = new TextView(context);
-        this.f = textView;
-        uub.X(textView, i, stbVar);
-        textView.setTextSize(1, 16.0f);
-        textView.setGravity(5);
-        addView(textView, sye.d(-2, -2.0f, 21, 0.0f, 0.0f, 19.0f, 0.0f));
-        RadioButton radioButton = new RadioButton(context);
-        this.a = radioButton;
-        radioButton.setSize(pl.M(20.0f));
-        uub.O(radioButton, wtb.j7, wtb.E5, stbVar);
-        addView(radioButton, sye.d(20, 20.0f, 19, 22.0f, 0.0f, 0.0f, 0.0f));
-    }
-
-    public TL_stars.TL_starsGiveawayOption getOption() {
-        return this.r;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float e = this.w.e(false, this.s);
-        float M = pl.M(24.0f);
-        float M2 = pl.M(24.0f);
-        float M3 = pl.M(2.5f);
-        float M4 = pl.M(64.0f);
-        float M5 = pl.M(8.0f);
-        for (int ceil = ((int) Math.ceil(e)) - 1; ceil >= 0; ceil--) {
-            float i = Utilities.i(e - ceil, 1.0f, 0.0f);
-            float f = (((ceil - 1) - (1.0f - i)) * M3 * 1.0f) + M4;
-            int i2 = (int) f;
-            int i3 = (int) M5;
-            int i4 = (int) (f + M);
-            int i5 = (int) (M5 + M2);
-            Drawable drawable = this.b;
-            drawable.setBounds(i2, i3, i4, i5);
-            int i6 = (int) (i * 255.0f);
-            drawable.setAlpha(i6);
-            drawable.draw(canvas);
-            Drawable drawable2 = this.c;
-            drawable2.setBounds(i2, i3, i4, i5);
-            drawable2.setAlpha(i6);
-            drawable2.draw(canvas);
-        }
-        this.d.setTranslationX((M3 * e) + pl.M(22.0f));
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(56.0f), TLObject.FLAG_30));
+    /* JADX WARN: Multi-variable type inference failed */
+    public u0b(int i, float f, float f2, int i2, int i3, float f3, a1b a1bVar, a69 a69Var) {
+        this.a = i;
+        this.b = f;
+        this.c = f2;
+        this.d = i2;
+        this.e = i3;
+        this.f = f3;
+        this.g = a1bVar;
+        this.h = a69Var;
     }
 }

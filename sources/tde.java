@@ -1,40 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class tde {
-    public static final /* synthetic */ int[] a;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.ref.Reference;
+import java.lang.ref.ReferenceQueue;
+import java.util.List;
 
-    static {
-        int[] iArr = new int[7];
-        a = iArr;
-        try {
-            iArr[3] = 1;
-        } catch (NoSuchFieldError unused) {
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class tde extends xef {
+    public final wqb b = new wqb((byte) 14);
+
+    @Override // xef
+    public final void b(Exception exc) {
+        exc.printStackTrace();
+        wqb wqbVar = this.b;
+        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) wqbVar.b;
+        ReferenceQueue referenceQueue = (ReferenceQueue) wqbVar.c;
+        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
+            concurrentHashMap.remove(poll);
         }
-        try {
-            a[4] = 2;
-        } catch (NoSuchFieldError unused2) {
+        List<Throwable> list = (List) concurrentHashMap.get(new ide(exc));
+        if (list == null) {
+            return;
         }
-        try {
-            a[2] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[5] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[6] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[0] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[1] = 7;
-        } catch (NoSuchFieldError unused7) {
+        synchronized (list) {
+            for (Throwable th : list) {
+                System.err.print("Suppressed: ");
+                th.printStackTrace();
+            }
         }
     }
 }

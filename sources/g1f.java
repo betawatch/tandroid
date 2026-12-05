@@ -1,51 +1,99 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import java.math.RoundingMode;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class g1f extends kde {
-    private static final g1f zzb;
-    private int zzd;
-    private mue zze;
-    private long zzf;
-
-    static {
-        g1f g1fVar = new g1f();
-        zzb = g1fVar;
-        kde.k(g1f.class, g1fVar);
+public abstract class g1f {
+    public static long a(long j, long j2) {
+        long j3 = j + j2;
+        if (((j ^ j2) < 0) || ((j ^ j3) >= 0)) {
+            return j3;
+        }
+        throw new ArithmeticException(wx6.q(xq8.o(j, "overflow: checkedAdd(", ", "), j2, ")"));
     }
 
-    public static /* synthetic */ void n(g1f g1fVar, mue mueVar) {
-        g1fVar.zze = mueVar;
-        g1fVar.zzd |= 1;
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    public static long b(long j, long j2, RoundingMode roundingMode) {
+        roundingMode.getClass();
+        long j3 = j / j2;
+        long j4 = j - (j2 * j3);
+        if (j4 == 0) {
+            return j3;
+        }
+        int i = ((int) ((j ^ j2) >> 63)) | 1;
+        switch (im6.a[roundingMode.ordinal()]) {
+            case 1:
+                m1f.b(j4 == 0);
+                return j3;
+            case 2:
+                return j3;
+            case 3:
+                if (i >= 0) {
+                    return j3;
+                }
+                return j3 + i;
+            case 4:
+                return j3 + i;
+            case 5:
+                if (i <= 0) {
+                    return j3;
+                }
+                return j3 + i;
+            case 6:
+            case 7:
+            case 8:
+                long abs = Math.abs(j4);
+                long abs2 = abs - (Math.abs(j2) - abs);
+                if (abs2 == 0) {
+                    if (roundingMode != RoundingMode.HALF_UP && (roundingMode != RoundingMode.HALF_EVEN || (1 & j3) == 0)) {
+                        return j3;
+                    }
+                } else if (abs2 <= 0) {
+                    return j3;
+                }
+                return j3 + i;
+            default:
+                ea5.h();
+                return 0L;
+        }
     }
 
-    public static /* synthetic */ void o(g1f g1fVar, long j) {
-        g1fVar.zzd |= 2;
-        g1fVar.zzf = j;
+    public static long c(long j, long j2) {
+        m1f.a(j, "a");
+        m1f.a(j2, "b");
+        if (j == 0) {
+            return j2;
+        }
+        if (j2 == 0) {
+            return j;
+        }
+        int numberOfTrailingZeros = Long.numberOfTrailingZeros(j);
+        long j3 = j >> numberOfTrailingZeros;
+        int numberOfTrailingZeros2 = Long.numberOfTrailingZeros(j2);
+        long j4 = j2 >> numberOfTrailingZeros2;
+        while (j3 != j4) {
+            long j5 = j3 - j4;
+            long j6 = (j5 >> 63) & j5;
+            long j7 = (j5 - j6) - j6;
+            j4 += j6;
+            j3 = j7 >> Long.numberOfTrailingZeros(j7);
+        }
+        return j3 << Math.min(numberOfTrailingZeros, numberOfTrailingZeros2);
     }
 
-    public static v0f p() {
-        return (v0f) zzb.f();
-    }
-
-    @Override // kde
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static long d(long j, long j2) {
+        int numberOfLeadingZeros = Long.numberOfLeadingZeros(~j2) + Long.numberOfLeadingZeros(j2) + Long.numberOfLeadingZeros(~j) + Long.numberOfLeadingZeros(j);
+        if (numberOfLeadingZeros > 65) {
+            return j * j2;
         }
-        if (i2 == 2) {
-            return new cme(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
+        long j3 = ((j ^ j2) >>> 63) + Long.MAX_VALUE;
+        if (!((numberOfLeadingZeros < 64) | ((j < 0) & (j2 == Long.MIN_VALUE)))) {
+            long j4 = j * j2;
+            if (j == 0 || j4 / j == j2) {
+                return j4;
+            }
         }
-        if (i2 == 3) {
-            return new g1f();
-        }
-        if (i2 == 4) {
-            return new v0f(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+        return j3;
     }
 }

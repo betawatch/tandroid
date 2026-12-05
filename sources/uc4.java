@@ -1,11 +1,253 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class uc4 {
-    public final String a;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-    public uc4(String str) {
-        this.a = str;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class uc4 extends qfc {
+    static {
+        qfc.h(new uc4());
+    }
+
+    public static rfc i(vc4 vc4Var) {
+        rfc L = rfc.L(uc4.class);
+        L.H = vc4Var;
+        StringBuilder sb = new StringBuilder(vc4Var.b);
+        sb.append('|');
+        sb.append(vc4Var.d);
+        sb.append('|');
+        sb.append((CharSequence) vc4Var.c);
+        sb.append("|null|");
+        sb.append(vc4Var.g);
+        sb.append('|');
+        sb.append(vc4Var.h != null);
+        ArrayList arrayList = vc4Var.i;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            tc4 tc4Var = (tc4) obj;
+            sb.append('|');
+            sb.append(tc4Var.a);
+            sb.append(vc4Var.j.contains(tc4Var.a) ? '+' : '-');
+        }
+        ArrayList arrayList2 = vc4Var.l;
+        int size2 = arrayList2.size();
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj2 = arrayList2.get(i2);
+            i2++;
+            sb.append('|');
+            sb.append((CharSequence) ((rc4) obj2).a);
+            sb.append(true);
+        }
+        sb.append('|');
+        sb.append(vc4Var.m != null);
+        L.I = sb.toString();
+        return L;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r13v0, types: [java.util.ArrayList] */
+    /* JADX WARN: Type inference failed for: r3v0, types: [byte] */
+    /* JADX WARN: Type inference failed for: r3v1, types: [int] */
+    /* JADX WARN: Type inference failed for: r3v5, types: [int] */
+    @Override // qfc
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+        Boolean bool;
+        xc4 xc4Var = (xc4) view;
+        vc4 vc4Var = (vc4) rfcVar.H;
+        View view2 = xc4.P;
+        vc4 vc4Var2 = xc4Var.L;
+        ?? r3 = 0;
+        boolean z2 = vc4Var2 != null && vc4Var2.a.equals(vc4Var.a);
+        boolean z3 = z2 && !TextUtils.equals(xc4Var.M, vc4Var.b);
+        if (!z2 || (vc4Var.m == null && (xc4Var.G < 1.0f || xc4Var.J != null))) {
+            ValueAnimator valueAnimator = xc4Var.J;
+            if (valueAnimator != null) {
+                valueAnimator.removeAllListeners();
+                xc4Var.J.cancel();
+                xc4Var.J = null;
+            }
+            if (xc4Var.G < 1.0f) {
+                xc4Var.G = 1.0f;
+                for (int i = 0; i < xc4Var.getChildCount(); i++) {
+                    xc4Var.getChildAt(i).setAlpha(1.0f);
+                }
+                xc4Var.requestLayout();
+            }
+            ValueAnimator valueAnimator2 = xc4Var.K;
+            if (valueAnimator2 != null) {
+                valueAnimator2.end();
+            }
+            for (int i2 = 0; i2 < xc4Var.getChildCount(); i2++) {
+                xc4Var.getChildAt(i2).setAlpha(1.0f);
+                xc4Var.getChildAt(i2).setTranslationY(0.0f);
+            }
+        }
+        xc4Var.L = vc4Var;
+        if (z3) {
+            xc4Var.M = vc4Var.b;
+            zx3 zx3Var = new zx3(xc4Var, (byte) 15);
+            if (!xc4Var.isAttachedToWindow() || xc4Var.getHeight() == 0) {
+                ValueAnimator valueAnimator3 = xc4Var.K;
+                if (valueAnimator3 != null) {
+                    valueAnimator3.cancel();
+                }
+                zx3Var.run();
+            } else {
+                ValueAnimator valueAnimator4 = xc4Var.K;
+                if (valueAnimator4 != null) {
+                    valueAnimator4.removeAllListeners();
+                    xc4Var.K.cancel();
+                }
+                int height = xc4Var.getHeight();
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
+                xc4Var.K = ofFloat;
+                ofFloat.addUpdateListener(new zb4(xc4Var, (byte) 1));
+                ofFloat.addListener(new qc4(xc4Var, height, zx3Var, r3));
+                ofFloat.setDuration(130L);
+                ofFloat.setInterpolator(j63.g);
+                ofFloat.start();
+            }
+        } else if (!z2 || xc4Var.M == null) {
+            xc4Var.M = vc4Var.b;
+            xc4Var.a(vc4Var);
+        } else {
+            TextView textView = xc4Var.c;
+            ArrayList arrayList = xc4Var.e;
+            ArrayList arrayList2 = vc4Var.i;
+            ArrayList arrayList3 = vc4Var.l;
+            int size = arrayList2.size();
+            ?? r13 = xc4Var.d;
+            int i3 = 0;
+            boolean z4 = size == r13.size() && arrayList3.size() == arrayList.size();
+            while (true) {
+                if (!z4) {
+                    HashSet hashSet = new HashSet();
+                    int size2 = r13.size();
+                    int i4 = 0;
+                    while (i4 < size2) {
+                        Object obj = r13.get(i4);
+                        i4++;
+                        sc4 sc4Var = (sc4) obj;
+                        if (sc4Var.getTag() instanceof String) {
+                            hashSet.add((String) sc4Var.getTag());
+                        }
+                    }
+                    int height2 = xc4Var.getHeight();
+                    xc4Var.a(vc4Var);
+                    if (xc4Var.isAttachedToWindow() && height2 > 0 && xc4Var.J == null) {
+                        int size3 = r13.size();
+                        while (r3 < size3) {
+                            Object obj2 = r13.get(r3);
+                            r3++;
+                            sc4 sc4Var2 = (sc4) obj2;
+                            if (!hashSet.contains(sc4Var2.getTag())) {
+                                sc4Var2.setAlpha(0.0f);
+                            }
+                        }
+                        ValueAnimator valueAnimator5 = xc4Var.K;
+                        if (valueAnimator5 != null) {
+                            valueAnimator5.cancel();
+                        }
+                        xc4Var.H = height2;
+                        xc4Var.I = 0.0f;
+                        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+                        xc4Var.K = ofFloat2;
+                        ofFloat2.addUpdateListener(new tk(xc4Var, hashSet, (byte) 16));
+                        ofFloat2.addListener(new ei2(xc4Var, (byte) 25));
+                        ofFloat2.setDuration(320L);
+                        ofFloat2.setInterpolator(j63.h);
+                        ofFloat2.start();
+                    }
+                } else if (i3 < r13.size()) {
+                    boolean z5 = TextUtils.equals((String) ((sc4) r13.get(i3)).getTag(), ((tc4) arrayList2.get(i3)).a) && TextUtils.equals(((sc4) r13.get(i3)).getText().toString(), ((tc4) arrayList2.get(i3)).b.toString());
+                    i3++;
+                    z4 = z5;
+                } else {
+                    if (!TextUtils.equals(textView.getText(), vc4Var.c)) {
+                        String str = vc4Var.c;
+                        textView.animate().cancel();
+                        textView.animate().alpha(0.0f).setDuration(125L).withEndAction(new d24(xc4Var, str, (byte) 14)).start();
+                    }
+                    View view3 = xc4Var.h;
+                    if ((view3 instanceof jc4) && (bool = vc4Var.f) != null) {
+                        jc4 jc4Var = (jc4) view3;
+                        boolean booleanValue = bool.booleanValue();
+                        if (booleanValue != jc4Var.a) {
+                            long uptimeMillis = SystemClock.uptimeMillis();
+                            if (jc4Var.isAttachedToWindow()) {
+                                jc4Var.b = jc4Var.a;
+                                jc4Var.c = jc4Var.s;
+                                jc4Var.d = uptimeMillis;
+                            } else {
+                                jc4Var.d = -1L;
+                            }
+                            jc4Var.a = booleanValue;
+                            jc4Var.s = uptimeMillis;
+                            jc4Var.invalidate();
+                        }
+                    }
+                    xc4Var.setSubtitle(null);
+                    xc4Var.setClose(vc4Var.h);
+                    for (int i5 = 0; i5 < r13.size(); i5++) {
+                        ((sc4) r13.get(i5)).a(vc4Var.j.contains(((tc4) arrayList2.get(i5)).a), true);
+                    }
+                    for (int i6 = 0; i6 < arrayList.size(); i6++) {
+                        wc4 wc4Var = (wc4) arrayList.get(i6);
+                        rc4 rc4Var = (rc4) arrayList3.get(i6);
+                        if (!TextUtils.equals(wc4Var.getText(), rc4Var.a)) {
+                            wc4Var.setText(rc4Var.a);
+                        }
+                        wc4Var.setEnabled(true);
+                    }
+                }
+            }
+        }
+        Runnable runnable = vc4Var.m;
+        if (runnable == null || xc4Var.J != null) {
+            return;
+        }
+        if (!xc4Var.isAttachedToWindow() || xc4Var.getHeight() == 0) {
+            runnable.run();
+            return;
+        }
+        d24 d24Var = new d24(new boolean[1], runnable, (byte) 15);
+        ValueAnimator ofFloat3 = ValueAnimator.ofFloat(1.0f, 0.0f);
+        xc4Var.J = ofFloat3;
+        ofFloat3.addUpdateListener(new tk(xc4Var, d24Var, (byte) 17));
+        xc4Var.J.addListener(new ei2(d24Var, (byte) 23));
+        xc4Var.J.setDuration(380L);
+        xc4Var.J.setInterpolator(j63.h);
+        xc4Var.J.start();
+    }
+
+    @Override // qfc
+    public final boolean c(rfc rfcVar, rfc rfcVar2) {
+        return TextUtils.equals((String) rfcVar.I, (String) rfcVar2.I);
+    }
+
+    @Override // qfc
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
+        return new xc4(i, hvbVar, context);
+    }
+
+    @Override // qfc
+    public final boolean e(rfc rfcVar, rfc rfcVar2) {
+        return ((vc4) rfcVar.H).a.equals(((vc4) rfcVar2.H).a);
+    }
+
+    @Override // qfc
+    public final boolean f() {
+        return false;
     }
 }

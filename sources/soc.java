@@ -1,17 +1,24 @@
 // default package
 
-import android.text.TextPaint;
+import android.view.View;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class soc {
-    public int a;
-    public CharSequence b;
-    public int c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public abstract class soc {
+    public static tad a(View view) {
+        WindowInsets rootWindowInsets = view.getRootWindowInsets();
+        if (rootWindowInsets == null) {
+            return null;
+        }
+        tad h = tad.h(null, rootWindowInsets);
+        qad qadVar = h.a;
+        qadVar.r(h);
+        qadVar.d(view.getRootView());
+        return h;
+    }
 
-    public final int a(TextPaint textPaint) {
-        int ceil = (int) Math.ceil(gk5.h(this.b, textPaint));
-        this.c = ceil;
-        return Math.max(0, ceil);
+    public static void b(View view, int i, int i2) {
+        view.setScrollIndicators(i, i2);
     }
 }

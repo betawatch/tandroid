@@ -12,9 +12,9 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class m41 implements ub6, aw7, uq6, klc, y59 {
+public final class m41 implements ec6, jx7, fr6, zmc, g79 {
     public final /* synthetic */ byte a;
     public boolean b;
     public Object c;
@@ -24,26 +24,26 @@ public final class m41 implements ub6, aw7, uq6, klc, y59 {
         this.b = z || z2 || z3;
     }
 
-    @Override // ub6
-    public final void B(int i, int i2) {
+    @Override // jx7
+    public final void C0(Object obj) {
         this.b = true;
-        ((sc9) this.c).p(i, i2);
-    }
-
-    @Override // aw7
-    public final void E0(Object obj) {
-        this.b = true;
-        SignInHubActivity signInHubActivity = (SignInHubActivity) ((v59) this.c).b;
+        SignInHubActivity signInHubActivity = (SignInHubActivity) ((ct8) this.c).b;
         signInHubActivity.setResult(signInHubActivity.S, signInHubActivity.T);
         signInHubActivity.finish();
     }
 
-    @Override // uq6
-    public final boolean R(String str, MediaCodecInfo.CodecCapabilities codecCapabilities) {
+    @Override // ec6
+    public final void I(int i, int i2) {
+        this.b = true;
+        ((yd9) this.c).p(i, i2);
+    }
+
+    @Override // fr6
+    public final boolean L(String str, MediaCodecInfo.CodecCapabilities codecCapabilities) {
         return codecCapabilities.isFeatureRequired(str);
     }
 
-    @Override // uq6
+    @Override // fr6
     public final int V() {
         MediaCodecInfo[] mediaCodecInfoArr = (MediaCodecInfo[]) this.c;
         if (mediaCodecInfoArr == null) {
@@ -53,14 +53,14 @@ public final class m41 implements ub6, aw7, uq6, klc, y59 {
         return mediaCodecInfoArr.length;
     }
 
-    @Override // ub6
+    @Override // ec6
     public final void X(int i, int i2) {
         this.b = true;
-        ((sc9) this.c).q(i, i2);
+        ((yd9) this.c).q(i, i2);
     }
 
-    @Override // y59
-    public final void a(x59 x59Var, int i) {
+    @Override // g79
+    public final void a(f79 f79Var, int i) {
         StringBuilder sb = (StringBuilder) this.c;
         if (this.b) {
             this.b = false;
@@ -71,13 +71,13 @@ public final class m41 implements ub6, aw7, uq6, klc, y59 {
     }
 
     public final void b(int i) {
-        v2f.p(!this.b);
+        q4f.p(!this.b);
         ((SparseBooleanArray) this.c).append(i, true);
     }
 
-    public final void c(dn4 dn4Var) {
-        for (int i = 0; i < dn4Var.a.size(); i++) {
-            b(dn4Var.a(i));
+    public final void c(nn4 nn4Var) {
+        for (int i = 0; i < nn4Var.a.size(); i++) {
+            b(nn4Var.a(i));
         }
     }
 
@@ -87,7 +87,7 @@ public final class m41 implements ub6, aw7, uq6, klc, y59 {
         }
     }
 
-    @Override // uq6
+    @Override // fr6
     public final MediaCodecInfo e(int i) {
         MediaCodecInfo[] mediaCodecInfoArr = (MediaCodecInfo[]) this.c;
         if (mediaCodecInfoArr == null) {
@@ -97,10 +97,10 @@ public final class m41 implements ub6, aw7, uq6, klc, y59 {
         return mediaCodecInfoArr[i];
     }
 
-    public final dn4 f() {
-        v2f.p(!this.b);
+    public final nn4 f() {
+        q4f.p(!this.b);
         this.b = true;
-        return new dn4((SparseBooleanArray) this.c);
+        return new nn4((SparseBooleanArray) this.c);
     }
 
     public final void g() {
@@ -132,16 +132,16 @@ public final class m41 implements ub6, aw7, uq6, klc, y59 {
 
     public final boolean i(int i, CharSequence charSequence) {
         if (charSequence == null || i < 0 || charSequence.length() - i < 0) {
-            zf8.d();
+            ab8.i();
             return false;
         }
-        if (((hl2) this.c) == null) {
+        if (((gl2) this.c) == null) {
             return h();
         }
         char c = 2;
         for (int i2 = 0; i2 < i && c == 2; i2++) {
             byte directionality = Character.getDirectionality(charSequence.charAt(i2));
-            m41 m41Var = crb.a;
+            m41 m41Var = psb.a;
             if (directionality != 0) {
                 if (directionality != 1 && directionality != 2) {
                     switch (directionality) {
@@ -174,21 +174,21 @@ public final class m41 implements ub6, aw7, uq6, klc, y59 {
     }
 
     public final void k(char c) {
-        yk1 yk1Var = (yk1) this.c;
-        yk1Var.a(yk1Var.c, 1);
-        char[] cArr = yk1Var.b;
-        int i = yk1Var.c;
-        yk1Var.c = i + 1;
+        xk1 xk1Var = (xk1) this.c;
+        xk1Var.a(xk1Var.c, 1);
+        char[] cArr = xk1Var.b;
+        int i = xk1Var.c;
+        xk1Var.c = i + 1;
         cArr[i] = c;
     }
 
     public final void l(String str) {
         int i;
         str.getClass();
-        yk1 yk1Var = (yk1) this.c;
-        yk1Var.a(yk1Var.c, str.length() + 2);
-        char[] cArr = yk1Var.b;
-        int i2 = yk1Var.c;
+        xk1 xk1Var = (xk1) this.c;
+        xk1Var.a(xk1Var.c, str.length() + 2);
+        char[] cArr = xk1Var.b;
+        int i2 = xk1Var.c;
         int i3 = i2 + 1;
         cArr[i2] = '\"';
         int length = str.length();
@@ -197,91 +197,86 @@ public final class m41 implements ub6, aw7, uq6, klc, y59 {
         int i5 = i3;
         while (i5 < i4) {
             char c = cArr[i5];
-            byte[] bArr = wib.b;
+            byte[] bArr = jkb.b;
             if (c < bArr.length && bArr[c] != 0) {
                 int length2 = str.length();
                 for (int i6 = i5 - i3; i6 < length2; i6++) {
-                    yk1Var.a(i5, 2);
+                    xk1Var.a(i5, 2);
                     char charAt = str.charAt(i6);
-                    byte[] bArr2 = wib.b;
+                    byte[] bArr2 = jkb.b;
                     if (charAt < bArr2.length) {
                         byte b = bArr2[charAt];
                         if (b == 0) {
                             i = i5 + 1;
-                            yk1Var.b[i5] = charAt;
+                            xk1Var.b[i5] = charAt;
                         } else {
                             if (b == 1) {
-                                String str2 = wib.a[charAt];
+                                String str2 = jkb.a[charAt];
                                 str2.getClass();
-                                yk1Var.a(i5, str2.length());
-                                str2.getChars(0, str2.length(), yk1Var.b, i5);
+                                xk1Var.a(i5, str2.length());
+                                str2.getChars(0, str2.length(), xk1Var.b, i5);
                                 int length3 = str2.length() + i5;
-                                yk1Var.c = length3;
+                                xk1Var.c = length3;
                                 i5 = length3;
                             } else {
-                                char[] cArr2 = yk1Var.b;
+                                char[] cArr2 = xk1Var.b;
                                 cArr2[i5] = '\\';
                                 cArr2[i5 + 1] = (char) b;
                                 i5 += 2;
-                                yk1Var.c = i5;
+                                xk1Var.c = i5;
                             }
                         }
                     } else {
                         i = i5 + 1;
-                        yk1Var.b[i5] = charAt;
+                        xk1Var.b[i5] = charAt;
                     }
                     i5 = i;
                 }
-                yk1Var.a(i5, 1);
-                yk1Var.b[i5] = '\"';
-                yk1Var.c = i5 + 1;
+                xk1Var.a(i5, 1);
+                xk1Var.b[i5] = '\"';
+                xk1Var.c = i5 + 1;
                 return;
             }
             i5++;
         }
         cArr[i4] = '\"';
-        yk1Var.c = i4 + 1;
+        xk1Var.c = i4 + 1;
     }
 
-    @Override // ub6
-    public final void m0(int i, int i2) {
-        ((sc9) this.c).n(i, i2, null);
-    }
-
-    public final void o(a0f a0fVar) {
+    public final void o(r1f r1fVar) {
         if (this.b) {
-            gsd.h("BillingLogger", "Skipping logging since initialization failed.");
+            wtd.h("BillingLogger", "Skipping logging since initialization failed.");
             return;
         }
         try {
-            ((fbc) this.c).a(na0.a(a0fVar), new knb((byte) 20));
+            ((tcc) this.c).a(na0.a(r1fVar), new xob((byte) 27));
         } catch (Throwable unused) {
-            gsd.h("BillingLogger", "logging failed.");
+            wtd.h("BillingLogger", "logging failed.");
         }
     }
 
-    @Override // klc
-    public final void onError(mlc mlcVar, Exception exc) {
+    @Override // zmc
+    public final void onError(bnc bncVar, Exception exc) {
         View findViewWithTag;
         PhotoViewer photoViewer = (PhotoViewer) this.c;
-        if (photoViewer.G2 == mlcVar) {
-            ve4.g(exc, true);
+        if (photoViewer.G2 == bncVar) {
+            ef4.g(exc, true);
             ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = photoViewer.p0.b;
             if (actionBarPopupWindow$ActionBarPopupWindowLayout == null || (findViewWithTag = actionBarPopupWindow$ActionBarPopupWindowLayout.findViewWithTag(10)) == null || findViewWithTag.getVisibility() != 0) {
                 return;
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, photoViewer.w2, photoViewer.E);
-            String M0 = qf6.M0(R.string.AppName, "AppName");
+            String M0 = ag6.M0(R.string.AppName, "AppName");
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = M0;
-            qdVar.U = qf6.M0(2131752535, null);
-            alertDialog$Builder.j(qf6.M0(2131747531, "Open"), new i48((Object) this, (byte) 6));
-            alertDialog$Builder.g(qf6.M0(2131752562, "Cancel"), null);
+            qdVar.U = ag6.M0(2131752535, null);
+            alertDialog$Builder.j(ag6.M0(2131747491, "Open"), new r58((Object) this, (byte) 6));
+            alertDialog$Builder.g(ag6.M0(2131752562, "Cancel"), null);
             photoViewer.b2(alertDialog$Builder);
         }
     }
 
-    @Override // klc
+    @Override // zmc
     public final void onRenderedFirstFrame() {
         PhotoViewer photoViewer = (PhotoViewer) this.c;
         byte b = 1;
@@ -291,37 +286,37 @@ public final class m41 implements ub6, aw7, uq6, klc, y59 {
         }
         if (!photoViewer.E2) {
             photoViewer.D0();
-            photoViewer.q(false);
+            photoViewer.r(false);
         }
         if (photoViewer.F2 != null) {
-            mlc mlcVar = photoViewer.G2;
-            if (mlcVar == null || !mlcVar.X) {
-                pl.f3(new eh8(this, b), 64L);
+            bnc bncVar = photoViewer.G2;
+            if (bncVar == null || !bncVar.X) {
+                pl.f3(new li8(this, b), 64L);
             }
         }
     }
 
-    @Override // klc
+    @Override // zmc
     public final void onStateChanged(boolean z, int i) {
-        mlc mlcVar;
+        bnc bncVar;
         int i2;
-        pkc pkcVar;
+        emc emcVar;
         PhotoViewer photoViewer = (PhotoViewer) this.c;
-        mlc mlcVar2 = photoViewer.G2;
-        if (mlcVar2 != null) {
-            mlcVar2.s0(to.w() || photoViewer.r);
+        bnc bncVar2 = photoViewer.G2;
+        if (bncVar2 != null) {
+            bncVar2.s0(to.w() || photoViewer.r);
         }
-        if (this.b && (mlcVar = photoViewer.G2) != null && mlcVar.U() != -9223372036854775807L) {
+        if (this.b && (bncVar = photoViewer.G2) != null && bncVar.U() != -9223372036854775807L) {
             this.b = false;
             if (photoViewer.X6.isEmpty() && photoViewer.d7.isEmpty() && photoViewer.Z6.isEmpty() && !photoViewer.g7.isEmpty() && (i2 = photoViewer.P4) >= 0 && i2 < photoViewer.g7.size()) {
                 Object obj = photoViewer.g7.get(photoViewer.P4);
-                if (obj instanceof ms6) {
-                    ms6 ms6Var = (ms6) obj;
-                    if (ms6Var.b && (pkcVar = ms6Var.s) != null) {
-                        photoViewer.G2.o0((long) (pkcVar.d * r2.U()));
-                        og8 og8Var = photoViewer.Y7;
-                        if (og8Var != null) {
-                            og8Var.setProgress(ms6Var.s.d);
+                if (obj instanceof ws6) {
+                    ws6 ws6Var = (ws6) obj;
+                    if (ws6Var.b && (emcVar = ws6Var.s) != null) {
+                        photoViewer.G2.o0((long) (emcVar.d * r2.U()));
+                        vh8 vh8Var = photoViewer.Y7;
+                        if (vh8Var != null) {
+                            vh8Var.setProgress(ws6Var.s.d);
                         }
                     }
                 }
@@ -330,17 +325,17 @@ public final class m41 implements ub6, aw7, uq6, klc, y59 {
         photoViewer.M2(i, z);
     }
 
-    @Override // klc
+    @Override // zmc
     public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
         return false;
     }
 
-    @Override // klc
+    @Override // zmc
     public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        pl.e3(new eh8(this, (byte) 0));
+        pl.e3(new li8(this, (byte) 0));
     }
 
-    @Override // klc
+    @Override // zmc
     public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
         PhotoViewer photoViewer = (PhotoViewer) this.c;
         if (photoViewer.z2 != null) {
@@ -350,18 +345,18 @@ public final class m41 implements ub6, aw7, uq6, klc, y59 {
             float f3 = i2;
             photoViewer.W = (int) (f * f3);
             photoViewer.I0();
-            gh8 gh8Var = photoViewer.z2;
+            ni8 ni8Var = photoViewer.z2;
             float f4 = i2 == 0 ? 1.0f : f2 / f3;
             byte b = 0;
-            gh8Var.a(f4, 0);
-            if (photoViewer.C2 instanceof lkc) {
-                ((lkc) photoViewer.C2).setHDRInfo(photoViewer.G2.V(null));
-                lkc lkcVar = (lkc) photoViewer.C2;
-                lkcVar.d = i4;
-                lkcVar.e = i2;
-                mi4 mi4Var = lkcVar.b;
-                if (mi4Var != null) {
-                    mi4Var.postRunnable(new ii4(mi4Var, i4, i2, b));
+            ni8Var.a(f4, 0);
+            if (photoViewer.C2 instanceof amc) {
+                ((amc) photoViewer.C2).setHDRInfo(photoViewer.G2.V(null));
+                amc amcVar = (amc) photoViewer.C2;
+                amcVar.d = i4;
+                amcVar.e = i2;
+                vi4 vi4Var = amcVar.b;
+                if (vi4Var != null) {
+                    vi4Var.postRunnable(new si4(vi4Var, i4, i2, b));
                 }
                 if (photoViewer.d2 == 1) {
                     photoViewer.I1();
@@ -371,28 +366,33 @@ public final class m41 implements ub6, aw7, uq6, klc, y59 {
         }
     }
 
-    @Override // ub6
-    public final void q(int i, int i2) {
+    @Override // ec6
+    public final void s(int i, int i2) {
         this.b = true;
-        ((sc9) this.c).j(i, i2);
-    }
-
-    @Override // uq6
-    public final boolean t(String str, String str2, MediaCodecInfo.CodecCapabilities codecCapabilities) {
-        return codecCapabilities.isFeatureSupported(str);
+        ((yd9) this.c).j(i, i2);
     }
 
     public final String toString() {
         switch (this.a) {
             case 6:
-                return ((v59) this.c).toString();
+                return ((ct8) this.c).toString();
             default:
                 return super.toString();
         }
     }
 
-    @Override // uq6
-    public final boolean v0() {
+    @Override // fr6
+    public final boolean v(String str, String str2, MediaCodecInfo.CodecCapabilities codecCapabilities) {
+        return codecCapabilities.isFeatureSupported(str);
+    }
+
+    @Override // ec6
+    public final void w0(int i, int i2) {
+        ((yd9) this.c).n(i, i2, null);
+    }
+
+    @Override // fr6
+    public final boolean x0() {
         return true;
     }
 
@@ -419,29 +419,29 @@ public final class m41 implements ub6, aw7, uq6, klc, y59 {
     }
 
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public m41(hl2 hl2Var, boolean z) {
-        this((byte) 11, (Object) hl2Var, false);
+    public m41(gl2 gl2Var, boolean z) {
+        this((byte) 11, (Object) gl2Var, false);
         this.a = (byte) 11;
         this.b = z;
     }
 
-    public m41(gn6 gn6Var, boolean z) {
+    public m41(qn6 qn6Var, boolean z) {
         this.a = (byte) 7;
-        this.c = gn6Var;
+        this.c = qn6Var;
         this.b = z;
     }
 
-    public m41(efd efdVar, v59 v59Var) {
+    public m41(tgd tgdVar, ct8 ct8Var) {
         this.a = (byte) 6;
         this.b = false;
-        this.c = v59Var;
+        this.c = ct8Var;
     }
 
-    @Override // klc
+    @Override // zmc
     public final void onSeekFinished(ck ckVar) {
     }
 
-    @Override // klc
+    @Override // zmc
     public final void onSeekStarted(ck ckVar) {
     }
 
@@ -449,19 +449,19 @@ public final class m41 implements ub6, aw7, uq6, klc, y59 {
         this.a = b;
     }
 
-    @Override // klc
+    @Override // zmc
     public final void onRenderedFirstFrame(ck ckVar) {
         long j = ckVar.e;
         PhotoViewer photoViewer = (PhotoViewer) this.c;
         if (j == photoViewer.d8) {
             photoViewer.c8 = j;
             photoViewer.d8 = -1L;
-            photoViewer.n();
+            photoViewer.o();
         }
         if (photoViewer.F2 != null) {
-            mlc mlcVar = photoViewer.G2;
-            if (mlcVar == null || !mlcVar.X) {
-                pl.f3(new eh8(this, (byte) 2), 64L);
+            bnc bncVar = photoViewer.G2;
+            if (bncVar == null || !bncVar.X) {
+                pl.f3(new li8(this, (byte) 2), 64L);
             }
         }
     }

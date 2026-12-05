@@ -1,26 +1,38 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class h2e extends c4 {
-    public static final Parcelable.Creator<h2e> CREATOR = new z0e((byte) 3);
-    public final int a;
-    public final zjd b;
+public final class h2e extends afe {
+    private static final h2e zzb;
+    private int zzd;
+    private l3e zze;
+    private l3e zzf;
+    private int zzg;
 
-    public h2e(int i, zjd zjdVar) {
-        this.a = i;
-        this.b = zjdVar;
+    static {
+        h2e h2eVar = new h2e();
+        zzb = h2eVar;
+        afe.k(h2e.class, h2eVar);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        v4f.k(parcel, 3, this.b, i);
-        v4f.s(parcel, r);
+    @Override // afe
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new rne(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", "zzf", "zzg", w3e.b});
+        }
+        if (i2 == 3) {
+            return new h2e();
+        }
+        if (i2 == 4) {
+            return new c2e(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

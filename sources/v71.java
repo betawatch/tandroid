@@ -2,7 +2,7 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class v71 extends y61 {
     public final /* synthetic */ w71 f0;
@@ -17,7 +17,7 @@ public final class v71 extends y61 {
     public final void c(int i, boolean z) {
         y71 y71Var = (y71) this.f0.f;
         if (!z) {
-            y71Var.b.t1();
+            y71Var.b.s1();
             return;
         }
         int i2 = -1;
@@ -38,9 +38,9 @@ public final class v71 extends y61 {
             }
         }
         if (i2 >= 0) {
-            y71Var.b.k1(new ge(i2, (byte) 2), 0, true);
+            y71Var.b.j1(new ge(i2, (byte) 2), 0, true);
         } else {
-            y71Var.b.t1();
+            y71Var.b.s1();
         }
     }
 }

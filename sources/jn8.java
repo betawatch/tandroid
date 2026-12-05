@@ -1,64 +1,105 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.R;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jn8 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ pn8 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ TLRPC.PollAnswer d;
-    public final /* synthetic */ e e;
-    public final /* synthetic */ ArrayList f;
+public final class jn8 extends yn8 implements sa4 {
+    public final dn0 d;
+    public final int[] e;
+    public final Drawable f;
+    public final TextPaint h;
+    public StaticLayout n;
+    public int r;
+    public int s;
 
-    public /* synthetic */ jn8(pn8 pn8Var, boolean z, TLRPC.PollAnswer pollAnswer, e eVar, ArrayList arrayList) {
-        this.b = pn8Var;
-        this.c = z;
-        this.d = pollAnswer;
-        this.e = eVar;
-        this.f = arrayList;
+    public jn8(Context context, hvb hvbVar) {
+        super(hvbVar);
+        this.d = new dn0(0, this, j63.h, 320L, false);
+        this.e = new int[]{R.attr.state_enabled, R.attr.state_pressed};
+        this.f = a10.e(context, org.telegram.messenger.beta.R.drawable.outline_poll_add_24);
+        this.h = new TextPaint(lvb.P2);
+        int v0 = lvb.v0(lvb.i6, hvbVar);
+        if (this.b != v0) {
+            lvb.F1(this.a, v0, false);
+            this.b = v0;
+        }
+        b();
+        c();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.f;
-        e eVar = this.e;
-        TLRPC.PollAnswer pollAnswer = this.d;
-        boolean z = this.c;
-        pn8 pn8Var = this.b;
-        switch (b) {
-            case 0:
-                if (z) {
-                    arrayList.remove(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(pn8Var.I, arrayList, null);
-                } else {
-                    eVar.getSendMessagesHelper().v0(pn8Var.I, null, null);
-                }
-                pn8Var.b(true);
-                break;
-            default:
-                if (z) {
-                    arrayList.add(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(pn8Var.I, arrayList, null);
-                } else {
-                    ArrayList arrayList2 = new ArrayList(1);
-                    arrayList2.add(pollAnswer);
-                    eVar.getSendMessagesHelper().v0(pn8Var.I, arrayList2, null);
-                }
-                pn8Var.b(true);
-                break;
+    @Override // sa4
+    public final void A(int i, float f, float f2, ta4 ta4Var) {
+        b();
+        c();
+        invalidateSelf();
+    }
+
+    @Override // yn8
+    public final void a(int i) {
+        this.a.setAlpha(i);
+        b();
+        c();
+    }
+
+    public final void b() {
+        this.f.setAlpha((int) ((1.0f - this.d.e) * this.c));
+    }
+
+    public final void c() {
+        this.h.setAlpha((int) ((1.0f - this.d.e) * this.c));
+    }
+
+    public final void d(boolean z, boolean z2) {
+        this.d.a(z, z2);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        this.a.draw(canvas);
+        et3.b(canvas, this.f, 1.0f - this.d.e);
+        if (this.n != null) {
+            canvas.save();
+            canvas.translate(pl.M(44.0f) + bounds.left, pl.M(13.66f) + bounds.top);
+            this.n.draw(canvas);
+            canvas.restore();
         }
     }
 
-    public /* synthetic */ jn8(pn8 pn8Var, boolean z, e eVar, ArrayList arrayList, TLRPC.PollAnswer pollAnswer) {
-        this.b = pn8Var;
-        this.c = z;
-        this.e = eVar;
-        this.f = arrayList;
-        this.d = pollAnswer;
+    public final void e(int i) {
+        if (this.s != i) {
+            this.s = i;
+            this.h.setColor(i);
+            this.f.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+            c();
+        }
+    }
+
+    @Override // yn8, android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        float exactCenterY = rect.exactCenterY();
+        float M = pl.M(22.33f) + rect.left;
+        pl.M(27.0f);
+        et3.d(this.f, M, exactCenterY, 17);
+        int width = rect.width() - pl.M(56.0f);
+        if (this.n == null || this.r != width) {
+            this.r = width;
+            this.n = new StaticLayout(ag6.M0(2131746858, null), this.h, width, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        }
+    }
+
+    @Override // sa4
+    public final void J(float f, int i) {
     }
 }

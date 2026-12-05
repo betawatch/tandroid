@@ -1,33 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class v52 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d62 b;
-    public final /* synthetic */ tn5 c;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ v52(d62 d62Var, tn5 tn5Var, byte b) {
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class v52 implements pj {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c62 b;
+    public final /* synthetic */ TLRPC.TL_messageMediaVenue c;
+
+    public /* synthetic */ v52(c62 c62Var, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, byte b) {
         this.a = b;
-        this.b = d62Var;
-        this.c = tn5Var;
+        this.b = c62Var;
+        this.c = tL_messageMediaVenue;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // pj
+    public final void y(int i, int i2, boolean z) {
         byte b = this.a;
-        tn5 tn5Var = this.c;
-        d62 d62Var = this.b;
+        c62 c62Var = this.b;
         switch (b) {
             case 0:
-                try {
-                    ((sn2) tn5Var).w();
-                } catch (Exception unused) {
-                }
-                pl.e3(new v52(d62Var, tn5Var, (byte) 1));
+                c62Var.F0.b(this.c, c62Var.G0, z, i, 0L);
+                c62Var.d.W(true);
                 break;
             default:
-                d62Var.i0(tn5Var);
+                c62Var.F0.b(this.c, c62Var.G0, z, i, 0L);
+                c62Var.d.W(true);
                 break;
         }
     }

@@ -1,21 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class a1f {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.RandomAccess;
 
-    public /* synthetic */ a1f(o0f o0fVar) {
-        this.a = o0fVar.a;
-        this.b = o0fVar.b;
-        this.c = o0fVar.c;
-        this.d = o0fVar.d;
-        this.e = o0fVar.e;
-        this.f = o0fVar.f;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public abstract class a1f {
+    public static ArrayList a(Object... objArr) {
+        int length = objArr.length;
+        u4e.b(length, "arraySize");
+        ArrayList arrayList = new ArrayList(kye.d(length + 5 + (length / 10)));
+        Collections.addAll(arrayList, objArr);
+        return arrayList;
+    }
+
+    public static AbstractList b(List list, fv4 fv4Var) {
+        return list instanceof RandomAccess ? new pc6(list, fv4Var) : new qc6(list, fv4Var);
     }
 }

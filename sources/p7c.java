@@ -1,73 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class p7c {
-    public final boolean a;
-    public final String b;
-    public final u7c c;
-    public final short d;
-    public final byte[] e;
+import j$.util.Objects;
+import java.util.ArrayList;
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x004d, code lost:
-    
-        if (r6.equals("cbc1") == false) goto L25;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public p7c(boolean z, String str, int i, byte[] bArr, int i2, int i3, byte[] bArr2) {
-        char c = 0;
-        int i4 = 1;
-        v2f.f((i == 0) ^ (bArr2 == null));
-        this.a = z;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class p7c implements akc {
+    public final /* synthetic */ z7c a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Boolean d;
+
+    public /* synthetic */ p7c(z7c z7cVar, String str, long j, Boolean bool) {
+        this.a = z7cVar;
         this.b = str;
-        this.d = i;
-        this.e = bArr2;
-        if (str != null) {
-            switch (str.hashCode()) {
-                case 3046605:
-                    break;
-                case 3046671:
-                    if (str.equals("cbcs")) {
-                        c = 1;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 3049879:
-                    if (str.equals("cenc")) {
-                        c = 2;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                case 3049895:
-                    if (str.equals("cens")) {
-                        c = 3;
-                        break;
-                    }
-                    c = 65535;
-                    break;
-                default:
-                    c = 65535;
-                    break;
-            }
-            switch (c) {
-                case 0:
-                case 1:
-                    i4 = 2;
-                    break;
-                case 2:
-                case 3:
-                    break;
-                default:
-                    amd.f("TrackEncryptionBox", "Unsupported protection scheme type '" + str + "'. Assuming AES-CTR crypto mode.");
-                    break;
+        this.c = j;
+        this.d = bool;
+    }
+
+    @Override // akc
+    public final void a(Object obj, Object obj2, Object obj3) {
+        ArrayList arrayList = (ArrayList) obj;
+        d6c d6cVar = (d6c) obj2;
+        Integer num = (Integer) obj3;
+        z7c z7cVar = this.a;
+        ArrayList arrayList2 = z7cVar.N;
+        z7cVar.O = 0;
+        if (this.b.equals(z7cVar.M)) {
+            if (this.c == z7cVar.V) {
+                if (Objects.equals(this.d, z7cVar.W)) {
+                    arrayList2.addAll(arrayList);
+                    z7cVar.Q = d6cVar;
+                    z7cVar.R = d6cVar == null || arrayList2.size() >= num.intValue();
+                    z7cVar.n();
+                }
             }
         }
-        this.c = new u7c(i4, i2, i3, bArr);
     }
 }

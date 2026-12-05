@@ -3,9 +3,9 @@
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.PeerConnectionFactory;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class km0 implements lm0, ac6, v17, lv2, NativeLifecycleLock.NativePointerCallable {
+public final /* synthetic */ class km0 implements lm0, kc6, f27, kv2, NativeLifecycleLock.NativePointerCallable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
     public final /* synthetic */ int c;
@@ -16,21 +16,21 @@ public final /* synthetic */ class km0 implements lm0, ac6, v17, lv2, NativeLife
         this.c = i2;
     }
 
-    @Override // lv2
+    @Override // kv2
     public final void accept(Object obj) {
         switch (this.a) {
             case 4:
-                ((ul8) obj).J(this.b, this.c);
+                ((bn8) obj).J(this.b, this.c);
                 break;
             default:
-                ((ul8) obj).s0(this.b, this.c);
+                ((bn8) obj).s0(this.b, this.c);
                 break;
         }
     }
 
-    @Override // v17
-    public final void b(t07 t07Var, int i) {
-        t07Var.c(i, this.b, this.c);
+    @Override // f27
+    public final void b(e17 e17Var, int i) {
+        e17Var.c(i, this.b, this.c);
     }
 
     @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
@@ -40,20 +40,20 @@ public final /* synthetic */ class km0 implements lm0, ac6, v17, lv2, NativeLife
         return lambda$startAecDump$10;
     }
 
-    @Override // ac6
+    @Override // kc6
     public final void invoke(Object obj) {
         switch (this.a) {
             case 1:
-                ((hl8) obj).M(this.b, this.c);
+                ((om8) obj).M(this.b, this.c);
                 break;
             default:
-                ((hl8) obj).M(this.b, this.c);
+                ((om8) obj).M(this.b, this.c);
                 break;
         }
     }
 
     @Override // lm0
-    public final int l(stb stbVar, boolean z) {
+    public final int k(hvb hvbVar, boolean z) {
         return z ? this.b : this.c;
     }
 }

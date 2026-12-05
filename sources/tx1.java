@@ -1,83 +1,305 @@
 // default package
 
-import android.util.Property;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class tx1 extends Property {
+public final class tx1 extends FrameLayout {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ChatActivityEnterView b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tx1(ChatActivityEnterView chatActivityEnterView, byte b) {
-        super(Float.class, "attach_scale");
+    public /* synthetic */ tx1(ChatActivityEnterView chatActivityEnterView, Context context, byte b) {
+        super(context);
         this.a = b;
-        switch (b) {
-            case 1:
-                this.b = chatActivityEnterView;
-                super(Float.class, "emoji_button_alpha");
-                break;
-            case 2:
-                this.b = chatActivityEnterView;
-                super(Float.class, "attach_layout_translation_x");
-                break;
+        this.b = chatActivityEnterView;
+    }
+
+    public final /* synthetic */ Boolean a(Canvas canvas, View view, long j) {
+        return Boolean.valueOf(super.drawChild(canvas, view, j));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        float f2;
+        RectF rectF;
+        hm0 hm0Var;
+        switch (this.a) {
             case 3:
-                this.b = chatActivityEnterView;
-                super(Float.class, "message_text_translation_x");
-                break;
-            case 4:
-                this.b = chatActivityEnterView;
-                super(Float.class, "emoji_button_scale");
+                ChatActivityEnterView chatActivityEnterView = this.b;
+                if (chatActivityEnterView.J1) {
+                    float f3 = chatActivityEnterView.O1;
+                    float f4 = 0.0f;
+                    if (f3 > 0.0f) {
+                        Paint paint = chatActivityEnterView.N1;
+                        int[] iArr = chatActivityEnterView.R1;
+                        int[] iArr2 = chatActivityEnterView.Q1;
+                        float f5 = 1.0f;
+                        float i = Utilities.i(f3 * 1.25f, 1.0f, 0.0f);
+                        float i2 = Utilities.i((f3 - 0.18f) * 1.25f, 1.0f, 0.0f);
+                        float height = getHeight();
+                        float min = Math.min(height - pl.M(44.0f), chatActivityEnterView.d1(this));
+                        float width = getWidth() - pl.M(2.5f);
+                        dy1 dy1Var = chatActivityEnterView.K0;
+                        int i3 = 0;
+                        if (dy1Var == null || dy1Var.getVisibility() != 0) {
+                            f = 44.0f;
+                        } else {
+                            f = 44.0f;
+                            RectF rectF2 = pl.P;
+                            dy1Var.e(rectF2);
+                            dy1Var.getLocationInWindow(iArr2);
+                            getLocationInWindow(iArr);
+                            float f6 = (iArr2[0] - iArr[0]) + rectF2.left;
+                            if (f6 > pl.M(120.0f)) {
+                                width = f6 - pl.M(6.0f);
+                            }
+                        }
+                        float f7 = 22.0f;
+                        if (chatActivityEnterView.L1 == null && chatActivityEnterView.K1 != null) {
+                            ob2 F0 = chatActivityEnterView.F0();
+                            zl0 zl0Var = (F0 == null || (hm0Var = F0.r) == null) ? null : hm0Var.w;
+                            if (zl0Var != null) {
+                                hm0 c = chatActivityEnterView.K1.c(this, zl0Var, false);
+                                chatActivityEnterView.L1 = c;
+                                c.s(pl.M(22.0f));
+                                hm0 c2 = chatActivityEnterView.K1.c(this, zl0Var, false);
+                                chatActivityEnterView.M1 = c2;
+                                c2.s(pl.M(22.0f));
+                            }
+                        }
+                        while (i3 < 2) {
+                            float f8 = i3 == 0 ? i : i2;
+                            if (f8 <= f4) {
+                                f2 = f7;
+                            } else {
+                                if (i3 == 0) {
+                                    rectF = pl.P;
+                                    f2 = f7;
+                                    rectF.set(f4, height - pl.M(f), pl.M(f), height);
+                                } else {
+                                    f2 = f7;
+                                    rectF = pl.P;
+                                    rectF.set(pl.M(48.0f), min, width, height);
+                                }
+                                float T1 = pl.T1(0.92f, f5, f8);
+                                canvas.save();
+                                canvas.scale(T1, T1, rectF.centerX(), height - (pl.M(f) / 2.0f));
+                                hm0 hm0Var2 = i3 == 0 ? chatActivityEnterView.L1 : chatActivityEnterView.M1;
+                                if (hm0Var2 != null) {
+                                    hm0Var2.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+                                    hm0Var2.setAlpha((int) (f8 * 255.0f));
+                                    hm0Var2.draw(canvas);
+                                } else {
+                                    paint.setColor(lvb.p1(f8, chatActivityEnterView.I0(lvb.Je)));
+                                    canvas.drawRoundRect(rectF, pl.M(f2), pl.M(f2), paint);
+                                }
+                                canvas.restore();
+                            }
+                            i3++;
+                            f7 = f2;
+                            f4 = 0.0f;
+                            f5 = 1.0f;
+                        }
+                    }
+                }
+                super.dispatchDraw(canvas);
                 break;
             default:
-                this.b = chatActivityEnterView;
+                super.dispatchDraw(canvas);
                 break;
         }
     }
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 0:
-                return Float.valueOf(chatActivityEnterView.F);
-            case 1:
-                return Float.valueOf(chatActivityEnterView.n);
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchHoverEvent(MotionEvent motionEvent) {
+        switch (this.a) {
             case 2:
-                return Float.valueOf(chatActivityEnterView.y);
-            case 3:
-                return Float.valueOf(chatActivityEnterView.H);
+                if (motionEvent.getAction() != 10) {
+                    float x = motionEvent.getX();
+                    float y = motionEvent.getY();
+                    for (int i = 0; i < getChildCount(); i++) {
+                        View childAt = getChildAt(i);
+                        if (childAt.getVisibility() == 0 && childAt.getAlpha() > 0.0f) {
+                            float x2 = childAt.getX() + childAt.getWidth();
+                            if (x >= (childAt == this.b.K0 ? x2 - r6.l() : childAt.getX()) && x < x2 && y >= childAt.getY() && y < childAt.getY() + childAt.getHeight()) {
+                            }
+                        }
+                    }
+                    return false;
+                }
+                return super.dispatchHoverEvent(motionEvent);
             default:
-                return Float.valueOf(chatActivityEnterView.h);
+                return super.dispatchHoverEvent(motionEvent);
         }
     }
 
-    @Override // android.util.Property
-    public final void set(Object obj, Object obj2) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         byte b = this.a;
         ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
-                chatActivityEnterView.F = ((Float) obj2).floatValue();
-                chatActivityEnterView.r2();
-                break;
+                fw1 fw1Var = chatActivityEnterView.l0;
+                return (fw1Var == null || fw1Var.getVisibility() != 0) ? super.dispatchTouchEvent(motionEvent) : chatActivityEnterView.l0.dispatchTouchEvent(motionEvent);
             case 1:
-                chatActivityEnterView.n = ((Float) obj2).floatValue();
-                chatActivityEnterView.w2();
-                break;
+            default:
+                return super.dispatchTouchEvent(motionEvent);
             case 2:
-                chatActivityEnterView.y = ((Float) obj2).floatValue();
-                chatActivityEnterView.r2();
-                break;
+                if (!chatActivityEnterView.K || chatActivityEnterView.W7 == 2) {
+                    return false;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(final Canvas canvas, final View view, final long j) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 1:
+                if (view != null && view == chatActivityEnterView.F0) {
+                    return chatActivityEnterView.x0(canvas, new xjc() { // from class: ux1
+                        @Override // xjc
+                        public final Object run() {
+                            return tx1.this.a(canvas, view, j);
+                        }
+                    });
+                }
+                if (chatActivityEnterView.k6 && view == chatActivityEnterView.f1) {
+                    return true;
+                }
+                return super.drawChild(canvas, view, j);
+            case 2:
+                if (view == chatActivityEnterView.K0 && chatActivityEnterView.i0) {
+                    return true;
+                }
+                return super.drawChild(canvas, view, j);
+            default:
+                return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        switch (this.a) {
             case 3:
-                chatActivityEnterView.H = ((Float) obj2).floatValue();
-                chatActivityEnterView.A2();
+                return !this.b.J1 && super.hasOverlappingRendering();
+            default:
+                return super.hasOverlappingRendering();
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 1:
+                super.onLayout(z, i, i2, i3, i4);
+                HashMap hashMap = this.b.C0;
+                if (!hashMap.isEmpty()) {
+                    for (int i5 = 0; i5 < getChildCount(); i5++) {
+                        View childAt = getChildAt(i5);
+                        Float f = (Float) hashMap.get(childAt);
+                        if (f != null) {
+                            childAt.setTranslationX(f.floatValue() - childAt.getLeft());
+                            childAt.animate().translationX(0.0f).setDuration(150L).setInterpolator(j63.f).start();
+                        }
+                    }
+                    hashMap.clear();
+                    break;
+                }
                 break;
             default:
-                chatActivityEnterView.h = ((Float) obj2).floatValue();
-                chatActivityEnterView.w2();
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        j63 j63Var;
+        switch (this.a) {
+            case 1:
+                super.onMeasure(i, i2);
+                int max = Math.max(pl.M(44.0f), getMeasuredHeight());
+                ChatActivityEnterView chatActivityEnterView = this.b;
+                ta4 ta4Var = chatActivityEnterView.L7;
+                float f = ta4Var.f;
+                if (f > 0.0f) {
+                    if (ta4Var.h) {
+                        f = ta4Var.g;
+                    }
+                    float f2 = max;
+                    if (f != f2) {
+                        ta4Var.d = chatActivityEnterView.G0();
+                        ta4Var.e = (byte) 0;
+                        j63 j63Var2 = pc2.V;
+                        if (chatActivityEnterView.F1 > 0 && SystemClock.uptimeMillis() < chatActivityEnterView.F1 && (j63Var = chatActivityEnterView.G1) != null) {
+                            j63Var2 = j63Var;
+                        }
+                        ta4Var.c = j63Var2;
+                    }
+                    ta4Var.a(f2);
+                } else {
+                    ta4Var.c(max);
+                }
+                chatActivityEnterView.T();
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 2:
+                super.onSizeChanged(i, i2, i3, i4);
+                setPivotX(i - pl.M(22.0f));
+                setPivotY(i2 - pl.M(22.0f));
+                break;
+            default:
+                super.onSizeChanged(i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 2:
+                ChatActivityEnterView chatActivityEnterView = this.b;
+                if (!chatActivityEnterView.K || chatActivityEnterView.W7 == 2) {
+                    return false;
+                }
+                return super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 3:
+                super.setVisibility(i);
+                this.b.F2(true);
+                break;
+            default:
+                super.setVisibility(i);
                 break;
         }
     }

@@ -1,54 +1,59 @@
 // default package
 
-import java.io.Serializable;
-import java.util.List;
+import android.content.Context;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class wo8 implements vo8, Serializable {
-    public final List a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class wo8 extends ld2 {
+    public final /* synthetic */ byte Pd;
+    public final /* synthetic */ int Qd;
+    public final /* synthetic */ int Rd;
 
-    public wo8(List list) {
-        this.a = list;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ wo8(Context context, int i, hvb hvbVar, int i2, int i3, byte b) {
+        super(context, i, false, null, hvbVar);
+        this.Pd = b;
+        this.Qd = i2;
+        this.Rd = i3;
     }
 
-    @Override // vo8
-    public final boolean apply(Object obj) {
-        int i = 0;
-        while (true) {
-            List list = this.a;
-            if (i >= list.size()) {
-                return true;
-            }
-            if (!((vo8) list.get(i)).apply(obj)) {
-                return false;
-            }
-            i++;
+    @Override // ld2
+    public final void j1(Canvas canvas) {
+        switch (this.Pd) {
+            case 0:
+                this.V4 = 0;
+                this.W4 = this.T4.size() - 1;
+                super.j1(canvas);
+                break;
+            default:
+                this.V4 = 0;
+                this.W4 = this.T4.size() - 1;
+                super.j1(canvas);
+                break;
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof wo8) {
-            return this.a.equals(((wo8) obj).a);
+    @Override // ld2, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.Pd) {
+            case 0:
+                setMeasuredDimension(this.Qd, this.Rd);
+                break;
+            default:
+                setMeasuredDimension(this.Qd, this.Rd);
+                break;
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode() + 306654252;
+    @Override // ld2, android.view.View
+    public final void setPressed(boolean z) {
+        byte b = this.Pd;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Predicates.and(");
-        boolean z = true;
-        for (Object obj : this.a) {
-            if (!z) {
-                sb.append(',');
-            }
-            sb.append(obj);
-            z = false;
-        }
-        sb.append(')');
-        return sb.toString();
+    private final void i4(boolean z) {
+    }
+
+    private final void j4(boolean z) {
     }
 }

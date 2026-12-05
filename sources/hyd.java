@@ -1,10 +1,16 @@
 // default package
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public interface hyd extends Future {
-    void c(Runnable runnable, Executor executor);
+public abstract class hyd {
+    public static void a(int i, int i2, int i3) {
+        if (i < 0 || i2 > i3) {
+            zf6.g(i3, zt2.o("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
+        } else {
+            if (i <= i2) {
+                return;
+            }
+            zf6.i(a10.h(i, i2, "fromIndex: ", " > toIndex: "));
+        }
+    }
 }

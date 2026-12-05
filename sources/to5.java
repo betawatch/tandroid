@@ -1,14 +1,21 @@
 // default package
 
-import android.os.IBinder;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class to5 implements vo5 {
-    public IBinder a;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class to5 extends ActionBarLayout {
+    public final /* synthetic */ m0 z1;
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public to5(Activity activity, m0 m0Var) {
+        super(activity, false);
+        this.z1 = m0Var;
+    }
+
+    @Override // org.telegram.ui.ActionBar.ActionBarLayout, zo5
+    public final ly0 getBottomSheet() {
+        return ((ly0[]) this.z1.b)[0];
     }
 }

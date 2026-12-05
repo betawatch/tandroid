@@ -1,127 +1,38 @@
 // default package
 
-import android.util.Log;
+import android.content.Context;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import java.util.Map;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class lpa extends ulb implements bv4 {
-    public final /* synthetic */ byte a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ npa c;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class lpa extends mh3 {
+    public final /* synthetic */ mpa b5;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ lpa(npa npaVar, xy2 xy2Var, byte b) {
-        super(2, xy2Var);
-        this.a = b;
-        this.c = npaVar;
+    public lpa(mpa mpaVar, Context context) {
+        super(context, true);
+        this.b5 = mpaVar;
     }
 
-    @Override // og0
-    public final xy2 create(Object obj, xy2 xy2Var) {
-        byte b = this.a;
-        npa npaVar = this.c;
-        switch (b) {
-            case 0:
-                lpa lpaVar = new lpa(npaVar, xy2Var, (byte) 0);
-                lpaVar.b = obj;
-                return lpaVar;
-            default:
-                lpa lpaVar2 = new lpa(npaVar, xy2Var, (byte) 1);
-                lpaVar2.b = obj;
-                return lpaVar2;
-        }
+    @Override // mh3
+    public final boolean X() {
+        return false;
     }
 
-    @Override // bv4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        gfc gfcVar = gfc.a;
-        bfa bfaVar = (bfa) obj;
-        xy2 xy2Var = (xy2) obj2;
-        switch (b) {
+    @Override // mh3
+    public final boolean getIsPinned() {
+        mpa mpaVar = this.b5;
+        ArrayList arrayList = mpaVar.f;
+        hna hnaVar = mpaVar.s;
+        if (hnaVar == null || hnaVar.getAdapter() != mpaVar) {
+            return false;
         }
-        return ((lpa) create(bfaVar, xy2Var)).invokeSuspend(gfcVar);
-    }
-
-    @Override // og0
-    public final Object invokeSuspend(Object obj) {
-        boolean z;
-        byte b = this.a;
-        npa npaVar = this.c;
-        switch (b) {
-            case 0:
-                j4f.b(obj);
-                bfa bfaVar = (bfa) this.b;
-                npaVar.d.getClass();
-                return bfa.a(bfaVar, null, oxb.a(), null, 5);
-            default:
-                j4f.b(obj);
-                bfa bfaVar2 = (bfa) this.b;
-                st8 st8Var = npaVar.f;
-                boolean d = npaVar.d(bfaVar2);
-                Map map = bfaVar2.c;
-                if (map != null) {
-                    st8Var.getClass();
-                    z = false;
-                    if (!st8Var.f) {
-                        ArrayList c = t4.c(st8Var.a);
-                        ArrayList arrayList = new ArrayList();
-                        int size = c.size();
-                        int i = 0;
-                        while (i < size) {
-                            Object obj2 = c.get(i);
-                            i++;
-                            ut8 ut8Var = (ut8) obj2;
-                            qt8 qt8Var = (qt8) map.get(ut8Var.a);
-                            q28 q28Var = qt8Var != null ? new q28(ut8Var, qt8Var) : null;
-                            if (q28Var != null) {
-                                arrayList.add(q28Var);
-                            }
-                        }
-                        if (!arrayList.isEmpty()) {
-                            int size2 = arrayList.size();
-                            int i2 = 0;
-                            while (i2 < size2) {
-                                Object obj3 = arrayList.get(i2);
-                                i2++;
-                                q28 q28Var2 = (q28) obj3;
-                                ut8 ut8Var2 = (ut8) q28Var2.a;
-                                qt8 qt8Var2 = (qt8) q28Var2.b;
-                                boolean a = qv5.a(st8Var.a(), ut8Var2.a);
-                                int i3 = ut8Var2.b;
-                                if (a) {
-                                    if (i3 == qt8Var2.a && qv5.a((String) st8Var.d.getValue(), qt8Var2.b)) {
-                                    }
-                                } else if (i3 != qt8Var2.a) {
-                                }
-                            }
-                        }
-                        z = true;
-                    }
-                    if (z) {
-                        Log.d("FirebaseSessions", "Cold app start detected");
-                    }
-                } else {
-                    Log.d("FirebaseSessions", "No process data map");
-                    z = true;
-                }
-                boolean c2 = npaVar.c(bfaVar2);
-                if (z) {
-                    map = st8Var.b(c54.a);
-                } else if (c2) {
-                    map = st8Var.b(map);
-                }
-                ffa ffaVar = z ? null : bfaVar2.a;
-                if (!d && !z) {
-                    return c2 ? bfa.a(bfaVar2, null, null, st8Var.b(map), 3) : bfaVar2;
-                }
-                ffa a2 = npaVar.b.a(ffaVar);
-                lfa lfaVar = npaVar.c;
-                j1e.b(hle.a(lfaVar.e), new jfa(lfaVar, a2, null));
-                st8Var.f = true;
-                return new bfa(a2, null, map);
+        mpaVar.s.getClass();
+        int S = RecyclerView.S(this);
+        if (S < 0 || S >= arrayList.size()) {
+            return false;
         }
+        return ((d0a) arrayList.get(S)).b;
     }
 }

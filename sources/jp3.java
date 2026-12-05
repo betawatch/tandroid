@@ -17,7 +17,7 @@ import java.util.LinkedHashMap;
 import java.util.Locale;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public abstract class jp3 {
     public static final HashMap a = new HashMap();
@@ -52,19 +52,19 @@ public abstract class jp3 {
             }
             a(linkedHashMap, Locale.getDefault());
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ef4.g(e2, true);
         }
         try {
-            nf6 nf6Var = qf6.D0().B;
-            if (nf6Var != null && !TextUtils.isEmpty(nf6Var.c)) {
-                a(linkedHashMap, Locale.forLanguageTag(nf6Var.c.replace('_', '-')));
+            xf6 xf6Var = ag6.D0().B;
+            if (xf6Var != null && !TextUtils.isEmpty(xf6Var.c)) {
+                a(linkedHashMap, Locale.forLanguageTag(xf6Var.c.replace('_', '-')));
             }
-            a(linkedHashMap, qf6.D0().y);
+            a(linkedHashMap, ag6.D0().y);
         } catch (Exception e3) {
-            ve4.g(e3, true);
+            ef4.g(e3, true);
         }
         try {
-            if (!ygc.q(i) || (f = ygc.h(i).f()) == null || TextUtils.isEmpty(f.phone) || (e = fc8.g().e(f.phone)) == null || (arrayList = e.a) == null) {
+            if (!nic.q(i) || (f = nic.h(i).f()) == null || TextUtils.isEmpty(f.phone) || (e = nd8.g().e(f.phone)) == null || (arrayList = e.a) == null) {
                 return;
             }
             int size = arrayList.size();
@@ -97,7 +97,7 @@ public abstract class jp3 {
                 }
             }
         } catch (Exception e4) {
-            ve4.g(e4, true);
+            ef4.g(e4, true);
         }
     }
 
@@ -117,7 +117,7 @@ public abstract class jp3 {
                 }
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
         }
     }
 
@@ -143,7 +143,7 @@ public abstract class jp3 {
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         c(linkedHashMap, context);
         if (linkedHashMap.isEmpty()) {
-            b(linkedHashMap, ygc.t0);
+            b(linkedHashMap, nic.t0);
         }
         return new ArrayList(linkedHashMap.values());
     }

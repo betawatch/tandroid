@@ -1,26 +1,22 @@
 // default package
 
-import android.util.LruCache;
-import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class kmf extends LruCache {
-    public final /* synthetic */ zx6 a;
+public abstract class kmf {
+    public static final String[] a = {"text1", "text2", "icon", "intent_action", "intent_data", "intent_data_id", "intent_extra_data", "suggest_large_icon", "intent_activity", "thing_proto"};
+    public static final HashMap b = new HashMap(10);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kmf(zx6 zx6Var) {
-        super(20);
-        this.a = zx6Var;
-    }
-
-    @Override // android.util.LruCache
-    public final /* bridge */ /* synthetic */ void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
-        ArrayList arrayList = this.a.g;
-        Integer num = (Integer) obj;
-        if (z) {
-            u2f.h(arrayList);
-            arrayList.add(num);
+    static {
+        int i = 0;
+        while (true) {
+            String[] strArr = a;
+            if (i >= 10) {
+                return;
+            }
+            b.put(strArr[i], Integer.valueOf(i));
+            i++;
         }
     }
 }

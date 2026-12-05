@@ -1,55 +1,182 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import org.telegram.messenger.beta.R;
 
-/* JADX WARN: Enum visitor error
-jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'd' uses external variables
-	at jadx.core.dex.visitors.EnumVisitor.createEnumFieldByConstructor(EnumVisitor.java:451)
-	at jadx.core.dex.visitors.EnumVisitor.processEnumFieldByRegister(EnumVisitor.java:395)
-	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromFilledArray(EnumVisitor.java:324)
-	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromInsn(EnumVisitor.java:262)
-	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:151)
-	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
- */
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class j02 {
-    public static final j02 d;
-    public static final j02 e;
-    public static final /* synthetic */ j02[] f;
-    public final i02 a;
-    public final i02 b;
-    public final int c;
+public class j02 extends x89 {
+    public final um E;
+    public final g02 F;
+    public h02 r;
+    public i02 s;
+    public final byte w;
+    public boolean x;
+    public Drawable y;
 
-    static {
-        i02 i02Var = i02.a;
-        i02 i02Var2 = i02.b;
-        j02 j02Var = new j02("VOICE_TO_VIDEO", 0, i02Var, i02Var2, R.raw.voice_and_video);
-        d = j02Var;
-        i02 i02Var3 = i02.c;
-        i02 i02Var4 = i02.d;
-        j02 j02Var2 = new j02("STICKER_TO_KEYBOARD", 1, i02Var3, i02Var4, R.raw.sticker_to_keyboard);
-        i02 i02Var5 = i02.e;
-        j02 j02Var3 = new j02("SMILE_TO_KEYBOARD", 2, i02Var5, i02Var4, R.raw.smile_to_keyboard);
-        j02 j02Var4 = new j02("VIDEO_TO_VOICE", 3, i02Var2, i02Var, R.raw.voice_and_video);
-        e = j02Var4;
-        j02 j02Var5 = new j02("KEYBOARD_TO_STICKER", 4, i02Var4, i02Var3, R.raw.keyboard_to_sticker);
-        i02 i02Var6 = i02.f;
-        f = new j02[]{j02Var, j02Var2, j02Var3, j02Var4, j02Var5, new j02("KEYBOARD_TO_GIF", 5, i02Var4, i02Var6, R.raw.keyboard_to_gif), new j02("KEYBOARD_TO_SMILE", 6, i02Var4, i02Var5, R.raw.keyboard_to_smile), new j02("GIF_TO_KEYBOARD", 7, i02Var6, i02Var4, R.raw.gif_to_keyboard), new j02("GIF_TO_SMILE", 8, i02Var6, i02Var5, R.raw.gif_to_smile), new j02("SMILE_TO_GIF", 9, i02Var5, i02Var6, R.raw.smile_to_gif), new j02("SMILE_TO_STICKER", 10, i02Var5, i02Var3, R.raw.smile_to_sticker), new j02("STICKER_TO_SMILE", 11, i02Var3, i02Var5, R.raw.sticker_to_smile)};
+    /* JADX WARN: Multi-variable type inference failed */
+    public j02(Context context, int i) {
+        super(context);
+        this.E = new um(this, 0L, 320L, j63.h);
+        this.F = new g02(this, (byte) 0);
+        this.w = i;
     }
 
-    public j02(String str, int i, i02 i02Var, i02 i02Var2, int i2) {
-        this.a = i02Var;
-        this.b = i02Var2;
-        this.c = i2;
+    public h02 getCurrentState() {
+        return this.r;
     }
 
-    public static j02 valueOf(String str) {
-        return (j02) Enum.valueOf(j02.class, str);
+    /* JADX WARN: Removed duplicated region for block: B:32:0x00b9  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x00c8  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void j(h02 h02Var, boolean z) {
+        i02 i02Var;
+        int ordinal;
+        i02 i02Var2;
+        i02 i02Var3;
+        if (z && h02Var == this.r) {
+            return;
+        }
+        h02 h02Var2 = this.r;
+        this.r = h02Var;
+        g02 g02Var = this.F;
+        if (z && h02Var2 != null) {
+            i02[] values = i02.values();
+            int length = values.length;
+            int i = 0;
+            while (true) {
+                if (i >= length) {
+                    i02Var2 = null;
+                    break;
+                }
+                i02Var2 = values[i];
+                if (i02Var2.a == h02Var2 && i02Var2.b == h02Var) {
+                    break;
+                } else {
+                    i++;
+                }
+            }
+            if (i02Var2 != null) {
+                h02 h02Var3 = this.r;
+                i02[] values2 = i02.values();
+                int length2 = values2.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= length2) {
+                        i02Var3 = null;
+                        break;
+                    }
+                    i02Var3 = values2[i2];
+                    if (i02Var3.a == h02Var2 && i02Var3.b == h02Var3) {
+                        break;
+                    } else {
+                        i2++;
+                    }
+                }
+                if (i02Var3 != this.s) {
+                    this.s = i02Var3;
+                    u89 u89Var = (u89) g02Var.get(i02Var3);
+                    u89Var.stop();
+                    if (i02Var3 == i02.e) {
+                        u89Var.L(30);
+                        u89Var.P(false, 0.0f);
+                    } else if (i02Var3 == i02.d) {
+                        u89Var.L(60);
+                        u89Var.P(false, 0.5f);
+                    } else {
+                        u89Var.P(false, 0.0f);
+                    }
+                    u89Var.G(0);
+                    u89Var.u0 = new bp1(this, (byte) 19);
+                    setAnimation(u89Var);
+                    pl.e3(new am1(u89Var, (byte) 8));
+                    ordinal = h02Var.ordinal();
+                    if (ordinal != 0) {
+                        setContentDescription(ag6.M0(2131754729, null));
+                        return;
+                    } else {
+                        if (ordinal != 1) {
+                            return;
+                        }
+                        setContentDescription(ag6.M0(2131754731, null));
+                        return;
+                    }
+                }
+                return;
+            }
+        }
+        h02 h02Var4 = this.r;
+        i02[] values3 = i02.values();
+        int length3 = values3.length;
+        int i3 = 0;
+        while (true) {
+            if (i3 >= length3) {
+                i02Var = null;
+                break;
+            }
+            i02Var = values3[i3];
+            if (i02Var.a == h02Var4) {
+                break;
+            } else {
+                i3++;
+            }
+        }
+        u89 u89Var2 = (u89) g02Var.get(i02Var);
+        u89Var2.stop();
+        u89Var2.P(false, h02Var != h02.a ? 0.0f : 0.5f);
+        setAnimation(u89Var2);
+        ordinal = h02Var.ordinal();
+        if (ordinal != 0) {
+        }
     }
 
-    public static j02[] values() {
-        return (j02[]) f.clone();
+    @Override // android.widget.ImageView, android.view.View
+    public void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.E.d(this.x);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        if (d < 1.0f) {
+            if (d > 0.0f) {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
+            } else {
+                canvas2 = canvas;
+                canvas2.save();
+            }
+            float A = tg4.A(1.0f, d, 0.6f, 0.4f);
+            canvas2.scale(A, A, width, height);
+            super.onDraw(canvas);
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
+        }
+        if (d > 0.0f) {
+            Drawable drawable = this.y;
+            if (drawable == null) {
+                drawable = getContext().getResources().getDrawable(R.drawable.msg_edit).mutate();
+                this.y = drawable;
+            }
+            int intrinsicWidth = drawable.getIntrinsicWidth() / 2;
+            int intrinsicHeight = this.y.getIntrinsicHeight() / 2;
+            int i = (int) width;
+            int i2 = (int) height;
+            this.y.setBounds(i - intrinsicWidth, i2 - intrinsicHeight, i + intrinsicWidth, i2 + intrinsicHeight);
+            this.y.setColorFilter(getColorFilter());
+            this.y.setAlpha((int) (255.0f * d));
+            canvas2.save();
+            float f = (d * 0.6f) + 0.4f;
+            canvas2.scale(f, f, width, height);
+            this.y.draw(canvas2);
+            canvas2.restore();
+        }
+    }
+
+    public j02(Context context) {
+        this(context, 32);
     }
 }

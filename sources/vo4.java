@@ -1,76 +1,187 @@
 // default package
 
-import android.view.animation.Animation;
-import android.view.animation.Transformation;
-import android.widget.RelativeLayout;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.WindowManager;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class vo4 extends Animation {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class vo4 extends ly4 {
+    public float a;
+    public float b;
     public final /* synthetic */ int c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ dp4 e;
+    public final /* synthetic */ zo4 d;
 
-    public /* synthetic */ vo4(dp4 dp4Var, int i, int i2, float f, byte b) {
-        this.a = b;
-        this.e = dp4Var;
-        this.b = i;
-        this.c = i2;
-        this.d = f;
+    public vo4(zo4 zo4Var, int i) {
+        this.d = zo4Var;
+        this.c = i;
     }
 
-    @Override // android.view.animation.Animation
-    public final void applyTransformation(float f, Transformation transformation) {
-        byte b = this.a;
-        float f2 = this.d;
-        dp4 dp4Var = this.e;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                int i3 = (int) (f * (i2 - i));
-                RelativeLayout relativeLayout = dp4Var.f;
-                dp4.l(relativeLayout, relativeLayout.getLayoutParams().width, i + i3);
-                if (dp4Var.M) {
-                    dp4Var.f.setY(f2 - r4.getHeight());
-                    dp4Var.g();
-                    break;
+    @Override // ly4
+    public final boolean a() {
+        zo4 zo4Var = this.d;
+        return (zo4Var.d || zo4Var.N || zo4Var.K || !zo4Var.c()) ? false : true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+    public final boolean onDoubleTap(MotionEvent motionEvent) {
+        zo4 zo4Var = this.d;
+        hmc hmcVar = zo4Var.I;
+        wk8 wk8Var = zo4Var.b;
+        if (zo4Var.b() && zo4Var.c()) {
+            boolean z = motionEvent.getX() >= ((float) zo4Var.A) * 0.5f;
+            long duration = wk8Var.getDuration();
+            long k = wk8Var.k();
+            long j = (z ? 10000 : -10000) + k;
+            if (j > duration) {
+                j = duration;
+            } else if (j < 0) {
+                if (j >= -9000) {
+                    j = 0;
                 }
-                break;
-            case 1:
-                RelativeLayout relativeLayout2 = dp4Var.f;
-                dp4.l(relativeLayout2, ((int) (f * (i2 - i))) + i, relativeLayout2.getLayoutParams().height);
-                dp4Var.f.setX(f2 - r5.getWidth());
-                dp4Var.g.setX(r5.getWidth() - i);
-                dp4Var.h.setX(r5.getWidth() - i2);
-                break;
-            case 2:
-                int i4 = (int) (f * (i2 - i));
-                RelativeLayout relativeLayout3 = dp4Var.f;
-                dp4.l(relativeLayout3, relativeLayout3.getLayoutParams().width, i4 + i);
-                if (dp4Var.M) {
-                    dp4Var.f.setY(f2 - (r4.getHeight() - i));
-                    dp4Var.g();
-                    break;
+                return true;
+            }
+            if (k != j) {
+                hmcVar.c(true);
+                hmcVar.b(!z);
+                long j2 = hmcVar.o + 10000;
+                hmcVar.o = j2;
+                hmcVar.p = ag6.G((int) (j2 / 1000), "Seconds", new Object[0]);
+                wk8Var.d(j);
+                hmcVar.e(0L);
+                zo4Var.L = j / duration;
+                xo4 xo4Var = zo4Var.q;
+                if (xo4Var != null) {
+                    xo4Var.invalidate();
                 }
-                break;
-            default:
-                RelativeLayout relativeLayout4 = dp4Var.f;
-                dp4.l(relativeLayout4, ((int) (f * (i2 - i))) + i, relativeLayout4.getLayoutParams().height);
-                dp4Var.f.setX(f2 - r5.getWidth());
-                dp4Var.g.setX(r5.getWidth() - i2);
-                dp4Var.h.setX(r5.getWidth() - i);
-                break;
+                ro4 ro4Var = zo4Var.o;
+                if (ro4Var != null) {
+                    ro4Var.invalidate();
+                }
+                if (!zo4Var.x) {
+                    zo4Var.x = true;
+                    zo4Var.q(true);
+                    if (!zo4Var.z) {
+                        zo4Var.z = true;
+                        pl.f3(zo4Var.V, 2500L);
+                    }
+                }
+                return true;
+            }
         }
+        return false;
     }
 
-    public /* synthetic */ vo4(dp4 dp4Var, int i, int i2, float f, float f2, byte b) {
-        this.a = b;
-        this.e = dp4Var;
-        this.b = i;
-        this.c = i2;
-        this.d = f2;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        zo4 zo4Var = this.d;
+        if (zo4Var.x) {
+            for (int i = 1; i < zo4Var.k.getChildCount(); i++) {
+                View childAt = zo4Var.k.getChildAt(i);
+                if (childAt.dispatchTouchEvent(motionEvent)) {
+                    zo4Var.w = childAt;
+                    return true;
+                }
+            }
+        }
+        this.a = zo4Var.E;
+        this.b = zo4Var.F;
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        zo4 zo4Var = this.d;
+        if (zo4Var.d && zo4Var.u && zo4Var.h() > 0.0f && Math.abs(f) > pl.M(800.0f)) {
+            if ((f < 0.0f) == ((((float) zo4Var.A) / 2.0f) + zo4Var.E < ((float) pl.q.x) / 2.0f)) {
+                zo4Var.o();
+                return true;
+            }
+        }
+        if (!zo4Var.u || zo4Var.v) {
+            return false;
+        }
+        axa axaVar = zo4Var.G;
+        axaVar.a = f;
+        axaVar.b = zo4Var.E;
+        axaVar.c = true;
+        axaVar.m.i = zo4.p((f / 7.0f) + r6, zo4Var.A);
+        zo4Var.G.h();
+        axa axaVar2 = zo4Var.H;
+        axaVar2.a = f2;
+        axaVar2.b = zo4Var.F;
+        axaVar2.c = true;
+        axaVar2.m.i = zo4.e((f2 / 10.0f) + r6, zo4Var.B);
+        zo4Var.H.h();
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        zo4 zo4Var = this.d;
+        WindowManager.LayoutParams layoutParams = zo4Var.f;
+        if (!zo4Var.u && zo4Var.y == null && !zo4Var.v) {
+            float abs = Math.abs(f);
+            float f3 = this.c;
+            if (abs >= f3 || Math.abs(f2) >= f3) {
+                zo4Var.u = true;
+                zo4Var.G.d();
+                zo4Var.H.d();
+                zo4Var.R = false;
+                zo4Var.b.P();
+                pl.r(zo4Var.T);
+            }
+        }
+        if (zo4Var.u && motionEvent != null) {
+            float rawX = (motionEvent2.getRawX() + this.a) - motionEvent.getRawX();
+            float rawY = (motionEvent2.getRawY() + this.b) - motionEvent.getRawY();
+            zo4Var.F = rawY;
+            axa axaVar = zo4Var.G;
+            if (axaVar.f) {
+                axaVar.m.i = rawX;
+            } else {
+                zo4Var.E = rawX;
+                layoutParams.x = (int) rawX;
+            }
+            layoutParams.y = (int) rawY;
+            zo4Var.v();
+            if (zo4Var.d) {
+                zo4Var.j.setAlpha(1.0f - (p1f.a(zo4Var.h() / (zo4Var.A / 2.0f), 0.0f, 1.0f) * 0.5f));
+            }
+        }
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+    public final boolean onSingleTapConfirmed(MotionEvent motionEvent) {
+        zo4 zo4Var = this.d;
+        so4 so4Var = zo4Var.V;
+        if (zo4Var.d) {
+            zo4Var.r();
+            return true;
+        }
+        if (zo4Var.y == null) {
+            if (zo4Var.z) {
+                pl.r(so4Var);
+                zo4Var.z = false;
+            }
+            boolean z = !zo4Var.x;
+            zo4Var.x = z;
+            zo4Var.q(z);
+            if (zo4Var.x) {
+                pl.f3(so4Var, 2500L);
+                zo4Var.z = true;
+            }
+        }
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        if (a()) {
+            return super.onSingleTapUp(motionEvent);
+        }
+        onSingleTapConfirmed(motionEvent);
+        return true;
     }
 }

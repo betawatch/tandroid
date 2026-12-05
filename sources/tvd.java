@@ -1,9 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
 /* loaded from: classes.dex */
-public @interface tvd {
-    int zza();
-
-    nvd zzb() default nvd.a;
+public final class tvd {
+    static {
+        int i = bsd.a;
+        Class cls = urd.a;
+        if (cls != null) {
+            try {
+                return;
+            } catch (Exception unused) {
+            }
+        }
+        int i2 = bsd.a;
+    }
 }

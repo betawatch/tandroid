@@ -1,38 +1,6 @@
 // default package
 
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class f48 extends e48 {
-    public final /* synthetic */ g48 k0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f48(g48 g48Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.k0 = g48Var;
-    }
-
-    @Override // e48
-    public final void h(float f) {
-        LaunchActivity launchActivity = LaunchActivity.H1;
-        if (launchActivity == null) {
-            return;
-        }
-        ft3 ft3Var = launchActivity.y0;
-        ft3Var.setScaleX(pl.T1(1.0f, 1.25f, f));
-        ft3Var.setScaleY(pl.T1(1.0f, 1.25f, f));
-    }
-
-    @Override // e48
-    public final void j() {
-        super/*android.app.Dialog*/.dismiss();
-        LaunchActivity launchActivity = LaunchActivity.H1;
-        if (launchActivity == null) {
-            return;
-        }
-        ft3 ft3Var = launchActivity.y0;
-        ft3Var.setScaleX(1.0f);
-        ft3Var.setScaleY(1.0f);
-    }
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public abstract class f48 {
 }

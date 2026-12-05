@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class eve implements xv7 {
-    public static final eve a = new eve();
+public final class eve {
+    public final z5f a;
+    public final gue b;
+    public final ste c;
+    public final f1f d;
 
-    static {
-        zzb.y(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, new lud(1)), 2)), 3)));
-    }
-
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public /* synthetic */ eve(ofa ofaVar) {
+        this.a = (z5f) ofaVar.a;
+        this.b = (gue) ofaVar.b;
+        this.c = (ste) ofaVar.c;
+        this.d = (f1f) ofaVar.d;
     }
 }

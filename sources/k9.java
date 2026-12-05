@@ -1,105 +1,119 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.util.LongSparseArray;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class k9 extends FrameLayout {
-    public final un a;
-    public final Paint b;
-    public final zz2 c;
-    public final Drawable d;
-    public final int e;
-    public int f;
+public final class k9 extends mz0 implements ez4 {
+    public final rfc O1;
+    public final LongSparseArray P1;
+    public ArrayList Q1;
+    public boolean R1;
+    public ahc S1;
+    public int T1;
 
-    public k9(Activity activity, int i) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new zz2(new m0(this, (byte) 4));
-        this.e = i;
-        this.d = activity.getResources().getDrawable(R.drawable.filled_gift_sell_24).mutate();
-        un unVar = new un(false, false, false);
-        this.a = unVar;
-        unVar.N = pl.q.x;
-        unVar.setCallback(this);
-        unVar.x(pl.o());
-        unVar.w(pl.M(14.0f));
-        unVar.u(-1);
-        unVar.b = 3;
-        paint.setShader(new LinearGradient(0.0f, 0.0f, pl.M(72.0f), 0.0f, new int[]{-13460514, -10042885}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+    public k9(Context context) {
+        super(context, null, false, false, 2, null);
+        this.P1 = new LongSparseArray();
+        this.Q1 = new ArrayList();
+        int i = 0;
+        int w0 = lvb.w0(null, lvb.a7, false);
+        this.T1 = w0;
+        o0(w0);
+        gz4.c(this.a).f.add(this);
+        this.B1 = false;
+        this.A1 = pl.M(12.0f);
+        F();
+        LinearLayout linearLayout = new LinearLayout(context);
+        byte b = 1;
+        linearLayout.setOrientation(1);
+        linearLayout.setClipChildren(false);
+        linearLayout.setClipToPadding(false);
+        linearLayout.setClickable(true);
+        this.O1 = rfc.j(-1, linearLayout);
+        this.j1.setPadding(this.s0, pl.M(9.0f), this.s0, pl.M(9.0f));
+        this.j1.setOverScrollMode(2);
+        this.S1.O(false);
+        ArrayList arrayList = gz4.c(this.a).c;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            cz4 cz4Var = (cz4) obj;
+            j9 j9Var = new j9(context, cz4Var);
+            j9Var.a.setOnClickListener(new c0(this, context, cz4Var, b));
+            linearLayout.addView(j9Var, j0f.o(-1, -2));
+            this.P1.put(cz4Var.b, j9Var);
+        }
+        c(arrayList);
     }
 
-    public final void a(int i) {
-        this.f = i;
-        if (isAttachedToWindow()) {
-            long max = Math.max(0, i - ConnectionsManager.getInstance(this.e).getCurrentTime());
-            this.c.a(max);
-            b(max);
+    @Override // mz0
+    public final sd9 B0(td9 td9Var) {
+        ahc ahcVar = new ahc(this.j1, getContext(), this.a, 0, true, new c(this, (byte) 4), this.H0);
+        this.S1 = ahcVar;
+        ahcVar.r = false;
+        return ahcVar;
+    }
+
+    @Override // mz0
+    public final CharSequence E0() {
+        ArrayList arrayList = this.Q1;
+        if (arrayList == null) {
+            return null;
+        }
+        return ag6.a0(null, null, 2131750371, Integer.valueOf(arrayList.size()));
+    }
+
+    @Override // ez4
+    public final void c(ArrayList arrayList) {
+        this.Q1 = new ArrayList(arrayList);
+        this.k1.setTitle(E0());
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            cz4 cz4Var = (cz4) obj;
+            TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = cz4Var.f;
+            int i2 = tL_starGiftAuctionState != null ? tL_starGiftAuctionState.next_round_at : 0;
+            j9 j9Var = (j9) this.P1.get(cz4Var.b);
+            if (j9Var != null) {
+                j9Var.b(this.R1);
+                long max = Math.max(0, i2 - ConnectionsManager.getInstance(this.a).getCurrentTime());
+                j9Var.a(max, this.R1);
+                j9Var.f.a(max);
+            }
         }
     }
 
-    public final void b(long j) {
-        un unVar = this.a;
-        if (j == 0) {
-            unVar.t(qf6.M0(2131750289, null), true, true);
-        } else {
-            int i = (int) j;
-            unVar.t(j > 3600 ? pl.h0(i, false, false) : pl.i0(i, false), isAttachedToWindow(), true);
+    @Override // ly0, android.app.Dialog, android.content.DialogInterface, yg0
+    public final void dismiss() {
+        gz4.c(this.a).f.remove(this);
+        super.dismiss();
+    }
+
+    @Override // ly0
+    public final void i0() {
+        this.R1 = true;
+    }
+
+    @Override // ly0
+    public final void l0() {
+        try {
+            super.l0();
+            int w0 = lvb.w0(null, lvb.a7, false);
+            if (w0 != this.T1) {
+                this.T1 = w0;
+                o0(w0);
+            }
+        } catch (Exception e) {
+            ef4.g(e, true);
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int measuredWidth = getMeasuredWidth() - pl.M(14.0f);
-        un unVar = this.a;
-        int c = measuredWidth - ((int) unVar.c());
-        int M = c - pl.M(30.0f);
-        canvas.save();
-        canvas.translate(M, 0.0f);
-        canvas.drawRoundRect(0.0f, 0.0f, getWidth() - M, getHeight(), pl.M(14.0f), pl.M(14.0f), this.b);
-        canvas.restore();
-        unVar.setBounds(c, 0, getMeasuredWidth() - pl.M(8.0f), getMeasuredHeight() - pl.M(1.0f));
-        unVar.draw(canvas);
-        int M2 = pl.M(-22.0f) + c;
-        int M3 = pl.M(5.0f);
-        int M4 = pl.M(-4.0f) + c;
-        int M5 = pl.M(23.0f);
-        Drawable drawable = this.d;
-        drawable.setBounds(M2, M3, M4, M5);
-        drawable.draw(canvas);
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a(this.f);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.b();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(pl.M(172.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(28.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.a || super.verifyDrawable(drawable);
     }
 }

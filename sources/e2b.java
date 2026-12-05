@@ -1,40 +1,19 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e2b implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c3b b;
+public final class e2b {
+    public final float a;
+    public final asb b;
+    public final asb c;
 
-    public /* synthetic */ e2b(c3b c3bVar, byte b) {
-        this.a = b;
-        this.b = c3bVar;
+    public e2b(float f, String str, CharSequence charSequence) {
+        this.b = new asb(str, 12.0f, null);
+        this.c = new asb(charSequence, 12.0f, pl.o());
+        this.a = (a() / 2.0f) + f;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        c3b c3bVar = this.b;
-        switch (b) {
-            case 0:
-                pl.e3(new h1b(c3bVar, tLObject, (byte) 1));
-                break;
-            case 1:
-                pl.e3(new h1b(c3bVar, tLObject, (byte) 2));
-                break;
-            case 2:
-                pl.e3(new h1b(c3bVar, tLObject, (byte) 3));
-                break;
-            case 3:
-                pl.e3(new h1b(c3bVar, tLObject, (byte) 4));
-                break;
-            default:
-                pl.e3(new h1b(c3bVar, tLObject, (byte) 0));
-                break;
-        }
+    public final float a() {
+        return Math.max(this.b.h(), this.c.h());
     }
 }

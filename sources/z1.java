@@ -4,16 +4,16 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.channels.WritableByteChannel;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public abstract class z1 implements pz0 {
     static final /* synthetic */ boolean $assertionsDisabled = false;
-    private static ji6 LOG = ji6.a(z1.class);
+    private static ti6 LOG = ti6.a(z1.class);
     private ByteBuffer content;
     long contentStartPosition;
-    g93 dataSource;
+    f93 dataSource;
     long offset;
-    private ox2 parent;
+    private nx2 parent;
     protected String type;
     private byte[] userType;
     long memMapSize = -1;
@@ -28,10 +28,10 @@ public abstract class z1 implements pz0 {
     public final void a(ByteBuffer byteBuffer) {
         if (b()) {
             byteBuffer.putInt((int) getSize());
-            byteBuffer.put(nx5.d(getType()));
+            byteBuffer.put(vx5.d(getType()));
         } else {
             byteBuffer.putInt(1);
-            byteBuffer.put(nx5.d(getType()));
+            byteBuffer.put(vx5.d(getType()));
             byteBuffer.putLong(getSize());
         }
         if ("uuid".equals(getType())) {
@@ -78,7 +78,7 @@ public abstract class z1 implements pz0 {
             writableByteChannel.write((ByteBuffer) this.content.position(0));
             return;
         }
-        ByteBuffer allocate3 = ByteBuffer.allocate(e2e.a(getSize()));
+        ByteBuffer allocate3 = ByteBuffer.allocate(u3e.a(getSize()));
         a(allocate3);
         getContent(allocate3);
         ByteBuffer byteBuffer = this.deadBytes;
@@ -100,12 +100,12 @@ public abstract class z1 implements pz0 {
     }
 
     @Override // pz0
-    public ox2 getParent() {
+    public nx2 getParent() {
         return this.parent;
     }
 
     public String getPath() {
-        return k68.a(this, "");
+        return t78.a(this, "");
     }
 
     @Override // pz0
@@ -135,13 +135,13 @@ public abstract class z1 implements pz0 {
         return this.isParsed;
     }
 
-    public void parse(g93 g93Var, ByteBuffer byteBuffer, long j, xz0 xz0Var) {
-        long position = g93Var.position();
+    public void parse(f93 f93Var, ByteBuffer byteBuffer, long j, xz0 xz0Var) {
+        long position = f93Var.position();
         this.contentStartPosition = position;
         this.offset = position - byteBuffer.remaining();
         this.memMapSize = j;
-        g93Var.position();
-        g93Var.position();
+        f93Var.position();
+        f93Var.position();
         this.isRead = false;
         this.isParsed = false;
     }
@@ -166,8 +166,8 @@ public abstract class z1 implements pz0 {
     }
 
     @Override // pz0
-    public void setParent(ox2 ox2Var) {
-        this.parent = ox2Var;
+    public void setParent(nx2 nx2Var) {
+        this.parent = nx2Var;
     }
 
     public void _parseDetails(ByteBuffer byteBuffer) {

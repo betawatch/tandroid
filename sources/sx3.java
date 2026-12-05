@@ -1,86 +1,9 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class sx3 extends px3 {
-    public static final Paint e = new Paint(2);
-    public static final Rect f = new Rect();
-    public ox3 c;
-    public boolean d;
-
-    @Override // px3
-    public final boolean a() {
-        Bitmap[][] bitmapArr = tx3.f;
-        ox3 ox3Var = this.c;
-        return bitmapArr[ox3Var.a][ox3Var.b] != null;
-    }
-
-    @Override // px3
-    public final void b() {
-        if (a()) {
-            return;
-        }
-        ox3 ox3Var = this.c;
-        tx3.i(ox3Var.a, ox3Var.b);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds;
-        boolean z = this.d;
-        ox3 ox3Var = this.c;
-        if (!a()) {
-            tx3.i(ox3Var.a, ox3Var.b);
-            Paint paint = tx3.d;
-            paint.setColor(this.b);
-            Rect bounds2 = getBounds();
-            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
-            return;
-        }
-        if (this.a) {
-            Rect bounds3 = getBounds();
-            int centerX = bounds3.centerX();
-            int centerY = bounds3.centerY();
-            boolean z2 = this.a;
-            int i = z2 ? tx3.c : tx3.b;
-            bounds = f;
-            bounds.left = centerX - (i / 2);
-            bounds.right = ((z2 ? tx3.c : tx3.b) / 2) + centerX;
-            bounds.top = centerY - ((z2 ? tx3.c : tx3.b) / 2);
-            bounds.bottom = ((z2 ? tx3.c : tx3.b) / 2) + centerY;
-        } else {
-            bounds = getBounds();
-        }
-        if (canvas.quickReject(bounds.left, bounds.top, bounds.right, bounds.bottom, Canvas.EdgeType.AA)) {
-            return;
-        }
-        if (z) {
-            canvas.save();
-            canvas.scale(-1.0f, 1.0f, bounds.centerX(), bounds.centerY());
-        }
-        canvas.drawBitmap(tx3.f[ox3Var.a][ox3Var.b], (Rect) null, bounds, e);
-        if (z) {
-            canvas.restore();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        e.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
+public final class sx3 {
+    public int a;
+    public int b;
+    public CharSequence c;
 }

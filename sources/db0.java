@@ -1,27 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class db0 extends jp7 {
-    public final ip7 a;
-    public final hp7 b;
+public final class db0 extends up7 {
+    public final tp7 a;
+    public final sp7 b;
 
-    public db0(ip7 ip7Var, hp7 hp7Var) {
-        this.a = ip7Var;
-        this.b = hp7Var;
+    public db0(tp7 tp7Var, sp7 sp7Var) {
+        this.a = tp7Var;
+        this.b = sp7Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof jp7) {
-            jp7 jp7Var = (jp7) obj;
-            ip7 ip7Var = this.a;
-            if (ip7Var != null ? ip7Var.equals(((db0) jp7Var).a) : ((db0) jp7Var).a == null) {
-                hp7 hp7Var = this.b;
-                db0 db0Var = (db0) jp7Var;
-                if (hp7Var != null ? hp7Var.equals(db0Var.b) : db0Var.b == null) {
+        if (obj instanceof up7) {
+            up7 up7Var = (up7) obj;
+            tp7 tp7Var = this.a;
+            if (tp7Var != null ? tp7Var.equals(((db0) up7Var).a) : ((db0) up7Var).a == null) {
+                sp7 sp7Var = this.b;
+                db0 db0Var = (db0) up7Var;
+                if (sp7Var != null ? sp7Var.equals(db0Var.b) : db0Var.b == null) {
                     return true;
                 }
             }
@@ -30,10 +30,10 @@ public final class db0 extends jp7 {
     }
 
     public final int hashCode() {
-        ip7 ip7Var = this.a;
-        int hashCode = ((ip7Var == null ? 0 : ip7Var.hashCode()) ^ 1000003) * 1000003;
-        hp7 hp7Var = this.b;
-        return hashCode ^ (hp7Var != null ? hp7Var.hashCode() : 0);
+        tp7 tp7Var = this.a;
+        int hashCode = ((tp7Var == null ? 0 : tp7Var.hashCode()) ^ 1000003) * 1000003;
+        sp7 sp7Var = this.b;
+        return hashCode ^ (sp7Var != null ? sp7Var.hashCode() : 0);
     }
 
     public final String toString() {

@@ -1,70 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class l4a {
-    public static final l4a c;
-    public static final l4a d;
-    public static final l4a e;
-    public static final l4a f;
-    public final long a;
-    public final long b;
+import android.app.Activity;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-    static {
-        l4a l4aVar = new l4a(0L, 0L);
-        c = l4aVar;
-        d = new l4a(Long.MAX_VALUE, Long.MAX_VALUE);
-        e = new l4a(Long.MAX_VALUE, 0L);
-        new l4a(0L, Long.MAX_VALUE);
-        f = l4aVar;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class l4a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p4a b;
+    public final /* synthetic */ Activity c;
+    public final /* synthetic */ qd d;
+
+    public /* synthetic */ l4a(p4a p4aVar, Activity activity, qd qdVar, byte b) {
+        this.a = b;
+        this.b = p4aVar;
+        this.c = activity;
+        this.d = qdVar;
     }
 
-    public l4a(long j, long j2) {
-        v2f.f(j >= 0);
-        v2f.f(j2 >= 0);
-        this.a = j;
-        this.b = j2;
-    }
-
-    public final long a(long j, long j2, long j3) {
-        long j4 = this.a;
-        long j5 = this.b;
-        if (j4 == 0 && j5 == 0) {
-            return j;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        qd qdVar = this.d;
+        Activity activity = this.c;
+        p4a p4aVar = this.b;
+        switch (b) {
+            case 0:
+                p4aVar.n = false;
+                if (!activity.isFinishing()) {
+                    try {
+                        qdVar.dismiss();
+                        break;
+                    } catch (Exception e) {
+                        ef4.g(e, true);
+                        return;
+                    }
+                }
+                break;
+            default:
+                if (!activity.isFinishing()) {
+                    p4aVar.n = false;
+                    try {
+                        qdVar.dismiss();
+                    } catch (Exception e2) {
+                        ef4.g(e2, true);
+                    }
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
+                    String M0 = ag6.M0(R.string.AppName, null);
+                    qd qdVar2 = alertDialog$Builder.a;
+                    qdVar2.S = M0;
+                    qdVar2.U = ag6.M0(2131751707, null);
+                    alertDialog$Builder.j(ag6.M0(2131747505, null), null);
+                    alertDialog$Builder.o().setCanceledOnTouchOutside(true);
+                    break;
+                }
+                break;
         }
-        String str = hic.a;
-        long j6 = j - j4;
-        long j7 = (((j4 ^ j) > 0L ? 1 : ((j4 ^ j) == 0L ? 0 : -1)) >= 0) | (((j ^ j6) > 0L ? 1 : ((j ^ j6) == 0L ? 0 : -1)) >= 0) ? j6 : ((j6 >>> 63) ^ 1) + Long.MAX_VALUE;
-        if ((j7 == Long.MIN_VALUE && j6 != Long.MIN_VALUE) || (j7 == Long.MAX_VALUE && j6 != Long.MAX_VALUE)) {
-            j7 = Long.MIN_VALUE;
-        }
-        long a = hic.a(j, j5);
-        boolean z = j7 <= j2 && j2 <= a;
-        boolean z2 = j7 <= j3 && j3 <= a;
-        if (z) {
-            if (!z2 || Math.abs(j2 - j) <= Math.abs(j3 - j)) {
-                return j2;
-            }
-        } else if (!z2) {
-            return j7;
-        }
-        return j3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && l4a.class == obj.getClass()) {
-            l4a l4aVar = (l4a) obj;
-            if (this.a == l4aVar.a && this.b == l4aVar.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

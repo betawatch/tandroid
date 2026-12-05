@@ -1,22 +1,32 @@
 // default package
 
-import android.view.ContextThemeWrapper;
+import android.graphics.drawable.Drawable;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class tg8 extends v8b {
-    public final /* synthetic */ PhotoViewer c;
+public final /* synthetic */ class tg8 implements zlc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ys6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tg8(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper) {
-        super(contextThemeWrapper);
-        this.c = photoViewer;
+    public /* synthetic */ tg8(ys6 ys6Var, byte b) {
+        this.a = b;
+        this.b = ys6Var;
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        this.c.h0.invalidate();
+    @Override // zlc
+    public final void a(vi4 vi4Var) {
+        byte b = this.a;
+        ys6 ys6Var = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.e9;
+                vi4Var.c(new or3(ys6Var));
+                break;
+            default:
+                Drawable[] drawableArr2 = PhotoViewer.e9;
+                vi4Var.c(new or3(ys6Var));
+                break;
+        }
     }
 }

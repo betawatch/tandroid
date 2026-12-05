@@ -1,46 +1,50 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import java.util.ArrayList;
+import java.util.Comparator;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class v57 {
-    public final /* synthetic */ e a;
-    public final /* synthetic */ a67 b;
+public final class v57 implements Comparator {
+    public final /* synthetic */ lm6 a;
+    public final /* synthetic */ ArrayList b;
 
-    public v57(a67 a67Var, e eVar) {
-        this.b = a67Var;
-        this.a = eVar;
+    public v57(lm6 lm6Var, ArrayList arrayList) {
+        this.a = lm6Var;
+        this.b = arrayList;
     }
 
-    public final void a(boolean z) {
-        a67 a67Var = this.b;
-        q57 q57Var = a67Var.f;
-        if (a67Var.getNeededLayoutManager() != a67Var.getCurrentLayoutManager() && a67Var.a()) {
-            if (q57Var.N0 > 0) {
-                a67Var.P = true;
-                a67Var.o(false);
-                return;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        TLObject tLObject = (TLObject) obj;
+        TLObject tLObject2 = (TLObject) obj2;
+        long j = tLObject instanceof TLRPC.User ? ((TLRPC.User) tLObject).id : -((TLRPC.Chat) tLObject).id;
+        long j2 = tLObject2 instanceof TLRPC.User ? ((TLRPC.User) tLObject2).id : -((TLRPC.Chat) tLObject2).id;
+        lm6 lm6Var = this.a;
+        if (lm6Var.h(j) >= 0 && lm6Var.h(j2) >= 0) {
+            return 0;
+        }
+        if (lm6Var.h(j) < 0) {
+            if (lm6Var.h(j2) >= 0) {
+                return 1;
             }
-            a67Var.b.setLayoutManager(a67Var.getNeededLayoutManager());
+            Long valueOf = Long.valueOf(j);
+            ArrayList arrayList = this.b;
+            int indexOf = arrayList.indexOf(valueOf);
+            int indexOf2 = arrayList.indexOf(Long.valueOf(j2));
+            if (indexOf == -1) {
+                return indexOf2 != -1 ? 1 : 0;
+            }
+            if (indexOf2 != -1) {
+                if (indexOf >= indexOf2) {
+                    return indexOf == indexOf2 ? 0 : 1;
+                }
+            } else if (indexOf2 != -1) {
+                return 0;
+            }
         }
-        if (z && !a67Var.a()) {
-            z = false;
-        }
-        a67Var.o((!z || q57Var.K() > 0) ? z : false);
-    }
-
-    public final void b(boolean z) {
-        this.b.l(z);
-    }
-
-    public final void c() {
-        a67 a67Var = this.b;
-        rc6 rc6Var = a67Var.L;
-        if (a67Var.b.getLayoutManager() == a67Var.d || !a67Var.K) {
-            return;
-        }
-        pl.r(rc6Var);
-        pl.f3(rc6Var, this.a.getFragmentBeginToShow() ? 0L : 100L);
+        return -1;
     }
 }

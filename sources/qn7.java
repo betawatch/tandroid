@@ -1,23 +1,27 @@
 // default package
 
+import android.os.FileObserver;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class qn7 extends c43 {
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qn7(c43 c43Var) {
-        super((byte) 0);
-        c43Var.getClass();
-        ((LinkedHashMap) this.a).putAll((LinkedHashMap) c43Var.a);
+public final class qn7 extends FileObserver {
+    public static final Object b = new Object();
+    public static final LinkedHashMap c = new LinkedHashMap();
+    public final CopyOnWriteArrayList a;
+
+    public qn7(String str) {
+        super(str, 128);
+        this.a = new CopyOnWriteArrayList();
     }
 
-    @Override // c43
-    public final Object b(b43 b43Var) {
-        return ((LinkedHashMap) this.a).get(b43Var);
-    }
-
-    public qn7() {
-        this(a43.b);
+    @Override // android.os.FileObserver
+    public final void onEvent(int i, String str) {
+        Iterator it = this.a.iterator();
+        while (it.hasNext()) {
+            ((vu4) it.next()).invoke(str);
+        }
     }
 }

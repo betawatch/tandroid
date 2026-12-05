@@ -1,84 +1,53 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class h09 extends d6 {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ k09 b;
+public final class h09 extends bw3 {
+    public final tl f2;
+    public int g2;
+    public final un h2;
+    public final /* synthetic */ w09 i2;
 
-    public h09(k09 k09Var, String str) {
-        this.b = k09Var;
-        this.a = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h09(w09 w09Var, Context context, hvb hvbVar) {
+        super(context, hvbVar);
+        this.i2 = w09Var;
+        this.f2 = new tl(this);
+        un unVar = new un(false, true, true);
+        this.h2 = unVar;
+        unVar.n(0.2f, 160L, j63.h);
+        unVar.w(pl.M(15.33f));
+        unVar.setCallback(this);
+        unVar.b = 5;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        k09 k09Var = this.b;
-        long j = k09Var.h;
-        long j2 = k09Var.f;
-        String str = this.a;
-        if (i == -1) {
-            if (!k09Var.n && k09Var.r) {
-                i8 = ((e) k09Var).currentAccount;
-                ah7.s1(i8).Z3.edit().putInt("notify2_" + str, 0).apply();
-            }
-        } else if (i == 1) {
-            i2 = ((e) k09Var).currentAccount;
-            SharedPreferences sharedPreferences = ah7.s1(i2).Z3;
-            SharedPreferences.Editor edit = sharedPreferences.edit();
-            edit.putBoolean("custom_" + str, true);
-            i3 = ((e) k09Var).currentAccount;
-            TLRPC.Dialog dialog = (TLRPC.Dialog) ah7.s1(i3).T.f(j2);
-            if (k09Var.r) {
-                edit.putInt("notify2_" + str, 0);
-                if (j == 0) {
-                    i7 = ((e) k09Var).currentAccount;
-                    pj7.a0(i7).H1(j2, 0L);
-                    if (dialog != null) {
-                        dialog.notify_settings = new TLRPC.TL_peerNotifySettings();
-                    }
-                }
-            } else {
-                edit.putInt("notify2_" + str, 2);
-                if (j == 0) {
-                    i4 = ((e) k09Var).currentAccount;
-                    fu7.n(i4).N(j2);
-                    i5 = ((e) k09Var).currentAccount;
-                    pj7.a0(i5).H1(j2, 1L);
-                    if (dialog != null) {
-                        TLRPC.TL_peerNotifySettings tL_peerNotifySettings = new TLRPC.TL_peerNotifySettings();
-                        dialog.notify_settings = tL_peerNotifySettings;
-                        tL_peerNotifySettings.mute_until = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                    }
-                }
-            }
-            edit.apply();
-            i6 = ((e) k09Var).currentAccount;
-            fu7.n(i6).c0(k09Var.f, k09Var.h, true);
-            if (k09Var.s != null) {
-                tu7 tu7Var = new tu7();
-                tu7Var.d = j2;
-                tu7Var.b = true;
-                int g = x07.g("notify2_", str, sharedPreferences, 0);
-                tu7Var.c = g;
-                if (g != 0) {
-                    tu7Var.a = x07.g("notifyuntil_", str, sharedPreferences, 0);
-                }
-                k09Var.s.e(tu7Var);
-            }
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int a = this.f2.a(lvb.v0(this.g2 < 0 ? lvb.p7 : lvb.P5, this.i2.f), false);
+        un unVar = this.h2;
+        unVar.u(a);
+        unVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+        unVar.draw(canvas);
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, fw3, android.widget.TextView
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        un unVar = this.h2;
+        if (unVar != null) {
+            this.g2 = 12 - charSequence.length();
+            unVar.a();
+            unVar.t(this.g2 > 4 ? "" : String.valueOf(this.g2), true, true);
         }
-        k09Var.finishFragment();
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.h2 || super.verifyDrawable(drawable);
     }
 }

@@ -1,34 +1,32 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class sld extends c4 {
-    public static final Parcelable.Creator<sld> CREATOR = new ukd((byte) 7);
-    public final String a;
+public final class sld extends qjd {
+    public final transient Object[] r;
+    public final transient boolean s;
+    public final transient int w;
 
-    public sld(String str) {
-        this.a = str;
+    /* JADX WARN: Multi-variable type inference failed */
+    public sld(int i, int i2, Object[] objArr) {
+        super((byte) 2);
+        this.r = objArr;
+        this.s = i;
+        this.w = i2;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof sld) {
-            return p1f.a(this.a, ((sld) obj).a);
-        }
-        return false;
+    @Override // java.util.List
+    public final Object get(int i) {
+        rif.a(i, this.w);
+        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.l(parcel, 1, this.a);
-        v4f.s(parcel, r);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.w;
     }
 }

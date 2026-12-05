@@ -1,28 +1,44 @@
 // default package
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.view.View;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class bfb extends LinearLayout {
-    public final TextView a;
-    public final TextView b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class bfb extends qfc {
+    public static final /* synthetic */ int c = 0;
+    public os2 b;
 
-    public bfb(stb stbVar, Context context, boolean z) {
-        super(context);
-        setOrientation(1);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        zt2.t(textView, wtb.j5, stbVar, 1, 20.0f);
-        addView(textView, sye.t(-1, -2, 55, 27, 16, 27, z ? 4 : 13));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        uub.X(textView2, wtb.q5, stbVar);
-        textView2.setTextSize(1, 14.0f);
-        if (z) {
-            addView(textView2, sye.t(-1, -2, 55, 27, 0, 27, 13));
+    static {
+        qfc.h(new bfb());
+    }
+
+    @Override // qfc
+    public final void a(td9 td9Var, View view, rfc rfcVar) {
+        ((fqa) view).l(rfcVar != null && rfcVar.h, false);
+    }
+
+    @Override // qfc
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+        fqa fqaVar = (fqa) view;
+        fqaVar.k(rfcVar.w, (e97) rfcVar.H, false);
+        fqaVar.i(rfcVar.e, false);
+        fqaVar.l(rfcVar.h, false);
+    }
+
+    @Override // qfc
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
+        if (this.b == null) {
+            this.b = new os2(context, hvbVar);
         }
+        fqa fqaVar = new fqa(context, this.b, i);
+        fqaVar.x0 = true;
+        fqaVar.e0 = true;
+        return fqaVar;
+    }
+
+    @Override // qfc
+    public final boolean e(rfc rfcVar, rfc rfcVar2) {
+        return rfcVar.r == rfcVar2.r && rfcVar.e == rfcVar2.e && rfcVar.C == rfcVar2.C;
     }
 }

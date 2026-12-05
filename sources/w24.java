@@ -3,7 +3,7 @@
 import androidx.recyclerview.widget.RecyclerView;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final class w24 extends r44 {
     public final /* synthetic */ s44 d;
@@ -14,7 +14,7 @@ public final class w24 extends r44 {
         this.d = s44Var;
     }
 
-    @Override // r44, fd9
+    @Override // r44, ke9
     public final void a(RecyclerView recyclerView, int i) {
         if (i == 0) {
             this.d.g0 = false;
@@ -22,7 +22,7 @@ public final class w24 extends r44 {
         super.a(recyclerView, i);
     }
 
-    @Override // r44, fd9
+    @Override // r44, ke9
     public final void b(RecyclerView recyclerView, int i, int i2) {
         s44 s44Var = this.d;
         t24 t24Var = s44Var.R;
@@ -39,7 +39,7 @@ public final class w24 extends r44 {
         if (t24Var.M0() + 20 > s34Var.b()) {
             r34 r34Var = s34Var.y;
             Objects.requireNonNull(r34Var);
-            pl.e3(new yx3(r34Var, (byte) 7));
+            pl.e3(new zx3(r34Var, (byte) 7));
         }
     }
 }

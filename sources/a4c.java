@@ -1,74 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public abstract class a4c extends View {
-    public final b4c a;
-    public qic b;
-    public final stb c;
-    public int d;
-
-    public a4c(int i, stb stbVar, Context context) {
-        super(context);
-        this.c = stbVar;
-        b4c b4cVar = new b4c(i, this, stbVar, false);
-        this.a = b4cVar;
-        b4cVar.s = new byb(this, (byte) 3);
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public enum a4c extends f4c {
+    public a4c() {
+        super("CdataSection", 66);
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        stb stbVar = this.c;
-        if (stbVar != null) {
-            stbVar.c(0.0f, 0.0f, getMeasuredWidth(), this.d);
+    @Override // f4c
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        String c;
+        StringBuilder sb = p1cVar.h;
+        String[] strArr = jl1Var.h;
+        char[] cArr = jl1Var.a;
+        int p = jl1Var.p("]]>");
+        if (p != -1) {
+            c = jl1.c(cArr, strArr, jl1Var.e, p);
+            jl1Var.e += p;
         } else {
-            wtb.q(0.0f, 0.0f, getMeasuredWidth(), this.d);
+            jl1Var.b();
+            int i = jl1Var.e;
+            c = jl1.c(cArr, strArr, i, jl1Var.c - i);
+            jl1Var.e = jl1Var.c;
         }
-        this.a.c(canvas, getWidth(), 0.0f, 0.0f, 0.75f, 1.0f, true);
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(33.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.a.d(motionEvent, false) || super.onTouchEvent(motionEvent);
-    }
-
-    public void set(u87 u87Var) {
-        b4c b4cVar = this.a;
-        b4cVar.e(u87Var);
-        if (isAttachedToWindow()) {
-            b4cVar.a();
+        sb.append(c);
+        if (jl1Var.k("]]>") || jl1Var.j()) {
+            String sb2 = sb.toString();
+            d1c d1cVar = new d1c(5, (byte) 2);
+            d1cVar.e = sb2;
+            p1cVar.g(d1cVar);
+            p1cVar.c = f4c.a;
         }
-    }
-
-    public void setBackgroundHeight(int i) {
-        this.d = i;
-    }
-
-    public void setOnTopicClickListener(qic qicVar) {
-        this.b = qicVar;
     }
 }

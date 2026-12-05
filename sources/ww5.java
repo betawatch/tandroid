@@ -1,27 +1,28 @@
 // default package
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ww5 extends vgc {
-    public final TextView c0;
-    public final TextView d0;
+public final class ww5 extends r96 {
+    public final /* synthetic */ bx5 N;
 
-    public ww5(Context context) {
-        super(context, 6, 0, true);
-        LinearLayout i = ep9.i(context, 1);
-        TextView textView = new TextView(context);
-        this.c0 = textView;
-        zt2.t(textView, wtb.G6, null, 1, 16.0f);
-        i.addView(textView, sye.r(-2, -2, 5));
-        TextView textView2 = new TextView(context);
-        this.d0 = textView2;
-        uub.X(textView2, wtb.z6, null);
-        textView2.setTextSize(1, 13.0f);
-        i.addView(textView2, sye.t(-2, -2, 5, 0, 1, 0, 0));
-        addView(i, sye.d(-2, -2.0f, (qf6.a0 ? 3 : 5) | 16, 18.0f, 0.0f, 18.0f, 0.0f));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ww5(bx5 bx5Var, Context context, e eVar, ly0 ly0Var, boolean z) {
+        super(context, eVar, ly0Var, false, z);
+        this.N = bx5Var;
+    }
+
+    @Override // r96
+    public final void e(SpannableStringBuilder spannableStringBuilder) {
+        gx5 gx5Var = this.N.c;
+        cy0 cy0Var = gx5Var.c;
+        int i = gx5.d2;
+        u31 Q = new c41(cy0Var, gx5Var.H0).Q(R.raw.forward, 36, spannableStringBuilder);
+        Q.s = false;
+        Q.k(true);
     }
 }

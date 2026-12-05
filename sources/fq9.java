@@ -1,40 +1,21 @@
 // default package
 
-import android.text.Layout;
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class fq9 implements um7 {
-    public final gq9 a;
-    public final pob b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public interface fq9 {
+    void a();
 
-    public fq9(gq9 gq9Var, pob pobVar) {
-        this.a = gq9Var;
-        this.b = pobVar;
-    }
+    void b(int i, int i2);
 
-    @Override // um7
-    public final Layout a() {
-        oob oobVar = this.b.b;
-        if (oobVar == null) {
-            return null;
-        }
-        return oobVar.a();
-    }
+    void c(TLRPC.Photo photo);
 
-    @Override // um7
-    public final boolean e() {
-        return this.a.N;
-    }
+    void d(TLRPC.Document document);
 
-    @Override // um7
-    public final View f() {
-        return null;
-    }
+    void e(TLRPC.Document document);
 
-    @Override // um7
-    public final String g() {
-        return this.a.M;
-    }
+    void f(TLRPC.Document document);
+
+    void g(float f);
 }

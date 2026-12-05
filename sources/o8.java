@@ -1,40 +1,78 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class o8 implements nd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u8 b;
+public final class o8 extends FrameLayout {
+    public final b61 a;
+    public final View b;
+    public final hvb c;
+    public final Paint d;
+    public boolean e;
 
-    public /* synthetic */ o8(u8 u8Var, byte b) {
-        this.a = b;
-        this.b = u8Var;
+    public o8(Context context, hvb hvbVar) {
+        super(context);
+        this.d = new Paint(1);
+        this.c = hvbVar;
+        View view = new View(context);
+        this.b = view;
+        addView(view, j0f.o(-1, -1));
+        b61 b61Var = new b61(hvbVar, context, true);
+        this.a = b61Var;
+        addView(b61Var, j0f.d(-1, 48.0f, 17, 14.0f, 0.0f, 14.0f, 0.0f));
     }
 
-    @Override // nd
-    public final void n(qd qdVar, int i) {
-        byte b = this.a;
-        u8 u8Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    u8Var.getParentActivity().startActivity(intent);
-                    break;
-                } catch (Exception e) {
-                    ve4.g(e, true);
-                    return;
-                }
-            default:
-                tl6 tl6Var = new tl6();
-                tl6Var.G = (byte) 2;
-                u8Var.presentFragment(tl6Var, true);
-                break;
+    public final void a(int i, boolean z) {
+        this.e = true;
+        b61 b61Var = this.a;
+        b61Var.k();
+        b61Var.setShowZero(true);
+        b61Var.setEnabled(true);
+        b61Var.c(i, z);
+        b61Var.i(ag6.M0(2131753178, null), z, true);
+        jwb.h(lvb.h5, this.c, this.b);
+    }
+
+    public final void b(boolean z) {
+        this.a.setLoading(z);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.e) {
+            int v0 = lvb.v0(lvb.a7, this.c);
+            Paint paint = this.d;
+            paint.setColor(v0);
+            paint.setAlpha(rt7.d4);
+            canvas.drawRect(0.0f, 0.0f, getWidth(), 1.0f, paint);
         }
+    }
+
+    public void setCloseStyle(boolean z) {
+        this.e = false;
+        b61 b61Var = this.a;
+        b61Var.setShowZero(false);
+        b61Var.setEnabled(true);
+        b61Var.i(ag6.a0("Close", null, 2131751998, new Object[0]), false, true);
+        this.e = z;
+    }
+
+    public void setOkStyle(boolean z) {
+        this.e = false;
+        b61 b61Var = this.a;
+        b61Var.setShowZero(false);
+        b61Var.setEnabled(true);
+        b61Var.i(z ? ag6.a0("BoostingUseLink", null, 2131753159, new Object[0]) : ag6.a0("OK", null, 2131747505, new Object[0]), false, true);
+    }
+
+    @Override // android.view.View
+    public void setOnClickListener(View.OnClickListener onClickListener) {
+        this.a.setOnClickListener(onClickListener);
     }
 }

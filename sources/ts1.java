@@ -1,20 +1,25 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ts1 extends yfc {
-    public final /* synthetic */ cw1 O;
+public final class ts1 extends p07 {
+    public final /* synthetic */ bw1 x;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ts1(cw1 cw1Var, Context context) {
-        super(context);
-        this.O = cw1Var;
+    public ts1(bw1 bw1Var, wr1 wr1Var, zr1 zr1Var) {
+        super(wr1Var, zr1Var);
+        this.x = bw1Var;
     }
 
-    @Override // yfc
-    public final stb getResourceProvider() {
-        return this.O.Da;
+    @Override // p07
+    public final void o(int i) {
+        if (this.x.pb) {
+            if (i == 0) {
+                i = 1;
+            } else if (i == 1) {
+                i = 0;
+            }
+        }
+        this.b = i;
     }
 }

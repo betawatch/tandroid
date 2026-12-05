@@ -1,40 +1,42 @@
 // default package
 
-import android.os.Bundle;
-import org.json.JSONObject;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class x63 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d73 b;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public class x63 extends c43 {
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x63(String str, Bundle bundle, byte b) {
-        super(str, bundle);
+    public /* synthetic */ x63(d73 d73Var, byte b) {
+        this.a = b;
+        this.b = d73Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        d73 d73Var = this.b;
         switch (b) {
-            case 2:
-                super("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
-                if (str.length() > 0) {
-                    return;
-                }
-                pf6.i("password should not be empty");
-                throw null;
-            case 3:
-                super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
-                if (str.length() != 0) {
-                    try {
-                        new JSONObject(str);
-                        return;
-                    } catch (Exception unused) {
+            case 0:
+                d73Var.a.invalidate();
+                break;
+            default:
+                fu fuVar = d73Var.c;
+                if (fuVar.getParent() != null) {
+                    if (d73Var.d) {
+                        pl.D2(fuVar);
+                    } else {
+                        try {
+                            d73Var.b.removeView(fuVar);
+                        } catch (Exception unused) {
+                        }
+                    }
+                    l79 l79Var = d73Var.q;
+                    if (l79Var != null) {
+                        l79Var.run();
+                        break;
                     }
                 }
-                pf6.i("authenticationResponseJson must not be empty, and must be a valid JSON");
-                throw null;
-            default:
-                bundle.getClass();
-                if (str.length() > 0) {
-                    return;
-                }
-                pf6.i("type should not be empty");
-                throw null;
+                break;
         }
     }
 }

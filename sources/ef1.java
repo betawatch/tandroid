@@ -2,9 +2,9 @@
 
 import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class ef1 implements fkb {
+public abstract class ef1 implements slb {
     public final ArrayDeque a = new ArrayDeque();
     public final ArrayDeque b;
     public final ArrayDeque c;
@@ -29,19 +29,19 @@ public abstract class ef1 implements fkb {
         this.g = -9223372036854775807L;
     }
 
-    @Override // nb3
+    @Override // mb3
     public final void a(long j) {
         this.g = j;
     }
 
-    @Override // fkb
+    @Override // slb
     public final void b(long j) {
         this.e = j;
     }
 
-    @Override // nb3
+    @Override // mb3
     public final Object d() {
-        v2f.p(this.d == null);
+        q4f.p(this.d == null);
         ArrayDeque arrayDeque = this.a;
         if (arrayDeque.isEmpty()) {
             return null;
@@ -51,11 +51,11 @@ public abstract class ef1 implements fkb {
         return cf1Var;
     }
 
-    @Override // nb3
+    @Override // mb3
     public final void e(Object obj) {
-        kkb kkbVar = (kkb) obj;
-        v2f.f(kkbVar == this.d);
-        cf1 cf1Var = (cf1) kkbVar;
+        xlb xlbVar = (xlb) obj;
+        q4f.f(xlbVar == this.d);
+        cf1 cf1Var = (cf1) xlbVar;
         if (!cf1Var.isEndOfStream()) {
             long j = cf1Var.e;
             if (j != Long.MIN_VALUE) {
@@ -74,9 +74,9 @@ public abstract class ef1 implements fkb {
         this.d = null;
     }
 
-    public abstract ff1 f();
+    public abstract p35 f();
 
-    @Override // nb3
+    @Override // mb3
     public void flush() {
         ArrayDeque arrayDeque;
         this.f = 0L;
@@ -89,7 +89,7 @@ public abstract class ef1 implements fkb {
                 break;
             }
             cf1 cf1Var = (cf1) arrayDeque2.poll();
-            String str = hic.a;
+            String str = wjc.a;
             cf1Var.clear();
             arrayDeque.add(cf1Var);
         }
@@ -103,9 +103,9 @@ public abstract class ef1 implements fkb {
 
     public abstract void g(cf1 cf1Var);
 
-    @Override // nb3
+    @Override // mb3
     /* renamed from: h, reason: merged with bridge method [inline-methods] */
-    public lkb c() {
+    public ylb c() {
         ArrayDeque arrayDeque = this.b;
         if (arrayDeque.isEmpty()) {
             return null;
@@ -116,7 +116,7 @@ public abstract class ef1 implements fkb {
                 return null;
             }
             cf1 cf1Var = (cf1) arrayDeque2.peek();
-            String str = hic.a;
+            String str = wjc.a;
             if (cf1Var.e > this.e) {
                 return null;
             }
@@ -124,23 +124,23 @@ public abstract class ef1 implements fkb {
             boolean isEndOfStream = cf1Var2.isEndOfStream();
             ArrayDeque arrayDeque3 = this.a;
             if (isEndOfStream) {
-                lkb lkbVar = (lkb) arrayDeque.pollFirst();
-                lkbVar.addFlag(4);
+                ylb ylbVar = (ylb) arrayDeque.pollFirst();
+                ylbVar.addFlag(4);
                 cf1Var2.clear();
                 arrayDeque3.add(cf1Var2);
-                return lkbVar;
+                return ylbVar;
             }
             g(cf1Var2);
             if (i()) {
-                ff1 f = f();
-                lkb lkbVar2 = (lkb) arrayDeque.pollFirst();
+                p35 f = f();
+                ylb ylbVar2 = (ylb) arrayDeque.pollFirst();
                 long j = cf1Var2.e;
-                lkbVar2.timeUs = j;
-                lkbVar2.a = f;
-                lkbVar2.b = j;
+                ylbVar2.timeUs = j;
+                ylbVar2.a = f;
+                ylbVar2.b = j;
                 cf1Var2.clear();
                 arrayDeque3.add(cf1Var2);
-                return lkbVar2;
+                return ylbVar2;
             }
             cf1Var2.clear();
             arrayDeque3.add(cf1Var2);
@@ -149,7 +149,7 @@ public abstract class ef1 implements fkb {
 
     public abstract boolean i();
 
-    @Override // nb3
+    @Override // mb3
     public void release() {
     }
 }

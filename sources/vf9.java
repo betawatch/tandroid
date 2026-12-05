@@ -1,66 +1,21 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class vf9 {
+    public hg9 a;
+    public hg9 b;
+    public jc6 c;
+    public ab4[] d;
+    public boolean e;
+    public short f;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class vf9 implements TextureView.SurfaceTextureListener {
-    public final /* synthetic */ rm0 a;
-    public final /* synthetic */ zf9 b;
-
-    public vf9(zf9 zf9Var, rm0 rm0Var) {
-        this.b = zf9Var;
-        this.a = rm0Var;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        if (surfaceTexture != null) {
-            zf9 zf9Var = this.b;
-            if (zf9Var.d == null) {
-                xf9 xf9Var = new xf9(zf9Var, surfaceTexture, this.a);
-                zf9Var.d = xf9Var;
-                xf9Var.n = i;
-                xf9Var.r = i2;
-                zf9Var.i();
-                zf9Var.post(new uf9(this, (byte) 1));
-                m28 m28Var = zf9Var.c;
-                if (m28Var.v) {
-                    m28Var.f.f(new k28(m28Var, m28Var.w, (byte) 0));
-                    m28Var.w = null;
-                    m28Var.v = false;
-                }
-            }
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        zf9 zf9Var = this.b;
-        if (zf9Var.d != null && !zf9Var.E) {
-            m28 m28Var = zf9Var.c;
-            m28Var.f.f(new sp7(m28Var, new uf9(this, (byte) 2), (byte) 20));
-        }
-        return true;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        zf9 zf9Var = this.b;
-        xf9 xf9Var = zf9Var.d;
-        if (xf9Var == null) {
-            return;
-        }
-        xf9Var.n = i;
-        xf9Var.r = i2;
-        zf9Var.i();
-        xf9 xf9Var2 = zf9Var.d;
-        xf9Var2.postRunnable(xf9Var2.x);
-        zf9Var.d.postRunnable(new uf9(this, (byte) 0));
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    public final cq4 a() {
+        n4f.a("Must set register function", this.a != null);
+        n4f.a("Must set unregister function", this.b != null);
+        n4f.a("Must set holder", this.c != null);
+        hc6 hc6Var = this.c.b;
+        n4f.i(hc6Var, "Key must not be null");
+        return new cq4((Object) new efd(this, this.c, this.d, this.e, this.f), (Object) new wqb(this, hc6Var, (byte) 7), (byte) 22);
     }
 }

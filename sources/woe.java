@@ -1,21 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class woe implements xv7 {
-    public static final woe a = new woe();
-    public static final ld4 b = new ld4("imageFormat", a10.n(zzb.p(ptd.class, new krd(1))));
-    public static final ld4 c = new ld4("originalImageSize", a10.n(zzb.p(ptd.class, new krd(2))));
-    public static final ld4 d = new ld4("compressedImageSize", a10.n(zzb.p(ptd.class, new krd(3))));
-    public static final ld4 e = new ld4("isOdmlImage", a10.n(zzb.p(ptd.class, new krd(4))));
+public enum woe implements z0f {
+    b(0),
+    c(1),
+    d(2),
+    e(3),
+    f(4),
+    h(5),
+    n(6),
+    r(7),
+    s(8),
+    w(9),
+    x(10),
+    y(11),
+    E(12),
+    F(13),
+    G(14),
+    H(16);
 
-    @Override // p54
-    public final void a(Object obj, Object obj2) {
-        yef yefVar = (yef) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, yefVar.a);
-        yv7Var.a(c, yefVar.b);
-        yv7Var.a(d, null);
-        yv7Var.a(e, null);
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    woe(int i) {
+        this.a = i;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "<" + woe.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

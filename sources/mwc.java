@@ -1,37 +1,45 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class mwc extends lxc {
-    public final /* synthetic */ ywc m0;
+public final /* synthetic */ class mwc implements uu3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ twc b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mwc(ywc ywcVar, Context context) {
-        super(context);
-        this.m0 = ywcVar;
+    public /* synthetic */ mwc(twc twcVar, byte b) {
+        this.a = b;
+        this.b = twcVar;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, 0);
-        ywc ywcVar = this.m0;
-        if (ywcVar.r <= 0 || getMeasuredHeight() <= ywcVar.r) {
-            return;
+    @Override // uu3
+    public final void a(axa axaVar, float f, float f2) {
+        byte b = this.a;
+        twc twcVar = this.b;
+        switch (b) {
+            case 0:
+                twcVar.C = f;
+                twcVar.a.invalidate();
+                break;
+            case 1:
+                twcVar.c0 = f;
+                em1 em1Var = twcVar.a;
+                em1Var.invalidate();
+                if (em1Var.getParent() instanceof View) {
+                    ((View) em1Var.getParent()).invalidate();
+                    break;
+                }
+                break;
+            default:
+                twcVar.a0 = f;
+                em1 em1Var2 = twcVar.a;
+                em1Var2.invalidate();
+                if (em1Var2.getParent() instanceof View) {
+                    ((View) em1Var2.getParent()).invalidate();
+                    break;
+                }
+                break;
         }
-        int paddingRight = getPaddingRight() + getPaddingLeft();
-        int paddingBottom = getPaddingBottom() + getPaddingTop();
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, ywcVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), TLObject.FLAG_30), 0);
-    }
-
-    @Override // lxc
-    public final void setStickerStyle(float[] fArr) {
-        super.setStickerStyle(fArr);
-        ywc ywcVar = this.m0;
-        ywcVar.c1(ywcVar.F0);
-        ywcVar.d1(fArr);
     }
 }

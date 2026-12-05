@@ -1,72 +1,51 @@
 // default package
 
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class th5 {
-    public static final byte[] e = {0, 0, 1};
-    public byte[] a;
-    public int b;
-    public int c;
-    public boolean d;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class th5 implements i2a {
+    public final /* synthetic */ uh5 a;
 
-    public final void a(int i, int i2, byte[] bArr) {
-        if (this.d) {
-            int i3 = i2 - i;
-            byte[] bArr2 = this.a;
-            int length = bArr2.length;
-            int i4 = this.b + i3;
-            if (length < i4) {
-                bArr2 = Arrays.copyOf(bArr2, i4 << 1);
-                this.a = bArr2;
-            }
-            System.arraycopy(bArr, i, bArr2, this.b, i3);
-            this.b += i3;
-        }
+    public th5(uh5 uh5Var) {
+        this.a = uh5Var;
     }
 
-    public final int b() {
-        int i;
-        int i2;
-        if (this.d || (i2 = (i = this.c) + 4) > this.b) {
-            this.d = true;
-            return 0;
-        }
-        byte[] bArr = this.a;
-        int i3 = (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
-        this.c = i2;
-        return i3;
+    @Override // i2a
+    public final boolean D1(int i) {
+        return true;
     }
 
-    public final String c() {
-        int i;
-        int i2;
-        int i3;
-        if (this.d || (i = this.c) >= (i2 = this.b)) {
-            this.d = true;
-            return null;
+    @Override // i2a
+    public final lm6 E0() {
+        return this.a.x.U1;
+    }
+
+    @Override // i2a
+    public final lm6 c1() {
+        return null;
+    }
+
+    @Override // i2a
+    public final void o(int i) {
+        uh5 uh5Var = this.a;
+        vh5 vh5Var = uh5Var.x;
+        if (i < 0 || i != uh5Var.n || uh5Var.h) {
+            return;
         }
-        byte[] bArr = this.a;
-        int i4 = bArr[i] & 255;
-        if (i4 != 254) {
-            i3 = 1;
-        } else {
-            if (i + 4 > i2) {
-                this.d = true;
-                return null;
-            }
-            i4 = (bArr[i + 1] & 255) | ((bArr[i + 2] & 255) << 8) | ((bArr[i + 3] & 255) << 16);
-            i3 = 4;
+        int i2 = uh5Var.f - 1;
+        boolean z = vh5Var.p1.getVisibility() == 0;
+        uh5Var.f();
+        if (uh5Var.f > i2) {
+            vh5Var.E0(i2);
         }
-        int i5 = (i3 + i4 + 3) & (-4);
-        if (i + i5 > i2) {
-            this.d = true;
-            return null;
+        if (uh5Var.d.e() || !vh5Var.j1.W0()) {
+            return;
         }
-        String str = new String(bArr, i + i3, i4, StandardCharsets.UTF_8);
-        this.c += i5;
-        return str;
+        vh5Var.p1.e(false, z);
+    }
+
+    @Override // i2a
+    public final void Y1(ArrayList arrayList) {
     }
 }

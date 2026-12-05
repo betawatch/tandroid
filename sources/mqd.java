@@ -1,19 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class mqd implements xv7 {
-    public static final mqd a = new mqd();
+public abstract class mqd {
+    public static final ct8 a = new ct8("NO_THREAD_ELEMENTS", 19);
+    public static final oo2 b = new oo2(6);
+    public static final oo2 c = new oo2(7);
+    public static final oo2 d = new oo2(8);
 
-    static {
-        zzb.y(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, new lid(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    public static final void a(jz2 jz2Var, Object obj) {
+        if (obj != a) {
+            if (!(obj instanceof syb)) {
+                jz2Var.fold(null, c).getClass();
+                ucc.d();
+                return;
+            }
+            fz2[] fz2VarArr = ((syb) obj).b;
+            int length = fz2VarArr.length - 1;
+            if (length < 0) {
+                return;
+            }
+            fz2 fz2Var = fz2VarArr[length];
+            throw null;
+        }
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static final Object b(jz2 jz2Var) {
+        Object fold = jz2Var.fold(0, b);
+        fold.getClass();
+        return fold;
+    }
+
+    public static final Object c(jz2 jz2Var, Object obj) {
+        if (obj == null) {
+            obj = b(jz2Var);
         }
-        throw null;
+        if (obj == 0) {
+            return a;
+        }
+        if (obj instanceof Integer) {
+            return jz2Var.fold(new syb(((Number) obj).intValue(), jz2Var), d);
+        }
+        ucc.d();
+        return null;
     }
 }

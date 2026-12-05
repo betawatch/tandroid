@@ -1,21 +1,14 @@
 // default package
 
-import android.net.Uri;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class dl5 {
-    public final Uri a;
-    public final er4 b;
-    public final String c;
-    public final String d;
-    public final String e;
+public final class dl5 extends gl5 {
+    public final boolean x;
+    public final boolean y;
 
-    public dl5(Uri uri, er4 er4Var, String str, String str2, String str3) {
-        this.a = uri;
-        this.b = er4Var;
-        this.c = str;
-        this.d = str2;
-        this.e = str3;
+    public dl5(String str, fl5 fl5Var, long j, int i, long j2, kt3 kt3Var, String str2, String str3, long j3, long j4, boolean z, boolean z2, boolean z3) {
+        super(str, fl5Var, j, i, j2, kt3Var, str2, str3, j3, j4, z);
+        this.x = z2;
+        this.y = z3;
     }
 }

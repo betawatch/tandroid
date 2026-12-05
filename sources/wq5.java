@@ -1,39 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class wq5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yq5 b;
-    public final /* synthetic */ Boolean c;
+    public final /* synthetic */ xq5 b;
 
-    public /* synthetic */ wq5(yq5 yq5Var, Boolean bool, byte b) {
+    public /* synthetic */ wq5(xq5 xq5Var, byte b) {
         this.a = b;
-        this.b = yq5Var;
-        this.c = bool;
+        this.b = xq5Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        Boolean bool = this.c;
-        yq5 yq5Var = this.b;
-        byte b2 = 1;
+        xq5 xq5Var = this.b;
         switch (b) {
             case 0:
-                yq5Var.h.u.remove(yq5Var.a.e);
-                pl.e3(new wq5(yq5Var, bool, b2));
+                xq5Var.e.Q(true);
                 break;
             default:
-                boolean booleanValue = bool.booleanValue();
-                rq5 rq5Var = yq5Var.a;
-                if (!booleanValue) {
-                    es7.f(rq5Var.o).k(es7.Z1, rq5Var.e, 2);
-                    break;
-                } else {
-                    es7.f(rq5Var.o).k(es7.Y1, rq5Var.e, rq5Var.p);
-                    break;
-                }
+                xq5Var.e.Q(true);
+                break;
         }
     }
 }

@@ -1,213 +1,130 @@
 // default package
 
-import android.graphics.Path;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RadialGradient;
 import android.graphics.RectF;
-import java.util.ArrayList;
+import android.graphics.Shader;
+import android.graphics.drawable.Animatable;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.ImageView;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public class gyb extends Path {
-    public final int a = pl.M(10.0f);
-    public final float[] b;
-    public ArrayList c;
-    public ArrayList d;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class gyb extends ImageView {
+    public static final ry1 x = new ry1(Float.class, "radius", 4);
+    public final Paint a;
+    public final Matrix b;
+    public RadialGradient c;
+    public boolean d;
     public float e;
     public float f;
-    public float g;
     public float h;
-    public float i;
-    public float j;
-    public float k;
+    public x89 n;
+    public ColorFilter r;
+    public final int[] s;
+    public final int[] w;
 
-    public gyb() {
-        this.b = new float[]{r2, r2, r2, r2, 0.0f, 0.0f, 0.0f, 0.0f};
-        float M = pl.M(2.0f);
+    public gyb(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new Matrix();
+        this.s = new int[2];
+        this.w = new int[2];
     }
 
-    public static int c(ArrayList arrayList) {
-        if (arrayList == null) {
-            return 0;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            if (arrayList.get(i2) != null) {
-                i += ((zxb) arrayList.get(i2)).e;
+    public static void a(Bitmap bitmap, View view, x89 x89Var) {
+        Drawable drawable = x89Var.getDrawable();
+        if (drawable != null && x89Var.isAttachedToWindow() && bitmap.isMutable()) {
+            int[] iArr = new int[2];
+            RectF rectF = new RectF(drawable.getBounds());
+            x89Var.getImageMatrix().mapRect(rectF);
+            x89Var.getLocationInWindow(iArr);
+            rectF.offset(x89Var.getPaddingLeft() + iArr[0], x89Var.getPaddingTop() + iArr[1]);
+            if (view != null) {
+                view.getLocationInWindow(iArr);
+                rectF.offset(-iArr[0], -iArr[1]);
             }
-        }
-        return i;
-    }
-
-    public final void a(float f, float f2, float f3, float f4, float f5, float f6, ArrayList arrayList) {
-        float f7;
-        float f8 = f;
-        float f9 = f3;
-        if (arrayList == null || arrayList.isEmpty()) {
-            rewind();
-            return;
-        }
-        float f10 = 0.0f;
-        if (Math.abs(this.e - f4) <= 1.0f && Math.abs(this.f - f5) <= 0.01f && Math.abs(this.g - 0.0f) <= 0.1f && Math.abs(this.h - f6) <= 1.0f && Math.abs(this.i - f8) <= 1.0f && Math.abs(this.j - f2) <= 1.0f && Math.abs(this.k - f9) <= 1.0f) {
-            ArrayList arrayList2 = this.c;
-            if (arrayList2 != null && arrayList2.size() == arrayList.size()) {
-                for (int i = 0; i < arrayList2.size(); i++) {
-                    if (((Integer) arrayList2.get(i)).intValue() == (arrayList.get(i) == null ? 0 : ((zxb) arrayList.get(i)).b)) {
-                    }
-                }
-            }
-            ArrayList arrayList3 = this.d;
-            if (arrayList3 == null || arrayList3.size() != arrayList.size()) {
+            int max = Math.max(1, ((int) Math.floor(rectF.left)) - 1);
+            int min = Math.min(bitmap.getWidth(), ((int) Math.ceil(rectF.right)) + 1);
+            int max2 = Math.max(0, ((int) Math.floor(rectF.top)) - 1);
+            int min2 = Math.min(bitmap.getHeight(), ((int) Math.ceil(rectF.bottom)) + 1);
+            if (max >= min || max2 >= min2) {
                 return;
             }
-            for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-                if (((Float) arrayList3.get(i2)).floatValue() != (arrayList.get(i2) == null ? 0.0f : ((zxb) arrayList.get(i2)).a.e(false, ((zxb) arrayList.get(i2)).c))) {
-                    return;
-                }
+            int i = min - max;
+            int[] iArr2 = new int[i];
+            for (int i2 = max2; i2 < min2; i2++) {
+                Arrays.fill(iArr2, bitmap.getPixel(max - 1, i2));
+                bitmap.setPixels(iArr2, 0, i, max, i2, i, 1);
             }
-        }
-        ArrayList arrayList4 = this.c;
-        if (arrayList4 == null) {
-            this.c = new ArrayList();
-        } else {
-            arrayList4.clear();
-        }
-        int i3 = 0;
-        while (i3 < arrayList.size()) {
-            i3 = en4.g(arrayList.get(i3) == null ? 0 : ((zxb) arrayList.get(i3)).b, i3, 1, this.c);
-        }
-        ArrayList arrayList5 = this.d;
-        if (arrayList5 == null) {
-            this.d = new ArrayList();
-        } else {
-            arrayList5.clear();
-        }
-        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-            this.d.add(Float.valueOf(arrayList.get(i4) == null ? 0.0f : ((zxb) arrayList.get(i4)).a.e(false, ((zxb) arrayList.get(i4)).c)));
-        }
-        this.i = f8;
-        this.j = f2;
-        this.k = f9;
-        this.g = 0.0f;
-        this.f = f5;
-        this.e = f4;
-        this.h = f6;
-        ArrayList arrayList6 = this.d;
-        rewind();
-        float round = Math.round(pl.O(3.3333f));
-        int i5 = 0;
-        for (int i6 = 0; i6 < arrayList.size(); i6++) {
-            if (arrayList.get(i6) != null) {
-                i5 = Math.max(i5, ((zxb) arrayList.get(i6)).b);
-            }
-        }
-        int max = Math.max(0, (int) (((f2 - this.a) - f8) / round));
-        int min = Math.min(i5 - 1, (int) Math.ceil(((f9 + r13) - f8) / round));
-        while (max <= min) {
-            float f11 = max;
-            float M = (f11 * round) + f8 + pl.M(2.0f);
-            float f12 = f10;
-            int i7 = 0;
-            for (int i8 = 0; i8 < arrayList.size(); i8++) {
-                short s = (arrayList.get(i8) == null || max >= ((zxb) arrayList.get(i8)).b) ? (short) 0 : ((zxb) arrayList.get(i8)).d[max];
-                if (f11 < ((Float) arrayList6.get(i8)).floatValue() && max + 1 > ((Float) arrayList6.get(i8)).floatValue()) {
-                    s = (short) ((((Float) arrayList6.get(i8)).floatValue() - f11) * s);
-                } else if (f11 > ((Float) arrayList6.get(i8)).floatValue()) {
-                    s = 0;
-                }
-                i7 += s;
-            }
-            float f13 = f5 <= f12 ? f12 : (i7 / f5) * f4 * 0.6f;
-            if (M < f2 || M > f9) {
-                f13 *= f12;
-                if (f13 <= f12) {
-                    f7 = f12;
-                    max++;
-                    f8 = f;
-                    f9 = f3;
-                    f10 = f7;
-                }
-            }
-            f7 = f12;
-            float max2 = Math.max(f13, pl.T1(pl.O(0.66f), pl.O(1.5f), f7));
-            RectF rectF = pl.P;
-            rectF.set(M, pl.T1(f6 - max2, zt2.B(f4, max2, 2.0f, f6), f7), pl.O(1.66f) + M, pl.T1(f6, en4.w(f4, max2, 2.0f, f6), f7));
-            addRoundRect(rectF, this.b, Path.Direction.CW);
-            max++;
-            f8 = f;
-            f9 = f3;
-            f10 = f7;
         }
     }
 
-    public final void b(float f, float f2, float f3, float f4, long j, float f5, float f6, float f7, zxb zxbVar) {
-        ArrayList arrayList;
-        float f8 = f;
-        float f9 = f2;
-        float f10 = f3;
-        if (zxbVar == null) {
-            rewind();
+    public final void b(float f, float f2, boolean z) {
+        this.e = f;
+        this.f = f2;
+        this.d = z;
+        RadialGradient radialGradient = this.c;
+        Paint paint = this.a;
+        if (radialGradient == null) {
+            RadialGradient radialGradient2 = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{-16777216, -16777216, 0}, new float[]{0.0f, 0.6f, 1.0f}, Shader.TileMode.CLAMP);
+            this.c = radialGradient2;
+            paint.setShader(radialGradient2);
+        }
+        paint.setXfermode(new PorterDuffXfermode(z ? PorterDuff.Mode.DST_OUT : PorterDuff.Mode.DST_IN));
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // android.widget.ImageView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.c == null) {
+            super.onDraw(canvas);
             return;
         }
-        int i = zxbVar.b;
-        um umVar = zxbVar.a;
-        float e = umVar.e(false, zxbVar.c);
-        if (0 == j && Math.abs(this.e - f5) <= 1.0f && Math.abs(this.f - f6) <= 0.01f && Math.abs(this.g - f4) <= 0.1f && Math.abs(this.h - f7) <= 1.0f && Math.abs(this.i - f8) <= 1.0f && Math.abs(this.j - f9) <= 1.0f && Math.abs(this.k - f10) <= 1.0f && (arrayList = this.c) != null && arrayList.size() == 1) {
-            ArrayList arrayList2 = this.d;
-            if (Math.abs(((arrayList2 == null || arrayList2.isEmpty()) ? 0.0f : ((Float) this.d.get(0)).floatValue()) - e) <= 0.01f) {
-                return;
-            }
-        }
-        ArrayList arrayList3 = this.c;
-        if (arrayList3 == null) {
-            this.c = new ArrayList();
-        } else {
-            arrayList3.clear();
-        }
-        this.c.add(Integer.valueOf(i));
-        ArrayList arrayList4 = this.d;
-        if (arrayList4 == null) {
-            this.d = new ArrayList();
-        } else {
-            arrayList4.clear();
-        }
-        this.d.add(Float.valueOf(e));
-        this.i = f8;
-        this.j = f9;
-        this.k = f10;
-        this.g = f4;
-        this.f = f6;
-        this.e = f5;
-        this.h = f7;
-        float e2 = umVar.e(false, zxbVar.c);
-        rewind();
-        float round = Math.round(pl.O(3.3333f));
-        int max = Math.max(0, (int) (((f9 - this.a) - f8) / round));
-        int min = Math.min(i - 1, (int) Math.ceil(((r13 + f10) - f8) / round));
-        while (max <= min) {
-            float f11 = max;
-            float M = (f11 * round) + f8 + pl.M(2.0f);
-            float f12 = f6 <= 0.0f ? 0.0f : (zxbVar.d[max] / f6) * f5 * 0.6f;
-            if (f11 < e2 && max + 1 > e2) {
-                f12 *= e2 - f11;
-            } else if (f11 > e2) {
-                f12 = 0.0f;
-            }
-            if (M < f9 || M > f10) {
-                f12 *= f4;
-                if (f12 <= 0.0f) {
-                    max++;
-                    f8 = f;
-                    f9 = f2;
-                    f10 = f3;
+        if (this.h >= 1.0f || this.d) {
+            int saveLayer = canvas.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
+            super.onDraw(canvas);
+            x89 x89Var = this.n;
+            Drawable drawable = x89Var != null ? x89Var.getDrawable() : 0;
+            if (drawable != 0 && this.n.isAttachedToWindow()) {
+                this.n.getLocationInWindow(this.s);
+                getLocationInWindow(this.w);
+                ColorFilter colorFilter = drawable.getColorFilter();
+                canvas.save();
+                canvas.translate(this.n.getPaddingLeft() + (r4[0] - r3[0]), this.n.getPaddingTop() + (r4[1] - r3[1]));
+                canvas.concat(this.n.getImageMatrix());
+                drawable.setColorFilter(this.r);
+                drawable.draw(canvas);
+                drawable.setColorFilter(colorFilter);
+                canvas.restore();
+                if ((drawable instanceof Animatable) && ((Animatable) drawable).isRunning()) {
+                    invalidate();
                 }
             }
-            float max2 = Math.max(f12, pl.T1(pl.O(0.66f), pl.O(1.5f), f4));
-            RectF rectF = pl.P;
-            rectF.set(M, pl.T1(f7 - max2, zt2.B(f5, max2, 2.0f, f7), f4), pl.O(1.66f) + M, pl.T1(f7, en4.w(f5, max2, 2.0f, f7), f4));
-            addRoundRect(rectF, this.b, Path.Direction.CW);
-            max++;
-            f8 = f;
-            f9 = f2;
-            f10 = f3;
+            float f = this.h;
+            if (f >= 1.0f) {
+                float f2 = f / 100.0f;
+                Matrix matrix = this.b;
+                matrix.setScale(f2, f2);
+                matrix.postTranslate(this.e, this.f);
+                this.c.setLocalMatrix(matrix);
+                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.a);
+            }
+            canvas.restoreToCount(saveLayer);
         }
+    }
+
+    public void setRadius(float f) {
+        this.h = f;
+        invalidate();
     }
 }

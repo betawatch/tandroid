@@ -1,46 +1,71 @@
 // default package
 
 import android.app.Activity;
-import android.widget.FrameLayout;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class ek1 extends FrameLayout {
-    public final qfc a;
-    public final stb b;
+public final class ek1 extends dqc {
+    public final Activity a;
+    public final int b;
     public final int c;
-    public final int d;
-    public final he e;
-    public final /* synthetic */ gk1 f;
+    public final hvb d;
+    public final ArrayList e = new ArrayList();
+    public final /* synthetic */ fk1 f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ek1(gk1 gk1Var, Activity activity, int i, int i2, int i3, he heVar, stb stbVar) {
-        super(activity);
-        this.f = gk1Var;
-        this.d = i;
+    public ek1(fk1 fk1Var, Activity activity, int i, long j, int i2, hvb hvbVar) {
+        this.f = fk1Var;
+        this.a = activity;
+        this.b = i;
         this.c = i2;
-        this.b = stbVar;
-        this.e = heVar;
-        qfc qfcVar = new qfc(activity, i2, i3, true, new c(this, (byte) 25), new se1((Object) this, (byte) 3), null, stbVar);
-        this.a = qfcVar;
-        setClipChildren(false);
-        setClipToPadding(false);
-        qfcVar.setClipToPadding(false);
-        qfcVar.z1(pl.M(12.0f), pl.M(16.0f), false);
-        qfcVar.g3.r = false;
-        qfcVar.setCaptureSectionsDecoratorAllowed(true);
-        qfcVar.setOverScrollMode(0);
-        addView(qfcVar, sye.c(-1.0f, -1));
-        qfcVar.setOnScrollListener(new dk1(this, heVar, (byte) 0));
-        f25 f25Var = gk1Var.x.d1;
-        if (f25Var != null) {
-            f25Var.b(qfcVar);
-        }
+        this.d = hvbVar;
+        i();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.g3.O(false);
+    @Override // dqc
+    public final void b(View view, int i, int i2) {
+        this.f.b.K(view);
+    }
+
+    @Override // dqc
+    public final View d(int i) {
+        return new dk1(this.f, this.a, i, this.b, this.c, new he((Object) this, i, (byte) 13), this.d);
+    }
+
+    @Override // dqc
+    public final int e() {
+        return this.e.size();
+    }
+
+    @Override // dqc
+    public final CharSequence g(int i) {
+        int h = h(i);
+        return h != 0 ? h != 1 ? "" : ag6.M0(2131748095, null) : ag6.M0(2131748096, null);
+    }
+
+    @Override // dqc
+    public final int h(int i) {
+        if (i < 0) {
+            return 1;
+        }
+        ArrayList arrayList = this.e;
+        if (i < arrayList.size()) {
+            return ((rfc) arrayList.get(i)).A;
+        }
+        return 1;
+    }
+
+    public final void i() {
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        fk1 fk1Var = this.f;
+        if (!fk1Var.n.isEmpty()) {
+            arrayList.add(rfc.E(1));
+        }
+        if (fk1Var.r.isEmpty()) {
+            return;
+        }
+        arrayList.add(rfc.E(0));
     }
 }

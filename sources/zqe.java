@@ -1,41 +1,44 @@
 // default package
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class zqe implements Comparable {
-    public static int c(byte b) {
-        return (b >> 5) & 7;
+public final class zqe extends pse {
+    public final boolean a;
+
+    public zqe(boolean z) {
+        this.a = z;
     }
 
-    public static zqe d(byte... bArr) {
-        bArr.getClass();
-        ore oreVar = new ore(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
-        try {
-            return xdf.a(oreVar);
-        } finally {
-            try {
-                oreVar.close();
-            } catch (IOException unused) {
-            }
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
+        pse pseVar = (pse) obj;
+        int zza = pseVar.zza();
+        int c = pse.c((byte) -32);
+        if (c != zza) {
+            return c - pseVar.zza();
         }
+        return (true != this.a ? 20 : 21) - (true != ((zqe) pseVar).a ? 20 : 21);
     }
 
-    public int a() {
-        return 0;
-    }
-
-    public final zqe b(Class cls) {
-        if (cls.isInstance(this)) {
-            return (zqe) cls.cast(this);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        throw new pqe(en4.q("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
+        return obj != null && zqe.class == obj.getClass() && this.a == ((zqe) obj).a;
     }
 
-    public int zza() {
-        return c(Byte.MIN_VALUE);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(pse.c((byte) -32)), Boolean.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Boolean.toString(this.a);
+    }
+
+    @Override // pse
+    public final int zza() {
+        return pse.c((byte) -32);
     }
 }

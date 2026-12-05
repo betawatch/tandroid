@@ -6,7 +6,7 @@ import org.telegram.messenger.a;
 import org.telegram.messenger.camera.CameraController;
 import org.telegram.messenger.camera.CameraView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class eb1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -44,21 +44,21 @@ public final /* synthetic */ class eb1 implements Runnable {
                     mb1Var.Z = ofFloat;
                     ofFloat.addUpdateListener(new fb1(mb1Var, b3));
                     mb1Var.Z.setDuration((long) (Math.abs(mb1Var.a0 - mb1Var.b0) * 300.0f));
-                    mb1Var.Z.setInterpolator(k63.f);
+                    mb1Var.Z.setInterpolator(j63.f);
                     mb1Var.Z.start();
-                    nva nvaVar = mb1Var.c0;
-                    if (nvaVar != null) {
-                        nvaVar.d();
+                    axa axaVar = mb1Var.c0;
+                    if (axaVar != null) {
+                        axaVar.d();
                     }
                     boolean z = mb1Var.P;
                     float f3 = mb1Var.d0;
                     if (!z) {
                         f3 = 1.0f - f3;
                     }
-                    nva nvaVar2 = new nva(new qn4(f3 * 500.0f));
-                    mb1Var.c0 = nvaVar2;
-                    nvaVar2.b(new gb1(mb1Var, b3));
-                    mb1Var.c0.m = new ova(500.0f);
+                    axa axaVar2 = new axa(new zn4(f3 * 500.0f));
+                    mb1Var.c0 = axaVar2;
+                    axaVar2.b(new gb1(mb1Var, b3));
+                    mb1Var.c0.m = new bxa(500.0f);
                     mb1Var.c0.m.a(1.0f);
                     mb1Var.c0.m.b(500.0f);
                     mb1Var.c0.h();
@@ -89,7 +89,7 @@ public final /* synthetic */ class eb1 implements Runnable {
             case 5:
                 lb1 lb1Var = mb1Var.O;
                 if (lb1Var != null) {
-                    lb1Var.w(mb1Var.T);
+                    lb1Var.v(mb1Var.T);
                 }
                 mb1Var.finishFragment();
                 break;
@@ -97,16 +97,16 @@ public final /* synthetic */ class eb1 implements Runnable {
                 mb1Var.d0();
                 break;
             case 7:
-                mb1Var.W = new gw8();
+                mb1Var.W = new e59((byte) 0);
                 Context context = a.b;
-                g3f g3fVar = new g3f();
-                g3fVar.a = 256;
-                mb1Var.X = new yf0(new umd(context, g3fVar));
+                x4f x4fVar = new x4f();
+                x4fVar.a = 256;
+                mb1Var.X = new yf0(new kod(context, x4fVar));
                 break;
             default:
                 if (mb1Var.h.getTag() != null) {
                     mb1Var.h.setTag(null);
-                    mb1Var.h.animate().setDuration(200L).alpha(0.0f).setInterpolator(k63.f).start();
+                    mb1Var.h.animate().setDuration(200L).alpha(0.0f).setInterpolator(j63.f).start();
                     break;
                 }
                 break;

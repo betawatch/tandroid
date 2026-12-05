@@ -6,7 +6,7 @@ import android.os.Handler;
 import android.os.HandlerThread;
 import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class iy extends MediaCodec.Callback {
     public final HandlerThread b;
@@ -83,19 +83,19 @@ public final class iy extends MediaCodec.Callback {
 
     @Override // android.media.MediaCodec.Callback
     public final void onInputBufferAvailable(MediaCodec mediaCodec, int i) {
-        y84 y84Var;
+        x84 x84Var;
         synchronized (this.a) {
             this.d.a(i);
             ap3 ap3Var = this.o;
-            if (ap3Var != null && (y84Var = ((qq6) ap3Var.b).Y) != null) {
-                y84Var.a();
+            if (ap3Var != null && (x84Var = ((br6) ap3Var.a).Y) != null) {
+                x84Var.a();
             }
         }
     }
 
     @Override // android.media.MediaCodec.Callback
     public final void onOutputBufferAvailable(MediaCodec mediaCodec, int i, MediaCodec.BufferInfo bufferInfo) {
-        y84 y84Var;
+        x84 x84Var;
         synchronized (this.a) {
             MediaFormat mediaFormat = this.i;
             if (mediaFormat != null) {
@@ -106,8 +106,8 @@ public final class iy extends MediaCodec.Callback {
             this.e.a(i);
             this.f.add(bufferInfo);
             ap3 ap3Var = this.o;
-            if (ap3Var != null && (y84Var = ((qq6) ap3Var.b).Y) != null) {
-                y84Var.a();
+            if (ap3Var != null && (x84Var = ((br6) ap3Var.a).Y) != null) {
+                x84Var.a();
             }
         }
     }

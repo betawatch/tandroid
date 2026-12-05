@@ -1,77 +1,43 @@
 // default package
 
-import android.util.DisplayMetrics;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class co4 extends GestureDetector.SimpleOnGestureListener {
-    public float a;
-    public float b;
-    public final /* synthetic */ fo4 c;
+public final class co4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eo4 b;
 
-    public co4(fo4 fo4Var) {
-        this.c = fo4Var;
+    public /* synthetic */ co4(eo4 eo4Var, byte b) {
+        this.a = b;
+        this.b = eo4Var;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        DisplayMetrics displayMetrics;
-        float f3;
-        fo4 fo4Var = this.c;
-        if (!fo4Var.f || fo4Var.n) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        eo4 eo4Var = this.b;
+        switch (b) {
+            case 0:
+                View view = eo4Var.m;
+                if (view.getWindowVisibility() == 0 && view.isShown()) {
+                    do4 do4Var = eo4Var.s;
+                    do4Var.getClass();
+                    System.currentTimeMillis();
+                    do4Var.c = false;
+                    eo4Var.s.a();
+                    break;
+                }
+                break;
+            default:
+                View view2 = eo4Var.m;
+                if (view2.getWindowVisibility() == 0 && view2.isShown()) {
+                    do4 do4Var2 = eo4Var.s;
+                    do4Var2.b = false;
+                    do4Var2.a();
+                    break;
+                }
+                break;
         }
-        ova ovaVar = fo4Var.c.m;
-        if ((f / 7.0f) + ((float) ovaVar.i) >= fo4Var.getWidth() / 2.0f) {
-            displayMetrics = fo4Var.getResources().getDisplayMetrics();
-            f3 = 2.1474836E9f;
-        } else {
-            displayMetrics = fo4Var.getResources().getDisplayMetrics();
-            f3 = -2.1474836E9f;
-        }
-        ovaVar.i = fo4.a(displayMetrics, f3);
-        fo4Var.d.m.i = fo4.b(fo4Var.getResources().getDisplayMetrics(), (f2 / 10.0f) + ((float) fo4Var.d.m.i));
-        fo4Var.c.h();
-        fo4Var.d.h();
-        fo4Var.h = true;
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        fo4 fo4Var = this.c;
-        int i = fo4Var.G;
-        if (!fo4Var.n) {
-            pl.r(fo4Var.r);
-        }
-        if (!fo4Var.f && (Math.abs(f) >= i || Math.abs(f2) >= i)) {
-            this.a = (float) fo4Var.c.m.i;
-            this.b = (float) fo4Var.d.m.i;
-            fo4Var.f = true;
-        }
-        if (fo4Var.f && !fo4Var.n) {
-            fo4Var.c.m.i = (motionEvent2.getRawX() + this.a) - motionEvent.getRawX();
-            fo4Var.d.m.i = (motionEvent2.getRawY() + this.b) - motionEvent.getRawY();
-            fo4Var.c.h();
-            fo4Var.d.h();
-        }
-        return fo4Var.f;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        fo4 fo4Var = this.c;
-        if (fo4Var.n || fo4Var.s) {
-            return false;
-        }
-        fo4Var.c(true);
-        return true;
     }
 }

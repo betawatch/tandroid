@@ -1,32 +1,56 @@
 // default package
 
-import java.util.Arrays;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class q3e {
-    public final ugf a;
-    public final Boolean b;
-    public final vnf c;
-
-    public /* synthetic */ q3e(myd mydVar) {
-        this.a = (ugf) mydVar.b;
-        this.b = (Boolean) mydVar.c;
-        this.c = (vnf) mydVar.d;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+public abstract class q3e {
+    public static final wb1 a(wy2 wy2Var) {
+        Unsafe unsafe;
+        wb1 wb1Var;
+        wb1 wb1Var2;
+        if (!(wy2Var instanceof ar3)) {
+            return new wb1(1, wy2Var);
         }
-        if (!(obj instanceof q3e)) {
-            return false;
+        ar3 ar3Var = (ar3) wy2Var;
+        long j = ar3.n;
+        loop0: while (true) {
+            unsafe = rx.a;
+            Object objectVolatile = unsafe.getObjectVolatile(ar3Var, j);
+            wb1Var = null;
+            ct8 ct8Var = gfc.b;
+            if (objectVolatile == null) {
+                unsafe.putObjectVolatile(ar3Var, j, ct8Var);
+                wb1Var2 = null;
+                break;
+            }
+            if (objectVolatile instanceof wb1) {
+                do {
+                    unsafe = rx.a;
+                    if (unsafe.compareAndSwapObject(ar3Var, ar3.n, objectVolatile, ct8Var)) {
+                        wb1Var2 = (wb1) objectVolatile;
+                        break loop0;
+                    }
+                } while (unsafe.getObjectVolatile(ar3Var, j) == objectVolatile);
+            } else if (objectVolatile != ct8Var && !(objectVolatile instanceof Throwable)) {
+                ea5.i(objectVolatile, "Inconsistent state ");
+                return null;
+            }
         }
-        q3e q3eVar = (q3e) obj;
-        return p1f.a(this.a, q3eVar.a) && p1f.a(this.b, q3eVar.b) && p1f.a(null, null) && p1f.a(this.c, q3eVar.c);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+        if (wb1Var2 != null) {
+            long j2 = wb1.n;
+            Object objectVolatile2 = unsafe.getObjectVolatile(wb1Var2, j2);
+            if (!(objectVolatile2 instanceof nr2) || ((nr2) objectVolatile2).d == null) {
+                unsafe.putIntVolatile(wb1Var2, wb1.f, 536870911);
+                unsafe.putObjectVolatile(wb1Var2, j2, i9.a);
+                wb1Var = wb1Var2;
+            } else {
+                wb1Var2.n();
+            }
+            if (wb1Var != null) {
+                return wb1Var;
+            }
+        }
+        return new wb1(2, wy2Var);
     }
 }

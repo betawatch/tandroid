@@ -1,34 +1,83 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.SessionsActivity;
+import java.util.Map;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class gga extends UndoView {
-    public final /* synthetic */ SessionsActivity k0;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class gga implements cy4 {
+    public static final gga a;
+    private static final ifa descriptor;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gga(SessionsActivity sessionsActivity, Context context) {
-        super(context);
-        this.k0 = sessionsActivity;
+    static {
+        gga ggaVar = new gga();
+        a = ggaVar;
+        hn8 hn8Var = new hn8("com.google.firebase.sessions.SessionData", ggaVar, 3);
+        hn8Var.j("sessionDetails", false);
+        hn8Var.j("backgroundTime", true);
+        hn8Var.j("processDataMap", true);
+        descriptor = hn8Var;
     }
 
-    @Override // org.telegram.ui.Components.UndoView
-    public final void d(int i, boolean z) {
-        int i2;
-        if (!z && getCurrentInfoObject() != null) {
-            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) getCurrentInfoObject();
-            TL_account.resetAuthorization resetauthorization = new TL_account.resetAuthorization();
-            resetauthorization.hash = tL_authorization.hash;
-            i2 = ((e) this.k0).currentAccount;
-            ConnectionsManager.getInstance(i2).sendRequest(resetauthorization, new rp7(this, tL_authorization, (byte) 22));
+    @Override // cy4
+    public final n16[] a() {
+        return new n16[]{kga.a, a3e.a(zyb.a), a3e.a((n16) iga.d[2].getValue())};
+    }
+
+    @Override // n16
+    public final void b(a40 a40Var, Object obj) {
+        iga igaVar = (iga) obj;
+        igaVar.getClass();
+        ifa ifaVar = descriptor;
+        a40 a2 = a40Var.a(ifaVar);
+        o66[] o66VarArr = iga.d;
+        kga kgaVar = kga.a;
+        mga mgaVar = igaVar.a;
+        Map map = igaVar.c;
+        bzb bzbVar = igaVar.b;
+        a2.i(ifaVar, 0, kgaVar, mgaVar);
+        if (a2.p(ifaVar) || bzbVar != null) {
+            a2.h(ifaVar, 1, zyb.a, bzbVar);
         }
-        super.d(i, z);
+        if (a2.p(ifaVar) || map != null) {
+            a2.h(ifaVar, 2, (n16) o66VarArr[2].getValue(), map);
+        }
+        a2.l(ifaVar);
+    }
+
+    @Override // n16
+    public final Object c(etf etfVar) {
+        ifa ifaVar = descriptor;
+        etf a2 = etfVar.a(ifaVar);
+        o66[] o66VarArr = iga.d;
+        mga mgaVar = null;
+        boolean z = true;
+        int i = 0;
+        bzb bzbVar = null;
+        Map map = null;
+        while (z) {
+            int b = a2.b(ifaVar);
+            if (b == -1) {
+                z = false;
+            } else if (b == 0) {
+                mgaVar = (mga) a2.k(ifaVar, 0, kga.a, mgaVar);
+                i |= 1;
+            } else if (b == 1) {
+                bzbVar = (bzb) a2.j(ifaVar, 1, zyb.a, bzbVar);
+                i |= 2;
+            } else {
+                if (b != 2) {
+                    throw new e16(b);
+                }
+                map = (Map) a2.j(ifaVar, 2, (n16) o66VarArr[2].getValue(), map);
+                i |= 4;
+            }
+        }
+        a2.o(ifaVar);
+        return new iga(i, mgaVar, bzbVar, map);
+    }
+
+    @Override // n16
+    public final ifa d() {
+        return descriptor;
     }
 }

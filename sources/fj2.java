@@ -1,152 +1,103 @@
 // default package
 
-import android.net.Uri;
-import android.os.Bundle;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.logging.Level;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class fj2 {
-    public final String a;
-    public final kx6 b;
-    public final Uri c;
-    public final String d;
-    public final int e;
-    public final int f;
+    public final ArrayList a;
 
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0056  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x006d  */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0076  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x007d  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0099  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00bf  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x00d2  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x00c7  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public fj2(ej2 ej2Var) {
-        String str;
-        int i;
-        kx6 kx6Var;
-        Bundle bundle;
-        StringBuilder sb;
-        StringBuilder sb2;
-        String str2;
-        String str3;
-        int i2;
-        str = (String) ej2Var.c;
-        this.a = str;
-        str.getClass();
-        i = 3;
-        switch (str) {
-            case "image/jpeg":
-            case "image/png":
-                i = 4;
-                kx6Var = (kx6) ej2Var.h;
-                kx6Var = kx6Var == null ? new kx6(i) : kx6Var;
-                bundle = kx6Var.b;
-                sb = new StringBuilder();
-                sb2 = new StringBuilder();
-                str2 = (String) ej2Var.e;
-                if (str2 != null) {
-                    sb.append(str2);
+    public fj2(byte b) {
+        switch (b) {
+            case 2:
+                File file = new File(System.getProperty("java.io.tmpdir"));
+                if (!file.exists()) {
+                    file.mkdirs();
                 }
-                str3 = (String) ej2Var.f;
-                if (str3 != null) {
-                    sb2.append(str3);
-                }
-                i2 = ej2Var.a;
-                if (i2 != 0 && ej2Var.b != 0) {
-                    kx6.c(2, "com.google.android.gms.cast.metadata.WIDTH");
-                    bundle.putInt("com.google.android.gms.cast.metadata.WIDTH", i2);
-                    int i3 = ej2Var.b;
-                    kx6.c(2, "com.google.android.gms.cast.metadata.HEIGHT");
-                    bundle.putInt("com.google.android.gms.cast.metadata.HEIGHT", i3);
-                    if (sb2.length() > 0) {
-                        sb2.append(' ');
-                    }
-                    sb2.append("(");
-                    sb2.append(ej2Var.a);
-                    sb2.append("x");
-                    sb2.append(ej2Var.b);
-                    sb2.append(")");
-                }
-                if (sb.length() > 0) {
-                    kx6Var.b("com.google.android.gms.cast.metadata.TITLE", sb.toString());
-                } else {
-                    kx6Var.b("com.google.android.gms.cast.metadata.TITLE", "No Title");
-                }
-                if (sb2.length() > 0) {
-                    kx6Var.b("com.google.android.gms.cast.metadata.SUBTITLE", sb2.toString());
-                    break;
-                }
-                break;
-            case "application/x-mpegURL":
-            case "video/mp4":
-                i = 1;
-                kx6Var = (kx6) ej2Var.h;
-                if (kx6Var == null) {
-                }
-                bundle = kx6Var.b;
-                sb = new StringBuilder();
-                sb2 = new StringBuilder();
-                str2 = (String) ej2Var.e;
-                if (str2 != null) {
-                }
-                str3 = (String) ej2Var.f;
-                if (str3 != null) {
-                }
-                i2 = ej2Var.a;
-                if (i2 != 0) {
-                    kx6.c(2, "com.google.android.gms.cast.metadata.WIDTH");
-                    bundle.putInt("com.google.android.gms.cast.metadata.WIDTH", i2);
-                    int i32 = ej2Var.b;
-                    kx6.c(2, "com.google.android.gms.cast.metadata.HEIGHT");
-                    bundle.putInt("com.google.android.gms.cast.metadata.HEIGHT", i32);
-                    if (sb2.length() > 0) {
-                    }
-                    sb2.append("(");
-                    sb2.append(ej2Var.a);
-                    sb2.append("x");
-                    sb2.append(ej2Var.b);
-                    sb2.append(")");
-                    break;
-                }
-                if (sb.length() > 0) {
-                }
-                if (sb2.length() > 0) {
-                }
+                this.a = new ArrayList();
                 break;
             default:
-                if (!str.startsWith("audio/")) {
-                    kx6Var = null;
-                    break;
-                }
-                kx6Var = (kx6) ej2Var.h;
-                if (kx6Var == null) {
-                }
-                bundle = kx6Var.b;
-                sb = new StringBuilder();
-                sb2 = new StringBuilder();
-                str2 = (String) ej2Var.e;
-                if (str2 != null) {
-                }
-                str3 = (String) ej2Var.f;
-                if (str3 != null) {
-                }
-                i2 = ej2Var.a;
-                if (i2 != 0) {
-                }
-                if (sb.length() > 0) {
-                }
-                if (sb2.length() > 0) {
-                }
+                this.a = new ArrayList();
                 break;
         }
-        this.b = kx6Var;
-        this.c = (Uri) ej2Var.g;
-        this.d = (String) ej2Var.d;
-        this.e = ej2Var.a;
-        this.f = ej2Var.b;
+    }
+
+    public final void a() {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj != null) {
+                ucc.d();
+                return;
+            } else {
+                try {
+                    throw null;
+                } catch (Exception e) {
+                    bp7.d.log(Level.WARNING, "could not delete file ", (Throwable) e);
+                }
+            }
+        }
+        arrayList.clear();
+    }
+
+    public final ej2 b(int i) {
+        return (ej2) this.a.get(i);
+    }
+
+    public final ArrayList c(int i, int i2, int i3, boolean z) {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = this.a;
+        ArrayList arrayList3 = new ArrayList(arrayList2);
+        int size = arrayList3.size();
+        int i4 = 0;
+        while (i4 < size) {
+            Object obj = arrayList3.get(i4);
+            i4++;
+            int[] iArr = (int[]) obj;
+            if (!z || iArr[2] != 0) {
+                if (i3 != 0) {
+                    if (iArr[2] <= i3) {
+                        arrayList.add(iArr);
+                        arrayList2.remove(iArr);
+                    }
+                } else if (iArr[0] == i) {
+                    if (i2 != 0 && iArr[1] != i2) {
+                    }
+                    arrayList.add(iArr);
+                    arrayList2.remove(iArr);
+                }
+            }
+        }
+        return arrayList;
+    }
+
+    public fj2(JSONArray jSONArray) {
+        ArrayList arrayList = new ArrayList();
+        if (jSONArray != null) {
+            for (int i = 0; i < jSONArray.length(); i++) {
+                JSONObject optJSONObject = jSONArray.optJSONObject(i);
+                if (optJSONObject != null) {
+                    arrayList.add(new lv8(optJSONObject));
+                }
+            }
+        }
+        this.a = arrayList;
+    }
+
+    public fj2(ej2 ej2Var) {
+        ArrayList arrayList = new ArrayList(1);
+        this.a = arrayList;
+        arrayList.add(ej2Var);
+    }
+
+    public /* synthetic */ fj2(ArrayList arrayList) {
+        this.a = arrayList;
     }
 }

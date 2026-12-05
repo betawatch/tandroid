@@ -1,91 +1,20 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.opengl.GLES20;
-import android.opengl.GLUtils;
-import android.os.Build;
-import java.nio.ByteBuffer;
-import java.nio.IntBuffer;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class wsb {
-    public final Bitmap a;
-    public int b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class wsb extends c4 {
+    public static final Parcelable.Creator<wsb> CREATOR = new oue((byte) 16);
+    public String a;
+    public String b;
 
-    public wsb(Bitmap bitmap) {
-        this.a = bitmap;
-    }
-
-    public static int b(gsa gsaVar) {
-        int i = (int) gsaVar.a;
-        int i2 = (int) gsaVar.b;
-        int[] iArr = new int[1];
-        GLES20.glGenTextures(1, iArr, 0);
-        int i3 = iArr[0];
-        GLES20.glBindTexture(3553, i3);
-        GLES20.glTexParameteri(3553, 10242, 33071);
-        GLES20.glTexParameteri(3553, 10243, 33071);
-        GLES20.glTexParameteri(3553, 10240, 9729);
-        GLES20.glTexParameteri(3553, 10241, 9729);
-        GLES20.glTexImage2D(3553, 0, 6408, i, i2, 0, 6408, 5121, null);
-        return i3;
-    }
-
-    public final void a(boolean z) {
-        Bitmap bitmap;
-        int i = this.b;
-        if (i != 0) {
-            GLES20.glDeleteTextures(1, new int[]{i}, 0);
-            this.b = 0;
-            if (!z || (bitmap = this.a) == null || bitmap.isRecycled()) {
-                return;
-            }
-            bitmap.recycle();
-        }
-    }
-
-    public final int c() {
-        int i = this.b;
-        if (i != 0) {
-            return i;
-        }
-        Bitmap bitmap = this.a;
-        if (bitmap == null || bitmap.isRecycled()) {
-            return 0;
-        }
-        int[] iArr = new int[1];
-        GLES20.glGenTextures(1, iArr, 0);
-        int i2 = iArr[0];
-        this.b = i2;
-        GLES20.glBindTexture(3553, i2);
-        GLES20.glTexParameteri(3553, 10242, 33071);
-        GLES20.glTexParameteri(3553, 10243, 33071);
-        GLES20.glTexParameteri(3553, 10240, 9729);
-        GLES20.glTexParameteri(3553, 10241, 9729);
-        try {
-            GLUtils.texImage2D(3553, 0, 6408, this.a, 5121, 0);
-        } catch (Exception e) {
-            ve4.g(e, true);
-            int width = bitmap.getWidth();
-            int height = bitmap.getHeight();
-            int i3 = width * height;
-            int[] iArr2 = new int[i3];
-            this.a.getPixels(iArr2, 0, width, 0, 0, width, height);
-            for (int i4 = 0; i4 < i3; i4++) {
-                int i5 = iArr2[i4];
-                iArr2[i4] = (i5 & (-16711936)) | ((i5 & es7.d4) << 16) | ((i5 >> 16) & es7.d4);
-            }
-            GLES20.glTexImage2D(3553, 0, 6408, width, height, 0, 6408, 5121, IntBuffer.wrap(iArr2));
-        }
-        if (!bitmap.isRecycled() && Build.VERSION.SDK_INT <= 28) {
-            int pixel = bitmap.getPixel(0, 0);
-            int i6 = ((-16711936) & pixel) | ((pixel & es7.d4) << 16) | ((pixel >> 16) & es7.d4);
-            ByteBuffer allocateDirect = ByteBuffer.allocateDirect(4);
-            allocateDirect.putInt(i6).position(0);
-            GLES20.glTexSubImage2D(3553, 0, 0, 0, 1, 1, 6408, 5121, allocateDirect);
-        }
-        f9f.a();
-        return this.b;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.l(parcel, 2, this.a);
+        q6f.l(parcel, 3, this.b);
+        q6f.s(parcel, r);
     }
 }

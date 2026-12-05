@@ -1,61 +1,110 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class u58 implements TextWatcher {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ x58 b;
+public final class u58 extends FrameLayout implements evb {
+    public boolean a;
+    public int b;
+    public final int c;
+    public final hvb d;
+    public final FrameLayout e;
+    public final bf0 f;
+    public final TextView h;
+    public final TextView n;
+    public final ImageView r;
+    public boolean s;
+    public String w;
 
-    public u58(x58 x58Var, int i) {
-        this.b = x58Var;
-        this.a = i;
+    public u58(int i, hvb hvbVar, Context context) {
+        super(context);
+        this.c = i;
+        this.d = hvbVar;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.e = frameLayout;
+        addView(frameLayout, j0f.d(36, 36.0f, 19, 18.5f, 0.0f, 0.0f, 0.0f));
+        bf0 bf0Var = new bf0(context);
+        this.f = bf0Var;
+        bf0Var.setImageResource(R.drawable.msg2_permissions);
+        a();
+        frameLayout.addView(bf0Var, j0f.e(36, 36, 17));
+        TextView b = n8f.b(context, 15.0f, lvb.G6, true, null);
+        this.h = b;
+        b.setSingleLine();
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        b.setEllipsize(truncateAt);
+        addView(b, j0f.d(-1, -2.0f, 55, 72.0f, 8.0f, 46.0f, 0.0f));
+        int i2 = lvb.y6;
+        TextView b2 = n8f.b(context, 13.0f, i2, false, null);
+        this.n = b2;
+        b2.setSingleLine();
+        b2.setEllipsize(truncateAt);
+        addView(b2, j0f.d(-1, -2.0f, 55, 72.0f, 31.0f, 46.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.r = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.ic_ab_other);
+        jwb.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
+        int i3 = lvb.i6;
+        fg0 f0 = lvb.f0(lvb.v0(i3, hvbVar), 1, -1);
+        fwb M = jwb.M(i3);
+        imageView.setBackground(f0);
+        jwb.j(imageView, f0, null, M, hvbVar);
+        addView(imageView, j0f.d(32, 32.0f, 21, 0.0f, 0.0f, 13.0f, 0.0f));
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        int length;
-        String code;
-        x58 x58Var = this.b;
-        if (x58Var.I || (length = editable.length()) < 1) {
-            return;
-        }
-        int i = this.a;
-        if (length > 1) {
-            String obj = editable.toString();
-            x58Var.I = true;
-            for (int i2 = 0; i2 < Math.min(x58Var.P - i, length); i2++) {
-                if (i2 == 0) {
-                    editable.replace(0, length, obj.substring(i2, i2 + 1));
-                } else {
-                    x58Var.d[i + i2].setText(obj.substring(i2, i2 + 1));
-                }
+    public final void a() {
+        this.b = lvb.p1(0.3f, lvb.v0(lvb.G6, this.d));
+        this.a = true;
+        this.f.setColorFilter(new PorterDuffColorFilter(this.b, PorterDuff.Mode.SRC_IN));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.s) {
+            Paint U0 = lvb.U0("paintDivider", this.d);
+            if (U0 == null) {
+                U0 = lvb.j0;
             }
-            x58Var.I = false;
+            canvas.drawRect(pl.M(ag6.a0 ? 0.0f : 72.0f), getMeasuredHeight() - 1, getWidth() - pl.M(ag6.a0 ? 72.0f : 0.0f), getMeasuredHeight(), U0);
         }
-        if (i != x58Var.P - 1) {
-            int i3 = i + 1;
-            EditTextBoldCursor editTextBoldCursor = x58Var.d[i3];
-            editTextBoldCursor.setSelection(editTextBoldCursor.length());
-            x58Var.d[i3].requestFocus();
-        }
-        int i4 = x58Var.P;
-        if (i == i4 - 1 || (i == i4 - 2 && length >= 2)) {
-            code = x58Var.getCode();
-            if (code.length() == x58Var.P) {
-                x58Var.h(null);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(pl.M(56.0f), TLObject.FLAG_30));
+    }
+
+    @Override // evb
+    public final void updateColors() {
+        bf0 bf0Var;
+        int p1;
+        try {
+            if (!this.a || (bf0Var = this.f) == null || (p1 = lvb.p1(0.3f, lvb.v0(lvb.G6, this.d))) == this.b) {
+                return;
             }
+            this.b = p1;
+            bf0Var.setColorFilter(new PorterDuffColorFilter(p1, PorterDuff.Mode.SRC_IN));
+        } catch (Exception e) {
+            ef4.g(e, true);
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // evb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

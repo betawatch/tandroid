@@ -1,43 +1,16 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wh3 implements ml3, jw2 {
-    public final /* synthetic */ ai3 a;
+public final /* synthetic */ class wh3 implements Interpolator {
+    public final /* synthetic */ byte a;
 
-    public /* synthetic */ wh3(ai3 ai3Var) {
-        this.a = ai3Var;
-    }
-
-    @Override // ml3
-    public final boolean F() {
-        return false;
-    }
-
-    @Override // jw2
-    public final void b(TLRPC.User user) {
-        this.a.q0(user);
-    }
-
-    @Override // ml3
-    public final boolean r(sl3 sl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, r5c r5cVar) {
-        if (arrayList.isEmpty()) {
-            return true;
-        }
-        long j = ((oj7) arrayList.get(0)).a;
-        if (!vh3.D(j)) {
-            return true;
-        }
-        ai3 ai3Var = this.a;
-        ai3Var.q0(ai3Var.getMessagesController().X1(Long.valueOf(j)));
-        return true;
-    }
-
-    @Override // ml3
-    public final boolean t(sl3 sl3Var) {
-        return false;
+    @Override // android.animation.TimeInterpolator
+    public final float getInterpolation(float f) {
+        byte b = this.a;
+        float f2 = f - 1.0f;
+        return (f2 * f2 * f2 * f2 * f2) + 1.0f;
     }
 }

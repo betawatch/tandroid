@@ -1,144 +1,118 @@
 // default package
 
-import android.app.Activity;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Shader;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
+import android.os.Bundle;
+import android.text.TextPaint;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class cwb extends bf0 {
-    public Drawable H;
-    public final boolean I;
-    public float J;
-    public float K;
-    public final /* synthetic */ mwb L;
+public final class cwb extends FrameLayout implements evb {
+    public final fyb a;
+    public final n5a b;
+    public final hsb c;
+    public final byte d;
+    public final byte e;
+    public final TextPaint f;
+    public int h;
+    public int n;
+    public final /* synthetic */ ThemeActivity r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cwb(mwb mwbVar, Activity activity) {
-        super(activity);
-        this.L = mwbVar;
-        this.I = true;
+    public cwb(ThemeActivity themeActivity, Context context) {
+        super(context);
+        zo5 zo5Var;
+        this.r = themeActivity;
+        this.d = (byte) 12;
+        this.e = (byte) 30;
+        setWillNotDraw(false);
+        TextPaint textPaint = new TextPaint(1);
+        this.f = textPaint;
+        textPaint.setTextSize(pl.M(16.0f));
+        n5a n5aVar = new n5a(context);
+        this.b = n5aVar;
+        n5aVar.setReportChanges(true);
+        n5aVar.setSeparatorsCount(19);
+        n5aVar.setDelegate(new mc9(this, (byte) 16));
+        n5aVar.setImportantForAccessibility(2);
+        addView(n5aVar, j0f.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
+        boolean z = e21.a;
+        hsb hsbVar = new hsb(context);
+        this.c = hsbVar;
+        hsbVar.setBackground(lvb.L0(false));
+        hsbVar.f(ag6.M0(2131751789, null), tla.C0, false);
+        hsbVar.setOnClickListener(new dya(this, (byte) 17));
+        zo5Var = ((e) themeActivity).parentLayout;
+        fyb fybVar = new fyb(context, zo5Var, 0);
+        this.a = fybVar;
+        fybVar.setImportantForAccessibility(4);
+        addView(fybVar, j0f.d(-1, -2.0f, 51, 0.0f, 53.0f, 0.0f, 0.0f));
+    }
+
+    @Override // evb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(lvb.Mj));
     }
 
     @Override // android.view.View
-    public Drawable getBackground() {
-        return this.H;
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+        this.b.invalidate();
     }
 
-    @Override // bf0, android.view.View
+    @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        this.J = 0.0f;
-        this.K = 0.0f;
-        boolean z = this.I;
-        mwb mwbVar = this.L;
-        if (z) {
-            Drawable drawable = this.H;
-            if ((drawable instanceof ColorDrawable) || (drawable instanceof GradientDrawable) || (drawable instanceof nl7)) {
-                drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-                this.H.draw(canvas);
-            } else if (drawable instanceof BitmapDrawable) {
-                if (((BitmapDrawable) drawable).getTileModeX() == Shader.TileMode.REPEAT) {
-                    canvas.save();
-                    float f = 2.0f / pl.p;
-                    canvas.scale(f, f);
-                    this.H.setBounds(0, 0, (int) Math.ceil(getMeasuredWidth() / f), (int) Math.ceil(getMeasuredHeight() / f));
-                    this.H.draw(canvas);
-                    canvas.restore();
-                } else {
-                    int measuredHeight = getMeasuredHeight();
-                    float max = Math.max(getMeasuredWidth() / this.H.getIntrinsicWidth(), measuredHeight / this.H.getIntrinsicHeight());
-                    int ceil = (int) Math.ceil(this.H.getIntrinsicWidth() * max * mwbVar.A1);
-                    int ceil2 = (int) Math.ceil(this.H.getIntrinsicHeight() * max * mwbVar.A1);
-                    int measuredWidth = (getMeasuredWidth() - ceil) / 2;
-                    int i = (measuredHeight - ceil2) / 2;
-                    this.K = i;
-                    this.H.setBounds(measuredWidth, i, ceil + measuredWidth, ceil2 + i);
-                    this.H.draw(canvas);
-                }
-            }
-        }
-        if (mwbVar.c2) {
-            if (!mwbVar.c.isFinished() && mwbVar.c.computeScrollOffset()) {
-                if (mwbVar.c.getStartX() < mwbVar.Y1 && mwbVar.c.getStartX() > 0) {
-                    mwbVar.Z1 = mwbVar.c.getCurrX();
-                }
-                mwbVar.X0();
-                invalidate();
-            }
-            canvas.save();
-            float f2 = -mwbVar.Z1;
-            this.J = f2;
-            canvas.translate(f2, 0.0f);
-            super.onDraw(canvas);
-            canvas.restore();
-        } else {
-            super.onDraw(canvas);
-        }
-        if (mwbVar.O1) {
-            float f3 = mwbVar.p1;
-            if (f3 > 0.0f) {
-                canvas.drawColor(mo2.o(-16777216, (int) (f3 * 255.0f * mwbVar.q1)));
-            }
-        }
+        int w0 = lvb.w0(null, lvb.I6, false);
+        TextPaint textPaint = this.f;
+        textPaint.setColor(w0);
+        canvas.drawText(String.valueOf(tla.R0), getMeasuredWidth() - pl.M(39.0f), pl.M(28.0f), textPaint);
     }
 
     @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.b.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
-        mwb mwbVar = this.L;
-        e2d e2dVar = mwbVar.x1;
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        e2dVar.getClass();
-        float a = e2d.a(measuredWidth, measuredHeight);
-        mwbVar.A1 = a;
-        if (mwbVar.G1) {
-            setScaleX(a);
-            setScaleY(mwbVar.A1);
+        int size = View.MeasureSpec.getSize(i);
+        if (this.h != size) {
+            int i3 = tla.R0;
+            byte b = this.d;
+            this.b.setProgress((i3 - b) / (this.e - b));
+            this.h = size;
         }
-        if (mwbVar.b == 2) {
-            getMeasuredWidth();
-            getMeasuredHeight();
-        }
-        int measuredWidth2 = getMeasuredWidth() + (getMeasuredHeight() << 16);
-        if (mwbVar.d2 != measuredWidth2) {
-            mwbVar.c2 = false;
-            if (mwbVar.E1 != null) {
-                int measuredHeight2 = (int) ((getMeasuredHeight() / mwbVar.E1.getHeight()) * r1.getWidth());
-                if (measuredHeight2 - getMeasuredWidth() > 100) {
-                    mwbVar.c2 = true;
-                    mwbVar.b2 = (int) ((mwbVar.E1.getHeight() / getMeasuredHeight()) * getMeasuredWidth());
-                    float measuredWidth3 = (measuredHeight2 - getMeasuredWidth()) / 2.0f;
-                    mwbVar.Z1 = measuredWidth3;
-                    mwbVar.a2 = measuredWidth3;
-                    mwbVar.Y1 = measuredWidth3 * 2.0f;
-                    u(measuredHeight2, getMeasuredHeight());
-                    this.w = true;
-                    mwbVar.X0();
-                }
-            }
-            if (!mwbVar.c2) {
-                u(-1, -1);
-                this.w = false;
-            }
-        }
-        mwbVar.d2 = measuredWidth2;
     }
 
     @Override // android.view.View
-    public void setBackground(Drawable drawable) {
-        this.H = drawable;
-        if (drawable != null) {
-            drawable.setCallback(this);
-        }
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        return super.performAccessibilityAction(i, bundle) || this.b.getSeekBarAccessibilityDelegate().g(this, i, bundle);
     }
 
-    @Override // bf0, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.H == drawable || super.verifyDrawable(drawable);
+    @Override // evb
+    public final void updateColors() {
+        n5a n5aVar = this.b;
+        if (n5aVar == null) {
+            return;
+        }
+        try {
+            int w0 = lvb.w0(null, lvb.Mj, false);
+            if (w0 != this.n) {
+                this.n = w0;
+                n5aVar.setOuterColor(w0);
+            }
+            invalidate();
+        } catch (Exception e) {
+            ef4.g(e, true);
+        }
     }
 }

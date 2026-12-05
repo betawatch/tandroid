@@ -1,45 +1,21 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes3.dex */
+public final class jt8 {
+    public final cq4 a;
+    public final long b;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class jt8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nt8 b;
-
-    public /* synthetic */ jt8(nt8 nt8Var, byte b) {
-        this.a = b;
-        this.b = nt8Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        nt8 nt8Var = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                if (nt8Var.getParent() != null) {
-                    ((ViewGroup) nt8Var.getParent()).removeView(nt8Var);
-                    break;
-                }
-                break;
-            case 1:
-                if (nt8Var.getParent() != null) {
-                    ((ViewGroup) nt8Var.getParent()).removeView(nt8Var);
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                if (nt8Var.getParent() != null) {
-                    ((ViewGroup) nt8Var.getParent()).removeView(nt8Var);
-                    break;
-                }
-                break;
+    public jt8(lt8 lt8Var, cq4 cq4Var) {
+        long length;
+        this.a = cq4Var;
+        long length2 = ((lt8Var.b.length() + lt8Var.a.length()) << 1) + 128;
+        q66 q66Var = (q66) cq4Var.b;
+        if (q66Var == null) {
+            length = 1024;
+        } else {
+            length = (((int[]) q66Var.c) == null ? 0L : ((int[]) q66Var.c).length << 2) + (((int[]) q66Var.b).length << 2) + 64;
         }
+        this.b = length2 + length;
     }
 }

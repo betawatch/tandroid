@@ -1,29 +1,22 @@
 // default package
 
-import java.util.Iterator;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class yda implements sda {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class yda implements RequestDelegate {
+    public final /* synthetic */ TLRPC.TL_messages_initHistoryImport a;
+    public final /* synthetic */ bea b;
 
-    public /* synthetic */ yda(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public yda(bea beaVar, TLRPC.TL_messages_initHistoryImport tL_messages_initHistoryImport) {
+        this.b = beaVar;
+        this.a = tL_messages_initHistoryImport;
     }
 
-    @Override // sda
-    public final Iterator iterator() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                tda tdaVar = new tda();
-                tdaVar.c = ((mz5) obj).create(tdaVar, tdaVar);
-                return tdaVar;
-            default:
-                return (Iterator) obj;
-        }
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        pl.e3(new bw8((Object) this, (Object) tLObject, (Object) this.a, (Object) tL_error, (byte) 18));
     }
 }

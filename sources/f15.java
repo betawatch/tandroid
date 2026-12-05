@@ -1,208 +1,29 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public class f15 extends ir2 {
-    public nqb c;
-    public nqb d;
-    public final um e;
-    private Path f;
-    private final Path h;
-    public final Paint n;
-    public final Paint r;
-    public final float s;
-    public q5b w;
-    public boolean x;
-    public int y;
+public final class f15 extends ek9 {
+    public final /* synthetic */ ViewTreeObserver d0;
+    public final /* synthetic */ x05 e0;
 
-    public f15(View view, float f) {
-        super(view);
-        this.e = new um(new vl4(this, (byte) 20), 320L, k63.h, 0);
-        this.f = new Path();
-        this.h = new Path();
-        Paint paint = new Paint(1);
-        this.n = paint;
-        Paint paint2 = new Paint(1);
-        this.r = paint2;
-        this.y = -1;
-        Path path = this.f;
-        this.s = f;
-        d(path, f, false);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        ((Paint) this.b).setColor(-698031);
-        ((Paint) this.b).setPathEffect(new CornerPathEffect(pl.M(2.33f)));
-        paint2.setColor(0);
-        paint2.setStyle(Paint.Style.STROKE);
-        paint2.setStrokeJoin(Paint.Join.ROUND);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f15(long j, String str, long j2, hvb hvbVar, ViewTreeObserver viewTreeObserver, x05 x05Var) {
+        super(j, str, j2, hvbVar);
+        this.d0 = viewTreeObserver;
+        this.e0 = x05Var;
     }
 
-    public static void d(Path path, float f, final boolean z) {
-        ric ricVar = new ric() { // from class: e15
-            @Override // ric
-            public final Object a(Object obj) {
-                Float f2 = (Float) obj;
-                return Float.valueOf(z ? 48.0f - f2.floatValue() : f2.floatValue());
-            }
-        };
-        path.rewind();
-        float f2 = f * 24.5f;
-        path.moveTo(en4.i((Float) ricVar.a(Float.valueOf(46.83f)), f), pl.M(f2));
-        path.lineTo(en4.i((Float) ricVar.a(Float.valueOf(23.5f)), f), pl.M(1.17f * f));
-        path.cubicTo(en4.i((Float) ricVar.a(Float.valueOf(22.75f)), f), pl.M(0.42f * f), en4.i((Float) ricVar.a(Float.valueOf(21.73f)), f), 0.0f, en4.i((Float) ricVar.a(Float.valueOf(20.68f)), f), 0.0f);
-        float f3 = f * 0.05f;
-        path.cubicTo(en4.i((Float) ricVar.a(Float.valueOf(19.62f)), f), 0.0f, en4.i((Float) ricVar.a(Float.valueOf(2.73f)), f), pl.M(f3), en4.i((Float) ricVar.a(Float.valueOf(1.55f)), f), pl.M(f3));
-        path.cubicTo(en4.i((Float) ricVar.a(Float.valueOf(0.36f)), f), pl.M(f3), en4.i((Float) ricVar.a(Float.valueOf(-0.23f)), f), pl.M(1.4885f * f), en4.i((Float) ricVar.a(Float.valueOf(0.6f)), f), pl.M(2.32f * f));
-        path.lineTo(en4.i((Float) ricVar.a(Float.valueOf(45.72f)), f), pl.M(47.44f * f));
-        float i = en4.i((Float) ricVar.a(Float.valueOf(46.56f)), f);
-        float M = pl.M(48.28f * f);
-        Float valueOf = Float.valueOf(48.0f);
-        path.cubicTo(i, M, en4.i((Float) ricVar.a(valueOf), f), pl.M(47.68f * f), en4.i((Float) ricVar.a(valueOf), f), pl.M(46.5f * f));
-        path.cubicTo(en4.i((Float) ricVar.a(valueOf), f), pl.M(45.31f * f), en4.i((Float) ricVar.a(valueOf), f), pl.M(28.38f * f), en4.i((Float) ricVar.a(valueOf), f), pl.M(27.32f * f));
-        path.cubicTo(en4.i((Float) ricVar.a(valueOf), f), pl.M(26.26f * f), en4.i((Float) ricVar.a(Float.valueOf(47.5f)), f), pl.M(25.24f * f), en4.i((Float) ricVar.a(Float.valueOf(46.82f)), f), pl.M(f2));
-        path.close();
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onPause() {
+        super.onPause();
+        this.d0.removeOnPreDrawListener(this.e0);
     }
 
-    public final void c(Canvas canvas, nqb nqbVar, float f) {
-        canvas.save();
-        canvas.translate(f, f);
-        float width = (getBounds().width() / 2.0f) + pl.M(this.x ? -7.0f : 6.0f);
-        float height = (getBounds().height() / 2.0f) - pl.M(this.x ? 5.0f : 6.0f);
-        canvas.rotate(this.x ? -45.0f : 45.0f, width, height);
-        float min = Math.min(1.0f, pl.M(40.0f) / nqbVar.c);
-        canvas.scale(min, min, width, height);
-        nqbVar.c(width - (nqbVar.j() / 2.0f), height + pl.M(1.0f), 1.0f, this.y, canvas);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        canvas.save();
-        canvas.translate(getBounds().right - pl.M(48.0f), getBounds().top);
-        Paint paint = this.r;
-        if (paint.getAlpha() > 0) {
-            paint.setStrokeWidth(pl.M(1.33f) << 1);
-            canvas.drawPath(this.f, paint);
-        }
-        canvas.drawPath(this.f, (Paint) this.b);
-        q5b q5bVar = this.w;
-        float f = this.s;
-        if (q5bVar != null) {
-            float f2 = f * 48.0f;
-            canvas2 = canvas;
-            canvas2.saveLayer(0.0f, 0.0f, pl.M(f2), pl.M(f2), null);
-            this.w.f(0, 0, pl.M(48.0f), pl.M(48.0f));
-            this.w.d();
-            this.w.a(canvas2, -1);
-            this.h.set(this.f);
-            this.h.toggleInverseFillType();
-            canvas2.drawPath(this.h, this.n);
-            canvas2.restore();
-            invalidateSelf();
-        } else {
-            canvas2 = canvas;
-        }
-        if (this.c != null) {
-            um umVar = this.e;
-            float e = umVar.e(false, 1.0f);
-            if (!umVar.i) {
-                this.d = null;
-            }
-            canvas2.save();
-            if (this.d == null || !umVar.i) {
-                c(canvas2, this.c, 0.0f);
-            } else {
-                canvas2.clipPath(this.f);
-                float M = pl.M(f * 64.0f);
-                c(canvas2, this.d, M * e);
-                c(canvas2, this.c, (1.0f - e) * (-M));
-            }
-            canvas2.restore();
-        }
-        canvas2.restore();
-    }
-
-    public final void e(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop, boolean z, boolean z2) {
-        float f;
-        float f2;
-        Paint paint = (Paint) this.b;
-        if (stargiftattributebackdrop == null) {
-            paint.setShader(null);
-            return;
-        }
-        boolean z3 = this.x ? !z : z;
-        float M = pl.M(48.0f);
-        float M2 = pl.M(48.0f);
-        int i = stargiftattributebackdrop.center_color | (-16777216);
-        float f3 = -0.1f;
-        float f4 = 0.05f;
-        if (z3) {
-            f = -0.15f;
-            f2 = 0.07f;
-        } else {
-            f = -0.1f;
-            f2 = 0.05f;
-        }
-        float f5 = 0.0f;
-        int a = wtb.a(f2, f - (z2 ? 0.125f : 0.0f), i);
-        int i2 = stargiftattributebackdrop.edge_color | (-16777216);
-        if (z3) {
-            f3 = -0.15f;
-            f4 = 0.07f;
-        }
-        int[] iArr = {a, wtb.a(f4, f3 - (z2 ? 0.125f : 0.0f), i2)};
-        float f6 = 1.0f;
-        if (!z3) {
-            f5 = 1.0f;
-            f6 = 0.0f;
-        }
-        paint.setShader(new LinearGradient(0.0f, 0.0f, M, M2, iArr, new float[]{f6, f5}, Shader.TileMode.CLAMP));
-    }
-
-    public final void f(int i) {
-        Paint paint = (Paint) this.b;
-        paint.setShader(null);
-        paint.setColor(i);
-    }
-
-    public final void g() {
-        Path path = this.f;
-        this.x = true;
-        d(path, this.s, true);
-    }
-
-    public final void h(int i, String str, boolean z) {
-        this.d = null;
-        this.e.e(true, 1.0f);
-        this.c = new nqb(str, i, z ? pl.o() : null);
-        invalidateSelf();
-    }
-
-    public final void i(int i, String str) {
-        nqb nqbVar = this.c;
-        if (nqbVar == null) {
-            h(i, str, true);
-        } else {
-            if (TextUtils.equals(nqbVar.i(), str)) {
-                return;
-            }
-            this.d = this.c;
-            this.c = new nqb(str, i, pl.o());
-            this.e.e(true, 0.0f);
-            invalidateSelf();
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        this.d0.addOnPreDrawListener(this.e0);
     }
 }

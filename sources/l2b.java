@@ -1,74 +1,62 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class l2b implements qic {
-    public final /* synthetic */ c3b a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean[] c;
-    public final /* synthetic */ qic d;
-    public final /* synthetic */ Context e;
-    public final /* synthetic */ stb f;
-    public final /* synthetic */ boolean g;
-    public final /* synthetic */ String h;
-    public final /* synthetic */ u87 i;
-    public final /* synthetic */ TLRPC.InputInvoice j;
-    public final /* synthetic */ TLRPC.TL_payments_paymentFormStars k;
-    public final /* synthetic */ int l;
-    public final /* synthetic */ long m;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class l2b extends l99 {
+    public static final String d;
+    public static final String e;
+    public final int b;
+    public final float c;
 
-    public /* synthetic */ l2b(c3b c3bVar, long j, boolean[] zArr, qic qicVar, Context context, stb stbVar, boolean z, String str, u87 u87Var, TLRPC.InputInvoice inputInvoice, TLRPC.TL_payments_paymentFormStars tL_payments_paymentFormStars, int i, long j2) {
-        this.a = c3bVar;
-        this.b = j;
-        this.c = zArr;
-        this.d = qicVar;
-        this.e = context;
-        this.f = stbVar;
-        this.g = z;
-        this.h = str;
-        this.i = u87Var;
-        this.j = inputInvoice;
-        this.k = tL_payments_paymentFormStars;
-        this.l = i;
-        this.m = j2;
+    static {
+        String str = wjc.a;
+        d = "1";
+        e = "2";
     }
 
-    @Override // qic
-    public final void a(Object obj) {
-        qic qicVar = (qic) obj;
-        c3b c3bVar = this.a;
-        long j = c3bVar.f.amount;
-        long j2 = this.b;
-        boolean[] zArr = this.c;
-        qic qicVar2 = this.d;
-        u87 u87Var = this.i;
-        TLRPC.InputInvoice inputInvoice = this.j;
-        TLRPC.TL_payments_paymentFormStars tL_payments_paymentFormStars = this.k;
-        int i = this.l;
-        if (j >= j2) {
-            c3bVar.Y(u87Var, inputInvoice, tL_payments_paymentFormStars, new l1b(c3bVar, i, qicVar, zArr, qicVar2));
-            return;
+    public l2b(int i, float f) {
+        boolean z = false;
+        q4f.e("maxStars must be a positive integer", i > 0);
+        if (f >= 0.0f && f <= i) {
+            z = true;
         }
-        boolean j5 = ah7.s1(c3bVar.a).j5();
-        Context context = this.e;
-        stb stbVar = this.f;
-        if (j5) {
-            boolean[] zArr2 = {false};
-            v4b v4bVar = new v4b(context, stbVar, j2, this.g ? 9 : 0, this.h, new cz1(c3bVar, zArr2, u87Var, inputInvoice, tL_payments_paymentFormStars, zArr, i, qicVar2, qicVar), this.m);
-            v4bVar.setOnDismissListener(new lv0(c3bVar, qicVar, zArr2, zArr, qicVar2, (byte) 3));
-            v4bVar.show();
-            return;
+        q4f.e("starRating is out of range [0, maxStars]", z);
+        this.b = i;
+        this.c = f;
+    }
+
+    @Override // l99
+    public final boolean b() {
+        return this.c != -1.0f;
+    }
+
+    @Override // l99
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(l99.a, 2);
+        bundle.putInt(d, this.b);
+        bundle.putFloat(e, this.c);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof l2b)) {
+            return false;
         }
-        if (qicVar != null) {
-            qicVar.a(Boolean.FALSE);
-        }
-        if (!zArr[0] && qicVar2 != null) {
-            qicVar2.a("cancelled");
-            zArr[0] = true;
-        }
-        c3b.d0(context, stbVar);
+        l2b l2bVar = (l2b) obj;
+        return this.b == l2bVar.b && this.c == l2bVar.c;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.b), Float.valueOf(this.c));
+    }
+
+    public l2b(int i) {
+        q4f.e("maxStars must be a positive integer", i > 0);
+        this.b = i;
+        this.c = -1.0f;
     }
 }

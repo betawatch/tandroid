@@ -1,28 +1,14 @@
 // default package
 
-import j$.util.Objects;
+import java.util.List;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class i2f {
-    public static boolean a(bc8 bc8Var, bc8 bc8Var2) {
-        if (bc8Var == null) {
-            if (bc8Var2 == null) {
-                return true;
-            }
-        } else if (bc8Var2 != null) {
-            String str = bc8Var.d;
-            String str2 = bc8Var2.d;
-            return (str == null && str2 == null) ? Objects.equals(Objects.toString(bc8Var.a), Objects.toString(bc8Var2.a)) && Objects.equals(bc8Var.c, bc8Var2.c) && Boolean.valueOf(bc8Var.e).equals(Boolean.valueOf(bc8Var2.e)) && Boolean.valueOf(bc8Var.f).equals(Boolean.valueOf(bc8Var2.f)) : Objects.equals(str, str2);
-        }
-        return false;
-    }
+public interface i2f extends List, RandomAccess {
+    i2f zza(int i);
 
-    public static int b(bc8 bc8Var) {
-        if (bc8Var == null) {
-            return 0;
-        }
-        String str = bc8Var.d;
-        return str != null ? str.hashCode() : Objects.hash(bc8Var.a, bc8Var.c, Boolean.valueOf(bc8Var.e), Boolean.valueOf(bc8Var.f));
-    }
+    boolean zza();
+
+    void zzb();
 }

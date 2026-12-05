@@ -1,224 +1,40 @@
 // default package
 
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class hs1 implements ny2 {
-    public final /* synthetic */ cw1 a;
+public final class hs1 extends FragmentContextView {
+    public final /* synthetic */ byte X0;
+    public final /* synthetic */ bw1 Y0;
 
-    public hs1(cw1 cw1Var) {
-        this.a = cw1Var;
-    }
-
-    @Override // ny2
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // ny2
-    public final boolean B(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // ny2
-    public final String D(boolean z) {
-        return null;
-    }
-
-    @Override // ny2
-    public final boolean H() {
-        return false;
-    }
-
-    @Override // ny2
-    public final dy5 J(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override // ny2
-    public final boolean M() {
-        return false;
-    }
-
-    @Override // ny2
-    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-        if (inputStickerSet != null) {
-            cw1 cw1Var = this.a;
-            if (cw1Var.getParentActivity() != null) {
-                TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
-                tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
-                tL_inputStickerSetID.id = inputStickerSet.id;
-                nab nabVar = new nab(cw1Var.getParentActivity(), cw1Var, tL_inputStickerSetID, null, cw1Var.a0, cw1Var.Da);
-                boolean X7 = cw1Var.X7();
-                nabVar.g0 = X7;
-                nabVar.h = X7;
-                nabVar.Y1 = z;
-                cw1Var.showDialog(nabVar);
-            }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hs1(bw1 bw1Var, Context context, bw1 bw1Var2, hvb hvbVar, byte b) {
+        super(context, bw1Var2, null, true, hvbVar);
+        this.X0 = b;
+        switch (b) {
+            case 1:
+                this.Y0 = bw1Var;
+                super(context, bw1Var2, null, false, hvbVar);
+                break;
+            default:
+                this.Y0 = bw1Var;
+                break;
         }
     }
 
-    @Override // ny2
-    public final boolean R(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // ny2
-    public final Boolean T(TLRPC.Document document) {
-        return null;
-    }
-
-    @Override // ny2
-    public final boolean U() {
-        return true;
-    }
-
-    @Override // ny2
-    public final long a() {
-        return this.a.l6;
-    }
-
-    @Override // ny2
-    public final boolean b() {
-        return this.a.M4();
-    }
-
-    @Override // ny2
-    public final boolean c() {
-        return this.a.g4 == 1;
-    }
-
-    @Override // ny2
-    public final TLRPC.TL_messageMediaPoll d() {
-        return null;
-    }
-
-    @Override // ny2
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // ny2
-    public final boolean f() {
-        return false;
-    }
-
-    @Override // ny2
-    public final TLRPC.PollAnswer g() {
-        return null;
-    }
-
-    @Override // ny2
-    public final boolean h() {
-        return true;
-    }
-
-    @Override // ny2
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // ny2
-    public final boolean j(int i) {
-        return true;
-    }
-
-    @Override // ny2
-    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
-        this.a.a0.e(document, str, obj, null, true, z, i, i2);
-    }
-
-    @Override // ny2
-    public final boolean n() {
-        return false;
-    }
-
-    @Override // ny2
-    public final boolean t() {
-        return true;
-    }
-
-    @Override // ny2
-    public final u87 x() {
-        return null;
-    }
-
-    @Override // ny2
-    public final boolean y() {
-        return false;
-    }
-
-    @Override // ny2
-    public final void C(TLRPC.Document document) {
-    }
-
-    @Override // ny2
-    public final void G(TLRPC.Document document) {
-    }
-
-    @Override // ny2
-    public final void K(wca wcaVar) {
-    }
-
-    @Override // ny2
-    public final void N() {
-    }
-
-    @Override // ny2
-    public final void P() {
-    }
-
-    @Override // ny2
-    public final void S(String str) {
-    }
-
-    @Override // ny2
-    public final void l(String str) {
-    }
-
-    @Override // ny2
-    public final void m(TLRPC.Document document) {
-    }
-
-    @Override // ny2
-    public final void o(TLRPC.Document document) {
-    }
-
-    @Override // ny2
-    public final void p() {
-    }
-
-    @Override // ny2
-    public final void q() {
-    }
-
-    @Override // ny2
-    public final void r(TLRPC.Document document) {
-    }
-
-    @Override // ny2
-    public final void v(String str) {
-    }
-
-    @Override // ny2
-    public final void z(TLRPC.Document document) {
-    }
-
-    @Override // ny2
-    public final void L(Object obj, Object obj2) {
-    }
-
-    @Override // ny2
-    public final void s(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override // ny2
-    public final void E(CharSequence charSequence, String str, uy1 uy1Var) {
-    }
-
-    @Override // ny2
-    public final void u(Object obj, Object obj2, boolean z, int i, int i2) {
+    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
+    public final void setVisibility(int i) {
+        byte b = this.X0;
+        bw1 bw1Var = this.Y0;
+        switch (b) {
+            case 0:
+                bw1Var.b1.j(bw1Var.p2, i == 0, true);
+                break;
+            default:
+                bw1Var.b1.j(bw1Var.n2, i == 0, true);
+                break;
+        }
     }
 }

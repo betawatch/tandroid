@@ -1,39 +1,11 @@
 // default package
 
-import android.view.View;
-import android.view.ViewTreeObserver;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public interface n16 {
+    void b(a40 a40Var, Object obj);
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final class n16 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ o16 c;
+    Object c(etf etfVar);
 
-    public n16(o16 o16Var, boolean z, View view) {
-        this.c = o16Var;
-        this.a = z;
-        this.b = view;
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        boolean z = this.a;
-        o16 o16Var = this.c;
-        if (z) {
-            o16Var.b = view.getRootView();
-        }
-        View view2 = this.b;
-        view2.getViewTreeObserver().addOnGlobalLayoutListener(o16Var.j);
-        view2.addOnLayoutChangeListener(o16Var.i);
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        View view2 = this.b;
-        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
-        o16 o16Var = this.c;
-        viewTreeObserver.removeOnGlobalLayoutListener(o16Var.j);
-        view2.removeOnLayoutChangeListener(o16Var.i);
-    }
+    ifa d();
 }

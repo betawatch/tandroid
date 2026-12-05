@@ -1,35 +1,30 @@
 // default package
 
-import android.animation.ValueAnimator;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class e6a {
+    public final long a;
+    public final long b;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class e6a implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h6a b;
-
-    public /* synthetic */ e6a(h6a h6aVar, byte b) {
-        this.a = b;
-        this.b = h6aVar;
+    public e6a(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        h6a h6aVar = this.b;
-        switch (b) {
-            case 0:
-                h6aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h6aVar.W.i0.invalidate();
-                break;
-            case 1:
-                h6aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h6aVar.W.i0.invalidate();
-                break;
-            default:
-                h6aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h6aVar.W.i0.invalidate();
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && e6a.class == obj.getClass()) {
+            e6a e6aVar = (e6a) obj;
+            if (this.a == e6aVar.a && this.b == e6aVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

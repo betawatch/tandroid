@@ -4,7 +4,7 @@ import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public abstract class nh0 extends la {
     public final boolean d;
@@ -38,7 +38,7 @@ public abstract class nh0 extends la {
         } else {
             this.w = true;
             vq3 vq3Var = Utilities.g;
-            lh0 lh0Var = new lh0((yg6) this, str, (byte) 0);
+            lh0 lh0Var = new lh0((ih6) this, str, (byte) 0);
             this.r = lh0Var;
             vq3Var.c(lh0Var, 400L);
         }

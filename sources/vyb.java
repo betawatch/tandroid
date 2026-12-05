@@ -1,18 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.content.ContextWrapper;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class vyb extends ContextWrapper {
-    public static final Object a = null;
+public final class vyb implements pp4 {
+    public final Throwable a;
 
-    public static void a(Context context) {
-        if (context.getResources() instanceof wyb) {
-            return;
-        }
-        context.getResources();
-        int i = tjc.a;
+    public vyb(Throwable th) {
+        this.a = th;
+    }
+
+    @Override // pp4
+    public final Object c(Object obj, wy2 wy2Var) {
+        throw this.a;
     }
 }

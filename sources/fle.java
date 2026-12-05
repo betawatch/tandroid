@@ -1,23 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class fle {
-    public static oie a(int i) {
-        if (i == 0) {
-            return oie.b;
+public final class fle implements gx7 {
+    public static final fle a = new fle();
+
+    static {
+        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override // p54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i == 1) {
-            return oie.c;
-        }
-        if (i == 2) {
-            return oie.d;
-        }
-        if (i == 3) {
-            return oie.e;
-        }
-        if (i != 4) {
-            return null;
-        }
-        return oie.f;
+        throw null;
     }
 }

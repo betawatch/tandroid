@@ -1,25 +1,37 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.Components.UndoView;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class swb implements View.OnTouchListener {
+public final /* synthetic */ class swb implements fkc {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ cyb b;
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        switch (this.a) {
-            case 4:
-            default:
-                int i = UndoView.j0;
+    public /* synthetic */ swb(cyb cybVar, byte b) {
+        this.a = b;
+        this.b = cybVar;
+    }
+
+    @Override // fkc
+    public final void a(Object obj) {
+        byte b = this.a;
+        cyb cybVar = this.b;
+        switch (b) {
             case 0:
+                cybVar.p1 = ((Float) obj).floatValue();
+                cybVar.z0.invalidate();
+                cybVar.X0();
+                break;
             case 1:
-            case 2:
-            case 3:
-                return true;
+                cybVar.X1 = (TL_stories.TL_premium_boostsStatus) obj;
+                cybVar.W1 = true;
+                cybVar.m1(true);
+                cybVar.V1 = false;
+                break;
+            default:
+                cybVar.Y0((xh1) obj);
+                break;
         }
     }
 }

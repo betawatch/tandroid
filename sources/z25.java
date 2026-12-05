@@ -1,23 +1,19 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes3.dex */
-public final class z25 implements x25 {
-    public final Paint a = new Paint(1);
-    public int b;
+public final class z25 {
+    public final y25 a;
+    public final y25 b;
+    public float c;
+    public float d;
 
-    public final void a(int i) {
-        if (this.b != i) {
-            this.b = i;
-            this.a.setColor(i);
-        }
+    static {
+        y25 y25Var = y25.c;
     }
 
-    @Override // x25
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.drawRect(f, f2, f3, f4, this.a);
+    public z25(y25 y25Var, y25 y25Var2) {
+        this.a = y25Var;
+        this.b = y25Var2;
     }
 }

@@ -23,7 +23,7 @@ import android.view.View;
 import android.view.animation.LinearInterpolator;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
 public class un extends Drawable {
     public static final LinearInterpolator d0 = new LinearInterpolator();
@@ -79,7 +79,7 @@ public class un extends Drawable {
     public CharSequence u;
     public boolean v;
     public short w;
-    public k63 x;
+    public j63 x;
     public float y;
     public float z;
 
@@ -92,11 +92,11 @@ public class un extends Drawable {
         this.r = 0.0f;
         this.s = true;
         this.w = (short) 320;
-        this.x = k63.h;
+        this.x = j63.h;
         this.y = -1.0f;
         this.z = 0.3f;
         this.B = 0.0f;
-        this.C = es7.d4;
+        this.C = rt7.d4;
         this.D = new Rect();
         this.T = true;
         this.U = true;
@@ -211,8 +211,8 @@ public class un extends Drawable {
                 f3 = f4 - f3;
             }
             float s = pl.s(this.q, f5 + f3, max, textSize);
-            k63 k63Var = this.x;
-            return k63Var == null ? s : k63Var.getInterpolation(s);
+            j63 j63Var = this.x;
+            return j63Var == null ? s : j63Var.getInterpolation(s);
         }
         rn[] rnVarArr = this.h;
         float f6 = Float.MAX_VALUE;
@@ -243,8 +243,8 @@ public class un extends Drawable {
             return this.r;
         }
         float s2 = pl.s(this.q, Math.max(0.0f, rnVar.c - f6), f2 - f6, textSize);
-        k63 k63Var2 = this.x;
-        return k63Var2 == null ? s2 : k63Var2.getInterpolation(s2);
+        j63 j63Var2 = this.x;
+        return j63Var2 == null ? s2 : j63Var2.getInterpolation(s2);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:42:0x0100, code lost:
@@ -275,7 +275,7 @@ public class un extends Drawable {
             RectF rectF = pl.P;
             rectF.set(rect);
             rectF.right -= this.O;
-            canvas.saveLayerAlpha(rectF, es7.d4, 31);
+            canvas.saveLayerAlpha(rectF, rt7.d4, 31);
         }
         canvas.save();
         canvas.translate(rect.left, rect.top);
@@ -330,7 +330,7 @@ public class un extends Drawable {
                     if ((i3 | (-4)) != -1) {
                         if ((i3 | (-6)) != -1) {
                             if ((i3 | (-2)) == -1) {
-                                f7 = dq1.z(width, f17, 2.0f, f7);
+                                f7 = cq1.y(width, f17, 2.0f, f7);
                             } else if (this.c) {
                             }
                         }
@@ -392,7 +392,7 @@ public class un extends Drawable {
                                 f4 = width;
                                 f5 = this.j;
                             } else if ((i5 | (-2)) == -1) {
-                                f22 = dq1.z(width, this.j, 2.0f, f22);
+                                f22 = cq1.y(width, this.j, 2.0f, f22);
                             } else if (z2 && !this.L) {
                                 f4 = width;
                                 f5 = this.j;
@@ -457,7 +457,7 @@ public class un extends Drawable {
                         f = width;
                         f2 = this.d;
                     } else if ((i7 | (-2)) == -1) {
-                        f26 = dq1.z(width, this.d, 2.0f, f26);
+                        f26 = cq1.y(width, this.d, 2.0f, f26);
                     } else if (z3 && !this.L) {
                         f = width;
                         f2 = this.d;
@@ -528,27 +528,27 @@ public class un extends Drawable {
 
     public final void k(sn snVar, CharSequence charSequence, int i, int i2) {
         if (!this.H || charSequence.length() <= 1) {
-            snVar.b(charSequence);
+            snVar.e(charSequence);
             return;
         }
         int i3 = 0;
         while (i3 < charSequence.length()) {
             int i4 = i3 + 1;
-            snVar.b(charSequence.subSequence(i3, i4));
+            snVar.e(charSequence.subSequence(i3, i4));
             i3 = i4;
         }
     }
 
     /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
-    public final void m(float f, long j, float f2, k63 k63Var) {
+    public final void m(float f, long j, float f2, j63 j63Var) {
         this.z = f;
         this.w = (int) j;
         this.y = f2;
-        this.x = k63Var;
+        this.x = j63Var;
     }
 
-    public final void n(float f, long j, k63 k63Var) {
-        m(f, j, 1.0f, k63Var);
+    public final void n(float f, long j, j63 j63Var) {
+        m(f, j, 1.0f, j63Var);
     }
 
     public final void o(float f, float f2, float f3, float f4) {
@@ -603,7 +603,7 @@ public class un extends Drawable {
 
     /* JADX WARN: Code restructure failed: missing block: B:75:0x00ea, code lost:
     
-        r0.b(r13.subSequence(0, r8));
+        r0.e(r13.subSequence(0, r8));
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
@@ -711,7 +711,7 @@ public class un extends Drawable {
             }
 
             @Override // sn
-            public final void b(CharSequence charSequence3) {
+            public final void e(CharSequence charSequence3) {
                 byte b3 = b;
                 ArrayList arrayList3 = arrayList;
                 int i6 = i5;
@@ -740,7 +740,7 @@ public class un extends Drawable {
             }
 
             @Override // sn
-            public final void b(CharSequence charSequence3) {
+            public final void e(CharSequence charSequence3) {
                 byte b3 = b2;
                 ArrayList arrayList3 = arrayList2;
                 int i6 = i5;
@@ -795,7 +795,7 @@ public class un extends Drawable {
             if (length < charSequence4.length()) {
                 CharSequence subSequence = charSequence4.subSequence(length, charSequence4.length());
                 charSequence4.length();
-                nnVar.b(subSequence);
+                nnVar.e(subSequence);
             }
         } else if (this.F) {
             int min2 = Math.min(charSequence4.length(), charSequence3.length());
@@ -834,9 +834,9 @@ public class un extends Drawable {
                     if ((size % 2 == 0 ? (byte) 1 : (byte) 0) == b2) {
                         i2 = size;
                         if (charSequence4.length() > charSequence3.length()) {
-                            nnVar.b(charSequence4.subSequence(length5, length5 + intValue));
+                            nnVar.e(charSequence4.subSequence(length5, length5 + intValue));
                         } else {
-                            nnVar.b(charSequence3.subSequence(length6, length6 + intValue));
+                            nnVar.e(charSequence3.subSequence(length6, length6 + intValue));
                         }
                     } else {
                         i2 = size;
@@ -896,7 +896,7 @@ public class un extends Drawable {
                     int i19 = i15 - i17;
                     if (i18 > 0 || i19 > 0) {
                         if (i18 == i19 && z10) {
-                            nnVar.b(charSequence4.subSequence(i16, i14));
+                            nnVar.e(charSequence4.subSequence(i16, i14));
                         } else {
                             if (i18 > 0) {
                                 k(snVar, charSequence4.subSequence(i16, i14), i16, i14);
@@ -988,7 +988,7 @@ public class un extends Drawable {
         ofFloat.addUpdateListener(new pn(this, color, i, b));
         this.Z.addListener(new qn(this, i, b));
         this.Z.setDuration(240L);
-        this.Z.setInterpolator(k63.h);
+        this.Z.setInterpolator(j63.h);
         this.Z.start();
     }
 

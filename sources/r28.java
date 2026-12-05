@@ -1,34 +1,29 @@
 // default package
 
-import j$.util.Objects;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class r28 {
-    public final Object a;
-    public final Object b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class r28 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j38 b;
 
-    public r28(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    public /* synthetic */ r28(j38 j38Var, byte b) {
+        this.a = b;
+        this.b = j38Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof r28)) {
-            return false;
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        j38 j38Var = this.b;
+        switch (b) {
+            case 0:
+                j38Var.A0(false);
+                break;
+            default:
+                j38Var.A0(false);
+                break;
         }
-        r28 r28Var = (r28) obj;
-        return Objects.equals(r28Var.a, this.a) && Objects.equals(r28Var.b, this.b);
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        int hashCode = obj == null ? 0 : obj.hashCode();
-        Object obj2 = this.b;
-        return hashCode ^ (obj2 != null ? obj2.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "Pair{" + this.a + " " + this.b + "}";
     }
 }

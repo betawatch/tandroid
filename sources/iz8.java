@@ -1,117 +1,111 @@
 // default package
 
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.os.Build;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.HashMap;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class iz8 extends gy5 {
-    public final /* synthetic */ sla e;
-    public final /* synthetic */ lz8 f;
+public final class iz8 {
+    public static final float[] m = new ColorMatrix().getArray();
+    public static final float[] n;
+    public static final arf o;
+    public final b25 a;
+    public final a25 b;
+    public final jm0 c;
+    public final jm0 d;
+    public final jm0 e;
+    public final i35 f;
+    public final gf9 g;
+    public final gf9 h;
+    public int i;
+    public boolean j;
+    public float k;
+    public float l;
 
-    public iz8(lz8 lz8Var, sla slaVar) {
-        this.f = lz8Var;
-        this.e = slaVar;
+    static {
+        ColorMatrix colorMatrix = new ColorMatrix();
+        pl.i(colorMatrix, 0.65f);
+        pl.n2(colorMatrix, 0.5f);
+        n = colorMatrix.getArray();
+        o = new arf((byte) 23);
     }
 
-    public static TL_stars.SavedStarGift v(pd9 pd9Var) {
-        View view = pd9Var.a;
-        if (view instanceof c15) {
-            return ((c15) view).getSavedGift();
-        }
-        return null;
-    }
-
-    @Override // gy5
-    public final void a(RecyclerView recyclerView, pd9 pd9Var) {
-        super.a(recyclerView, pd9Var);
-        pd9Var.a.setPressed(false);
-    }
-
-    @Override // gy5
-    public final int f(RecyclerView recyclerView, pd9 pd9Var) {
-        return u(v(pd9Var)) ? gy5.m(15, 0) : gy5.m(0, 0);
-    }
-
-    @Override // gy5
-    public final boolean k() {
-        return this.f.h;
-    }
-
-    @Override // gy5
-    public final boolean l() {
-        return this.f.h;
-    }
-
-    @Override // gy5
-    public final boolean o(RecyclerView recyclerView, pd9 pd9Var, pd9 pd9Var2) {
-        rz8 rz8Var;
-        lz8 lz8Var = this.f;
-        wa waVar = lz8Var.f;
-        if (lz8Var.e == null || !lz8Var.h || !u(v(pd9Var)) || !u(v(pd9Var2))) {
-            return false;
-        }
-        int b = pd9Var.b();
-        int b2 = pd9Var2.b();
-        int indexOf = lz8Var.e.l.indexOf(v(pd9Var));
-        int indexOf2 = lz8Var.e.l.indexOf(v(pd9Var2));
-        if (indexOf < 0 || indexOf2 < 0) {
-            return false;
-        }
-        boolean z = lz8Var.d;
-        t2b t2bVar = lz8Var.e;
-        sla slaVar = this.e;
-        if (z) {
-            t2bVar.o(indexOf, indexOf2);
-            slaVar.e.o(lz8Var.e.d);
+    public iz8(n25 n25Var, dh0 dh0Var) {
+        gf9 gf9Var = new gf9(0, false);
+        this.g = gf9Var;
+        gf9 gf9Var2 = new gf9(0, false);
+        this.h = gf9Var2;
+        if (Build.VERSION.SDK_INT >= 31) {
+            dh0Var.l = true;
+            b25 b25Var = dh0Var.g;
+            this.a = b25Var;
+            this.b = b25Var != null ? b25Var.d(4) : null;
         } else {
-            if (t2bVar.q == null) {
-                t2bVar.q = t2bVar.i();
-            }
-            t2bVar.o(indexOf, indexOf2);
+            this.a = null;
+            this.b = null;
         }
-        waVar.g3.j(b, b2);
-        waVar.g3.T();
-        if (lz8Var.d) {
-            HashMap hashMap = pz8.W;
-            slaVar.f(true);
-        }
-        e eVar = slaVar.a;
-        if ((eVar instanceof ProfileActivity) && (rz8Var = ((ProfileActivity) eVar).w0) != null) {
-            rz8Var.a();
-        }
-        return true;
+        hz8 hz8Var = new hz8(this, null);
+        hz8 hz8Var2 = new hz8(this, new gz8(dh0Var.c));
+        jm0 jm0Var = new jm0(hz8Var, hz8Var, hz8Var);
+        jm0Var.j = n25Var;
+        jm0Var.g = gf9Var;
+        jm0Var.f = gf9Var2;
+        this.c = jm0Var;
+        jm0 jm0Var2 = new jm0(hz8Var2, hz8Var2, hz8Var2);
+        jm0Var2.j = n25Var;
+        jm0Var2.g = gf9Var;
+        jm0Var2.f = gf9Var2;
+        this.d = jm0Var2;
+        jm0Var2.k = true;
+        i35 i35Var = new i35(hz8Var2, new gz8(dh0Var.f));
+        this.f = i35Var;
+        jm0 jm0Var3 = new jm0(i35Var, i35Var, i35Var);
+        jm0Var3.j = n25Var;
+        jm0Var3.g = gf9Var;
+        jm0Var3.f = gf9Var2;
+        this.e = jm0Var3;
+        jm0Var3.k = true;
     }
 
-    @Override // gy5
-    public final void q(pd9 pd9Var, int i) {
-        if (i != 0) {
-            wa waVar = this.f.f;
-            if (waVar != null) {
-                waVar.M0(false);
-            }
-            if (pd9Var != null) {
-                pd9Var.a.setPressed(true);
-            }
+    public final void a() {
+        Iterator it = this.h.iterator();
+        while (it.hasNext()) {
+            ((hm0) it.next()).updateColors();
+        }
+        Iterator it2 = this.g.iterator();
+        while (it2.hasNext()) {
+            ((View) it2.next()).invalidate();
         }
     }
 
-    public final boolean u(TL_stars.SavedStarGift savedStarGift) {
-        lz8 lz8Var = this.f;
-        if (!lz8Var.h) {
-            return false;
+    public final void b(float f) {
+        b25 b25Var;
+        ColorMatrixColorFilter colorMatrixColorFilter;
+        if (this.k != f) {
+            this.k = f;
+            if (Build.VERSION.SDK_INT >= 31 && (b25Var = this.a) != null) {
+                if (f > 0.0f) {
+                    float[] fArr = m;
+                    int length = fArr.length;
+                    float[] fArr2 = new float[length];
+                    for (int i = 0; i < length; i++) {
+                        fArr2[i] = pl.T1(fArr[i], n[i], f);
+                    }
+                    colorMatrixColorFilter = new ColorMatrixColorFilter(fArr2);
+                } else {
+                    colorMatrixColorFilter = null;
+                }
+                if (b25Var.k != colorMatrixColorFilter) {
+                    b25Var.k = colorMatrixColorFilter;
+                    for (int i2 = 0; i2 < b25Var.b; i2++) {
+                        ((z15) b25Var.a.get(i2)).c(colorMatrixColorFilter);
+                    }
+                }
+            }
+            a();
         }
-        if (lz8Var.e == this.e.d) {
-            return savedStarGift != null && savedStarGift.pinned_to_top;
-        }
-        return true;
-    }
-
-    @Override // gy5
-    public final void r(pd9 pd9Var) {
     }
 }

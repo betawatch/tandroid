@@ -1,66 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fg6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wg6 b;
+import android.os.LocaleList;
+import java.util.Locale;
 
-    public /* synthetic */ fg6(wg6 wg6Var, byte b) {
-        this.a = b;
-        this.b = wg6Var;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class fg6 implements eg6 {
+    public final LocaleList a;
+
+    public fg6(Object obj) {
+        this.a = (LocaleList) obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        wg6 wg6Var = this.b;
-        switch (b) {
-            case 0:
-                wg6Var.u0();
-                break;
-            case 1:
-                on5 on5Var = wg6Var.G;
-                if (on5Var != null) {
-                    wg6Var.F.h(on5Var);
-                    wg6Var.G = null;
-                    break;
-                }
-                break;
-            case 2:
-                wg6Var.x0();
-                break;
-            case 3:
-                wg6Var.getLocationController().o(0, wg6Var.m0, true);
-                wg6Var.y = false;
-                break;
-            case 4:
-                i45 i45Var = wg6Var.F;
-                if (i45Var != null) {
-                    i45Var.n(pl.M(70.0f), 0, pl.M(70.0f), wg6Var.o0());
-                }
-                if (!wg6Var.O.getRadiusSet()) {
-                    double d = wg6Var.M;
-                    em4 em4Var = wg6Var.L;
-                    if (d > 0.0d) {
-                        em4Var.C(d);
-                    } else if (em4Var != null) {
-                        em4Var.A();
-                        wg6Var.L = null;
-                    }
-                }
-                wg6Var.O = null;
-                break;
-            case 5:
-                wg6Var.D0();
-                break;
-            case 6:
-                wg6Var.D0();
-                break;
-            default:
-                pl.e3(new fg6(wg6Var, b2));
-                break;
-        }
+    @Override // eg6
+    public final String a() {
+        return this.a.toLanguageTags();
+    }
+
+    @Override // eg6
+    public final Object b() {
+        return this.a;
+    }
+
+    public final boolean equals(Object obj) {
+        return this.a.equals(((eg6) obj).b());
+    }
+
+    @Override // eg6
+    public final Locale get(int i) {
+        return this.a.get(i);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    @Override // eg6
+    public final int size() {
+        return this.a.size();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

@@ -1,72 +1,21 @@
 // default package
 
-import j$.util.Objects;
+import android.app.Notification;
+import android.app.RemoteInput;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class ou7 extends ka {
-    public int c;
-    public int d;
-    public String e;
-    public String f;
-    public tu7 g;
-    public int h;
-    public boolean i;
-
-    public static ou7 b(int i, String str, boolean z) {
-        ou7 ou7Var = new ou7(1, true);
-        ou7Var.c = i;
-        ou7Var.e = str;
-        ou7Var.i = z;
-        return ou7Var;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public abstract class ou7 {
+    public static Notification.Action.Builder a(Notification.Action.Builder builder, Bundle bundle) {
+        return builder.addExtras(bundle);
     }
 
-    public static ou7 c(int i, String str, String str2) {
-        ou7 ou7Var = new ou7(5, true);
-        ou7Var.c = i;
-        ou7Var.e = str;
-        ou7Var.f = str2;
-        return ou7Var;
+    public static Notification.Action.Builder b(Notification.Action.Builder builder, RemoteInput remoteInput) {
+        return builder.addRemoteInput(remoteInput);
     }
 
-    public static ou7 d(int i, String str) {
-        ou7 ou7Var = new ou7(4, true);
-        ou7Var.c = i;
-        ou7Var.e = str;
-        return ou7Var;
-    }
-
-    @Override // ka
-    public final boolean a(ka kaVar) {
-        if (this == kaVar) {
-            return true;
-        }
-        if (ou7.class != kaVar.getClass()) {
-            return false;
-        }
-        ou7 ou7Var = (ou7) kaVar;
-        return this.c == ou7Var.c && this.d == ou7Var.d && this.h == ou7Var.h && this.i == ou7Var.i && Objects.equals(this.e, ou7Var.e) && Objects.equals(this.f, ou7Var.f) && this.g == ou7Var.g;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || ou7.class != obj.getClass()) {
-            return false;
-        }
-        ou7 ou7Var = (ou7) obj;
-        if (this.c != ou7Var.c || this.h != ou7Var.h) {
-            return false;
-        }
-        if (this.a != 8) {
-            if (this.d != ou7Var.d || !Objects.equals(this.e, ou7Var.e)) {
-                return false;
-            }
-            if (this.a != 6 && !Objects.equals(this.f, ou7Var.f)) {
-                return false;
-            }
-        }
-        return this.g == ou7Var.g;
+    public static Notification.Action c(Notification.Action.Builder builder) {
+        return builder.build();
     }
 }

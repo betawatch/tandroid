@@ -1,58 +1,236 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.IdentityHashMap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
 import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class tq9 {
-    public final rq9 a;
-    public final ArrayList b;
-    public final int c;
-    public final int d;
-    public final uq9 e;
-    public int f;
-    public int g;
-    public uq9 h;
+public final class tq9 extends rq9 {
+    public final sq9[] Z;
+    public final int a0;
+    public int b0;
+    public sq9 c0;
+    public sq9 d0;
+    public final sk2 e0;
 
-    public tq9(rq9 rq9Var, ArrayList arrayList, int i, int i2, uq9 uq9Var, int i3, int i4, uq9 uq9Var2) {
-        this.a = rq9Var;
-        this.b = arrayList;
-        this.c = i;
-        this.d = i2;
-        this.e = uq9Var;
-        this.f = i3;
-        this.g = i4;
-        this.h = uq9Var2;
+    public tq9(vr9 vr9Var, Rect rect, int i, TL_iv.pageBlockButtonRow pageblockbuttonrow) {
+        super(vr9Var, rect, i);
+        this.b0 = -1;
+        this.e0 = new sk2(new ct8(this, (byte) 9));
+        this.Z = new sq9[pageblockbuttonrow.buttons.size()];
+        int size = pageblockbuttonrow.buttons.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            sq9[] sq9VarArr = this.Z;
+            TL_keyboard.PageButton pageButton = pageblockbuttonrow.buttons.get(i2);
+            sq9VarArr[i2] = new sq9(vr9Var, i, vr9Var.l(pageButton.text, vr9.Q(16, 13)), pageButton, pageButton.type, pageButton.style, nob.c(pageButton, TL_keyboard.TL_inlineButtonTypeDisabled.class), false, false, false, false, null, new l79(this, (byte) 19));
+        }
+        if (pageblockbuttonrow.align_left) {
+            this.a0 = 1;
+        } else if (pageblockbuttonrow.align_center) {
+            this.a0 = 3;
+        } else if (pageblockbuttonrow.align_right) {
+            this.a0 = 2;
+        } else {
+            this.a0 = 4;
+        }
+        l0(k0());
     }
 
-    public final TL_iv.RichText a(int i) {
-        int i2 = i == this.c ? this.d : 0;
-        int i3 = i == this.f ? this.g : Integer.MAX_VALUE;
-        return (i2 == 0 && i3 == Integer.MAX_VALUE) ? (TL_iv.RichText) this.b.get(i) : b(i).b(i2, i3);
+    @Override // rq9
+    public final int J() {
+        sq9[] sq9VarArr = this.Z;
+        int M = sq9VarArr.length == 0 ? pl.M(this.a.M + 18) : sq9VarArr[0].c();
+        Rect rect = this.b;
+        return pl.M(4.333f) + rect.top + M + rect.bottom;
     }
 
-    public final uq9 b(int i) {
-        if (i == this.c) {
-            return this.e;
+    @Override // rq9
+    public final int L() {
+        Rect rect = this.b;
+        return k0() + rect.left + rect.right;
+    }
+
+    @Override // rq9
+    public final boolean R() {
+        return this.d0 != null;
+    }
+
+    @Override // rq9
+    public final void U() {
+        for (sq9 sq9Var : this.Z) {
+            sq9Var.a.k(this.Y);
         }
-        int i2 = this.f;
-        ArrayList arrayList = this.b;
-        rq9 rq9Var = this.a;
-        if (i != i2) {
-            TL_iv.RichText richText = (TL_iv.RichText) arrayList.get(i);
-            IdentityHashMap identityHashMap = new IdentityHashMap();
-            return new uq9(richText, identityHashMap, rq9Var.o(richText, 0, identityHashMap).length(), 0);
+    }
+
+    @Override // rq9
+    public final void W() {
+        for (sq9 sq9Var : this.Z) {
+            sq9Var.a.h(this.Y);
         }
-        uq9 uq9Var = this.h;
-        if (uq9Var != null) {
-            return uq9Var;
+    }
+
+    @Override // rq9
+    public final boolean Z(MotionEvent motionEvent) {
+        View view = this.Y;
+        if (view == null) {
+            return false;
         }
-        TL_iv.RichText richText2 = (TL_iv.RichText) arrayList.get(i);
-        IdentityHashMap identityHashMap2 = new IdentityHashMap();
-        uq9 uq9Var2 = new uq9(richText2, identityHashMap2, rq9Var.o(richText2, 0, identityHashMap2).length(), 0);
-        this.h = uq9Var2;
-        return uq9Var2;
+        return this.e0.a(view, motionEvent);
+    }
+
+    public final sq9 j0(float f, float f2) {
+        n0();
+        sq9[] sq9VarArr = this.Z;
+        int M = sq9VarArr.length == 0 ? pl.M(this.a.M + 18) : sq9VarArr[0].c();
+        float J = (J() - M) / 2.0f;
+        if (f2 < J || f2 > J + M) {
+            return null;
+        }
+        for (sq9 sq9Var : sq9VarArr) {
+            if (f >= sq9Var.d && f <= r1 + sq9Var.e) {
+                return sq9Var;
+            }
+        }
+        return null;
+    }
+
+    public final int k0() {
+        sq9[] sq9VarArr = this.Z;
+        int length = sq9VarArr.length;
+        if (length == 0) {
+            return 0;
+        }
+        int M = (length - 1) * pl.M(7.0f);
+        for (sq9 sq9Var : sq9VarArr) {
+            M += sq9Var.h();
+        }
+        return Math.min(this.c, M);
+    }
+
+    public final void l0(int i) {
+        boolean z;
+        int i2;
+        int i3;
+        int i4;
+        this.b0 = i;
+        sq9[] sq9VarArr = this.Z;
+        int length = sq9VarArr.length;
+        if (length != 0) {
+            int M = pl.M(7.0f);
+            int i5 = (length - 1) * M;
+            int max = Math.max(0, i - i5);
+            int i6 = 0;
+            for (sq9 sq9Var : sq9VarArr) {
+                int h = sq9Var.h();
+                sq9Var.e = h;
+                i6 += h;
+            }
+            int i7 = this.a0;
+            if (i6 > max) {
+                int i8 = 0;
+                for (sq9 sq9Var2 : sq9VarArr) {
+                    i8 += sq9Var2.e - sq9Var2.e();
+                }
+                if (i8 <= 0) {
+                    for (sq9 sq9Var3 : sq9VarArr) {
+                        sq9Var3.e = sq9Var3.e();
+                    }
+                } else {
+                    int min = Math.min(i6 - max, i8);
+                    int i9 = 0;
+                    int i10 = 0;
+                    while (i9 < sq9VarArr.length) {
+                        sq9 sq9Var4 = sq9VarArr[i9];
+                        int e = sq9Var4.e - sq9Var4.e();
+                        if (i9 == sq9VarArr.length - 1) {
+                            i4 = min - i10;
+                            i3 = i9;
+                        } else {
+                            i3 = i9;
+                            i4 = (int) ((min * e) / i8);
+                        }
+                        int min2 = Math.min(i4, e);
+                        sq9Var4.e -= min2;
+                        i10 += min2;
+                        i9 = i3 + 1;
+                    }
+                }
+            } else if (i7 == 4) {
+                boolean[] zArr = new boolean[sq9VarArr.length];
+                int length2 = sq9VarArr.length;
+                for (boolean z2 = true; z2 && length2 > 0; z2 = z) {
+                    int i11 = max / length2;
+                    z = false;
+                    for (int i12 = 0; i12 < sq9VarArr.length; i12++) {
+                        if (!zArr[i12] && (i2 = sq9VarArr[i12].e) > i11) {
+                            zArr[i12] = true;
+                            max -= i2;
+                            length2--;
+                            z = true;
+                        }
+                    }
+                }
+                if (length2 > 0) {
+                    int i13 = max / length2;
+                    int i14 = max - (length2 * i13);
+                    for (int i15 = 0; i15 < sq9VarArr.length; i15++) {
+                        if (!zArr[i15]) {
+                            int i16 = i14 - 1;
+                            sq9VarArr[i15].e = (i14 > 0 ? 1 : 0) + i13;
+                            i14 = i16;
+                        }
+                    }
+                }
+            }
+            for (sq9 sq9Var5 : sq9VarArr) {
+                i5 += sq9Var5.e;
+            }
+            int F = xq8.F(i7);
+            int i17 = F != 1 ? F != 2 ? 0 : (i - i5) / 2 : i - i5;
+            for (sq9 sq9Var6 : sq9VarArr) {
+                sq9Var6.d = i17;
+                i17 += sq9Var6.e + M;
+            }
+        }
+    }
+
+    public final void m0(sq9 sq9Var) {
+        sq9 sq9Var2 = this.c0;
+        if (sq9Var2 != sq9Var) {
+            if (sq9Var2 != null) {
+                sq9Var2.m(false);
+            }
+            this.c0 = sq9Var;
+            if (sq9Var != null) {
+                sq9Var.m(true);
+            }
+        }
+    }
+
+    public final void n0() {
+        vr9 vr9Var = this.a;
+        int i = vr9Var.C;
+        int i2 = vr9Var.S;
+        int i3 = ((i + i2) + vr9Var.T) - (i2 << 1);
+        Rect rect = this.b;
+        int max = Math.max(0, (i3 - rect.left) - rect.right);
+        if (this.b0 != max) {
+            l0(max);
+        }
+    }
+
+    @Override // rq9
+    public final void r(Canvas canvas) {
+        n0();
+        for (sq9 sq9Var : this.Z) {
+            canvas.save();
+            canvas.translate(sq9Var.d, Math.round((J() - sq9Var.c()) / 2.0f));
+            sq9Var.a(canvas);
+            canvas.restore();
+        }
     }
 }

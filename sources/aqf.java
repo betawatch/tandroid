@@ -1,41 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import java.util.concurrent.Callable;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.locks.LockSupport;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class aqf implements krf {
-    public static final aqf b = new aqf(0);
-    public final /* synthetic */ byte a;
+public final class aqf extends rof implements RunnableFuture {
+    public volatile udc n;
 
-    public /* synthetic */ aqf(byte b2) {
-        this.a = b2;
+    public aqf(Callable callable) {
+        this.n = new udc(this, callable);
     }
 
-    @Override // krf
-    public final zrf zzb(Class cls) {
-        switch (this.a) {
-            case 0:
-                if (!cqf.class.isAssignableFrom(cls)) {
-                    pf6.i("Unsupported message type: ".concat(cls.getName()));
-                    return null;
-                }
-                try {
-                    return (zrf) cqf.k(cls.asSubclass(cqf.class)).h(3, null);
-                } catch (Exception e) {
-                    rkc.f("Unable to get message info for ".concat(cls.getName()), e);
-                    return null;
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
-        }
+    @Override // rof
+    public final String a() {
+        udc udcVar = this.n;
+        return udcVar != null ? wx6.o("task=[", udcVar.toString(), "]") : super.a();
     }
 
-    @Override // krf
-    public final boolean zzc(Class cls) {
-        switch (this.a) {
-            case 0:
-                return cqf.class.isAssignableFrom(cls);
-            default:
-                return false;
+    @Override // rof
+    public final void d() {
+        udc udcVar;
+        Object obj = this.a;
+        if ((obj instanceof jof) && ((jof) obj).a && (udcVar = this.n) != null) {
+            fw fwVar = udc.h;
+            fw fwVar2 = udc.f;
+            Runnable runnable = (Runnable) udcVar.get();
+            if (runnable instanceof Thread) {
+                fpf fpfVar = new fpf(udcVar);
+                fpfVar.setExclusiveOwnerThread(Thread.currentThread());
+                if (udcVar.compareAndSet(runnable, fpfVar)) {
+                    try {
+                        Thread thread = (Thread) runnable;
+                        thread.interrupt();
+                        if (((Runnable) udcVar.getAndSet(fwVar2)) == fwVar) {
+                            LockSupport.unpark(thread);
+                        }
+                    } catch (Throwable th) {
+                        if (((Runnable) udcVar.getAndSet(fwVar2)) == fwVar) {
+                            LockSupport.unpark((Thread) runnable);
+                        }
+                        throw th;
+                    }
+                }
+            }
         }
+        this.n = null;
+    }
+
+    @Override // java.util.concurrent.RunnableFuture, java.lang.Runnable
+    public final void run() {
+        udc udcVar = this.n;
+        if (udcVar != null) {
+            udcVar.run();
+        }
+        this.n = null;
     }
 }

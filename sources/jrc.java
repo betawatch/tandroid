@@ -1,129 +1,77 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import org.json.JSONObject;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.Wallet.c;
-import org.telegram.utils.twidget.z;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class jrc implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class jrc extends ReplacementSpan {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final Object c;
 
-    public /* synthetic */ jrc(Intent intent, TL_phone.PhoneCall phoneCall, Context context, int i, long j, boolean z) {
-        this.e = intent;
-        this.f = phoneCall;
-        this.h = context;
-        this.b = i;
-        this.c = j;
-        this.d = z;
+    public jrc(View[] viewArr) {
+        this.a = (byte) 0;
+        this.b = new j63(0.33d, 0.0d, 0.67d, 1.0d);
+        this.c = viewArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        j7d j7dVar;
-        TLRPC.User user;
-        switch (this.a) {
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
             case 0:
-                VoIPPreNotificationService.lambda$show$1((Intent) this.e, (TL_phone.PhoneCall) this.f, (Context) this.h, this.b, this.c, this.d);
+                j63 j63Var = (j63) obj;
+                canvas.save();
+                canvas.translate(f + pl.M(4.0f), i4 / 2.0f);
+                long uptimeMillis = (SystemClock.uptimeMillis() % 250) + 500;
+                for (int i6 = 0; i6 < 3; i6++) {
+                    float min = Math.min(1.0f, (((i6 * 250) + uptimeMillis) % 750) / 667.0f);
+                    canvas.drawCircle(pl.O((j63Var.getInterpolation(min) * 16.0f) + 1.667f), pl.M(3.0f), pl.O((min <= 0.425f ? j63Var.getInterpolation(min / 0.425f) : 1.0f - j63Var.getInterpolation((min - 0.425f) / 0.575f)) * 2.0f), paint);
+                }
+                canvas.restore();
+                for (View view : (View[]) obj2) {
+                    view.invalidate();
+                }
                 break;
             default:
-                z zVar = (z) this.e;
-                int i = this.b;
-                long j = this.c;
-                JSONObject jSONObject = (JSONObject) this.f;
-                String str = (String) this.h;
-                boolean z = this.d;
-                if (!zVar.A && (j7dVar = zVar.R) != null) {
-                    byte b = 19;
-                    if (i != 19) {
-                        qaf qafVar = j7dVar.d;
-                        if (qafVar == null) {
-                            j7dVar.b(3, null, j);
-                            break;
-                        } else {
-                            qafVar.getClass();
-                            z6d g = c7d.g(j7dVar);
-                            if (g != null && g.i && (!z || c7d.G(g))) {
-                                TLRPC.TL_widgetQueryTypeData tL_widgetQueryTypeData = new TLRPC.TL_widgetQueryTypeData();
-                                tL_widgetQueryTypeData.with_wallet = z;
-                                c7d.x(g, j7dVar, j, tL_widgetQueryTypeData, str.getBytes(StandardCharsets.UTF_8));
-                                break;
-                            } else {
-                                j7dVar.b(3, null, j);
-                                break;
-                            }
-                        }
-                    } else if (j7dVar.d == null) {
-                        j7dVar.b(3, null, j);
-                        break;
-                    } else {
-                        z6d g2 = c7d.g(j7dVar);
-                        if (g2 != null) {
-                            long j2 = g2.n;
-                            if (j2 != 0) {
-                                user = ah7.s1(g2.b).X1(Long.valueOf(j2));
-                                e S = LaunchActivity.S();
-                                if (g2 != null || !c7d.G(g2) || user == null || !user.bot) {
-                                    j7dVar.b(5, null, j);
-                                    break;
-                                } else if (S != null && S.getContext() != null) {
-                                    byte[] bytes = jSONObject.optString("data").getBytes(StandardCharsets.UTF_8);
-                                    Context context = S.getContext();
-                                    int i2 = g2.b;
-                                    stb resourceProvider = S.getResourceProvider();
-                                    x6d x6dVar = new x6d(g2, j7dVar, j, bytes);
-                                    ArrayList arrayList = h95.a;
-                                    e95 e95Var = new e95(new boolean[]{false}, x6dVar);
-                                    c D = c.D(i2);
-                                    boolean[] zArr = {false};
-                                    eu euVar = new eu((Object) zArr, (Object) context, i2, (Object) user, (Object) jSONObject, (Object) resourceProvider, (Object) e95Var, (byte) 7);
-                                    if (!D.P()) {
-                                        h95.a.add(euVar);
-                                        D.D0(euVar);
-                                        pl.f3(new ph4(euVar, zArr, e95Var, b), 10000L);
-                                        break;
-                                    } else {
-                                        euVar.run();
-                                        break;
-                                    }
-                                } else {
-                                    j7dVar.b(3, null, j);
-                                    break;
-                                }
-                            }
-                        }
-                        user = null;
-                        e S2 = LaunchActivity.S();
-                        if (g2 != null) {
-                        }
-                        j7dVar.b(5, null, j);
-                    }
-                }
+                Paint.FontMetrics fontMetrics = paint.getFontMetrics();
+                float e = tg4.e(fontMetrics.ascent, fontMetrics.descent, 2.0f, i4);
+                float M = f + pl.M(8.0f);
+                Paint paint2 = (Paint) obj2;
+                paint2.setStyle(Paint.Style.STROKE);
+                paint2.setStrokeWidth(pl.M(1.1f));
+                paint2.setColor(paint.getColor());
+                canvas.drawCircle(M, e, pl.M(7.5f), paint2);
+                TextPaint textPaint = (TextPaint) obj;
+                textPaint.setColor(paint.getColor());
+                textPaint.setTextSize(pl.M(10.5f));
+                textPaint.setTextAlign(Paint.Align.CENTER);
+                Paint.FontMetrics fontMetrics2 = textPaint.getFontMetrics();
+                canvas.drawText(charSequence, i, i2, M, zt2.A(fontMetrics2.ascent, fontMetrics2.descent, 2.0f, e), textPaint);
                 break;
         }
     }
 
-    public /* synthetic */ jrc(z zVar, int i, long j, JSONObject jSONObject, String str, boolean z) {
-        this.e = zVar;
-        this.b = i;
-        this.c = j;
-        this.f = jSONObject;
-        this.h = str;
-        this.d = z;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return pl.M(20.0f);
+            default:
+                return pl.M(18.0f);
+        }
+    }
+
+    public jrc() {
+        this.a = (byte) 1;
+        this.b = new TextPaint(1);
+        this.c = new Paint(1);
     }
 }

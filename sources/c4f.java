@@ -1,28 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+import java.util.List;
+
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class c4f implements k5f {
-    public k5f[] a;
+public interface c4f extends List {
+    Object d(int i);
 
-    @Override // k5f
-    public final boolean zza(Class cls) {
-        for (k5f k5fVar : this.a) {
-            if (k5fVar.zza(cls)) {
-                return true;
-            }
-        }
-        return false;
-    }
+    void e(pve pveVar);
 
-    @Override // k5f
-    public final z7f zzb(Class cls) {
-        for (k5f k5fVar : this.a) {
-            if (k5fVar.zza(cls)) {
-                return k5fVar.zzb(cls);
-            }
-        }
-        String name = cls.getName();
-        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
-    }
+    List zzd();
+
+    c4f zze();
 }

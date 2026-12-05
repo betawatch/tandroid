@@ -1,11 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class d1f {
-    public static long a(long j) {
-        long j2 = (j ^ (j >>> 33)) * (-49064778989728563L);
-        long j3 = (j2 ^ (j2 >>> 33)) * (-4265267296055464877L);
-        return j3 ^ (j3 >>> 33);
+public final class d1f extends afe {
+    private static final d1f zzb;
+    private int zzd;
+    private yfe zze = lne.e;
+    private String zzf = "";
+    private boolean zzg;
+
+    static {
+        d1f d1fVar = new d1f();
+        zzb = d1fVar;
+        afe.k(d1f.class, d1fVar);
+    }
+
+    public static /* synthetic */ void n(d1f d1fVar, boolean z) {
+        d1fVar.zzd |= 2;
+        d1fVar.zzg = z;
+    }
+
+    public static d1f o() {
+        return zzb;
+    }
+
+    @Override // afe
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new rne(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"zzd", "zze", t0f.class, "zzf", "zzg"});
+        }
+        if (i2 == 3) {
+            return new d1f();
+        }
+        if (i2 == 4) {
+            return new d0f(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

@@ -1,104 +1,63 @@
 // default package
 
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s48 implements View.OnClickListener {
+public final /* synthetic */ class s48 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ b68 b;
+    public final /* synthetic */ PasscodeActivity b;
 
-    public /* synthetic */ s48(b68 b68Var, byte b) {
+    public /* synthetic */ s48(PasscodeActivity passcodeActivity, byte b) {
         this.a = b;
-        this.b = b68Var;
+        this.b = passcodeActivity;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        b68 b68Var = this.b;
+        PasscodeActivity passcodeActivity = this.b;
         switch (b) {
             case 0:
-                b68Var.T0 = (byte) 2;
-                b68Var.G1();
+                passcodeActivity.n.postDelayed(passcodeActivity.T, 3000L);
+                passcodeActivity.S = true;
                 break;
             case 1:
-                b68Var.W0();
+                vh4 vh4Var = passcodeActivity.W;
+                if (vh4Var != null) {
+                    pl.e3(vh4Var);
+                    passcodeActivity.W = null;
+                }
+                passcodeActivity.finishFragment();
                 break;
             case 2:
-                b68Var.T0 = (byte) 3;
-                b68Var.G1();
+                passcodeActivity.presentFragment(new PasscodeActivity(0), true);
+                fa6 fa6Var = passcodeActivity.V;
+                if (fa6Var != null) {
+                    pl.e3(fa6Var);
+                    passcodeActivity.V = null;
+                    break;
+                }
                 break;
             case 3:
-                b68Var.T0 = (byte) 1;
-                b68Var.G1();
+                pl.f3(new s48(passcodeActivity, (byte) 4), passcodeActivity.q0() ? 150L : 1000L);
                 break;
             case 4:
-                b68Var.T0 = (byte) 4;
-                b68Var.G1();
-                break;
-            case 5:
-                if (b68Var.getParentActivity().checkSelfPermission("android.permission.CAMERA") == 0) {
-                    mb1 mb1Var = new mb1(0);
-                    mb1Var.O = new do4(b68Var, (byte) 23);
-                    b68Var.presentFragment(mb1Var);
+                if (passcodeActivity.q0()) {
+                    for (em2 em2Var : passcodeActivity.n.f) {
+                        em2Var.B(0.0f);
+                    }
                     break;
                 } else {
-                    b68Var.getParentActivity().requestPermissions(new String[]{"android.permission.CAMERA"}, 22);
+                    passcodeActivity.f.a(0.0f);
                     break;
                 }
-            case 6:
-                b68Var.f = true;
-                b68Var.M.callOnClick();
-                b68Var.f = false;
-                break;
-            case 7:
-                b68Var.T0 = (byte) 0;
-                b68Var.G1();
-                break;
-            case 8:
-                b68Var.T0 = (byte) 4;
-                b68Var.G1();
-                break;
-            case 9:
-                b68Var.W0();
-                break;
-            case 10:
-                b68Var.t1();
-                break;
-            case 11:
-                b68Var.s1();
-                break;
-            case 12:
-                b68Var.F1();
-                break;
-            case 13:
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(b68Var.getParentActivity());
-                String M0 = qf6.M0(2131743868, null);
-                qd qdVar = alertDialog$Builder.a;
-                qdVar.S = M0;
-                qdVar.U = qf6.M0(2131743869, null);
-                alertDialog$Builder.j(qf6.M0(2131751555, null), new u48(b68Var, (byte) 5));
-                alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-                b68Var.showDialog(qdVar);
-                TextView textView = (TextView) qdVar.c(-1);
-                if (textView != null) {
-                    uub.X(textView, wtb.q7, null);
-                    break;
-                }
-                break;
-            case 14:
-                b68Var.F1();
-                break;
-            case 15:
-                b68Var.v1();
+            case 5:
+                passcodeActivity.S = false;
+                pl.T3(passcodeActivity.r, false);
                 break;
             default:
-                b68Var.f = true;
-                b68Var.M.callOnClick();
-                b68Var.f = false;
+                passcodeActivity.x0();
                 break;
         }
     }

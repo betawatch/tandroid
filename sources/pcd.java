@@ -1,25 +1,11 @@
 // default package
 
-import java.lang.ref.WeakReference;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class pcd extends hcd {
-    public final WeakReference c;
+public abstract class pcd {
+    public static final /* synthetic */ int a = 0;
 
-    public pcd(rcd rcdVar) {
-        super((byte) 1);
-        this.c = new WeakReference(rcdVar);
-    }
-
-    @Override // hcd
-    public final void U(ked kedVar) {
-        rcd rcdVar = (rcd) this.c.get();
-        if (rcdVar == null) {
-            return;
-        }
-        ncd ncdVar = new ncd(this, rcdVar, rcdVar, kedVar);
-        scd scdVar = rcdVar.a.e;
-        scdVar.sendMessage(scdVar.obtainMessage(1, ncdVar));
+    static {
+        pcd.class.getClassLoader();
     }
 }

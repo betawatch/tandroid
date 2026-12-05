@@ -1,43 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.util.Log;
+import android.view.View;
 
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class rk2 {
-    public static final no j = new no("ClearcutLogger.API", new nv5(10), new lo());
-    public final Context a;
-    public final String b;
-    public final int c;
-    public final String d;
-    public final int e;
-    public final oie f;
-    public final jd4 g;
-    public final khe h;
-    public final wif i;
+public interface rk2 {
+    void E1(View view, float f, float f2);
 
-    public rk2(Context context) {
-        jd4 jd4Var = new jd4(context, j, null, new lpf((byte) 13));
-        khe kheVar = khe.a;
-        wif wifVar = new wif(context);
-        this.e = -1;
-        oie oieVar = oie.b;
-        this.f = oieVar;
-        this.a = context;
-        this.b = context.getPackageName();
-        int i = 0;
-        try {
-            i = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
-        } catch (PackageManager.NameNotFoundException e) {
-            Log.wtf("ClearcutLogger", "This can't happen.", e);
-        }
-        this.c = i;
-        this.e = -1;
-        this.d = "VISION";
-        this.g = jd4Var;
-        this.h = kheVar;
-        this.f = oieVar;
-        this.i = wifVar;
-    }
+    void I(float f, float f2);
+
+    boolean W0(float f, float f2);
+
+    boolean Y0(View view, float f, float f2);
+
+    boolean Z1();
+
+    boolean e0();
+
+    long getLongPressDuration();
+
+    void j(View view, float f, float f2);
+
+    void m(float f, float f2);
+
+    void p0();
+
+    void s(View view, float f, float f2);
+
+    void w0();
 }

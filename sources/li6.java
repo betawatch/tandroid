@@ -1,42 +1,49 @@
 // default package
 
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.content.LocusId;
+import android.os.Build;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class li6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tl6 b;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class li6 {
+    public final String a;
+    public final LocusId b;
 
-    public /* synthetic */ li6(tl6 tl6Var, byte b) {
-        this.a = b;
-        this.b = tl6Var;
+    public li6(String str) {
+        if (TextUtils.isEmpty(str)) {
+            zf6.i("id cannot be empty");
+            throw null;
+        }
+        this.a = str;
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.b = es.c(str);
+        } else {
+            this.b = null;
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        tl6 tl6Var = this.b;
-        switch (b) {
-            case 0:
-                tl6Var.d0 = false;
-                break;
-            case 1:
-                tl6Var.y0 = false;
-                tl6Var.N1(true, true);
-                break;
-            default:
-                if (tl6Var.getParentActivity() != null && !tl6Var.getParentActivity().isFinishing() && tl6Var.getParentActivity() != null) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(tl6Var.getParentActivity());
-                    String M0 = qf6.M0(2131745782, null);
-                    qd qdVar = alertDialog$Builder.a;
-                    qdVar.S = M0;
-                    qdVar.U = qf6.M0(2131745661, null);
-                    alertDialog$Builder.j(qf6.M0(2131747545, null), new ni6(tl6Var, (byte) 1));
-                    alertDialog$Builder.o();
-                    break;
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || li6.class != obj.getClass()) {
+            return false;
+        }
+        String str = ((li6) obj).a;
+        String str2 = this.a;
+        return str2 == null ? str == null : str2.equals(str);
+    }
+
+    public final int hashCode() {
+        String str = this.a;
+        return 31 + (str == null ? 0 : str.hashCode());
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("LocusIdCompat[");
+        sb.append(this.a.length() + "_chars");
+        sb.append("]");
+        return sb.toString();
     }
 }

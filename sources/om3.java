@@ -1,39 +1,41 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class om3 implements ValueAnimator.AnimatorUpdateListener {
+public final class om3 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qm3 b;
+    public final /* synthetic */ pm3 b;
 
-    public /* synthetic */ om3(qm3 qm3Var, byte b) {
+    public /* synthetic */ om3(pm3 pm3Var, byte b) {
         this.a = b;
-        this.b = qm3Var;
+        this.b = pm3Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        qm3 qm3Var = this.b;
+        pm3 pm3Var = this.b;
         switch (b) {
             case 0:
-                qm3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qm3Var.requestLayout();
-                mv2 mv2Var = qm3Var.c;
-                if (mv2Var != null) {
-                    mv2Var.accept(Float.valueOf(qm3Var.a));
+                Runnable runnable = pm3Var.b;
+                if (runnable != null) {
+                    runnable.run();
+                }
+                if (animator == pm3Var.e) {
+                    pm3Var.e = null;
                     break;
                 }
                 break;
             default:
-                qm3Var.getClass();
-                qm3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qm3Var.requestLayout();
-                mv2 mv2Var2 = qm3Var.c;
-                if (mv2Var2 != null) {
-                    mv2Var2.accept(Float.valueOf(qm3Var.a));
+                Runnable runnable2 = pm3Var.b;
+                if (runnable2 != null) {
+                    runnable2.run();
+                }
+                if (animator == pm3Var.e) {
+                    pm3Var.e = null;
                     break;
                 }
                 break;

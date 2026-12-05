@@ -1,110 +1,104 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.os.Build;
+import android.text.PrecomputedText;
+import android.text.TextDirectionHeuristic;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class cq8 extends LinearLayout {
-    public int a;
-    public final TextView b;
-    public final oa6 c;
-    public LinearLayout d;
-    public final uz7 e;
-    public final ViewGroup f;
-    public boolean h;
-    public final /* synthetic */ dq8 n;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class cq8 {
+    public final TextPaint a;
+    public final TextDirectionHeuristic b;
+    public final int c;
+    public final int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r12v0, types: [android.view.View, android.view.ViewGroup, android.widget.LinearLayout, cq8] */
-    /* JADX WARN: Type inference failed for: r15v10, types: [kr8] */
-    /* JADX WARN: Type inference failed for: r15v9, types: [rp8] */
-    /* JADX WARN: Type inference failed for: r3v5, types: [amc] */
-    public cq8(dq8 dq8Var, Context context, int i) {
-        super(context);
-        kh0 kh0Var;
-        this.n = dq8Var;
-        byte b = 1;
-        setOrientation(1);
-        zq8 zq8Var = (zq8) dq8Var.j1.get(i);
-        byte b2 = zq8Var.a;
-        byte b3 = 0;
-        if (b2 == 0) {
-            kh0 tr3Var = new tr3(context, dq8Var.H0);
-            tr3Var.b.setOnScrollListener(new wp8(dq8Var, b));
-            kh0Var = tr3Var;
-        } else if (b2 == 14 || b2 == 28) {
-            kh0 nb4Var = new nb4(b2 == 28 ? 1 : 0, dq8Var.H0, context);
-            nb4Var.b.setOnScrollListener(new wp8(dq8Var, b3));
-            kh0Var = nb4Var;
+    public cq8(TextPaint textPaint, TextDirectionHeuristic textDirectionHeuristic, int i, int i2) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            new PrecomputedText.Params.Builder(textPaint).setBreakStrategy(i).setHyphenationFrequency(i2).setTextDirection(textDirectionHeuristic).build();
+        }
+        this.a = textPaint;
+        this.b = textDirectionHeuristic;
+        this.c = i;
+        this.d = i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof cq8)) {
+            return false;
+        }
+        cq8 cq8Var = (cq8) obj;
+        int i = cq8Var.c;
+        TextPaint textPaint = cq8Var.a;
+        if (this.c != i || this.d != cq8Var.d) {
+            return false;
+        }
+        TextPaint textPaint2 = this.a;
+        if (textPaint2.getTextSize() != textPaint.getTextSize() || textPaint2.getTextScaleX() != textPaint.getTextScaleX() || textPaint2.getTextSkewX() != textPaint.getTextSkewX() || textPaint2.getLetterSpacing() != textPaint.getLetterSpacing() || !TextUtils.equals(textPaint2.getFontFeatureSettings(), textPaint.getFontFeatureSettings()) || textPaint2.getFlags() != textPaint.getFlags()) {
+            return false;
+        }
+        if (Build.VERSION.SDK_INT >= 24) {
+            if (!textPaint2.getTextLocales().equals(textPaint.getTextLocales())) {
+                return false;
+            }
+        } else if (!textPaint2.getTextLocale().equals(textPaint.getTextLocale())) {
+            return false;
+        }
+        if (textPaint2.getTypeface() == null) {
+            if (textPaint.getTypeface() != null) {
+                return false;
+            }
+        } else if (!textPaint2.getTypeface().equals(textPaint.getTypeface())) {
+            return false;
+        }
+        return this.b == cq8Var.b;
+    }
+
+    public final int hashCode() {
+        int i = Build.VERSION.SDK_INT;
+        TextDirectionHeuristic textDirectionHeuristic = this.b;
+        int i2 = this.d;
+        int i3 = this.c;
+        TextPaint textPaint = this.a;
+        return i >= 24 ? Objects.hash(Float.valueOf(textPaint.getTextSize()), Float.valueOf(textPaint.getTextScaleX()), Float.valueOf(textPaint.getTextSkewX()), Float.valueOf(textPaint.getLetterSpacing()), Integer.valueOf(textPaint.getFlags()), textPaint.getTextLocales(), textPaint.getTypeface(), Boolean.valueOf(textPaint.isElegantTextHeight()), textDirectionHeuristic, Integer.valueOf(i3), Integer.valueOf(i2)) : Objects.hash(Float.valueOf(textPaint.getTextSize()), Float.valueOf(textPaint.getTextScaleX()), Float.valueOf(textPaint.getTextSkewX()), Float.valueOf(textPaint.getLetterSpacing()), Integer.valueOf(textPaint.getFlags()), textPaint.getTextLocale(), textPaint.getTypeface(), Boolean.valueOf(textPaint.isElegantTextHeight()), textDirectionHeuristic, Integer.valueOf(i3), Integer.valueOf(i2));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("{");
+        StringBuilder sb2 = new StringBuilder("textSize=");
+        TextPaint textPaint = this.a;
+        sb2.append(textPaint.getTextSize());
+        sb.append(sb2.toString());
+        sb.append(", textScaleX=" + textPaint.getTextScaleX());
+        sb.append(", textSkewX=" + textPaint.getTextSkewX());
+        sb.append(", letterSpacing=" + textPaint.getLetterSpacing());
+        sb.append(", elegantTextHeight=" + textPaint.isElegantTextHeight());
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 24) {
+            sb.append(", textLocale=" + textPaint.getTextLocales());
         } else {
-            kh0Var = b2 == 5 ? new xp8(context, dq8Var.a) : b2 == 10 ? new rp8(context, dq8Var.H0) : new amc(context, dq8Var.s1, dq8Var.a, zq8Var.a, dq8Var.H0);
+            sb.append(", textLocale=" + textPaint.getTextLocale());
         }
-        this.f = kh0Var;
-        addView(kh0Var);
-        this.e = kh0Var;
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setGravity(1);
-        int i2 = wtb.j5;
-        zt2.t(textView, i2, dq8Var.H0, 1, 20.0f);
-        addView(textView, sye.d(-1, -2.0f, 0, 21.0f, 20.0f, 21.0f, 0.0f));
-        oa6 oa6Var = new oa6(context, null);
-        this.c = oa6Var;
-        oa6Var.setGravity(1);
-        oa6Var.setTextSize(1, 15.0f);
-        uub.X(oa6Var, i2, dq8Var.H0);
-        if (!dq8Var.u1) {
-            oa6Var.setLines(2);
+        sb.append(", typeface=" + textPaint.getTypeface());
+        if (i >= 26) {
+            sb.append(", variationSettings=" + textPaint.getFontVariationSettings());
         }
-        addView(oa6Var, sye.t(-1, -2, 1, 21, 10, 21, 16));
-        setImportantForAccessibility(2);
-        setClipChildren(false);
+        sb.append(", textDir=" + this.b);
+        sb.append(", breakStrategy=" + this.c);
+        sb.append(", hyphenationFrequency=" + this.d);
+        sb.append("}");
+        return sb.toString();
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view != this.f) {
-            return super.drawChild(canvas, view, j);
-        }
-        if (view instanceof kh0) {
-            setTranslationY(0.0f);
-            return super.drawChild(canvas, view, j);
-        }
-        setTranslationY(this.n.B1);
-        canvas.save();
-        canvas.clipRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        TextView textView = this.b;
-        textView.setVisibility(0);
-        ViewGroup viewGroup = this.f;
-        boolean z = viewGroup instanceof kh0;
-        dq8 dq8Var = this.n;
-        if (z) {
-            ((kh0) viewGroup).setTopOffset(dq8Var.B1);
-        }
-        viewGroup.getLayoutParams().height = dq8Var.p1;
-        oa6 oa6Var = this.c;
-        oa6Var.setVisibility(0);
-        ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = 0;
-        super.onMeasure(i, i2);
-        if (this.h) {
-            viewGroup.getLayoutParams().height = getMeasuredHeight() - pl.M(16.0f);
-            ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = pl.M(16.0f);
-            textView.setVisibility(8);
-            oa6Var.setVisibility(8);
-            super.onMeasure(i, i2);
-        }
+    public cq8(PrecomputedText.Params params) {
+        this.a = params.getTextPaint();
+        this.b = params.getTextDirection();
+        this.c = params.getBreakStrategy();
+        this.d = params.getHyphenationFrequency();
     }
 }

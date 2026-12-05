@@ -1,57 +1,63 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public abstract class mhf {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int indexOf;
-        StringBuilder sb = new StringBuilder(str.length() + (objArr.length << 4));
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i >= length || (indexOf = str.indexOf("%s", i2)) == -1) {
-                break;
-            }
-            sb.append((CharSequence) str, i2, indexOf);
-            sb.append(b(objArr[i]));
-            i2 = indexOf + 2;
-            i++;
-        }
-        sb.append((CharSequence) str, i2, str.length());
-        if (i < length) {
-            String str2 = " [";
-            while (i < objArr.length) {
-                sb.append(str2);
-                sb.append(b(objArr[i]));
-                i++;
-                str2 = ", ";
-            }
-            sb.append(']');
-        }
-        return sb.toString();
+public final class mhf extends rrf {
+    private static final mhf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+
+    static {
+        mhf mhfVar = new mhf();
+        zzb = mhfVar;
+        rrf.e(mhf.class, mhfVar);
     }
 
-    public static String b(Object obj) {
-        if (obj == null) {
-            return "null";
+    public static khf l() {
+        return (khf) zzb.j();
+    }
+
+    public static /* synthetic */ void m(mhf mhfVar, int i) {
+        mhfVar.zzd |= 2;
+        mhfVar.zzf = i;
+    }
+
+    public static /* synthetic */ void n(mhf mhfVar, int i) {
+        mhfVar.zzd |= 4;
+        mhfVar.zzg = i;
+    }
+
+    public static /* synthetic */ void o(mhf mhfVar, int i) {
+        mhfVar.zzd |= 8;
+        mhfVar.zzh = i;
+    }
+
+    public static /* synthetic */ void p(mhf mhfVar, int i) {
+        mhfVar.zze = i - 1;
+        mhfVar.zzd |= 1;
+    }
+
+    @Override // rrf
+    public final Object h(int i, rrf rrfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        try {
-            return obj.toString();
-        } catch (Exception e) {
-            String name = obj.getClass().getName();
-            String hexString = Integer.toHexString(System.identityHashCode(obj));
-            String o = x07.o(name, "@", hexString, new StringBuilder(name.length() + 1 + String.valueOf(hexString).length()));
-            Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(o), (Throwable) e);
-            String name2 = e.getClass().getName();
-            StringBuilder sb = new StringBuilder(o.length() + 8 + name2.length() + 1);
-            x07.u(sb, "<", o, " threw ", name2);
-            sb.append(">");
-            return sb.toString();
+        if (i2 == 2) {
+            return new otf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", tj5.x, "zzf", "zzg", "zzh"});
         }
+        if (i2 == 3) {
+            return new mhf();
+        }
+        if (i2 == 4) {
+            return new khf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

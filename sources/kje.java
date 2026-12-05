@@ -1,19 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes.dex */
-public final class kje implements xv7 {
-    public static final kje a = new kje();
+import java.util.Iterator;
 
-    static {
-        zzb.y(zzb.n(qid.class, new nhd(1)));
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes.dex */
+public final class kje extends ohe {
+    public final transient wje s;
+    public final transient qje w;
+
+    public kje(wje wjeVar, qje qjeVar) {
+        super((byte) 5);
+        this.s = wjeVar;
+        this.w = qjeVar;
     }
 
-    @Override // p54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.s.get(obj) != null;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.w.listIterator(0);
+    }
+
+    @Override // hcd
+    public final int p(Object[] objArr) {
+        return this.w.p(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.s.h;
     }
 }

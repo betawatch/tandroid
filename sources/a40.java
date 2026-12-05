@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class a40 {
     public boolean a;
@@ -38,26 +38,26 @@ public final class a40 {
 
     public static void n(y54 y54Var) {
         a40 a40Var = new a40();
-        a40Var.b = new lx2(a40Var, (byte) 0);
+        a40Var.b = new kx2(a40Var, (byte) 0);
         a40Var.d = y54Var;
-        int i = ygc.t0;
-        a40Var.g = new ce2(a40Var, (byte) 17);
-        a40Var.f = jx2.r(i);
-        a40Var.e = es7.f(i);
+        int i = nic.t0;
+        a40Var.g = new be2(a40Var, (byte) 17);
+        a40Var.f = ix2.r(i);
+        a40Var.e = rt7.f(i);
         a40Var.c = new Handler(Looper.myLooper());
         if (a40Var.o(false)) {
             return;
         }
-        ((es7) a40Var.e).a((lx2) a40Var.b, es7.N);
-        ((Handler) a40Var.c).postDelayed((ce2) a40Var.g, 1000L);
+        ((rt7) a40Var.e).a((kx2) a40Var.b, rt7.N);
+        ((Handler) a40Var.c).postDelayed((be2) a40Var.g, 1000L);
     }
 
-    public final a40 a(bea beaVar) {
+    public final a40 a(ifa ifaVar) {
         a40 a40Var;
         a40[] a40VarArr = (a40[]) this.e;
-        beaVar.getClass();
-        n06 n06Var = (n06) this.c;
-        cad b = z9f.b(n06Var, beaVar);
+        ifaVar.getClass();
+        w06 w06Var = (w06) this.c;
+        rbd b = tbf.b(w06Var, ifaVar);
         char c = b.a;
         m41 m41Var = (m41) this.b;
         m41Var.k(c);
@@ -66,7 +66,7 @@ public final class a40 {
         if (str != null) {
             String str2 = (String) this.g;
             if (str2 == null) {
-                str2 = beaVar.a();
+                str2 = ifaVar.a();
             }
             m41Var.j();
             m41Var.l(str);
@@ -75,49 +75,49 @@ public final class a40 {
             this.f = null;
             this.g = null;
         }
-        return ((cad) this.d) == b ? this : (a40VarArr == null || (a40Var = a40VarArr[b.ordinal()]) == null) ? new a40(m41Var, n06Var, b, a40VarArr) : a40Var;
+        return ((rbd) this.d) == b ? this : (a40VarArr == null || (a40Var = a40VarArr[b.ordinal()]) == null) ? new a40(m41Var, w06Var, b, a40VarArr) : a40Var;
     }
 
-    public final jc3 b() {
+    public final ic3 b() {
         Context context = (Context) this.b;
-        v2f.p(!this.a);
+        q4f.p(!this.a);
         this.a = true;
-        if (((p17) this.d) == null) {
-            this.d = new p17(new n30[0]);
+        if (((z17) this.d) == null) {
+            this.d = new z17(new n30[0]);
         }
         k50 k50Var = (k50) this.f;
-        fc3 fc3Var = (fc3) this.g;
+        ec3 ec3Var = (ec3) this.g;
         if (k50Var == null) {
-            if (fc3Var == null) {
-                this.g = new fc3(context);
+            if (ec3Var == null) {
+                this.g = new ec3(context);
             }
-            if (((xk7) this.e) == null) {
-                this.e = xk7.b;
+            if (((il7) this.e) == null) {
+                this.e = il7.b;
             }
-            d5d d5dVar = new d5d(context);
+            s6d s6dVar = new s6d(context);
             r00 r00Var = context != null ? null : (r00) this.c;
-            Context context2 = (Context) d5dVar.b;
+            Context context2 = (Context) s6dVar.b;
             if (context2 == null) {
-                d5dVar.e = r00Var;
+                s6dVar.e = r00Var;
             }
-            fc3 fc3Var2 = (fc3) this.g;
-            d5dVar.c = fc3Var2;
-            d5dVar.d = (xk7) this.e;
-            if (fc3Var2 == null) {
-                d5dVar.c = new fc3(context2);
+            ec3 ec3Var2 = (ec3) this.g;
+            s6dVar.c = ec3Var2;
+            s6dVar.d = (il7) this.e;
+            if (ec3Var2 == null) {
+                s6dVar.c = new ec3(context2);
             }
-            this.f = new k50(d5dVar);
+            this.f = new k50(s6dVar);
         } else {
-            v2f.p(fc3Var == null);
-            v2f.p(((xk7) this.e) == null);
+            q4f.p(ec3Var == null);
+            q4f.p(((il7) this.e) == null);
         }
-        return new jc3(this);
+        return new ic3(this);
     }
 
-    public final void c(bea beaVar, int i) {
+    public final void c(ifa ifaVar, int i) {
         m41 m41Var = (m41) this.b;
-        beaVar.getClass();
-        int ordinal = ((cad) this.d).ordinal();
+        ifaVar.getClass();
+        int ordinal = ((rbd) this.d).ordinal();
         boolean z = true;
         if (ordinal == 1) {
             if (!m41Var.b) {
@@ -148,8 +148,8 @@ public final class a40 {
                 m41Var.k(',');
             }
             m41Var.j();
-            wld.a((n06) this.c, beaVar);
-            k(beaVar.g(i));
+            mnd.a((w06) this.c, ifaVar);
+            k(ifaVar.g(i));
             m41Var.k(':');
             m41Var.m();
             return;
@@ -168,7 +168,7 @@ public final class a40 {
         if (this.a) {
             k(String.valueOf(i));
         } else {
-            ((yk1) ((m41) this.b).c).c(String.valueOf(i));
+            ((xk1) ((m41) this.b).c).c(String.valueOf(i));
         }
     }
 
@@ -176,56 +176,56 @@ public final class a40 {
         if (this.a) {
             k(String.valueOf(j));
         } else {
-            ((yk1) ((m41) this.b).c).c(String.valueOf(j));
+            ((xk1) ((m41) this.b).c).c(String.valueOf(j));
         }
     }
 
-    public final void f(bea beaVar, int i, long j) {
-        beaVar.getClass();
-        c(beaVar, i);
+    public final void f(ifa ifaVar, int i, long j) {
+        ifaVar.getClass();
+        c(ifaVar, i);
         e(j);
     }
 
     public final void g() {
-        ((yk1) ((m41) this.b).c).c("null");
+        ((xk1) ((m41) this.b).c).c("null");
     }
 
-    public final void h(bea beaVar, int i, e16 e16Var, Object obj) {
-        beaVar.getClass();
-        e16Var.getClass();
-        beaVar.getClass();
-        e16Var.getClass();
-        c(beaVar, i);
-        if (e16Var.d().c()) {
-            j(e16Var, obj);
+    public final void h(ifa ifaVar, int i, n16 n16Var, Object obj) {
+        ifaVar.getClass();
+        n16Var.getClass();
+        ifaVar.getClass();
+        n16Var.getClass();
+        c(ifaVar, i);
+        if (n16Var.d().c()) {
+            j(n16Var, obj);
         } else if (obj == null) {
             g();
         } else {
-            j(e16Var, obj);
+            j(n16Var, obj);
         }
     }
 
-    public final void i(bea beaVar, int i, e16 e16Var, Object obj) {
-        beaVar.getClass();
-        e16Var.getClass();
-        c(beaVar, i);
-        j(e16Var, obj);
+    public final void i(ifa ifaVar, int i, n16 n16Var, Object obj) {
+        ifaVar.getClass();
+        n16Var.getClass();
+        c(ifaVar, i);
+        j(n16Var, obj);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:22:0x0065  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void j(e16 e16Var, Object obj) {
+    public final void j(n16 n16Var, Object obj) {
         String str;
-        e16Var.getClass();
-        oo3 oo3Var = ((n06) this.c).a;
-        int ordinal = ((zj2) oo3Var.d).ordinal();
+        n16Var.getClass();
+        oo3 oo3Var = ((w06) this.c).a;
+        int ordinal = ((yj2) oo3Var.d).ordinal();
         if (ordinal != 0) {
             if (ordinal == 1) {
-                h5f e = e16Var.d().e();
-                if (qv5.a(e, qjb.b) || qv5.a(e, qjb.e)) {
-                    bea d = e16Var.d();
+                c7f e = n16Var.d().e();
+                if (yv5.a(e, dlb.b) || yv5.a(e, dlb.e)) {
+                    ifa d = n16Var.d();
                     d.getClass();
                     Iterator it = d.getAnnotations().iterator();
                     while (true) {
@@ -234,17 +234,17 @@ public final class a40 {
                             break;
                         }
                         Annotation annotation = (Annotation) it.next();
-                        if (annotation instanceof o06) {
-                            str = ((o06) annotation).discriminator();
+                        if (annotation instanceof x06) {
+                            str = ((x06) annotation).discriminator();
                             break;
                         }
                     }
                     if (str != null) {
-                        String a = e16Var.d().a();
+                        String a = n16Var.d().a();
                         this.f = str;
                         this.g = a;
                     }
-                    e16Var.b(this, obj);
+                    n16Var.b(this, obj);
                 }
             } else if (ordinal != 2) {
                 throw new qr2();
@@ -253,7 +253,7 @@ public final class a40 {
         str = null;
         if (str != null) {
         }
-        e16Var.b(this, obj);
+        n16Var.b(this, obj);
     }
 
     public final void k(String str) {
@@ -261,12 +261,12 @@ public final class a40 {
         ((m41) this.b).l(str);
     }
 
-    public final void l(bea beaVar) {
-        beaVar.getClass();
-        cad cadVar = (cad) this.d;
+    public final void l(ifa ifaVar) {
+        ifaVar.getClass();
+        rbd rbdVar = (rbd) this.d;
         m41 m41Var = (m41) this.b;
         m41Var.b = false;
-        m41Var.k(cadVar.b);
+        m41Var.k(rbdVar.b);
     }
 
     public final void m() {
@@ -280,16 +280,16 @@ public final class a40 {
         if (this.a) {
             return false;
         }
-        if (!((jx2) this.f).h && !z) {
+        if (!((ix2) this.f).h && !z) {
             return false;
         }
-        es7 es7Var = (es7) this.e;
-        if (es7Var != null) {
-            es7Var.n((lx2) this.b, es7.N);
+        rt7 rt7Var = (rt7) this.e;
+        if (rt7Var != null) {
+            rt7Var.n((kx2) this.b, rt7.N);
         }
         Handler handler = (Handler) this.c;
         if (handler != null) {
-            handler.removeCallbacks((ce2) this.g);
+            handler.removeCallbacks((be2) this.g);
         }
         this.a = true;
         y54 y54Var = (y54) this.d;
@@ -300,16 +300,16 @@ public final class a40 {
         return true;
     }
 
-    public final boolean p(bea beaVar) {
+    public final boolean p(ifa ifaVar) {
         return false;
     }
 
-    public a40(m41 m41Var, n06 n06Var, cad cadVar, a40[] a40VarArr) {
+    public a40(m41 m41Var, w06 w06Var, rbd rbdVar, a40[] a40VarArr) {
         this.b = m41Var;
-        this.c = n06Var;
-        this.d = cadVar;
+        this.c = w06Var;
+        this.d = rbdVar;
         this.e = a40VarArr;
-        int ordinal = cadVar.ordinal();
+        int ordinal = rbdVar.ordinal();
         if (a40VarArr != null) {
             a40 a40Var = a40VarArr[ordinal];
             if (a40Var == null && a40Var == this) {

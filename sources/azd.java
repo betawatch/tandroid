@@ -1,69 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
-public final class azd extends o35 {
-    public final lra F;
-    public final lra G;
-    public final lra H;
-
-    public azd(ag4 ag4Var, v35 v35Var, w35 w35Var, Context context, Looper looper) {
-        super(23, ag4Var, v35Var, w35Var, context, looper);
-        this.F = new lra(0);
-        this.G = new lra(0);
-        this.H = new lra(0);
+public abstract class azd {
+    public boolean a() {
+        return false;
     }
 
-    @Override // gh0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.location.internal.IGoogleLocationManagerService");
-        return queryLocalInterface instanceof hef ? (hef) queryLocalInterface : new hef(iBinder, "com.google.android.gms.location.internal.IGoogleLocationManagerService", (byte) 5);
-    }
+    public abstract void c();
 
-    @Override // gh0
-    public final bb4[] f() {
-        return dwd.a;
-    }
+    public abstract void d();
 
-    @Override // gh0
-    public final int i() {
-        return 11717000;
-    }
-
-    @Override // gh0
-    public final String l() {
-        return "com.google.android.gms.location.internal.IGoogleLocationManagerService";
-    }
-
-    @Override // gh0
-    public final String n() {
-        return "com.google.android.location.internal.GoogleLocationManagerService.START";
-    }
-
-    @Override // gh0
-    public final void t(int i) {
-        super.t(i);
-        synchronized (this.F) {
-            this.F.clear();
-        }
-        synchronized (this.G) {
-            this.G.clear();
-        }
-        synchronized (this.H) {
-            this.H.clear();
-        }
-    }
-
-    @Override // gh0
-    public final boolean x() {
-        return true;
+    public void b() {
     }
 }

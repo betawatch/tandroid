@@ -1,63 +1,58 @@
 // default package
 
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.view.View;
+import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes2.dex */
-public final class wx1 extends k02 {
-    public final /* synthetic */ ChatActivityEnterView G;
+public final class wx1 implements View.OnClickListener {
+    public final /* synthetic */ bw1 a;
+    public final /* synthetic */ Activity b;
+    public final /* synthetic */ ChatActivityEnterView c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wx1(ChatActivityEnterView chatActivityEnterView, Activity activity) {
-        super(activity);
-        this.G = chatActivityEnterView;
+    public wx1(ChatActivityEnterView chatActivityEnterView, bw1 bw1Var, Activity activity) {
+        this.c = chatActivityEnterView;
+        this.a = bw1Var;
+        this.b = activity;
     }
 
-    @Override // k02, android.widget.ImageView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        ChatActivityEnterView chatActivityEnterView = this.G;
-        Paint paint = chatActivityEnterView.F2;
-        float[] fArr = chatActivityEnterView.g7;
-        float[] fArr2 = chatActivityEnterView.f7;
-        int i = ChatActivityEnterView.Y7;
-        if (!chatActivityEnterView.r0()) {
-            super.onDraw(canvas);
-            if (getTag() == null || chatActivityEnterView.e2 == null || chatActivityEnterView.X0 || this.x || iw6.d0(chatActivityEnterView.R).v0[0].isEmpty() || paint == null) {
-                return;
-            }
-            canvas.drawCircle(pl.M(9.0f) + (getWidth() / 2), (getHeight() / 2) - pl.M(8.0f), pl.M(5.0f), paint);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        String str;
+        int i;
+        ChatActivityEnterView chatActivityEnterView = this.c;
+        ImageView imageView = chatActivityEnterView.x2;
+        bw1 bw1Var = this.a;
+        if (bw1Var == null) {
             return;
         }
-        if (chatActivityEnterView.e7 == null) {
-            l79 l79Var = new l79(R.raw.chat_audio_record_delete_outline, pl.M(28.0f), pl.M(28.0f), false, null);
-            chatActivityEnterView.e7 = l79Var;
-            l79Var.F(true);
-            chatActivityEnterView.e7.p0 = false;
-            int I0 = chatActivityEnterView.I0(wtb.Vf);
-            l79 l79Var2 = chatActivityEnterView.e7;
-            l79Var2.a0 = true;
-            l79Var2.M(I0, "Cup Grey");
-            chatActivityEnterView.e7.M(I0, "Box_Grey 2");
-            chatActivityEnterView.e7.M(I0, "Box Grey");
-            chatActivityEnterView.e7.j();
-            chatActivityEnterView.e7.N(this);
-            chatActivityEnterView.e7.P(true, 0.0f);
+        chatActivityEnterView.V2 = !chatActivityEnterView.V2;
+        b63 b63Var = chatActivityEnterView.f0;
+        if (b63Var == null) {
+            b63Var = new b63(this.b, R.drawable.input_notify_on, lvb.Nl);
+            chatActivityEnterView.f0 = b63Var;
         }
-        l79 l79Var3 = chatActivityEnterView.e7;
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float scaleX = getScaleX() != 0.0f ? getScaleX() : 1.0f;
-        float scaleY = getScaleY() != 0.0f ? getScaleY() : 1.0f;
-        if (chatActivityEnterView.l0(chatActivityEnterView.a2, fArr2) && chatActivityEnterView.l0(this, fArr)) {
-            width = dq1.z(fArr2[0], fArr[0], scaleX, width);
+        b63Var.a(chatActivityEnterView.V2, true);
+        imageView.setImageDrawable(chatActivityEnterView.f0);
+        kh7.s1(chatActivityEnterView.R).Z3.edit().putBoolean("silent_" + chatActivityEnterView.F3, chatActivityEnterView.V2).commit();
+        qv7.n(chatActivityEnterView.R).c0(chatActivityEnterView.F3, bw1Var.c(), true);
+        bw1Var.i6();
+        UndoView undoView = bw1Var.N3;
+        if (undoView != null) {
+            undoView.j(!chatActivityEnterView.V2 ? 54 : 55, 0L, null);
         }
-        float M = pl.M(14.0f) / scaleX;
-        float M2 = pl.M(14.0f) / scaleY;
-        l79Var3.setBounds(Math.round(width - M), Math.round(height - M2), Math.round(width + M), Math.round(height + M2));
-        l79Var3.draw(canvas);
+        if (chatActivityEnterView.V2) {
+            str = "AccDescrChanSilentOn";
+            i = 2131754902;
+        } else {
+            str = "AccDescrChanSilentOff";
+            i = 2131754903;
+        }
+        imageView.setContentDescription(ag6.M0(i, str));
+        chatActivityEnterView.w2(true);
     }
 }

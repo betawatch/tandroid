@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
 /* loaded from: classes.dex */
 public final class vo extends c4 {
     public static final Parcelable.Creator<vo> CREATOR = f41.b;
@@ -29,7 +29,7 @@ public final class vo extends c4 {
             return false;
         }
         vo voVar = (vo) obj;
-        return p1f.a(this.a, voVar.a) && this.c == voVar.c && this.b == voVar.b;
+        return k3f.a(this.a, voVar.a) && this.c == voVar.c && this.b == voVar.b;
     }
 
     public final int hashCode() {
@@ -38,7 +38,7 @@ public final class vo extends c4 {
 
     public final String toString() {
         String valueOf = String.valueOf(this.a);
-        return x07.o("ApiMetadata(complianceOptions=", valueOf, ")", new StringBuilder(valueOf.length() + 31));
+        return wx6.p("ApiMetadata(complianceOptions=", valueOf, ")", new StringBuilder(valueOf.length() + 31));
     }
 
     @Override // android.os.Parcelable
@@ -49,10 +49,10 @@ public final class vo extends c4 {
             return;
         }
         parcel.writeInt(-204102970);
-        int r = v4f.r(parcel, 20293);
-        v4f.k(parcel, 1, this.a, i);
-        v4f.q(parcel, 2, 4);
+        int r = q6f.r(parcel, 20293);
+        q6f.k(parcel, 1, this.a, i);
+        q6f.q(parcel, 2, 4);
         parcel.writeInt(this.b ? 1 : 0);
-        v4f.s(parcel, r);
+        q6f.s(parcel, r);
     }
 }

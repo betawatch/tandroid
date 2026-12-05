@@ -1,34 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-ede014ad377370cd27a81a091cbb58786db49c0fd12431720994f51f7720ea39 */
-/* loaded from: classes2.dex */
-public final class lw1 {
-    public xr1 a;
-    public int b;
-    public long c;
-    public int d;
-    public boolean e;
+import android.content.Context;
+import android.widget.LinearLayout;
 
-    public final boolean a(u87 u87Var) {
-        if (u87Var == null) {
-            return false;
-        }
-        if (u87Var.f1() != this.b) {
-            return this.c != 0 && u87Var.d1() == this.c;
-        }
-        return true;
+/* compiled from: r8-map-id-e84016baf83ee6cb55ff22501fdcc2c2e94f3fd00bd2ab1c2437e097524e6461 */
+/* loaded from: classes2.dex */
+public final class lw1 extends LinearLayout {
+    public final mw1[] a;
+
+    public lw1(Context context) {
+        super(context);
+        this.a = new mw1[2];
     }
 
-    public final boolean b(int i, long j) {
-        if (this.b == i && this.c == j) {
-            return false;
+    public final void a(ps1 ps1Var, LinearLayout.LayoutParams layoutParams) {
+        int childCount = getChildCount();
+        if (childCount < 2) {
+            this.a[childCount] = ps1Var;
+            addView(ps1Var, layoutParams);
         }
-        this.b = i;
-        this.c = j;
-        if (i != 0) {
-            return true;
-        }
-        this.e = false;
-        return true;
+    }
+
+    public mw1[] getButtons() {
+        return this.a;
     }
 }
